@@ -78,17 +78,23 @@ class SearchTests(unittest.TestCase):
                     self.assertIn('如何用 Codex' if lang=='zh' else 'How do you make a video',text)
                     graph=doc.json[0]['@graph']; listing=next(n for n in graph if n['@type']=='CollectionPage')['mainEntity']
                     self.assertEqual(len(listing['itemListElement']),len(catalog['styles']))
-                    for style in catalog['styles']:
-                        url=home+f"styles/{style['id']}/"
-                        self.assertIn(url,[a['href'] for a in doc.attrs('a')])
-                        target=out/url[len(base):]/'index.html'; guide=Document(target.read_text())
-                        self.assertEqual(len(guide.attrs('h1')),1)
-                        self.assertGreater(len(' '.join(guide.text)),600)
-                        self.assertIn(style['guide'],' '.join(a.get('href','') for a in guide.attrs('a')))
-                        self.assertEqual(guide.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/styles/'+style['id']+'/')
-                        self.assertEqual(guide.attrs('link',rel='alternate',hreflang='en')[0]['href'],base+'styles/'+style['id']+'/')
-                        self.assertFalse(guide.attrs('script',type='module'))
-                        self.assertNotIn('127.0.0.1',target.read_text())
+                    self.assertFalse(doc.attrs('a', **{'class': 'card-page'}))
+                    card_links = doc.attrs('a', **{'class': 'card-open'})
+                    self.assertEqual(len(card_links), len(catalog['styles']))
+                    self.assertNotIn('风格与制作指南', text)
+                    self.assertNotIn('Style & production guide', text)
+                    for style, card, item in zip(catalog['styles'], card_links, listing['itemListElement']):
+                        primary = style.get('landing') or next(
+                            page for page in style.get('showcases', []) if page['access'] == 'release')
+                        destination = base + primary['page'] + '?lang=' + lang
+                        self.assertEqual(card['href'], destination)
+                        self.assertEqual(item['url'], destination)
+                        self.assertTrue((out / primary['page']).is_file())
+                        removed = ('zh/' if lang == 'zh' else '') + f"styles/{style['id']}/"
+                        self.assertFalse((out / removed / 'index.html').exists())
+                        self.assertNotIn(base + removed, urls)
+                        for html in out.rglob('*.html'):
+                            self.assertNotIn(base + removed + '"', html.read_text(), str(html))
                     for attr in doc.attrs('link',rel='alternate'):
                         self.assertIn(attr['href'],urls)
                 private=Document((out/'styles/whiteboard/showcase/_assets/internal.html').read_text())

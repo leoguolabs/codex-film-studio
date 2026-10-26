@@ -30,8 +30,8 @@ with the registry preview as a fallback. [Preview credits](readme/README.md)
 remain with those images. The hero is an original, subject-independent SVG.
 
 Every Collection card opens the same style-detail layout, including Caption News.
-Cards with an existing page also have a separate, direct page link. The primary
-page is the registered `landing`, otherwise the first released showcase, otherwise
+Cards have no additional links beneath their metadata. The primary page is the
+registered `landing`, otherwise the first released showcase, otherwise
 the first local showcase. Style details show only that primary entrance under Films & showcase pages,
 followed by guides, prompts and the project creation command. Comparison and
 review pages remain reachable from the individual style pages.
@@ -51,7 +51,7 @@ methods. `landing.page` and `landing.assets` allow the generic page dependencies
 Its README and collection preview cards use actual film frames. The registry’s
 `preview_showcase` routes README images, screening-shelf previews and the image
 inside its detail dialog to the `screening` player anchor. The Collection card
-opens the dialog, and its separate page link opens the complete style page.
+opens the dialog, whose primary link opens the complete style page.
 
 Art Collage has a bilingual independent page at
 `styles/art-collage/showcase/index.html`. Its original paper-and-type study,
@@ -69,8 +69,8 @@ lets visitors play, pause, scrub and jump between line reveal, event annotation,
 close-up and pullback. The page starts paused and needs no external fonts, media
 or production data. The registry provides English/Chinese preview artwork and a
 `landing` entry for the Collection and README galleries. It remains an authoring
-starter, with no published film registered. Only its generic page, assets and
-guides enter the Pages build.
+starter, with no published film registered. Only its generic page and assets
+enter the Pages build.
 
 Microgame Frenzy has a bilingual independent page at
 `styles/microgame/showcase/index.html`, registered through `landing` and linked
@@ -195,25 +195,27 @@ copy a retained production directory into the Pages output.
 
 ## Search discovery (SEO and AI search)
 
-The Pages build renders the catalog and production guides into HTML before
+The Pages build renders the bilingual catalog into HTML before
 uploading the artifact. Search engines and readers without JavaScript receive
 real text and links. The interactive catalog then enhances that same content.
 
 - English catalog: `/`; Chinese catalog: `/zh/` (relative to the site prefix).
-- English guides: `/styles/<id>/`; Chinese guides: `/zh/styles/<id>/`.
+- Static cards link directly to the standalone style pages when JavaScript is
+  unavailable. The interactive catalog opens style details instead.
+- The former `/styles/<id>/` and `/zh/styles/<id>/` production guides are no
+  longer generated. Their dedicated copy, layout and incoming links are removed.
+  Reusable `STYLE.md` files remain in the repository.
 - Existing showcase/player URLs remain available. Their public entrypoints have
-  their own canonical metadata and links back to the new production guides.
+  their own canonical metadata. The sitemap and homepage ItemList reference
+  these destinations instead of the removed guides.
 - Each language page has a self-canonical URL and reciprocal `en`, `zh-CN` and
   `x-default` alternate links. `?lang=zh` catalog links resolve to `/zh/`.
 - Titles, descriptions, Open Graph, Twitter cards and a 1200×630 JPEG preview
   are present in initial HTML. `catalog/social-card.html` is the editable source
   for that card; render at 1200×630 and export the screenshot as JPEG.
-- Homepages use WebSite, CollectionPage and ItemList structured data. Guides use
-  WebPage and BreadcrumbList. Markup describes visible content; it does not
+- Homepages use WebSite, CollectionPage and ItemList structured data.
+  Markup describes visible content; it does not
   promise rich results, AI recommendations or video eligibility.
-- The guide copy in `catalog/search-content.json` summarizes the owning
-  `STYLE.md` files. Add both languages when registering a style. Keep methods
-  generic, source-linked and honest about reusable package capabilities.
 - `catalog/strings.mjs` is a JSON object exported as an ES module, shared by the
   build and the interactive catalog. Keep the object valid JSON.
 - Displayed documentation dates come from the relevant Git content history,
@@ -261,8 +263,8 @@ after verification.
 
 After a successful deployment, verify that property and submit
 `https://visiontrail.github.io/codex-film-studio/sitemap.xml`. Use URL Inspection
-for the English/Chinese homepages and representative style guides. Check Page
-indexing and the Search results performance report after Google processes data.
+for the English/Chinese homepages and representative standalone style pages.
+Check Page indexing and the Search results performance report after Google processes data.
 Track impressions, clicks, queries and landing pages; do not infer ranking or
 AI citations from deployment success. No Analytics tracker is added.
 
