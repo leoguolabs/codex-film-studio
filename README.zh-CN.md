@@ -32,7 +32,7 @@ Codex Film Studio 是面向 OpenAI Codex 的开源视频风格与制作流程库
 
 <!-- capability-summary:start -->
 
-**18 种风格** · 1 种完整样片工程 · 17 种可执行制作包
+**18 种风格** · 18 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 

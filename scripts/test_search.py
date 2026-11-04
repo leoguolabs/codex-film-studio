@@ -114,6 +114,22 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(renderer_summary(catalog, 'zh'), '2 种风格均提供场景渲染器')
         self.assertEqual(renderer_summary(catalog, 'en'), 'All 2 styles include scene renderers')
 
+    def test_editable_demo_is_counted_as_an_executable_kit(self):
+        from update_style_index import production_kit_summary
+        from build_search import capability_overview
+
+        def entry(kind, renderer):
+            return {'template_kind': kind, 'name': 'Whiteboard', 'name_zh': '白板',
+                    'capabilities': {'project_creation': True, 'scene_renderer': renderer}}
+
+        catalog = {'styles': [entry('demo', True), entry('blank', True), entry('blank', False)]}
+        for lang, expected in [
+            ('zh', '2 个可执行制作包，其中 1 个附完整可编辑样片工程（白板）'),
+            ('en', '2 executable production kits, including 1 with a complete editable sample project (Whiteboard)'),
+        ]:
+            self.assertEqual(production_kit_summary(catalog, lang), expected)
+            self.assertIn(expected, Document(capability_overview(catalog, lang)).text)
+
     def test_shared_metadata_capabilities_and_case_evidence(self):
         strings=json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
         template=Document((ROOT/'index.html').read_text())

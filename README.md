@@ -32,7 +32,7 @@ Codex Film Studio is an open-source library of video styles and production workf
 
 <!-- capability-summary:start -->
 
-**18 styles** · 1 complete demo kit · 17 executable production kits
+**18 styles** · 18 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
