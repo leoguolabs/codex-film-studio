@@ -153,16 +153,24 @@ def capability_facts(style, strings):
     return '<dl class="capability-facts">' + ''.join(f'<div><dt>{escape(strings[k])}</dt><dd>{escape(strings[v])}</dd></div>' for k, v in rows) + '</dl>'
 
 
+def renderer_summary(catalog, lang):
+    total = len(catalog['styles'])
+    included = sum(s['capabilities']['scene_renderer'] for s in catalog['styles'])
+    if lang == 'zh':
+        return (f'{total} 种风格均提供场景渲染器' if included == total
+                else f'{total} 种风格，{included} 种提供场景渲染器')
+    return (f'All {total} styles include scene renderers' if included == total
+            else f'{total} styles, {included} with scene renderers')
+
+
 def capability_overview(catalog, lang, strings):
     counts = {key: sum(s['status'] == key for s in catalog['styles']) for key in catalog['statuses']}
-    renderers = sum(s['capabilities']['scene_renderer'] for s in catalog['styles'])
-    summary = ' · '.join(f'{counts[key]} {escape(strings["demoKit"] if key == "demo-ready" else loc(value, "name", lang))}' for key, value in catalog['statuses'].items())
+    title = renderer_summary(catalog, lang)
+    summary = ' · '.join(f'{counts[key]} {escape(strings["demoKit"] if key == "demo-ready" else loc(value, "name", lang))}' for key, value in catalog['statuses'].items() if counts[key])
     if lang == 'zh':
-        title = f"{len(catalog['styles'])} 种风格，{renderers} 种提供场景渲染器"
         note = '制作包状态描述可复用工具。新题材仍需创作场景；公开样片、本地原工程与完整重建验证分别记录。'
         link = '比较原工程获取与重建范围'
     else:
-        title = f"{len(catalog['styles'])} styles, {renderers} with scene renderers"
         note = 'Readiness describes reusable tools. New subjects still need authored scenes. Public films, local source bundles and full rebuild verification are separate.'
         link = 'Compare source access and rebuild scope'
     return f'<section class="capability-overview" aria-labelledby="capability-title"><h3 id="capability-title">{title}</h3><p>{summary}</p><p>{note} <a href="{REPO}/blob/main/styles/README.md#capabilities--能力与网页">{link} →</a></p></section>'
@@ -171,14 +179,14 @@ def capability_overview(catalog, lang, strings):
 def home_answers(lang, date, catalog, base):
     home = base + ('zh/' if lang == 'zh' else '')
     case = home + 'cases/whiteboard-rebuild/'
-    renderers = sum(s['capabilities']['scene_renderer'] for s in catalog['styles'])
+    coverage = renderer_summary(catalog, lang)
     if lang == 'zh':
         heading = '如何用 Codex Film Studio 制作视频？'
         intro = '从选风格、编写场景到检查交付，先确认所选制作包和样片的实际范围。'
         qa = [
             ('如何用 Codex 开始制作？', '在 Codex 中打开完整仓库，描述主题、观众、风格、语言和时长。Agent 按仓库流程创建外部项目，准备依赖并执行制作与审阅；交付范围包括 MP4、可编辑工程和实际检查说明。', home+'#create', '创作入口'),
             ('应该选择哪种风格？', '逐步解释可选白板讲解，材质叙事可选艺术拼贴或蜡笔绘本，空间关系可选卫星影像，数据变化可选动态折线图喜剧。结合场景需求、能力摘要和样片选择。', home+'#library', '浏览风格'),
-            ('哪些包带场景渲染器？', f'当前 {len(catalog["styles"])} 种风格中有 {renderers} 种标记为提供场景渲染器。已有渲染器仍需要为新选题编写画面、准备输入和检查结果；创作起步包与材质工具包的能力另行标注。', REPO+'/blob/main/styles/README.md#capabilities--能力与网页', '能力速查'),
+            ('哪些包带场景渲染器？', f'{coverage}。选定风格后，为新题材编排画面、准备素材，并检查导出结果。', REPO+'/blob/main/styles/README.md#capabilities--能力与网页', '能力速查'),
             ('样片能原样复现吗？', '需要原始场景、素材、已接受的音频和时间信息。白板样片提供公开输入与仓库代码；本地原工程包并非公开下载，观看 MP4 也不意味着已取得可编辑工程。', case, '白板样片案例'),
             ('需要什么依赖和输入？', '完整仓库包含根脚本、风格和共享方法，单独复制 Skill 目录不够。依赖按风格检查；白板示例用 Node、Python 与 FFmpeg。新主题需脚本、可用素材、录音或可访问的语音服务。', case+'#inputs', '依赖与公开输入'),
             ('如何理解验证范围？', 'clip 仅表示片段；full 表示记录所覆盖的整片重建。技术检查、画面审阅、播放与听审需分别报告。尚未重新验证不能视为成功，新片也需独立验收。', REPO+'/blob/main/methods/reproduction.md', '复现与验证方法'),
@@ -189,7 +197,7 @@ def home_answers(lang, date, catalog, base):
         qa = [
             ('How do I start with Codex?', 'Open the complete repository in Codex and describe the subject, audience, style, language and duration. The Agent follows the project workflow to create an external project, prepare dependencies, produce and review it. Delivery includes an MP4, editable project and actual review coverage.', home+'#create', 'Start a film'),
             ('Which style should I choose?', 'Use Whiteboard Explainer for step-by-step arguments, Art Collage or Crayon Picture Book for material-led stories, Satellite Briefing for spatial relationships, or Animated Line Chart Comedy for changing data. Compare the scene needs, capabilities and samples.', home+'#library', 'Explore styles'),
-            ('Which packages include scene renderers?', f'{renderers} of the current {len(catalog["styles"])} styles are marked as including scene renderers. New subjects still need authored scenes, inputs and review. Authoring starters and material toolkits have separately documented capabilities.', REPO+'/blob/main/styles/README.md#capabilities--能力与网页', 'Compare capabilities'),
+            ('Which packages include scene renderers?', f'{coverage}. Author the scenes for your subject, prepare the assets and review the rendered film.', REPO+'/blob/main/styles/README.md#capabilities--能力与网页', 'Compare capabilities'),
             ('Can I reproduce a sample exactly?', 'You need its composition, assets, accepted recordings and timing. Whiteboard has public inputs plus repository code. Local source bundles are not public downloads, and a playable MP4 is not an editable source package.', case, 'Whiteboard sample walkthrough'),
             ('What dependencies and inputs do I need?', 'Use the full checkout, including root scripts, styles and shared methods; copying the Skill directory alone is insufficient. Dependencies vary by style. Whiteboard uses Node, Python and FFmpeg. New subjects need a script, usable assets, recordings or access to a voice service.', case+'#inputs', 'Dependencies and public inputs'),
             ('What does the verification scope mean?', 'clip covers an excerpt; full covers the complete rebuild identified in its record. Technical checks, visual review, playback and listening are reported separately. Not revalidated is not a pass, and each new film needs its own acceptance.', REPO+'/blob/main/methods/reproduction.md', 'Reproduction and verification'),

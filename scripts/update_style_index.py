@@ -50,13 +50,21 @@ def render_summary(catalog, language):
     entries = catalog['styles']
     counts = {status: sum(e['status'] == status for e in entries)
               for status in catalog['statuses']}
-    if language == 'zh':
-        return (f"**{len(entries)} 种风格** · {counts['demo-ready']} 种完整样片工程 · "
-                f"{counts.get('renderer-ready', 0)} 种可执行制作包 · "
-                f"{counts['starter-ready']} 种创作起步包 · {counts['toolkit-ready']} 种材质工具包")
-    return (f"**{len(entries)} styles** · {counts['demo-ready']} complete demo kit · "
-            f"{counts.get('renderer-ready', 0)} executable production kits · "
-            f"{counts['starter-ready']} authoring starters · {counts['toolkit-ready']} material toolkit")
+    zh = language == 'zh'
+    labels = [
+        ('demo-ready', '种完整样片工程', 'complete demo kit'),
+        ('renderer-ready', '种可执行制作包', 'executable production kit'),
+        ('starter-ready', '种创作起步包', 'authoring starter'),
+        ('toolkit-ready', '种材质工具包', 'material toolkit'),
+    ]
+    parts = [f"**{len(entries)} {'种风格' if zh else 'styles'}**"]
+    for status, chinese, english in labels:
+        count = counts.get(status, 0)
+        if count:
+            label = chinese if zh else english + ('s' if count != 1 else '')
+            parts.append(f'{count} {label}')
+    return ' · '.join(parts)
+
 
 
 def render_gallery(catalog, language='en', prefix='', include_resource_links=True):
