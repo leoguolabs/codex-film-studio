@@ -1,19 +1,27 @@
 # Codex Film Studio plugin
 
-Install from the unpacked distribution's `marketplace` directory with Codex CLI.
+The public Git marketplace currently offers v0.1.0. This guide covers the
+v0.2.0 local preview. If you have the v0.2.0 source checkout, build the local
+distribution from its root:
 
 ```sh
-codex plugin marketplace add /absolute/path/to/distribution/marketplace
+python3 scripts/package_plugin.py --output /absolute/new/distribution
+```
+
+Install from the generated `marketplace` directory with Codex CLI.
+
+```sh
+codex plugin marketplace add /absolute/new/distribution/marketplace
 codex plugin add codex-film-studio@visiontrail
 ```
 
-Open a new local Codex chat in your film workspace and select Codex Film Studio from the plugin picker. Ask “Show me how to start with Codex Film Studio” for the available workflows, or give a brief such as “Make a short whiteboard film explaining how a pulley works. Include captions and give me the editable project.” Codex creates an independent project in your workspace and prepares its dependencies once before previewing.
+Open a new local Codex chat in your film workspace and select Codex Film Studio from the plugin picker. Ask it to recommend a style for your topic, create or adapt a style, or make a film from your brief. For example, “Make a short whiteboard film explaining how a pulley works. Include captions and give me the editable project.” Codex creates an independent project in your workspace and prepares its dependencies once before previewing.
 
 This version includes the renderers and production tools for all 18 built-in styles in the [style catalog](https://visiontrail.github.io/codex-film-studio/). New subjects require authored scenes. Exact sample replay depends on the published inputs or a supplied source bundle.
 
 ## My Styles
 
-Ask Codex to register your trusted local style kit and give it a name or alias. Then use that name in a film brief. The launcher keeps the registration in `${XDG_CONFIG_HOME:-~/.config}/codex-film-studio/styles`, or in the directory selected by `CODEX_FILM_STYLES_DIR`. Each kit and all projects stay in their existing local directories. The `personal-styles.md` guide beside the installed skill describes the kit format and how to create or adapt a style.
+Ask Codex to register your trusted local style kit and give it a name or alias. Then use that name in a film brief, for example, “Use my Studio Ink style to make a short explainer about levers.” The launcher keeps the registration in `${XDG_CONFIG_HOME:-~/.config}/codex-film-studio/styles`, or in the directory selected by `CODEX_FILM_STYLES_DIR`. Each kit and all projects stay in their existing local directories. The `personal-styles.md` guide beside the installed skill describes the kit format and how to create or adapt a style.
 
 ## Environment and data
 
@@ -23,9 +31,14 @@ Dependency downloads, optional voice synthesis, ASR model downloads and exact sa
 
 ## Distribution
 
-The version in the source manifest is the plugin version. Once distributed through Git, add the marketplace with `codex plugin marketplace add https://github.com/visiontrail/codex-film-studio.git --ref plugin-v0.2.0`. Keep published plugin refs immutable. For upgrades, add the target version's marketplace and install the plugin again, then open a new chat.
+The version in the source manifest is the plugin version. For Git distribution,
+publish each version at its matching `plugin-v<version>` ref and keep published
+refs immutable. To upgrade, add the target version's marketplace, install the
+plugin again and open a new chat.
 
-From the source checkout run `python3 scripts/package_plugin.py --output /absolute/new/directory`. This builds a standalone marketplace tree and a deterministic plugin ZIP. Install from the generated marketplace to test discovery and project creation outside the checkout. Dependency installation remains separate.
+The source packager builds a standalone marketplace tree and a deterministic
+plugin ZIP. Install from the generated marketplace to test discovery and project
+creation outside the checkout. Dependency installation remains separate.
 
 For a release, update the manifest, marketplace ref, user-facing install examples and release notes together. Build from a reviewed clean source revision, publish the contents of the generated marketplace directory at the matching Git ref and test installation from that ref. Upload the plugin ZIP only when public submission is authorized. Select the skills-only flow for the desktop executor. Verified developer identity, appropriate dashboard access and passing official metadata and skill scans are required. See the [packaging guide](https://developers.openai.com/plugins/build/plugins), [desktop-only requirements](https://developers.openai.com/plugins/deploy/desktop-only) and [submission process](https://developers.openai.com/plugins/deploy/submission).
 

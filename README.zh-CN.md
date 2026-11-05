@@ -30,14 +30,18 @@ Codex Film Studio 是面向 OpenAI Codex 的开源视频风格与制作流程库
 
 ## 安装 Codex 插件
 
-在任意目录运行以下两条命令，再打开一个本地 Codex 新对话。例如：“用字幕新闻风格做一支十秒的闰日短片，交付 MP4 和可编辑工程。”
+当前公开的 Git 插件市场提供 **v0.1.0**。在任意目录运行以下两条命令即可安装。
 
 ```sh
 codex plugin marketplace add https://github.com/visiontrail/codex-film-studio.git --ref plugin-v0.1.0
 codex plugin add codex-film-studio@visiontrail
 ```
 
-[安装、环境要求与发布说明](docs/plugin.md)
+**v0.2.0 可在本地试用。** 该版本包含 18 种内置渲染器，支持在「我的风格」中登记本地风格包，之后可以点名做片。试用时，从源码打包生成的 `marketplace` 目录安装。
+
+打开新的本地 Codex 对话，选中 **Codex Film Studio**，直接描述你想做的片子。例如「用字幕新闻风格做一支十秒的闰日短片，交付 MP4 和可编辑工程。」使用 v0.2.0 时，也可以让插件按题材推荐风格，或帮你创建和改编风格。
+
+[本地安装、「我的风格」与环境要求](docs/plugin.md)
 
 ## 风格手册
 
