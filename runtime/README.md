@@ -5,10 +5,11 @@ copies it into every renderer-ready blank project as `tools/runtime/`. The style
 `lib/scene.mjs` supplies its material renderer; `src/scene.mjs` is the extension
 point for new drawings and choreography. All paths resolve from the project.
 
-In the generated project:
+If the plugin created the project, run its `prepare PROJECT` first. For
+manual setup run `npm ci` and the selected style's renderer setup. Then, in
+the generated project:
 
 ```sh
-npm ci
 python3 tools/runtime/build.py --proof
 node scripts/render.mjs --frame 24 --proof --out review/proof.png
 python3 tools/runtime/build.py --check
@@ -69,8 +70,8 @@ npm run serve -- --port 8249
 Frame endpoints use the source FPS (at 24 fps, 72–120 is seconds 3–5).
 Preview keeps authored coordinates and downsamples only after drawing. Audio and
 captions are cut to that same interval and start at zero in the delivery. The
-preview defaults to eight seconds and 640 pixels wide. All commands run after
-`npm ci`, with Python 3.11+ and FFmpeg/FFprobe on PATH. No Python packages or paid
+preview defaults to eight seconds and 640 pixels wide. Run these commands after
+dependency setup, with Python 3.11+ and FFmpeg/FFprobe on PATH. No Python packages or paid
 services are needed by this runtime. Node 20+ is required; CI uses Node 24.
 `verify` rechecks the delivery hash and complete decode against its JSON receipt.
 The loopback preview server serves the project on the requested port.
@@ -88,6 +89,9 @@ Nested `group` layers retain a shared local pivot for authored limbs and props.
 poses on twos while the main frame clock stays continuous. Supply your own
 geometry and identity; the runtime supplies no story cast.
 
-Exploded Teardown additionally requires `npm run setup-renderer` after `npm ci` (Linux CI: `npx playwright install --no-shell --with-deps chromium`). See its README for the 3D model contract and documented limits. Its headless engine is isolated from interactive browser profiles.
+For manual setup of Exploded Teardown, run `npm run setup-renderer` after `npm ci`
+(Linux CI: `npx playwright install --no-shell --with-deps chromium`). See its
+README for the 3D model contract and documented limits. Its headless engine
+is isolated from interactive browser profiles.
 
 Output height is the nearest even integer, with exact half-way values rounded upward in both Python and JavaScript. Thus a 16:9 source at `--width 720` exports 720×406; receipts record the actual dimensions.

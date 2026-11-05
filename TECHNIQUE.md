@@ -12,8 +12,10 @@ For every style, start with the generated `README.md`, `STYLE.md` and available
 `WORKFLOW.md` / `REVIEW.md`. Shared methods live in `methods/` in this repository.
 Executable blank projects include `PRODUCTION.md`, pinned dependencies, fonts,
 material renderers, frame export, audio mixing, captions and delivery checks.
-Run `npm ci` and `npm run proof`, then fill `content/production.json` and author
-new drawings in `src/scene.mjs`. `npm run build` produces the encoded film.
+With the plugin, the launcher's `prepare PROJECT` handles dependency setup.
+When building directly without the launcher, run `npm ci` and any style-specific
+setup first. Run `npm run proof`, then fill `content/production.json` and
+author new drawings in `src/scene.mjs`. `npm run build` produces the encoded film.
 The proof is a material diagnostic, not a sample story. Package status is separate from existing local
 showcase films. Use `python3 scripts/serve_styles.py` from the library root to
 open the unified catalog and retained showcase pages.
@@ -34,8 +36,9 @@ silently updated when the library changes.
 ## Whiteboard sample implementation
 
 The commands and paths below apply to the whiteboard studio.
-Install dependencies with `npm ci`, create a Python virtual environment and
-install `requirements.txt`. FFmpeg must be on PATH.
+For manual setup without the plugin launcher, install dependencies with `npm ci`,
+create a Python virtual environment and install `requirements.txt`.
+FFmpeg must be on PATH.
 
 The whiteboard starter's main files are:
 

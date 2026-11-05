@@ -57,10 +57,20 @@ def build(out):
                   or (len(parts) >= 3 and parts[0] == "styles" and parts[1] in style_ids
                       and parts[2] not in {"showcase", "tests"})):
                 copy(ROOT / path, studio / path)
-        for required in [skill / "SKILL.md", skill / "studio.py", studio / "scripts/new_film.py",
-                         *(studio / s["guide"] for s in catalog["styles"]),
-                         *(studio / s["template"] for s in catalog["styles"])]:
-            if not required.exists():
+        required_files = [skill / name for name in
+                          ("SKILL.md", "studio.py", "personal_styles.py", "personal-styles.md")]
+        required_files.append(studio / "scripts/new_film.py")
+        for style in catalog["styles"]:
+            template = studio / style["template"]
+            if not template.is_dir():
+                raise ValueError(f"Missing tracked template: {template.relative_to(package)}")
+            required_files.append(studio / style["guide"])
+            if style.get("capabilities", {}).get("scene_renderer"):
+                required_files.extend(template / name for name in ("package-lock.json", "scripts/render.mjs"))
+                if style["template_kind"] == "blank":
+                    required_files.extend([template / "src/scene.mjs", studio / "runtime/build.py"])
+        for required in required_files:
+            if not required.is_file():
                 raise ValueError(f"Missing tracked input: {required.relative_to(package)}")
         copy(ROOT / "LICENSE", package / "LICENSE")
         media_license = (ROOT / "MEDIA-LICENSE.md").read_text().replace(
