@@ -48,7 +48,8 @@ def route(style, lang):
 class Head(HTMLParser):
     def __init__(self, source):
         super().__init__(); self.title = ''; self.description = ''; self.in_title = False
-        self.feed(source)
+        # SVG titles belong to the picture, not to the document metadata.
+        self.feed(re.split(r'</head\s*>', explicit_document(source), maxsplit=1, flags=re.I)[0])
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -100,7 +101,11 @@ def explicit_document(source):
 
 def metadata(source, title, description, url, image, lang='en', alternates=None, graph=None, noindex=False):
     # Metadata is emitted exactly once in the initial HTML response.
-    source = explicit_document(source)
+    document = explicit_document(source)
+    head_end = re.search(r'</head\s*>', document, re.I).start()
+    source, body = document[:head_end], document[head_end:]
+    # Restrict replacements to the document head: SVG titles in the body are
+    # accessible names and can also be targets of the page's language switch.
     source = re.sub(r'<title\b[^>]*>.*?</title>', '', source, flags=re.I | re.S)
     source = re.sub(r'<meta\b[^>]*(?:name|property)=["\'](?:description|robots|author|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>', '', source, flags=re.I)
     source = re.sub(r'<link\b[^>]*rel=["\'](?:canonical|alternate)["\'][^>]*>', '', source, flags=re.I)
@@ -122,7 +127,7 @@ def metadata(source, title, description, url, image, lang='en', alternates=None,
     if graph:
         payload = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
         tags.append(f'<script type="application/ld+json">{payload}</script>')
-    return re.sub(r'</head\s*>', lambda _: '\n' + '\n'.join(tags) + '\n</head>', source, count=1, flags=re.I)
+    return source + '\n' + '\n'.join(tags) + '\n' + body
 
 
 def schema(base, url, title, description, lang, date=None, items=None):
@@ -209,7 +214,7 @@ def static_cards(catalog, base, lang, strings):
         href = base + route(style, lang)
         preview = loc(style, 'preview', lang) or style.get('poster', '')
         kind = ('样片剧照' if lang == 'zh' else 'FILM FRAME') if style.get('preview_kind') == 'frame' else ('风格示意' if lang == 'zh' else 'STYLE STUDY')
-        cards.append(f'''<article class="style-card"><a class="card-open" href="{href}"><div class="card-art"><img src="{base + preview}" alt="{escape(name)} — {kind}" loading="lazy"><span class="card-index">{index:02}</span><span class="preview-kind">{kind}</span></div><div class="card-heading"><h3>{escape(name)}</h3><span aria-hidden="true">↗</span></div><p class="card-description">{escape(description)}</p></a><div class="card-meta"><span>{escape(loc(catalog["statuses"][style["status"]],"name",lang))}</span><span>{escape(strings["publicSample"] if style["capabilities"].get("published_film",style["capabilities"].get("published_demo")) else strings["noFilm"])}</span></div>{capability_facts(style, strings)}<div class="card-actions"><a class="card-page" href="{href}">{'风格与制作指南' if lang == 'zh' else 'Style & production guide'} →</a></div></article>''')
+        cards.append(f'''<article class="style-card"><a class="card-open" href="{href}"><div class="card-art"><img src="{base + preview}" alt="{escape(name)} — {kind}" loading="lazy"><span class="card-index">{index:02}</span><span class="preview-kind">{kind}</span></div><div class="card-heading"><h3>{escape(name)}</h3><span aria-hidden="true">↗</span></div><p class="card-description">{escape(description)}</p></a><div class="card-meta"><span>{escape(loc(catalog["statuses"][style["status"]],"name",lang))}</span><span>{escape(strings["publicSample"] if style["capabilities"].get("published_film",style["capabilities"].get("published_demo")) else strings["noFilm"])}</span></div><details class="card-capabilities"><summary>{escape(strings["capabilityDetails"])}</summary>{capability_facts(style, strings)}</details><div class="card-actions"><a class="card-page" href="{href}">{'风格与制作指南' if lang == 'zh' else 'Style & production guide'} →</a></div></article>''')
     return ''.join(cards)
 
 
@@ -276,7 +281,7 @@ def render_case(case, base, prefix, lang, date, revision):
         if section.get('code'): body += '<pre><code>' + escape(section['code']) + '</code></pre>'
         sections.append(f'<section id="{section["id"]}"><h2>{escape(section["heading"])}</h2>{body}</section>')
     manifest = json.loads((ROOT / case['media']['manifest']).read_text())['editions'][case['media']['edition']]
-    resources = [(base + 'styles/whiteboard/studio/index.html?edition=short', '观看三分钟样片' if zh else 'Watch the three-minute sample'),
+    resources = [(base + 'styles/whiteboard/studio/index.html?edition=short&lang=' + lang, '观看三分钟样片' if zh else 'Watch the three-minute sample'),
                  (manifest['video']['url'], '下载公开 MP4' if zh else 'Download the public MP4'),
                  (manifest['inputs']['url'], '下载原始输入（含 ASR 记录）' if zh else 'Download original inputs (including ASR record)'),
                  (home + 'styles/whiteboard/', '白板风格指南' if zh else 'Whiteboard style guide')]
@@ -284,7 +289,7 @@ def render_case(case, base, prefix, lang, date, revision):
     sources = ''.join(f'<li><a href="{escape(s["url"], quote=True)}">{escape(s[lang])} ↗</a></li>' for s in case['sources'])
     page = f'''<!doctype html><html lang="{'zh-CN' if zh else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101816"><link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
 <a class="skip-link" href="#case">{'跳转到正文' if zh else 'Skip to content'}</a><header class="guide-header section-wrap"><a class="footer-brand studio-brand-lockup" href="{home}"><img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" width="48" height="48" alt=""><span>CODEX FILM STUDIO</span></a><div class="studio-header-actions"><nav aria-label="Language"><a href="{alternatives['en']}" lang="en" hreflang="en" {'aria-current="page"' if not zh else ''}>EN</a><a href="{alternatives['zh-CN']}" lang="zh-CN" hreflang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav><a class="studio-x-link" href="{AUTHOR}">@LeoGuoLabs</a></div></header>
-<main id="case" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{'风格片库' if zh else 'Style library'}</a> / {'制作案例' if zh else 'Production walkthrough'}</nav><section class="guide-hero"><div><p class="eyebrow">WHITEBOARD / PUBLIC SAMPLE</p><h1>{escape(content['title'])}</h1><p class="guide-description">{escape(content['description'])}</p>{credit(lang,date,REPO+'/commits/main/catalog/case-studies.json')}</div><figure><img src="{base}docs/readme/previews/whiteboard.{'zh' if zh else 'en'}.jpg" alt="{'白板样片剧照' if zh else 'Whiteboard sample frame'}"><figcaption>{'已发布样片剧照' if zh else 'Published sample frame'}</figcaption></figure></section><article class="case-body"><section><h2>{'观看与获取' if zh else 'Watch and obtain the inputs'}</h2><ul>{links}</ul></section>{''.join(sections)}<section><h2>{'源码与证据' if zh else 'Source and evidence'}</h2><ul>{sources}</ul></section></article></main><footer class="footer section-wrap"><a href="{home}">← {'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>'''
+<main id="case" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{'风格片库' if zh else 'Style library'}</a> / {'制作案例' if zh else 'Production walkthrough'}</nav><section class="guide-hero"><div><p class="eyebrow">WHITEBOARD / PUBLIC SAMPLE</p><h1>{escape(content['title'])}</h1><p class="guide-description">{escape(content['description'])}</p>{credit(lang,date,REPO+'/commits/main/catalog/case-studies.json')}</div><figure><img src="{base}docs/readme/frames/whiteboard.jpg" alt="{'白板样片剧照' if zh else 'Whiteboard sample frame'}"><figcaption>{'已发布样片剧照' if zh else 'Published sample frame'}</figcaption></figure></section><article class="case-body"><section><h2>{'观看与获取' if zh else 'Watch and obtain the inputs'}</h2><ul>{links}</ul></section>{''.join(sections)}<section><h2>{'源码与证据' if zh else 'Source and evidence'}</h2><ul>{sources}</ul></section></article></main><footer class="footer section-wrap"><a href="{home}">← {'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>'''
     graph = schema(base,url,title,content['description'],lang,date)
     graph.append({'@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':1,'name':'风格片库' if zh else 'Style library','item':home},

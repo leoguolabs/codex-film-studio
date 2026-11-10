@@ -457,7 +457,9 @@
           "styles/microgame/STYLE.md",
           "styles/microgame/prompt.txt",
           "styles/whiteboard/studio/fonts/ArchitectsDaughter-Regular.ttf",
-          "styles/whiteboard/studio/fonts/OFL-ArchitectsDaughter.txt"
+          "styles/whiteboard/studio/fonts/OFL-ArchitectsDaughter.txt",
+          "styles/microgame/showcase/preview.en.svg",
+          "styles/microgame/showcase/preview.zh.svg"
         ]
       },
       "preview": "docs/readme/frames/microgame.jpg",
@@ -520,7 +522,9 @@
           "styles/art-deco/showcase/fonts/JosefinSans.ttf",
           "styles/art-deco/showcase/fonts/Limelight-Regular.ttf",
           "styles/art-deco/showcase/fonts/OFL-josefinsans.txt",
-          "styles/art-deco/showcase/fonts/OFL-limelight.txt"
+          "styles/art-deco/showcase/fonts/OFL-limelight.txt",
+          "styles/art-deco/showcase/preview.en.svg",
+          "styles/art-deco/showcase/preview.zh.svg"
         ]
       },
       "public_assets": "styles/art-deco/demo-assets.json",
@@ -704,7 +708,9 @@
           "styles/lidar-survey/showcase/fonts/BarlowCondensed-Light.ttf",
           "styles/lidar-survey/showcase/fonts/IBMPlexMono-Regular.ttf",
           "styles/lidar-survey/showcase/fonts/OFL-barlowcondensed.txt",
-          "styles/lidar-survey/showcase/fonts/OFL-ibmplexmono.txt"
+          "styles/lidar-survey/showcase/fonts/OFL-ibmplexmono.txt",
+          "styles/lidar-survey/showcase/preview.en.svg",
+          "styles/lidar-survey/showcase/preview.zh.svg"
         ]
       },
       "public_assets": "styles/lidar-survey/demo-assets.json",
@@ -874,7 +880,8 @@
           "styles/halftone-dossier/showcase/showcase.mjs",
           "styles/halftone-dossier/STYLE.md",
           "styles/halftone-dossier/prompt.txt",
-          "styles/halftone-dossier/PROVENANCE.md"
+          "styles/halftone-dossier/PROVENANCE.md",
+          "styles/halftone-dossier/showcase/preview.jpg"
         ]
       },
       "public_assets": "styles/halftone-dossier/demo-assets.json"

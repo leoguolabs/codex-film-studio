@@ -70,7 +70,18 @@ export default {
     "rebuildClip": "Excerpt only",
     "rebuildFull": "Full film (recorded scope)",
     "rebuildUnvalidated": "Not revalidated",
-    "rebuildUnknown": "Not documented"
+    "rebuildUnknown": "Not documented",
+    "clearFilters": "Clear search & filters",
+    "searchAll": "Search all styles",
+    "noMatchesTitle": "No matching styles here",
+    "noMatchesHelp": "Try a broader category or a different search.",
+    "matchesElsewhere": "Matching styles are available in other categories.",
+    "viewDetails": "View details",
+    "capabilityDetails": "Tools & source access",
+    "retryCollection": "Try again",
+    "loadFailedTitle": "The style library could not load",
+    "openGuide": "Open the style guide",
+    "languageFailed": "This language could not be loaded. Your current selection is unchanged."
   },
   "zh": {
     "skip": "跳转到风格片库",
@@ -142,6 +153,17 @@ export default {
     "rebuildClip": "仅片段",
     "rebuildFull": "整片（以记录范围为准）",
     "rebuildUnvalidated": "尚未重新验证",
-    "rebuildUnknown": "尚无记录"
+    "rebuildUnknown": "尚无记录",
+    "clearFilters": "清除搜索与筛选",
+    "searchAll": "在全部风格中搜索",
+    "noMatchesTitle": "这里没有匹配的风格",
+    "noMatchesHelp": "试试其他关键词，或扩大分类范围。",
+    "matchesElsewhere": "其他分类中有匹配的风格。",
+    "viewDetails": "查看详情",
+    "capabilityDetails": "工具与原工程",
+    "retryCollection": "重新加载",
+    "loadFailedTitle": "风格片库暂时无法加载",
+    "openGuide": "打开风格说明",
+    "languageFailed": "暂时无法切换语言，已保留当前选择。"
   }
 };

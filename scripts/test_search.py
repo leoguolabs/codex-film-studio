@@ -8,7 +8,7 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_search import ROOT, build_search, site_base, metadata, renderer_summary
+from build_search import ROOT, build_search, site_base, metadata, renderer_summary, Head
 
 
 class Document(HTMLParser):
@@ -173,6 +173,8 @@ class SearchTests(unittest.TestCase):
                     self.assertEqual(doc.attrs('meta',**attrs)[0]['content'],strings[lang]['pageDescription'])
                 self.assertIn(strings[lang]['productDefinition'],' '.join(doc.text))
                 self.assertEqual(len(doc.attrs('dl',**{'class':'capability-facts'})),len(catalog['styles']))
+                self.assertEqual(len(doc.attrs('details',**{'class':'card-capabilities'})),len(catalog['styles']))
+                self.assertEqual(doc.text.count(strings[lang]['capabilityDetails']),len(catalog['styles']))
                 self.assertEqual(len(doc.attrs('section',**{'class':'capability-overview'})),1)
                 self.assertIn(renderer_summary(catalog, lang), doc.text)
                 for style in catalog['styles']:
@@ -183,6 +185,8 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(strings[lang]['sourceLocal'],' '.join(guide.text))
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
+                self.assertIn(base+'styles/whiteboard/studio/index.html?edition=short&lang='+lang,
+                              [a['href'] for a in case.attrs('a')])
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')
                 self.assertEqual(case.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/cases/whiteboard-rebuild/')
                 manifest=json.loads((ROOT/'styles/whiteboard/demo-assets.json').read_text())['editions']['short']
@@ -209,6 +213,23 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(len(after.attrs('meta',name='description')),1)
                 self.assertLess(result.index('rel="canonical"'),result.index('</head>'))
                 self.assertLess(result.index('</head>'),result.index('<body>'))
+
+    def test_metadata_preserves_svg_accessible_names_and_player_body(self):
+        # The real page localizes #chart-title during initialization. Removing
+        # that SVG title aborted both initial rendering and language switching.
+        source = (ROOT / 'styles/line-chart-comedy/showcase/index.html').read_text()
+        original_title = Head(source).title
+        self.assertEqual(original_title, 'Animated Line Chart Comedy — Codex Film Studio')
+        result = metadata(source, 'Search title', 'Description',
+                          'https://films.example/chart/', 'https://films.example/image.jpg')
+        self.assertEqual(Head(result).title, 'Search title')
+        self.assertEqual(result[result.index('<body'):], source[source.index('<body'):])
+        doc = Document(result)
+        self.assertEqual(doc.attrs('title', id='chart-title'), [{'id': 'chart-title'}])
+        self.assertEqual(doc.attrs('svg', id='study-chart')[0]['aria-labelledby'],
+                         'chart-title chart-description')
+        ids = [attrs['id'] for _, attrs in doc.tags if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_origin_rejects_ambiguous_canonical_configuration(self):
         for origin in ['example.com','https://films.example/other','https://films.example?x=y','ftp://films.example']:
