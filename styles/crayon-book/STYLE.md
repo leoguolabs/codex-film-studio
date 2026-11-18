@@ -6,6 +6,29 @@ picture-book films. Start a production in an external directory and fill in
 narration, edit, media or acceptance record. It includes an executable material renderer and a shared production runtime. Its tools do not
 establish that an arbitrary render matches a reference.
 
+## Direct a page before drawing the film
+
+Choose a moment when a material change answers a story question. Draw the
+actor's gaze, the thing they touch and the consequence together on one sheet.
+Try a close view of the contact, a wide view for the discovery and a held
+reaction. Let the new action determine the framing and where the sound falls.
+
+For a white-wax discovery, place the hidden marks on the dry page from the
+beginning. Hold the composition long enough to see the advancing wet edge
+cross those marks. Save a dry frame, a partly wet frame and the settled
+page from the same camera position. On the dry sheet the reserved drawing
+should be invisible. On the wet sheet its edges should follow the wax marks
+and show paper between lighter passes. Inspect the actor's face at playback
+size as well as the closest camera crop.
+
+Author new picture-book shots with `shot.page` in the generated project's
+`content/production.json`, or construct that same object per frame in
+`src/scene.mjs` for acting and camera moves. The [page drawing contract](TOOLS.md#drawing-on-a-sheet)
+covers directional pigment, independent drawing times, white wax, brush passes
+and page-relative cameras. The material proof animates these operations on
+abstract test marks. Author and inspect a short sequence with the actual cast
+before extending it to a full film.
+
 ## Visual grammar
 
 - Warm ivory paper with multiscale fibre relief. Treat paper as a surface under
@@ -364,11 +387,34 @@ closer to a small action, or settle with the pose. Keep educational choice
 spreads wide enough to read. Evaluate the whole move, not only its midpoint,
 for clipped titles, lost contact points and limbs outside the frame.
 
-Default to planted actor roots and readable held poses. Avoid generic walking,
-bobbing and whole-body sway. Use small blinks, mouth shapes and necessary hand
-or prop actions, with shared contact coordinates. Begin restrained camera moves
-after the drawing settles. A full-body move is an explicit exception requiring
-continuous foot, hand, prop and sound review.
+### Acting across poses
+
+Draw the character in at least the poses the action needs. In a reach, place
+the supporting foot or knee first, then sketch the preparation, the bearing
+hand at contact, the release and the recovery. Check the silhouette at player
+size. A hand against the face reads differently from a hand raised clear of
+it. Change the staging if the intended gesture disappears at thumbnail size.
+
+Give each performer a reason and a time to move. The eyes can find the target
+before the head turns. A shoulder and chest bring the hand within reach, and
+the elbow can continue settling after the fingers release. For walking,
+climbing or kneeling, change the load-bearing contact when the weight transfers.
+During a reaction the feet may stay in place while the hip, rib cage and neck
+take different arcs. Two characters observing the same event can notice it on
+different frames. A continuous idle cycle spends these distinctions too early.
+
+Use `performance(tracks)` from `lib/performance.mjs` to sample individually
+timed channels. Repeated values create a hold. Passing poses carry velocity
+through and a reversal slows into the new direction. Author pivot positions,
+silhouettes and timing for each character. Use `reachArm` for a bearing
+hand. Derive the contact target from the prop drawing and include the
+wrist-to-fingertip offset. Check `reachable` on the contact frames. If the
+arm is too short, restage the body or bring the prop closer.
+
+Render the action before spending time on lettering or paper. Watch it at
+normal speed and step through the pickup and release. Check that the eye leads
+where intended, the load-bearing foot stays put and the two hands do different
+jobs. A quiet final hold gives the viewer time to register the reaction.
 
 `composite(wax, paper, canvas, scale, centerX, centerY)` samples the paper in
 the same camera space as the drawing. Centers use output-pixel coordinates;
@@ -391,7 +437,8 @@ musical context as stems and as the encoded mix; numerical seam checks alone
 cannot establish perceived continuity.
 
 The shared [drawn-story continuity method](../../methods/drawn-story-continuity.md)
-details these sound, reveal and performance rules. They apply to new productions
+includes sound continuity and a planted-character treatment for quiet shots.
+Choose the acting range for each shot using the pose guidance above. They apply to new productions
 even when the material toolkit requires additional renderer implementation.
 
 Keep separate narration, score, ambience and event-sound stems. Place footsteps,
@@ -439,6 +486,9 @@ wait for another encoder instead of stopping it.
 
 Visual grammar was studied from the `crayon-book` example in
 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar), attributed to LemoLab
-under CC BY 4.0. The material code here is independently authored. A future
+for the [reference film](https://lemomo-ai.github.io/lemo-opuscar/styles/crayon-book/).
+The upstream [licence](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE)
+covers film and stills under CC BY 4.0, guides under CC BY-NC 4.0 and demo code
+under MIT. The material code here is independently authored. A future
 production must verify and retain the license of the particular reference
 and assets it actually uses.
