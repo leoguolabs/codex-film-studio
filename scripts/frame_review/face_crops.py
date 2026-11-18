@@ -6,8 +6,7 @@ import math
 from pathlib import Path
 import tempfile
 
-import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 try:
     from .ffmpeg_gate import run
@@ -41,12 +40,16 @@ def paired(head, frame, matrix, size):
     restore=(a*w/ow,c*h/oh,e,b*w/ow,d*h/oh,f)
     observed=frame.transform((ow,oh),Image.Transform.AFFINE,restore,Image.Resampling.BICUBIC)
     within=Image.new('L',frame.size,255).transform((ow,oh),Image.Transform.AFFINE,restore,Image.Resampling.NEAREST)
-    truth=np.asarray(head.convert('RGB'),dtype=np.float32)
-    actual=np.asarray(observed,dtype=np.float32)
-    valid=(np.asarray(head.getchannel('A'))>240)&(np.asarray(within)>0)
-    if valid.sum()<50:raise ValueError('Too little visible artwork for a face comparison')
-    ref=truth[valid].flatten();got=actual[valid].flatten()
-    correlation=float(np.corrcoef(ref,got)[0,1]) if min(ref.std(),got.std())>0 else 0.0
+    valid=ImageChops.multiply(head.getchannel('A').point(lambda a:255 if a>240 else 0),within)
+    expected=head.convert('RGB')
+    ref=ImageStat.Stat(expected,valid);got=ImageStat.Stat(observed,valid)
+    if ref.count[0]<50:raise ValueError('Too little visible artwork for a face comparison')
+    n=sum(ref.count);x,y=sum(ref.sum),sum(got.sum);xx,yy=sum(ref.sum2),sum(got.sum2)
+    # The squared RGB difference gives the cross product without a numeric-array dependency.
+    difference=sum(ImageStat.Stat(ImageChops.difference(expected,observed),valid).sum2)
+    cross=(xx+yy-difference)/2-x*y/n
+    variance=max(0,xx-x*x/n)*max(0,yy-y*y/n)
+    correlation=cross/math.sqrt(variance) if variance else 0.0
     return head,observed,correlation
 
 

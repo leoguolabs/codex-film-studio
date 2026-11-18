@@ -130,3 +130,12 @@ before and after contact, including any hand or prop that crosses a cheek.
 For ordinary image layers, specifying one dimension preserves the asset's aspect
 ratio. Two explicit dimensions select a rectangular placement. A face layer
 always derives its height from the master.
+
+For a registered production, a full-resolution build can also check the
+**encoded movie** before delivery. Add `"face_review": {"samples":
+"content/face-samples.json", "min_correlation": 0.85}` with a threshold calibrated
+on the production. Supply samples for every registered model using the format
+in the frame-review guide. Install Pillow in the build's Python environment.
+Crayon Picture Book requires these samples for full delivery when a cast uses registered faces.
+A failed comparison stops delivery. A passing build puts the paired image
+sheet beside the movie and records the individual scores in the build report.

@@ -96,3 +96,8 @@ neck. Draw the hand above the head only when the action calls for that occlusion
 Run `node scripts/check_face_model.mjs` in a fresh project. Its asymmetric
 calibration shapes test registration, expression bounds and camera transforms.
 Use the actual cast for the shot and motion review.
+
+For a registered cast, the normal full build requires `face_review` samples
+and a calibrated threshold, then checks the encoded movie before delivery. Use head placements after
+the final camera transform. Keep intentional hand overlap in the sample labels
+and inspect the paired drawing before adjusting a threshold.
