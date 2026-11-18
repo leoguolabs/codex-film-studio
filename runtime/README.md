@@ -136,6 +136,5 @@ For a registered production, a full-resolution build can also check the
 "content/face-samples.json", "min_correlation": 0.85}` with a threshold calibrated
 on the production. Supply samples for every registered model using the format
 in the frame-review guide. Install Pillow in the build's Python environment.
-Crayon Picture Book requires these samples for full delivery when a cast uses registered faces.
 A failed comparison stops delivery. A passing build puts the paired image
 sheet beside the movie and records the individual scores in the build report.
