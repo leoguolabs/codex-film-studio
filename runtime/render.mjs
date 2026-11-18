@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createCanvas, loadImage, GlobalFonts} from '@napi-rs/canvas';
+import {prepareFaceModels,checkFaceLayers} from './face-model.mjs';
 import {outputDimensions} from './dimensions.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -65,6 +66,8 @@ export async function main() {
     else if(!a.type||a.type==='image') assets.set(a.file,await loadImage(file));
     else throw Error(`Unsupported asset type: ${a.type}`);
   }
+  const faceModels = prepareFaceModels(plan.face_models, assets);
+  for (const shot of plan.shots) checkFaceLayers(shot.layers,faceModels);
   const {drawFrame,dispose,checkEnvironment,validateScene} = await import(pathToFileURL(path.join(ROOT,'src/scene.mjs')));
   if (typeof drawFrame !== 'function') throw Error('src/scene.mjs must export drawFrame');
   await validateScene?.(plan,assets);
@@ -92,7 +95,7 @@ export async function main() {
     try {
     ctx.fillStyle=profile.background;ctx.fillRect(0,0,plan.width,plan.height);
     await drawFrame(ctx,{frame,localFrame:frame-shot.start,progress:(frame-shot.start)/Math.max(1,shot.end-shot.start-1),
-      seconds:frame/plan.fps,shot,plan,profile,assets,canvas,createCanvas});
+      seconds:frame/plan.fps,shot,plan,profile,assets,faceModels,canvas,createCanvas});
     ctx.resetTransform();
     const caption=(plan.captions||[]).find(c=>frame>=c.start&&frame<c.end);
     if (caption) drawCaption(ctx,caption.text,plan,profile);

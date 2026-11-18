@@ -31,6 +31,15 @@ the common methods supplement them. Production facts and acceptance records do
 not enter these shared copies. Existing projects are preserved and are not
 silently updated when the library changes.
 
+When an illustrated cast recurs, keep its master drawings, registered expression
+cels and environmental artwork in the production. A painted room can supply the
+light and paper texture while animated hands, feet and props share contact
+coordinates. Draw the head as a rigid unit on its neck pivot, including mirrored
+views. Compare actual encoded face crops at rest, in the strongest action and
+where a hand crosses the face. The shared runtime documents the face layer in
+`PRODUCTION.md`; `tools/frame_review/face_crops.py` can pair those crops with
+their masters using the final camera placement.
+
 ## Whiteboard sample implementation
 
 The commands and paths below apply to the whiteboard studio.

@@ -91,3 +91,42 @@ geometry and identity; the runtime supplies no story cast.
 Exploded Teardown additionally requires `npm run setup-renderer` after `npm ci` (Linux CI: `npx playwright install --no-shell --with-deps chromium`). See its README for the 3D model contract and documented limits. Its headless engine is isolated from interactive browser profiles.
 
 Output height is the nearest even integer, with exact half-way values rounded upward in both Python and JavaScript. Thus a 16:9 source at `--width 720` exports 720×406; receipts record the actual dimensions.
+
+### Recurring illustrated faces
+
+Register a project-owned head drawing in the hashed image assets. A face model
+stores a source crop and a neck pivot measured from its upper left. Author the
+neutral face at the angle the camera will see. A different view can have its own
+model. Registered expression cels use the same source canvas. Their windows are
+rectangles in cropped-head pixels; only those regions are composited. For example:
+
+```json
+{
+  "face_models": [{
+    "id": "reader",
+    "file": "art/heads.png",
+    "crop": [0, 0, 160, 180],
+    "pivot": [78, 162],
+    "expressions": {
+      "sleep": {"file": "art/closed.png", "windows": [[40,62,28,19],[84,61,25,19]]}
+    }
+  }]
+}
+```
+
+A shot layer such as `{"type":"face","model":"reader","x":230,"y":380,"width":82,"expression":"sleep"}`
+places the pivot at the neck. The source aspect ratio fixes the height. Custom
+choreography can call `drawFaceModel(ctx,state.faceModels.get(id),pose)` from
+`tools/runtime/face-model.mjs` with the same placement. Apply body squash to the
+body separately. A mirror, uniform camera zoom and rigid head tilt are supported.
+The project check resolves the artwork, bounds, expression names and pivots.
+A rendered frame also checks the inherited camera and body transform for shear.
+
+Inspect the master front or three-quarter view, both mirrored eyelines, the deepest
+bend, the highest reach and the sleeping pose at final size. Compare the eyes,
+muzzle, chin and neck join with the master. Check the encoded frames immediately
+before and after contact, including any hand or prop that crosses a cheek.
+
+For ordinary image layers, specifying one dimension preserves the asset's aspect
+ratio. Two explicit dimensions select a rectangular placement. A face layer
+always derives its height from the master.

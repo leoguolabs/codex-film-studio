@@ -88,7 +88,7 @@ follow the bundle's recorded dependency and render commands. Never replace a
 missing original composition with a generic material proof and claim equivalence.
 For new narration use imported recordings, the configured Chatterbox service, or the optional online Edge workflow in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
 
-Check representative stills and a motion preview before the complete build.
+Check representative stills and a motion preview before the complete build. For recurring illustrated faces, compare actual shot crops with a cast master in both facing directions, on a strong action and during an expression change. Inspect the eye line, muzzle, chin, neck and hand occlusion. Renderer-ready projects include a registered face layer and a rigid-transform check in the shared runtime.
 Inspect the final MP4, repair observed failures and deliver the file with its
 editable source. Report actual verification scope. A local film request does
 not authorize publishing it or creating an external account.

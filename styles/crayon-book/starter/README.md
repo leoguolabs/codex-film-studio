@@ -14,7 +14,7 @@ is not an accepted film or a claim of reference equivalence.
 Start an authored shot with `page: {width: 1280, marks: []}` and `layers: []`.
 Add the drawing, hidden wax and timed watercolour under `page`.
 Stage the cast with [independently timed poses and contact points](TOOLS.md#timing-an-actor). See
-[Drawing on a sheet](TOOLS.md#drawing-on-a-sheet) for the mark fields. For
+[Drawing on a sheet](TOOLS.md#drawing-on-a-sheet) for the mark fields. For a recurring face, register a master and neck pivot using [the face model](TOOLS.md#keeping-a-head-on-model). Render its strongest acting poses before extending the shot. For
 moving characters, build the same marks from the current frame in `src/scene.mjs`.
 `npm run proof` shows dry marks, the wet brush front and the settled reserve.
 

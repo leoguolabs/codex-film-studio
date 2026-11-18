@@ -85,3 +85,14 @@ The `reachable` flag reports whether the arm can actually touch the target.
 
 Run `node scripts/check_performance.mjs` for curve and contact geometry.
 Inspect silhouette, timing, balance and hand shape in an authored action clip.
+
+## Keeping a head on model
+
+Use the shared registered face model in `tools/runtime/face-model.mjs` for
+recurring illustrated heads. The generated project's `PRODUCTION.md` gives the
+asset and pose contract. Use a whole head for each authored view and registered
+local cels for eyelids or mouth changes. Put the pivot where the skull joins the
+neck. Draw the hand above the head only when the action calls for that occlusion.
+Run `node scripts/check_face_model.mjs` in a fresh project. Its asymmetric
+calibration shapes test registration, expression bounds and camera transforms.
+Use the actual cast for the shot and motion review.

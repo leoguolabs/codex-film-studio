@@ -80,3 +80,17 @@ does not create a listening review that never took place.
 ## Color conversion
 
 RGB evidence uses explicit declared SDR YUV matrix and range conversion, with full-range RGB output. This avoids PyAV/swscale default conversions that can apply BT.601 coefficients to BT.709-tagged frames. Unsupported or unspecified matrix/range metadata stops the audit; resolve it from source evidence before continuing. HDR tone mapping and ICC color management are outside this helper. Recreate visual evidence and review it again when the conversion policy changes; older color judgments cannot inherit through pixel comparisons made with a different policy.
+
+### Compare recurring faces with the encoded film
+
+`face_crops.py FILM.mp4 SAMPLES.json --project PROJECT --out faces.jpg`
+pairs each cast master with a crop decoded from the final video. Each sample
+contains a zero-based `frame`, `model`, `expression`, optional `label` and
+a six-number Canvas `matrix` taking cropped-master pixels to final video
+pixels. `drawFaceModel` returns this matrix when drawing directly to the
+delivery canvas. For offscreen pages, also apply the final crop and camera.
+Include both orientations, strong poses and contact or occlusion. The output
+JSON records colour correlation over visible opaque artwork. Select
+`--min-correlation` from the production's clean and deliberately distorted
+fixtures when a numeric regression threshold is warranted. Read the paired
+images for facial construction, acting and intruding hands or props.

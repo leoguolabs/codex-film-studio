@@ -7,6 +7,13 @@ import {leafStrips} from './book-motion.mjs';
 import {rasterizeLeaf} from './leaf-raster.mjs';
 let wax,paper,surface,paintSheet;
 const textures=new Map();
+const isOverlay = layer=>['text','image','face'].includes(layer.type);
+function selectLayers(list, accept) {
+  return list.flatMap(layer => {
+    if (layer.type==='group') {const children=selectLayers(layer.layers??[],accept);return children.length?[{...layer,layers:children}]:[];}
+    return accept(layer)?[layer]:[];
+  });
+}
 export async function drawStyle(c,s){
   if(s.shot.page || s.shot.proof){
     const page=s.shot.proof?pageStudy():s.shot.page;
@@ -39,14 +46,14 @@ export async function drawStyle(c,s){
   wax.begin(s.frame);
   const shot=s.shot;
   // Wax uses a 1280×720 drawing space internally; its final surface is 1920×1080.
-  await layers(c,{...s,shot:{...shot,layers:shot.layers.filter(l=>l.type!=='page-turn')}},(ctx,l)=>{
+  await layers(c,{...s,shot:{...shot,layers:selectLayers(shot.layers,l=>l.type!=='page-turn'&&!isOverlay(l))}},(ctx,l)=>{
     const m=ctx.getTransform(),points=l.points.map(([x,y])=>[(m.a*x+m.c*y+m.e)*1280/s.plan.width,(m.b*x+m.d*y+m.f)*720/s.plan.height]);
     wax.reveal(l.id||JSON.stringify(l.points),l.reveal===false?1:s.progress,()=>wax.shape(points,l.fill,l.seed||1,true));
   });
   composite(wax,paper,surface);
   c.drawImage(surface,0,0,s.plan.width,s.plan.height);
   // Text/images are composited above the wax surface, never lost beneath it.
-  await layers(c,{...s,shot:{...shot,layers:shot.layers.filter(l=>['text','image'].includes(l.type))}},()=>{});
+  await layers(c,{...s,shot:{...shot,layers:selectLayers(shot.layers,isOverlay)}},()=>{});
   for(const l of shot.layers.filter(l=>l.type==='page-turn')) drawLeaf(c,s,l);
 }
 function drawLeaf(c,s,l){
