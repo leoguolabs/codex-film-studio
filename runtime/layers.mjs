@@ -1,3 +1,4 @@
+import {drawFaceModel} from './face-model.mjs';
 // Layout and transforms shared by material-specific scene interpreters.
 export const clamp = x => Math.max(0,Math.min(1,x));
 export const ease = x => {x=clamp(x);return x*x*(3-2*x);};
@@ -22,9 +23,15 @@ export async function layers(c,state,shape) {
         c.font=`${layer.size||48}px "${layer.font||state.profile.font}"`;c.textAlign=layer.align||'left';c.fillStyle=layer.fill||state.profile.ink;
         if(layer.maxWidth && c.measureText(layer.text).width>layer.maxWidth)throw Error('Text overflows its measured width');
         c.fillText(layer.text,0,0);
+      } else if(layer.type==='face') {
+        // Position and rotation were already applied with the rest of the layer motion.
+        drawFaceModel(c,state.faceModels?.get(layer.model),{...layer,x:0,y:0,rotation:0});
       } else if(layer.type==='image') {
         const image=state.assets.get(layer.file);if(!image)throw Error(`Undeclared image: ${layer.file}`);
-        c.drawImage(image,0,0,layer.width||image.width,layer.height||image.height);
+        const w=layer.width??(layer.height==null?image.width:layer.height*image.width/image.height);
+        const h=layer.height??w*image.height/image.width;
+        if (![w,h].every(n=>Number.isFinite(n)&&n>0)) throw Error('Image dimensions must be positive');
+        c.drawImage(image,0,0,w,h);
       } else await shape(c,layer,state);
     } finally {c.restore();}
   }

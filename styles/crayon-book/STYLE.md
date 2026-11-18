@@ -421,6 +421,17 @@ the same camera space as the drawing. Centers use output-pixel coordinates;
 omitted centers default to the canvas center. Convert scene coordinates by
 the rendering scale and keep the sampled viewport within the paper bounds.
 
+For a recurring face, establish a neutral head drawing for each required view,
+with one skull, paired eyes, a muzzle or nose, and a chin that joins the neck.
+Use the [registered face model](TOOLS.md#keeping-a-head-on-model) to attach
+that drawing to a moving body. Make contact sheets from real in-shot frames:
+both facing directions, closed eyes, a bent torso and the strongest head tilt.
+Inspect the brow, eyes, muzzle, jaw and intervening hand at playback size.
+Correct the model or the occluding limb and render the affected shots again.
+Painted or generated sets and character cels can be combined with programmed
+feet, hands, props and cameras. Keep the editable artwork, its provenance and
+the shot timeline in the individual production.
+
 ## Music and sound
 
 Define musical sections by narrative purpose, with explicit tempo, meter,
