@@ -11,6 +11,13 @@ For original-sample replay, see `methods/reproduction.md`. A material proof
 is not an accepted film or a claim of reference equivalence.
 
 
+Start an authored shot with `page: {width: 1280, marks: []}` and `layers: []`.
+Add the drawing, hidden wax and timed watercolour under `page`.
+Stage the cast with [independently timed poses and contact points](TOOLS.md#timing-an-actor). See
+[Drawing on a sheet](TOOLS.md#drawing-on-a-sheet) for the mark fields. For
+moving characters, build the same marks from the current frame in `src/scene.mjs`.
+`npm run proof` shows dry marks, the wet brush front and the settled reserve.
+
 This project contains material tools and an empty `input-contract.json`.
 Read `STYLE.md`, `WORKFLOW.md` and `REVIEW.md`, then supply your own subject,
 characters, shots, narration and music. Extend the supplied scene renderer as needed. No film has been generated.

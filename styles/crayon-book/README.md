@@ -11,7 +11,7 @@ need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
 
-**Package status: renderer-ready / 可执行制作包.** Wax pigment, paper relief, drawing reveals and physical picture-book motion.
+**Package status: renderer-ready / 可执行制作包.** Directional crayon strokes, hidden white wax revealed by a watercolour brush, and physical picture-book motion. 新项目可直接编排描线、涂色、白蜡留白和水彩显影。
 
 This package provides reusable rules, blank inputs and generic tools. Author the
 new subject's characters, scenes, narration, renderer and sound in its own project.
