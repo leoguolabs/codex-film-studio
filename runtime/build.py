@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import importlib.util
+import math
 import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,6 +54,29 @@ def validate(plan):
                 or cue['start'] < last or cue['end'] <= cue['start'] or cue['end'] > cursor):
             raise ValueError('Invalid caption interval')
         last = cue['end']
+
+
+def face_review_settings(plan):
+    review = plan.get('face_review')
+    if review is None:
+        return None
+    if not isinstance(review, dict) or not isinstance(review.get('samples'), str):
+        raise ValueError('Face review needs a samples file and minimum correlation')
+    relative = Path(review['samples'])
+    samples = (ROOT / relative).resolve()
+    if relative.is_absolute() or ROOT not in samples.parents or not samples.is_file():
+        raise ValueError('Face review needs project-local encoded-frame sample registrations')
+    threshold = review.get('min_correlation')
+    if type(threshold) not in (int, float) or not math.isfinite(threshold) or not -1 <= threshold <= 1:
+        raise ValueError('Face review needs a calibrated minimum correlation from -1 to 1')
+    records = json.loads(samples.read_text())
+    required = {m['id'] for m in plan.get('face_models', [])}
+    if not required or not isinstance(records, list) or {s['model'] for s in records} != required:
+        raise ValueError('Face review samples must cover the registered cast')
+    for s in records:
+        if type(s['frame']) is not int or not 0 <= s['frame'] < plan['duration_frames']:
+            raise ValueError('Face review sample is outside the film')
+    return samples, threshold
 
 
 def audio_inputs(plan):
@@ -140,6 +164,7 @@ def main():
                     duration_frames=48, silent=True, audio=[], captions=[],
                     shots=[dict(id='material-proof', start=0, end=48)])
     validate(plan)
+    review_settings = face_review_settings(plan)
     audio = audio_inputs(plan)
     start = args.start
     end = args.end if args.end is not None else min(plan['duration_frames'], start+8*plan['fps']) if args.preview else plan['duration_frames']
@@ -147,12 +172,19 @@ def main():
         raise ValueError('Require 0 <= start < end <= duration_frames')
     width = args.width if args.width is not None else (640 if args.preview else plan['width'])
     width, height = output_dimensions(plan['width'], plan['height'], width)
+    full_size = start == 0 and end == plan['duration_frames'] and width == plan['width']
+    if (full_size and not args.check and profile.get('require_registered_face_review')
+            and plan.get('face_models') and review_settings is None):
+        raise ValueError('Register encoded face samples for this cast in face_review before full delivery')
     if args.check:
         run(['node', ROOT/'scripts/render.mjs', '--check'] + (['--proof'] if args.proof else []), cwd=ROOT)
         print('Timeline and audio inputs valid; this does not validate visual content.')
         return
     out = (ROOT / (args.out or ('media/proof.mp4' if args.proof else 'media/preview.mp4' if args.preview else 'media/film.mp4'))).resolve()
-    for file in [out, out.with_suffix('.json'), out.with_suffix('.srt'), out.with_suffix('.vtt')]:
+    outputs = [out, out.with_suffix('.json'), out.with_suffix('.srt'), out.with_suffix('.vtt')]
+    if full_size and review_settings:
+        outputs.append(out.with_suffix('.faces.jpg'))
+    for file in outputs:
         if file.exists():
             raise FileExistsError(f'Existing output preserved: {file}')
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -217,14 +249,23 @@ def main():
             sound = next(s for s in info['streams'] if s['codec_type']=='audio')
             if abs(float(sound['duration'])-duration) > 1/plan['fps']:
                 raise ValueError('Audio/video duration mismatch')
+        face_scores = None
+        if full_size and review_settings:
+            samples, threshold = review_settings
+            run([sys.executable, ROOT/'tools/frame_review/face_crops.py', temp/'film.mp4',
+                 samples, '--project', ROOT, '--out', temp/'faces.jpg', '--min-correlation', threshold])
+            face_scores = json.loads((temp/'faces.json').read_text())
         # Copy exclusively; a concurrent build cannot overwrite the winner.
         with out.open('xb') as target, (temp/'film.mp4').open('rb') as source:
             shutil.copyfileobj(source, target)
+        if face_scores is not None:
+            with out.with_suffix('.faces.jpg').open('xb') as target, (temp/'faces.jpg').open('rb') as source:
+                shutil.copyfileobj(source, target)
     captions = [{**c, 'start':max(start,c['start'])-start, 'end':min(end,c['end'])-start}
                 for c in plan.get('captions', []) if c['start'] < end and c['end'] > start]
     caption_files({**plan, 'captions':captions}, out)
     report = {'diagnostic': args.proof or plan.get('diagnostic', False), 'sha256': sha(out), 'frames': end-start,
-              'source_range': [start,end], 'output_size':[width,height],
+              'source_range': [start,end], 'output_size':[width,height], 'encoded_face_comparisons': face_scores,
               'full_decode': True, 'visual_review': 'not performed', 'motion_review': 'not performed',
               'listening_review': 'not performed', 'audio': [item for item, _ in audio],
               'production_sha256': sha(ROOT/'content/production.json'), 'streams': info['streams'],

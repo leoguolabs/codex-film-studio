@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from reproduction import seal, restore, inspect_bundle, relative, archive, acquire, sha
 import io
 import tarfile
@@ -18,6 +19,22 @@ spec.loader.exec_module(build)
 
 
 class ReproductionTests(unittest.TestCase):
+    def test_encoded_face_review_requires_cast_coverage_and_valid_frame(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, 'ROOT', Path(tmp).resolve()):
+            samples = build.ROOT / 'samples.json'
+            plan = {'duration_frames': 8, 'face_models': [{'id': 'first'}, {'id': 'second'}],
+                    'face_review': {'samples': samples.name, 'min_correlation': 0.8}}
+            records = [{'model': 'first', 'frame': 0}, {'model': 'second', 'frame': 7}]
+            samples.write_text(json.dumps(records))
+            self.assertEqual(build.face_review_settings(plan), (samples, 0.8))
+            samples.write_text(json.dumps(records[:1]))
+            with self.assertRaisesRegex(ValueError, 'registered cast'):
+                build.face_review_settings(plan)
+            records[1]['frame'] = plan['duration_frames']
+            samples.write_text(json.dumps(records))
+            with self.assertRaisesRegex(ValueError, 'outside the film'):
+                build.face_review_settings(plan)
+
     def test_executable_permissions_survive_archive_and_restore(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); source=root/'source'; source.mkdir()

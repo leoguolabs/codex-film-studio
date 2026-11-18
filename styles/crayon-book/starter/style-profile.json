@@ -1,5 +1,6 @@
 {
   "id": "crayon-book",
+  "require_registered_face_review": true,
   "width": 1920,
   "height": 1080,
   "background": "#f4efe3",
