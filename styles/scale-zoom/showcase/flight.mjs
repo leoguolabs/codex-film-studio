@@ -147,6 +147,8 @@ export function mountFlight(getChinese) {
     const mx = mix(from.tx, to.cx, dive),
       my = mix(from.ty, to.cy, dive);
     ctx.setTransform(sizeRatio, 0, 0, sizeRatio, 0, 0);
+    ctx.fillStyle = navy;
+    ctx.fillRect(0, 0, width, height);
     // Keep the band's target fixed while its outgoing plate grows.
     ctx.save();
     ctx.translate(mx, my);
@@ -161,6 +163,9 @@ export function mountFlight(getChinese) {
       ctx.beginPath();
       ctx.arc(mx, my, radius, 0, tau);
       ctx.clip();
+      // The glass is opaque, even beyond the edges of the incoming drawing.
+      ctx.fillStyle = navy;
+      ctx.fillRect(0, 0, width, height);
       ctx.translate(mx, my);
       const mag = mix(0.78, 1, dive);
       ctx.scale(mag, mag);
