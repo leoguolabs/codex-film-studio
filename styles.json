@@ -1968,6 +1968,71 @@
           "styles/risograph/starter/fonts/Bricolage-OFL.txt"
         ]
       }
+    },
+    {
+      "id": "scale-zoom",
+      "name": "Scale Zoom",
+      "name_zh": "扁平尺度漫游",
+      "description": "Fly from Saturn’s rings into a piece of ice, then follow a tabby’s tongue down to a tiny groove. Explore the lens with your scroll wheel and watch both films.",
+      "description_zh": "滚动穿过土星环，钻进冰粒看一个水分子。再跟着一只虎斑猫，看看一次舔毛如何把唾液送进毛根。",
+      "status": "renderer-ready",
+      "status_note": "Editable Skia renderer, optical character, scale instrument and synchronized English audio.",
+      "status_note_zh": "可编辑矢量绘制、镜头角色、尺度标尺与同步英语音频。",
+      "guide": "styles/scale-zoom/STYLE.md",
+      "readme": "styles/scale-zoom/README.md",
+      "prompt": "styles/scale-zoom/prompt.txt",
+      "template": "styles/scale-zoom/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "stage.py",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "full",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "scale-zoom-double-bill",
+          "title": "Into the Rings · two Scale Zoom films",
+          "title_zh": "飞入土星环 · 两部尺度漫游短片",
+          "page": "styles/scale-zoom/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/scale-zoom/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/scale-zoom.jpg",
+      "preview_zh": "docs/readme/frames/scale-zoom.jpg",
+      "preview_kind": "frame",
+      "public_assets": "styles/scale-zoom/demo-assets.json",
+      "landing": {
+        "page": "styles/scale-zoom/showcase/index.html",
+        "card_action": "Fly into the rings",
+        "card_action_zh": "滚动飞入土星环",
+        "assets": [
+          "styles/scale-zoom/showcase/cat-poster.webp",
+          "styles/scale-zoom/showcase/firefly.webp",
+          "styles/scale-zoom/showcase/flight.mjs",
+          "styles/scale-zoom/showcase/fragment.webp",
+          "styles/scale-zoom/showcase/orbit.css",
+          "styles/scale-zoom/showcase/orbit.mjs",
+          "styles/scale-zoom/showcase/ring-poster.webp",
+          "styles/scale-zoom/showcase/saturn.webp",
+          "styles/scale-zoom/showcase/water.webp",
+          "styles/scale-zoom/showcase/waves.json",
+          "styles/scale-zoom/starter/fonts/Jost.ttf",
+          "styles/scale-zoom/starter/fonts/OFL.txt"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2

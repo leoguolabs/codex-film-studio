@@ -322,5 +322,17 @@
         }
       ]
     }
+  },
+  "scale-zoom": {
+    "en": {
+      "use": "Travel into an everyday object or a planetary system through measured changes of scale.",
+      "method": "Keep the flying lens, its target and the incoming world aligned. Use a log ruler to relate the stops.",
+      "check": "On either side of a dive, check that the new view opens on the marked part of the old one."
+    },
+    "zh": {
+      "use": "穿过可测量的尺度，解释一个寻常物件或一个行星系统。",
+      "method": "让飞行镜头对准上一幕的一个细节，在这个位置打开下一幕。最后用对数标尺排出沿途各站。",
+      "check": "逐帧查看镜片转场的两侧，确认新画面从前一幕标记的位置展开。"
+    }
   }
 }

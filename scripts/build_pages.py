@@ -95,20 +95,25 @@ def write_gallery_preview(source, destination):
         shutil.copyfile(source, destination)
 
 
-def optimize_large_jpegs(output):
-    """Recode Huffman tables only. The JPEG coefficients and metadata stay intact."""
+def optimize_large_jpegs(output, progressive_target=0):
+    """Keep the DCT coefficients and metadata, optimizing only the web copies."""
     jpegtran = shutil.which("jpegtran")
     if not jpegtran:
         raise RuntimeError("Install jpegtran (libjpeg-turbo-progs on Ubuntu) to fit the public gallery.")
     saved = 0
-    for path in sorted(output.rglob("*.jpg")):
+    candidates = sorted(output.rglob("*.jpg"), key=lambda path: path.stat().st_size, reverse=True)
+    options = ["-progressive", "-optimize"] if progressive_target else ["-optimize"]
+    minimum_size = 18_000 if progressive_target else 1_000_000
+    for path in candidates:
         original_size = path.stat().st_size
-        if original_size < 1_000_000:
-            continue
-        encoded = subprocess.check_output([jpegtran, "-copy", "all", "-optimize", str(path)])
+        if original_size < minimum_size:
+            break
+        encoded = subprocess.check_output([jpegtran, "-copy", "all", *options, str(path)])
         if len(encoded) < original_size:
             path.write_bytes(encoded)
             saved += original_size - len(encoded)
+            if progressive_target and saved >= progressive_target:
+                break
     return saved
 
 
@@ -259,6 +264,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     if web_gallery and total_bytes > 1_000_000_000:
         saved = optimize_large_jpegs(output)
         total_bytes -= saved
+        if total_bytes > 1_000_000_000:
+            extra = optimize_large_jpegs(output, progressive_target=total_bytes - 999_800_000)
+            total_bytes -= extra
+            saved += extra
         print(f"Lossless JPEG coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
