@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Moving Plate · turn the horse plates ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en">Into the Rings · fly from Saturn to a molecule ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en">Catch the light · through a hand-drawn pinhole ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">The Paper Coast · turn the pop-up book ↗</a> ·
@@ -55,7 +56,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**33 styles** · 33 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**34 styles** · 34 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -392,6 +393,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>扁平尺度漫游</sub>
 <p>Fly from Saturn’s rings into a piece of ice, then follow a tabby’s tongue down to a tiny groove. Explore the lens with your scroll wheel and watch both films.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en"><img src="docs/readme/frames/vintage-collage.jpg" alt="Vintage Engraving Collage — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>34 / <code>vintage-collage</code></sub>
+<h3>Vintage Engraving Collage</h3>
+<sub>复古版画拼贴</sub>
+<p>Turn Muybridge’s horse plates with the wheel, then unfold Hooke’s flea. Two films made from archival prints, torn paper and original scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

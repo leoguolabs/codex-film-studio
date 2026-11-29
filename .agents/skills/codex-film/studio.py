@@ -57,7 +57,7 @@ def doctor(style):
         problems.append("Install Python 3.11+ with venv and run this launcher with it.")
     media = [("ffmpeg", "install FFmpeg with libx264 and AAC"),
              ("ffprobe", "install the FFmpeg tools including ffprobe")]
-    if style in {"popup-storybook", "line-cutaway", "scale-zoom"}:
+    if style in {"popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage"}:
         build_tools = []
     elif style == "workbench-clay":
         if sys.platform != "darwin":
@@ -72,7 +72,7 @@ def doctor(style):
             problems.append(f"{name} missing: {hint}.")
             continue
         command = [exe]
-        if style in {"ink-wash", "papercut-red", "paper-lantern", "line-cutaway", "sketchnote", "risograph", "scale-zoom"} and name == "ffmpeg":
+        if style in {"ink-wash", "papercut-red", "paper-lantern", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
             gate = ROOT / "styles" / style / "starter/scripts/ffmpeg_serial.py"
             command = [sys.executable, str(gate), "--"]
         if style == "popup-storybook" and name == "ffmpeg":
@@ -116,6 +116,8 @@ def prepare(project):
         style = "line-cutaway"
     if (project / "guide.py").is_file() and (project / "stage.py").is_file():
         style = "scale-zoom"
+    if (project / "printmaking.py").is_file() and (project / "stage.py").is_file():
+        style = "vintage-collage"
     if (project / "engine/note.mjs").is_file():
         style = "sketchnote"
     if (project / "engine/riso.js").is_file():
@@ -135,7 +137,7 @@ def prepare(project):
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"paper-lantern", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom"} else sys.executable
+        python = lightbox_python() if style in {"paper-lantern", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():

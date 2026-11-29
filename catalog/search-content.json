@@ -334,5 +334,17 @@
       "method": "让飞行镜头对准上一幕的一个细节，在这个位置打开下一幕。最后用对数标尺排出沿途各站。",
       "check": "逐帧查看镜片转场的两侧，确认新画面从前一幕标记的位置展开。"
     }
+  },
+  "vintage-collage": {
+    "en": {
+      "use": "Bring evidence in an archival print into motion.",
+      "method": "Cut an actor from the original plate, retain its light edge and shadow, and hold the pose that answers the question.",
+      "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size."
+    },
+    "zh": {
+      "use": "让档案图版上的证据动起来。",
+      "method": "把主体从原图剪出，保留浅色剪边和落影，在能回答问题的姿势上停留。",
+      "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。"
+    }
   }
 }

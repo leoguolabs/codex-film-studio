@@ -590,6 +590,23 @@
       "image": "docs/readme/frames/scale-zoom.jpg",
       "image_sha256": "6991567890373bbeb1f950c80c71a9f6610084b8bbb14d0e8a283655918bdf4b",
       "treatment": "Full opening view of Saturn at frame 96, resized to 960 × 540."
+    },
+    {
+      "style": "vintage-collage",
+      "title": "Four Hooves in the Air",
+      "title_zh": "四蹄腾空",
+      "source_video": "Four Hooves in the Air / English final master",
+      "source_sha256": "1aadfad94b7a38bcb89e821b41d84a50e0e6f295d9f9584f590828c92ec0cef4",
+      "seconds": 26.458333333333332,
+      "frame": 635,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/vintage-collage.jpg",
+      "image_sha256": "a7a57117f80bd1202df453d9695761615180bba7c68f85934c8c55db751580c4",
+      "treatment": "Complete third-exposure shot from frame 635, resized to 768 × 432."
     }
   ]
 }

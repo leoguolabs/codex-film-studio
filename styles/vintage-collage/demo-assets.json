@@ -1,0 +1,52 @@
+{
+  "release": "vintage-engraving-double-bill-v1",
+  "archive": {
+    "name": "engraving-programme-v1.tar.gz",
+    "bytes": 1794,
+    "sha256": "469e5bb4bcd4a5ec7a66a3e467d73b7a487ced2e821a06515ca3cd57e81f1a85",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/engraving-programme-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/flea.vtt",
+    "media/horse.vtt"
+  ],
+  "streams": [
+    {
+      "name": "flea-effects.m4a",
+      "bytes": 250045,
+      "sha256": "427b75537a5bda359fa92d3b40ffb99231359d87872df4655a85bab18ce91933",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/flea-effects.m4a"
+    },
+    {
+      "name": "flea-score.m4a",
+      "bytes": 780966,
+      "sha256": "be1d414e22a0cda39159fab641e7bce8ff3451d68cf09cbd60bb28c3944b55d4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/flea-score.m4a"
+    },
+    {
+      "name": "flea.mp4",
+      "bytes": 30302162,
+      "sha256": "13944f36ebe85ae479a101e9a3307a71c0098f0a1b680325a50863bbf933faeb",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/flea.mp4"
+    },
+    {
+      "name": "horse-effects.m4a",
+      "bytes": 228425,
+      "sha256": "d6b9e4cb0a863a6535be895a5d1e7d44d164184a0f86c4a8a1c7a36b980a72d5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/horse-effects.m4a"
+    },
+    {
+      "name": "horse-score.m4a",
+      "bytes": 793245,
+      "sha256": "e76d0c6fbbbddce331db7b5d23dcdc9fad1146a00473be3e45672d20d98c163e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/horse-score.m4a"
+    },
+    {
+      "name": "horse.mp4",
+      "bytes": 16126828,
+      "sha256": "1aadfad94b7a38bcb89e821b41d84a50e0e6f295d9f9584f590828c92ec0cef4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/horse.mp4"
+    }
+  ]
+}
