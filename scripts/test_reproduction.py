@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import runpy
+import types
 from reproduction import seal, restore, inspect_bundle, relative, archive, acquire, sha
 import io
 import tarfile
@@ -145,6 +148,15 @@ class ReproductionTests(unittest.TestCase):
                         self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
                         self.assertIn('moderngl==', (p / 'requirements.txt').read_text())
                         self.assertIn('scene.frame(', (p / entry['render_script']).read_text())
+                        continue
+                    if entry['id'] == 'scale-zoom':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        self.assertIn('skia-python==', (p / 'requirements.txt').read_text())
+                        with patch.dict(sys.modules, ink=types.ModuleType('ink')):
+                            namespace = runpy.run_path(str(p / 'film.py'))
+                        self.assertEqual(namespace['DATA']['stops'], [])
+                        self.assertTrue(all(callable(namespace[name]) for name in ('world', 'icon')))
                         continue
                     if entry.get('render_script', '').endswith('.py'):
                         self.assertTrue((p / entry['render_script']).is_file())

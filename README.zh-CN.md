@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh">接住一束光 · 滚动穿过手绘针孔 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">纸上海岸 · 滚动翻开立体书 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh">声音的剖面 · 随滚轮拆开麦克风 ↗</a> ·
@@ -54,7 +55,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**32 种风格** · 32 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**33 种风格** · 33 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -381,6 +382,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Risograph Print</sub>
 <p>女孩伸手去够木马旁的铜环，麻雀按铃叫醒夜班猫。滚动叠印三色海报，再看两部英文短片。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh"><img src="docs/readme/frames/scale-zoom.jpg" alt="扁平尺度漫游 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>33 / <code>scale-zoom</code></sub>
+<h3>扁平尺度漫游</h3>
+<sub>Scale Zoom</sub>
+<p>滚动穿过土星环，钻进冰粒看一个水分子。再跟着一只虎斑猫，看看一次舔毛如何把唾液送进毛根。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

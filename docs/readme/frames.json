@@ -573,6 +573,23 @@
       "image": "docs/readme/frames/risograph.jpg",
       "image_sha256": "1259425f76617b6903a11970be514353fa6d280da82770c6684bc09bc8626790",
       "treatment": "Full carousel reaction shot at frame 540, resized to 768 × 432."
+    },
+    {
+      "style": "scale-zoom",
+      "title": "A Ring in Pieces",
+      "title_zh": "土星环里的冰",
+      "source_video": "A Ring in Pieces / English final master",
+      "source_sha256": "d2eccf632a28396683d2d827acbd5a29f1888b350763ae6df601e55a63f47d9a",
+      "seconds": 4,
+      "frame": 96,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/scale-zoom.jpg",
+      "image_sha256": "6991567890373bbeb1f950c80c71a9f6610084b8bbb14d0e8a283655918bdf4b",
+      "treatment": "Full opening view of Saturn at frame 96, resized to 960 × 540."
     }
   ]
 }
