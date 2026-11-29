@@ -158,6 +158,12 @@ class ReproductionTests(unittest.TestCase):
                         self.assertEqual(namespace['DATA']['stops'], [])
                         self.assertTrue(all(callable(namespace[name]) for name in ('world', 'icon')))
                         continue
+                    if entry['id'] == 'vintage-collage':
+                        for asset in ('stage.py', 'printmaking.py', 'render.py', 'sound.py', 'scripts/ffmpeg_serial.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run([sys.executable, '-c', 'import film; assert not film.DATA["lines"] and callable(film.draw)'],
+                                       cwd=p, check=True)
+                        continue
                     if entry.get('render_script', '').endswith('.py'):
                         self.assertTrue((p / entry['render_script']).is_file())
                         self.assertTrue((p / entry['renderer_entry']).is_file())

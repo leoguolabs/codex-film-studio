@@ -31,6 +31,7 @@ const categories = {
   'hologram-hud':['animation'],
   'workbench-clay':['material','animation'],
   'sketchnote':['drawn','material','animation'],
+  'vintage-collage':['material','drawn','animation'],
   'scale-zoom':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   'ink-wash':['drawn','material','animation'],

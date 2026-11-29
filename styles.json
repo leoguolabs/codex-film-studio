@@ -2033,6 +2033,63 @@
           "styles/scale-zoom/starter/fonts/OFL.txt"
         ]
       }
+    },
+    {
+      "id": "vintage-collage",
+      "name": "Vintage Engraving Collage",
+      "name_zh": "复古版画拼贴",
+      "description": "Turn Muybridge’s horse plates with the wheel, then unfold Hooke’s flea. Two films made from archival prints, torn paper and original scores.",
+      "description_zh": "用滚轮拨动迈布里奇的奔马连拍，再展开胡克的跳蚤折页。看两部用档案图版、撕边色纸和原创配乐做成的短片。",
+      "status": "renderer-ready",
+      "status_note": "Blank paper stage with mounted archive prints, per-letter type, voice, score and effects.",
+      "status_note_zh": "纸桌、档案剪贴、活字、旁白及配乐工具已就绪。",
+      "guide": "styles/vintage-collage/STYLE.md",
+      "readme": "styles/vintage-collage/README.md",
+      "prompt": "styles/vintage-collage/prompt.txt",
+      "template": "styles/vintage-collage/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "stage.py",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "vintage-engraving-double-bill",
+          "title": "The Moving Plate · two collage films",
+          "title_zh": "会动的版画 · 双片放映",
+          "page": "styles/vintage-collage/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/vintage-collage/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/vintage-collage.jpg",
+      "preview_zh": "docs/readme/frames/vintage-collage.jpg",
+      "preview_kind": "frame",
+      "public_assets": "styles/vintage-collage/demo-assets.json",
+      "landing": {
+        "page": "styles/vintage-collage/showcase/index.html",
+        "card_action": "Turn the plates",
+        "card_action_zh": "拨动图版",
+        "assets": [
+          "styles/vintage-collage/showcase/print.css",
+          "styles/vintage-collage/showcase/print.mjs",
+          "styles/vintage-collage/showcase/art/horse-01.webp",
+          "styles/vintage-collage/showcase/art/table.webp"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2
