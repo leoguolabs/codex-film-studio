@@ -95,9 +95,11 @@ img {
   align-items: center;
   gap: 10px;
 }
-.brand i {
-  font: normal 31px/1 Georgia;
-  color: var(--red);
+.brand img {
+  flex: 0 0 auto;
+  height: auto;
+  background: var(--ink);
+  border-radius: 4px;
 }
 #press {
   position: relative;
@@ -675,8 +677,8 @@ html:lang(zh) .sound-grid h2 {
   .brand {
     gap: 4px;
   }
-  .brand i {
-    font-size: 22px;
+  .brand img {
+    width: 32px;
   }
   .topline div {
     gap: 12px;
