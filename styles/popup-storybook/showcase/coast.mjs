@@ -23,12 +23,16 @@ const films = {
   letter:{
     title:['The Last Blue Letter','最后一封蓝信'],
     slug:'the-last-blue-letter',
+    score:'A Waltz for Paper Sails',
+    listening:['Follow the waltz of “A Waltz for Paper Sails” as Nell carries her letter to the lighthouse.','跟着《A Waltz for Paper Sails》的圆舞曲节拍，陪 Nell 把蓝信送到灯塔。'],
     summary:['On her ninth birthday, Nell takes a train and a ferry to deliver one last letter to her father at the lighthouse.','Nell 在九岁生日那天搭火车、换渡船，把最后一封信送到父亲守着的灯塔。'],
     chapters:[[4,'From town','离开小镇'],[17.4,'The coast train','海岸列车'],[24.1,'The crossing','乘船渡海'],[30.8,'The lighthouse','抵达灯塔']],
   },
   button:{
     title:['The Button Ferry','纽扣渡船'],
     slug:'the-button-ferry',
+    score:'Buttons and the Beetle',
+    listening:['“Buttons and the Beetle” follows Pip as he tugs the tiny ferry home, one pull of the thread at a time.','《Buttons and the Beetle》陪着裁缝鼠 Pip 一下一下地收线，把小渡船拉回岸边。'],
     summary:['To Pip the tailor, the puddle is a sleeve wide. To a stranded beetle, it is the sea. Pip fetches his biggest button.','在裁缝鼠 Pip 眼里，那摊水只有袖口那么宽。对困在对岸的甲虫来说，却是整片海。Pip 找出了他最大的那颗纽扣。'],
     chapters:[[4.85,'The tailor','裁缝铺'],[15.05,'The puddle','来到水边'],[25.9,'All aboard','甲虫登船'],[34,'Home for supper','回家吃饭']],
   },
@@ -74,14 +78,19 @@ stops.forEach((button,i)=>button.addEventListener('click',()=>{
 }));
 
 const player=$('film'), audio=$('audio');
-const release='https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-storybook-v1/';
+const release='https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/';
 let chapterStart=null;
 player.addEventListener('loadedmetadata',()=>{if(chapterStart!==null){player.currentTime=chapterStart;chapterStart=null;}});
 let current, currentStem='score';
 function refreshAudio() {
   const key=$('sound-film').value;
   audio.pause();audio.src=release+key+'-'+currentStem+'.m4a';
-  audio.setAttribute('aria-label',say(...films[key].title)+' · '+(currentStem==='score'?say('Film score','配乐'):say('Paper Foley','纸张拟音')));
+  const info=films[key];
+  const paper=currentStem==='paper';
+  $('listening-note').textContent=paper
+    ? say('Listen for the soft brush of paper as each set rises from the page.','仔细听，每一层布景从书页上立起来时，都会发出轻轻的纸张摩擦声。')
+    : say(...info.listening);
+  audio.setAttribute('aria-label',say(...info.title)+' · '+(paper?say('Paper Foley','纸张拟音'):info.score));
   for (const btn of document.querySelectorAll('[data-stem]'))btn.setAttribute('aria-pressed',String(currentStem===btn.dataset.stem));
 }
 function chooseFilm(key) {
