@@ -845,3 +845,17 @@ html:lang(zh) .sound-grid h2 {
   transform-origin: 5% center;
   transform: rotate(calc(var(--rule-angle, -158deg) * -0.6));
 }
+
+.cabinet { padding: clamp(42px, 6vw, 90px) 0; border-top: 3px double var(--line); }
+.cabinet .section-head { border-color: var(--line); }
+.cabinet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
+.cabinet-film header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-bottom: .65em; }
+.cabinet-film h3 { font: italic clamp(25px, 3vw, 46px)/1 var(--serif); }
+.cabinet-film header span { font: 13px var(--mono); white-space: nowrap; }
+.cabinet-film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+.cabinet-film p, .cabinet-film details { margin-top: .75em; }
+.cabinet-film summary { cursor: pointer; color: var(--red); }
+.cabinet-film label { display: grid; gap: 6px; margin: .85em 0; }
+.cabinet-film audio { width: 100%; }
+.cabinet-credit { margin-top: 2.5em; font-size: .86em; }
+@media (max-width: 700px) { .cabinet-grid { grid-template-columns: 1fr; } }

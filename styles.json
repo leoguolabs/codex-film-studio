@@ -2087,7 +2087,11 @@
           "styles/vintage-collage/showcase/print.css",
           "styles/vintage-collage/showcase/print.mjs",
           "styles/vintage-collage/showcase/art/horse-01.webp",
-          "styles/vintage-collage/showcase/art/table.webp"
+          "styles/vintage-collage/showcase/art/table.webp",
+          "styles/vintage-collage/showcase/art/cabinet-nautilus.webp",
+          "styles/vintage-collage/showcase/cabinet-nautilus.vtt",
+          "styles/vintage-collage/showcase/art/cabinet-pin.webp",
+          "styles/vintage-collage/showcase/cabinet-pin.vtt"
         ]
       }
     },

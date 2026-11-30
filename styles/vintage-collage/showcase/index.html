@@ -29,6 +29,7 @@
       <div>
         <a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a
         ><a href="#screening" data-zh="放映室">Screening room</a
+        ><a href="#cabinet" data-zh="藏品短片">Cabinet films</a
         ><a id="language" href="?lang=zh" lang="zh" hreflang="zh">中文</a>
       </div>
     </nav>
@@ -211,6 +212,45 @@
             </div>
             <audio id="audio" controls preload="none" aria-label="Selected sound track"></audio>
           </div>
+        </div>
+      </section>
+      <section id="cabinet" class="cabinet" aria-labelledby="cabinet-title">
+        <div class="inner">
+          <div class="section-head"><h2 id="cabinet-title" data-zh="两件藏品">Two Cabinet Films</h2></div>
+          <div class="cabinet-grid">
+            <article class="cabinet-film">
+              <header><h3 data-zh="最后一间房">The Last Room</h3><span>49.5 s</span></header>
+              <video controls playsinline preload="none" poster="art/cabinet-nautilus.webp" aria-label="The Last Room">
+                <source src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus.mp4" type="video/mp4" />
+                <track kind="captions" src="cabinet-nautilus.vtt" srclang="en" label="English" />
+              </video>
+              <p data-zh="三片壳腔从剖面图上依次揭起。">Three paper chambers lift from a cross-section of the shell.</p>
+              <details><summary data-zh="单听配乐与拟音">Listen to the score and Foley</summary>
+                <label><span>Google Gemini · <i>Rooms Under the Tide</i></span>
+                  <audio controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus-score.m4a" aria-label="The Last Room score"></audio></label>
+                <label><span data-zh="现场录音拟音">Recorded Foley</span>
+                  <audio controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus-foley.m4a" aria-label="The Last Room Foley"></audio></label>
+              </details>
+            </article>
+            <article class="cabinet-film">
+              <header><h3 data-zh="针尖的归处">A Place for the Point</h3><span>64 s</span></header>
+              <video controls playsinline preload="none" poster="art/cabinet-pin.webp" aria-label="A Place for the Point">
+                <source src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin.mp4" type="video/mp4" />
+                <track kind="captions" src="cabinet-pin.vtt" srclang="en" label="English" />
+              </video>
+              <p data-zh="一根金属丝穿过布料，针尖落进针扣。">A single wire pulls through cloth and slips behind its catch.</p>
+              <details><summary data-zh="单听配乐与拟音">Listen to the score and Foley</summary>
+                <label><span>Google Gemini · <i>A Spring in One Wire</i></span>
+                  <audio controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin-score.m4a" aria-label="A Place for the Point score"></audio></label>
+                <label><span data-zh="现场录音拟音">Recorded Foley</span>
+                  <audio controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin-foley.m4a" aria-label="A Place for the Point Foley"></audio></label>
+              </details>
+            </article>
+          </div>
+          <p class="cabinet-credit"><span data-zh="两首原创配乐由 Google Gemini 生成。纸张、布料和金属录音选自">Original scores generated with Google Gemini. Paper, cloth and metal recordings from</span>
+            <a href="https://opengameart.org/content/sound-effects-pack">OwlishMedia / OwlStorm</a> &amp;
+            <a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx">rubberduck</a> (CC0).
+          </p>
         </div>
       </section>
       <footer class="inner">
