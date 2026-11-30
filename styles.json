@@ -2205,9 +2205,9 @@
           "styles/shadow-puppet/showcase/stage.css",
           "styles/shadow-puppet/showcase/stage.mjs",
           "styles/shadow-puppet/showcase/credits.html",
-          "styles/shadow-puppet/showcase/wheel.jpg",
-          "styles/shadow-puppet/showcase/bell.jpg",
-          "styles/shadow-puppet/starter/fonts/cormorant.ttf",
+          "styles/shadow-puppet/showcase/wheel.webp",
+          "styles/shadow-puppet/showcase/bell.webp",
+          "styles/shadow-puppet/showcase/cormorant.woff2",
           "styles/shadow-puppet/starter/fonts/OFL-Cormorant.txt"
         ]
       }
