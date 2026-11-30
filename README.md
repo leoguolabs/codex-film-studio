@@ -22,6 +22,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=en">Night Windows · enter the paper lightbox ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=en">Between Strokes · unroll two ink films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en">Cut from the Dark · pull a woodcut print ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en#sound">Woodcut sound room ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en">Midway Press · pull a three-colour print ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·

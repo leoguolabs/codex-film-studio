@@ -238,7 +238,7 @@ addEventListener("scroll", schedule, { passive: true });
 schedule();
 
 const release =
-  "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/";
+  "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/";
 const notes = {
   wick: {
     title: "A Wick Against the Sea",
@@ -254,8 +254,8 @@ const notes = {
       [40.3, "The turn for home", "小船转向归途"],
     ],
     sound: local(
-      "Bowed cello holds the sea steady. Listen separately for the scrape of the shears and the strike of a match.",
-      "弓弦托住了海面的起伏。单听拟音，可以听到剪刀擦过灯芯，以及火柴划响的一瞬。",
+      "One match has to carry across a dark sea. The Gemini score draws back as the blades close and the match head strikes.",
+      "海上一片漆黑，只剩一根火柴。剪刀合拢、火柴头擦亮时，Gemini 配乐轻轻退开。",
     ),
     art: plates + "shears.webp",
     alt: local("A hand trims a wick with shears.", "一只手用剪刀修剪灯芯。"),
@@ -274,8 +274,8 @@ const notes = {
       [49.25, "Counting the lambs", "数着羊羔归来"],
     ],
     sound: local(
-      "Under a quiet bed of strings, leather tightens against iron. The first bell strike carries across the hillside.",
-      "弦乐压低了声音，皮绳在铁环上收紧。第一声羊铃从山坡上传开。",
+      "Leather creaks as Nell ties the knot. The Gemini score falls away for the first ring, then the bell recedes with the flock.",
+      "内尔收紧绳结，皮革轻轻吱响。Gemini 配乐在第一声铃前压低；羊群走远，铃声也渐渐远去。",
     ),
     art: plates + "knot.webp",
     alt: local(

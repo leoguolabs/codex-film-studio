@@ -22,6 +22,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh">纸窗入夜 · 进入纸雕灯箱 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh">一笔之间 · 展开水墨双片 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh">从暗处刻出光 · 揭开木刻印张 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh#sound">木刻配乐与拟音 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh">游艺印社 · 滚动套印一张木马海报 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh">松籽乘风 · 彩铅放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh">纸上有数 · 马克笔放映页 ↗</a> ·

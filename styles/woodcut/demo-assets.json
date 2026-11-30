@@ -1,52 +1,53 @@
 {
-  "release": "woodcut-print-room-v1",
+  "release": "woodcut-gemini-sound-v2",
   "archive": {
-    "name": "woodcut-program-v1.tar.gz",
-    "bytes": 1402,
-    "sha256": "f7737d4a517097a27d91ed642c196662ff6b8871e00ab8beff93621910d54069",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/woodcut-program-v1.tar.gz"
+    "name": "woodcut-program-v2.tar.gz",
+    "bytes": 2228,
+    "sha256": "466d4255f03d0192cb53117c70d9a1cfb36ed02b17460d4003cbb3c61719826c",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/woodcut-program-v2.tar.gz"
   },
   "files": [
     "media/films.json",
     "media/pass.vtt",
-    "media/wick.vtt"
+    "media/wick.vtt",
+    "media/sound-credits.json"
   ],
   "streams": [
     {
       "name": "pass.mp4",
-      "bytes": 47018502,
-      "sha256": "2a1805e18939986e6414690171d3a29415a089c51b944bfcfcdd63f78f73f752",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/pass.mp4"
+      "bytes": 47279922,
+      "sha256": "1447466e41bf71374a59a7657342734524cd3724318c6ffc63dbf1139ce58f24",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/pass.mp4"
     },
     {
       "name": "wick.mp4",
-      "bytes": 42906210,
-      "sha256": "fa45d1223da0ebfc86059fc1d64c4181ab3a84c96fd522797d27a4e0bf3190d7",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick.mp4"
+      "bytes": 42992164,
+      "sha256": "879b3fa04af585ec6cfe0c0ae7996549e85c76e1cd8c82ab7009f18a96703efa",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick.mp4"
     },
     {
       "name": "pass-foley.m4a",
-      "bytes": 809624,
-      "sha256": "6a0b4349401ecd42fdbf9b061fade938744636d46f0a3480769e83f3d0277021",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/pass-foley.m4a"
+      "bytes": 1373889,
+      "sha256": "3a00ff8a405714c17aeba62e024719825024caf453ea842f1677f799c784f190",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/pass-foley.m4a"
     },
     {
       "name": "pass-music.m4a",
-      "bytes": 946714,
-      "sha256": "4ec02a0c59164bed33ef7e8221d6d80e1ebbc2ecf01141c3a2d9d13d2ad211f4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/pass-music.m4a"
+      "bytes": 1852750,
+      "sha256": "fe734b8a93442832e160854c85798bbf7138d5ee33c6b1f31b167744703c1e92",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/pass-music.m4a"
     },
     {
       "name": "wick-foley.m4a",
-      "bytes": 508262,
-      "sha256": "403feed187c7bd4dbe78743ec9c50c4bcb1c2b79f54b6242c386cbfce0bd4aca",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick-foley.m4a"
+      "bytes": 755970,
+      "sha256": "b5323071a30f643bf9cfb7d02c1eb56984cc56290c3b628acade98fd641a487e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick-foley.m4a"
     },
     {
       "name": "wick-music.m4a",
-      "bytes": 842798,
-      "sha256": "71252a440dcd04daa684d463a94666cc16f6dbbca3429d62910a019bdcee15b7",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick-music.m4a"
+      "bytes": 1492784,
+      "sha256": "5ac914e215dc2b6df2db12f71a7647d6b1d07f90beb63c378992caa95807d4e8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick-music.m4a"
     }
   ]
 }

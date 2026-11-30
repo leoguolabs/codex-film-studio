@@ -128,7 +128,7 @@
                 playsinline
                 preload="none"
                 poster="headland.webp"
-                src="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick.mp4"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick.mp4"
                 aria-label="A Wick Against the Sea"
               >
                 <track
@@ -157,7 +157,7 @@
               <a
                 class="direct"
                 id="direct"
-                href="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick.mp4"
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick.mp4"
                 data-zh="单独打开影片 ↗"
                 >Open the film ↗</a
               >
@@ -186,9 +186,8 @@
               <option value="wick">A Wick Against the Sea</option>
               <option value="pass">The Bell at Grey Pass</option>
             </select>
-            <p id="sound-note">
-              Bowed cello holds the sea steady. Listen separately for the scrape
-              of the shears and the strike of a match.
+            <p id="sound-note" data-zh="海上一片漆黑，只剩一根火柴。剪刀合拢、火柴头擦亮时，Gemini 配乐轻轻退开。">
+              One match has to carry across a dark sea. The Gemini score draws back as the blades close and the match head strikes.
             </p>
             <div
               class="tracks"
@@ -216,7 +215,7 @@
               id="audio"
               controls
               preload="none"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-print-room-v1/wick-music.m4a"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick-music.m4a"
               aria-label="A Wick Against the Sea · Score"
             ></audio>
           </div>
@@ -236,14 +235,17 @@
         <div class="notes">
           <details>
             <summary data-zh="创作与署名">Making &amp; credits</summary>
-            <p
-              data-zh="插画取自两部影片。刻线与卷纸沿用 LemoLab 的开源木刻工具。字体为 Igino Marini 的 IM FELL English。灯塔片使用 Versilian Studios 的大提琴采样。英文旁白由 Kokoro 配音。"
-            >
-              The illustrations come from the two films. The relief tools build
-              on LemoLab’s woodcut engine. Type is IM FELL English by Igino
-              Marini. The lighthouse score uses Versilian Studios cello samples.
-              English voices are performed with Kokoro.
+            <p data-zh="插画取自两部影片，刻线与卷纸沿用 LemoLab 的木刻工具。字体为 Igino Marini 的 IM FELL English，英文旁白由 Kokoro 配音。两部片的原创配乐分别由 Google Gemini 生成，再按画面剪辑。">
+              The two films supply the illustrations. The relief tools build on LemoLab’s woodcut engine. Type is IM FELL English by Igino Marini. English voices use Kokoro. Each film has its own score generated with Google Gemini and edited to picture.
             </p>
+            <p>
+              <span data-zh="木凿划过桦木的实录来自 Frostnox：">Birchwood chisel recordings by Frostnox:</span>
+              <a href="https://freesound.org/people/Frostnox/sounds/796654/">Wood Carve 1</a> ·
+              <a href="https://freesound.org/people/Frostnox/sounds/796655/">Wood Carve 2</a>
+              (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+              <span data-zh="片中节选、调速并混合了这些录音。羊铃采用 Versilian Studios 录制的两次牛铃敲击。">The recordings were excerpted, retimed and mixed. Two acoustic cowbell strikes from Versilian Studios give the ewe her bell.</span>
+            </p>
+            <a href="media/sound-credits.json" data-zh="全部实物录音与授权 ↗">All field recordings and licences ↗</a>
             <a
               href="https://lemomo-ai.github.io/lemo-opuscar/styles/woodcut/"
               data-zh="LemoLab 的木刻原片 ↗"
