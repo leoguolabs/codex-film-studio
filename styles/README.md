@@ -409,9 +409,9 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>36 / <code>shadow-puppet</code></sub>
 <h3>Shadow Puppetry</h3>
 <sub>灯下皮影</sub>
-<p>Pierced dyed-hide rod puppets against a lamp-lit cotton screen.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
-<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">Shadow Puppetry · two films</a> · <a href="../styles/shadow-puppet/STYLE.md">Style guide</a> · <a href="../styles/shadow-puppet/prompt.txt">Prompt</a> · <a href="../styles/shadow-puppet/starter">Project files</a></sub>
+<p>Lift a rod to free a mill wheel, step behind the lamp-lit cloth, then follow a moth to the ferry bell.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Enter the lamplit theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">The Sleeping Wheel &amp; The Quiet Bell</a> · <a href="../styles/shadow-puppet/STYLE.md">Style guide</a> · <a href="../styles/shadow-puppet/prompt.txt">Prompt</a> · <a href="../styles/shadow-puppet/starter">Project files</a></sub>
 </td>
 </tr>
 </table>
@@ -455,7 +455,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [扁平尺度漫游 / Scale Zoom](scale-zoom/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en) · [Into the Rings · two Scale Zoom films](https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [复古版画拼贴 / Vintage Engraving Collage](vintage-collage/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en) · [The Moving Plate · two collage films](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
-| [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [Shadow Puppetry · two films](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
+| [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 

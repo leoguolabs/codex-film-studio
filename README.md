@@ -422,8 +422,8 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>36 / <code>shadow-puppet</code></sub>
 <h3>Shadow Puppetry</h3>
 <sub>灯下皮影</sub>
-<p>Pierced dyed-hide rod puppets against a lamp-lit cotton screen.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Lift a rod to free a mill wheel, step behind the lamp-lit cloth, then follow a moth to the ferry bell.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Enter the lamplit theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
