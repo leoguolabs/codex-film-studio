@@ -33,6 +33,7 @@ const categories = {
   'sketchnote':['drawn','material','animation'],
   'vintage-collage':['material','drawn','animation'],
   'scale-zoom':['drawn','animation'],
+  'bauhaus-shapes':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],

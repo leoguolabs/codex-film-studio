@@ -2090,6 +2090,67 @@
           "styles/vintage-collage/showcase/art/table.webp"
         ]
       }
+    },
+    {
+      "id": "bauhaus-shapes",
+      "name": "Bauhaus Shapes",
+      "name_zh": "包豪斯几何",
+      "description": "Roll a wheel to trace a cycloid, then unfold four triangles into two squares. Watch both geometry films and hear their scores.",
+      "description_zh": "滚动圆轮画出摆线，再把四块三角形拼成两个正方形。看两部几何短片，听它们的配乐与动作音效。",
+      "status": "renderer-ready",
+      "status_note": "Editable matte print renderer, English speech, MIDI and synchronized contact sounds.",
+      "status_note_zh": "可编辑纸面绘制、英文配音、MIDI 乐谱与同步接触音效。",
+      "guide": "styles/bauhaus-shapes/STYLE.md",
+      "readme": "styles/bauhaus-shapes/README.md",
+      "prompt": "styles/bauhaus-shapes/prompt.txt",
+      "template": "styles/bauhaus-shapes/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "plate.py",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "bauhaus-geometry-double-bill",
+          "title": "Rolling Once & Double the Square",
+          "title_zh": "滚动一圈 · 正方形的两倍",
+          "page": "styles/bauhaus-shapes/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/bauhaus-shapes/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/bauhaus-shapes.jpg",
+      "preview_zh": "docs/readme/frames/bauhaus-shapes.jpg",
+      "preview_kind": "frame",
+      "public_assets": "styles/bauhaus-shapes/demo-assets.json",
+      "landing": {
+        "page": "styles/bauhaus-shapes/showcase/index.html",
+        "card_action": "Roll the wheel",
+        "card_action_zh": "转动圆轮",
+        "assets": [
+          "styles/bauhaus-shapes/showcase/plate.css",
+          "styles/bauhaus-shapes/showcase/geometry.mjs",
+          "styles/bauhaus-shapes/showcase/show.mjs",
+          "styles/bauhaus-shapes/showcase/rolling.webp",
+          "styles/bauhaus-shapes/showcase/square.webp",
+          "styles/bauhaus-shapes/showcase/tooth.png",
+          "styles/bauhaus-shapes/starter/fonts/Jost.ttf",
+          "styles/bauhaus-shapes/starter/fonts/OFL.txt"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2

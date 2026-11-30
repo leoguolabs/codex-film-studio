@@ -56,7 +56,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**34 styles** · 34 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**35 styles** · 35 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -403,6 +403,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>复古版画拼贴</sub>
 <p>Turn Muybridge’s horse plates with the wheel, then unfold Hooke’s flea. Two films made from archival prints, torn paper and original scores.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en"><img src="docs/readme/frames/bauhaus-shapes.jpg" alt="Bauhaus Shapes — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>35 / <code>bauhaus-shapes</code></sub>
+<h3>Bauhaus Shapes</h3>
+<sub>包豪斯几何</sub>
+<p>Roll a wheel to trace a cycloid, then unfold four triangles into two squares. Watch both geometry films and hear their scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

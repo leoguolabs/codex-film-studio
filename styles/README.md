@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**34 styles** · 34 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**35 styles** · 35 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -392,6 +392,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening">The Moving Plate · two collage films</a> · <a href="../styles/vintage-collage/STYLE.md">Style guide</a> · <a href="../styles/vintage-collage/prompt.txt">Prompt</a> · <a href="../styles/vintage-collage/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en"><img src="../docs/readme/frames/bauhaus-shapes.jpg" alt="Bauhaus Shapes — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>35 / <code>bauhaus-shapes</code></sub>
+<h3>Bauhaus Shapes</h3>
+<sub>包豪斯几何</sub>
+<p>Roll a wheel to trace a cycloid, then unfold four triangles into two squares. Watch both geometry films and hear their scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening">Rolling Once &amp; Double the Square</a> · <a href="../styles/bauhaus-shapes/STYLE.md">Style guide</a> · <a href="../styles/bauhaus-shapes/prompt.txt">Prompt</a> · <a href="../styles/bauhaus-shapes/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -432,6 +443,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [孔版套色印刷 / Risograph Print](risograph/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en) · [Midway Press · a risograph double bill](https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [扁平尺度漫游 / Scale Zoom](scale-zoom/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en) · [Into the Rings · two Scale Zoom films](https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [复古版画拼贴 / Vintage Engraving Collage](vintage-collage/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en) · [The Moving Plate · two collage films](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -469,6 +481,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **risograph** — 可编辑的三色套印着色器、镜头时钟、英文配音与分层配乐。 Three-plate WebGL compositor, film clock, English speech and layered score.
 - **scale-zoom** — 可编辑矢量绘制、镜头角色、尺度标尺与同步英语音频。 Editable Skia renderer, optical character, scale instrument and synchronized English audio.
 - **vintage-collage** — 纸桌、档案剪贴、活字、旁白及配乐工具已就绪。 Blank paper stage with mounted archive prints, per-letter type, voice, score and effects.
+- **bauhaus-shapes** — 可编辑纸面绘制、英文配音、MIDI 乐谱与同步接触音效。 Editable matte print renderer, English speech, MIDI and synchronized contact sounds.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
