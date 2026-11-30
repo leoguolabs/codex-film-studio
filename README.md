@@ -343,7 +343,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <h3>Pop-Up Storybook</h3>
 <sub>纸艺立体书</sub>
 <p>Turn a hinged watercolor coast by scrolling, then watch a birthday letter and a button ferry make their crossings.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">▶ Watch online</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en#sound">Listen to the Gemini scores</a></p>
 </td>
 </tr>
 <tr>

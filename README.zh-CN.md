@@ -343,7 +343,7 @@ codex plugin add codex-film-studio@visiontrail
 <h3>纸艺立体书</h3>
 <sub>Pop-Up Storybook</sub>
 <p>滚动翻开水彩纸景，看一封蓝信抵达灯塔，一艘纽扣船渡过积水。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">▶ 在线播放</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">▶ 在线播放</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh#sound">听两首 Gemini 配乐</a></p>
 </td>
 </tr>
 <tr>
