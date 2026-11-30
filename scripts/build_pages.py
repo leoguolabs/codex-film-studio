@@ -138,7 +138,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "index.html", "catalog/studio.css", "catalog/studio.mjs",
         "catalog/home-theme.css", "catalog/home-theme.js",
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
-        "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
+        "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
         "catalog/agent-start.mjs",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
@@ -245,7 +245,8 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
     (output / "docs/readme/frames.json").write_text(json.dumps({
-        "frames": [{"style": frame["style"], "image": frame["image"]} for frame in frames],
+        "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh") if key in frame}
+                   for frame in frames],
     }, indent=2) + "\n")
     (output / "catalog-availability.json").write_text(json.dumps({
         "mode": "public",

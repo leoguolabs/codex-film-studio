@@ -21,6 +21,7 @@
 }
 .theme-toggle[hidden] { display: none; }
 .theme-toggle:hover { border-color: var(--green); }
+[data-theme="dark"] .theme-sun, [data-theme="light"] .theme-moon { display: none; }
 
 :root[data-theme="light"] {
   color-scheme: light;

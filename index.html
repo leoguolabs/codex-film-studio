@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101816">
+  <meta name="theme-color" content="#161a18">
   <meta name="description" content="Make films and animated videos with OpenAI Codex. Explore open-source styles, public samples, editable projects and production guides.">
   <title>Make Films and Animated Videos with Codex | Codex Film Studio</title>
 
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="catalog/studio-header.css">
   <script type="module" src="catalog/agent-start.mjs"></script>
   <script type="module" src="catalog/studio.mjs"></script>
-  <script type="module" src="catalog/edit-desk.mjs"></script>
+  <link rel="modulepreload" href="catalog/edit-desk.mjs">
   <link rel="icon" href="catalog/brand/studio-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="catalog/brand.css">
   <link rel="stylesheet" href="catalog/home-theme.css">
@@ -33,8 +33,8 @@
     <div class="header-tools">
       <div class="appearance-tools">
         <button type="button" class="theme-toggle" aria-pressed="false" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <span data-i18n="lightTheme">Light theme</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/></svg>
+          <span class="theme-sun" data-i18n="lightTheme">Light theme</span><span class="theme-moon" data-i18n="darkTheme">Dark theme</span>
         </button>
         <div class="language-switch" role="group" aria-label="Language">
           <button type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false">中文</button>
@@ -46,107 +46,43 @@
   </header>
 
   <main>
-    <section class="desk-hero" aria-labelledby="hero-title">
-      <div class="section-wrap desk-shell">
-        <div class="desk-intro">
-          <div>
-            <h1 id="hero-title" data-i18n="deskHeadline">Find your film’s style.</h1>
-            <p data-i18n="productDefinition">Preview shots on the timeline, then explore the guides and tools behind each style.</p>
+    <section class="desk-hero" id="edit-desk" aria-labelledby="hero-title">
+      <div class="desk-stage">
+        <div class="desk-copy">
+          <h1 id="hero-title"><i class="desk-splice" aria-hidden="true"></i><span data-i18n="deskHeadline">The cutting room</span></h1>
+          <div class="desk-caption">
+            <p class="desk-index"><span data-desk-number>01</span><span class="desk-index-rule" aria-hidden="true"></span><span data-desk-count></span></p>
+            <h2 class="desk-title" data-i18n="deskFirst">Ukiyo-e Woodblock</h2>
+            <a class="desk-watch" href="styles/ukiyoe/showcase/index.html"><span data-i18n="deskWatch">Watch sample</span><span aria-hidden="true">↗</span></a>
           </div>
-          <div class="desk-actions">
-            <a class="button primary" href="#library"><span data-i18n="explore">Browse the style library</span><span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#create"><span data-i18n="create">Create a film</span><span aria-hidden="true">↗</span></a>
+          <a class="desk-library" href="#library"><span data-i18n="explore">Browse all styles</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="desk-program">
+          <div class="desk-program-head"><span><i class="desk-tally" aria-hidden="true"></i><span data-i18n="deskProgram">Program monitor</span></span><span aria-hidden="true">16:9</span></div>
+          <div class="desk-screen">
+            <img class="desk-poster" src="docs/readme/frames/ukiyoe.jpg" width="1280" height="720" alt="" fetchpriority="high">
+            <video class="desk-video" muted playsinline preload="none" loop aria-hidden="true"></video>
           </div>
+          <div class="desk-slate"><span class="desk-film" data-i18n="deskFirstFilm">The Wind Has a Tail</span><button class="desk-expand" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span data-desk-full-label data-i18n="deskExpand">Full screen</span></button></div>
         </div>
-
-        <div class="edit-desk" id="edit-desk">
-          <section class="desk-bin" aria-labelledby="desk-bin-title">
-            <div class="desk-panel-bar"><h2 id="desk-bin-title" data-i18n="deskBin">Source bin</h2></div>
-            <ul class="desk-sources">
-              <li><button type="button" class="desk-source" data-shot="paper-lantern" aria-pressed="true" disabled>
-                <img src="docs/readme/frames/paper-lantern.jpg" width="96" height="54" alt="">
-                <span data-i18n="deskLantern">Paper Lightbox</span>
-              </button></li>
-              <li><button type="button" class="desk-source" data-shot="papercut-red" aria-pressed="false" disabled>
-                <img src="docs/readme/frames/papercut-red.jpg" width="96" height="54" alt="">
-                <span data-i18n="deskPaper">Vermilion Paper Cut</span>
-              </button></li>
-              <li><button type="button" class="desk-source" data-shot="ink-wash" aria-pressed="false" disabled>
-                <img src="docs/readme/frames/ink-wash.jpg" width="96" height="54" alt="">
-                <span data-i18n="deskInk">Xuan Ink Wash</span>
-              </button></li>
-            </ul>
-          </section>
-
-          <section class="desk-program" aria-labelledby="desk-program-title">
-            <div class="desk-panel-bar"><h2 id="desk-program-title" data-i18n="deskProgram">Program monitor</h2><span class="desk-mono">16:9</span></div>
-            <div class="desk-monitor" id="desk-monitor">
-              <div class="desk-picture">
-                <img class="desk-still" src="docs/readme/frames/paper-lantern.jpg" alt="" width="960" height="540" fetchpriority="high">
-                <canvas width="960" height="540" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="desk-transport">
-              <span class="desk-timecode desk-mono">00:00:00:00</span>
-              <div class="desk-transport-buttons">
-                <button type="button" data-cut="-1" aria-label="Previous edit" disabled><span class="desk-skip-icon" aria-hidden="true"></span></button>
-                <button type="button" class="desk-play" aria-keyshortcuts="Space" disabled>
-                  <span class="desk-play-icon" aria-hidden="true"></span>
-                  <span data-desk-start data-i18n="deskPlay">Play sequence</span>
-                  <span data-desk-stop data-i18n="deskPause" hidden>Pause sequence</span>
-                </button>
-                <button type="button" data-cut="1" aria-label="Next edit" disabled><span class="desk-skip-icon" aria-hidden="true"></span></button>
-              </div>
-              <span class="desk-duration desk-mono">00:00:09:00</span>
-            </div>
-          </section>
-
-          <section class="desk-timeline" aria-labelledby="desk-timeline-title">
-            <div class="desk-panel-bar">
-              <h2 id="desk-timeline-title" data-i18n="deskTimeline">Timeline</h2>
-              <p class="desk-hint" id="desk-hint">
-                <span data-desk-scroll data-i18n="deskScrollHint" hidden>Scroll or drag the playhead</span>
-                <span data-desk-manual data-i18n="deskManualHint" hidden>Drag the playhead to scrub</span>
-              </p>
-              <span class="desk-mono">24 FPS</span>
-            </div>
-            <div class="desk-track">
-              <div class="desk-track-name desk-mono" aria-hidden="true">V1</div>
-              <div class="desk-rail">
-                <div class="desk-ruler desk-mono" aria-hidden="true"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span></div>
-                <div class="desk-clips" aria-hidden="true">
-                  <div class="desk-clip" data-segment="paper-lantern" data-current><img src="docs/readme/frames/paper-lantern.jpg" width="96" height="54" alt=""><span data-i18n="deskLantern">Paper Lightbox</span></div>
-                  <div class="desk-clip" data-segment="papercut-red"><img src="docs/readme/frames/papercut-red.jpg" width="96" height="54" alt=""><span data-i18n="deskPaperShort">Paper Cut</span></div>
-                  <div class="desk-clip" data-segment="ink-wash"><img src="docs/readme/frames/ink-wash.jpg" width="96" height="54" alt=""><span data-i18n="deskInkShort">Ink Wash</span></div>
-                </div>
-                <span class="desk-playhead" aria-hidden="true"></span>
-                <input class="desk-scrub" type="range" min="0" max="216" step="1" value="0" aria-label="Sequence playhead" aria-describedby="desk-hint" aria-controls="desk-monitor" disabled>
-              </div>
-            </div>
-          </section>
-
-          <section class="desk-inspector" aria-labelledby="desk-style-title">
-            <div class="desk-panel-bar"><h2 id="desk-style-title" data-i18n="deskNotes">Style notes</h2></div>
-            <div class="desk-note" data-note="paper-lantern">
-              <h3 data-i18n="deskLantern">Paper Lightbox</h3>
-              <p class="desk-film-name" data-i18n="deskLanternFilm">The Bell in the Fog</p>
-              <p class="desk-note-copy" data-i18n="deskLanternDetail">Layered paper silhouettes and a warm window give a miniature harbor its depth.</p>
-              <a href="styles/paper-lantern/showcase/index.html#screening" data-desk-style="paper-lantern"><span data-i18n="deskWatch">Watch the film</span><span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="desk-note" data-note="papercut-red" hidden>
-              <h3 data-i18n="deskPaper">Vermilion Paper Cut</h3>
-              <p class="desk-film-name" data-i18n="deskPaperFilm">The Wind’s Two Tails</p>
-              <p class="desk-note-copy" data-i18n="deskPaperDetail">A fold opens into a mirrored cutout. The shape of the paper creates the movement.</p>
-              <a href="styles/papercut-red/showcase/index.html#screening" data-desk-style="papercut-red"><span data-i18n="deskWatch">Watch the film</span><span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="desk-note" data-note="ink-wash" hidden>
-              <h3 data-i18n="deskInk">Xuan Ink Wash</h3>
-              <p class="desk-film-name" data-i18n="deskInkFilm">A Mouthful of Moon</p>
-              <p class="desk-note-copy" data-i18n="deskInkDetail">The heron’s strike brings wet brushstrokes, paper grain, and open space into motion.</p>
-              <a href="styles/ink-wash/showcase/index.html#screening" data-desk-style="ink-wash"><span data-i18n="deskWatch">Watch the film</span><span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
+      </div>
+      <div class="desk-console">
+        <div class="desk-controls">
+          <div class="desk-transport" role="group" aria-label="Playback">
+            <button class="desk-skip" type="button" data-cut="-1" aria-label="Previous edit" disabled><i aria-hidden="true"></i></button>
+            <button class="desk-play" type="button" aria-keyshortcuts="Space" aria-label="Play sequence" disabled><i aria-hidden="true"></i><span class="visually-hidden" data-i18n="deskPlay">Play sequence</span></button>
+            <button class="desk-skip" type="button" data-cut="1" aria-label="Next edit" disabled><i aria-hidden="true"></i></button>
+          </div>
+          <span class="desk-timecode" aria-hidden="true">00:00:00:00</span>
+          <div class="desk-rail">
+            <div class="desk-progress" aria-hidden="true"><i></i></div>
+            <input class="desk-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Sequence playhead" disabled>
+          </div>
+          <span class="desk-duration" aria-hidden="true"></span>
         </div>
+        <div class="desk-strip-head"><h2 data-i18n="deskTimeline">Timeline</h2><p data-i18n="productDefinition">Scrub the reel or choose a shot.</p></div>
+        <div class="desk-strip" aria-label="Style clips" role="group"></div>
+        <p class="desk-media-error" role="status" hidden data-i18n="deskUnavailable">The preview could not load. Choose a style to open its sample.</p>
       </div>
     </section>
 

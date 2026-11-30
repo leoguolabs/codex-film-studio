@@ -76,13 +76,21 @@ class PortalTests(unittest.TestCase):
             for asset in ['catalog/studio.mjs', 'catalog/studio.css',
                           'catalog/brand.css', 'catalog/brand/studio-logo.svg']:
                 self.assertIn(f'{asset}?v=portal-test', homepage)
-            for asset in ['catalog/home-theme.css', 'catalog/home-theme.js',
-                          'catalog/homepage.css', 'catalog/edit-desk.css', 'catalog/edit-desk.mjs',
-                          *[f'docs/readme/frames/{name}.jpg' for name in ('paper-lantern', 'papercut-red', 'ink-wash')]]:
+            reel = json.loads((output / 'catalog/desk-reel.json').read_text())
+            cut_ids = [cut['id'] for cut in reel['cuts']]
+            self.assertEqual(len(cut_ids), len(set(cut_ids)))
+            registered_ids = [entry['id'] for entry in catalog['styles']]
+            desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
+                           'catalog/edit-desk.css', 'catalog/edit-desk.mjs']
+            for asset in desk_assets:
                 self.assertTrue((output / asset).is_file())
-                for relative in ['index.html', 'zh/index.html']:
-                    self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"',
-                                  (output / relative).read_text())
+            for relative in ['index.html', 'zh/index.html']:
+                html = (output / relative).read_text()
+                self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
+                extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
+                self.assertCountEqual(cut_ids + extras, registered_ids)
+                for asset in desk_assets:
+                    self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"', html)
             self.assertTrue((output / 'catalog/agent-start.mjs').is_file())
             # A <base> from a retained film must not redirect the shared entry
             # module into that production's media directory on GitHub Pages.
@@ -136,7 +144,7 @@ class PortalTests(unittest.TestCase):
             self.assertFalse(list(output.rglob('combined-delivery-manifest.json')))
             for frame in json.loads((output / 'docs/readme/frames.json').read_text())['frames']:
                 self.assertTrue((output / frame['image']).is_file())
-                self.assertEqual(set(frame), {'style', 'image'})
+                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh'})
             with self.assertRaises(FileExistsError):
                 build_site(demo, output)
 

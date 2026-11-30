@@ -120,7 +120,7 @@ class SearchTests(unittest.TestCase):
                     self.assertEqual(len(doc.attrs('h1')),1)
                     self.assertEqual(doc.attrs('html')[0]['data-site-root'],prefix)
                     self.assertEqual(doc.attrs('html')[0]['lang'],'zh-CN' if lang=='zh' else 'en')
-                    browse = [a for a in doc.attrs('a') if a.get('class') == 'button primary']
+                    browse = [a for a in doc.attrs('a') if a.get('class') == 'desk-library']
                     self.assertEqual([a['href'] for a in browse], ['#library'])
                     text=' '.join(doc.text)
                     self.assertIn('播放序列' if lang=='zh' else 'Play sequence', text)

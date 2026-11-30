@@ -1,216 +1,302 @@
-// Use the same publicly released frame sheets as the individual screening rooms.
-const lightboxRelease = 'https://github.com/leoguolabs/codex-film-studio/releases/download/paper-lightbox-night-windows-v1/';
-const paperRelease = 'https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/';
-const sources = {
-  'paper-lantern': { sheets: [lightboxRelease + 'window-frames.webp'], columns: 4, rows: 8, count: 32 },
-  'papercut-red': { sheets: [paperRelease + 'paper-fold-frames.webp'], columns: 5, rows: 6, count: 30 },
-  'ink-wash': {
-    sheets: Array.from({length: 7}, (_, index) => 'styles/ink-wash/showcase/media/moon-ink-' + index + '.webp'),
-    columns: 2, rows: 3, count: 42,
-  },
-};
+// A single native video keeps the decoder and the edit points continuous between styles.
+export function mountDesk(reel, describe, translate, otherStyles) {
+  const desk = document.querySelector('.desk-hero');
+  const screen = desk.querySelector('.desk-screen');
+  const video = screen.querySelector('video');
+  const poster = screen.querySelector('img');
+  const strip = desk.querySelector('.desk-strip');
+  const rail = desk.querySelector('.desk-rail');
+  const scrub = rail.querySelector('input');
+  const play = desk.querySelector('.desk-play');
+  const expand = desk.querySelector('.desk-expand');
+  const watch = desk.querySelector('.desk-watch');
+  const warning = desk.querySelector('.desk-media-error');
+  const title = desk.querySelector('.desk-title');
+  const film = desk.querySelector('.desk-film');
+  const number = desk.querySelector('[data-desk-number]');
+  const clock = desk.querySelector('.desk-timecode');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const {fps, secondsPerCut, cuts} = reel;
+  const total = secondsPerCut * cuts.length;
+  const maxFrame = total * fps - 1;
+  const pad = value => String(value).padStart(2, '0');
+  const fullClock = frame => [Math.floor(frame / fps / 3600), Math.floor(frame / fps / 60) % 60,
+    Math.floor(frame / fps) % 60, frame % fps].map(pad).join(':');
+  let active = -1;
+  let frame = -1;
+  let tick = 0;
+  let pending = null;
+  let requestedTime = null;
+  let onScreen = false;
+  let wantsPlay = !reduced.matches && !navigator.connection?.saveData;
+  let needsRetry = false;
+  let dragging = false;
+  let lastStripGesture = -Infinity;
+  let returnFocus = null;
+  let fallbackSiblings = [];
 
-const desk = document.querySelector('.edit-desk');
-const hero = desk.closest('.desk-hero');
-const monitor = desk.querySelector('.desk-monitor');
-const still = monitor.querySelector('.desk-still');
-const canvas = monitor.querySelector('canvas');
-const context = canvas.getContext('2d');
-const timecode = desk.querySelector('.desk-timecode');
-const duration = desk.querySelector('.desk-duration');
-const rail = desk.querySelector('.desk-rail');
-const scrub = rail.querySelector('.desk-scrub');
-const play = desk.querySelector('.desk-play');
-const playLabel = play.querySelector('[data-desk-start]');
-const pauseLabel = play.querySelector('[data-desk-stop]');
-const previous = desk.querySelector('[data-cut="-1"]');
-const next = desk.querySelector('[data-cut="1"]');
-const notes = [...desk.querySelectorAll('[data-note]')];
-const segments = [...rail.querySelectorAll('[data-segment]')];
-const shots = [...desk.querySelectorAll('[data-shot]')].map(button => ({
-  id: button.dataset.shot,
-  button,
-  poster: button.querySelector('img').src,
-  ...sources[button.dataset.shot],
-}));
-const root = new URL(document.documentElement.dataset.siteRoot ?? '../', import.meta.url);
-const revision = new URL(import.meta.url).searchParams.get('v');
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-const fps = 24;
-const clipFrames = fps * 3;
-const sequenceEnd = shots.length * clipFrames;
-const sheets = new Map();
-let position = 0, active = -1, lastPainted = -1, request = 0;
-let playbackStart = null, manualAt = null, userChoseFrame = false;
-let scrollStart = 0, scrollTravel = 200, heroBottom = 0;
-
-function format(frame) {
-  const seconds = Math.floor(frame / fps);
-  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60, frame % fps]
-    .map(part => String(part).padStart(2, '0')).join(':');
-}
-
-function loadSheet(shot, index) {
-  const path = shot.sheets[index];
-  if (!path) return null;
-  if (!sheets.has(path)) {
-    const image = new Image();
-    image.decoding = 'async';
-    image.onload = drawShot;
-    const url = new URL(path, root);
-    if (revision && url.origin === root.origin) url.searchParams.set('v', revision);
-    sheets.set(path, image);
-    image.src = url.href;
+  function makeClip(cut, index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'desk-clip';
+    button.dataset.shot = cut.id;
+    const art = document.createElement('img');
+    art.width = 128;
+    art.height = 72;
+    art.alt = '';
+    art.loading = index < 5 ? 'eager' : 'lazy';
+    art.src = describe(cut).poster;
+    const caption = document.createElement('span');
+    const ordinal = document.createElement('span');
+    ordinal.className = 'desk-clip-no';
+    ordinal.setAttribute('aria-hidden', 'true');
+    ordinal.textContent = pad(index + 1);
+    const label = document.createElement('span');
+    label.className = 'desk-clip-name';
+    caption.append(ordinal, label);
+    button.append(art, caption);
+    return button;
   }
-  return sheets.get(path);
-}
+  // The deployed pages already contain the strip. A source checkout builds the same controls here.
+  if (!strip.childElementCount) strip.append(...cuts.map(makeClip));
+  const clips = [...strip.querySelectorAll('button[data-shot]')];
+  const extras = otherStyles.map(style => {
+    let link = strip.querySelector('[data-desk-extra="' + CSS.escape(style.id) + '"]');
+    if (!link) {
+      link = document.createElement('a');
+      link.className = 'desk-clip';
+      link.dataset.deskExtra = style.id;
+      const contents = makeClip(style, 0);
+      contents.querySelector('.desk-clip-no').textContent = '↗';
+      link.append(...contents.children);
+      strip.append(link);
+    }
+    return link;
+  });
+  const duration = desk.querySelector('.desk-duration');
+  duration.textContent = pad(Math.floor(total / 60)) + ':' + pad(total % 60);
+  desk.querySelector('[data-desk-count]').textContent = pad(cuts.length);
+  rail.style.setProperty('--cut-width', (100 / cuts.length) + '%');
+  scrub.max = maxFrame;
+  for (const control of desk.querySelectorAll('button:disabled,input:disabled')) control.disabled = false;
+  expand.hidden = false;
 
-function drawShot() {
-  if (!context || active < 0 || (!motion.matches && !userChoseFrame)) return;
-  const shot = shots[active];
-  const relative = position - active * clipFrames;
-  const sample = Math.min(shot.count - 1, Math.floor(relative * shot.count / clipFrames));
-  if (sample === lastPainted) return;
-  const cells = shot.columns * shot.rows;
-  const sheetIndex = Math.floor(sample / cells);
-  const cell = sample % cells;
-  const sheet = loadSheet(shot, sheetIndex);
-  if (!sheet?.complete || !sheet.naturalWidth) {
-    if (lastPainted < 0) monitor.dataset.picture = 'still';
-    return;
+  function revealClip(index, instant) {
+    const button = clips[index];
+    const delta = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    if (delta >= 0 && delta + button.offsetWidth <= strip.clientWidth) return;
+    strip.scrollTo({left: strip.scrollLeft + delta - (strip.clientWidth - button.offsetWidth) / 2,
+      behavior: instant || reduced.matches ? 'instant' : 'smooth'});
   }
-  // Warm just the adjacent sheet before a cut or sheet boundary becomes visible.
-  if (cell >= cells - 2) loadSheet(shot, sheetIndex + 1);
-  if (relative >= clipFrames * 0.62 && shots[active + 1]) loadSheet(shots[active + 1], 0);
-  const width = sheet.naturalWidth / shot.columns;
-  const height = sheet.naturalHeight / shot.rows;
-  const scale = Math.min(canvas.width / width, canvas.height / height);
-  const targetWidth = width * scale;
-  const targetHeight = height * scale;
-  context.fillStyle = '#090d11';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(sheet, (cell % shot.columns) * width, Math.floor(cell / shot.columns) * height, width, height,
-    (canvas.width - targetWidth) / 2, (canvas.height - targetHeight) / 2, targetWidth, targetHeight);
-  lastPainted = sample;
-  monitor.dataset.picture = 'frames';
-  monitor.dataset.sample = String(sample);
-}
 
-function labelPlayhead() {
-  const name = shots[active].button.textContent.trim();
-  scrub.setAttribute('aria-valuetext', format(position) + ' · ' + name);
-}
-
-function render(frame) {
-  const value = Math.min(sequenceEnd, Math.max(0, Math.round(frame)));
-  if (value === position && active !== -1) return drawShot();
-  position = value;
-  const index = Math.min(shots.length - 1, Math.floor(position / clipFrames));
-  if (index !== active) {
+  function showCut(index, follow = true) {
+    if (active >= 0) clips[active].setAttribute('aria-pressed', 'false');
     active = index;
-    const shot = shots[active];
-    lastPainted = -1;
-    monitor.dataset.picture = 'still';
-    monitor.dataset.shot = shot.id;
-    delete monitor.dataset.sample;
-    still.src = shot.poster;
-    shots.forEach((item, i) => item.button.setAttribute('aria-pressed', String(i === active)));
-    for (const note of notes) note.hidden = note.dataset.note !== shot.id;
-    for (const segment of segments) segment.toggleAttribute('data-current', segment.dataset.segment === shot.id);
+    const shot = describe(cuts[index]);
+    desk.dataset.shot = cuts[index].id;
+    title.textContent = shot.name;
+    film.textContent = shot.film;
+    number.textContent = pad(index + 1);
+    watch.href = shot.href;
+    poster.src = shot.poster;
+    clips[index].setAttribute('aria-pressed', 'true');
+    if (follow && !strip.querySelector(':focus-visible') && performance.now() - lastStripGesture > 1500) {
+      revealClip(index, dragging);
+    }
   }
-  timecode.textContent = format(position);
-  rail.style.setProperty('--playhead', (100 * position / sequenceEnd) + '%');
-  scrub.value = position;
-  previous.disabled = position === 0;
-  next.disabled = position === sequenceEnd;
-  labelPlayhead();
-  drawShot();
-}
 
-function setPlayback(start) {
-  playbackStart = start;
-  const playing = start !== null;
-  play.dataset.playing = String(playing);
-  playLabel.hidden = playing;
-  pauseLabel.hidden = !playing;
-}
-
-function seek(frame) {
-  manualAt = window.scrollY;
-  userChoseFrame = true;
-  setPlayback(null);
-  render(frame);
-}
-
-function togglePlayback() {
-  if (playbackStart !== null) return seek(position);
-  seek(position === sequenceEnd ? 0 : position);
-  setPlayback(performance.now() - position * 1000 / fps);
-  schedule();
-}
-
-function update(timestamp) {
-  request = 0;
-  const scroll = window.scrollY;
-  if (manualAt !== null && Math.abs(scroll - manualAt) > 24) {
-    manualAt = null;
-    if (playbackStart !== null) setPlayback(null);
+  function paint(time) {
+    const position = Math.min(maxFrame, Math.max(0, Math.floor(time * fps + 0.0001)));
+    if (position === frame) return;
+    frame = position;
+    const index = Math.floor(position / (secondsPerCut * fps));
+    if (index !== active) showCut(index);
+    const fraction = position / maxFrame;
+    rail.style.setProperty('--fraction', fraction);
+    rail.style.setProperty('--played', (100 * fraction) + '%');
+    clock.textContent = fullClock(frame);
+    scrub.value = frame;
+    if (document.activeElement === scrub || frame % fps === 0) {
+      scrub.setAttribute('aria-valuetext', clock.textContent + ' · ' + title.textContent);
+    }
   }
-  if (playbackStart !== null) {
-    render((timestamp - playbackStart) * fps / 1000);
-    if (position < sequenceEnd) schedule();
-    else setPlayback(null);
-    return;
+
+  function advance() {
+    tick = 0;
+    if (requestedTime === null) paint(video.currentTime);
+    if (!video.paused && onScreen && !document.hidden) tick = requestAnimationFrame(advance);
   }
-  if (!motion.matches || manualAt !== null || scroll > heroBottom || desk.querySelector('.desk-note a:focus-visible')) return;
-  render((scroll - scrollStart) * sequenceEnd / scrollTravel);
-}
+  function playbackLabel() {
+    const playing = !needsRetry && !video.paused && !video.ended;
+    desk.toggleAttribute('data-playing', playing);
+    const label = translate(playing ? 'deskPause' : 'deskPlay');
+    play.setAttribute('aria-label', label);
+    play.querySelector('span').textContent = label;
+    play.title = label;
+  }
+  function load() {
+    if (video.hasAttribute('src') && !needsRetry) return;
+    const small = matchMedia('(max-width: 760px)').matches || navigator.connection?.saveData;
+    video.muted = true;
+    video.preload = 'auto';
+    video.src = small ? reel.mobileVideo : reel.video;
+    video.load();
+    needsRetry = false;
+    warning.hidden = true;
+  }
+  function syncPlayback() {
+    if (!wantsPlay || dragging || !onScreen || document.hidden) {
+      video.pause();
+      return;
+    }
+    load();
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError') {
+        wantsPlay = false;
+        playbackLabel();
+      }
+    });
+  }
+  function togglePlay() {
+    wantsPlay = video.paused;
+    syncPlayback();
+  }
 
-function schedule() {
-  if (!request) request = requestAnimationFrame(update);
-}
+  // Keep at most one native seek in flight. Pointer movement updates the playhead immediately.
+  function flushSeek() {
+    if (pending === null || !video.readyState || video.seeking) return;
+    const target = pending;
+    pending = null;
+    if (Math.abs(video.currentTime - target) < .001) {
+      requestedTime = null;
+      if (video.readyState >= 2) screen.dataset.picture = 'video';
+      return;
+    }
+    video.currentTime = target;
+  }
+  function seek(time) {
+    load();
+    const target = Math.max(0, Math.min(time, maxFrame / fps));
+    if (Math.floor(target / secondsPerCut) !== active) screen.dataset.picture = 'poster';
+    pending = requestedTime = target;
+    paint(target);
+    flushSeek();
+  }
+  function select(index) {
+    seek(((index + cuts.length) % cuts.length) * secondsPerCut);
+  }
+  function finishDrag() {
+    if (!dragging) return;
+    dragging = false;
+    syncPlayback();
+  }
 
-function measure() {
-  const offset = monitor.getBoundingClientRect();
-  scrollStart = Math.max(0, offset.top + window.scrollY - innerHeight * 0.62);
-  scrollTravel = Math.max(176, Math.min(315, offset.height * 1.12));
-  heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
-  schedule();
-}
+  function localize() {
+    clips.forEach((button, index) => {
+      const name = describe(cuts[index]).name;
+      button.querySelector('.desk-clip-name').textContent = name;
+      button.title = name;
+      button.setAttribute('aria-pressed', String(index === active));
+    });
+    extras.forEach((link, index) => {
+      const shot = describe(otherStyles[index]);
+      link.href = shot.href;
+      link.querySelector('.desk-clip-name').textContent = shot.name;
+    });
+    strip.setAttribute('aria-label', translate('deskClips'));
+    desk.querySelector('.desk-transport').setAttribute('aria-label', translate('deskTransport'));
+    expand.querySelector('span').textContent = translate(desk.hasAttribute('data-expanded') ? 'deskCollapse' : 'deskExpand');
+    playbackLabel();
+    showCut(Math.max(0, active), false);
+    scrub.setAttribute('aria-valuetext', clock.textContent + ' · ' + title.textContent);
+  }
 
-function motionHint() {
-  desk.querySelector('[data-desk-scroll]').hidden = !motion.matches;
-  desk.querySelector('[data-desk-manual]').hidden = motion.matches;
-}
+  function expanded(open, fallback = false) {
+    desk.toggleAttribute('data-expanded', open);
+    expand.setAttribute('aria-pressed', String(open));
+    expand.querySelector('span').textContent = translate(open ? 'deskCollapse' : 'deskExpand');
+    if (open && fallback) {
+      fallbackSiblings = [...desk.parentElement.children, ...document.body.children]
+        .filter(node => node instanceof HTMLElement && node !== desk && !node.contains(desk) && !node.inert);
+      fallbackSiblings.forEach(node => { node.inert = true; });
+    }
+    if (!open) {
+      fallbackSiblings.forEach(node => { node.inert = false; });
+      fallbackSiblings = [];
+      returnFocus?.focus({preventScroll: true});
+    }
+  }
+  async function toggleFullscreen() {
+    if (document.fullscreenElement === desk) return document.exitFullscreen();
+    if (desk.hasAttribute('data-expanded')) return expanded(false);
+    returnFocus = expand;
+    if (desk.requestFullscreen) {
+      try { await desk.requestFullscreen(); return; } catch { /* Use the viewport on embedded browsers. */ }
+    }
+    expanded(true, true);
+  }
 
-for (const [index, shot] of shots.entries()) {
-  shot.button.disabled = false;
-  shot.button.addEventListener('click', () => seek(index * clipFrames));
+  strip.addEventListener('click', event => {
+    const button = event.target.closest('button[data-shot]');
+    if (button) select(clips.indexOf(button));
+  });
+  for (const type of ['pointerdown', 'wheel']) {
+    strip.addEventListener(type, () => { lastStripGesture = performance.now(); }, {passive: true});
+  }
+  for (const button of desk.querySelectorAll('[data-cut]')) {
+    button.addEventListener('click', () => select(active + Number(button.dataset.cut)));
+  }
+  scrub.addEventListener('pointerdown', () => { dragging = true; video.pause(); });
+  scrub.addEventListener('input', () => seek(Number(scrub.value) / fps));
+  scrub.addEventListener('change', finishDrag);
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
+  play.addEventListener('click', togglePlay);
+  expand.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', () => expanded(document.fullscreenElement === desk));
+  desk.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && desk.hasAttribute('data-expanded') && !document.fullscreenElement) expanded(false);
+    if (event.code === 'Space' && event.target === scrub) {
+      event.preventDefault();
+      if (!event.repeat) togglePlay();
+    }
+  });
+  video.addEventListener('loadedmetadata', flushSeek);
+  video.addEventListener('loadeddata', () => {
+    flushSeek();
+    if (!video.seeking && requestedTime === null) screen.dataset.picture = 'video';
+  });
+  video.addEventListener('seeked', () => {
+    if (pending !== null) flushSeek();
+    if (video.seeking) return;
+    requestedTime = null;
+    screen.dataset.picture = 'video';
+    paint(video.currentTime);
+  });
+  video.addEventListener('playing', () => {
+    playbackLabel();
+    if (!video.seeking && requestedTime === null) screen.dataset.picture = 'video';
+    if (!tick) tick = requestAnimationFrame(advance);
+  });
+  video.addEventListener('pause', () => {
+    cancelAnimationFrame(tick);
+    tick = 0;
+    playbackLabel();
+  });
+  video.addEventListener('error', () => {
+    wantsPlay = false;
+    needsRetry = true;
+    screen.dataset.picture = 'poster';
+    warning.hidden = false;
+    playbackLabel();
+  });
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.intersectionRatio >= .15;
+    syncPlayback();
+  }, {threshold: .15}).observe(desk);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reduced.addEventListener('change', () => { wantsPlay = !reduced.matches; syncPlayback(); });
+  paint(0);
+  localize();
+  return {localize};
 }
-scrub.max = sequenceEnd;
-scrub.disabled = false;
-scrub.addEventListener('input', () => seek(Number(scrub.value)));
-previous.addEventListener('click', () => seek((Math.ceil(position / clipFrames) - 1) * clipFrames));
-next.addEventListener('click', () => seek((Math.floor(position / clipFrames) + 1) * clipFrames));
-play.disabled = false;
-play.addEventListener('click', togglePlayback);
-scrub.addEventListener('keydown', event => {
-  if (event.code !== 'Space') return;
-  event.preventDefault();
-  if (!event.repeat) togglePlayback();
-});
-new MutationObserver(labelPlayhead).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && playbackStart !== null) setPlayback(null);
-});
-motion.addEventListener('change', () => {
-  motionHint();
-  seek(position);
-});
-window.addEventListener('scroll', schedule, {passive: true});
-window.addEventListener('resize', measure);
-if ('ResizeObserver' in window) new ResizeObserver(measure).observe(hero);
-duration.textContent = format(sequenceEnd);
-motionHint();
-render(0);
-measure();

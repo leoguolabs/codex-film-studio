@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 import xml.etree.ElementTree as ET
 
 from update_style_index import production_kit_summary
@@ -219,6 +219,35 @@ def static_cards(catalog, base, lang, strings):
     return ''.join(cards)
 
 
+def desk_clips(reel, catalog, lang, prefix, revision):
+    entries = {style['id']: style for style in catalog['styles']}
+    buttons = []
+    for index, cut in enumerate(reel['cuts']):
+        style = entries[cut['id']]
+        name = escape(loc(style, 'name', lang))
+        poster = prefix + (loc(style, 'preview', lang) or style['poster'])
+        if revision:
+            poster += '?v=' + quote(revision, safe='')
+        buttons.append(
+            f'<button type="button" class="desk-clip" data-shot="{escape(style["id"])}" '
+            f'aria-pressed="{str(index == 0).lower()}" title="{name}" disabled>'
+            f'<img src="{escape(poster)}" width="128" height="72" alt="" loading="{"eager" if index < 5 else "lazy"}">'
+            f'<span><span class="desk-clip-no" aria-hidden="true">{index + 1:02d}</span>'
+            f'<span class="desk-clip-name">{name}</span></span></button>')
+    # A newly registered screening stays reachable while the next reel is being edited.
+    edited = {cut['id'] for cut in reel['cuts']}
+    for style in catalog['styles']:
+        if style['id'] in edited:
+            continue
+        name = escape(loc(style, 'name', lang))
+        poster = loc(style, 'preview', lang) or style.get('poster')
+        art = f'<img src="{escape(prefix + poster)}" width="128" height="72" alt="" loading="lazy">' if poster else ''
+        buttons.append(f'<a class="desk-clip" data-desk-extra="{escape(style["id"])}" '
+                       f'href="{escape(prefix + route(style, lang))}">{art}<span>'
+                       f'<span aria-hidden="true">↗</span><span class="desk-clip-name">{name}</span></span></a>')
+    return ''.join(buttons)
+
+
 def translate_home(source, strings):
     pattern = r'<([a-z][a-z0-9]*)([^>]*\bdata-i18n="([^"]+)"[^>]*)>.*?</\1>'
     return re.sub(pattern, lambda m: f'<{m[1]}{m[2]}>{strings[m[3]]}</{m[1]}>', source, flags=re.S)
@@ -337,6 +366,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     content = json.loads((ROOT/'catalog/search-content.json').read_text())
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = json.loads((ROOT/'catalog/case-studies.json').read_text())
+    reel = json.loads((ROOT/'catalog/desk-reel.json').read_text())
     entries = {}; home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     for lang in ['en','zh']:
@@ -350,6 +380,9 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('href="./"', f'href="{url}"')
         page = re.sub(r'<button type="button" data-language="(en|zh)"[^>]*>(.*?)</button>', lambda m:f'<a data-language="{m[1]}" href="{base + ("zh/" if m[1]=="zh" else "")}" lang="{"zh-CN" if m[1]=="zh" else "en"}" hreflang="{"zh-CN" if m[1]=="zh" else "en"}"'+(' aria-current="page"' if m[1]==lang else '')+f'>{m[2]}</a>',page)
         page = re.sub(r'(<div class="style-grid" id="style-grid"[^>]*>).*?(</div>)', lambda m:m[1]+static_cards(catalog,base,lang,strings[lang])+m[2],page,flags=re.S)
+        strip = '<div class="desk-strip" aria-label="Style clips" role="group">'
+        page = page.replace(strip + '</div>', strip + desk_clips(reel, catalog, lang, prefix, revision) + '</div>')
+        page = page.replace('<span data-desk-count></span>', f'<span data-desk-count>{len(reel["cuts"]):02d}</span>')
         count_label = strings[lang]['totalStyles'].format(count=len(catalog['styles']))
         page = page.replace('id="style-count" role="status"></p>',
                             f'id="style-count" role="status">{escape(count_label)}</p>')
@@ -360,7 +393,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('href="sitemap.xml"', f'href="{base}sitemap.xml"')
         page = re.sub(r'<noscript>.*?</noscript>', '<noscript><p class="noscript">'+('风格指南可直接阅读；搜索、筛选与详情弹窗需要 JavaScript。' if lang=='zh' else 'Read all style guides without JavaScript. Search, filters and detail dialogs use JavaScript.')+'</p></noscript>',page,flags=re.S)
         page = page.replace(f'placeholder="{strings["en"]["search"]}"', f'placeholder="{strings[lang]["search"]}"')
-        for label in ['search', 'filterLabel', 'deskScrub', 'deskPrevious', 'deskNext',
+        for label in ['search', 'filterLabel', 'deskScrub', 'deskPrevious', 'deskNext', 'deskPlay', 'deskClips', 'deskTransport',
                       'compareStyles', 'compareClose', 'close']:
             page = page.replace(f'aria-label="{strings["en"][label]}"', f'aria-label="{strings[lang][label]}"')
         graph=schema(base,url,title,desc,lang,date,[(loc(s,'name',lang),base+route(s,lang)) for s in catalog['styles']])

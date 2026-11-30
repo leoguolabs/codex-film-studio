@@ -1,4 +1,6 @@
-import copy from './strings.mjs';
+const moduleVersion = new URL(import.meta.url).search;
+const {default: copy} = await import('./strings.mjs' + moduleVersion);
+let deskController;
 const REPO = 'https://github.com/leoguolabs/codex-film-studio';
 const SITE = 'https://leoguolabs.github.io/codex-film-studio/';
 const LOCAL_SITE = 'http://127.0.0.1:8249/';
@@ -84,7 +86,7 @@ function pageURL(page) {
   return url.href;
 }
 function preview(entry, eager = false) {
-  const path = state.frames[entry.id] ?? localized(entry,'preview') ?? entry.poster;
+  const path = state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
   return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(t(entry.preview_kind === 'frame' ? 'frame' : 'sketch'))}" loading="${eager ? 'eager' : 'lazy'}">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
 }
 function previewPage(entry) {
@@ -166,7 +168,7 @@ async function setLanguage(language) {
   if (!PAGE_LANGUAGE) { const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url); }
   if (state.catalog) {
     renderStyles();
-    updateDeskLinks();
+    deskController?.localize();
     if (state.detail) renderDetail();
     if (compareDialog.open) renderComparison();
   }
@@ -193,16 +195,30 @@ function capabilitySummary(entry, includeStatus = false) {
   return `<dl class="capability-facts">${facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>`;
 }
 
-function updateDeskLinks() {
-  document.querySelectorAll('[data-desk-style]').forEach(link => {
-    const entry = state.catalog.styles.find(style => style.id === link.dataset.deskStyle);
-    const page = entry && (samplePage(entry) ?? stylePage(entry));
-    if (page) {
-      const url = new URL(pageURL(page));
-      if (!url.hash) url.hash = link.hash;
-      link.href = url.href;
-    }
-  });
+async function startDesk() {
+  const [module, response] = await Promise.all([
+    import('./edit-desk.mjs' + moduleVersion),
+    fetch(assetURL('catalog/desk-reel.json')),
+  ]);
+  if (!response.ok) throw new Error('Edit sequence HTTP ' + response.status);
+  const reel = await response.json();
+  const entries = new Map(state.catalog.styles.map(entry => [entry.id, entry]));
+  const edited = new Set(reel.cuts.map(cut => cut.id));
+  const otherStyles = state.catalog.styles.filter(entry => !edited.has(entry.id));
+  deskController = module.mountDesk(reel, cut => {
+    const entry = entries.get(cut.id);
+    const frame = state.frames[cut.id];
+    const page = samplePage(entry) ?? stylePage(entry);
+    const url = new URL(page ? pageURL(page) : guideURL(entry));
+    if (cut.film) url.searchParams.set('film', cut.film);
+    if (cut.anchor) url.hash = cut.anchor;
+    return {
+      name: localized(entry, 'name'),
+      film: frame ? localized(frame, 'title') ?? '' : '',
+      poster: assetURL(frame?.image ?? localized(entry, 'preview') ?? entry.poster),
+      href: url.href,
+    };
+  }, t, otherStyles);
 }
 
 function normalizeSearch(value) {
@@ -455,14 +471,14 @@ try {
     fetch(assetURL('docs/readme/frames.json')).then(response => response.ok ? response.json() : null).catch(() => null),
   ]);
   state.catalog = catalog; if (availability) state.availability = availability;
-  for (const frame of frames?.frames ?? []) state.frames[frame.style] = frame.image;
+  for (const frame of frames?.frames ?? []) state.frames[frame.style] = frame;
   const styleIds = new Set(catalog.styles.map(entry => entry.id));
   const params = new URLSearchParams(location.search);
   state.comparison = [...new Set(params.get('compare')?.split(',') ?? [])].filter(id => styleIds.has(id)).slice(0, 2);
   for (const button of filterButtons) button.disabled = false;
   searchInput.disabled = false;
   applySearch();
-  updateDeskLinks();
+  startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
   // Keep old root links to a specific edition or chapter working after the homepage moves.
   if (params.has('edition') || location.hash === '#film') {
     const target = new URL('styles/whiteboard/studio/index.html',SITE_ROOT);
