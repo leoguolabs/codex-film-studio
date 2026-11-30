@@ -45,6 +45,18 @@
       "bytes": 39537141,
       "sha256": "dde85084a5e3a11a9e3af9291dce7bb1c0af96d8c1d322c63b059d21cf8d6a54",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/kernel.mp4"
+    },
+    {
+      "name": "domino-web.mp4",
+      "bytes": 5263439,
+      "sha256": "4c31e88c1cbee18f010078c5290506e5551d630b236d202ec6bbf96c3b007de5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/domino-web.mp4"
+    },
+    {
+      "name": "kernel-web.mp4",
+      "bytes": 6099636,
+      "sha256": "8a5843365e85eb7edaed3a27a36d740db40cfd6b3f51cdc17c38c33b80a3aa23",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/kernel-web.mp4"
     }
   ]
 }
