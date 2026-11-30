@@ -47,6 +47,18 @@
       "bytes": 35216411,
       "sha256": "cb2ea75eb55897b9c7ad58e5dd1e27bb9cb094650f4233da00922e7c2564c73e",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift.mp4"
+    },
+    {
+      "name": "delivery-web.mp4",
+      "bytes": 3792635,
+      "sha256": "f9f189c288facad8cfe743b0a301195577b13944b6ed295ddef2f4dbabc1af8e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-web.mp4"
+    },
+    {
+      "name": "lift-web.mp4",
+      "bytes": 2817903,
+      "sha256": "97168246724dfd7fc6b336f247077f69e2a737d58bab5d68fc32c482ead5f59d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-web.mp4"
     }
   ]
 }
