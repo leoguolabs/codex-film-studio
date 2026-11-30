@@ -109,6 +109,34 @@ class SearchTests(unittest.TestCase):
                             self.assertIn(qa['q'], doc.text)
                             self.assertIn(qa['a'], doc.text)
 
+    def test_editing_guide_links_resolve_in_both_languages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            base = 'https://films.example/studio/'
+            self.make_site(out, 'https://films.example', '/studio/')
+            sitemap = set((out / 'sitemap.txt').read_text().splitlines())
+            media = base + 'styles/caption-news/showcase/media/'
+            for prefix in ['', 'zh/']:
+                home = base + prefix
+                home_links = {a['href'] for a in Document((out / prefix / 'index.html').read_text()).attrs('a')}
+                for path in ['guides/choose-video-editing-software/', 'guides/how-to-edit-a-video-with-codex/']:
+                    url = home + path
+                    self.assertIn(url, sitemap & home_links)
+                    doc = Document((out / prefix / path / 'index.html').read_text())
+                    self.assertEqual({a['hreflang']: a['href'] for a in doc.attrs('link', rel='alternate')},
+                                     {'en': base + path, 'zh-CN': base + 'zh/' + path, 'x-default': base + path})
+                    self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], url)
+                    for a in doc.attrs('a'):
+                        if a['href'].startswith(home + 'guides/') or a['href'].startswith(home + 'cases/'):
+                            self.assertIn(a['href'].split('#')[0], sitemap)
+                guide = Document((out / prefix / 'guides/how-to-edit-a-video-with-codex/index.html').read_text())
+                self.assertTrue(guide.attrs('section', id='subtitles'))
+                self.assertTrue(guide.attrs('a', href=media + 'captions.vtt'))
+                self.assertTrue(guide.attrs('a', href=media + 'manifest.json'))
+                style = Document((out / prefix / 'styles/caption-news/index.html').read_text())
+                self.assertTrue(style.attrs('a', href=media + 'manifest.json'))
+                self.assertTrue(style.attrs('a', href=home + 'guides/how-to-edit-a-video-with-codex/#subtitles'))
+
     def test_new_styles_are_discoverable_before_editorial_grouping(self):
         catalog = json.loads((ROOT / 'styles.json').read_text())
         groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())

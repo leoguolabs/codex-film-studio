@@ -15,6 +15,8 @@ DEFAULT_ORIGIN = 'https://leoguolabs.github.io'
 REPO = 'https://github.com/leoguolabs/codex-film-studio'
 AUTHOR = 'https://x.com/LeoGuoLabs'
 SELECTION_PATH = 'guides/choose-a-film-style/'
+EDITOR_PATH = 'guides/choose-video-editing-software/'
+EDIT_PATH = 'guides/how-to-edit-a-video-with-codex/'
 
 
 def site_base(origin, base_path):
@@ -187,6 +189,7 @@ def home_answers(lang, date, catalog, base):
         intro = '从选风格、编写场景到检查交付，先确认所选制作包和样片的实际范围。'
         qa = [
             ('如何用 Codex 开始制作？', '在 Codex 中打开完整仓库，描述主题、观众、风格、语言和时长。Agent 按仓库流程创建外部项目，准备依赖并执行制作与审阅；交付范围包括 MP4、可编辑工程和实际检查说明。', home+'#create', '创作入口'),
+            ('已经有素材了，该用什么剪辑工具？', '只需剪去首尾，可以用在线裁剪工具。需要逐帧选切点，用时间线剪辑软件。若要同时改镜头、解说和字幕，并输出多个版本，可以在 Codex 可编辑工程中一起调整。', home + EDITOR_PATH, '按任务选择剪辑软件'),
             ('样片能原样复现吗？', '理论上可以。实际还原程度取决于模型能力、思考强度、参考信息的完整程度，以及可用素材和制作环境。通过对照样片、反复渲染和调整，可以逐步提高还原度。', case, '白板样片案例'),
             ('需要什么依赖和输入？', '完整仓库包含根脚本、风格和共享方法，单独复制 Skill 目录不够。依赖按风格检查；白板示例用 Node、Python 与 FFmpeg。新主题需脚本、可用素材、录音或可访问的语音服务。', case+'#inputs', '依赖与公开输入'),
             ('配音和 TTS 怎么处理？', '可以导入现有录音，也可以让 Agent 使用仓库提供的 Edge TTS 工具生成配音，无需个人 API Key，但需要联网；已配置的 Chatterbox 服务也是一种选择。指定语言、音色和语速后，按实际音频时长安排画面与字幕，并检查发音、停顿和音画同步。复刻样片时，优先复用原配音。', REPO+'/blob/main/methods/narration.md', '配音与 TTS 指南'),
@@ -196,6 +199,7 @@ def home_answers(lang, date, catalog, base):
         intro = 'Choose a style, author the scenes and review the delivery against the actual scope of the package and sample.'
         qa = [
             ('How do I start with Codex?', 'Open the complete repository in Codex and describe the subject, audience, style, language and duration. The Agent follows the project workflow to create an external project, prepare dependencies, produce and review it. Delivery includes an MP4, editable project and actual review coverage.', home+'#create', 'Start a film'),
+            ('Which video editor should I use for existing footage?', 'For a quick trim, use an online trimmer. Use a timeline editor to choose exact cuts between takes. For a narrated film with several editions, a Codex project can keep the shots, script and captions together.', home + EDITOR_PATH, 'Choose video editing software'),
             ('Can I reproduce a sample exactly?', 'In principle, yes. How closely the result matches depends on the model’s capabilities and reasoning effort, the completeness of the reference, and the available assets and production environment. Comparing renders with the sample and iterating on them can improve fidelity.', case, 'Whiteboard sample walkthrough'),
             ('What dependencies and inputs do I need?', 'Use the full checkout, including root scripts, styles and shared methods; copying the Skill directory alone is insufficient. Dependencies vary by style. Whiteboard uses Node, Python and FFmpeg. New subjects need a script, usable assets, recordings or access to a voice service.', case+'#inputs', 'Dependencies and public inputs'),
             ('How do narration and TTS work?', 'You can import an existing recording or have the Agent generate narration with the included Edge TTS tools, which require internet access but no personal API key. A configured Chatterbox service is another option. Specify the language, voice and speaking rate, then align pictures and captions to the actual audio duration and review pronunciation, pauses and synchronization. For sample replays, reuse the original narration when available.', REPO+'/blob/main/methods/narration.md', 'Narration & TTS guide'),
@@ -296,9 +300,16 @@ def render_guide(style, content, group, base, prefix, lang, date, revision, stri
         if anchor:
             href += '#' + quote(anchor, safe='')
         resources.append((href, label))
+    evidence = {sample['media_manifest']: loc(sample, 'title', lang)
+                for sample in style.get('showcases', []) if sample['access'] == 'release' and sample.get('media_manifest')}
+    for path, label in evidence.items():
+        resources.append((base + path, f'{label} · ' + ('发布清单（JSON）' if zh else 'release manifest (JSON)')))
     if style['id'] == 'whiteboard':
         resources.append((home + 'cases/whiteboard-rebuild/',
                           '公开输入制作案例' if zh else 'Public-input production walkthrough'))
+    if style['id'] == 'caption-news':
+        resources.append((home + EDIT_PATH + '#subtitles',
+                          '对照这部样片学习字幕对时' if zh else 'Learn subtitle timing from this film'))
     showcases = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)} ↗</a></li>'
                         for href, label in resources)
     if not showcases: showcases = '<li>' + ('暂无公开影片，请从风格指南和工具开始。' if zh else 'No public film is registered; start with the guide and tools.') + '</li>'
@@ -386,6 +397,8 @@ def render_make_film(base, prefix, lang, date, revision):
             ('Render, review and deliver', 'Have the agent create an independent production project outside the library, coordinate the script, shots, sound and captions, and preview before rendering. Inspect stills and motion, listen for pronunciation and sync, and deliver the MP4 with the editable project and the scope of the actual review. A successful render alone is not a visual or listening review.'),
             ('Explore a real whiteboard example', f'The <a href="{home}cases/whiteboard-rebuild/">whiteboard production walkthrough</a> identifies the public inputs, available film and rebuild scope. Exact replay still depends on the original editable source, assets and environment being available.')]
     body = ''.join(f'<section><h2>{escape(h)}</h2><p>{content}</p></section>' for h, content in sections)
+    edit_label = '用已有素材剪片、加字幕和配乐' if zh else 'Edit existing footage, add subtitles and mix music'
+    body += f'<p><a href="{home}{EDIT_PATH}">{edit_label} →</a></p>'
     return field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
                        'whiteboard', '白板样片剧照' if zh else 'Whiteboard sample frame', 'scripts/build_search.py')
 
@@ -425,6 +438,22 @@ def render_selection(groups, content, base, prefix, lang, date, revision):
                        'catalog/style-selection.json', items)
 
 
+def render_editing_guide(guide, base, prefix, lang, date, revision):
+    copy = guide[lang]
+    home = base + ('zh/' if lang == 'zh' else '')
+    sections = []
+    for section in copy['sections']:
+        paragraphs = ''.join(f'<p>{escape(p)}</p>' for p in section['paragraphs'])
+        links = []
+        for link in section['links']:
+            href = link['href'].format(home=home, base=base, repo=REPO)
+            links.append(f'<li><a href="{escape(href, quote=True)}">{escape(link["label"])}</a></li>')
+        sections.append(f'<section id="{escape(section["id"], quote=True)}"><h2>{escape(section["heading"])}</h2>'
+                        f'{paragraphs}<ul>{"".join(links)}</ul></section>')
+    return field_guide(base, prefix, lang, date, revision, guide['path'], copy['heading'], copy['description'],
+                       copy['intro'], ''.join(sections), guide['frame'], copy['caption'], 'catalog/editing-guides.json')
+
+
 def field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
                 frame, caption, source, items=None):
     zh = lang == 'zh'
@@ -459,6 +488,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = json.loads((ROOT/'catalog/case-studies.json').read_text())
     reel = json.loads((ROOT/'catalog/desk-reel.json').read_text())
+    editing_guides = json.loads((ROOT / 'catalog/editing-guides.json').read_text())
+    editing_date = modified('catalog/editing-guides.json')
     groups = selection_sections(catalog)
     group_by_id = {style['id']: group for group in groups for style in group['styles']}
     selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
@@ -485,6 +516,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('<div class="collection-note">', capability_overview(catalog,lang)+'<div class="collection-note">')
         guide_url = url + 'guides/make-a-film-with-codex/'
         guide_link = f'<p class="film-tutorial-link section-wrap"><a href="{guide_url}">{"阅读 Codex 影片制作教程" if lang == "zh" else "Read the guide to making a film with Codex"} →</a></p>'
+        edit_label = '用已有素材剪视频' if lang == 'zh' else 'How to edit a video with existing footage'
+        guide_link += f'<p class="film-tutorial-link section-wrap"><a href="{url}{EDIT_PATH}">{edit_label} →</a></p>'
         selection_label = '按题材比较风格' if lang == 'zh' else 'Compare film styles by subject'
         selection_link = f'<p class="style-selection-link"><a class="text-link" href="{url}{SELECTION_PATH}">{selection_label} →</a></p>'
         page = page.replace('<div class="library-toolbar">', selection_link + '<div class="library-toolbar">')
@@ -503,6 +536,11 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         selection.parent.mkdir(parents=True, exist_ok=True)
         selection.write_text(render_selection(groups, content, base, prefix, lang, selection_date, revision))
         public_urls.add(url + SELECTION_PATH)
+        for guide in editing_guides:
+            target = (output / home_path).parent / guide['path'] / 'index.html'
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render_editing_guide(guide, base, prefix, lang, editing_date, revision))
+            public_urls.add(url + guide['path'])
         for style in catalog['styles']:
             style_date=modified(style['guide'],'catalog/style-selection.json','catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
             target=output/route(style,lang)/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
