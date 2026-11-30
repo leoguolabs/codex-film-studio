@@ -117,6 +117,22 @@ def optimize_large_jpegs(output, progressive_target=0):
     return saved
 
 
+def optimize_large_pngs(output, target):
+    """Shrink the largest public PNG copies until the gallery fits its byte budget."""
+    import oxipng
+
+    saved = 0
+    for path in sorted(output.rglob("*.png"), key=lambda p: p.stat().st_size, reverse=True):
+        original = path.read_bytes()
+        encoded = oxipng.optimize_from_memory(original, level=3)
+        if len(encoded) < len(original):
+            path.write_bytes(encoded)
+            saved += len(original) - len(encoded)
+            if saved >= target:
+                break
+    return saved
+
+
 def build_site(demo_root, output, revision="", published_roots=None, base_path="/codex-film-studio/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
     """Copy only the files needed by the public player, never a whole studio."""
     if output.exists():
@@ -273,7 +289,11 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             extra = optimize_large_jpegs(output, progressive_target=total_bytes - 999_800_000)
             total_bytes -= extra
             saved += extra
-        print(f"Lossless JPEG coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
+        if total_bytes > 1_000_000_000:
+            extra = optimize_large_pngs(output, total_bytes - 999_800_000)
+            total_bytes -= extra
+            saved += extra
+        print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
                          "Optimize the web previews before publishing.")

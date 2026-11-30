@@ -1,5 +1,5 @@
-@font-face{font-family:Cinzel;src:url(../starter/fonts/Cinzel-VF.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Fell;src:url(../starter/fonts/IMFellEnglish-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Cinzel;src:url(cinzel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;src:url(fell.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--paper:#f2e9d7;--detail:#dbb575;--muted:#c8bca8;--rule:#51483e}*{box-sizing:border-box}
 html{background:#141418;color:var(--paper);font-family:Georgia,"Songti SC",serif}body{margin:auto;max-width:1520px;padding:0 clamp(20px,5vw,76px)}
 a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid var(--detail);outline-offset:4px}
