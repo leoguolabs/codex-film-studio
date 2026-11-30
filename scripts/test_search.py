@@ -8,7 +8,7 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_search import ROOT, build_search, site_base, metadata, renderer_summary
+from build_search import ROOT, build_search, site_base, metadata, renderer_summary, selection_sections, SELECTION_PATH
 
 
 class Document(HTMLParser):
@@ -67,6 +67,59 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual({a['hreflang'] for a in page.attrs('link',rel='alternate')},{'en','zh-CN','x-default'})
                 self.assertIn(base+prefix+'cases/whiteboard-rebuild/',[a['href'] for a in page.attrs('a')])
                 self.assertTrue(page.json)
+
+    def test_selection_guide_and_style_answers_are_crawlable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            base = 'https://films.example/studio/'
+            catalog = self.make_site(out, 'https://films.example', '/studio/')
+            content = json.loads((ROOT / 'catalog/search-content.json').read_text())
+            urls = set((out / 'sitemap.txt').read_text().splitlines())
+            groups = selection_sections(catalog)
+            for lang, prefix in [('en', ''), ('zh', 'zh/')]:
+                root = base + prefix
+                url = root + SELECTION_PATH
+                chooser = Document((out / prefix / SELECTION_PATH / 'index.html').read_text())
+                self.assertIn(url, urls)
+                self.assertEqual([link['href'] for link in chooser.attrs('link', rel='canonical')], [url])
+                for code, expected in [('en', base), ('zh-CN', base + 'zh/'), ('x-default', base)]:
+                    self.assertEqual(chooser.attrs('link', rel='alternate', hreflang=code)[0]['href'], expected + SELECTION_PATH)
+                for entry in ['index.html', 'guides/make-a-film-with-codex/index.html']:
+                    parent = Document((out / prefix / entry).read_text())
+                    self.assertIn(url, [a['href'] for a in parent.attrs('a')])
+                style_links = [a['href'] for a in chooser.attrs('a') if a['href'].startswith(root + 'styles/')]
+                listing = next(n for n in chooser.json[0]['@graph'] if n['@type'] == 'CollectionPage')
+                self.assertEqual([i['url'] for i in listing['mainEntity']['itemListElement']], style_links)
+                self.assertCountEqual(style_links, [root + 'styles/' + s['id'] + '/' for s in catalog['styles']])
+                for group in groups:
+                    self.assertTrue(chooser.attrs('section', id=group['id']))
+                    for style in group['styles']:
+                        style_id = style['id']
+                        doc = Document((out / prefix / 'styles' / style_id / 'index.html').read_text())
+                        self.assertIn(url + '#' + group['id'], [a['href'] for a in doc.attrs('a')])
+                        copy = content[style_id][lang]
+                        self.assertEqual(doc.attrs('meta', name='description')[0]['content'], copy['use'])
+                        for sample in style.get('showcases', []):
+                            if sample['access'] == 'release':
+                                label = sample.get('title_zh', sample['title']) if lang == 'zh' else sample['title']
+                                self.assertIn(label + ' ↗', doc.text)
+                        for item in copy.get('best_for', []):
+                            self.assertIn(item, doc.text)
+                        for qa in copy.get('faq', []):
+                            self.assertIn(qa['q'], doc.text)
+                            self.assertIn(qa['a'], doc.text)
+
+    def test_new_styles_are_discoverable_before_editorial_grouping(self):
+        catalog = json.loads((ROOT / 'styles.json').read_text())
+        groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())
+        group_ids = [g['id'] for g in groups]
+        self.assertEqual(len(group_ids), len(set(group_ids)))
+        assignments = [style_id for group in groups for style_id in group['styles']]
+        self.assertEqual(len(assignments), len(set(assignments)))
+        self.assertTrue(set(assignments) <= {s['id'] for s in catalog['styles']})
+        new_style = {'id': 'future-style'}
+        catalog['styles'].append(new_style)
+        self.assertIn(new_style, selection_sections(catalog)[-1]['styles'])
 
     def test_default_deployment_targets_current_pages_host(self):
         # A successful Pages deployment can otherwise publish canonical URLs

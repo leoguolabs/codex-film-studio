@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ORIGIN = 'https://leoguolabs.github.io'
 REPO = 'https://github.com/leoguolabs/codex-film-studio'
 AUTHOR = 'https://x.com/LeoGuoLabs'
+SELECTION_PATH = 'guides/choose-a-film-style/'
 
 
 def site_base(origin, base_path):
@@ -98,7 +99,7 @@ def explicit_document(source):
     return '<!doctype html>' + html + '<head>' + prefix + '</head>' + body + '</html>'
 
 
-def metadata(source, title, description, url, image, lang='en', alternates=None, graph=None, noindex=False):
+def metadata(source, title, description, url, image, lang='en', alternates=None, graph=None, noindex=False, image_alt=None):
     # Metadata is emitted exactly once in the initial HTML response.
     source = explicit_document(source)
     source = re.sub(r'<title\b[^>]*>.*?</title>', '', source, flags=re.I | re.S)
@@ -107,14 +108,15 @@ def metadata(source, title, description, url, image, lang='en', alternates=None,
     tags = [f'<title>{escape(title)}</title>', f'<meta name="description" content="{escape(description, quote=True)}">',
             f'<meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">',
             f'<link rel="canonical" href="{escape(url, quote=True)}">', '<meta name="author" content="LeoGuoLabs">']
+    image_alt = image_alt or 'Codex Film Studio — animation and video styles'
     for name, content in {'og:type': 'website', 'og:site_name': 'Codex Film Studio', 'og:title': title,
                           'og:description': description, 'og:url': url, 'og:image': image,
-                          'og:image:alt': 'Codex Film Studio — animation and video styles',
+                          'og:image:alt': image_alt,
                           'og:locale': 'zh_CN' if lang == 'zh' else 'en_US'}.items():
         tags.append(f'<meta property="{name}" content="{escape(content, quote=True)}">')
     for name, content in {'twitter:card': 'summary_large_image', 'twitter:title': title,
                           'twitter:description': description, 'twitter:image': image,
-                          'twitter:image:alt': 'Codex Film Studio — animation and video styles'}.items():
+                          'twitter:image:alt': image_alt}.items():
         tags.append(f'<meta name="{name}" content="{escape(content, quote=True)}">')
     if alternates:
         for language, href in alternates.items():
@@ -263,7 +265,18 @@ def agent_entry(style, lang):
     return f'<film-agent-start style-id="{escape(style, quote=True)}"><p>{intro}</p><blockquote>{escape(prompt)}</blockquote></film-agent-start>'
 
 
-def render_guide(style, content, catalog, base, prefix, lang, date, revision, strings):
+def selection_sections(catalog):
+    groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())
+    remaining = {style['id']: style for style in catalog['styles']}
+    for group in groups:
+        group['styles'] = [remaining.pop(style_id) for style_id in group['styles'] if style_id in remaining]
+    if remaining:
+        groups.append({'id': 'more-styles', 'heading': 'More film styles', 'heading_zh': '更多影片风格',
+                       'advice': '', 'advice_zh': '', 'styles': list(remaining.values())})
+    return [group for group in groups if group['styles']]
+
+
+def render_guide(style, content, group, base, prefix, lang, date, revision, strings):
     zh = lang == 'zh'; name = loc(style, 'name', lang); url = base + route(style, lang)
     title = name + ('：风格与制作指南' if zh else ' — Style & Production Guide') + ' | Codex Film Studio'
     desc = loc(style, 'description', lang); home = base + ('zh/' if zh else '')
@@ -271,30 +284,51 @@ def render_guide(style, content, catalog, base, prefix, lang, date, revision, st
     alternatives = {'en': base + route(style,'en'), 'zh-CN': base + route(style,'zh'), 'x-default': base + route(style,'en')}
     source_url = REPO + '/blob/main/' + style['guide']
     preview = loc(style, 'preview', lang) or style.get('poster','')
-    links = []
-    if landing := style.get('landing'):
-        if landing.get('access') != 'local': links.append((landing['page'], '风格展示' if zh else 'Style showcase'))
-    for page in style.get('showcases', []):
-        if page['access'] == 'release' and page['page'] not in [p for p, _ in links]: links.append((page['page'], loc(page,'title',lang)))
+    links = {}
+    if (landing := style.get('landing')) and landing.get('access') != 'local':
+        links[landing['page']] = ('风格展示' if zh else 'Style showcase', '')
+    for sample in style.get('showcases', []):
+        if sample['access'] == 'release':
+            links[sample['page']] = (loc(sample, 'title', lang), sample.get('anchor', ''))
+    resources = []
+    for path, (label, anchor) in links.items():
+        href = canonical(base, path) + ('?lang=zh' if zh else '')
+        if anchor:
+            href += '#' + quote(anchor, safe='')
+        resources.append((href, label))
     if style['id'] == 'whiteboard':
-        links.append((('zh/' if zh else '')+'cases/whiteboard-rebuild/', '公开输入制作案例' if zh else 'Public-input production walkthrough'))
-    showcases = ''.join(f'<li><a href="{base+p}{"?lang="+lang if not p.endswith("/") else ""}">{escape(label)} ↗</a></li>' for p, label in links)
+        resources.append((home + 'cases/whiteboard-rebuild/',
+                          '公开输入制作案例' if zh else 'Public-input production walkthrough'))
+    showcases = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)} ↗</a></li>'
+                        for href, label in resources)
     if not showcases: showcases = '<li>' + ('暂无公开影片，请从风格指南和工具开始。' if zh else 'No public film is registered; start with the guide and tools.') + '</li>'
     method_links = [(style['guide'],'视觉规则' if zh else 'Visual rules'), (style['prompt'],'创作提示' if zh else 'Authoring prompt'), ('methods/WORKFLOW.md','制作流程' if zh else 'Production workflow'), ('methods/REVIEW.md','审阅方法' if zh else 'Review method')]
-    related = ''.join(f'<a href="{base + route(other,lang)}">{escape(loc(other,"name",lang))} →</a>' for other in catalog['styles'] if other['id'] != style['id'])
+    uses = ''.join(f'<li>{escape(item)}</li>' for item in content.get('best_for', []))
+    uses = f'<ul>{uses}</ul>' if uses else ''
+    questions = ''.join(f'<h3>{escape(item["q"])}</h3><p>{escape(item["a"])}</p>'
+                        for item in content.get('faq', []))
+    if questions:
+        label = '制作问答' if zh else 'Production questions'
+        questions = f'<section><h2>{label}</h2>{questions}</section>'
+    compare_url = home + SELECTION_PATH + '#' + group['id']
+    compare_label = loc(group, 'heading', lang)
+    related = ''.join(f'<a href="{base + route(other,lang)}">{escape(loc(other,"name",lang))} →</a>' for other in group['styles'] if other['id'] != style['id'])
     page = f'''<!doctype html><html lang="{'zh-CN' if zh else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101816"><link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"><script type="module" src="{prefix}catalog/agent-start.mjs{version}"></script></head><body class="guide-page">
 <a class="skip-link" href="#guide">{'跳转到正文' if zh else 'Skip to content'}</a>
 <header class="guide-header section-wrap studio-page-header"><a class="footer-brand studio-brand-lockup" href="{home}"><img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" width="48" height="48" alt="" aria-hidden="true"><span>CODEX<br>FILM STUDIO<span class="live-dot"></span></span></a><div class="studio-header-actions"><nav aria-label="Language"><a href="{alternatives['en']}" lang="en" hreflang="en" {'aria-current="page"' if not zh else ''}>EN</a><a href="{alternatives['zh-CN']}" lang="zh-CN" hreflang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav><a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a><a class="studio-github-link" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs" aria-label="{'面包屑导航' if zh else 'Breadcrumb'}"><a href="{home}">{'风格片库' if zh else 'Style library'}</a><span aria-hidden="true"> / </span><span>{escape(name)}</span></nav>
 <section class="guide-hero"><div><p class="eyebrow">STYLE / {escape(style['id'].upper())}</p><h1>{escape(name)}</h1><p class="guide-description">{escape(desc)}</p>{credit(lang,date,REPO+'/commits/main/'+style['guide'])}</div><figure><img src="{base+preview}" alt="{escape(name)}" fetchpriority="high"><figcaption>{('样片剧照' if zh else 'Film frame') if style.get('preview_kind') == 'frame' else ('风格示意' if zh else 'Style study')}</figcaption></figure></section>
-<div class="guide-body"><article><section><h2>{'什么时候适合使用？' if zh else 'When should you use this style?'}</h2><p>{escape(content['use'])}</p></section><section><h2>{'如何组织画面与运动？' if zh else 'How do you build the picture and motion?'}</h2><p>{escape(content['method'])}</p><p><a href="{source_url}">{'阅读完整视觉规则' if zh else 'Read the full visual rules'} ↗</a></p></section><section><h2>{'交付前需要检查什么？' if zh else 'What should you check before delivery?'}</h2><p>{escape(content['check'])}</p></section><section><h2>{'如何开始创作？' if zh else 'How do you start a production?'}</h2>{agent_entry(style['id'], lang)}</section></article>
+<div class="guide-body"><article><section><h2>{'什么时候适合使用？' if zh else 'When should you use this style?'}</h2><p>{escape(content['use'])}</p>{uses}</section><section><h2>{'如何组织画面与运动？' if zh else 'How do you build the picture and motion?'}</h2><p>{escape(content['method'])}</p><p><a href="{source_url}">{'阅读完整视觉规则' if zh else 'Read the full visual rules'} ↗</a></p></section><section><h2>{'交付前需要检查什么？' if zh else 'What should you check before delivery?'}</h2><p>{escape(content['check'])}</p></section><section><h2>{'如何开始创作？' if zh else 'How do you start a production?'}</h2>{agent_entry(style['id'], lang)}</section>{questions}</article>
 <aside><section><h2>{'可复用内容' if zh else 'What is included?'}</h2><p>{escape(loc(style,'status_note',lang))}</p>{capability_facts(style, strings)}</section><section><h2>{'观看与探索' if zh else 'Watch & explore'}</h2><ul>{showcases}</ul></section><section><h2>{'方法与依据' if zh else 'Methods & sources'}</h2><ul>{''.join(f'<li><a href="{REPO}/blob/main/{p}">{label} ↗</a></li>' for p,label in method_links)}</ul></section></aside></div>
-<section class="related-styles"><h2>{'继续探索风格' if zh else 'Explore the collection'}</h2><div>{related}</div></section></main><footer class="footer section-wrap"><a href="{home}">← {'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">{'源码与文档' if zh else 'Source & documentation'} ↗</a><a href="{base}sitemap.xml">{'站点地图' if zh else 'Sitemap'}</a></footer></body></html>'''
-    graph = schema(base,url,title,desc,lang,date)
+<section class="related-styles"><h2>{'相近风格怎么选' if zh else 'Compare related styles'}</h2><p><a href="{compare_url}">{escape(compare_label)} →</a></p><div>{related}</div></section></main><footer class="footer section-wrap"><a href="{home}">← {'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">{'源码与文档' if zh else 'Source & documentation'} ↗</a><a href="{base}sitemap.xml">{'站点地图' if zh else 'Sitemap'}</a></footer></body></html>'''
+    summary = content['use']
+    graph = schema(base,url,title,summary,lang,date)
     graph.append({'@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':1,'name':'风格片库' if zh else 'Style library','item':home},
         {'@type':'ListItem','position':2,'name':name,'item':url}]})
-    return metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,alternatives,graph)
+    image = base + preview if preview and preview.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) else base + 'catalog/social-card.jpg'
+    image_alt = name if image == base + preview else None
+    return metadata(page,title,summary,url,image,lang,alternatives,graph,image_alt=image_alt)
 
 
 def render_case(case, base, prefix, lang, date, revision):
@@ -331,17 +365,14 @@ def render_make_film(base, prefix, lang, date, revision):
     zh = lang == 'zh'
     home = base + ('zh/' if zh else '')
     rel = 'guides/make-a-film-with-codex/'
-    url = home + rel
-    alts = {'en': base + rel, 'zh-CN': base + 'zh/' + rel, 'x-default': base + rel}
-    title = ('如何用 Codex 制作动画视频与影片' if zh else 'How to Make a Film or Animated Video with Codex') + ' | Codex Film Studio'
+    heading = '如何用 Codex 制作动画视频与影片' if zh else 'How to Make a Film or Animated Video with Codex'
     desc = ('从制作简报、选择风格和配音，到渲染与检查交付，学习如何用 Codex Film Studio 制作白板解说和动画影片。' if zh else 'Learn how to make a film or animated video with Codex: choose a style, write a brief, add narration, render and review an editable project.')
-    version = '?v=' + revision if revision else ''
     if zh:
         intro = 'Codex Film Studio 是开源的视频风格与制作流程库。你用自然语言描述影片，Codex 在本地工作区建立独立项目，结合所选风格创作场景、旁白和字幕，再渲染并检查成片。不同风格的样片与原始素材开放范围不同。'
         sections = [
             ('准备工作', f'安装并打开 Codex，克隆<a href="{REPO}">完整仓库</a>，在本地 Codex 聊天中打开该仓库。也可以按<a href="{REPO}/blob/main/docs/plugin.md">插件安装说明</a>使用已发布版本。所需工具随风格而异；白板制作通常需要 Node.js、Python 和 FFmpeg。让 Agent 检查依赖，不要只复制 Skill 文件夹。'),
             ('写一份可执行的制作简报', '写清主题、目标观众、风格、语言、时长、画幅和交付物。示例：制作一部 90 秒英文白板解说片，向初学者解释滑轮如何省力。使用原创示意图，加入英文字幕，交付 MP4 与可编辑工程，并说明实际视听检查范围。'),
-            ('选择适合的风格', f'需要把概念一步步画出来时，从<a href="{home}styles/whiteboard/">白板解说</a>开始；如果内容依靠标题、新闻节奏或图表，也可以在<a href="{home}#library">风格库</a>比较。新主题需要重新创作叙事与画面，不能只替换样片字幕。'),
+            ('选择适合的风格', f'需要把概念一步步画出来时，从<a href="{home}styles/whiteboard/">白板解说</a>开始；如果内容依靠标题、新闻节奏或图表，也可以阅读<a href="{home}{SELECTION_PATH}">按题材选择影片风格</a>，比较不同画法。新主题需要重新创作叙事与画面，不能只替换样片字幕。'),
             ('加入旁白、素材与字幕', f'提供自己的录音，或使用可访问的语音服务。仓库包含需要联网的 Edge TTS 工具；已配置的 Chatterbox 服务也是选项。检查授权素材与语言版本，按实际音频时长对齐画面和字幕，参考<a href="{REPO}/blob/main/methods/narration.md">旁白流程</a>。真人形象需要提供相应肖像。'),
             ('渲染、检查并交付', '让 Agent 在仓库外创建独立制作项目，组织脚本、镜头、声音和字幕，先预览再渲染。检查静帧、运动、发音与音画同步；交付 MP4 和可编辑工程，并说明哪些内容实际经过视觉和听觉审阅。渲染成功不等于完成审阅。'),
             ('从真实白板案例继续', f'查看<a href="{home}cases/whiteboard-rebuild/">白板样片制作案例</a>，了解公开输入、可获得的影片和重建范围。精确复刻还取决于原始工程、素材和环境是否可用。')]
@@ -350,15 +381,76 @@ def render_make_film(base, prefix, lang, date, revision):
         sections = [
             ('Set up Codex and the film kit', f'Install and open Codex, clone the <a href="{REPO}">complete repository</a>, and open it in a local Codex chat. Alternatively follow the <a href="{REPO}/blob/main/docs/plugin.md">published plugin installation guide</a>. Dependencies vary by style; the whiteboard workflow typically uses Node.js, Python and FFmpeg. Ask the agent to check the environment; copying the Skill folder alone is not enough.'),
             ('Write a brief the agent can act on', 'Specify the subject, audience, visual style, language, duration, aspect ratio and deliverables. Example: Make a 90-second English whiteboard explainer showing beginners how a pulley reduces effort. Draw original diagrams, add English captions, deliver an MP4 and editable project, and state the actual visual and listening review performed.'),
-            ('Choose a style for the story', f'For an animated whiteboard explainer that draws a concept step by step, start with the <a href="{home}styles/whiteboard/">whiteboard style guide</a>. For stories driven by headlines, news pacing or charts, compare options in the <a href="{home}#library">style library</a>. A new subject needs new narration and drawings; swapping a sample’s captions alone does not adapt the film.'),
+            ('Choose a style for the story', f'For an animated whiteboard explainer that draws a concept step by step, start with the <a href="{home}styles/whiteboard/">whiteboard style guide</a>. For stories driven by headlines, news pacing or charts, see <a href="{home}{SELECTION_PATH}">how to choose a film style for your subject</a>. A new subject needs new narration and drawings; swapping a sample’s captions alone does not adapt the film.'),
             ('Add voiceover, assets and captions', f'Supply an existing recording or use an available voice service. The repository includes Edge TTS tools that need an internet connection; a configured Chatterbox service is another option. Check asset permissions and language editions, then align pictures and captions to the actual audio duration. See the <a href="{REPO}/blob/main/methods/narration.md">narration workflow</a>. A specific real person requires a supplied portrait.'),
             ('Render, review and deliver', 'Have the agent create an independent production project outside the library, coordinate the script, shots, sound and captions, and preview before rendering. Inspect stills and motion, listen for pronunciation and sync, and deliver the MP4 with the editable project and the scope of the actual review. A successful render alone is not a visual or listening review.'),
             ('Explore a real whiteboard example', f'The <a href="{home}cases/whiteboard-rebuild/">whiteboard production walkthrough</a> identifies the public inputs, available film and rebuild scope. Exact replay still depends on the original editable source, assets and environment being available.')]
     body = ''.join(f'<section><h2>{escape(h)}</h2><p>{content}</p></section>' for h, content in sections)
-    page = f"""<!doctype html><html lang="{'zh-CN' if zh else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page"><a class="skip-link" href="#guide">{'跳转到正文' if zh else 'Skip to content'}</a><header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a><nav aria-label="Language"><a href="{alts['en']}" hreflang="en">EN</a> · <a href="{alts['zh-CN']}" hreflang="zh-CN">中文</a></nav></header><main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{'风格片库' if zh else 'Style library'}</a> / {'制作教程' if zh else 'Making a film'}</nav><section class="guide-hero"><div><p class="eyebrow">CODEX FILM STUDIO / FIELD GUIDE</p><h1>{'如何用 Codex 制作动画视频与影片' if zh else 'How to Make a Film or Animated Video with Codex'}</h1><p class="guide-description">{escape(intro)}</p>{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</div><figure><img src="{prefix}docs/readme/frames/whiteboard.jpg" alt="{'白板样片剧照' if zh else 'Whiteboard sample frame'}"><figcaption>{'公开样片剧照' if zh else 'Published sample frame'}</figcaption></figure></section><article class="case-body">{body}</article></main><footer class="footer section-wrap"><a href="{home}">{'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
-    graph = schema(base,url,title,desc,lang,date)
-    graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'风格片库' if zh else 'Style library','item':home},{'@type':'ListItem','position':2,'name':'制作教程' if zh else 'Making a film','item':url}]})
-    return metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,alts,graph)
+    return field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
+                       'whiteboard', '白板样片剧照' if zh else 'Whiteboard sample frame', 'scripts/build_search.py')
+
+
+def render_selection(groups, content, base, prefix, lang, date, revision):
+    zh = lang == 'zh'
+    heading = '如何为你的 Codex 影片选择动画风格' if zh else 'How to Choose an Animation Style for Your Codex Film'
+    intro = ('先写下观众看完要弄懂什么。解释麦克风的结构、证明两个图形等面积、把民间故事演成皮影戏，'
+             '需要三种不同的画法。选一个接近的题材，比较画面怎样把它讲清楚。' if zh else
+             'Start with what the viewer needs to see. Revealing the inside of a microphone, proving that two shapes '
+             'have equal area and staging a folktale call for different kinds of motion. Pick the question closest to yours.')
+    desc = ('按题材比较 Codex 影片风格，查找手绘讲解、工程剖面、科普、实拍、纸艺和版画的制作方法。' if zh else
+            'Compare animation styles for a Codex film by subject, from hand-drawn math and engineering cutaways to paper theatre, stop-motion and animated prints.')
+    jump_links = []
+    sections = []
+    items = []
+    for group in groups:
+        anchor = group['id']
+        question = escape(loc(group, 'heading', lang))
+        jump_links.append(f'<li><a href="#{anchor}">{question}</a></li>')
+        advice = loc(group, 'advice', lang)
+        paragraph = f'<p>{escape(advice)}</p>' if advice else ''
+        choices = []
+        for style in group['styles']:
+            name = loc(style, 'name', lang)
+            url = base + route(style, lang)
+            items.append((name, url))
+            reason = content[style['id']][lang]['use']
+            choices.append(f'<li><a href="{url}">{escape(name)}</a> — {escape(reason)}</li>')
+        sections.append(f'<section id="{anchor}"><h2>{question}</h2>{paragraph}<ul>{"".join(choices)}</ul></section>')
+    home = base + ('zh/' if zh else '')
+    next_label = '选好风格后，开始用 Codex 制作影片' if zh else 'Make a film with Codex using your chosen style'
+    body = (f'<nav aria-label="{"按题材跳转" if zh else "Jump to a subject"}"><ul>{"".join(jump_links)}</ul></nav>'
+            + ''.join(sections) + f'<p><a href="{home}guides/make-a-film-with-codex/">{next_label} →</a></p>')
+    return field_guide(base, prefix, lang, date, revision, SELECTION_PATH, heading, desc, intro, body,
+                       'line-cutaway', '线稿剖面样片剧照' if zh else 'Frame from the Line Cutaway film',
+                       'catalog/style-selection.json', items)
+
+
+def field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
+                frame, caption, source, items=None):
+    zh = lang == 'zh'
+    home = base + ('zh/' if zh else '')
+    url = home + rel
+    title = heading + ' | Codex Film Studio'
+    alts = {'en': base + rel, 'zh-CN': base + 'zh/' + rel, 'x-default': base + rel}
+    version = '?v=' + revision if revision else ''
+    image = f'{base}docs/readme/frames/{frame}.jpg'
+    library = '风格片库' if zh else 'Style library'
+    page = f"""<!doctype html><html lang="{'zh-CN' if zh else 'en'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
+<link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
+<a class="skip-link" href="#guide">{'跳转到正文' if zh else 'Skip to content'}</a>
+<header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
+<nav aria-label="Language"><a href="{alts['en']}" hreflang="en" lang="en">EN</a> · <a href="{alts['zh-CN']}" hreflang="zh-CN" lang="zh-CN">中文</a></nav></header>
+<main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(heading)}</nav>
+<section class="guide-hero"><div><h1>{escape(heading)}</h1><p class="guide-description">{escape(intro)}</p>
+{credit(lang,date,REPO+'/commits/main/'+source)}</div><figure><img src="{image}" alt="{escape(caption)}"><figcaption>{escape(caption)}</figcaption></figure></section>
+<article class="case-body">{body}</article></main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
+    graph = schema(base,url,title,desc,lang,date,items)
+    graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': library, 'item': home},
+        {'@type': 'ListItem', 'position': 2, 'name': heading, 'item': url}]})
+    return metadata(page,title,desc,url,image,lang,alts,graph,image_alt=caption)
 
 
 def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-studio/', revision=''):
@@ -367,6 +459,9 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = json.loads((ROOT/'catalog/case-studies.json').read_text())
     reel = json.loads((ROOT/'catalog/desk-reel.json').read_text())
+    groups = selection_sections(catalog)
+    group_by_id = {style['id']: group for group in groups for style in group['styles']}
+    selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
     entries = {}; home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     for lang in ['en','zh']:
@@ -388,7 +483,10 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
                             f'id="style-count" role="status">{escape(count_label)}</p>')
         page = page.replace('<div class="collection-note">', capability_overview(catalog,lang)+'<div class="collection-note">')
         guide_url = url + 'guides/make-a-film-with-codex/'
-        guide_link = f'<p class="section-wrap"><a href="{guide_url}">{"阅读 Codex 影片制作教程" if lang == "zh" else "Read the guide to making a film with Codex"} →</a></p>'
+        guide_link = f'<p class="film-tutorial-link section-wrap"><a href="{guide_url}">{"阅读 Codex 影片制作教程" if lang == "zh" else "Read the guide to making a film with Codex"} →</a></p>'
+        selection_label = '按题材比较风格' if lang == 'zh' else 'Compare film styles by subject'
+        selection_link = f'<p class="style-selection-link"><a class="text-link" href="{url}{SELECTION_PATH}">{selection_label} →</a></p>'
+        page = page.replace('<div class="library-toolbar">', selection_link + '<div class="library-toolbar">')
         page = page.replace('</main>',home_answers(lang,date,catalog,base)+guide_link+'</main>')
         page = page.replace('href="sitemap.xml"', f'href="{base}sitemap.xml"')
         page = re.sub(r'<noscript>.*?</noscript>', '<noscript><p class="noscript">'+('风格指南可直接阅读；搜索、筛选与详情弹窗需要 JavaScript。' if lang=='zh' else 'Read all style guides without JavaScript. Search, filters and detail dialogs use JavaScript.')+'</p></noscript>',page,flags=re.S)
@@ -400,10 +498,14 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page=metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,{'en':base,'zh-CN':base+'zh/','x-default':base},graph)
         target=output/home_path; target.parent.mkdir(parents=True,exist_ok=True); target.write_text(page)
         entries[url]=date
+        selection = output / ('zh' if lang == 'zh' else '') / SELECTION_PATH / 'index.html'
+        selection.parent.mkdir(parents=True, exist_ok=True)
+        selection.write_text(render_selection(groups, content, base, prefix, lang, selection_date, revision))
+        entries[url + SELECTION_PATH] = selection_date
         for style in catalog['styles']:
-            style_date=modified(style['guide'],'catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
+            style_date=modified(style['guide'],'catalog/style-selection.json','catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
             target=output/route(style,lang)/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_text(render_guide(style,content[style['id']][lang],catalog,base,prefix,lang,style_date,revision,strings[lang]))
+            target.write_text(render_guide(style,content[style['id']][lang],group_by_id[style['id']],base,prefix,lang,style_date,revision,strings[lang]))
             entries[base+route(style,lang)]=style_date
     guide_date = modified('scripts/build_search.py', 'methods/WORKFLOW.md', 'methods/narration.md')
     for lang in ['en', 'zh']:
