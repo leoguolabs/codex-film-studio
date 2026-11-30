@@ -2271,8 +2271,8 @@
           "styles/stained-glass/showcase/glass.mjs",
           "styles/stained-glass/showcase/moon.webp",
           "styles/stained-glass/showcase/penny.webp",
-          "styles/stained-glass/starter/fonts/Cinzel-VF.ttf",
-          "styles/stained-glass/starter/fonts/IMFellEnglish-Regular.ttf",
+          "styles/stained-glass/showcase/cinzel.woff2",
+          "styles/stained-glass/showcase/fell.woff2",
           "styles/stained-glass/starter/fonts/OFL-Cinzel.txt",
           "styles/stained-glass/starter/fonts/OFL-IMFellEnglish.txt"
         ]
