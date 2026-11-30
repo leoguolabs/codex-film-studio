@@ -42,6 +42,8 @@
 
 Codex Film Studio is an open-source library of video styles and production workflows for OpenAI Codex. It combines style guides, project scaffolds, rendering tools and documented audiovisual QA. Rendering capabilities and sample reproducibility vary by style.
 
+Working with existing footage? [Choose video editing software for your task](https://leoguolabs.github.io/codex-film-studio/guides/choose-video-editing-software/) or [edit a video with Codex, subtitles and music](https://leoguolabs.github.io/codex-film-studio/guides/how-to-edit-a-video-with-codex/).
+
 ## Install the Codex plugin
 
 Install once from any directory, then describe the film in a new local Codex chat. For example, “Make a ten-second Caption News film about leap day. Deliver the MP4 and editable project.”

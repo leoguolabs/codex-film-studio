@@ -42,6 +42,8 @@
 
 Codex Film Studio 是面向 OpenAI Codex 的开源视频风格与制作流程库，提供风格指南、项目脚手架、渲染工具和影音质检流程，支持制作 MP4 与可编辑工程。各风格的可执行能力、原工程获取方式和复现范围分别标注。
 
+手上已经有素材？可以先[按任务选择视频剪辑软件](https://leoguolabs.github.io/codex-film-studio/zh/guides/choose-video-editing-software/)，或直接[用 Codex 剪视频、加字幕和配乐](https://leoguolabs.github.io/codex-film-studio/zh/guides/how-to-edit-a-video-with-codex/)。
+
 ## 安装 Codex 插件
 
 在任意目录运行以下两条命令，再打开一个本地 Codex 新对话。例如：“用字幕新闻风格做一支十秒的闰日短片，交付 MP4 和可编辑工程。”
