@@ -1,0 +1,63 @@
+{
+  "release": "shadow-puppet-sound-v1",
+  "archive": {
+    "name": "shadow-puppet-programme-v1.tar.gz",
+    "bytes": 3030,
+    "sha256": "3491d11ac80be7dc1eef5bd3dcbb4d77384075ff6ac54e9e0245d3de8fc8d8e3",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/shadow-puppet-programme-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/recordings.json"
+  ],
+  "streams": [
+    {
+      "name": "bell-foley.m4a",
+      "bytes": 1344567,
+      "sha256": "100aaaa74cec19d1c1f2c40e305e4239c46c219d237fce78cf88a459ad41cd4d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell-foley.m4a"
+    },
+    {
+      "name": "bell-hd.mp4",
+      "bytes": 72893284,
+      "sha256": "6042ce46bd32b255bce46cef156c759f8014d5cac5b01562571df4e2c829069f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell-hd.mp4"
+    },
+    {
+      "name": "bell-score.m4a",
+      "bytes": 1507676,
+      "sha256": "6ff41e45888b66a95ec401a2c6f64eebe3b2a87a1d5d22fee7269b4877de04c6",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell-score.m4a"
+    },
+    {
+      "name": "bell.mp4",
+      "bytes": 8233317,
+      "sha256": "9924a8e7518c391e57b1080063cc96ed306a9ef0ce15c249d4b6760968e7205e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell.mp4"
+    },
+    {
+      "name": "wheel-foley.m4a",
+      "bytes": 1280054,
+      "sha256": "2b87901e172926b141dcf32e70e2b5b6186478370a7bd5bfd951fb019ea01335",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-foley.m4a"
+    },
+    {
+      "name": "wheel-hd.mp4",
+      "bytes": 115413213,
+      "sha256": "1632358e15919cc663806b8dc54ba818de3ca304a47013cf69fe8301786160d7",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-hd.mp4"
+    },
+    {
+      "name": "wheel-score.m4a",
+      "bytes": 1510278,
+      "sha256": "7c3939f4a13ee44df3f455e435f0b9ea4e4b9b7d70e941e3bba15e4a360ef07e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-score.m4a"
+    },
+    {
+      "name": "wheel.mp4",
+      "bytes": 14640002,
+      "sha256": "67ab52c433767e92056098c6fffa310f79e7e6ae7fbce3153e114455cd84a500",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel.mp4"
+    }
+  ]
+}

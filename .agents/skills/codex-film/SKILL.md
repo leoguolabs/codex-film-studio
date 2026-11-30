@@ -128,3 +128,5 @@ For Sketchnote, compose the complete dot-paper poster before drawing the opening
 For Woodcut on Laid Paper, carve the silhouettes, sculpt the working close-up and print through the ink compositor. [Cut from the Dark](https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en) lets viewers pull three impressions and hear both films’ separate scores and Foley.
 
 For Risograph Print, draw separate blue, yellow and fluorescent pink plates. [Midway Press](https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en) shows the ink passes from one separated drawing and screens both films with their scores and effects.
+
+For shadow-puppet, use the carved-hide stage and starter/SOUND.md. Fit the Gemini instrumental to the English voice, map recorded Foley to the physical contacts and verify the encoded sound. For an independent production use the standalone shadow-puppet-film kit in a fresh context.
