@@ -19,7 +19,7 @@ function loadStem(autoplay=false){
  audio.pause();audio.src=release+key+'-'+stem+'.m4a';labels();if(autoplay)audio.play().catch(()=>{});
 }
 function loadFilm(){
- video.pause();audio.pause();video.replaceChildren();video.poster=key+'.webp';video.setAttribute('aria-label',films[key].title);video.src=release+key+'.mp4';
+ video.pause();audio.pause();video.replaceChildren();video.poster=key+'.webp';video.setAttribute('aria-label',films[key].title);video.src=release+key+'-web.mp4';$('#master').href=release+key+'.mp4';
  video.load();loadStem();
 }
 for(const b of document.querySelectorAll('[data-film]'))b.onclick=()=>{if(key===b.dataset.film)return;key=b.dataset.film;loadFilm();};
