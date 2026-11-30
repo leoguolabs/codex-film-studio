@@ -1,4 +1,4 @@
-@font-face{font-family:Cormorant;src:url(../starter/fonts/cormorant.ttf) format("truetype");font-display:swap}*{box-sizing:border-box}
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format("woff2");font-display:swap}*{box-sizing:border-box}
 :root{--paper:#f1dfb9;--soft:#cab99a;--rule:#69563e;--gold:#eabc76;--ground:#201811;color-scheme:dark}
 html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 83% 0%,#46321c 0,transparent 43rem),var(--ground);color:var(--paper);font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1420px;margin:auto;padding-inline:clamp(20px,5vw,84px)}
 header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}header{height:70px}header a,footer,.hd,button,nav{font-size:.88rem}a,button{color:var(--gold);text-underline-offset:5px}header a,nav a{text-decoration:none}button{background:transparent;border:1px solid var(--rule);border-radius:2px;padding:4px 12px;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
