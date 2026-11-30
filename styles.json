@@ -2466,12 +2466,11 @@
         "assets": [
           "styles/silhouette-rhythm/showcase/water.css",
           "styles/silhouette-rhythm/showcase/water.mjs",
-          "styles/silhouette-rhythm/showcase/delivery.webp",
           "styles/silhouette-rhythm/showcase/lift.webp",
-          "styles/silhouette-rhythm/starter/fonts/Anton.ttf",
-          "styles/silhouette-rhythm/starter/fonts/BarlowCondensed.ttf",
           "styles/silhouette-rhythm/starter/fonts/OFL-Anton.txt",
-          "styles/silhouette-rhythm/starter/fonts/OFL-Barlow.txt"
+          "styles/silhouette-rhythm/starter/fonts/OFL-Barlow.txt",
+          "styles/silhouette-rhythm/showcase/anton.woff2",
+          "styles/silhouette-rhythm/showcase/barlow.woff2"
         ]
       }
     }
