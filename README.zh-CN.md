@@ -422,8 +422,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>36 / <code>shadow-puppet</code></sub>
 <h3>灯下皮影</h3>
 <sub>Shadow Puppetry</sub>
-<p>在油灯照亮的棉布幕上演出的镂刻皮影戏。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>提杆抽出卡住水车的柳枝，绕到灯幕后看一双手如何操影，再随一只飞蛾来到渡口的铜钟前。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh">进入影窗，提杆入戏</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

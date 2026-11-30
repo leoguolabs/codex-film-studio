@@ -108,6 +108,11 @@ def render_gallery(catalog, language='en', prefix='', include_resource_links=Tru
             page = public_pages[0]
             player = page_url(page, language)
             availability = '<a href="' + player + '">' + ('▶ 在线播放' if zh else '▶ Watch online') + '</a>'
+            landing = entry.get('landing', {})
+            stage_action = landing.get('readme_action_zh' if zh else 'readme_action')
+            if stage_action:
+                stage_url = escape(page_url(landing, language), quote=True)
+                availability = f'<a href="{stage_url}">{escape(stage_action)}</a> · {availability}'
         elif local_pages:
             availability = '<a href="' + escape(prefix + 'docs/pages.md#local-style-catalog', quote=True) + '">' + ('本地影片与审阅页' if zh else 'Local films & review pages') + '</a>'
         elif entry.get('preview_kind') == 'frame':

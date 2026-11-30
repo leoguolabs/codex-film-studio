@@ -2156,8 +2156,8 @@
       "id": "shadow-puppet",
       "name": "Shadow Puppetry",
       "name_zh": "灯下皮影",
-      "description": "Pierced dyed-hide rod puppets against a lamp-lit cotton screen.",
-      "description_zh": "在油灯照亮的棉布幕上演出的镂刻皮影戏。",
+      "description": "Lift a rod to free a mill wheel, step behind the lamp-lit cloth, then follow a moth to the ferry bell.",
+      "description_zh": "提杆抽出卡住水车的柳枝，绕到灯幕后看一双手如何操影，再随一只飞蛾来到渡口的铜钟前。",
       "status": "renderer-ready",
       "status_note": "Editable oil-lit stage and rear view, performed scenes, voice and score.",
       "status_note_zh": "可编辑灯幕、幕后操杆、场面、配音和配乐。",
@@ -2183,8 +2183,8 @@
       "showcases": [
         {
           "id": "shadow-puppet-double-bill",
-          "title": "Shadow Puppetry · two films",
-          "title_zh": "灯下皮影 · 双片放映",
+          "title": "The Sleeping Wheel & The Quiet Bell",
+          "title_zh": "双片放映 · 沉睡的水车与钟响之前",
           "page": "styles/shadow-puppet/showcase/index.html",
           "anchor": "screening",
           "access": "release",
@@ -2199,17 +2199,22 @@
       "public_assets": "styles/shadow-puppet/demo-assets.json",
       "landing": {
         "page": "styles/shadow-puppet/showcase/index.html",
-        "card_action": "Watch the shadow plays",
-        "card_action_zh": "观看皮影双片",
+        "card_action": "Work the puppet rods",
+        "card_action_zh": "提杆入戏",
         "assets": [
           "styles/shadow-puppet/showcase/stage.css",
           "styles/shadow-puppet/showcase/stage.mjs",
+          "styles/shadow-puppet/showcase/puppets.mjs",
+          "styles/shadow-puppet/showcase/pieces.mjs",
+          "styles/shadow-puppet/showcase/hide-pieces.avif",
           "styles/shadow-puppet/showcase/credits.html",
           "styles/shadow-puppet/showcase/wheel.webp",
           "styles/shadow-puppet/showcase/bell.webp",
           "styles/shadow-puppet/showcase/cormorant.woff2",
           "styles/shadow-puppet/starter/fonts/OFL-Cormorant.txt"
-        ]
+        ],
+        "readme_action": "Enter the lamplit theatre",
+        "readme_action_zh": "进入影窗，提杆入戏"
       }
     }
   ],
