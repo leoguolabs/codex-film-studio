@@ -607,6 +607,23 @@
       "image": "docs/readme/frames/vintage-collage.jpg",
       "image_sha256": "a7a57117f80bd1202df453d9695761615180bba7c68f85934c8c55db751580c4",
       "treatment": "Complete third-exposure shot from frame 635, resized to 768 × 432."
+    },
+    {
+      "style": "bauhaus-shapes",
+      "title": "Rolling Once",
+      "title_zh": "滚动一圈",
+      "source_video": "Rolling Once / English final master",
+      "source_sha256": "8bccb16b377fd464cfdc28ba094755a525990874a84b24db79d8673fea930dab",
+      "seconds": 8.833333333333334,
+      "frame": 265,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/bauhaus-shapes.jpg",
+      "image_sha256": "860d53abcf2d9f041633558a85dc45f86f7d735ff882bd364b35bd30e17dee2f",
+      "treatment": "Complete frame 265, resized to 768 × 432."
     }
   ]
 }

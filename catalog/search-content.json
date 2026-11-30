@@ -346,5 +346,17 @@
       "method": "把主体从原图剪出，保留浅色剪边和落影，在能回答问题的姿势上停留。",
       "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。"
     }
+  },
+  "bauhaus-shapes": {
+    "en": {
+      "use": "Explain a length or an area with a moving construction.",
+      "method": "Let a point on the rim trace its cycloid, or split a square on its diagonal and move the pieces.",
+      "check": "The wheel must meet the ruler without sliding and the triangles must keep their area."
+    },
+    "zh": {
+      "use": "用运动的尺规作图说明长度或面积。",
+      "method": "让轮缘上的点画出摆线，或沿对角线切开正方形，再移动三角形。",
+      "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。"
+    }
   }
 }

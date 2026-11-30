@@ -32,6 +32,8 @@ For `marker-paper`, draw a worked question across numbered sheets. Register the 
 
 For `papercut-red`, use the copied Vermilion Paper Cut guide and blank kit. Author pierced paper paths, pinned profile actions and a practical fold or light reveal. Keep separate paper Foley and narration. When a score generator is requested, retain its original recording and edit points and use the kit’s score-replacement workflow. [Paper Holds Light](https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html) demonstrates four gestures and screens the two examples.
 
+For `bauhaus-shapes`, use the matte plate, Jost type and synchronized sound kit. For an independent transfer, give a fresh author only the standalone skill and preserve its first encode.
+
 ## Start from the user's brief
 
 A natural-language request is sufficient to start. The Agent

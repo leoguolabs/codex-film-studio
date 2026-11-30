@@ -59,6 +59,8 @@ def doctor(style):
              ("ffprobe", "install the FFmpeg tools including ffprobe")]
     if style in {"popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage"}:
         build_tools = []
+    elif style == "bauhaus-shapes":
+        build_tools = [("fluidsynth", "install FluidSynth for the MIDI score")]
     elif style == "workbench-clay":
         if sys.platform != "darwin":
             problems.append("The miniature renderer requires a macOS Metal device.")
@@ -75,6 +77,8 @@ def doctor(style):
         if style in {"ink-wash", "papercut-red", "paper-lantern", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
             gate = ROOT / "styles" / style / "starter/scripts/ffmpeg_serial.py"
             command = [sys.executable, str(gate), "--"]
+        if style == "bauhaus-shapes" and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles/bauhaus-shapes/starter/ffmpeg_serial.py"), "--"]
         if style == "popup-storybook" and name == "ffmpeg":
             command = [sys.executable, str(ROOT / "styles/popup-storybook/starter/engine/ffmpeg_serial.py"), "--"]
         proc = subprocess.run([*command, "-version" if name.startswith("ff") else "--version"],
@@ -122,6 +126,8 @@ def prepare(project):
         style = "sketchnote"
     if (project / "engine/riso.js").is_file():
         style = "risograph"
+    if (project / "plate.py").is_file() and (project / "sound.py").is_file():
+        style = "bauhaus-shapes"
     doctor(style)
 
     def run(cmd):
@@ -137,7 +143,7 @@ def prepare(project):
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"paper-lantern", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+        python = lightbox_python() if style in {"bauhaus-shapes", "paper-lantern", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():

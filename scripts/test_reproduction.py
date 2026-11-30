@@ -149,6 +149,17 @@ class ReproductionTests(unittest.TestCase):
                         self.assertIn('moderngl==', (p / 'requirements.txt').read_text())
                         self.assertIn('scene.frame(', (p / entry['render_script']).read_text())
                         continue
+                    if entry['id'] == 'bauhaus-shapes':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'sound.py',
+                                     'ffmpeg_serial.py', 'fonts/Jost.ttf', 'fonts/OFL.txt'):
+                            self.assertTrue((p / name).is_file(), name)
+                        film = runpy.run_path(str(p / 'film.py'))
+                        self.assertEqual(film['SECONDS'], 0)
+                        self.assertTrue(callable(film['draw']))
+                        self.assertEqual(json.loads((p / 'cues.json').read_text()), [])
+                        score = json.loads((p / 'score.json').read_text())
+                        self.assertEqual((score['chords'], score['events']), ([], []))
+                        continue
                     if entry['id'] == 'scale-zoom':
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertTrue((p / entry['render_script']).is_file())
