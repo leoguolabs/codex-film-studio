@@ -47,6 +47,18 @@
       "bytes": 33035192,
       "sha256": "28cf2f802f77eae7f81df42836abcc21938ef9733745e7293952b3b6f1a9c4b7",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip.mp4"
+    },
+    {
+      "name": "last-web.mp4",
+      "bytes": 3926067,
+      "sha256": "f2532813552ef0c457e6f343373c7cd19b16a0879118e35e4726eb289a8c8c25",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last-web.mp4"
+    },
+    {
+      "name": "zip-web.mp4",
+      "bytes": 4514874,
+      "sha256": "6e96532512fe8350aad4e7989e309fa0ffefa045d3f5bb8ad986ab246f326ea1",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip-web.mp4"
     }
   ]
 }
