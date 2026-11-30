@@ -142,6 +142,9 @@ class PortalTests(unittest.TestCase):
             self.assertFalse((output / '_projects').exists())
             self.assertFalse((output / 'productions').exists())
             self.assertFalse(list(output.rglob('combined-delivery-manifest.json')))
+            for language in ('en', 'zh'):
+                legacy_preview = f'docs/readme/previews/whiteboard.{language}.jpg'
+                self.assertEqual((output / legacy_preview).read_bytes(), (ROOT / legacy_preview).read_bytes())
             for frame in json.loads((output / 'docs/readme/frames.json').read_text())['frames']:
                 self.assertTrue((output / frame['image']).is_file())
                 self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh'})

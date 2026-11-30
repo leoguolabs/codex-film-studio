@@ -462,7 +462,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     groups = selection_sections(catalog)
     group_by_id = {style['id']: group for group in groups for style in group['styles']}
     selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
-    entries = {}; home_source = (output/'index.html').read_text()
+    public_urls = set()
+    home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     for lang in ['en','zh']:
         home_path = 'zh/index.html' if lang == 'zh' else 'index.html'; url = canonical(base,home_path)
@@ -497,29 +498,29 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         graph=schema(base,url,title,desc,lang,date,[(loc(s,'name',lang),base+route(s,lang)) for s in catalog['styles']])
         page=metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,{'en':base,'zh-CN':base+'zh/','x-default':base},graph)
         target=output/home_path; target.parent.mkdir(parents=True,exist_ok=True); target.write_text(page)
-        entries[url]=date
+        public_urls.add(url)
         selection = output / ('zh' if lang == 'zh' else '') / SELECTION_PATH / 'index.html'
         selection.parent.mkdir(parents=True, exist_ok=True)
         selection.write_text(render_selection(groups, content, base, prefix, lang, selection_date, revision))
-        entries[url + SELECTION_PATH] = selection_date
+        public_urls.add(url + SELECTION_PATH)
         for style in catalog['styles']:
             style_date=modified(style['guide'],'catalog/style-selection.json','catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
             target=output/route(style,lang)/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
             target.write_text(render_guide(style,content[style['id']][lang],group_by_id[style['id']],base,prefix,lang,style_date,revision,strings[lang]))
-            entries[base+route(style,lang)]=style_date
+            public_urls.add(base + route(style, lang))
     guide_date = modified('scripts/build_search.py', 'methods/WORKFLOW.md', 'methods/narration.md')
     for lang in ['en', 'zh']:
         relative = ('zh/' if lang == 'zh' else '') + 'guides/make-a-film-with-codex/'
         target = output/relative/'index.html'; target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_make_film(base, prefix, lang, guide_date, revision))
-        entries[base+relative] = guide_date
+        public_urls.add(base + relative)
     for case in cases:
         case_date = modified('catalog/case-studies.json',case['media']['manifest'],'scripts/build_search.py')
         for lang in ['en','zh']:
             relative = ('zh/' if lang == 'zh' else '') + 'cases/' + case['id'] + '/'
             target = output/relative/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
             target.write_text(render_case(case,base,prefix,lang,case_date,revision))
-            entries[base+relative] = case_date
+            public_urls.add(base + relative)
     # Existing sample players keep their compositions. Index public entrypoints;
     # internal bundle HTML is a duplicate/implementation detail, not a search destination.
     for style in catalog['styles']:
@@ -538,15 +539,14 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             if is_public:
                 backlink=f'<aside style="padding:20px;font:14px/1.8 system-ui;background:#101816;color:#f0eee3"><a style="color:inherit" href="{base+route(style,"en")}">{escape(style["name"])} — production guide</a> · <a style="color:inherit" href="{base+route(style,"zh")}">{escape(style["name_zh"])}：制作指南</a></aside>'
                 page=page.replace('</body>',backlink+'</body>',1)
-                entries[url]=None  # Release media dates are not inferred from a new deployment.
+                public_urls.add(url)
             path.write_text(page)
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns)
     sitemap=ET.Element('{'+ns+'}urlset')
-    sitemap_urls = sorted(entries)
+    # Shared catalog history cannot date significant changes to each individual URL.
+    sitemap_urls = sorted(public_urls)
     for url in sitemap_urls:
-        lastmod = entries[url]
         node=ET.SubElement(sitemap,'{'+ns+'}url'); ET.SubElement(node,'{'+ns+'}loc').text=url
-        if lastmod: ET.SubElement(node,'{'+ns+'}lastmod').text=lastmod
     ET.ElementTree(sitemap).write(output/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     (output/'sitemap.txt').write_text('\n'.join(sitemap_urls) + '\n', encoding='utf-8')
     (output/'robots.txt').write_text('# Effective only when served at the origin root /robots.txt.\n# A GitHub Pages project subdirectory cannot set origin-wide crawler policy.\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
@@ -554,4 +554,4 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     if revision:
         script=output/'catalog/studio.mjs'
         script.write_text(script.read_text().replace("'./strings.mjs'", f"'./strings.mjs?v={revision}'"))
-    print(f'Generated {len(entries)} canonical search destinations')
+    print(f'Generated {len(sitemap_urls)} canonical search destinations')
