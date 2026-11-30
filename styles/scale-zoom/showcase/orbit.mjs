@@ -94,7 +94,7 @@ function startFilm(at = 0) {
   teaser.hidden = true;
   play.hidden = true;
   player.hidden = false;
-  const url = release + selected + '.mp4';
+  const url = release + selected + '-gemini.mp4';
   if (!player.hasAttribute('src')) player.src = url;
   player.currentTime = at;
   player.play().catch((error) => {
@@ -115,7 +115,7 @@ function selectFilm(key) {
   teaser.load();
   teaser.hidden = false;
   play.hidden = false;
-  $('#download').href = release + key + '.mp4';
+  $('#download').href = release + key + '-gemini.mp4';
   all('[data-film]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.film === key)));
   labels();
   teaserState();
@@ -132,7 +132,8 @@ function paintWave() {
 }
 function loadSound() {
   audio.pause();
-  audio.src = release + sound + '-' + stem + '.m4a';
+  const track = stem === 'score' ? 'gemini-score' : 'effects';
+  audio.src = release + sound + '-' + track + '.m4a';
   all('[data-stem]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stem === stem)));
   paintWave();
 }
@@ -181,7 +182,7 @@ fetch('media/films.json')
     rows.forEach((row) => films.set(row.id, row));
     labels();
   });
-fetch('waves.json')
+fetch('waves.json?v=gemini-1')
   .then((r) => r.json())
   .then((data) => {
     waves = data;
