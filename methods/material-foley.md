@@ -35,3 +35,9 @@ For a line of repeated physical contacts, mark the frame each leading edge reach
 Spot the action at picture speed, then step through the instant two parts touch. A grid wipe or a title change can share the musical pulse in silence. For an object that jams, choose separate recordings for free travel, the blocked tug, reverse travel and release. The snag shortens the friction sound. The pull that clears the obstruction earns a longer release. With paper, separate sliding friction from the short contact of the supporting surface. A single closing stop can carry both weight and a brief resonance.
 
 Store a source contact offset alongside each picture frame. This preserves the audible approach even when the recording starts well before impact. Keep the source performance, scored film edit, contact sheet and isolated stems together. On an audio-only revision compare video packet data and presentation times before reusing an earlier frame review.
+
+## Water, weight and recovery
+
+Split a wet gesture into approach, contact and recovery. Mark the audible onset inside a field recording and align that sample to the first frame that displaces the surface. A push carries a longer wash than a small release. Use separate regions of the take for successive strokes, retaining the changing water and the falloff after each one. Keep a quiet continuous location bed under cuts. During a held pose, let the last decay finish.
+
+Build small-scale movements from quieter, shorter sources. A close bead can stand in for a foot touching the surface, and a fibre can suggest a seed releasing. Document substitutions. Keep the contact's direction consistent with its position on screen and compare the strongest hit against speaking level in mono. Archive the field take, source time, target frame, fades, perspective and license with the editable mix. Publish isolated effects when the screening asks viewers to judge their texture.

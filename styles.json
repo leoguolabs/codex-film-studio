@@ -1116,14 +1116,14 @@
           "styles/ukiyoe/showcase/orchard-fan.webp",
           "styles/ukiyoe/showcase/ink-script.ttf",
           "styles/ukiyoe/showcase/Yuji-OFL.txt",
-        "styles/ukiyoe/showcase/river-print.webp",
-        "styles/ukiyoe/showcase/orchard-print.webp",
-        "styles/ukiyoe/showcase/river-portrait.webp",
-        "styles/ukiyoe/showcase/orchard-portrait.webp",
-        "styles/ukiyoe/showcase/impression-1.webp",
-        "styles/ukiyoe/showcase/impression-2.webp",
-        "styles/ukiyoe/showcase/impression-3.webp",
-        "styles/ukiyoe/showcase/impression-4.webp",
+          "styles/ukiyoe/showcase/river-print.webp",
+          "styles/ukiyoe/showcase/orchard-print.webp",
+          "styles/ukiyoe/showcase/river-portrait.webp",
+          "styles/ukiyoe/showcase/orchard-portrait.webp",
+          "styles/ukiyoe/showcase/impression-1.webp",
+          "styles/ukiyoe/showcase/impression-2.webp",
+          "styles/ukiyoe/showcase/impression-3.webp",
+          "styles/ukiyoe/showcase/impression-4.webp",
           "styles/ukiyoe/starter/fonts/shippori.ttf"
         ]
       },
@@ -2411,6 +2411,67 @@
           "styles/pictogram-motion/showcase/zip.webp",
           "styles/pictogram-motion/starter/fonts/InterTight-900.ttf",
           "styles/pictogram-motion/starter/fonts/InterTight-OFL.txt"
+        ]
+      }
+    },
+    {
+      "id": "silhouette-rhythm",
+      "name": "Silhouette Rhythm",
+      "name_zh": "剪影律动",
+      "description": "A mailbag splashes into the river. A water strider lifts a seed. Watch two English silhouette films with original Google Gemini scores and field-recorded Foley.",
+      "description_zh": "邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。",
+      "status": "renderer-ready",
+      "status_note": "Editable silhouette stage, GPU sunset, reflected action and synchronized English audio.",
+      "status_note_zh": "可编辑的剪影舞台、夕阳光影、水面倒影与同步英文音轨。",
+      "guide": "styles/silhouette-rhythm/STYLE.md",
+      "readme": "styles/silhouette-rhythm/README.md",
+      "prompt": "styles/silhouette-rhythm/prompt.txt",
+      "template": "styles/silhouette-rhythm/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "engine/stage.js",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "silhouette-rhythm-double-bill",
+          "title": "On the Surface",
+          "title_zh": "水面之上",
+          "page": "styles/silhouette-rhythm/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/silhouette-rhythm/showcase/media/films.json"
+        }
+      ],
+      "public_assets": "styles/silhouette-rhythm/demo-assets.json",
+      "preview": "docs/readme/frames/silhouette-rhythm.jpg",
+      "preview_zh": "docs/readme/frames/silhouette-rhythm.jpg",
+      "preview_kind": "frame",
+      "landing": {
+        "page": "styles/silhouette-rhythm/showcase/index.html",
+        "card_action": "Watch the films",
+        "card_action_zh": "观看短片",
+        "assets": [
+          "styles/silhouette-rhythm/showcase/water.css",
+          "styles/silhouette-rhythm/showcase/water.mjs",
+          "styles/silhouette-rhythm/showcase/delivery.webp",
+          "styles/silhouette-rhythm/showcase/lift.webp",
+          "styles/silhouette-rhythm/starter/fonts/Anton.ttf",
+          "styles/silhouette-rhythm/starter/fonts/BarlowCondensed.ttf",
+          "styles/silhouette-rhythm/starter/fonts/OFL-Anton.txt",
+          "styles/silhouette-rhythm/starter/fonts/OFL-Barlow.txt"
         ]
       }
     }

@@ -1,0 +1,1 @@
+The sunset and reflection WebGL compositor in sky.js is by Lemomo (LemoLab), copyright 2026 SecondFirst Pty Ltd, trading as LemoLab. It is used under the accompanying MIT license. stage.js supplies the local silhouette, reflection, water contact and title interfaces. The fonts carry their own OFL notices.
