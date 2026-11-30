@@ -98,8 +98,6 @@ img {
 .brand img {
   flex: 0 0 auto;
   height: auto;
-  background: var(--ink);
-  border-radius: 4px;
 }
 #press {
   position: relative;
