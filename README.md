@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**37 styles** · 37 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**38 styles** · 38 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -436,6 +436,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>彩色玻璃窗</sub>
 <p>Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their Gemini scores.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Carry the light through the windows</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>38 / <code>pop-art</code></sub>
+<h3>Pop Art</h3>
+<sub>波普丝网印刷</sub>
+<p>Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

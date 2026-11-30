@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**37 styles** · 37 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**38 styles** · 38 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -425,6 +425,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">Birds in the Glass</a> · <a href="../styles/stained-glass/STYLE.md">Style guide</a> · <a href="../styles/stained-glass/prompt.txt">Prompt</a> · <a href="../styles/stained-glass/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>38 / <code>pop-art</code></sub>
+<h3>Pop Art</h3>
+<sub>波普丝网印刷</sub>
+<p>Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">Pop Art Picture &amp; Sound</a> · <a href="../styles/pop-art/STYLE.md">Style guide</a> · <a href="../styles/pop-art/prompt.txt">Prompt</a> · <a href="../styles/pop-art/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -468,6 +479,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
 | [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [波普丝网印刷 / Pop Art](pop-art/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [Pop Art Picture & Sound](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -508,6 +520,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **bauhaus-shapes** — 可编辑纸面绘制、英文配音、MIDI 乐谱与同步接触音效。 Editable matte print renderer, English speech, MIDI and synchronized contact sounds.
 - **shadow-puppet** — 可编辑灯幕、幕后操杆、场面、配音和配乐。 Editable oil-lit stage and rear view, performed scenes, voice and score.
 - **stained-glass** — 可编辑玻璃舞台、彩光投影、英文旁白与配乐。 Editable WebGL glass stage, light projection, English voice and scored sound.
+- **pop-art** — 可编辑丝网印刷渲染器，带纸面网点、英文字幕纸条、独立配音和配乐。 Editable WebGL screen printer with page-anchored dots, English print slips, retained speech and a scored mix.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
