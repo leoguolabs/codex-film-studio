@@ -1,0 +1,11 @@
+# Author a geometric film
+
+Use Python 3.11 with the packages in requirements.txt, FFmpeg, FluidSynth and eSpeak NG. The drawing surface is 1920 × 1080 at 30 fps. Set SECONDS and implement draw(plate,t) in film.py. plate.py contains the drawing, clipping, transform, type, title, tangent discs and construction helpers. Time is absolute seconds. Camera moves use a pose with uniform scale and translation about a world point. Design a mathematical construction suited to the script. Slot letters, pen traces, scale changes and sound should land on the same events.
+
+In cues.json, supply one object per spoken phrase with start and end in seconds, say for TTS and caption as two short English lines. A short spoken phrase can be split across the two lines. Keep the lower right 128 pixels of the print free during speech. Sound accepts voice and speed overrides per line. If readings overlap, change the timing or rewrite the line. Retain the voice WAVs and their JSON files. With those present the final mix rebuilds offline.
+
+In score.json set bpm, chords and events. Each bar is an array of MIDI pitches, first a bass root, then three or four upper tones. Each event is [seconds, kind, MIDI pitch, optional pan -1…1]. The available marks are pen, tick, ring, slide, zoom, land and fold. Pitched ring/land/fold marks also cue the instruments. Use the last few beats to resolve the harmony. Provide the GeneralUser GS bank at audio/instruments/GeneralUser-GS.sf2 with its license, or set FILM_SOUNDFONT. To generate fresh speech set KOKORO_MODEL and KOKORO_VOICES to the local Kokoro v1 ONNX and corresponding voice bank. Suitable English delivery is af_heart around 0.85. The synthesis command reads these paths only for new takes.
+
+Run python sound.py voice, python sound.py score, python sound.py mix, then python render.py film.mp4. For a quick layout check use python render.py still.jpg --still 5 --width 960. The renderer waits for an available FFmpeg slot and atomically replaces the destination after success. The WAV stems and MIDI are editable.
+
+The mix stage retains the premaster and performs two measured loudness passes to a −14 LUFS target and −3.5 dBTP ceiling. Check integrated loudness on the actual encoded AAC delivery.
