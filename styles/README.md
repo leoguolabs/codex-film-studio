@@ -415,14 +415,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en"><img src="../docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light"><img src="../docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>37 / <code>stained-glass</code></sub>
 <h3>Stained Glass</h3>
 <sub>彩色玻璃窗</sub>
-<p>A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
-<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">Birds in the Glass</a> · <a href="../styles/stained-glass/STYLE.md">Style guide</a> · <a href="../styles/stained-glass/prompt.txt">Prompt</a> · <a href="../styles/stained-glass/starter">Project files</a></sub>
+<p>Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their Gemini scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Carry the light through the windows</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">Birds in the Glass</a> · <a href="../styles/stained-glass/STYLE.md">Style guide</a> · <a href="../styles/stained-glass/prompt.txt">Prompt</a> · <a href="../styles/stained-glass/starter">Project files</a></sub>
 </td>
 </tr>
 </table>
@@ -467,7 +467,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [复古版画拼贴 / Vintage Engraving Collage](vintage-collage/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en) · [The Moving Plate · two collage films](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
-| [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
