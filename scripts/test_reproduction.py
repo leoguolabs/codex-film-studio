@@ -127,6 +127,12 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'pop-art':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'voice.py', 'print_audio.py', 'ffmpeg_serial.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        self.assertEqual(json.loads((p/'film.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p/'sound-edit.example.json').read_text())['contacts'], [])
+                        continue
                     if entry['id'] == 'woodcut':
                         for asset in (entry['renderer_entry'], entry['render_script'], 'engine/press.js',
                                       'scripts/compare_frames.py', 'fonts/Fell.ttf', 'fonts/OFL-IMFell.txt'):
