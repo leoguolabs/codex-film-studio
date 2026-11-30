@@ -19,6 +19,7 @@
    picture, speech, captions and event sounds. Derive state deterministically
    from the requested frame. Rebuild dependent timing when the audio changes.
 6. Author the subject's scene layers and sound mix with the supplied renderer when available; otherwise implement the renderer in the production.
+   Follow [music and material Foley](material-foley.md) for generated scores and picture-synchronised recordings.
    Keep narration, score, ambience and effects separately editable. Lock actual
    dependencies in the production, and coordinate FFmpeg with other local jobs.
 7. Render representative native-size stills and motion previews, inspect them,

@@ -49,10 +49,22 @@ def foley(kind, length):
     return s*env*np.minimum(1,t/.005)*np.minimum(1,(length-t)/.018)
 
 cfg = read('score')
-for at,kind,midi,length,gain,pan in cfg['notes']:
-    place(score,at,note(kind,midi,length),gain,pan)
-for at,kind,length,gain,pan in cfg['effects']:
-    place(effects,at,foley(kind,length),gain,pan)
+external_score = root/'audio/music-edit.wav'
+if external_score.is_file():
+    score, sr = sf.read(external_score, always_2d=True)
+    if sr != rate or score.shape != voice.shape:
+        raise ValueError('music-edit.wav must match the picture duration in 48 kHz stereo')
+else:
+    for at,kind,midi,length,gain,pan in cfg['notes']:
+        place(score,at,note(kind,midi,length),gain,pan)
+
+sheet = root/'content/foley.json'
+if sheet.is_file():
+    from material_foley import recorded_effects
+    effects = recorded_effects(root, read('foley'), duration, rate)
+else:
+    for at,kind,length,gain,pan in cfg['effects']:
+        place(effects,at,foley(kind,length),gain,pan)
 times=np.arange(len(score))/rate
 duck=np.ones(len(score))
 for cue in read('cues'):
