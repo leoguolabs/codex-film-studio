@@ -17,7 +17,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">会动的版画 · 拨动奔马图版 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh">接住一束光 · 滚动穿过手绘针孔 ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">纸上海岸 · 滚动翻开立体书 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">纸上海岸 · 滚动翻开立体书 ↗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh#sound">听两首 Gemini 配乐</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh">声音的剖面 · 随滚轮拆开麦克风 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh">纸窗入夜 · 进入纸雕灯箱 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh">一笔之间 · 展开水墨双片 ↗</a> ·
@@ -343,7 +343,7 @@ codex plugin add codex-film-studio@visiontrail
 <h3>纸艺立体书</h3>
 <sub>Pop-Up Storybook</sub>
 <p>滚动翻开水彩纸景，看一封蓝信抵达灯塔，一艘纽扣船渡过积水。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">▶ 在线播放</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh#sound">听两首 Gemini 配乐</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
