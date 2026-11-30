@@ -61,6 +61,10 @@ def doctor(style):
         build_tools = []
     elif style == "bauhaus-shapes":
         build_tools = [("fluidsynth", "install FluidSynth for the MIDI score")]
+    elif style == "pop-art":
+        if sys.platform != "darwin":
+            problems.append("The print renderer uses WebKit on macOS.")
+        build_tools = [("swift", "install the Xcode command-line tools"), ("fluidsynth", "install FluidSynth for MIDI sketches")]
     elif style == "stained-glass":
         if sys.platform != "darwin":
             problems.append("The stained-glass renderer uses WebKit on macOS.")
@@ -83,6 +87,8 @@ def doctor(style):
             command = [sys.executable, str(gate), "--"]
         if style == "stained-glass" and name == "ffmpeg":
             command = [sys.executable, str(ROOT / "styles/stained-glass/starter/ffmpeg_gate.py")]
+        if style == "pop-art" and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles/pop-art/starter/ffmpeg_serial.py"), "--"]
         if style == "bauhaus-shapes" and name == "ffmpeg":
             command = [sys.executable, str(ROOT / "styles/bauhaus-shapes/starter/ffmpeg_serial.py"), "--"]
         if style == "popup-storybook" and name == "ffmpeg":
@@ -138,6 +144,8 @@ def prepare(project):
         style = "bauhaus-shapes"
     if (project / "engine/glass.js").is_file() and (project / "worker.swift").is_file():
         style = "stained-glass"
+    if (project / "engine/pop.js").is_file() and (project / "stage.js").is_file():
+        style = "pop-art"
     doctor(style)
 
     def run(cmd):
@@ -153,7 +161,7 @@ def prepare(project):
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+        python = lightbox_python() if style in {"pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
