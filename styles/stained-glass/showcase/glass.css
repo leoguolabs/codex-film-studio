@@ -1,0 +1,20 @@
+@font-face{font-family:Cinzel;src:url(../starter/fonts/Cinzel-VF.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Fell;src:url(../starter/fonts/IMFellEnglish-Regular.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--paper:#f2e9d7;--detail:#dbb575;--muted:#c8bca8;--rule:#51483e}*{box-sizing:border-box}
+html{background:#141418;color:var(--paper);font-family:Georgia,"Songti SC",serif}body{margin:auto;max-width:1520px;padding:0 clamp(20px,5vw,76px)}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid var(--detail);outline-offset:4px}
+.mast,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.mast{min-height:72px;border-bottom:1px solid var(--rule);font:15px system-ui,sans-serif}
+.brand,.mast a{text-decoration:none}.brand{display:flex;align-items:center;gap:10px;color:var(--paper)}nav{display:flex;gap:22px}.mast nav a:hover{text-decoration:underline}
+.opening{padding:clamp(36px,5vw,76px) 0 clamp(28px,3vw,48px)}.material,.spec,.download,small,summary,footer{font-family:system-ui,sans-serif}
+.material{margin:0;color:var(--detail);text-transform:uppercase;font-size:13px;letter-spacing:.15em}
+h1,h2,h3{font-weight:400}h1{margin:.12em 0 .08em;font:clamp(44px,7.6vw,106px)/1.08 Cinzel,"Songti SC",serif;letter-spacing:-.045em}
+.intro{font:clamp(18px,1.65vw,25px)/1.45 Fell,Georgia,"Songti SC",serif;color:var(--muted);margin:12px 0 0;max-width:56ch}
+.program{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}article{border-top:2px solid #607ab5;padding-top:18px}article+p,article:nth-child(2){border-color:#bc8057}
+h2{margin:0;font:clamp(24px,2.7vw,42px)/1.2 Fell,Georgia,"Songti SC",serif}.spec{color:var(--muted);margin:4px 0 15px;font-size:13px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#070708}.synopsis,.music p{font:19px/1.47 Fell,Georgia,"Songti SC",serif}.synopsis{margin:14px 0;min-height:2.95em}
+.music{border-block:1px solid var(--rule);padding:13px 0}.music summary{color:var(--detail);cursor:pointer;font-size:15px}.music i{float:right;font-style:normal}
+h3{font:26px Fell,Georgia,"Songti SC",serif;margin:18px 0 4px}.music p{color:var(--muted);margin:4px 0 12px}
+audio{display:block;width:100%}small{display:block;color:var(--muted);font-size:12px;margin:9px 0 3px}.download{display:inline-block;margin:13px 0;color:var(--muted);font-size:14px}
+footer{margin:45px 0 20px;padding:20px 0;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+:lang(zh) h1{letter-spacing:.005em}.program article:target{scroll-margin-top:20px}
+@media(max-width:720px){.program{grid-template-columns:1fr;gap:32px}.mast{min-height:58px}.synopsis{min-height:0}.opening{padding:35px 0 30px}footer{margin-top:25px}}

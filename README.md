@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**36 styles** · 36 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**37 styles** · 37 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -426,6 +426,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>灯下皮影</sub>
 <p>Lift a rod to free a mill wheel, step behind the lamp-lit cloth, then follow a moth to the ferry bell.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Enter the lamplit theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en"><img src="docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>37 / <code>stained-glass</code></sub>
+<h3>Stained Glass</h3>
+<sub>彩色玻璃窗</sub>
+<p>A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

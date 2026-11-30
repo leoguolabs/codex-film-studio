@@ -2216,6 +2216,67 @@
         "readme_action": "Enter the lamplit theatre",
         "readme_action_zh": "进入影窗，提杆入戏"
       }
+    },
+    {
+      "id": "stained-glass",
+      "name": "Stained Glass",
+      "name_zh": "彩色玻璃窗",
+      "description": "A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.",
+      "description_zh": "蛎鹬发现了月亮，翠鸟追着铜币潜入河底。观看两部彩窗寓言，单听为它们创作的 Google Gemini 配乐。",
+      "status": "renderer-ready",
+      "status_note": "Editable WebGL glass stage, light projection, English voice and scored sound.",
+      "status_note_zh": "可编辑玻璃舞台、彩光投影、英文旁白与配乐。",
+      "guide": "styles/stained-glass/STYLE.md",
+      "readme": "styles/stained-glass/README.md",
+      "prompt": "styles/stained-glass/prompt.txt",
+      "template": "styles/stained-glass/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "engine/scene.js",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "stained-glass-double-bill",
+          "title": "Birds in the Glass",
+          "title_zh": "窗中双鸟",
+          "page": "styles/stained-glass/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/stained-glass/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/stained-glass.jpg",
+      "preview_zh": "docs/readme/frames/stained-glass.jpg",
+      "preview_kind": "frame",
+      "public_assets": "styles/stained-glass/demo-assets.json",
+      "landing": {
+        "page": "styles/stained-glass/showcase/index.html",
+        "card_action": "Watch the fables",
+        "card_action_zh": "观看两则寓言",
+        "assets": [
+          "styles/stained-glass/showcase/glass.css",
+          "styles/stained-glass/showcase/glass.mjs",
+          "styles/stained-glass/showcase/moon.webp",
+          "styles/stained-glass/showcase/penny.webp",
+          "styles/stained-glass/starter/fonts/Cinzel-VF.ttf",
+          "styles/stained-glass/starter/fonts/IMFellEnglish-Regular.ttf",
+          "styles/stained-glass/starter/fonts/OFL-Cinzel.txt",
+          "styles/stained-glass/starter/fonts/OFL-IMFellEnglish.txt"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2

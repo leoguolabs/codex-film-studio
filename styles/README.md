@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**36 styles** · 36 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**37 styles** · 37 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -414,6 +414,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">The Sleeping Wheel &amp; The Quiet Bell</a> · <a href="../styles/shadow-puppet/STYLE.md">Style guide</a> · <a href="../styles/shadow-puppet/prompt.txt">Prompt</a> · <a href="../styles/shadow-puppet/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en"><img src="../docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>37 / <code>stained-glass</code></sub>
+<h3>Stained Glass</h3>
+<sub>彩色玻璃窗</sub>
+<p>A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">Birds in the Glass</a> · <a href="../styles/stained-glass/STYLE.md">Style guide</a> · <a href="../styles/stained-glass/prompt.txt">Prompt</a> · <a href="../styles/stained-glass/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -456,6 +467,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [复古版画拼贴 / Vintage Engraving Collage](vintage-collage/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en) · [The Moving Plate · two collage films](https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
+| [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -495,6 +507,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **vintage-collage** — 纸桌、档案剪贴、活字、旁白及配乐工具已就绪。 Blank paper stage with mounted archive prints, per-letter type, voice, score and effects.
 - **bauhaus-shapes** — 可编辑纸面绘制、英文配音、MIDI 乐谱与同步接触音效。 Editable matte print renderer, English speech, MIDI and synchronized contact sounds.
 - **shadow-puppet** — 可编辑灯幕、幕后操杆、场面、配音和配乐。 Editable oil-lit stage and rear view, performed scenes, voice and score.
+- **stained-glass** — 可编辑玻璃舞台、彩光投影、英文旁白与配乐。 Editable WebGL glass stage, light projection, English voice and scored sound.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

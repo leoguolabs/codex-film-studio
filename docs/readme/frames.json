@@ -641,6 +641,23 @@
       "image": "docs/readme/frames/shadow-puppet.jpg",
       "image_sha256": "b0f01676cbb89eb81524304bb264501f6e5cd4739d547360682a807fa20fddc5",
       "treatment": "Complete frame 552, resized to 768 × 432."
+    },
+    {
+      "style": "stained-glass",
+      "title": "The Moon in the Tide",
+      "title_zh": "蛎鹬拾月",
+      "source_video": "The Moon in the Tide / English Gemini sound master",
+      "source_sha256": "ed2458ba5135767d57e23c50925a0af11a35ed3ac376a526d0880c653f3e06b6",
+      "seconds": 44.166666666666664,
+      "frame": 1060,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/stained-glass.jpg",
+      "image_sha256": "0e6d4d3473fb8acefa9b9db140a8c5db7aea07a93d56b9f8c6392cf0c6889e6d",
+      "treatment": "Complete frame 1060, resized to 768 × 432."
     }
   ]
 }

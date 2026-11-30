@@ -130,3 +130,5 @@ For Woodcut on Laid Paper, carve the silhouettes, sculpt the working close-up an
 For Risograph Print, draw separate blue, yellow and fluorescent pink plates. [Midway Press](https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en) shows the ink passes from one separated drawing and screens both films with their scores and effects.
 
 For shadow-puppet, use the carved-hide stage and starter/SOUND.md. Fit the Gemini instrumental to the English voice, map recorded Foley to the physical contacts and verify the encoded sound. For an independent production use the standalone shadow-puppet-film kit in a fresh context.
+
+For Stained Glass, build the four illustrated lancets with the blank glass and light kit. Use the standalone stained-glass-film skill for an independent story. For a Gemini soundtrack revision, follow the starter README and keep the locked picture and its contact sounds. The [screening room](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en) includes both films and their isolated scores.
