@@ -25,3 +25,9 @@ Export music, voice and effects from a common zero. Solo each stem, then play th
 For articulated figures, mark the moment the prop takes weight. Leave a tiny touch or stationary joint quiet when the movement already reads. A single bell strike can carry across the cut on its recorded decay. If a take is slowed, divide the source attack offset by its playback-speed ratio before aligning it to the picture. Keep the music back through the attack and let it return underneath the decay.
 
 For a line of repeated physical contacts, mark the frame each leading edge reaches the next object and mark the last contact with the supporting surface separately. Cut different recorded attacks from the same material. A retreating grid may need only a few softer gestures. Where a gap interrupts the action, let the last recorded tail finish and keep the gap clear. Check the effects alone at that timecode and again under the voice and music.
+
+## Moving signs and repeated mechanisms
+
+Spot the action at picture speed, then step through the instant two parts touch. A grid wipe or a title change can share the musical pulse in silence. For an object that jams, choose separate recordings for free travel, the blocked tug, reverse travel and release. The snag shortens the friction sound. The pull that clears the obstruction earns a longer release. With paper, separate sliding friction from the short contact of the supporting surface. A single closing stop can carry both weight and a brief resonance.
+
+Store a source contact offset alongside each picture frame. This preserves the audible approach even when the recording starts well before impact. Keep the source performance, scored film edit, contact sheet and isolated stems together. On an audio-only revision compare video packet data and presentation times before reusing an earlier frame review.

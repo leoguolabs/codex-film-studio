@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**38 styles** · 38 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**39 styles** · 39 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -436,6 +436,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">Pop Art Picture &amp; Sound</a> · <a href="../styles/pop-art/STYLE.md">Style guide</a> · <a href="../styles/pop-art/prompt.txt">Prompt</a> · <a href="../styles/pop-art/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en"><img src="../docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>39 / <code>pictogram-motion</code></sub>
+<h3>Pictogram Motion</h3>
+<sub>象形运动图形</sub>
+<p>A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">Last Post / Zip Trip</a> · <a href="../styles/pictogram-motion/STYLE.md">Style guide</a> · <a href="../styles/pictogram-motion/prompt.txt">Prompt</a> · <a href="../styles/pictogram-motion/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -480,6 +491,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
 | [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [波普丝网印刷 / Pop Art](pop-art/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [Pop Art Picture & Sound](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [象形运动图形 / Pictogram Motion](pictogram-motion/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en) · [Last Post / Zip Trip](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -521,6 +533,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **shadow-puppet** — 可编辑灯幕、幕后操杆、场面、配音和配乐。 Editable oil-lit stage and rear view, performed scenes, voice and score.
 - **stained-glass** — 可编辑玻璃舞台、彩光投影、英文旁白与配乐。 Editable WebGL glass stage, light projection, English voice and scored sound.
 - **pop-art** — 可编辑丝网印刷渲染器，带纸面网点、英文字幕纸条、独立配音和配乐。 Editable WebGL screen printer with page-anchored dots, English print slips, retained speech and a scored mix.
+- **pictogram-motion** — 可编辑动态图标、网格转场和配音配乐工具。 Editable grid, sign and sound renderer.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
