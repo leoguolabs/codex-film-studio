@@ -18,7 +18,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh">接住一束光 · 滚动穿过手绘针孔 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">纸上海岸 · 滚动翻开立体书 ↗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh#sound">听两首 Gemini 配乐</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh">声音的剖面 · 随滚轮拆开麦克风 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh">声音的剖面 · 随滚轮拆开麦克风，听 Gemini 配乐 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh">纸窗入夜 · 进入纸雕灯箱 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh">一笔之间 · 展开水墨双片 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh">从暗处刻出光 · 揭开木刻印张 ↗</a> ·

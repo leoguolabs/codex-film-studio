@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1eee5">
 <title>Anatomy of a Voice · Line Cutaway</title>
-<meta name="description" content="Turn a moving-coil microphone inside out with your scroll wheel. Two short films in graphite and copper, with their original chamber scores.">
+<meta name="description" content="Turn a moving-coil microphone inside out with your scroll wheel. Two short films in graphite and copper, with scores generated in Google Gemini and Foley cut from recorded metal and air.">
 <link rel="icon" href="../../../catalog/mark.svg">
 <link rel="preload" as="image" href="frontispiece.webp">
-<link rel="stylesheet" href="showcase.css">
-<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+<link rel="stylesheet" href="showcase.css?v=sound2">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs?v=sound2"></script>
 </head>
 <body><a class="skip" href="#screening" data-zh="跳到放映区">Skip to the films</a>
 <main>
@@ -50,22 +50,23 @@
      <video id="film" controls playsinline preload="none" poster="media/coil.jpg" hidden></video>
    </div>
    <div class="under"><p id="synopsis"></p><span class="runtime" id="runtime"></span></div>
-   <div class="film-notes"><details><summary data-zh="选看一幕">Scenes</summary><div id="chapters"></div></details><details><summary data-zh="英文旁白">English narration</summary><div id="transcript" lang="en"></div></details><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/line-cutaway-signal-v1/coil.mp4" data-zh="打开 MP4 ↗">Open MP4 ↗</a></div>
+   <div class="film-notes"><details><summary data-zh="选看一幕">Scenes</summary><div id="chapters"></div></details><details><summary data-zh="英文旁白">English narration</summary><div id="transcript" lang="en"></div></details><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/line-cutaway-gemini-sound-v2/coil.mp4" data-zh="打开 MP4 ↗">Open MP4 ↗</a></div>
    <p id="status" role="status"></p>
  </div>
 </section>
-<section class="listening" aria-labelledby="sound-title">
+<section class="listening" id="listening" aria-labelledby="sound-title">
  <div class="wrap sound-spread">
   <div><p class="medium"><i></i><span data-zh="听声音的剖面">Listening in section</span></p><h2 id="sound-title"><span data-zh="只留">Isolate</span> <em data-zh="一轨。">a track.</em></h2>
-  <p class="sound-copy" data-zh="拿掉旁白，听槌击与拨弦。再单听网罩分离、零件归位时留下的轻响。">Lift out the voice and listen for struck bars and plucked strings. Then hear the little ticks where the drawing opens and the parts settle.</p></div>
+  <p class="sound-copy" data-zh="听听网罩松开时那一下轻颤，或钢球落座后突然安静的气道。两首 Gemini 原曲也可以在这里完整试听。">Listen for the shiver of the grille lifting, or for the air going quiet as the ball finds its seat. You can also hear each Gemini composition in full.</p></div>
   <div class="sound-sheet"><label for="sound-film" data-zh="选听影片">Sound from</label><select id="sound-film"><option value="coil" data-zh="声音里的电压">The Voltage in Your Voice</option><option value="valve" data-zh="一颗钢球，单向通行">Ball Check Valve</option></select>
-   <div class="tracks" role="group" aria-label="Audio tracks" data-zh-aria="音轨"><button data-track="score" aria-pressed="true" data-zh="片中配乐">Film score</button><button data-track="foley" aria-pressed="false" data-zh="机械拟音">Mechanical Foley</button></div>
+   <div class="tracks" role="group" aria-label="Audio tracks" data-zh-aria="音轨"><button data-track="score" aria-pressed="true" data-zh="片中配乐">Film score</button><button data-track="foley" aria-pressed="false" data-zh="机械拟音">Mechanical Foley</button><button data-track="gemini" aria-pressed="false" data-zh="Gemini 原曲">Gemini original</button></div>
+   <p id="track-title" aria-live="polite"></p><button type="button" id="hear-contact" hidden></button>
    <canvas class="wave" width="850" height="100" aria-hidden="true"></canvas><audio id="audio" controls preload="none"></audio>
   </div>
  </div>
 </section>
 <footer><div class="wrap endnotes"><a href="#opening" data-zh="↑ 回到剖面">↑ Back to the drawing</a>
- <details><summary data-zh="关于画面与声音">Picture &amp; sound credits</summary><p data-zh="滚轮里的网罩、振膜和铜线圈取自动圈麦克风正片的三维模型。两部片的英文配音均为 Kokoro 的 bm_george。原创配乐使用 Versilian Studios 的 CC0 器乐采样。">The scroll study uses the grille, diaphragm and winding from the microphone film’s own 3D model. Both English films use Kokoro’s bm_george voice. Their original scores use CC0 instrument samples from Versilian Studios.</p><a href="https://lemomo-ai.github.io/lemo-opuscar/styles/hardcore-info/" data-zh="LemoLab 的线稿剖面原作 ↗">Line-art reference by LemoLab ↗</a></details>
+ <details><summary data-zh="关于画面与声音">Picture &amp; sound credits</summary><p data-zh="滚轮里的网罩、振膜和铜线圈取自动圈麦克风正片的三维模型。两部片的英文配音均为 Kokoro 的 bm_george。两首配乐由 Google Gemini 生成，再按镜头剪辑。拟音取自 rubberduck 的金属录音和 bart 的气流声，经过裁切、滤波和混音。">The scroll study uses the grille, diaphragm and winding from the microphone film’s own 3D model. Both English films use Kokoro’s bm_george voice. Both scores were generated with Google Gemini and edited to picture. The Foley uses trimmed, filtered and mixed excerpts from rubberduck’s metal recordings and bart’s steam hisses.</p><p><a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx" data-zh="rubberduck · 金属录音">rubberduck · metal recordings</a> · <a href="https://opengameart.org/content/steam-release-sounds" data-zh="bart · 气流录音">bart · steam hisses</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p><a href="https://lemomo-ai.github.io/lemo-opuscar/styles/hardcore-info/" data-zh="LemoLab 的线稿剖面原作 ↗">Line-art reference by LemoLab ↗</a></details>
  <details><summary data-zh="用线稿剖面拍片">Make a Line Cutaway film</summary><film-agent-start style-id="line-cutaway"></film-agent-start></details>
 </div></footer>
 </main></body></html>

@@ -475,7 +475,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **papercut-red** — 可编辑的剪纸渲染与同步音轨，已发布两部英文短片。 Editable cut-paper renderer, synchronized audio and two released English shorts.
 - **paper-lantern** — 可编辑的分层纸雕灯箱，两部英文短片均配有 Gemini 原创器乐。 An editable layered-paper theatre with two released English shorts and Gemini scores.
 - **popup-storybook** — 可编辑的折纸布景与镜头，两支英文成片附字幕、配乐和纸张拟音。 An editable hinged-card renderer with two finished English films, captions, scores and paper Foley.
-- **line-cutaway** — 可编辑的毫米尺度模型，两部英文短片配有原创室内乐。 Editable millimetre solids and two released English shorts with original chamber scores.
+- **line-cutaway** — 可编辑的毫米尺度模型，两部英文短片配有 Google Gemini 创作的音乐和取自实录的机械拟音。 Editable millimetre solids and two English shorts with Google Gemini scores and recorded mechanical Foley.
 - **sketchnote** — 含可执行绘制工具、手写字、镜头、英文配音时间轴与分轨。 Executable blank kit with handwriting, camera, English narration timing and sound stems.
 - **woodcut** — 可编辑的木刻刀痕、浮雕特写、揭纸、室内乐和英文配音。 Relief knife engine, sculpted macro, sheet curl, chamber score and English voice.
 - **risograph** — 可编辑的三色套印着色器、镜头时钟、英文配音与分层配乐。 Three-plate WebGL compositor, film clock, English speech and layered score.

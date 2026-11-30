@@ -12,6 +12,12 @@ Use a recording of the pictured material or record a close acoustic substitute. 
 
 Record successive strokes or choose alternate takes. Let pressure and distance affect level and high-frequency detail. Keep far ambience quiet and wide. Keep significant foreground contacts distinct and near their apparent position. Leave the space before the first meaningful resonance clear.
 
+## Mechanisms at close range
+
+Read contact timing from the animated part. An actuator can begin returning several frames before the surfaces meet. Put the transient on the first frame where the gap closes. Give one visible impact one audible onset, with the resonance following it. Scale the length and brightness of that tail to the mass, support and camera distance.
+
+For air or fluid, shape a continuous recording with the opening area and pressure. Listen across the seal with the music muted. The flow should die with the gap and the contact should remain distinct. Leave projected arrows, labels and silent electrical changes quiet. Credit any substitute recording used to make a microscopic movement audible.
+
 ## Review the encoded film
 
 Export music, voice and effects from a common zero. Solo each stem, then play the mix on speakers or headphones and in mono. Check the quietest line, the loudest contact, the number of apparent impacts and the end of each decay. Check the encoded AAC for loudness and true peak. Record listening observations separately from meter readings. For a sound-only revision, compare the original and new picture packets or decoded frame hashes before replacing the screening copy.
