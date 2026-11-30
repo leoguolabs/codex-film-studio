@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**36 种风格** · 36 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**37 种风格** · 37 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -426,6 +426,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Shadow Puppetry</sub>
 <p>提杆抽出卡住水车的柳枝，绕到灯幕后看一双手如何操影，再随一只飞蛾来到渡口的铜钟前。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh">进入影窗，提杆入戏</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh"><img src="docs/readme/frames/stained-glass.jpg" alt="彩色玻璃窗 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>37 / <code>stained-glass</code></sub>
+<h3>彩色玻璃窗</h3>
+<sub>Stained Glass</sub>
+<p>蛎鹬发现了月亮，翠鸟追着铜币潜入河底。观看两部彩窗寓言，单听为它们创作的 Google Gemini 配乐。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

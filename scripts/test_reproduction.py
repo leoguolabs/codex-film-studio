@@ -149,6 +149,16 @@ class ReproductionTests(unittest.TestCase):
                         self.assertIn('moderngl==', (p / 'requirements.txt').read_text())
                         self.assertIn('scene.frame(', (p / entry['render_script']).read_text())
                         continue
+                    if entry['id'] == 'stained-glass':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'worker.swift',
+                                     'film.js', 'engine/glass.js', 'sound.py', 'ffmpeg_gate.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual(film['duration'], 0)
+                        for name in ('camera', 'light', 'lines', 'notes', 'effects'):
+                            self.assertEqual(film[name], [])
+                        self.assertIn('export function state(', (p / 'film.js').read_text())
+                        continue
                     if entry['id'] == 'bauhaus-shapes':
                         for name in (entry['renderer_entry'], entry['render_script'], 'sound.py',
                                      'ffmpeg_serial.py', 'fonts/Jost.ttf', 'fonts/OFL.txt'):
