@@ -103,7 +103,7 @@ def optimize_large_jpegs(output, progressive_target=0):
     saved = 0
     candidates = sorted(output.rglob("*.jpg"), key=lambda path: path.stat().st_size, reverse=True)
     options = ["-progressive", "-optimize"] if progressive_target else ["-optimize"]
-    minimum_size = 18_000 if progressive_target else 1_000_000
+    minimum_size = 12_000 if progressive_target else 1_000_000
     for path in candidates:
         original_size = path.stat().st_size
         if original_size < minimum_size:
