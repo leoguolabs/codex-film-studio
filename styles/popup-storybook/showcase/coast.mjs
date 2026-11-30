@@ -95,11 +95,13 @@ function refreshAudio() {
 }
 function chooseFilm(key) {
   if (key===current) return;
-  const info=films[key], first=!current;current=key;
-  if(!first){
+  const info=films[key];current=key;
+  const source=player.querySelector('source');
+  const filmUrl=release+key+'-web.mp4';
+  if(source.src!==filmUrl){
     player.pause();
     player.poster='media/'+key+'-poster.webp';
-    chapterStart=null;player.querySelector('source').src=release+key+'-web.mp4';
+    chapterStart=null;source.src=filmUrl;
     player.querySelector('track').src='media/'+key+'.vtt';
     player.load();
   }
