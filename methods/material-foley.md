@@ -18,6 +18,10 @@ Read contact timing from the animated part. An actuator can begin returning seve
 
 For air or fluid, shape a continuous recording with the opening area and pressure. Listen across the seal with the music muted. The flow should die with the gap and the contact should remain distinct. Leave projected arrows, labels and silent electrical changes quiet. Credit any substitute recording used to make a microscopic movement audible.
 
+## Dry paper and small fasteners
+
+For a lifted clipping, retain the light rub before the edge releases. Choose short excerpts of different pulls when several pieces lift in succession. Fit the scrape of a wide backing sheet to its travel. For a small fastener, sound the fabric during the drag and use one dry, short metal onset where the tip seats. A cropped key or spring recording can supply that contact. Note the substitution in the cue sheet. Check the waveform and motion around the catch, then audition the passage with dialogue and score. Leave enough space around the contact to hear it without raising the entire effects track.
+
 ## Review the encoded film
 
 Export music, voice and effects from a common zero. Solo each stem, then play the mix on speakers or headphones and in mono. Check the quietest line, the loudest contact, the number of apparent impacts and the end of each decay. Check the encoded AAC for loudness and true peak. Record listening observations separately from meter readings. For a sound-only revision, compare the original and new picture packets or decoded frame hashes before replacing the screening copy.

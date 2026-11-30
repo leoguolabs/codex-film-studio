@@ -245,3 +245,10 @@ fetch('media/films.json')
   .catch(() => {
     program();
   });
+
+document.addEventListener('play', (event) => {
+  if (!(event.target instanceof HTMLMediaElement)) return;
+  for (const other of document.querySelectorAll('audio, video')) {
+    if (other !== event.target && !other.paused) other.pause();
+  }
+}, true);

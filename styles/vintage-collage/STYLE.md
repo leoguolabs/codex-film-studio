@@ -15,3 +15,9 @@ For a blind transfer, start a fresh author with the standalone skill and its bla
 Inspect a transparent proof of every actor pose over a contrasting board before filming. A long straight rule in a scan can continue through a dark body. Remove the exposed rule locally and preserve the body mass and the point of ground contact. If pale clothing disappears into the ground, a second contemporary impression may preserve a more complete silhouette. Retain the source and describe which impression supplied the moving cut.
 
 Drift or pull the camera toward the selected detail while a paper actor holds a pose. Keep an attached label and its leader either readable together or clear of the frame together. For the closing card, set title and imprint on actual paper slips. Keep active cuts and quiet evidence holds distinct in the final encoded movie.
+
+## Sound at the paper table
+
+Spot a few visible changes of material. A mounted page sliding on the table has a longer, darker body than the thin edge peeling away. Choose a different take for successive slips and vary the pressure and position. Let printed arrows, camera pushes and labels pass quietly. For a mechanism, keep the cloth drag and the short metal catch on separate cues. Match the audible contact inside the recording to the frame where the two surfaces meet. Cut off any second strike that belongs to the source recording alone.
+
+Generate the chamber score with the production's chosen music service. For a Google Gemini score, retain the downloaded performance, its prompt and its hash. Keep the opening and a resolved cadence, ride the music below dialogue, and briefly make space for the featured contact. Export the music and the recorded effects from picture zero so the audience can compare them to the full mix. Measure the decoded AAC and record which passages were auditioned.

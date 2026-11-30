@@ -16,7 +16,14 @@ args=ap.parse_args()
 cfg=film.DATA
 if not cfg['lines']:raise SystemExit('Author the film and its timed lines in film.py first.')
 if args.mode=='audio':
-    cues=make_voice(cfg,args.models);soundtrack(cfg,cues);sys.exit()
+    cues = make_voice(cfg, args.models)
+    if (root / 'audio/score-edit.json').exists():
+        sys.path.insert(0, str(root / 'scripts'))
+        from recorded_mix import render
+        render(root, rebuild_voice=True)
+    else:
+        soundtrack(cfg, cues)
+    sys.exit()
 cues=json.loads((root/'audio/cues.json').read_text()) if (root/'audio/cues.json').exists() else []
 w=args.width;h=w*9//16
 surface=skia.Surface(w,h);c=surface.getCanvas();c.scale(w/1280,h/720)
