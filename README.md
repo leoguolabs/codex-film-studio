@@ -57,7 +57,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**35 styles** · 35 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**36 styles** · 36 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -414,6 +414,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>包豪斯几何</sub>
 <p>Roll a wheel to trace a cycloid, then unfold four triangles into two squares. Watch both geometry films and hear their scores.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en"><img src="docs/readme/frames/shadow-puppet.jpg" alt="Shadow Puppetry — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>36 / <code>shadow-puppet</code></sub>
+<h3>Shadow Puppetry</h3>
+<sub>灯下皮影</sub>
+<p>Pierced dyed-hide rod puppets against a lamp-lit cotton screen.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

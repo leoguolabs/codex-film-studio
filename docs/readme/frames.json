@@ -624,6 +624,23 @@
       "image": "docs/readme/frames/bauhaus-shapes.jpg",
       "image_sha256": "860d53abcf2d9f041633558a85dc45f86f7d735ff882bd364b35bd30e17dee2f",
       "treatment": "Complete frame 265, resized to 768 × 432."
+    },
+    {
+      "style": "shadow-puppet",
+      "title": "The Sleeping Wheel",
+      "title_zh": "沉睡的水车",
+      "source_video": "The Sleeping Wheel / English Gemini sound master",
+      "source_sha256": "1632358e15919cc663806b8dc54ba818de3ca304a47013cf69fe8301786160d7",
+      "seconds": 23,
+      "frame": 552,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/shadow-puppet.jpg",
+      "image_sha256": "b0f01676cbb89eb81524304bb264501f6e5cd4739d547360682a807fa20fddc5",
+      "treatment": "Complete frame 552, resized to 768 × 432."
     }
   ]
 }

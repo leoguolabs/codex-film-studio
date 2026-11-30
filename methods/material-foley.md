@@ -21,3 +21,5 @@ For air or fluid, shape a continuous recording with the opening area and pressur
 ## Review the encoded film
 
 Export music, voice and effects from a common zero. Solo each stem, then play the mix on speakers or headphones and in mono. Check the quietest line, the loudest contact, the number of apparent impacts and the end of each decay. Check the encoded AAC for loudness and true peak. Record listening observations separately from meter readings. For a sound-only revision, compare the original and new picture packets or decoded frame hashes before replacing the screening copy.
+
+For articulated figures, mark the moment the prop takes weight. Leave a tiny touch or stationary joint quiet when the movement already reads. A single bell strike can carry across the cut on its recorded decay. If a take is slowed, divide the source attack offset by its playback-speed ratio before aligning it to the picture. Keep the music back through the attack and let it return underneath the decay.

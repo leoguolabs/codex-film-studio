@@ -57,7 +57,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**35 种风格** · 35 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**36 种风格** · 36 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -414,6 +414,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Bauhaus Shapes</sub>
 <p>滚动圆轮画出摆线，再把四块三角形拼成两个正方形。看两部几何短片，听它们的配乐与动作音效。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh"><img src="docs/readme/frames/shadow-puppet.jpg" alt="灯下皮影 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>36 / <code>shadow-puppet</code></sub>
+<h3>灯下皮影</h3>
+<sub>Shadow Puppetry</sub>
+<p>在油灯照亮的棉布幕上演出的镂刻皮影戏。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

@@ -256,6 +256,12 @@ class ReproductionTests(unittest.TestCase):
                         subprocess.run(['node', '--input-type=module', '-e',
                                         "import film from './src/film.mjs'; if (film.duration !== 0 || typeof film.build !== 'function') process.exit(1)"],
                                        cwd=p, check=True)
+                    elif entry['id'] == 'shadow-puppet':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertTrue((p / 'scripts/material_mix.py').is_file())
+                        self.assertTrue((p / 'SOUND.md').is_file())
+                        timeline = json.loads((p / 'timeline.json').read_text())
+                        self.assertEqual((timeline['duration'], timeline['voice']), (0, []))
                     elif entry.get('uses_shared_runtime', True):
                         self.assertTrue((p/'tools/runtime/build.py').is_file())
                         self.assertTrue((p/'lib/scene.mjs').is_file())
