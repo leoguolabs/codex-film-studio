@@ -13,16 +13,16 @@
   ],
   "streams": [
     {
-      "name": "ring.mp4",
-      "bytes": 12740207,
-      "sha256": "d2eccf632a28396683d2d827acbd5a29f1888b350763ae6df601e55a63f47d9a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring.mp4"
+      "name": "ring-gemini.mp4",
+      "bytes": 12835791,
+      "sha256": "2c68260676d531f8511ae7c258fcf3a05c1703db47b8a27bd083d32ab6533e8a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4"
     },
     {
-      "name": "cat.mp4",
-      "bytes": 7558183,
-      "sha256": "563e4ce5f7b0c4f5b78323c9d492c2a89573f183d947802a8133be71f62d3022",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat.mp4"
+      "name": "cat-gemini.mp4",
+      "bytes": 7613758,
+      "sha256": "269f139323ea0a2486e9d8b5cccda5975a717bf1fd32696c4fdd3a5d0080f86e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-gemini.mp4"
     },
     {
       "name": "cat-effects.m4a",
@@ -37,10 +37,10 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-glimpse.mp4"
     },
     {
-      "name": "cat-score.m4a",
-      "bytes": 870495,
-      "sha256": "07bce34ec04c15d55ae2e4cabfd0c15da2a138318d403911e40d2ea7ff0a3ef7",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-score.m4a"
+      "name": "cat-gemini-score.m4a",
+      "bytes": 1290397,
+      "sha256": "1fc3ed8cc676241b3a82cbb04fd59275ac16d9b81351b9f29031bcb45c3993be",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-gemini-score.m4a"
     },
     {
       "name": "ring-effects.m4a",
@@ -55,10 +55,10 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-glimpse.mp4"
     },
     {
-      "name": "ring-score.m4a",
-      "bytes": 944507,
-      "sha256": "ee06842d221c6c863b6d4dd357fdc65c944978d716d1e24a007cc06b0c62e92c",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-score.m4a"
+      "name": "ring-gemini-score.m4a",
+      "bytes": 1440997,
+      "sha256": "8e53778358578beb08ab112da25f20570bc4aa8925130a2b4ac505d92003c14f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini-score.m4a"
     }
   ]
 }
