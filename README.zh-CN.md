@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**37 种风格** · 37 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**38 种风格** · 38 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -436,6 +436,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Stained Glass</sub>
 <p>滚动，让光从银月移到铜羽，再落上石板。走进两则彩窗寓言，试听为它们创作的 Gemini 配乐。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light">滚动，让光穿过彩窗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>38 / <code>pop-art</code></sub>
+<h3>波普丝网印刷</h3>
+<sub>Pop Art</sub>
+<p>通过本戴网点、分色套印和变色海报墙，讲清日常物件的变化。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
