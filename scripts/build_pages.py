@@ -143,6 +143,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/agent-start.mjs",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
     ])
+    # Googlebot still requests these former gallery URLs.
+    for language in ('en', 'zh'):
+        preview_path = f'docs/readme/previews/whiteboard.{language}.jpg'
+        files.append((ROOT / preview_path, preview_path))
     # Public ownership proof downloaded from the owner's Search Console property.
     files.append((ROOT / "site-verification/google4f5a2a3073124a07.html", "google4f5a2a3073124a07.html"))
     catalog = json.loads((ROOT / "styles.json").read_text())

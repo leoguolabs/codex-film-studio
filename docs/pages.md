@@ -269,7 +269,8 @@ real text and links. The interactive catalog then enhances that same content.
   build and the interactive catalog. Keep the object valid JSON.
 - Displayed documentation dates come from the relevant Git content history,
   not the current build time. Actions checks out full history for this reason.
-  Unknown legacy media modification dates are omitted from the sitemap.
+  The sitemap omits optional modification dates because a shared catalog or
+  template commit can touch the recorded date for many unrelated URLs.
 - `sitemap.xml` lists canonical public destinations only. Internal HTML inside
   release asset bundles gets `noindex, follow` and stays out of the sitemap.
   A missing page returns the Pages 404 status with a `noindex` error document.
