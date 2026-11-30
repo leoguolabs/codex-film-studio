@@ -4,7 +4,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const english = new Map($$('[data-zh]').map((node) => [node, node.textContent]));
 const englishAria = new Map($$('[data-aria-zh]').map((node) => [node, node.getAttribute('aria-label')]));
 const release =
-  'https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-double-bill-v1/';
+  'https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/';
 const press = $('#press'),
   pinned = $('.pinned'),
   scene = $('.scene'),
