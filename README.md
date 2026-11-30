@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**38 styles** · 38 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**39 styles** · 39 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -446,6 +446,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>波普丝网印刷</sub>
 <p>Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en"><img src="docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>39 / <code>pictogram-motion</code></sub>
+<h3>Pictogram Motion</h3>
+<sub>象形运动图形</sub>
+<p>A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

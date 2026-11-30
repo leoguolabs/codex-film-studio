@@ -2350,6 +2350,65 @@
           "styles/pop-art/starter/fonts/anton-OFL.txt"
         ]
       }
+    },
+    {
+      "id": "pictogram-motion",
+      "name": "Pictogram Motion",
+      "name_zh": "象形运动图形",
+      "description": "A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.",
+      "description_zh": "一封贺卡赶上最后一班邮车，一条卡住的拉链耽搁了一名乘客。观看两支象形图形短片，单独试听 Gemini 配乐与实录音效。",
+      "status": "renderer-ready",
+      "status_note": "Editable grid, sign and sound renderer.",
+      "status_note_zh": "可编辑动态图标、网格转场和配音配乐工具。",
+      "guide": "styles/pictogram-motion/STYLE.md",
+      "readme": "styles/pictogram-motion/README.md",
+      "prompt": "styles/pictogram-motion/prompt.txt",
+      "template": "styles/pictogram-motion/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "build.py",
+      "renderer_entry": "render.mjs",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "pictogram-motion-double-bill",
+          "title": "Last Post / Zip Trip",
+          "title_zh": "最后一班邮车 / 拉链之旅",
+          "page": "styles/pictogram-motion/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/pictogram-motion/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/pictogram-motion.jpg",
+      "preview_zh": "docs/readme/frames/pictogram-motion.jpg",
+      "preview_kind": "frame",
+      "public_assets": "styles/pictogram-motion/demo-assets.json",
+      "landing": {
+        "page": "styles/pictogram-motion/showcase/index.html",
+        "card_action": "Watch the shorts",
+        "card_action_zh": "观看短片",
+        "assets": [
+          "styles/pictogram-motion/showcase/screen.css",
+          "styles/pictogram-motion/showcase/screen.mjs",
+          "styles/pictogram-motion/showcase/last.webp",
+          "styles/pictogram-motion/showcase/zip.webp",
+          "styles/pictogram-motion/starter/fonts/InterTight-900.ttf",
+          "styles/pictogram-motion/starter/fonts/InterTight-OFL.txt"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2
