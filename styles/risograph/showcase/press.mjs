@@ -3,10 +3,10 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const url = new URL(location.href);
 let lang = url.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
 let selected = url.searchParams.get('film') === 'bell' ? 'bell' : 'turn';
-let stem = 'effects';
+let stem = 'score';
 // Pin the artwork to the same immutable impression in both language editions.
 const art = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2dd70da47ed5bea1f207b14adc436446aec64411/styles/risograph/showcase/';
-const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-double-bill-v1/';
+const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-gemini-scores-v1/';
 const movie = $('#movie'), audio = $('#audio'), soundFilm = $('#sound-film');
 const text = pair => pair[lang === 'zh' ? 1 : 0];
 const films = {
@@ -15,14 +15,14 @@ const films = {
     story: ['With one ride left at the fair, a girl reaches out from her carousel horse. The brass ring will buy one more turn.', '游乐场快打烊了。女孩从旋转木马上探出身子，够到铜环的人，还能再坐一圈。'],
     chapters: [[0,'The ring goes up','挂上铜环'],[8,'Yellow finds the horse','黄墨落在木马上'],[19,'Within reach','伸手去够'],[29,'A change of hands','铜环换了主人'],[32,'Off the press','纸张出机']],
     effects: ['The latch clicks, a ring chimes and the rollers feed the final sheet.', '搭扣咔嗒合上，铜环轻响，滚筒把最后一张纸送出来。'],
-    score: ['Plucked strings circle at 120 bpm. The band holds back while the next rider waits.', '拨弦以每分钟 120 拍兜着圈子。下一个孩子在等，乐队也跟着停了一下。']
+    score: ['“Brass Ring Matinee” by Google Gemini. Listen for the music to ease back as the brass ring changes hands.', '《Brass Ring Matinee》由 Google Gemini 生成。留意铜环换手时，音乐怎样轻下来。']
   },
   bell: {
     title: 'Bell Hop',
     story: ['A sparrow checks into a quiet hotel. One tap on the desk bell sends the night clerk and his cap into the air.', '麻雀走进静悄悄的旅馆，轻按柜台上的铃。夜班猫惊得一跃而起，帽子也飞了。'],
     chapters: [[0,'At the desk','来到柜台'],[4.5,'Across the lobby','穿过大堂'],[12,'The first chime','第一声铃'],[17.75,'The tail replies','尾巴的回应'],[21.75,'A paper hotel','一间纸旅馆']],
     effects: ['Listen for the paper feed, the first chime and the second little answer from the desk.', '先是纸张送入的窸窣声。第一声铃过后，柜台上又传来一声回应。'],
-    score: ['A brushed, plucked 108 bpm tune leaves a pocket of silence before each chime.', '拨弦和轻刷的鼓点每分钟走 108 拍，每次铃响前都让出了一点安静。']
+    score: ['“Feathers at Reception” by Google Gemini. The cue dips as the sparrow and the cat take turns at the bell.', '《Feathers at Reception》由 Google Gemini 生成。麻雀和猫先后碰到柜台铃，两处的音乐都轻轻退开。']
   }
 };
 function updateUrl() {
