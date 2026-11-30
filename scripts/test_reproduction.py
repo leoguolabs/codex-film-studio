@@ -196,6 +196,16 @@ class ReproductionTests(unittest.TestCase):
                         self.assertEqual(namespace['DATA']['stops'], [])
                         self.assertTrue(all(callable(namespace[name]) for name in ('world', 'icon')))
                         continue
+                    if entry['id'] == 'silhouette-rhythm':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/sky.js',
+                                      'engine/caption_track.py', 'ffmpeg_serial.py', 'SOUND.md',
+                                      'recorded_sound.py', 'fonts/Anton.ttf', 'fonts/BarlowCondensed.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual((film['duration'], film['bars'], film['hits']), (0, [], []))
+                        self.assertIn('drawFrame', (p / 'film.js').read_text())
+                        self.assertFalse((p / 'audio/edit.json').exists())
+                        continue
                     if entry['id'] == 'vintage-collage':
                         for asset in ('stage.py', 'printmaking.py', 'render.py', 'sound.py', 'scripts/ffmpeg_serial.py'):
                             self.assertTrue((p / asset).is_file(), asset)

@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**39 styles** · 39 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**40 styles** · 40 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -456,6 +456,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>象形运动图形</sub>
 <p>A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en"><img src="docs/readme/frames/silhouette-rhythm.jpg" alt="Silhouette Rhythm — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>40 / <code>silhouette-rhythm</code></sub>
+<h3>Silhouette Rhythm</h3>
+<sub>剪影律动</sub>
+<p>A mailbag splashes into the river. A water strider lifts a seed. Watch two English silhouette films with original Google Gemini scores and field-recorded Foley.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

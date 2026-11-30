@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**39 种风格** · 39 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**40 种风格** · 40 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -456,6 +456,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Pictogram Motion</sub>
 <p>一封贺卡赶上最后一班邮车，一条卡住的拉链耽搁了一名乘客。观看两支象形图形短片，单独试听 Gemini 配乐与实录音效。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh"><img src="docs/readme/frames/silhouette-rhythm.jpg" alt="剪影律动 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>40 / <code>silhouette-rhythm</code></sub>
+<h3>剪影律动</h3>
+<sub>Silhouette Rhythm</sub>
+<p>邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

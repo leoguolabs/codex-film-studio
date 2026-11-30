@@ -1,39 +1,111 @@
 {
   "whiteboard": {
-    "en": {"use": "Choose Whiteboard Explainer when an argument needs to build step by step and revisit earlier ideas on one continuous surface.", "method": "Keep drawings fixed in board coordinates. Reveal contours with one chronological marker queue, then move the camera to explain relationships. Draw people, hands and tools when their actions carry the explanation.", "check": "Check pen contact, reading holds and subtitle space. Watch the final encoded film and listen to narration, marker sounds and music together."},
-    "zh": {"use": "当论证需要逐步展开，并在同一块画面中回看前面的想法时，可以选择白板讲解。", "method": "将绘画固定在白板坐标中，让马克笔按时间顺序显现轮廓，再用镜头解释图形之间的关系。人物、手和工具承担解释作用时，应把动作画出来。", "check": "检查笔尖接触、阅读停留和字幕空间，观看最终编码影片，并把旁白、笔触音效与音乐放在一起试听。"}
+    "en": {
+      "use": "Choose Whiteboard Explainer when an argument needs to build step by step and revisit earlier ideas on one continuous surface.",
+      "method": "Keep drawings fixed in board coordinates. Reveal contours with one chronological marker queue, then move the camera to explain relationships. Draw people, hands and tools when their actions carry the explanation.",
+      "check": "Check pen contact, reading holds and subtitle space. Watch the final encoded film and listen to narration, marker sounds and music together."
+    },
+    "zh": {
+      "use": "当论证需要逐步展开，并在同一块画面中回看前面的想法时，可以选择白板讲解。",
+      "method": "将绘画固定在白板坐标中，让马克笔按时间顺序显现轮廓，再用镜头解释图形之间的关系。人物、手和工具承担解释作用时，应把动作画出来。",
+      "check": "检查笔尖接触、阅读停留和字幕空间，观看最终编码影片，并把旁白、笔触音效与音乐放在一起试听。"
+    }
   },
   "art-collage": {
-    "en": {"use": "Choose Art Collage for a story whose ideas can be connected through paper layers, cutout objects and expressive typography.", "method": "Give paper pieces a visible material, edge and layering order. Use entrances, occlusion and replacement to explain relationships. Define characters and required identity assets for each new production.", "check": "Check readable type, cutout edges and identity consistency in stills and motion. A specific real person requires a user-supplied portrait for that production."},
-    "zh": {"use": "当故事适合用纸张层次、剪贴物体和有表现力的字体建立联系时，可以选择艺术拼贴。", "method": "让纸片具有可见的材质、边缘和遮挡顺序，以进入、遮挡和替换解释关系。每个新制作项目分别确定角色与身份素材。", "check": "在静帧和运动中检查字体可读性、剪贴边缘和身份一致性。涉及具体真实人物时，需要用户为该制作项目提供肖像。"}
+    "en": {
+      "use": "Choose Art Collage for a story whose ideas can be connected through paper layers, cutout objects and expressive typography.",
+      "method": "Give paper pieces a visible material, edge and layering order. Use entrances, occlusion and replacement to explain relationships. Define characters and required identity assets for each new production.",
+      "check": "Check readable type, cutout edges and identity consistency in stills and motion. A specific real person requires a user-supplied portrait for that production."
+    },
+    "zh": {
+      "use": "当故事适合用纸张层次、剪贴物体和有表现力的字体建立联系时，可以选择艺术拼贴。",
+      "method": "让纸片具有可见的材质、边缘和遮挡顺序，以进入、遮挡和替换解释关系。每个新制作项目分别确定角色与身份素材。",
+      "check": "在静帧和运动中检查字体可读性、剪贴边缘和身份一致性。涉及具体真实人物时，需要用户为该制作项目提供肖像。"
+    }
   },
   "midcentury-cartoon": {
-    "en": {"use": "Choose Mid-century Cartoon for a warm instructional story in which visible character actions lead to understandable changes and results.", "method": "Use warm paper, soft complementary colours, slightly misregistered plates and broken ink. Stage meaningful hand actions and held poses, with flat shadows and clear object continuity.", "check": "Check line weight after camera moves, caption reading time and hand-to-object contact. Printed texture and decoration should leave room for the action."},
-    "zh": {"use": "当教学故事需要人物通过可见动作呈现状态变化和结果时，可以选择温暖的 50 年代平涂卡通。", "method": "使用暖纸、柔和互补色、轻微错位的套色与断续墨线。编排有意义的手部动作和停格姿态，用平面阴影保持物体的连续性。", "check": "检查镜头移动后的线宽、字幕阅读时间与手和物体的接触关系，让印刷纹理和装饰为动作留出空间。"}
+    "en": {
+      "use": "Choose Mid-century Cartoon for a warm instructional story in which visible character actions lead to understandable changes and results.",
+      "method": "Use warm paper, soft complementary colours, slightly misregistered plates and broken ink. Stage meaningful hand actions and held poses, with flat shadows and clear object continuity.",
+      "check": "Check line weight after camera moves, caption reading time and hand-to-object contact. Printed texture and decoration should leave room for the action."
+    },
+    "zh": {
+      "use": "当教学故事需要人物通过可见动作呈现状态变化和结果时，可以选择温暖的 50 年代平涂卡通。",
+      "method": "使用暖纸、柔和互补色、轻微错位的套色与断续墨线。编排有意义的手部动作和停格姿态，用平面阴影保持物体的连续性。",
+      "check": "检查镜头移动后的线宽、字幕阅读时间与手和物体的接触关系，让印刷纹理和装饰为动作留出空间。"
+    }
   },
   "satellite-briefing": {
-    "en": {"use": "Choose Satellite Briefing when the explanation depends on real places, geographic scale or spatial relationships.", "method": "Use documented georeferenced imagery and one geographic camera for terrain, pins and annotations. Distinguish observations, calculated measurements and proposed routes in the text.", "check": "Verify imagery date, projection and extent. Derive scale from ground geometry, and check camera continuity and label placement throughout each move."},
-    "zh": {"use": "当解释依赖真实地点、地理尺度或空间关系时，可以选择卫星影像／地理简报。", "method": "使用有来源记录的地理配准影像，用同一地理相机组织地形、标记和注释，并在文字中区分观察、计算测量与拟议路线。", "check": "核对影像日期、投影和范围，从地面几何关系计算比例尺，检查整个移动过程中的镜头连续性和标签位置。"}
+    "en": {
+      "use": "Choose Satellite Briefing when the explanation depends on real places, geographic scale or spatial relationships.",
+      "method": "Use documented georeferenced imagery and one geographic camera for terrain, pins and annotations. Distinguish observations, calculated measurements and proposed routes in the text.",
+      "check": "Verify imagery date, projection and extent. Derive scale from ground geometry, and check camera continuity and label placement throughout each move."
+    },
+    "zh": {
+      "use": "当解释依赖真实地点、地理尺度或空间关系时，可以选择卫星影像／地理简报。",
+      "method": "使用有来源记录的地理配准影像，用同一地理相机组织地形、标记和注释，并在文字中区分观察、计算测量与拟议路线。",
+      "check": "核对影像日期、投影和范围，从地面几何关系计算比例尺，检查整个移动过程中的镜头连续性和标签位置。"
+    }
   },
   "scifi-sitcom": {
-    "en": {"use": "Choose Sci-Fi Sitcom Toon for a character-driven comic sequence with contrasting reactions and visible consequences.", "method": "Start from an ordinary desire, then stage opposing reactions. Use irregular dark outlines, flat fills, readable eyes, held drawings and purposeful reaction shots.", "check": "Check silhouettes, gesture changes, spatial continuity and sound timing. Choose the cast, identities and factual inputs again for each new story."},
-    "zh": {"use": "当喜剧段落由人物推动，依靠反差反应和可见后果展开时，可以选择科幻情景喜剧卡通。", "method": "从一个日常愿望开始，编排相互对照的反应。使用不规则深色轮廓、平涂色块、清楚的眼神、停格绘画与有目的的反应镜头。", "check": "检查剪影、姿态变化、空间连续性和声音时机。每个新故事都应重新确定角色、身份和事实输入。"}
+    "en": {
+      "use": "Choose Sci-Fi Sitcom Toon for a character-driven comic sequence with contrasting reactions and visible consequences.",
+      "method": "Start from an ordinary desire, then stage opposing reactions. Use irregular dark outlines, flat fills, readable eyes, held drawings and purposeful reaction shots.",
+      "check": "Check silhouettes, gesture changes, spatial continuity and sound timing. Choose the cast, identities and factual inputs again for each new story."
+    },
+    "zh": {
+      "use": "当喜剧段落由人物推动，依靠反差反应和可见后果展开时，可以选择科幻情景喜剧卡通。",
+      "method": "从一个日常愿望开始，编排相互对照的反应。使用不规则深色轮廓、平涂色块、清楚的眼神、停格绘画与有目的的反应镜头。",
+      "check": "检查剪影、姿态变化、空间连续性和声音时机。每个新故事都应重新确定角色、身份和事实输入。"
+    }
   },
   "microgame": {
-    "en": {"use": "Choose Microgame Frenzy for a rapid sequence of commands, physical actions and outcomes connected by a recurring stage and life counter.", "method": "Construct each medium separately: crayon, ink, ASCII, printed plates or pixels. Change framing to suit the task and return to a recognisable show stage between rounds.", "check": "Check that the command, action and result remain readable as the pace increases. Material changes need their own construction, not just a texture overlay."},
-    "zh": {"use": "当故事适合由快速的命令、身体动作和结果组成，并通过固定舞台与生命计数连接时，可以选择极速微游戏。", "method": "分别构造蜡笔、水墨、ASCII、套色印刷或像素等媒介，根据任务改变景别，在关卡之间回到可辨认的节目舞台。", "check": "节奏加快时，仍需看清命令、动作和结果。不同媒介需要各自的绘制结构，不能只替换表面纹理。"}
+    "en": {
+      "use": "Choose Microgame Frenzy for a rapid sequence of commands, physical actions and outcomes connected by a recurring stage and life counter.",
+      "method": "Construct each medium separately: crayon, ink, ASCII, printed plates or pixels. Change framing to suit the task and return to a recognisable show stage between rounds.",
+      "check": "Check that the command, action and result remain readable as the pace increases. Material changes need their own construction, not just a texture overlay."
+    },
+    "zh": {
+      "use": "当故事适合由快速的命令、身体动作和结果组成，并通过固定舞台与生命计数连接时，可以选择极速微游戏。",
+      "method": "分别构造蜡笔、水墨、ASCII、套色印刷或像素等媒介，根据任务改变景别，在关卡之间回到可辨认的节目舞台。",
+      "check": "节奏加快时，仍需看清命令、动作和结果。不同媒介需要各自的绘制结构，不能只替换表面纹理。"
+    }
   },
   "art-deco": {
-    "en": {"use": "Choose Art Deco for a film built around lacquer, brass, faceted figures, stepped architecture and causal mechanical action.", "method": "Build objects from directional planes, fine metallic edges and controlled gradients. Give figures changing poses and expressions, and stage depth for the intended aspect ratio.", "check": "Check hand contact, foot planting, gesture envelopes and camera movement. Review fine metallic lines and film grain at the final delivery resolution."},
-    "zh": {"use": "当影片以黑漆、黄铜、切面人物、阶梯建筑和具有因果关系的机械动作为核心时，可以选择装饰艺术风格。", "method": "用具有方向的明暗面、细金属边与克制的渐变构造物体。让人物的姿态和表情发生变化，并按目标画幅重新编排空间深度。", "check": "检查手部接触、落脚、完整手势范围和镜头运动，在最终交付分辨率下审阅细金属线与颗粒。"}
+    "en": {
+      "use": "Choose Art Deco for a film built around lacquer, brass, faceted figures, stepped architecture and causal mechanical action.",
+      "method": "Build objects from directional planes, fine metallic edges and controlled gradients. Give figures changing poses and expressions, and stage depth for the intended aspect ratio.",
+      "check": "Check hand contact, foot planting, gesture envelopes and camera movement. Review fine metallic lines and film grain at the final delivery resolution."
+    },
+    "zh": {
+      "use": "当影片以黑漆、黄铜、切面人物、阶梯建筑和具有因果关系的机械动作为核心时，可以选择装饰艺术风格。",
+      "method": "用具有方向的明暗面、细金属边与克制的渐变构造物体。让人物的姿态和表情发生变化，并按目标画幅重新编排空间深度。",
+      "check": "检查手部接触、落脚、完整手势范围和镜头运动，在最终交付分辨率下审阅细金属线与颗粒。"
+    }
   },
   "caption-news": {
-    "en": {"use": "Choose Caption News for an editorial explanation that pairs an identifiable subject with concise large captions and source-backed graphics.", "method": "Use short thought units, selective yellow emphasis and a stable source area. Give each entrance a readable hold and exit on the shared frame timeline; preserve the units and context of charts.", "check": "Verify claims against sources, measure caption reading time and protect faces and actions. Recompose layouts for the delivery aspect ratio."},
-    "zh": {"use": "当编辑型讲解需要把明确主体、简洁大字幕和有来源的图表结合起来时，可以选择字幕新闻。", "method": "按短意群组织文字，选择性使用黄色重点，并保留稳定的来源区域。在统一帧时间轴上安排入场、阅读停留和退场，保留图表单位与上下文。", "check": "依据来源核对主张，测量字幕阅读时间，避免遮挡面孔与动作，并按交付画幅重新构图。"}
+    "en": {
+      "use": "Choose Caption News for an editorial explanation that pairs an identifiable subject with concise large captions and source-backed graphics.",
+      "method": "Use short thought units, selective yellow emphasis and a stable source area. Give each entrance a readable hold and exit on the shared frame timeline; preserve the units and context of charts.",
+      "check": "Verify claims against sources, measure caption reading time and protect faces and actions. Recompose layouts for the delivery aspect ratio."
+    },
+    "zh": {
+      "use": "当编辑型讲解需要把明确主体、简洁大字幕和有来源的图表结合起来时，可以选择字幕新闻。",
+      "method": "按短意群组织文字，选择性使用黄色重点，并保留稳定的来源区域。在统一帧时间轴上安排入场、阅读停留和退场，保留图表单位与上下文。",
+      "check": "依据来源核对主张，测量字幕阅读时间，避免遮挡面孔与动作，并按交付画幅重新构图。"
+    }
   },
   "line-chart-comedy": {
-    "en": {"use": "Choose Animated Line Chart Comedy when a data story benefits from growing lines, expressive endpoint characters and timed editorial events.", "method": "Keep a persistent chart card and a common transform for data, tokens and event anchors. Let motion annotate real observations while preserving units, source versions and interpolation policy.", "check": "Check chart values and scales before comic timing. Read event cards inside the actual camera frame, and distinguish interpolated animation from additional observations."},
-    "zh": {"use": "当数据故事适合通过生长折线、端点角色和定时事件卡片展开时，可以选择动态折线图喜剧。", "method": "保持持续存在的图表卡片，让数据、角色和事件锚点共用坐标变换。用动作注释真实观测，同时保留单位、来源版本与插值规则。", "check": "先核对数值与刻度，再检查喜剧节奏。事件卡片需要在实际镜头范围内完整可读，并区分插值动画与新增观测。"}
+    "en": {
+      "use": "Choose Animated Line Chart Comedy when a data story benefits from growing lines, expressive endpoint characters and timed editorial events.",
+      "method": "Keep a persistent chart card and a common transform for data, tokens and event anchors. Let motion annotate real observations while preserving units, source versions and interpolation policy.",
+      "check": "Check chart values and scales before comic timing. Read event cards inside the actual camera frame, and distinguish interpolated animation from additional observations."
+    },
+    "zh": {
+      "use": "当数据故事适合通过生长折线、端点角色和定时事件卡片展开时，可以选择动态折线图喜剧。",
+      "method": "保持持续存在的图表卡片，让数据、角色和事件锚点共用坐标变换。用动作注释真实观测，同时保留单位、来源版本与插值规则。",
+      "check": "先核对数值与刻度，再检查喜剧节奏。事件卡片需要在实际镜头范围内完整可读，并区分插值动画与新增观测。"
+    }
   },
   "lidar-survey": {
     "en": {
@@ -60,8 +132,16 @@
     }
   },
   "exploded-teardown": {
-    "en": {"use": "Use Exploded Teardown for product explainers, hardware stories and engineering concepts where the relationship between parts is the story. The page includes a satellite and a keyboard film; choose a new object with reliable construction sources.", "method": "Begin with an assembled object in a graphite studio. Separate functional layers with staggered timing, move into material and interface close-ups, then reassemble. Use physical materials, warm key and cool rim lighting, projected leaders, Inter text and small orange indices. Keep narration, captions, camera and mechanical cues on one frame-based timeline.", "check": "Inspect the full camera path for collisions and occlusion, check labels at their actual display size, and decode the final MP4. Record consecutive-frame review coverage and native-resolution spot checks. Review playback and sound separately; ASR agreement and pixel differences cannot certify artistic equivalence."},
-    "zh": {"use": "适用于产品讲解、硬件故事，以及需要通过零件关系解释原理的工程题材。页面收录卫星与键盘两部影片；新的对象应有可靠的结构依据。", "method": "从深色摄影棚中完整的物体开始，依功能层错时展开，进入材质与接口特写，最后重新组装。采用真实材质、暖调主光、冷调轮廓光、投影引线、Inter 文字与橙色序号。旁白、字幕、镜头和机械拟音使用同一条逐帧时间轴。", "check": "检查整条镜头路径是否碰撞或遮挡，以实际展示尺寸检查标注，并解码最终 MP4。记录连续帧检查范围与原尺寸抽查；播放与声音分别检查。ASR 一致或像素差异都不能证明艺术效果完全一致。"}
+    "en": {
+      "use": "Use Exploded Teardown for product explainers, hardware stories and engineering concepts where the relationship between parts is the story. The page includes a satellite and a keyboard film; choose a new object with reliable construction sources.",
+      "method": "Begin with an assembled object in a graphite studio. Separate functional layers with staggered timing, move into material and interface close-ups, then reassemble. Use physical materials, warm key and cool rim lighting, projected leaders, Inter text and small orange indices. Keep narration, captions, camera and mechanical cues on one frame-based timeline.",
+      "check": "Inspect the full camera path for collisions and occlusion, check labels at their actual display size, and decode the final MP4. Record consecutive-frame review coverage and native-resolution spot checks. Review playback and sound separately; ASR agreement and pixel differences cannot certify artistic equivalence."
+    },
+    "zh": {
+      "use": "适用于产品讲解、硬件故事，以及需要通过零件关系解释原理的工程题材。页面收录卫星与键盘两部影片；新的对象应有可靠的结构依据。",
+      "method": "从深色摄影棚中完整的物体开始，依功能层错时展开，进入材质与接口特写，最后重新组装。采用真实材质、暖调主光、冷调轮廓光、投影引线、Inter 文字与橙色序号。旁白、字幕、镜头和机械拟音使用同一条逐帧时间轴。",
+      "check": "检查整条镜头路径是否碰撞或遮挡，以实际展示尺寸检查标注，并解码最终 MP4。记录连续帧检查范围与原尺寸抽查；播放与声音分别检查。ASR 一致或像素差异都不能证明艺术效果完全一致。"
+    }
   },
   "halftone-dossier": {
     "en": {
@@ -160,8 +240,16 @@
     }
   },
   "workbench-clay": {
-    "en": {"use": "Choose clay stop-motion for a small physical comedy. A puppet pressing a bell, pausing and looking up can carry a whole scene on one miniature set.", "method": "Stage original articulated puppets at eye level on a wooden miniature. Hold quiet poses on twos and expose the fingertip and plunger on ones at contact.", "check": "Follow the contact, shadow and settling pose. Listen for the change in decay when felt covers brass."},
-    "zh": {"use": "想在微缩布景里拍一出动作喜剧，可以用黏土定格。一个黏土偶按铃、停顿、抬头，就足以演完一场戏。", "method": "将镜头降到原创黏土偶的视线高度。静态动作一拍二，手指压住道具时改为一拍一。", "check": "看清接触、阴影和最后落稳的姿势。对比铜铃盖上毛毡前后的余音。"}
+    "en": {
+      "use": "Choose clay stop-motion for a small physical comedy. A puppet pressing a bell, pausing and looking up can carry a whole scene on one miniature set.",
+      "method": "Stage original articulated puppets at eye level on a wooden miniature. Hold quiet poses on twos and expose the fingertip and plunger on ones at contact.",
+      "check": "Follow the contact, shadow and settling pose. Listen for the change in decay when felt covers brass."
+    },
+    "zh": {
+      "use": "想在微缩布景里拍一出动作喜剧，可以用黏土定格。一个黏土偶按铃、停顿、抬头，就足以演完一场戏。",
+      "method": "将镜头降到原创黏土偶的视线高度。静态动作一拍二，手指压住道具时改为一拍一。",
+      "check": "看清接触、阴影和最后落稳的姿势。对比铜铃盖上毛毡前后的余音。"
+    }
   },
   "marker-paper": {
     "en": {
@@ -211,18 +299,18 @@
       "check": "在喙尖破水、后爪蹬雪处来回滚动，单独试听原曲、片中配乐与拟音。"
     }
   },
-    "papercut-red": {
-      "en": {
-        "use": "Use Chinese paper-cut animation for a story about opening, hiding or revealing something. A folded red sheet can become a kite, and light passing through a cut can reveal its pattern.",
-        "method": "Cut apertures into textured, opaque paper shapes. Move joined limbs on twos, and use a fold, a cut or light for the action.",
-        "check": "Reverse the actual scissor and unfold frames, then compare the Gemini original recording, edited score and paper Foley."
-      },
-      "zh": {
-        "use": "故事里有藏起、展开或揭晓的动作时，可以用窗花剪纸动画。对折的红纸展开后可以变成纸鸢，灯光透过镂空才显出花纹。",
-        "method": "在带纤维的不透明纸片上挖出剪孔。关节逐两帧移动，让折痕、剪口或透光改变故事。",
-        "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听 Gemini 原曲、片中配乐和纸张拟音。"
-      }
+  "papercut-red": {
+    "en": {
+      "use": "Use Chinese paper-cut animation for a story about opening, hiding or revealing something. A folded red sheet can become a kite, and light passing through a cut can reveal its pattern.",
+      "method": "Cut apertures into textured, opaque paper shapes. Move joined limbs on twos, and use a fold, a cut or light for the action.",
+      "check": "Reverse the actual scissor and unfold frames, then compare the Gemini original recording, edited score and paper Foley."
     },
+    "zh": {
+      "use": "故事里有藏起、展开或揭晓的动作时，可以用窗花剪纸动画。对折的红纸展开后可以变成纸鸢，灯光透过镂空才显出花纹。",
+      "method": "在带纤维的不透明纸片上挖出剪孔。关节逐两帧移动，让折痕、剪口或透光改变故事。",
+      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听 Gemini 原曲、片中配乐和纸张拟音。"
+    }
+  },
   "paper-lantern": {
     "en": {
       "use": "Choose paper lightbox animation for a night scene where depth or light matters. Separate the foreground from the distant silhouettes and let a small opening admit the light that draws the eye.",
@@ -268,8 +356,44 @@
     }
   },
   "sketchnote": {
-    "en": {"use": "Use sketchnote animation when a lesson fits on one page of illustrated notes. Follow one coloured detail into a close-up, then pull back so the viewer can see where it belongs.", "method": "Draw the mechanism at two scales. Keep the dot grid in the same coordinates as the pen, labels and marker shadows while the camera crosses the sheet.", "check": "Scrub the cut into the detail. The shared mark should keep its screen position and size. Pull back far enough to read the panel sequence.", "best_for": ["A physical process with a visible change", "A lecture that can fit on one illustrated page"], "faq": [{"q": "What appears in a close-up?", "a": "A second drawing can live inside a small mark on the page. The camera magnifies it until the internal parts and their labels become readable."}, {"q": "How do I edit the narration?", "a": "Edit the English cue text, regenerate its voice take and use the measured cue times to adjust the drawing and camera."}]},
-    "zh": {"use": "一堂课能归纳成一张手绘笔记时，可以用视觉笔记动画。跟着一个带颜色的细节进入特写，再拉远让观众看清它在整张图上的位置。", "method": "在同一张点阵纸上画出物体的外形和内部结构。镜头移动时，墨线、文字和马克笔阴影留在纸面的原位。", "check": "逐帧查看进入细节的那次切换，检查同一个标记在两侧画面中的大小和位置。拉远后应能读出整页的顺序。", "best_for": ["能画出物理变化的科普", "能归纳为一张手绘笔记的讲解"], "faq": [{"q": "放大后能看到什么？", "a": "小标记内部可以另画一幅结构图。镜头移近以后，内部零件和手写标注才变得清楚。"}, {"q": "怎样修改英文配音？", "a": "修改英文台词并重新生成这条录音，再用实测时长调整绘画动作和镜头。"}]}
+    "en": {
+      "use": "Use sketchnote animation when a lesson fits on one page of illustrated notes. Follow one coloured detail into a close-up, then pull back so the viewer can see where it belongs.",
+      "method": "Draw the mechanism at two scales. Keep the dot grid in the same coordinates as the pen, labels and marker shadows while the camera crosses the sheet.",
+      "check": "Scrub the cut into the detail. The shared mark should keep its screen position and size. Pull back far enough to read the panel sequence.",
+      "best_for": [
+        "A physical process with a visible change",
+        "A lecture that can fit on one illustrated page"
+      ],
+      "faq": [
+        {
+          "q": "What appears in a close-up?",
+          "a": "A second drawing can live inside a small mark on the page. The camera magnifies it until the internal parts and their labels become readable."
+        },
+        {
+          "q": "How do I edit the narration?",
+          "a": "Edit the English cue text, regenerate its voice take and use the measured cue times to adjust the drawing and camera."
+        }
+      ]
+    },
+    "zh": {
+      "use": "一堂课能归纳成一张手绘笔记时，可以用视觉笔记动画。跟着一个带颜色的细节进入特写，再拉远让观众看清它在整张图上的位置。",
+      "method": "在同一张点阵纸上画出物体的外形和内部结构。镜头移动时，墨线、文字和马克笔阴影留在纸面的原位。",
+      "check": "逐帧查看进入细节的那次切换，检查同一个标记在两侧画面中的大小和位置。拉远后应能读出整页的顺序。",
+      "best_for": [
+        "能画出物理变化的科普",
+        "能归纳为一张手绘笔记的讲解"
+      ],
+      "faq": [
+        {
+          "q": "放大后能看到什么？",
+          "a": "小标记内部可以另画一幅结构图。镜头移近以后，内部零件和手写标注才变得清楚。"
+        },
+        {
+          "q": "怎样修改英文配音？",
+          "a": "修改英文台词并重新生成这条录音，再用实测时长调整绘画动作和镜头。"
+        }
+      ]
+    }
   },
   "woodcut": {
     "en": {
@@ -359,9 +483,72 @@
       "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。"
     }
   },
-  "shadow-puppet": {"en": {"use": "Choose Chinese shadow puppet animation for a folktale told through gesture. A rod turns a jointed figure behind a lit cloth, so even a small movement of the hand can decide the scene.", "method": "Carve each coloured region into translucent hide, work the limbs on their pins and light the cotton screen from behind. Make the same cast visible from behind the set.", "check": "Read the title from the audience seat. Inspect the hand against the prop and the transition from bright cloth to rim-lit rods.", "best_for": ["Folktales with a decisive gesture", "Small craft and heritage stories", "Theatre shorts with practical sound cues"], "faq": [{"q": "How does the colour work?", "a": "A dye filters the light passing through each puppet. A cut hole passes the lamp colour. Two overlapping sections transmit less light."}, {"q": "What does the production kit include?", "a": "The kit includes carving tools, a two-sided lit stage, English caption boards, speech and score tools, and a 24 fps renderer."}]}, "zh": {"use": "用一个动作就能讲出转折的民间故事，适合做成皮影动画。影人在亮幕背后随操杆转动关节，一只手的细微动作也能决定一场戏。", "method": "逐件刻出透光的彩色皮片，在铆点上转动四肢，用幕后油灯照亮棉布。转到幕后时沿用同一组人物和布景。", "check": "从观众席检查片名字号，放大看指尖与道具接触的几帧，再看亮幕转入幕后时能否读出操杆的手。", "best_for": ["围绕关键动作的民间故事", "手艺与民俗题材", "带锣鼓和拟音的小剧场短片"], "faq": [{"q": "皮影的颜色从哪里来？", "a": "光从染色皮片背后透过来。镂空处透出灯色，两片皮重叠时颜色会变深。"}, {"q": "制作包包含什么？", "a": "制作包包含雕刻工具、可从两面拍摄的灯幕、英文字幕牌、语音配乐工具和每秒 24 帧的渲染器。"}]}},
-  "stained-glass": {"en": {"use": "Choose stained glass for a fable carried by a small gesture. The Moon in the Tide follows a shorebird trying to lift a reflection. The River’s Penny follows a kingfisher into the shadow beneath a bridge.", "method": "Draw each figure as pieces of coloured glass with opaque lead joints. Move the light from lancet to lancet and cast the same shapes onto the stone floor. Give each contact its own sound under the English storyteller.", "check": "Check the reflected action in the floor, the night inscription and the space left in the music when the beak touches the silver or copper."}, "zh": {"use": "一个小动作就能讲出转折的寓言，很适合画在彩窗上。《蛎鹬拾月》讲一只试图把倒影捞起来的鸟。《翠鸟拾币》跟着翠鸟潜入桥影。", "method": "把鸟的翅膀和羽毛画成透光玻璃，用不透光的铅条分隔。让光照依次穿过几扇尖拱窗，同一组图案落在石板地上。英文旁白下面，给每次接触留出独立的声音。", "check": "检查石板上的倒影和夜色中的刻字能否看清，并试听鸟喙碰到月影或铜币时的拟音。"}},
-  "pop-art": {"en": {"use": "Choose Pop Art to turn a familiar object into a changing wall of screen prints.", "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.", "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending."}, "zh": {"use": "适合用连续海报讲日常物件的动作。", "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。", "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。"}},
+  "shadow-puppet": {
+    "en": {
+      "use": "Choose Chinese shadow puppet animation for a folktale told through gesture. A rod turns a jointed figure behind a lit cloth, so even a small movement of the hand can decide the scene.",
+      "method": "Carve each coloured region into translucent hide, work the limbs on their pins and light the cotton screen from behind. Make the same cast visible from behind the set.",
+      "check": "Read the title from the audience seat. Inspect the hand against the prop and the transition from bright cloth to rim-lit rods.",
+      "best_for": [
+        "Folktales with a decisive gesture",
+        "Small craft and heritage stories",
+        "Theatre shorts with practical sound cues"
+      ],
+      "faq": [
+        {
+          "q": "How does the colour work?",
+          "a": "A dye filters the light passing through each puppet. A cut hole passes the lamp colour. Two overlapping sections transmit less light."
+        },
+        {
+          "q": "What does the production kit include?",
+          "a": "The kit includes carving tools, a two-sided lit stage, English caption boards, speech and score tools, and a 24 fps renderer."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用一个动作就能讲出转折的民间故事，适合做成皮影动画。影人在亮幕背后随操杆转动关节，一只手的细微动作也能决定一场戏。",
+      "method": "逐件刻出透光的彩色皮片，在铆点上转动四肢，用幕后油灯照亮棉布。转到幕后时沿用同一组人物和布景。",
+      "check": "从观众席检查片名字号，放大看指尖与道具接触的几帧，再看亮幕转入幕后时能否读出操杆的手。",
+      "best_for": [
+        "围绕关键动作的民间故事",
+        "手艺与民俗题材",
+        "带锣鼓和拟音的小剧场短片"
+      ],
+      "faq": [
+        {
+          "q": "皮影的颜色从哪里来？",
+          "a": "光从染色皮片背后透过来。镂空处透出灯色，两片皮重叠时颜色会变深。"
+        },
+        {
+          "q": "制作包包含什么？",
+          "a": "制作包包含雕刻工具、可从两面拍摄的灯幕、英文字幕牌、语音配乐工具和每秒 24 帧的渲染器。"
+        }
+      ]
+    }
+  },
+  "stained-glass": {
+    "en": {
+      "use": "Choose stained glass for a fable carried by a small gesture. The Moon in the Tide follows a shorebird trying to lift a reflection. The River’s Penny follows a kingfisher into the shadow beneath a bridge.",
+      "method": "Draw each figure as pieces of coloured glass with opaque lead joints. Move the light from lancet to lancet and cast the same shapes onto the stone floor. Give each contact its own sound under the English storyteller.",
+      "check": "Check the reflected action in the floor, the night inscription and the space left in the music when the beak touches the silver or copper."
+    },
+    "zh": {
+      "use": "一个小动作就能讲出转折的寓言，很适合画在彩窗上。《蛎鹬拾月》讲一只试图把倒影捞起来的鸟。《翠鸟拾币》跟着翠鸟潜入桥影。",
+      "method": "把鸟的翅膀和羽毛画成透光玻璃，用不透光的铅条分隔。让光照依次穿过几扇尖拱窗，同一组图案落在石板地上。英文旁白下面，给每次接触留出独立的声音。",
+      "check": "检查石板上的倒影和夜色中的刻字能否看清，并试听鸟喙碰到月影或铜币时的拟音。"
+    }
+  },
+  "pop-art": {
+    "en": {
+      "use": "Choose Pop Art to turn a familiar object into a changing wall of screen prints.",
+      "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.",
+      "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending."
+    },
+    "zh": {
+      "use": "适合用连续海报讲日常物件的动作。",
+      "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。",
+      "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。"
+    }
+  },
   "pictogram-motion": {
     "en": {
       "use": "Choose Pictogram Motion when a small object tells a story through a visible change. A folded card opens into a cake. A stuck zipper runs free.",
@@ -372,6 +559,18 @@
       "use": "一件小东西发生可见的变化时，就可以用象形运动图形讲故事。一张贺卡展开成蛋糕，卡住的拉链重新滑动。",
       "method": "在方格上绘制可动部件，用遮罩推出英文大字。逐帧标出接触时刻，把相应的实录音效放到动作上。配乐保留完整的收尾。",
       "check": "缩小后检查轮廓，逐帧检查接触点，再分别试听单独的摩擦声及它与英文旁白的混音。"
+    }
+  },
+  "silhouette-rhythm": {
+    "en": {
+      "use": "Tell a story about physical timing in profile. In Special Delivery, a mailbag falls between two couriers. In A Little Lift, three water striders help a soaked seed fly.",
+      "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
+      "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice."
+    },
+    "zh": {
+      "use": "适合在逆光里用动作和时机讲故事。《水上投递》里，邮包落在两条船之间。《轻轻一托》里，三只水黾帮助湿透的种子起飞。",
+      "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
+      "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。"
     }
   }
 }
