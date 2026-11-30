@@ -7,4 +7,4 @@ Copy kit/ (starter/ in the library checkout) into the external production projec
 
 For a skill-only transfer, give a new independent author context this skill and its blank kit alone. The author chooses the subject. Keep their first encoded film unchanged and record its hash before comparing it with any outside material. Afterward pair all decoded frames by shot role in both directions, watch the movement at native speed and re-render any observed defect.
 
-Read SOUND.md in the production kit for Google Gemini scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+For a finished film, follow kit/SOUND.md (starter/SOUND.md in the library). Retain the Google Gemini performance and use a recorded contact, push and decay under the main gesture. Give smaller movements their own scale and leave held poses quiet. Compare the full mix with the isolated effects.
