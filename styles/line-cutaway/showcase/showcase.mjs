@@ -155,13 +155,29 @@ function drawWave(){
 }
 function chooseSound(id,track){
   listening=films.find(row=>row.id===id);stem=track;audio.pause();
-  audio.src=release+id+'-'+stem+'.m4a';audio.setAttribute('aria-label',(zh?listening.title_zh:listening.title)+' · '+trackButtons.find(b=>b.dataset.track===stem).textContent);
+  const isCoil = id === 'coil';
+  const foleyTitle = isCoil ? pick('The grille and its collar', '网罩与压环') : pick('The spring, the flow and the seal', '弹簧、气流与阀座');
+  $('#track-title').textContent = stem === 'foley' ? foleyTitle : listening.music_title;
+  const contact = $('#hear-contact');
+  contact.hidden = stem !== 'foley';
+  contact.textContent = isCoil ? pick('▶ Hear the grille lift · 0:14', '▶ 听网罩松开 · 0:14') : pick('▶ Hear the valve seal · 0:51', '▶ 听钢球落座 · 0:51');
+  audio.src=listening.tracks[stem];
+  audio.setAttribute('aria-label',(zh?listening.title_zh:listening.title)+' · '+trackButtons.find(b=>b.dataset.track===stem).textContent);
   trackButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===stem)));drawWave();
 }
+$('#hear-contact').addEventListener('click', () => {
+  if (stem !== 'foley') return;
+  const start = listening.id === 'coil' ? 13.72 : 49.85;
+  const source = audio.src;
+  const seek = () => { if (audio.src === source) audio.currentTime = start; };
+  if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
+  else audio.addEventListener('loadedmetadata', seek, {once:true});
+  audio.play().catch(() => audio.focus());
+});
 audio.addEventListener('timeupdate',drawWave);audio.addEventListener('play',()=>film.pause());
 reelButtons.forEach(b=>b.addEventListener('click',()=>{if(films.length && selected?.id!==b.dataset.film)chooseFilm(b.dataset.film);}));
 $('#sound-film').addEventListener('change',e=>chooseSound(e.target.value,stem));
 trackButtons.forEach(b=>b.addEventListener('click',()=>{if(listening && stem!==b.dataset.track)chooseSound(listening.id,b.dataset.track);}));
-fetch('media/films.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
+fetch('media/films.json?v=sound2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   films=data.films;chooseFilm(new URLSearchParams(location.search).get('film'));
 }).catch(()=>{$('#status').textContent=pick('Open the MP4 to watch the film.','可打开 MP4 观看影片。');play.hidden=true;});
