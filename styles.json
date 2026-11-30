@@ -2221,8 +2221,8 @@
       "id": "stained-glass",
       "name": "Stained Glass",
       "name_zh": "彩色玻璃窗",
-      "description": "A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.",
-      "description_zh": "蛎鹬发现了月亮，翠鸟追着铜币潜入河底。观看两部彩窗寓言，单听为它们创作的 Google Gemini 配乐。",
+      "description": "Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their Gemini scores.",
+      "description_zh": "滚动，让光从银月移到铜羽，再落上石板。走进两则彩窗寓言，试听为它们创作的 Gemini 配乐。",
       "status": "renderer-ready",
       "status_note": "Editable WebGL glass stage, light projection, English voice and scored sound.",
       "status_note_zh": "可编辑玻璃舞台、彩光投影、英文旁白与配乐。",
@@ -2264,8 +2264,8 @@
       "public_assets": "styles/stained-glass/demo-assets.json",
       "landing": {
         "page": "styles/stained-glass/showcase/index.html",
-        "card_action": "Watch the fables",
-        "card_action_zh": "观看两则寓言",
+        "card_action": "Carry the light",
+        "card_action_zh": "滚动，让光穿过彩窗",
         "assets": [
           "styles/stained-glass/showcase/glass.css",
           "styles/stained-glass/showcase/glass.mjs",
@@ -2274,8 +2274,21 @@
           "styles/stained-glass/showcase/cinzel.woff2",
           "styles/stained-glass/showcase/fell.woff2",
           "styles/stained-glass/starter/fonts/OFL-Cinzel.txt",
-          "styles/stained-glass/starter/fonts/OFL-IMFellEnglish.txt"
-        ]
+          "styles/stained-glass/starter/fonts/OFL-IMFellEnglish.txt",
+          "styles/stained-glass/showcase/light.mjs",
+          "styles/stained-glass/showcase/dive-lancet.webp",
+          "styles/stained-glass/showcase/silver-lancet.webp",
+          "styles/stained-glass/showcase/copper-lancet.webp",
+          "styles/stained-glass/showcase/silver-poses.webp",
+          "styles/stained-glass/showcase/copper-poses.webp",
+          "styles/stained-glass/showcase/silver-seal.webp",
+          "styles/stained-glass/showcase/copper-seal.webp",
+          "styles/stained-glass/showcase/light-window.webp",
+          "styles/stained-glass/showcase/light-floor.webp"
+        ],
+        "anchor": "light",
+        "readme_action": "Carry the light through the windows",
+        "readme_action_zh": "滚动，让光穿过彩窗"
       }
     }
   ],

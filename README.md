@@ -429,13 +429,13 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en"><img src="docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light"><img src="docs/readme/frames/stained-glass.jpg" alt="Stained Glass — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>37 / <code>stained-glass</code></sub>
 <h3>Stained Glass</h3>
 <sub>彩色玻璃窗</sub>
-<p>A shorebird finds the moon. A kingfisher follows a penny. Watch two stained-glass fables and hear their Google Gemini scores.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their Gemini scores.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Carry the light through the windows</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

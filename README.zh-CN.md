@@ -429,13 +429,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh"><img src="docs/readme/frames/stained-glass.jpg" alt="彩色玻璃窗 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light"><img src="docs/readme/frames/stained-glass.jpg" alt="彩色玻璃窗 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>37 / <code>stained-glass</code></sub>
 <h3>彩色玻璃窗</h3>
 <sub>Stained Glass</sub>
-<p>蛎鹬发现了月亮，翠鸟追着铜币潜入河底。观看两部彩窗寓言，单听为它们创作的 Google Gemini 配乐。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>滚动，让光从银月移到铜羽，再落上石板。走进两则彩窗寓言，试听为它们创作的 Gemini 配乐。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light">滚动，让光穿过彩窗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
