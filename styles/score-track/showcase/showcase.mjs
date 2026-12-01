@@ -6,7 +6,7 @@ const release = 'https://github.com/leoguolabs/codex-film-studio/releases/downlo
 const files = {clean:'the-clockmakers-run-steep-cut.mp4', proof:'the-clockmakers-run-steep-review.mp4'};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const film = $('film'), audio = document.querySelector('audio');
-let take, studies, ride, atlas, scheduled = false;
+let take, studies, ride, scheduled = false;
 
 function translate() {
   document.documentElement.lang = zh ? 'zh' : 'en';
@@ -76,8 +76,45 @@ function dial(c,x,y,r,seconds) {
   hand(sec*Math.PI/30,r*.815,r*.17,'#a14e37',1.4);
   c.beginPath();c.arc(0,0,Math.max(2.3,r*.04),0,2*Math.PI);c.fillStyle='#9c422e';c.fill();c.restore();
 }
+// The runner and the clockmaker use the outlines from the film. The knees,
+// coat and scarf follow the recorded compression and flight of each pose.
+function contours(ctx, paths, angle, compression = 0, flight = 0) {
+  ctx.save();
+  ctx.rotate(angle);
+  for (const path of paths) {
+    const vertices = path.points.slice();
+    for (const [offset, amount] of [[path.compression, compression], [path.flight, flight]]) {
+      if (!offset || !amount) continue;
+      for (let k = 0; k < vertices.length; k++) vertices[k] += amount * offset[k % offset.length];
+    }
+    ctx.beginPath();
+    ctx.moveTo(vertices[0], vertices[1]);
+    for (let k = 2; k < vertices.length; k += 2) ctx.lineTo(vertices[k], vertices[k + 1]);
+    if (path.closed) ctx.closePath();
+    if (path.width) {
+      ctx.lineWidth = path.width; ctx.strokeStyle = path.color; ctx.stroke();
+    } else {
+      ctx.fillStyle = path.color; ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawRider(ctx, x, y, scale, pose) {
+  const [, , , blade, body, compression, flight, ...scarf] = pose;
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(scale, scale);
+  contours(ctx, ride.runner, blade);
+  contours(ctx, ride.rider, body, compression, flight);
+  for (const [j, color] of ['#d75d3c', '#1e9566', '#3e8ccf'].entries()) {
+    ctx.save();
+    ctx.translate(scarf[j * 3], scarf[j * 3 + 1]); ctx.rotate(scarf[j * 3 + 2]);
+    ctx.fillStyle = color; ctx.fillRect(-3, -3, 6, 6);
+    ctx.restore();
+  }
+  ctx.restore();
+}
 function paint() {
-  scheduled=false;if(!ride||!atlas)return;
+  scheduled=false;if(!ride)return;
   const surfaceInfo=surface($('course')); if(!surfaceInfo)return;
   const {ctx:c,w,h}=surfaceInfo,run=$('overture'),stage=document.querySelector('.stage');
   const progress=reduce.matches?0:Math.min(1,Math.max(0,-run.getBoundingClientRect().top/Math.max(1,run.offsetHeight-stage.offsetHeight)));
@@ -101,14 +138,13 @@ function paint() {
   for(const [px,py,label] of [[425,312,'p'],[1960,399,'♪'],[4800,1530,'mf'],[10030,1260,'f']]){
     const [lx,ly]=project([px,py]);if(lx>-25&&lx<w+25)c.fillText(label,lx,ly+22);
   }
-  const cell=ride.cell;
-  c.drawImage(atlas,(i%ride.cols)*cell,Math.floor(i/ride.cols)*cell,cell,cell,ax-ride.origin[0]*scale,ay-ride.origin[1]*scale,cell*scale,cell*scale);
+  drawRider(c,ax,ay,scale,ride.frames[i]);
 }
 function queuePaint(){if(!scheduled){scheduled=true;requestAnimationFrame(paint);}}
 async function loadRide(){
-  const image=new Image();image.src='art/rider.webp';
-  const [data]=await Promise.all([fetch('art/ride.json').then(r=>r.json()),image.decode()]);
-  ride=data;atlas=image;document.documentElement.classList.add('ready');queuePaint();
+  const response=await fetch('art/ride.json');
+  if(!response.ok)throw new Error('The course could not be loaded.');
+  ride=await response.json();document.documentElement.classList.add('ready');queuePaint();
 }
 function drawStudy(){
   if(!take)return;
