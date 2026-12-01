@@ -632,5 +632,17 @@
       "method": "在一张纸上画出褐色线稿，让物件贴着手掌。跟着它移动镜头，把淡彩沿途晕开。",
       "check": "看清手接住物件的那一刻，核对遮挡关系，再看题字和人物之间有没有留白。"
     }
+  },
+  "score-track": {
+    "en": {
+      "use": "Turn a familiar musical phrase into a physical journey across a sparse drawn track.",
+      "method": "Measure the attack, integrate the downhill speed and put the next rail where gravity brings the blade.",
+      "check": "Step between the last visible gap and the first contact in the encoded film, then compare the recorded attack."
+    },
+    "zh": {
+      "use": "让熟悉的旋律变成一条可以滑行的线。",
+      "method": "从波形里找出起音，计算离轨速度，用重力推出下一次落轨的位置。",
+      "check": "在成片里找到刃下的最后一道空隙，再把首次接触帧与音频起音对照。"
+    }
   }
 }

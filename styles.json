@@ -2861,6 +2861,69 @@
       "preview_zh": "docs/readme/frames/urban-sketch.jpg",
       "preview_kind": "frame",
       "preview_showcase": "quayside-short-films"
+    },
+    {
+      "id": "score-track",
+      "name": "Score Track",
+      "name_zh": "乐谱轨道",
+      "description": "A clockmaker races to noon on a line drawn by Mozart. Wind the opening with your scroll, screen the film and step through a landing against the recorded waveform.",
+      "description_zh": "镇上的钟就要敲响正午。滚动乐谱，让钟表匠踏着莫扎特的旋律滑下山坡，再逐帧拨动刃尖与音符相遇的瞬间。",
+      "status": "starter-ready",
+      "status_note": "Drawing and gravity-driven choreography guide with a frame-cadence tool. Each new route and performance is authored for its film.",
+      "status_note_zh": "含轨道与角色制作方法、受重力驱动的动作设计和画面节奏检查工具。每部新片需按演奏重新创作轨道。",
+      "guide": "styles/score-track/STYLE.md",
+      "readme": "styles/score-track/README.md",
+      "prompt": "styles/score-track/prompt.txt",
+      "template": "styles/score-track/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": false,
+        "published_demo": false,
+        "published_film": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "clockmakers-run",
+          "title": "The Clockmaker’s Run",
+          "title_zh": "钟表匠的疾驰",
+          "page": "styles/score-track/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/score-track/showcase/art/streams.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/score-track/showcase/index.html",
+        "assets": [
+          "styles/score-track/showcase/art/OFL.txt",
+          "styles/score-track/showcase/art/climb.webp",
+          "styles/score-track/showcase/art/contacts.json",
+          "styles/score-track/showcase/art/crest.webp",
+          "styles/score-track/showcase/art/english.vtt",
+          "styles/score-track/showcase/art/fall.webp",
+          "styles/score-track/showcase/art/italic.woff2",
+          "styles/score-track/showcase/art/ride.json",
+          "styles/score-track/showcase/art/rider.webp",
+          "styles/score-track/showcase/art/screening.webp",
+          "styles/score-track/showcase/art/serif.woff2",
+          "styles/score-track/showcase/art/streams.json",
+          "styles/score-track/showcase/showcase.css",
+          "styles/score-track/showcase/showcase.mjs"
+        ],
+        "card_action": "Ride the score",
+        "card_action_zh": "沿乐谱滑行",
+        "readme_action": "Ride the score",
+        "readme_action_zh": "沿乐谱滑行"
+      },
+      "preview": "docs/readme/frames/score-track.jpg",
+      "preview_zh": "docs/readme/frames/score-track.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "clockmakers-run"
     }
   ],
   "capability_schema_version": 2
