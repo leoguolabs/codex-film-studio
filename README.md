@@ -62,7 +62,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**46 styles** · 43 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**47 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -529,6 +529,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>乐谱轨道</sub>
 <p>A clockmaker races to noon on a line drawn by Mozart. Wind the opening with your scroll, screen the film and step through a landing against the recorded waveform.</p>
 <p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Ride the score</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/watercolor.jpg" alt="Watercolor Field Journal — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>47 / <code>watercolor</code></sub>
+<h3>Watercolor Field Journal</h3>
+<sub>水彩田野手记</sub>
+<p>Scroll across a barrier island and slow a raindrop as it scatters spores. Two natural-history films in dry-brush watercolor.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en">Unfold the field notes</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

@@ -127,6 +127,14 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'watercolor':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'engine/brush.cjs', 'master.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/sound.json').read_text())['events'], [])
+                        subprocess.run(['node', '-e', "const f=require('./film.cjs'); if (f.duration || f.zones.length) process.exit(1)"],
+                                       cwd=p, check=True)
+                        continue
                     if entry['id'] == 'pop-art':
                         for name in (entry['renderer_entry'], entry['render_script'], 'voice.py', 'print_audio.py', 'ffmpeg_serial.py'):
                             self.assertTrue((p / name).is_file(), name)
