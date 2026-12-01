@@ -453,8 +453,8 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>40 / <code>silhouette-rhythm</code></sub>
 <h3>Silhouette Rhythm</h3>
 <sub>剪影律动</sub>
-<p>A mailbag splashes into the river. A water strider lifts a seed. Watch two English silhouette films with original Google Gemini scores and field-recorded Foley.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Follow a kayak stroke into a ripple, then a water strider lifting a seed. Scroll the sunset, watch both English films and hear their music and water Foley.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en">Enter the sunset scroll</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">On the Surface</a> · <a href="../styles/silhouette-rhythm/STYLE.md">Style guide</a> · <a href="../styles/silhouette-rhythm/prompt.txt">Prompt</a> · <a href="../styles/silhouette-rhythm/starter">Project files</a></sub>
 </td>
 </tr>

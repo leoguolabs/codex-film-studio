@@ -2421,8 +2421,8 @@
       "id": "silhouette-rhythm",
       "name": "Silhouette Rhythm",
       "name_zh": "剪影律动",
-      "description": "A mailbag splashes into the river. A water strider lifts a seed. Watch two English silhouette films with original Google Gemini scores and field-recorded Foley.",
-      "description_zh": "邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。",
+      "description": "Follow a kayak stroke into a ripple, then a water strider lifting a seed. Scroll the sunset, watch both English films and hear their music and water Foley.",
+      "description_zh": "随一支船桨划开夕阳的倒影，沿水纹看水黾托起种子。滚动水面、观看两部英文短片，并单听配乐与拟音。",
       "status": "renderer-ready",
       "status_note": "Editable silhouette stage, GPU sunset, reflected action and synchronized English audio.",
       "status_note_zh": "可编辑的剪影舞台、夕阳光影、水面倒影与同步英文音轨。",
@@ -2464,8 +2464,8 @@
       "preview_kind": "frame",
       "landing": {
         "page": "styles/silhouette-rhythm/showcase/index.html",
-        "card_action": "Watch the films",
-        "card_action_zh": "观看短片",
+        "card_action": "Scroll the water",
+        "card_action_zh": "滚动水面",
         "assets": [
           "styles/silhouette-rhythm/showcase/water.css",
           "styles/silhouette-rhythm/showcase/water.mjs",
@@ -2473,8 +2473,18 @@
           "styles/silhouette-rhythm/starter/fonts/OFL-Anton.txt",
           "styles/silhouette-rhythm/starter/fonts/OFL-Barlow.txt",
           "styles/silhouette-rhythm/showcase/anton.woff2",
-          "styles/silhouette-rhythm/showcase/barlow.woff2"
-        ]
+          "styles/silhouette-rhythm/showcase/barlow.woff2",
+          "styles/silhouette-rhythm/showcase/cast.webp",
+          "styles/silhouette-rhythm/showcase/river-cover.webp",
+          "styles/silhouette-rhythm/showcase/river.mjs",
+          "styles/silhouette-rhythm/showcase/waves.json",
+          "styles/silhouette-rhythm/starter/engine/sky.js",
+          "styles/silhouette-rhythm/starter/engine/LICENSE-MIT.txt",
+          "styles/silhouette-rhythm/showcase/dusk.mjs",
+          "styles/silhouette-rhythm/showcase/river-portrait.webp"
+        ],
+        "readme_action": "Enter the sunset scroll",
+        "readme_action_zh": "进入滚动水面"
       }
     }
   ],
