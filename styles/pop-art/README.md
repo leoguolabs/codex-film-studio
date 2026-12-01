@@ -10,4 +10,4 @@ Run python render.py --frames 0,24,72 --cache proof and inspect the JPEGs. Run p
 
 For a released film, see the score and recorded contact workflow in [STYLE.md](STYLE.md).
 
-[Watch Pop Art Picture & Sound](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html) for both English shorts and separate Gemini music and recorded Foley players.
+[Pop! In Print](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover) is a scroll-operated screen-print poster. Pop a kernel, tip the dominoes and pull back to see 576 miniature prints. Watch the two English shorts, jump to a scene, or listen to their Gemini scores and recorded Foley. [中文展页](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover)

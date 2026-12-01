@@ -426,14 +426,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover"><img src="../docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>38 / <code>pop-art</code></sub>
 <h3>Pop Art</h3>
 <sub>波普丝网印刷</sub>
-<p>Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
-<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">Pop Art Picture &amp; Sound</a> · <a href="../styles/pop-art/STYLE.md">Style guide</a> · <a href="../styles/pop-art/prompt.txt">Prompt</a> · <a href="../styles/pop-art/starter">Project files</a></sub>
+<p>Roll the press from a popping kernel to a falling domino, then watch two English shorts in four inks.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover">Pop! In Print</a> · <a href="../styles/pop-art/STYLE.md">Style guide</a> · <a href="../styles/pop-art/prompt.txt">Prompt</a> · <a href="../styles/pop-art/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
@@ -501,7 +501,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [包豪斯几何 / Bauhaus Shapes](bauhaus-shapes/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en) · [Rolling Once & Double the Square](https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
 | [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
-| [波普丝网印刷 / Pop Art](pop-art/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [Pop Art Picture & Sound](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [波普丝网印刷 / Pop Art](pop-art/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [Pop! In Print](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover) | `local-source-bundle` | `not-yet-revalidated` |
 | [象形运动图形 / Pictogram Motion](pictogram-motion/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en) · [Last Post / Zip Trip](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [剪影律动 / Silhouette Rhythm](silhouette-rhythm/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en) · [On the Surface](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 

@@ -439,13 +439,13 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover"><img src="docs/readme/frames/pop-art.jpg" alt="Pop Art — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>38 / <code>pop-art</code></sub>
 <h3>Pop Art</h3>
 <sub>波普丝网印刷</sub>
-<p>Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Roll the press from a popping kernel to a falling domino, then watch two English shorts in four inks.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>
