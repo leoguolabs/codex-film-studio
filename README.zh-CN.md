@@ -439,13 +439,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>38 / <code>pop-art</code></sub>
 <h3>波普丝网印刷</h3>
 <sub>Pop Art</sub>
-<p>通过本戴网点、分色套印和变色海报墙，讲清日常物件的变化。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>转动滚轮，让玉米粒爆开、骨牌倒下，再看两部用四色油墨印成的英文短片。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
@@ -464,8 +464,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>40 / <code>silhouette-rhythm</code></sub>
 <h3>剪影律动</h3>
 <sub>Silhouette Rhythm</sub>
-<p>邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>随一支船桨划开夕阳的倒影，沿水纹看水黾托起种子。滚动水面、观看两部英文短片，并单听配乐与拟音。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh">进入滚动水面</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

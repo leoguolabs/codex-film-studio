@@ -539,12 +539,12 @@
   },
   "pop-art": {
     "en": {
-      "use": "Choose Pop Art to turn a familiar object into a changing wall of screen prints.",
+      "use": "Pop a kernel, tip a domino and see 576 miniature prints form one giant tile in the Pop! In Print double bill.",
       "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.",
       "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending."
     },
     "zh": {
-      "use": "适合用连续海报讲日常物件的动作。",
+      "use": "在《纸上有声》里转动滚轮，让玉米粒爆开、骨牌倒下，再看 576 张小印样拼成一块大骨牌。",
       "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。",
       "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。"
     }
@@ -563,12 +563,12 @@
   },
   "silhouette-rhythm": {
     "en": {
-      "use": "Tell a story about physical timing in profile. In Special Delivery, a mailbag falls between two couriers. In A Little Lift, three water striders help a soaked seed fly.",
+      "use": "On the Surface opens on a kayak at sunset. Scroll to drop the mailbag, pause on the ripple and lift a dandelion seed with a water strider. The evening programme screens two English films and isolates their scores and recorded water.",
       "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
       "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice."
     },
     "zh": {
-      "use": "适合在逆光里用动作和时机讲故事。《水上投递》里，邮包落在两条船之间。《轻轻一托》里，三只水黾帮助湿透的种子起飞。",
+      "use": "《水面之上》从夕阳中的皮划艇开场。滚动鼠标，让邮包落水，停在水纹上，再和水黾一起托起蒲公英种子。日落场放映两部英文短片，声音室可单听配乐和实录水声。",
       "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
       "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。"
     }
