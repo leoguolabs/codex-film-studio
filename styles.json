@@ -2299,8 +2299,8 @@
       "id": "pop-art",
       "name": "Pop Art",
       "name_zh": "波普丝网印刷",
-      "description": "Follow an everyday object through Ben-Day dots, staggered ink plates and a wall of changing colourways.",
-      "description_zh": "通过本戴网点、分色套印和变色海报墙，讲清日常物件的变化。",
+      "description": "Roll the press from a popping kernel to a falling domino, then watch two English shorts in four inks.",
+      "description_zh": "转动滚轮，让玉米粒爆开、骨牌倒下，再看两部用四色油墨印成的英文短片。",
       "status": "renderer-ready",
       "status_note": "Editable WebGL screen printer with page-anchored dots, English print slips, retained speech and a scored mix.",
       "status_note_zh": "可编辑丝网印刷渲染器，带纸面网点、英文字幕纸条、独立配音和配乐。",
@@ -2328,10 +2328,10 @@
       "showcases": [
         {
           "id": "pop-art-picture-sound",
-          "title": "Pop Art Picture & Sound",
-          "title_zh": "波普画与声",
+          "title": "Pop! In Print",
+          "title_zh": "纸上有声 · 波普双片展",
           "page": "styles/pop-art/showcase/index.html",
-          "anchor": "screening",
+          "anchor": "cover",
           "access": "release",
           "media_manifest": "styles/pop-art/showcase/media/films.json"
         }
@@ -2343,15 +2343,18 @@
       "public_assets": "styles/pop-art/demo-assets.json",
       "landing": {
         "page": "styles/pop-art/showcase/index.html",
-        "card_action": "Watch the double bill",
-        "card_action_zh": "观看波普双片",
+        "card_action": "Work the printing press",
+        "card_action_zh": "转动滚轮，翻动印样",
         "assets": [
           "styles/pop-art/showcase/kernel.webp",
           "styles/pop-art/showcase/domino.webp",
           "styles/pop-art/showcase/print.css",
           "styles/pop-art/showcase/print.mjs",
           "styles/pop-art/showcase/press.woff2",
-          "styles/pop-art/starter/fonts/anton-OFL.txt"
+          "styles/pop-art/starter/fonts/anton-OFL.txt",
+          "styles/pop-art/showcase/press-art.mjs",
+          "styles/pop-art/showcase/kernel-scenes.webp",
+          "styles/pop-art/showcase/domino-scenes.webp"
         ]
       }
     },
@@ -2418,8 +2421,8 @@
       "id": "silhouette-rhythm",
       "name": "Silhouette Rhythm",
       "name_zh": "剪影律动",
-      "description": "A mailbag splashes into the river. A water strider lifts a seed. Watch two English silhouette films with original Google Gemini scores and field-recorded Foley.",
-      "description_zh": "邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。",
+      "description": "Follow a kayak stroke into a ripple, then a water strider lifting a seed. Scroll the sunset, watch both English films and hear their music and water Foley.",
+      "description_zh": "随一支船桨划开夕阳的倒影，沿水纹看水黾托起种子。滚动水面、观看两部英文短片，并单听配乐与拟音。",
       "status": "renderer-ready",
       "status_note": "Editable silhouette stage, GPU sunset, reflected action and synchronized English audio.",
       "status_note_zh": "可编辑的剪影舞台、夕阳光影、水面倒影与同步英文音轨。",
@@ -2461,8 +2464,8 @@
       "preview_kind": "frame",
       "landing": {
         "page": "styles/silhouette-rhythm/showcase/index.html",
-        "card_action": "Watch the films",
-        "card_action_zh": "观看短片",
+        "card_action": "Scroll the water",
+        "card_action_zh": "滚动水面",
         "assets": [
           "styles/silhouette-rhythm/showcase/water.css",
           "styles/silhouette-rhythm/showcase/water.mjs",
@@ -2470,8 +2473,18 @@
           "styles/silhouette-rhythm/starter/fonts/OFL-Anton.txt",
           "styles/silhouette-rhythm/starter/fonts/OFL-Barlow.txt",
           "styles/silhouette-rhythm/showcase/anton.woff2",
-          "styles/silhouette-rhythm/showcase/barlow.woff2"
-        ]
+          "styles/silhouette-rhythm/showcase/barlow.woff2",
+          "styles/silhouette-rhythm/showcase/cast.webp",
+          "styles/silhouette-rhythm/showcase/river-cover.webp",
+          "styles/silhouette-rhythm/showcase/river.mjs",
+          "styles/silhouette-rhythm/showcase/waves.json",
+          "styles/silhouette-rhythm/starter/engine/sky.js",
+          "styles/silhouette-rhythm/starter/engine/LICENSE-MIT.txt",
+          "styles/silhouette-rhythm/showcase/dusk.mjs",
+          "styles/silhouette-rhythm/showcase/river-portrait.webp"
+        ],
+        "readme_action": "Enter the sunset scroll",
+        "readme_action_zh": "进入滚动水面"
       }
     }
   ],
