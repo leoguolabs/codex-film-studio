@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">北岸速写簿 · 跟着缆绳游北岸 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">黑岭消失的一分钟 · 登上山顶天文台 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">版画珍奇柜 · 翻动鹦鹉螺图版 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
@@ -60,7 +61,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**44 种风格** · 42 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**45 种风格** · 43 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -507,6 +508,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>One-Bit Inquiry</sub>
 <p>黑岭的正午信号球悬在高处。穿过双色山站，走到制动轮前的值守员身旁，再翻开案卷，查明那一分钟发生了什么。</p>
 <p><b>创作起步包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">走进黑岭调查现场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/urban-sketch.jpg" alt="城市速写 · 钢笔淡彩 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>45 / <code>urban-sketch</code></sub>
+<h3>城市速写 · 钢笔淡彩</h3>
+<sub>Urban Sketch · Pen and Wash</sub>
+<p>一圈缆绳掠过码头钟楼，一篮热面包升到二楼窗台。在两页钢笔淡彩里，跟着街上的人看一件小事发生。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">跟着缆绳游北岸</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

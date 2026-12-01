@@ -620,5 +620,17 @@
       "method": "把观察者、机械和证人放在同一个双色空间里。让同一件证物出现在印刷案卷上，把眼前的动作和文字记录连起来。",
       "check": "分别站在镜头移动的起点与终点，看清哪几根手指握住了物件。带声音播放接触瞬间，并给观众时间读完决定性的记录。"
     }
+  },
+  "urban-sketch": {
+    "en": {
+      "use": "Draw a small street encounter that can be followed by hand, such as a line thrown between boats or a basket lifted from a pavement.",
+      "method": "Draw sepia contours on one continuous sheet. Register the moving object to a hand, then follow its path with the camera and a spreading transparent wash.",
+      "check": "Watch the hand close on the object. Check the overlap at contact and the space between the figure and the handwritten note."
+    },
+    "zh": {
+      "use": "适合画街头一件能用眼睛追随的小事，比如抛出一圈缆绳，或从人行道上吊起一篮面包。",
+      "method": "在一张纸上画出褐色线稿，让物件贴着手掌。跟着它移动镜头，把淡彩沿途晕开。",
+      "check": "看清手接住物件的那一刻，核对遮挡关系，再看题字和人物之间有没有留白。"
+    }
   }
 }

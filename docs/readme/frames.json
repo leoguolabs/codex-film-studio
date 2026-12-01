@@ -777,6 +777,23 @@
       "image": "docs/readme/frames/one-bit-inquiry.jpg",
       "image_sha256": "383a5d3ca199a3dab987d4c7a89cea3a1beadfd6a1a5e8802acecd6c61e57fe4",
       "treatment": "Complete frame at the brake, resized to 768 × 432."
+    },
+    {
+      "style": "urban-sketch",
+      "source_video": "The Morning Line / 1080p master",
+      "source_sha256": "5debfe3e745d746a8aed50ffea9cae522bf86ef981651861cbc75f8987954097",
+      "title": "The Morning Line",
+      "title_zh": "清晨的缆绳",
+      "seconds": 26.208333333333332,
+      "frame": 629,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/urban-sketch.jpg",
+      "image_sha256": "f63cd2c9f0c546574d2c6b14d3a17485f41cc10d639f763c6bd14493a1fb62f1",
+      "treatment": "Complete harbour frame, resized to 768 × 432."
     }
   ]
 }

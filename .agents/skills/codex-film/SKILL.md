@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.
+
 For `one-bit-inquiry`, stage the clue, witness and moving observer together before drawing the scene in two inks. Read the style guide for the frozen action, engraved casebook and recorded sound. The blank starter includes a pair of tools for measuring every decoded frame and aligning corresponding shots.
 
 For `telestrator`, use the tracked marker and broadcast kit. Select real sports action, measure contact in source frames, and author the English analysis. For an independent transfer, hand a fresh author only the standalone `sports-telestrator-film` skill and preserve the first encoded film before comparing it.
