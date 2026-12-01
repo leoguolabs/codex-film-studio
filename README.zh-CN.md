@@ -464,8 +464,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>40 / <code>silhouette-rhythm</code></sub>
 <h3>剪影律动</h3>
 <sub>Silhouette Rhythm</sub>
-<p>邮包落水，水黾托起蒲公英种子。两支英文剪影短片配有 Google Gemini 原创器乐与实录拟音。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>随一支船桨划开夕阳的倒影，沿水纹看水黾托起种子。滚动水面、观看两部英文短片，并单听配乐与拟音。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh">进入滚动水面</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
