@@ -2,6 +2,9 @@ const section = document.querySelector('#field');
 const canvas = document.querySelector('#drawing');
 const ctx = canvas.getContext('2d');
 const sheets = new Map();
+// Keep native scroll frames available from this exact edition of the public repository.
+const remoteArt = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/8df6161990ab13ecadeda041a1103d4ba4c712f2/styles/watercolor/showcase/';
+const onPages = location.hostname.endsWith('.github.io');
 const stops = [0, .34, .59, .98];
 const notes = [
   ['Assateague Island · Atlantic shore', '阿萨蒂格岛 · 大西洋岸', 'The strandline', '潮线', 'Sea rocket takes root above the wash.', '潮水退去，海芥在潮线上方扎根。'],
@@ -23,7 +26,9 @@ function sheet(number) {
     const img = new Image();
     img.decoding = 'async';
     img.onload = redraw;
-    img.src = 'leaf-' + String(number).padStart(2, '0') + '.webp';
+    img.crossOrigin = 'anonymous';
+    const name = 'leaf-' + String(number).padStart(2, '0') + '.webp';
+    img.src = onPages && number !== 0 ? remoteArt + name : name;
     sheets.set(number, img);
   }
   return sheets.get(number);
@@ -42,7 +47,10 @@ function paint() {
   const forest = p < .76 ? 80+Math.round(between(p,.51,.76)*12) : 93+Math.round(between(p,.76,1)*69);
   const changing = p > .46 && p < .54;
   const index = p < .5 ? coast : forest;
-  if (visible || p === 0) sheet(Math.min(20,Math.floor(index/8)+1));
+  if (visible) {
+    const current = Math.floor(index/8);
+    for(let n=Math.max(0,current-1);n<=Math.min(20,current+2);n++) sheet(n);
+  }
   if (p >= .54) tile(forest);
   else {
     if (!tile(coast)) return;
@@ -96,7 +104,6 @@ buttons.forEach((button,i)=>{
 new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting;
   if (visible) {
-    for(let n=0;n<21;n++) sheet(n);
     scrollPosition();
   }
 },{rootMargin:'160px'}).observe(section);
