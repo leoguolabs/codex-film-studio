@@ -241,7 +241,8 @@ const journey = $(".journey"),
   pin = $(".pin"),
   leaf = $(".leaf"),
   canvas = $("#motion");
-const ctx = canvas.getContext("2d");
+// Keep colour rounding consistent when a visitor reverses the same ink stroke.
+const ctx = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
 const cover = $(".cover");
 const stills = ["quay", "line", "morning", "contact", "quay"];
 const sheets = new Map(),
