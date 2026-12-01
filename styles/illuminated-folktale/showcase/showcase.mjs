@@ -249,6 +249,7 @@ function drawGilding(v) {
   c.fillStyle = pale;
   diamond(c, x, y, 4.5, true);
 }
+const atlasFiles = ['art/eye-0.webp', 'art/eye-1.webp', 'art/eye-2.webp', 'art/eye-3.webp'];
 const sheets = new Map();
 function atlas(i) {
   if (!sheets.has(i)) {
@@ -257,7 +258,8 @@ function atlas(i) {
     img.onload = () => {
       if (Math.floor(currentFrame / 15) === i) drawFrame(currentFrame);
     };
-    img.src = 'art/eye-' + i + '.webp';
+    img.crossOrigin = 'anonymous';
+    img.src = atlasFiles[i];
     sheets.set(i, img);
   }
   return sheets.get(i);

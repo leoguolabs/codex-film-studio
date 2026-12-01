@@ -3024,6 +3024,7 @@
       ],
       "landing": {
         "page": "styles/illuminated-folktale/showcase/index.html",
+        "pinned_webp_revision": "48038a55b900242d7918c6c05752bc935e43c456",
         "assets": [
           "styles/illuminated-folktale/showcase/showcase.css",
           "styles/illuminated-folktale/showcase/showcase.mjs",

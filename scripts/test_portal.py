@@ -63,8 +63,16 @@ class PortalTests(unittest.TestCase):
                                 'sha256': 'unchanged-media-digest'}]}))
                         preview_movies += name.endswith('.mp4')
                     published_roots[style['id']] = source
-            build_site(demo, output, 'portal-test', published_roots)
+            build_site(demo, output, 'portal-test', published_roots, web_gallery=True)
             for style in catalog['styles']:
+                landing = style.get('landing', {})
+                if pin := landing.get('pinned_webp_revision'):
+                    sources = [landing['page'], *landing['assets']]
+                    pages = [name for name in sources if Path(name).suffix in {'.html', '.mjs', '.css'}]
+                    public_text = '\n'.join((output / name).read_text() for name in pages)
+                    for image in (name for name in sources if name.endswith('.webp')):
+                        self.assertIn(f'/{pin}/{image}', public_text)
+                        self.assertFalse((output / image).exists())
                 if source := published_roots.get(style['id']):
                     for manifest_file in source.rglob('films.json'):
                         relative=Path(style['landing']['page']).parent / manifest_file.relative_to(source)
