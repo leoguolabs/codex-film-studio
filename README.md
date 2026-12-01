@@ -475,7 +475,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <h3>Visual Investigation</h3>
 <sub>视觉调查</sub>
 <p>Trace a helicopter’s shadow on Mars and a planet crossing the Sun through the photographs, clocks and records that identify them.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en">Trace the photographic evidence</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

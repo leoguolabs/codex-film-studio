@@ -465,7 +465,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <h3>Visual Investigation</h3>
 <sub>视觉调查</sub>
 <p>Trace a helicopter’s shadow on Mars and a planet crossing the Sun through the photographs, clocks and records that identify them.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en">Trace the photographic evidence</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">Two films on record</a> · <a href="../styles/visual-investigation/STYLE.md">Style guide</a> · <a href="../styles/visual-investigation/prompt.txt">Prompt</a> · <a href="../styles/visual-investigation/starter">Project files</a></sub>
 </td>
 </tr>
