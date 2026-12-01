@@ -449,13 +449,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh"><img src="docs/readme/frames/pictogram-motion.jpg" alt="象形运动图形 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#journey"><img src="docs/readme/frames/pictogram-motion.jpg" alt="象形运动图形 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>39 / <code>pictogram-motion</code></sub>
 <h3>象形运动图形</h3>
 <sub>Pictogram Motion</sub>
-<p>一封贺卡赶上最后一班邮车，一条卡住的拉链耽搁了一名乘客。观看两支象形图形短片，单独试听 Gemini 配乐与实录音效。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>投一封装着生日蛋糕的信，再从拉链齿间抽出围巾。随滚轮走过四幅活动图形，观看两部英语短片。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#journey">滚动两张电影海报</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
