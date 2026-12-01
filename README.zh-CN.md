@@ -439,13 +439,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>38 / <code>pop-art</code></sub>
 <h3>波普丝网印刷</h3>
 <sub>Pop Art</sub>
-<p>通过本戴网点、分色套印和变色海报墙，讲清日常物件的变化。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>转动滚轮，让玉米粒爆开、骨牌倒下，再看两部用四色油墨印成的英文短片。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
