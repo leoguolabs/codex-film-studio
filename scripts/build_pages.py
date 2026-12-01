@@ -10,7 +10,7 @@ import sys
 import tarfile
 import tempfile
 import urllib.request
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
 from build_search import build_search, DEFAULT_ORIGIN, REPO
 
@@ -193,6 +193,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     catalog = json.loads((ROOT / "styles.json").read_text())
     mounts = {}
     public_pages = []
+    pinned_image_links = {}
     for style in catalog["styles"]:
         if style.get('public_assets'):
             bundle = json.loads((ROOT / style['public_assets']).read_text())
@@ -208,6 +209,24 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         # A generic style landing page can ship independently of its local film.
         # Only these explicitly registered sources enter the public artifact.
         if landing := style.get("landing"):
+            if web_gallery and (pin := landing.get("pinned_webp_revision")):
+                if not re.fullmatch(r"[a-f0-9]{40}", pin):
+                    raise ValueError("Showcase artwork needs a full commit hash")
+                gallery = Path(landing["page"]).parent
+                raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}/{pin}"
+                links = {}
+                for name in landing["assets"]:
+                    if Path(name).suffix != ".webp":
+                        continue
+                    retained = subprocess.check_output(["git", "show", f"{pin}:{name}"], cwd=ROOT)
+                    if (ROOT / name).read_bytes() != retained:
+                        raise ValueError(f"Update the pinned showcase artwork revision for {name}")
+                    relative_image = Path(name).relative_to(gallery).as_posix()
+                    links[relative_image] = f"{raw_root}/{name}"
+                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix != ".webp"]
+                for name in [landing["page"], *landing["assets"]]:
+                    if Path(name).suffix in {".html", ".css", ".mjs"}:
+                        pinned_image_links[name] = links
             files.extend((ROOT / name, name) for name in [landing["page"], *landing["assets"]])
         for key in ["preview", "preview_zh", "poster"]:
             if style.get(key):
@@ -255,6 +274,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                                                 for prefix in mounts.values()))
             rewritten = (migrated if path.suffix == '.json' else
                          prepare_public_document(migrated, mounts, base_path, web_preview))
+            for image_path, address in pinned_image_links.get(relative, {}).items():
+                for quote in ('"', "'"):
+                    rewritten = rewritten.replace(f"{quote}{image_path}{quote}", f"{quote}{address}{quote}")
             if rewritten != original:
                 path.write_text(rewritten, encoding='utf-8')
     if revision:
