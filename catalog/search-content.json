@@ -656,5 +656,17 @@
       "method": "用半透明干笔铺开生境，让一个具体动作与旁白对齐，最后画出剖面。",
       "check": "沿镜头追踪主体，核对图解有没有把同一个动作画清楚。"
     }
+  },
+  "illuminated-folktale": {
+    "en": {
+      "use": "Choose an illuminated folktale when a small act of courage has a visible consequence. A single painted spread can hold the path a character must travel and the detail that makes them stop.",
+      "method": "Tilt the painted ground to reveal the journey. Keep faces and hands flat and legible, with a tapered ink line on the upper lid or the underside of a wrist. Draw foreground stems on a separate plane so the camera can look past them.",
+      "check": "Step through the instant a hand takes or releases a load. Look for the response in the fingers, the object and the planted foot. Play the passage at normal speed and listen for the contact and its decay."
+    },
+    "zh": {
+      "use": "当一次小小的善举改变了另一处的命运，可以把故事画成彩饰手抄本。让观众在同一幅风景里既能找到人物要走的路，也能看见让她停下来的那个细节。",
+      "method": "让地面向观众倾斜，摊开旅程。脸和手用平面色块来画，上眼睑和手腕下方的墨线有轻重。把近处枝叶单独画一层，让镜头从它们之间望过去。",
+      "check": "逐帧看手握紧或松开的一刻，手指、受力的物件和踩实的脚是否一起作出反应。再按原速播放，听碰触声怎样在画面里响起，又怎样延续到下个镜头。"
+    }
   }
 }

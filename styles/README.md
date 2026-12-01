@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**47 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**48 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -535,6 +535,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening">Where the Dune Walks / A Raindrop’s Passenger</a> · <a href="../styles/watercolor/STYLE.md">Style guide</a> · <a href="../styles/watercolor/prompt.txt">Prompt</a> · <a href="../styles/watercolor/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/illuminated-folktale.jpg" alt="Illuminated Folktale — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>48 / <code>illuminated-folktale</code></sub>
+<h3>Illuminated Folktale</h3>
+<sub>彩饰手抄本动画</sub>
+<p>A girl frees a heron from an old bell rope. When fog closes over the harbour, she reaches for the rope again. Follow her through a coast painted like an illuminated manuscript.</p>
+<p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">Enter the painted coast</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">The Bell Under the Tide</a> · <a href="../styles/illuminated-folktale/STYLE.md">Style guide</a> · <a href="../styles/illuminated-folktale/prompt.txt">Prompt</a> · <a href="../styles/illuminated-folktale/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -588,6 +599,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [城市速写 · 钢笔淡彩 / Urban Sketch · Pen and Wash](urban-sketch/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en) · [The Morning Line & The Bread Lift](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 | [乐谱轨道 / Score Track](score-track/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en) · [The Clockmaker’s Run](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [水彩田野手记 / Watercolor Field Journal](watercolor/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en) · [Where the Dune Walks / A Raindrop’s Passenger](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [彩饰手抄本动画 / Illuminated Folktale](illuminated-folktale/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en) · [The Bell Under the Tide](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening) | `public-source-bundle` | `full` |
 
 ## What is complete / 已完成什么
 
@@ -638,6 +650,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **urban-sketch** — 可编辑纸面、分时笔画、水彩晕染与人物动作。 Editable pen-and-wash stage with timed ink, wet fronts and articulated figures.
 - **score-track** — 含轨道与角色制作方法、受重力驱动的动作设计和画面节奏检查工具。每部新片需按演奏重新创作轨道。 Drawing and gravity-driven choreography guide with a frame-cadence tool. Each new route and performance is authored for its film.
 - **watercolor** — 独立的每秒 60 帧绘制工具，支持重绘题材、英文配音和分轨混音。 Independent 60 fps painting kit with authored subjects, English voice and stereo stems.
+- **illuminated-folktale** — 起步包提供绘景、人物动作、运镜与声音的制作方法和空白分镜表。展映影片另附可编辑工程。 The starter includes a directing guide and a blank shot sheet for paint, performance, camera and sound. The published film has a separate editable production archive.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
