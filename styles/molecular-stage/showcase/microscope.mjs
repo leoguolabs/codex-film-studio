@@ -5,11 +5,8 @@ import {
   chainFragment,
 } from "./pigments.mjs";
 
-// Geometry is pinned to the original exhibition so later edits cannot change its layout.
-const geometryRoot = "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/";
-
 async function readBuffer(name) {
-  const result = await fetch(new URL(name, geometryRoot));
+  const result = await fetch(new URL(name, import.meta.url));
   if (!result.ok) throw Error(name + " " + result.status);
   return result.arrayBuffer();
 }

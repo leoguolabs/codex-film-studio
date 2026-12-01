@@ -149,9 +149,9 @@ function paint() {
   } else {
     sample.querySelector("img").src = [
       "open.webp",
-      "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/seal.webp",
-      "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/section.webp",
-      "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/release.webp",
+      "seal.webp",
+      "section.webp",
+      "release.webp",
     ][phase];
   }
 }
@@ -192,7 +192,7 @@ function loadAtlas() {
     atlasReady = true;
     requestPaint();
   };
-  atlas.src = "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/orbit.webp";
+  atlas.src = "orbit.webp";
 }
 async function start() {
   try {
