@@ -303,7 +303,7 @@ footer a:hover {
 }
 #atlas {
   display: none;
-  background-image: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/75563cb17bdfbf72d00acf02e5d90f66e5c919ec/styles/molecular-stage/showcase/orbit.webp");
+  background-image: url("orbit.webp");
   background-size: 800% 600%;
 }
 .sample.atlas #atlas {

@@ -95,29 +95,6 @@ def write_gallery_preview(source, destination):
         shutil.copyfile(source, destination)
 
 
-def fit_gallery_thumbnails(output, gallery_paths, bytes_needed):
-    """Use card-sized copies of the largest gallery stills when the site is full."""
-    from io import BytesIO
-    from PIL import Image
-
-    saved = 0
-    paths = (Path(name) for name in gallery_paths if Path(name).suffix.lower() == ".jpg")
-    for relative in sorted(paths, key=lambda name: (-(output / name).stat().st_size, str(name))):
-        destination = output / relative
-        # Encode from the source frame to avoid a second generation of JPEG loss.
-        with Image.open(ROOT / relative) as image, BytesIO() as buffer:
-            image.thumbnail((640, 640), Image.Resampling.LANCZOS)
-            image.save(buffer, "JPEG", quality=78, optimize=True, progressive=True)
-            encoded = buffer.getvalue()
-        reduction = destination.stat().st_size - len(encoded)
-        if reduction > 0:
-            destination.write_bytes(encoded)
-            saved += reduction
-        if saved >= bytes_needed:
-            break
-    return saved
-
-
 def optimize_large_jpegs(output, progressive_target=0):
     """Keep the DCT coefficients and metadata, optimizing only the web copies."""
     jpegtran = shutil.which("jpegtran")
@@ -346,10 +323,6 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             total_bytes -= extra
             saved += extra
         print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
-        if total_bytes > 1_000_000_000:
-            saved = fit_gallery_thumbnails(output, gallery_paths, total_bytes - 999_800_000)
-            total_bytes -= saved
-            print(f"Card-sized gallery thumbnails saved {saved:,} bytes; site size {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
                          "Optimize the web previews before publishing.")
