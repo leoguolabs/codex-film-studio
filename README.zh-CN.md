@@ -62,7 +62,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**46 种风格** · 43 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**47 种风格** · 44 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -529,6 +529,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Score Track</sub>
 <p>镇上的钟就要敲响正午。滚动乐谱，让钟表匠踏着莫扎特的旋律滑下山坡，再逐帧拨动刃尖与音符相遇的瞬间。</p>
 <p><b>创作起步包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh">沿乐谱滑行</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/watercolor.jpg" alt="水彩田野手记 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>47 / <code>watercolor</code></sub>
+<h3>水彩田野手记</h3>
+<sub>Watercolor Field Journal</sub>
+<p>用滚轮横穿一座沙洲岛，再放慢一滴雨弹起孢子包的瞬间。在干笔水彩里看两则自然史故事。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh">展开水彩田野手记</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

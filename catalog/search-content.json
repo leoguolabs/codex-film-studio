@@ -644,5 +644,17 @@
       "method": "从波形里找出起音，计算离轨速度，用重力推出下一次落轨的位置。",
       "check": "在成片里找到刃下的最后一道空隙，再把首次接触帧与音频起音对照。"
     }
+  },
+  "watercolor": {
+    "en": {
+      "use": "Follow a natural process across a continuous field of view, then look closer at one specimen.",
+      "method": "Paint the habitat in translucent strokes and align one physical action with the narration. Finish with a painted section.",
+      "check": "Follow the subject through the camera move and check that the final plate shows the same action at a readable scale."
+    },
+    "zh": {
+      "use": "沿着连续的景观观察一种自然变化，再靠近其中一个标本。",
+      "method": "用半透明干笔铺开生境，让一个具体动作与旁白对齐，最后画出剖面。",
+      "check": "沿镜头追踪主体，核对图解有没有把同一个动作画清楚。"
+    }
   }
 }

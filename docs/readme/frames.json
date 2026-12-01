@@ -811,6 +811,23 @@
       "image": "docs/readme/frames/score-track.jpg",
       "image_sha256": "e1c858bef758ede1e1eedcbf110d25395aa7154429aac72d1d90f75655323bec",
       "treatment": "Full decoded frame at the final climb, resized to 768 × 432."
+    },
+    {
+      "style": "watercolor",
+      "source_video": "Where the Dune Walks / final master",
+      "source_sha256": "5301614aa8e9d39c16445c4d6616dad2ea40c34356e705a6889bf2e39034176e",
+      "title": "Where the Dune Walks",
+      "title_zh": "沙丘走过的地方",
+      "seconds": 46.9,
+      "frame": 2814,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/watercolor.jpg",
+      "image_sha256": "7357ca9140d6b2eca4a807135e8d6103b318a47fa99e6e1762d6a108d3b05eac",
+      "treatment": "Full encoded picture at frame 2814, sampled without cropping."
     }
   ]
 }

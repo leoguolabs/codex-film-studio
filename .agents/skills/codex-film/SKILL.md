@@ -146,3 +146,5 @@ For Pop Art (pop-art, 波普丝网印刷), use the page-anchored four-ink printe
 For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a physical change. Follow starter/SOUND.md for Gemini music and frame-spotted recorded Foley. The standalone `pictogram-motion-film` skill supports reference-blind production.
 
 For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the Gemini performance and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
+
+For `watercolor`, use the transparent bristle, field-journal and diagram kit. Paint new specimens and tie their physical actions to the measured English takes. For an independent transfer, supply only the standalone `watercolor-field-journal-film` skill and retain its first encode before comparative review.
