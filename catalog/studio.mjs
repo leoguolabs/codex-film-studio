@@ -39,6 +39,7 @@ const categories = {
   'stained-glass':['material','drawn','animation'],
   'pictogram-motion':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
+  'molecular-stage':['animation'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],
   'paper-lantern':['material','animation','drawn'],
