@@ -2038,8 +2038,8 @@
       "id": "vintage-collage",
       "name": "Vintage Engraving Collage",
       "name_zh": "复古版画拼贴",
-      "description": "Turn Muybridge’s horse plates with the wheel, then unfold Hooke’s flea. Two films made from archival prints, torn paper and original scores.",
-      "description_zh": "用滚轮拨动迈布里奇的奔马连拍，再展开胡克的跳蚤折页。看两部用档案图版、撕边色纸和原创配乐做成的短片。",
+      "description": "Scroll to lift a nautilus engraving, turn it over and guide a dress-pin through cloth. Four short films share this cabinet of torn paper, old prints and chamber music.",
+      "description_zh": "用滚轮从书页上揭起一枚鹦鹉螺，翻看壳腔，再让别针穿布入扣。珍奇柜里收藏着四部由撕边色纸、老版画和室内乐做成的短片。",
       "status": "renderer-ready",
       "status_note": "Blank paper stage with mounted archive prints, per-letter type, voice, score and effects.",
       "status_note_zh": "纸桌、档案剪贴、活字、旁白及配乐工具已就绪。",
@@ -2067,12 +2067,12 @@
       "showcases": [
         {
           "id": "vintage-engraving-double-bill",
-          "title": "The Moving Plate · two collage films",
-          "title_zh": "会动的版画 · 双片放映",
+          "title": "The Engraver’s Cabinet · four films",
+          "title_zh": "版画珍奇柜 · 四部短片",
           "page": "styles/vintage-collage/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/vintage-collage/showcase/media/films.json"
+          "media_manifest": "styles/vintage-collage/showcase/programme.json"
         }
       ],
       "preview": "docs/readme/frames/vintage-collage.jpg",
@@ -2081,8 +2081,8 @@
       "public_assets": "styles/vintage-collage/demo-assets.json",
       "landing": {
         "page": "styles/vintage-collage/showcase/index.html",
-        "card_action": "Turn the plates",
-        "card_action_zh": "拨动图版",
+        "card_action": "Open the engraver’s cabinet",
+        "card_action_zh": "翻开版画珍奇柜",
         "assets": [
           "styles/vintage-collage/showcase/print.css",
           "styles/vintage-collage/showcase/print.mjs",
@@ -2091,7 +2091,13 @@
           "styles/vintage-collage/showcase/art/cabinet-nautilus.webp",
           "styles/vintage-collage/showcase/cabinet-nautilus.vtt",
           "styles/vintage-collage/showcase/art/cabinet-pin.webp",
-          "styles/vintage-collage/showcase/cabinet-pin.vtt"
+          "styles/vintage-collage/showcase/cabinet-pin.vtt",
+          "styles/vintage-collage/showcase/cabinet.css",
+          "styles/vintage-collage/showcase/cabinet.mjs",
+          "styles/vintage-collage/showcase/plate.mjs",
+          "styles/vintage-collage/showcase/moving-plate.html",
+          "styles/vintage-collage/showcase/art/cabinet-cover.webp",
+          "styles/vintage-collage/showcase/programme.json"
         ]
       }
     },

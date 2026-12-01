@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Moving Plate · turn the horse plates ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en">Into the Rings · fly from Saturn to a molecule ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en">Catch the light · through a hand-drawn pinhole ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">The Paper Coast · turn the pop-up book ↗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en#sound">Listen to the Gemini scores</a> ·
@@ -404,7 +404,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>34 / <code>vintage-collage</code></sub>
 <h3>Vintage Engraving Collage</h3>
 <sub>复古版画拼贴</sub>
-<p>Turn Muybridge’s horse plates with the wheel, then unfold Hooke’s flea. Two films made from archival prints, torn paper and original scores.</p>
+<p>Scroll to lift a nautilus engraving, turn it over and guide a dress-pin through cloth. Four short films share this cabinet of torn paper, old prints and chamber music.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>

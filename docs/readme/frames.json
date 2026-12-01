@@ -593,20 +593,20 @@
     },
     {
       "style": "vintage-collage",
-      "title": "Four Hooves in the Air",
-      "title_zh": "四蹄腾空",
-      "source_video": "Four Hooves in the Air / English final master",
-      "source_sha256": "99bb1d3ef8cf764b1ca4417926ff9a8bfbff026a7a4e78dab509423b96d5d5f2",
-      "seconds": 26.458333333333332,
-      "frame": 635,
+      "title": "The Last Room",
+      "title_zh": "最后一间房",
+      "source_video": "The Last Room / English final master",
+      "source_sha256": "f94674885c5676468871ae40208991679975ef2231972e52ca2f904488c3eed8",
+      "seconds": 3.1666666666666665,
+      "frame": 76,
       "fps": "24",
       "native_dimensions": [
         1280,
         720
       ],
       "image": "docs/readme/frames/vintage-collage.jpg",
-      "image_sha256": "a7a57117f80bd1202df453d9695761615180bba7c68f85934c8c55db751580c4",
-      "treatment": "Complete third-exposure shot from frame 635, resized to 768 × 432."
+      "image_sha256": "2b46874ae29c3a077e2cf39d59756fd6a1e0061f1e607ba292d04f4dbae5c9fb",
+      "treatment": "Complete shell-lift shot from frame 76, resized to 768 × 432."
     },
     {
       "style": "bauhaus-shapes",

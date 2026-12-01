@@ -220,6 +220,8 @@ function translate() {
   a.textContent = choose('中文', 'English');
   for (const link of $$('.library'))
     link.href = '../../../?lang=' + document.documentElement.lang + '#library';
+  const cabinetHome = $('#cabinet-home');
+  if (cabinetHome) cabinetHome.href = 'index.html?lang=' + document.documentElement.lang;
   captionState = '';
   paintPress();
   program();

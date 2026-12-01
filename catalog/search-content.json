@@ -462,12 +462,12 @@
   "vintage-collage": {
     "en": {
       "use": "Animate a vintage engraving when the evidence is already in the original plate. Isolate one moving figure or unfold a detail while the printed marks remain visible for inspection.",
-      "method": "Cut an actor from the original plate, retain its light edge and shadow, and hold the pose that answers the question.",
+      "method": "Lift the shell off its printed impression and turn it to reveal the cutaway. In the dress-pin patent, rotate the wire around its coil and let the cloth hide the point until it emerges.",
       "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size."
     },
     "zh": {
       "use": "证据就在原始图版里时，适合用复古版画拼贴。让其中一个人物动起来，或展开一个局部，同时保留原来的刻线，让观众能自己细看。",
-      "method": "把主体从原图剪出，保留浅色剪边和落影，在能回答问题的姿势上停留。",
+      "method": "从书页的淡印上揭起贝壳，翻到剖面。别针专利图里，让金属丝绕弹簧转动，针尖经过布料时先藏住，再从另一面露出。",
       "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。"
     }
   },

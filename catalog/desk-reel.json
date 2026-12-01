@@ -54,7 +54,12 @@
     {
       "id": "vintage-collage",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4",
-      "in": 25.21
+      "in": 25.21,
+      "film": "horse",
+      "title": "Four Hooves in the Air",
+      "title_zh": "四蹄腾空",
+      "anchor": "screening",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/4ae370a0280dff7ce971d3a398eeaabbbd30dcea/docs/readme/frames/vintage-collage.jpg"
     },
     {
       "id": "vivid-science",
