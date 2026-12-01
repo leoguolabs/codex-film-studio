@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const assetVersion = new URL(import.meta.url).search;
 let zh = params.get('lang') === 'zh';
 const translations = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/';
@@ -142,7 +143,7 @@ function paint() {
 }
 function queuePaint(){if(!scheduled){scheduled=true;requestAnimationFrame(paint);}}
 async function loadRide(){
-  const response=await fetch('art/ride.json');
+  const response=await fetch('art/ride.json'+assetVersion);
   if(!response.ok)throw new Error('The course could not be loaded.');
   ride=await response.json();document.documentElement.classList.add('ready');queuePaint();
 }
@@ -174,4 +175,4 @@ $('playhead').addEventListener('input',drawStudy);
 addEventListener('scroll',queuePaint,{passive:true});addEventListener('resize',()=>{queuePaint();drawStudy();});
 reduce.addEventListener('change',queuePaint);
 translate();loadRide().catch(()=>{});
-fetch('art/contacts.json').then(r=>r.json()).then(data=>{studies=data;take=data.find(d=>d.id==='crest');drawStudy();});
+fetch('art/contacts.json'+assetVersion).then(r=>r.json()).then(data=>{studies=data;take=data.find(d=>d.id==='crest');drawStudy();});
