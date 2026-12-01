@@ -2555,7 +2555,11 @@
           "styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf",
           "styles/visual-investigation/starter/fonts/OFL-barlow.txt",
           "styles/visual-investigation/starter/fonts/OFL-ibmplexmono.txt"
-        ]
+        ],
+        "card_action": "Examine the prints",
+        "card_action_zh": "滚动检查原图",
+        "readme_action": "Trace the photographic evidence",
+        "readme_action_zh": "滚动查看影像证据"
       },
       "public_assets": "styles/visual-investigation/demo-assets.json",
       "preview": "docs/readme/frames/visual-investigation.jpg",

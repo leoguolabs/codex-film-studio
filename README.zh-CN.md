@@ -475,7 +475,7 @@ codex plugin add codex-film-studio@visiontrail
 <h3>视觉调查</h3>
 <sub>Visual Investigation</sub>
 <p>从火星上的一道影子到太阳面前的黑点，用照片、时钟和原始记录核对两次观测。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh">滚动查看影像证据</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
