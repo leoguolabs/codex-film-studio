@@ -1,18 +1,40 @@
 {
   "release": "visual-investigation-screening-v1",
   "archive": {
-    "name": "visual-investigation-screening-v1.tar.gz",
-    "bytes": 40801878,
-    "sha256": "8556ee91c7d4c79026f093dbdb62ec304d8bdf84e122434f36a68c1f0ab50cd8",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/visual-investigation-screening-v1.tar.gz"
+    "name": "visual-investigation-captions-v2.tar.gz",
+    "bytes": 2072,
+    "sha256": "6e4401abea7628704b2ee3b2244b136e08350b4afe72c1cc3d3c315d3405c41a",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/visual-investigation-captions-v2.tar.gz"
   },
   "files": [
     "media/films.json",
-    "media/mars-score.m4a",
-    "media/mars.mp4",
     "media/mars.vtt",
-    "media/mercury-score.m4a",
-    "media/mercury.mp4",
     "media/mercury.vtt"
+  ],
+  "streams": [
+    {
+      "name": "mars.mp4",
+      "bytes": 29785754,
+      "sha256": "91b4be5a69b3cc3a37522ba0b18ef3b1636f7f60b277f5ede3dacc2106c8627b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4"
+    },
+    {
+      "name": "mars-score.m4a",
+      "bytes": 1128671,
+      "sha256": "26ce17bde6f09a8dc6fea5554ed8e19459e0464bf3204bae302458b10caa2f73",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars-score.m4a"
+    },
+    {
+      "name": "mercury.mp4",
+      "bytes": 8771290,
+      "sha256": "c7355e11703ca199b1db7c772ad2a2707c2bae4fd7fa0e53ea685320dddaad07",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mercury.mp4"
+    },
+    {
+      "name": "mercury-score.m4a",
+      "bytes": 1382020,
+      "sha256": "bbb0dc8db4b841b30ad0c3631fe3789c994c44e2fda24c8bf627101e395c8107",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mercury-score.m4a"
+    }
   ]
 }

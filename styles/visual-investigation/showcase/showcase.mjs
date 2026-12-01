@@ -53,6 +53,45 @@ function ramp(n, from, to) {
   const x = limit((n - from) / (to - from));
   return x * x * (3 - 2 * x);
 }
+// Each tile and its clock come from the same identified SDO/HMI exposure.
+const plate = $("#transit-plate");
+const tracker = $("#mercury-track");
+const exposureTime = $("#exposure-time");
+const strip = new Image();
+let sequence;
+let lastIndex = -1;
+function drawTransit(progress) {
+  if (!sequence) return;
+  const index = Math.round(progress * (sequence.samples.length - 1));
+  if (index === lastIndex) return;
+  lastIndex = index;
+  const sample = sequence.samples[index];
+  const size = sequence.tile;
+  const x = (index % sequence.columns) * size;
+  const y = Math.floor(index / sequence.columns) * size;
+  plate.getContext("2d").drawImage(strip, x, y, size, size, 0, 0, plate.width, plate.height);
+  plate.hidden = index === sequence.samples.length - 1;
+  tracker.setAttribute("transform", `translate(${sample.x - 502} ${sample.y - 483})`);
+  exposureTime.textContent = sample.time + " UTC";
+}
+async function loadExposures() {
+  const request = new URL("exposures.json", import.meta.url);
+  request.search = new URL(import.meta.url).search;
+  const revision = request.searchParams.get("v");
+  const hosted = location.hostname === "leoguolabs.github.io";
+  const image =
+    hosted && /^[0-9a-f]{40}$/.test(revision ?? "")
+      ? new URL(
+          `https://raw.githubusercontent.com/leoguolabs/codex-film-studio/${revision}/styles/visual-investigation/showcase/transit-strip.webp`,
+        )
+      : new URL("transit-strip.webp", request);
+  image.search = request.search;
+  strip.src = image.href;
+  const [file] = await Promise.all([fetch(request), strip.decode()]);
+  if (!file.ok) return;
+  sequence = await file.json();
+  requestPaint();
+}
 let raf = 0;
 function paint() {
   raf = 0;
@@ -60,7 +99,8 @@ function paint() {
   const p = limit(-journey.getBoundingClientRect().top / (journey.offsetHeight - stage.offsetHeight));
   const inspect = ramp(p, 0.01, 0.39),
     exchange = ramp(p, 0.48, 0.73),
-    magnify = ramp(p, 0.66, 0.92);
+    magnify = ramp(p, 0.8, 0.96);
+  drawTransit(ramp(p, 0.53, 0.8));
   mars.style.transform =
     "translate(" +
     (-8 * inspect - 63 * exchange) +
@@ -132,6 +172,9 @@ function configure() {
   } else paint();
 }
 configure();
+loadExposures().catch(() => {
+  /* The full-resolution 15:20:25 print remains visible. */
+});
 reduced.addEventListener("change", configure);
 addEventListener("resize", requestPaint);
 addEventListener("scroll", requestPaint, { passive: true });

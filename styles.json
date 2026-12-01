@@ -2542,19 +2542,12 @@
       "landing": {
         "page": "styles/visual-investigation/showcase/index.html",
         "assets": [
-          "styles/visual-investigation/showcase/mars-poster.webp",
-          "styles/visual-investigation/showcase/mercury-poster.webp",
-          "styles/visual-investigation/showcase/rotors.webp",
           "styles/visual-investigation/showcase/shadow.webp",
           "styles/visual-investigation/showcase/showcase.css",
           "styles/visual-investigation/showcase/showcase.mjs",
           "styles/visual-investigation/showcase/sun-crop.webp",
           "styles/visual-investigation/showcase/sun.webp",
-          "styles/visual-investigation/starter/fonts/Barlow-Bold.ttf",
-          "styles/visual-investigation/starter/fonts/Barlow-Medium.ttf",
-          "styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf",
-          "styles/visual-investigation/starter/fonts/OFL-barlow.txt",
-          "styles/visual-investigation/starter/fonts/OFL-ibmplexmono.txt"
+          "styles/visual-investigation/showcase/exposures.json"
         ],
         "card_action": "Examine the prints",
         "card_action_zh": "滚动检查原图",
