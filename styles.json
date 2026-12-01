@@ -2559,6 +2559,77 @@
       "preview_zh": "docs/readme/frames/visual-investigation.jpg",
       "preview_kind": "frame",
       "preview_showcase": "visual-investigation-double-bill"
+    },
+    {
+      "id": "molecular-stage",
+      "name": "Molecular Stage",
+      "name_zh": "分子剧场",
+      "description": "Turn two protein rings, lower a green cap and open a section through the chamber wall. Watch The Folding Chamber and hear its instrumental score.",
+      "description_zh": "转动蛋白质双环，合上绿色小盖，再切开腔壁看里面的蛋白链。可观看英文短片《折叠室》，也可单听原声配乐。",
+      "status": "toolkit-ready",
+      "status_note": "Blank working project with a PDB reader and surface-lighting baker. Camera, animation and sound are authored per film.",
+      "status_note_zh": "提供空白工程、PDB 坐标读取与表面光照计算工具。镜头、动画和声音随选题创作。",
+      "guide": "styles/molecular-stage/STYLE.md",
+      "readme": "styles/molecular-stage/README.md",
+      "prompt": "styles/molecular-stage/prompt.txt",
+      "template": "styles/molecular-stage/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": false,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": false,
+        "bundled_fonts": false,
+        "audio_mix": false,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "molecular-stage-screening",
+          "title": "The Folding Chamber",
+          "title_zh": "折叠室",
+          "page": "styles/molecular-stage/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/molecular-stage/showcase/media/films.json"
+        }
+      ],
+      "public_assets": "styles/molecular-stage/demo-assets.json",
+      "preview": "docs/readme/frames/molecular-stage.jpg",
+      "preview_zh": "docs/readme/frames/molecular-stage.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "molecular-stage-screening",
+      "landing": {
+        "page": "styles/molecular-stage/showcase/index.html",
+        "assets": [
+          "styles/molecular-stage/showcase/assembly.bin",
+          "styles/molecular-stage/showcase/client.bin",
+          "styles/molecular-stage/showcase/gallery.mjs",
+          "styles/molecular-stage/showcase/grain.png",
+          "styles/molecular-stage/showcase/microscope.mjs",
+          "styles/molecular-stage/showcase/open.webp",
+          "styles/molecular-stage/showcase/orbit.webp",
+          "styles/molecular-stage/showcase/pigments.mjs",
+          "styles/molecular-stage/showcase/release.webp",
+          "styles/molecular-stage/showcase/score-wave.json",
+          "styles/molecular-stage/showcase/screening.webp",
+          "styles/molecular-stage/showcase/seal.webp",
+          "styles/molecular-stage/showcase/section.webp",
+          "styles/molecular-stage/showcase/stage.css",
+          "styles/colored-pencil/showcase/field-regular.ttf",
+          "styles/colored-pencil/showcase/field-serif.woff2",
+          "styles/colored-pencil/showcase/field-serif-OFL.txt"
+        ],
+        "card_action": "Turn the specimen",
+        "card_action_zh": "滚动观察分子",
+        "readme_action": "Open the molecular stage",
+        "readme_action_zh": "滚动进入分子剧场"
+      }
     }
   ],
   "capability_schema_version": 2

@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**41 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**42 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -476,6 +476,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>视觉调查</sub>
 <p>Trace a helicopter’s shadow on Mars and a planet crossing the Sun through the photographs, clocks and records that identify them.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en">Trace the photographic evidence</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/molecular-stage.jpg" alt="Molecular Stage — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>42 / <code>molecular-stage</code></sub>
+<h3>Molecular Stage</h3>
+<sub>分子剧场</sub>
+<p>Turn two protein rings, lower a green cap and open a section through the chamber wall. Watch The Folding Chamber and hear its instrumental score.</p>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en">Open the molecular stage</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

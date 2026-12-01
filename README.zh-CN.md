@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**41 种风格** · 41 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**42 种风格** · 41 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -476,6 +476,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Visual Investigation</sub>
 <p>从火星上的一道影子到太阳面前的黑点，用照片、时钟和原始记录核对两次观测。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh">滚动查看影像证据</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/molecular-stage.jpg" alt="分子剧场 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>42 / <code>molecular-stage</code></sub>
+<h3>分子剧场</h3>
+<sub>Molecular Stage</sub>
+<p>转动蛋白质双环，合上绿色小盖，再切开腔壁看里面的蛋白链。可观看英文短片《折叠室》，也可单听原声配乐。</p>
+<p><b>材质工具包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh">滚动进入分子剧场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

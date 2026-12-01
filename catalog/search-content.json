@@ -584,5 +584,17 @@
       "method": "给运动影像保留原始时钟，从同一次曝光取局部放大，再把相关文件放在旁边。",
       "check": "裁切后核对红圈的位置，确认每个时标和测量值对应哪一份原始记录。"
     }
+  },
+  "molecular-stage": {
+    "en": {
+      "use": "Molecular Stage follows a change in a molecular assembly whose open and closed structures can be compared.",
+      "method": "Align the structures, preserve chain colours while the camera turns and cut through the near wall to reveal the client.",
+      "check": "Trace the moving part through the section and identify which coordinates come from experiment and which paths are illustrative."
+    },
+    "zh": {
+      "use": "分子剧场适合表现一组分子从打开到闭合的变化，让观众对照两种结构。",
+      "method": "对齐结构，使每条链在镜头转动时保留同样的颜色，再剖开近侧的腔壁，露出里面的蛋白质。",
+      "check": "从外部到剖面追踪同一个部件，标明哪些坐标来自实验、哪些路径为插值示意。"
+    }
   }
 }

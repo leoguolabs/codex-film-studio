@@ -726,6 +726,23 @@
       "image": "docs/readme/frames/visual-investigation.jpg",
       "image_sha256": "5244cf9f22f0e0d4ae3c3e0d9fc9fb36e8f9e6e5a33230542edca446d557cca7",
       "treatment": "Full picture at frame 1036, resized for the gallery."
+    },
+    {
+      "style": "molecular-stage",
+      "title": "The Folding Chamber",
+      "title_zh": "折叠室",
+      "source_video": "The Folding Chamber / English Gemini score master",
+      "source_sha256": "f039a30a652195d401da0330b9548ad615345a89e7e4c6322dcdd2af775f11f1",
+      "seconds": 42.0,
+      "frame": 1008,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/molecular-stage.jpg",
+      "image_sha256": "27a5349f347fdd253ee5747580cccbb7c05fb7dea8067648941cbda0869fd149",
+      "treatment": "Complete film frame, resized to 768 × 432."
     }
   ]
 }
