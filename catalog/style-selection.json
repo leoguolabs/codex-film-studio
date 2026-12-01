@@ -51,9 +51,9 @@
     "id": "editorial",
     "heading": "How can I animate an archive, a news story or a data series?",
     "heading_zh": "档案、新闻和一组数据，各适合怎样剪成短片？",
-    "advice": "If the evidence is in a single engraving, keep the print on screen and animate the detail the viewer should inspect. For several dated exhibits, build a dossier. For a change in a measured quantity, reveal the line against its axis and place each event at the point it affects.",
-    "advice_zh": "证据在一张旧图版里时，可以保留图版原貌，只让需要细看的局部动起来。证据散落在多份材料里，可以编成案卷逐件呈现。要讲一个数值怎样变化，就保留坐标轴，让事件出现在曲线上对应的位置。",
-    "styles": ["vintage-collage", "halftone-dossier", "newsreel", "caption-news", "line-chart-comedy", "art-collage"]
+    "advice": "If the evidence is in a single engraving, keep the print on screen and animate the detail the viewer should inspect. For several dated exhibits, build a dossier. For a fictional inquiry, walk past the witness and check their gesture against a printed record. For a change in a measured quantity, reveal the line against its axis and place each event at the point it affects.",
+    "advice_zh": "证据在一张旧图版里时，可以保留图版原貌，只让需要细看的局部动起来。证据散落在多份材料里，可以编成案卷逐件呈现。拍虚构探案故事时，让镜头走近证人，再翻开印刷记录核对他的动作。要讲一个数值怎样变化，就保留坐标轴，让事件出现在曲线上对应的位置。",
+    "styles": ["vintage-collage", "halftone-dossier", "one-bit-inquiry", "newsreel", "caption-news", "line-chart-comedy", "art-collage"]
   },
   {
     "id": "performance",

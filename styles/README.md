@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**43 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**44 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -491,6 +491,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening">Before the Bounce / Wrong Foot</a> · <a href="../styles/telestrator/STYLE.md">Style guide</a> · <a href="../styles/telestrator/prompt.txt">Prompt</a> · <a href="../styles/telestrator/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/one-bit-inquiry.jpg" alt="One-Bit Inquiry — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>44 / <code>one-bit-inquiry</code></sub>
+<h3>One-Bit Inquiry</h3>
+<sub>双色探案</sub>
+<p>At Black Fell, the noon signal stays up. Climb the observatory in two inks, find the keeper at the brake and turn to the page that settles the inquiry.</p>
+<p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">Enter the inquiry</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">The Missing Minute at Black Fell</a> · <a href="../styles/one-bit-inquiry/STYLE.md">Style guide</a> · <a href="../styles/one-bit-inquiry/prompt.txt">Prompt</a> · <a href="../styles/one-bit-inquiry/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -540,6 +551,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [视觉调查 / Visual Investigation](visual-investigation/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en) · [Two films on record](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [分子剧场 / Molecular Stage](molecular-stage/README.md) | `toolkit-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en) · [The Folding Chamber](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [体育战术板 / Sports Telestrator](telestrator/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en) · [Before the Bounce / Wrong Foot](https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [双色探案 / One-Bit Inquiry](one-bit-inquiry/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en) · [The Missing Minute at Black Fell](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -586,11 +598,13 @@ Ask your Agent to open local showcases and check their retained project files.
 - **visual-investigation** — 可编辑的证据台、字体和标注工具。 Blank evidence desk, typography and source-annotation tools for original reconstructions.
 - **molecular-stage** — 提供空白工程、PDB 坐标读取与表面光照计算工具。镜头、动画和声音随选题创作。 Blank working project with a PDB reader and surface-lighting baker. Camera, animation and sound are authored per film.
 - **telestrator** — 提供追踪画笔、聚光定格、转播包装和逐帧渲染工具。 Blank Canvas kit with tracked marker, spotlight, broadcast package and frame renderer.
+- **one-bit-inquiry** — 含双色布景、定格证人和案卷的制作指南，以及按镜头双向比对每一帧的工具。新片需自行创作场景。 Blank authoring kit with two-ink staging notes and tools for shot-aligned, bidirectional frame review. Each new film needs authored scenes.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
 Local source bundles require separate delivery and are not automatically public.
 `public-inputs-and-repository` means released inputs plus code in this repository.
+`public-source-bundle` identifies a downloadable editable production.
 `not-audited` means access has not been verified; `unavailable` means no source is available.
 `not-yet-revalidated` is not a successful rebuild. Read the per-style notes for scope.
 See [reproduction](../methods/reproduction.md) for acquisition and verification.

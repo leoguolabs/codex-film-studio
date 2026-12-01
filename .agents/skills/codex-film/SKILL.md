@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `one-bit-inquiry`, stage the clue, witness and moving observer together before drawing the scene in two inks. Read the style guide for the frozen action, engraved casebook and recorded sound. The blank starter includes a pair of tools for measuring every decoded frame and aligning corresponding shots.
+
 For `telestrator`, use the tracked marker and broadcast kit. Select real sports action, measure contact in source frames, and author the English analysis. For an independent transfer, hand a fresh author only the standalone `sports-telestrator-film` skill and preserve the first encoded film before comparing it.
 
 For `visual-investigation`, use the evidence desk kit and build from primary moving records, photographs and documents. The dedicated `visual-investigation-film` skill supports a fresh-context production. Retain its first encode and pair all decoded frames by shot function.

@@ -40,6 +40,7 @@ const categories = {
   'pictogram-motion':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   'molecular-stage':['animation'],
+  'one-bit-inquiry':['animation','drawn'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],
   'paper-lantern':['material','animation','drawn'],
@@ -190,7 +191,7 @@ function guideLink(entry, compact = false) {
 }
 function capabilitySummary(entry, includeStatus = false) {
   const caps = entry.capabilities;
-  const source = {'public-inputs-and-repository':'sourcePublic', 'local-source-bundle':'sourceLocal', 'not-audited':'sourceUnaudited', 'unavailable':'sourceUnavailable'};
+  const source = {'public-inputs-and-repository':'sourcePublic', 'public-source-bundle':'sourceDownload', 'local-source-bundle':'sourceLocal', 'not-audited':'sourceUnaudited', 'unavailable':'sourceUnavailable'};
   const rebuild = {'clip':'rebuildClip', 'full':'rebuildFull', 'not-yet-revalidated':'rebuildUnvalidated'};
   const rows = [['renderer', caps.scene_renderer ? 'rendererIncluded' : 'rendererAuthored'],
     ['originalSource', source[caps.original_source] ?? 'sourceUnknown'],

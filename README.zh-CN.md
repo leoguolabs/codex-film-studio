@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">黑岭消失的一分钟 · 登上山顶天文台 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">版画珍奇柜 · 翻动鹦鹉螺图版 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh">接住一束光 · 滚动穿过手绘针孔 ↗</a> ·
@@ -59,7 +60,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**43 种风格** · 42 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**44 种风格** · 42 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -496,6 +497,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Sports Telestrator</sub>
 <p>逐帧回看德约科维奇的正手和瓦伦西亚的点球，用场边录像、球路和回放时钟看清动作。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh">滚动拆解正手</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/one-bit-inquiry.jpg" alt="双色探案 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>44 / <code>one-bit-inquiry</code></sub>
+<h3>双色探案</h3>
+<sub>One-Bit Inquiry</sub>
+<p>黑岭的正午信号球悬在高处。穿过双色山站，走到制动轮前的值守员身旁，再翻开案卷，查明那一分钟发生了什么。</p>
+<p><b>创作起步包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">走进黑岭调查现场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

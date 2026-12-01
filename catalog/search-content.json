@@ -608,5 +608,17 @@
       "method": "找出接触帧，跟踪球员脚下的位置，把定格画面的关键点投到俯视战术板。",
       "check": "回到原始机位，核对比分变化、脚下标记和场线投影。"
     }
+  },
+  "one-bit-inquiry": {
+    "en": {
+      "use": "Stage a fictional mystery around one visible gesture. A moving viewpoint can reveal who held a lever even when every witness stays still.",
+      "method": "Place the observer, mechanism and witness in one two-ink room. Reuse the same prop on a printed casebook page so the viewer can connect the gesture to the record.",
+      "check": "Look at the witness from both ends of the camera move. Can you see which fingers hold the object? Play the contact with its sound and leave time to read the deciding entry."
+    },
+    "zh": {
+      "use": "让虚构谜案围绕一个能看见的动作展开。即使所有证人都静止，镜头走到另一侧，也能揭开是谁握住了手柄。",
+      "method": "把观察者、机械和证人放在同一个双色空间里。让同一件证物出现在印刷案卷上，把眼前的动作和文字记录连起来。",
+      "check": "分别站在镜头移动的起点与终点，看清哪几根手指握住了物件。带声音播放接触瞬间，并给观众时间读完决定性的记录。"
+    }
   }
 }
