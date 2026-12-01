@@ -1,0 +1,40 @@
+{
+  "release": "sports-telestrator-court-line-v1",
+  "archive": {
+    "name": "telestrator-screening-media.tar.gz",
+    "bytes": 1450,
+    "sha256": "779c82f4fdc23a19798664b5e57d8c2195562d25b65096d63010e94900c5a455",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/telestrator-screening-media.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/football.vtt",
+    "media/tennis.vtt"
+  ],
+  "streams": [
+    {
+      "name": "before-the-bounce.mp4",
+      "bytes": 17281088,
+      "sha256": "e52ccf8f3bb0477e2a6ad71e580a7c9713c6035946afad3fdce4bd7cb9131442",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4"
+    },
+    {
+      "name": "between-the-lines.m4a",
+      "bytes": 1139753,
+      "sha256": "cdd9546da4630ce78ec696fea7deada0910386e37fb3c39f3eaf09e4656b1b53",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/between-the-lines.m4a"
+    },
+    {
+      "name": "wrong-foot-score.m4a",
+      "bytes": 1161081,
+      "sha256": "4240873ee55edc78a639d16a05cf3e12d696de86b9970d54825c8949d6a23abe",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot-score.m4a"
+    },
+    {
+      "name": "wrong-foot.mp4",
+      "bytes": 16429685,
+      "sha256": "8ae99d1a52dcb4d302960d4b51d0ddd34a6762fac6f25d2fd063ff4eb4ac07ab",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot.mp4"
+    }
+  ]
+}

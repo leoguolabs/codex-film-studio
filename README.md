@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**42 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**43 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -486,6 +486,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>分子剧场</sub>
 <p>Turn two protein rings, lower a green cap and open a section through the chamber wall. Watch The Folding Chamber and hear its instrumental score.</p>
 <p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en">Open the molecular stage</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/telestrator.jpg" alt="Sports Telestrator — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>43 / <code>telestrator</code></sub>
+<h3>Sports Telestrator</h3>
+<sub>体育战术板</sub>
+<p>Scroll through Djokovic’s forehand and Valencia’s penalty with court-camera footage, tracked ball paths and a replay clock.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en">Replay the forehand</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

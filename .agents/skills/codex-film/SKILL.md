@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `telestrator`, use the tracked marker and broadcast kit. Select real sports action, measure contact in source frames, and author the English analysis. For an independent transfer, hand a fresh author only the standalone `sports-telestrator-film` skill and preserve the first encoded film before comparing it.
+
 For `visual-investigation`, use the evidence desk kit and build from primary moving records, photographs and documents. The dedicated `visual-investigation-film` skill supports a fresh-context production. Retain its first encode and pair all decoded frames by shot function.
 
 For `workbench-clay`, read the copied STYLE.md and starter README. Use the practical wooden set, simple round-headed clay puppets, quiet poses on twos and quick contacts on ones. On a restrained revision, preserve the selected sculpt and tune the clay colour and a few proportions. Time the English dialogue, Gemini score and recorded Foley to the picture edit. The style README links to the public screening of its sole example, *Ring Quietly*. For an independent trial, use the blank kit and a neutral brief until the first encode is saved. Open the example for comparison afterward.
