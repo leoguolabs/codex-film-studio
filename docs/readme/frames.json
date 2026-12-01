@@ -760,6 +760,23 @@
       "image": "docs/readme/frames/telestrator.jpg",
       "image_sha256": "499b83e55126a6cc1f9fbe16291d122a06dcd653dbb0e94f1330c171d68581fc",
       "treatment": "Full encoded picture at frame 739, sampled without cropping."
+    },
+    {
+      "style": "one-bit-inquiry",
+      "source_video": "The Missing Minute at Black Fell / English Gemini score master",
+      "source_sha256": "62a3709ab185cf5353e4e7af4c4c42aa002a8696d3a3b2190e770d29bc210068",
+      "title": "The Missing Minute at Black Fell",
+      "title_zh": "黑岭消失的一分钟",
+      "seconds": 59.0,
+      "frame": 3540,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/one-bit-inquiry.jpg",
+      "image_sha256": "383a5d3ca199a3dab987d4c7a89cea3a1beadfd6a1a5e8802acecd6c61e57fe4",
+      "treatment": "Complete frame at the brake, resized to 768 × 432."
     }
   ]
 }

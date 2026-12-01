@@ -2700,6 +2700,76 @@
       "preview_zh": "docs/readme/frames/telestrator.jpg",
       "preview_kind": "frame",
       "preview_showcase": "telestrator-double-bill"
+    },
+    {
+      "id": "one-bit-inquiry",
+      "name": "One-Bit Inquiry",
+      "name_zh": "双色探案",
+      "description": "At Black Fell, the noon signal stays up. Climb the observatory in two inks, find the keeper at the brake and turn to the page that settles the inquiry.",
+      "description_zh": "黑岭的正午信号球悬在高处。穿过双色山站，走到制动轮前的值守员身旁，再翻开案卷，查明那一分钟发生了什么。",
+      "status": "starter-ready",
+      "status_note": "Blank authoring kit with two-ink staging notes and tools for shot-aligned, bidirectional frame review. Each new film needs authored scenes.",
+      "status_note_zh": "含双色布景、定格证人和案卷的制作指南，以及按镜头双向比对每一帧的工具。新片需自行创作场景。",
+      "guide": "styles/one-bit-inquiry/STYLE.md",
+      "readme": "styles/one-bit-inquiry/README.md",
+      "prompt": "styles/one-bit-inquiry/prompt.txt",
+      "template": "styles/one-bit-inquiry/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": false,
+        "published_demo": false,
+        "published_film": true,
+        "original_source": "public-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "black-fell-inquiry",
+          "title": "The Missing Minute at Black Fell",
+          "title_zh": "黑岭消失的一分钟",
+          "page": "styles/one-bit-inquiry/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/one-bit-inquiry/showcase/art/streams.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/one-bit-inquiry/showcase/index.html",
+        "assets": [
+          "styles/one-bit-inquiry/showcase/showcase.css",
+          "styles/one-bit-inquiry/showcase/showcase.mjs",
+          "styles/one-bit-inquiry/showcase/art/hero.webp",
+          "styles/one-bit-inquiry/showcase/art/screening.webp",
+          "styles/one-bit-inquiry/showcase/art/witness.webp",
+          "styles/one-bit-inquiry/showcase/art/folio.webp",
+          "styles/one-bit-inquiry/showcase/art/sight.webp",
+          "styles/one-bit-inquiry/showcase/art/instrument.webp",
+          "styles/one-bit-inquiry/showcase/art/approach.json",
+          "styles/one-bit-inquiry/showcase/art/english.vtt",
+          "styles/one-bit-inquiry/showcase/art/UnifrakturCook-Bold.ttf",
+          "styles/one-bit-inquiry/showcase/art/UnifrakturCook-OFL.txt",
+          "styles/one-bit-inquiry/showcase/art/approach-00.webp",
+          "styles/one-bit-inquiry/showcase/art/approach-01.webp",
+          "styles/one-bit-inquiry/showcase/art/approach-02.webp",
+          "styles/one-bit-inquiry/showcase/art/approach-03.webp",
+          "styles/one-bit-inquiry/showcase/art/approach-04.webp",
+          "styles/one-bit-inquiry/showcase/art/approach-05.webp",
+          "styles/one-bit-inquiry/showcase/art/crest.webp",
+          "styles/one-bit-inquiry/showcase/art/route.webp",
+          "styles/one-bit-inquiry/showcase/art/streams.json"
+        ],
+        "card_action": "Climb to Black Fell",
+        "card_action_zh": "走进黑岭山站",
+        "readme_action": "Enter the inquiry",
+        "readme_action_zh": "走进黑岭调查现场"
+      },
+      "preview": "docs/readme/frames/one-bit-inquiry.jpg",
+      "preview_zh": "docs/readme/frames/one-bit-inquiry.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "black-fell-inquiry"
     }
   ],
   "capability_schema_version": 2

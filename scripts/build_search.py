@@ -151,7 +151,7 @@ def credit(lang, date, source):
 
 def capability_facts(style, strings):
     caps = style['capabilities']
-    source = {'public-inputs-and-repository': 'sourcePublic', 'local-source-bundle': 'sourceLocal', 'not-audited': 'sourceUnaudited', 'unavailable': 'sourceUnavailable'}
+    source = {'public-inputs-and-repository': 'sourcePublic', 'public-source-bundle': 'sourceDownload', 'local-source-bundle': 'sourceLocal', 'not-audited': 'sourceUnaudited', 'unavailable': 'sourceUnavailable'}
     rebuild = {'clip': 'rebuildClip', 'full': 'rebuildFull', 'not-yet-revalidated': 'rebuildUnvalidated'}
     rows = [('renderer', 'rendererIncluded' if caps['scene_renderer'] else 'rendererAuthored'),
             ('originalSource', source.get(caps.get('original_source'), 'sourceUnknown')),

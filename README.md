@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">The Missing Minute at Black Fell · climb to the observatory ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en">Into the Rings · fly from Saturn to a molecule ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en">Catch the light · through a hand-drawn pinhole ↗</a> ·
@@ -59,7 +60,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**43 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**44 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -496,6 +497,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>体育战术板</sub>
 <p>Scroll through Djokovic’s forehand and Valencia’s penalty with court-camera footage, tracked ball paths and a replay clock.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en">Replay the forehand</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/one-bit-inquiry.jpg" alt="One-Bit Inquiry — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>44 / <code>one-bit-inquiry</code></sub>
+<h3>One-Bit Inquiry</h3>
+<sub>双色探案</sub>
+<p>At Black Fell, the noon signal stays up. Climb the observatory in two inks, find the keeper at the brake and turn to the page that settles the inquiry.</p>
+<p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">Enter the inquiry</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

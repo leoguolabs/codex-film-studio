@@ -183,6 +183,7 @@ def render(catalog):
         '`full` means a complete rebuild; `clip` covers only the documented excerpt.',
         'Local source bundles require separate delivery and are not automatically public.',
         '`public-inputs-and-repository` means released inputs plus code in this repository.',
+        '`public-source-bundle` identifies a downloadable editable production.',
         '`not-audited` means access has not been verified; `unavailable` means no source is available.',
         '`not-yet-revalidated` is not a successful rebuild. Read the per-style notes for scope.',
         'See [reproduction](../methods/reproduction.md) for acquisition and verification.', '',

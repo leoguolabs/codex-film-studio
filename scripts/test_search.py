@@ -288,6 +288,8 @@ class SearchTests(unittest.TestCase):
                     self.assertIn(strings[lang][key],' '.join(guide.text))
                     if style['capabilities']['original_source']=='local-source-bundle':
                         self.assertIn(strings[lang]['sourceLocal'],' '.join(guide.text))
+                    if style['capabilities']['original_source']=='public-source-bundle':
+                        self.assertIn(strings[lang]['sourceDownload'],' '.join(guide.text))
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')

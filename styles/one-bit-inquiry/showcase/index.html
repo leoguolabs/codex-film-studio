@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2d2c18">
+  <meta name="description" content="沿山梯登上黑岭缆车站，调查一宗发生在 1884 年的正午悬案。观看双色短片，翻阅证物，试听配乐与拟音。">
+  <title>黑岭消失的一分钟 · 双色探案</title>
+  <link rel="icon" href="art/crest.webp">
+  <link rel="preload" as="image" href="art/hero.webp">
+  <link rel="stylesheet" href="showcase.css">
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  <script type="module" src="showcase.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#screening" data-en="Skip to the film">跳到影片</a>
+<header class="mast">
+  <a class="archive" href="#inquiry"><img src="art/crest.webp" alt="" width="52" height="34"><span data-en="Black Fell Archive">黑岭档案馆</span></a>
+  <nav aria-label="Navigation">
+    <a class="library" href="../../../zh/#library" data-en="All styles">全部风格</a>
+    <a href="#screening" data-en="Screening">放映室</a>
+    <a href="#sound" data-en="Sound">听原声</a>
+    <a class="language" href="?lang=en" lang="en">EN</a>
+  </nav>
+</header>
+<main>
+  <section id="inquiry" class="journey" aria-labelledby="case-title">
+    <div class="mount">
+      <div class="view">
+        <img class="backdrop" src="art/hero.webp" width="800" height="450" alt="" fetchpriority="high">
+        <canvas id="walk" width="800" height="450" aria-hidden="true"></canvas>
+        <div class="view-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="reading">
+          <span class="field-index" data-en="Inspector’s field notes">调查员手记</span>
+          <strong id="station-name">山梯</strong>
+          <span id="station-note">手扶铁梯，往高处走。</span>
+        </div>
+        <div class="turning-edge" aria-hidden="true"></div>
+        <div class="cover">
+          <div class="cover-text">
+            <p class="imprint"><span class="inkline"></span><span data-en="One-Bit Inquiry">双色探案</span></p>
+            <h1 id="case-title"><span class="pretitle" data-en="The missing minute at">黑岭消失的一分钟</span><span class="title-ink" lang="en"><span>Black</span> <span>Fell</span></span></h1>
+            <p class="premise" data-en="At noon, six passengers waited below. The signal never fell.">正午，六名乘客在山下等车。山顶的报时球迟迟没有落下。</p>
+            <a class="screen-link" href="#screening"><span class="play-glyph" aria-hidden="true">▶</span><span data-en="Watch the film">观看短片</span><small>2′13″</small></a>
+          </div>
+          <figure class="cover-plate">
+            <div class="plate-window"><img src="art/hero.webp" alt="黑岭山顶的缆车站和高悬的信号球" data-alt-en="The mountaintop cable station and its suspended signal ball" width="800" height="450" fetchpriority="high"></div>
+            <figcaption><i lang="en">Fig. I.</i><span data-en="Upper terminal, west incline">西坡缆车上站</span><span class="plate-date">4 · XII · 1884</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="rail">
+        <button type="button" id="advance"><span class="turn" aria-hidden="true">↓</span><span id="advance-text" data-en="Scroll to climb">滚动，登上山梯</span></button>
+        <div class="gauge" aria-hidden="true"><i></i></div>
+        <span class="rail-end" data-en="West Incline Railway">西坡缆车线</span>
+      </div>
+    </div>
+  </section>
+  <section class="screen-section" id="screening" aria-labelledby="film-title">
+    <div class="section-head">
+      <p class="section-label"><span></span><i data-en="The screening room">黑岭放映室</i></p>
+      <h2 id="film-title" data-en="The missing minute">消失的一分钟</h2>
+      <p data-en="Why did Edith Vale hold the signal? Follow the inspector from the summit to the witnesses’ room.">值守员伊迪丝·韦尔为什么扣住信号？跟调查员走进山顶机房，听听当时在场的人怎么说。</p>
+    </div>
+    <figure class="film">
+      <video id="film" controls playsinline preload="none" poster="art/screening.webp" aria-label="The Missing Minute at Black Fell">
+        <source src="https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/black-fell.mp4" type="video/mp4">
+        <track kind="captions" src="art/english.vtt" srclang="en" label="English">
+      </video>
+      <figcaption><span data-en="English dialogue & captions">英语对白 · 英文字幕</span><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/black-fell-1080p.mp4" data-en="Download the 1080p print ↓">下载 1080p 原片 ↓</a></figcaption>
+    </figure>
+    <div class="exhibits">
+      <div class="exhibit-heading"><h3 data-en="Evidence on film">镜头里的证物</h3><p data-en="Choose a plate to play that scene.">选一张图版，从这一幕看起。</p></div>
+      <div class="plates">
+        <button type="button" class="exhibit" data-at="27.6"><img loading="lazy" src="art/sight.webp" width="800" height="450" alt=""><span><i>00:28</i><b data-en="The sight">手持瞄准仪</b></span></button>
+        <button type="button" class="exhibit" data-at="56.2"><img loading="lazy" src="art/witness.webp" width="800" height="450" alt=""><span><i>00:56</i><b data-en="The keeper">刹车旁的值守员</b></span></button>
+        <button type="button" class="exhibit" data-at="85.5"><img loading="lazy" src="art/folio.webp" width="800" height="450" alt=""><span><i>01:26</i><b data-en="The register">西坡询问簿</b></span></button>
+      </div>
+    </div>
+  </section>
+  <section class="listening" id="sound" aria-labelledby="sound-title">
+    <div class="sound-illustration">
+      <div class="dial" aria-hidden="true"></div>
+      <img class="hand" loading="lazy" src="art/instrument.webp" width="224" height="248" alt="">
+    </div>
+    <div class="sound-copy">
+      <p class="section-label"><span></span><i data-en="From the engine room">机房里传来的声音</i></p>
+      <h2 id="sound-title" data-en="“Listen.”">“听。”</h2>
+      <p class="quote" lang="en">“Keep your hand off that brake. Listen.”</p>
+      <p data-en="A cello phrase leaves room for the winch. Listen to the music on its own, then to boots on timber, the ratchet and stone falling across the track.">大提琴停顿的地方，绞盘响了。可以先听配乐，再单独听木板上的靴声、棘轮声和滚过轨道的落石。</p>
+      <div class="sound-switch" role="group" aria-label="Audio">
+        <button type="button" aria-pressed="true" data-sound="score" data-en="Gemini score">Gemini 配乐</button>
+        <button type="button" aria-pressed="false" data-sound="foley" data-en="Recorded effects">现场拟音</button>
+      </div>
+      <p class="track-name"><span id="track-title" lang="en">A Minute Held</span><small id="track-by" data-en="Original score">原创配乐</small></p>
+      <audio id="audio" controls preload="none" aria-label="A Minute Held" src="https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/a-minute-held.m4a"></audio>
+    </div>
+  </section>
+  <section class="fieldbook" aria-labelledby="book-title">
+    <figure><img src="art/route.webp" loading="lazy" width="576" height="720" alt="询问簿里的西坡路线图" data-alt-en="The west incline route from the inspector’s register"><figcaption><i lang="en">Fig. II.</i><span data-en="Survey of the west incline">西坡勘测图</span></figcaption></figure>
+    <div class="book-copy">
+      <p class="section-label"><span></span><i data-en="The inspector’s register">翻开调查员的簿册</i></p>
+      <h2 id="book-title" data-en="Two inks, one mountain">两色之间，一座山</h2>
+      <p data-en="The world was built in three dimensions, then printed onto an 800 × 450 two-colour screen. Look at the keeper’s cheek or the shadow under the stairs. Every shade comes from the spacing of the marks.">山站先搭成立体场景，再印到一块 800 × 450 的双色画面上。看值守员的脸颊，或楼梯底下的暗部。线与点挨得有多紧，就决定了那里有多暗。</p>
+      <div class="downloads"><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/black-fell-editable.zip" data-en="Open the editable casebook ↓">下载可编辑工程 ↓</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/one-bit-inquiry" data-en="Make a film in this style ↗">用这个风格拍片 ↗</a></div>
+      <details><summary data-en="Credits & sources">制作与来源</summary>
+        <p data-en="Black Fell, the railway and its witnesses are fictional. The sets, tableaux and casebook were made for this film. The reference was Lucas Pope’s Return of the Obra Dinn release trailer.">黑岭、缆车线和片中证人均属虚构。山站、证人场景和询问簿均为本片创作。视觉参考来自 Lucas Pope 的《奥伯拉丁的回归》发售预告片。</p>
+        <p><a href="https://www.youtube.com/watch?v=ILolesm8kFY&amp;t=26s" data-en="Watch the reference trailer ↗">查看参考预告片 ↗</a> · <a href="https://github.com/lemomo-ai/lemo-opuscar" data-en="Lemo-Opuscar project ↗">Lemo-Opuscar 项目 ↗</a></p>
+        <p data-en="Google Gemini composed A Minute Held. Benboncan’s Hand Winch, Double Ratchet.wav was excerpted, filtered and mixed under the brake action. The editable project includes a full recording list.">《A Minute Held》由 Google Gemini 生成。刹车声剪用了 Benboncan 的手摇绞盘录音，并经过滤波和混音。完整录音署名随可编辑工程提供。</p>
+        <p><a href="https://freesound.org/people/Benboncan/sounds/69158/">Hand Winch, Double Ratchet.wav</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="art/UnifrakturCook-OFL.txt">UnifrakturCook OFL</a></p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><a href="#inquiry" data-en="↑ Back to the summit">↑ 回到山顶</a><i lang="en">Black Fell Archive</i><a class="library" href="../../../zh/#library" data-en="All styles ↗">全部风格 ↗</a></footer>
+</body>
+</html>
