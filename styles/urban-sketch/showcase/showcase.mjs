@@ -242,6 +242,8 @@ const journey = $(".journey"),
   leaf = $(".leaf"),
   canvas = $("#motion");
 const ctx = canvas.getContext("2d");
+const cover = $(".cover");
+const stills = ["quay", "line", "morning", "contact", "quay"];
 const sheets = new Map(),
   failed = new Set();
 let scheduled = false,
@@ -259,7 +261,7 @@ function loadSheet(number) {
     failed.add(number);
     if (number === wanted) schedule();
   };
-  image.src = "art/turn-" + String(number).padStart(2, "0") + ".webp";
+  image.src = "art/turn-" + String(number).padStart(2, "0") + ".avif";
   return image;
 }
 function draw() {
@@ -281,6 +283,7 @@ function draw() {
       ? pick(["Into the screening room", "走进放映处"])
       : pick(["Scroll to follow the line", "滚动，跟着缆绳走"]);
   if (!active || pos < 0.018) {
+    if (!cover.src.endsWith("/quay.webp")) cover.src = "art/quay.webp";
     canvas.style.opacity = "0";
     return;
   }
@@ -292,6 +295,10 @@ function draw() {
   for (const key of sheets.keys())
     if (Math.abs(key - wanted) > 2) sheets.delete(key);
   if (!image || !image.complete || !image.naturalWidth) {
+    if (failed.has(wanted)) {
+      const still = "art/" + stills[index] + ".webp";
+      if (!cover.src.endsWith(still)) cover.src = still;
+    }
     if (lastFrame < 0 || failed.has(wanted)) canvas.style.opacity = "0";
     return;
   }
@@ -299,14 +306,14 @@ function draw() {
     const cell = frame % 8;
     ctx.drawImage(
       image,
-      (cell % 2) * 768,
-      Math.floor(cell / 2) * 432,
-      768,
-      432,
+      (cell % 2) * canvas.width,
+      Math.floor(cell / 2) * canvas.height,
+      canvas.width,
+      canvas.height,
       0,
       0,
-      768,
-      432,
+      canvas.width,
+      canvas.height,
     );
     lastFrame = frame;
   }
