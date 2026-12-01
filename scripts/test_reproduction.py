@@ -225,12 +225,12 @@ class ReproductionTests(unittest.TestCase):
                         for asset in (entry['render_script'], entry['renderer_entry'], 'scripts/compile.js',
                                       'engine/pen.js', 'fonts/Caveat.ttf', 'fonts/Reenie.ttf'):
                             self.assertTrue((p / asset).is_file(), asset)
-                        probe = ("import * as f from './src/film.js'; "
-                                 "if (f.duration !== 0 || f.sources.length || "
-                                 "![f.camera, f.action, f.paint].every(fn => typeof fn === 'function')) "
+                        source = (p / 'src/film.js').read_text()
+                        probe = ("if (duration !== 0 || sources.length || "
+                                 "![camera, action, paint].every(fn => typeof fn === 'function')) "
                                  "process.exit(1)")
-                        subprocess.run(['node', '--experimental-default-type=module', '--input-type=module',
-                                        '-e', probe], cwd=p, check=True)
+                        subprocess.run(['node', '--input-type=module'], input=source + '\n' + probe,
+                                       text=True, cwd=p, check=True)
                         continue
                     if entry.get('render_script', '').endswith('.py'):
                         self.assertTrue((p / entry['render_script']).is_file())
