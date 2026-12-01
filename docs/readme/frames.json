@@ -709,6 +709,23 @@
       "image": "docs/readme/frames/silhouette-rhythm.jpg",
       "image_sha256": "74b78c8b806e31adefbf6e8bb0157cb504320d780d700fecaafd53fb2f3c628c",
       "treatment": "Complete frame 837, resized to 768 × 432."
+    },
+    {
+      "style": "visual-investigation",
+      "source_video": "Thirty-Nine Seconds / final master",
+      "source_sha256": "91b4be5a69b3cc3a37522ba0b18ef3b1636f7f60b277f5ede3dacc2106c8627b",
+      "title": "Thirty-Nine Seconds",
+      "title_zh": "三十九秒",
+      "seconds": 34.53333333333333,
+      "frame": 1036,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/visual-investigation.jpg",
+      "image_sha256": "5244cf9f22f0e0d4ae3c3e0d9fc9fb36e8f9e6e5a33230542edca446d557cca7",
+      "treatment": "Full picture at frame 1036, resized for the gallery."
     }
   ]
 }

@@ -57,7 +57,7 @@ def doctor(style):
         problems.append("Install Python 3.11+ with venv and run this launcher with it.")
     media = [("ffmpeg", "install FFmpeg with libx264 and AAC"),
              ("ffprobe", "install the FFmpeg tools including ffprobe")]
-    if style in {"popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage"}:
+    if style in {"popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage", "visual-investigation"}:
         build_tools = []
     elif style == "bauhaus-shapes":
         build_tools = [("fluidsynth", "install FluidSynth for the MIDI score")]
@@ -140,6 +140,8 @@ def prepare(project):
         style = "line-cutaway"
     if (project / "guide.py").is_file() and (project / "stage.py").is_file():
         style = "scale-zoom"
+    if (project / "scripts/desk.py").is_file() and (project / "scripts/render.py").is_file():
+        style = "visual-investigation"
     if (project / "printmaking.py").is_file() and (project / "stage.py").is_file():
         style = "vintage-collage"
     if (project / "engine/note.mjs").is_file():

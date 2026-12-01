@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Visual Investigation · Codex Film Studio</title>
+    <meta
+      name="description"
+      content="A helicopter’s shadow on Mars. A planet crossing the Sun. Trace two pieces of photographic evidence, then watch the English films that put them to the test."
+    />
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <script type="module" src="showcase.mjs"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="../../../" data-home
+        ><i class="sight" aria-hidden="true"></i>Codex Film Studio</a
+      >
+      <nav aria-label="Site navigation">
+        <a href="../../../#library" data-all data-zh="全部风格">All styles</a
+        ><a href="#screening" data-zh="看正片">Watch films</a
+        ><button id="language" type="button" aria-label="切换到中文">中文</button>
+      </nav>
+    </header>
+    <main>
+      <div class="journey" id="journey">
+        <section class="stage" aria-label="Photographic investigation">
+          <div class="wall"></div>
+          <div class="art" aria-hidden="true">
+            <div class="rear">
+              <img src="rotors.webp" alt="" /><span>MASTCAM-Z &nbsp; / &nbsp; 08 APR 2021</span>
+            </div>
+            <div class="print mars-print">
+              <div class="photograph">
+                <img src="shadow.webp" alt="" fetchpriority="high" />
+                <svg class="mars-ink" viewBox="0 0 640 480">
+                  <circle cx="308" cy="217" r="115" pathLength="1" class="trace" />
+                  <path d="M403 150 L474 104 H577" class="leader" pathLength="1" />
+                </svg>
+              </div>
+              <div class="credit"><b>PIA24584</b><span>INGENUITY / NAVCAM</span></div>
+            </div>
+            <div class="print sun-print">
+              <div class="photograph">
+                <img src="sun.webp" alt="" /><svg viewBox="0 0 1024 1024" class="sun-ink">
+                  <path d="M438 483 H475 M528 483 H565 M502 421 V453 M502 511 V543" />
+                  <circle cx="502" cy="483" r="23" pathLength="1" class="trace" />
+                </svg>
+              </div>
+              <div class="credit"><b>HMI 00202</b><span>11 NOV 2019 / SDO</span></div>
+            </div>
+            <div class="detail">
+              <div class="crop-photo">
+                <img src="sun-crop.webp" alt="" /><svg viewBox="0 0 139 139">
+                  <path d="M60 74.5 H83 M71.5 63 V86" />
+                  <circle cx="62" cy="46" r="7" />
+                </svg>
+              </div>
+              <div class="credit"><b>15:20:25</b><span>UTC</span></div>
+            </div>
+          </div>
+          <div class="copybox">
+            <section class="scene intro">
+              <p class="slug">
+                <i></i><span data-zh="影像证据研究">Studies in photographic evidence</span>
+              </p>
+              <h1>
+                <span data-zh="视觉">Visual</span
+                ><span><span data-zh="调查">Investigation</span><em>.</em></span>
+              </h1>
+              <p
+                class="dek"
+                data-zh="火星地面的一道影子。太阳面前的一个黑点。两部短片，追问照片究竟拍到了什么。"
+              >
+                A shadow on Mars. A speck against the Sun. Two short films ask what a photograph can prove.
+              </p>
+              <a class="scroll-cue" href="#mars-study"
+                ><i>↓</i><span data-zh="滚动，检查照片">Scroll to examine the print</span></a
+              >
+            </section>
+            <section class="scene reading" id="mars-study">
+              <p class="slug">
+                <i></i><span data-zh="火星 · 机载导航相机">Mars · airborne navigation camera</span>
+              </p>
+              <h2 data-zh="影子离谁最近？">Whose shadow is it?</h2>
+              <p
+                class="dek"
+                data-zh="看中央的矩形和四条细腿。相机朝下，拍到的是机智号自己。任务团队把这张照片与一个高度对应起来。"
+              >
+                Find the rectangle and four thin legs. The camera looked down and caught Ingenuity itself.
+                The mission team tied this exposure to a height.
+              </p>
+              <p class="measure">1.2 <small>m</small></p>
+              <p class="aside" data-zh="拍照瞬间的高度。整次飞行最高达到 3 米。">
+                Height at this exposure. The flight itself reached 3 metres.
+              </p>
+            </section>
+            <section class="scene reading" id="solar-study">
+              <p class="slug">
+                <i></i><span data-zh="太阳 · HMI 连续谱像">Sun · HMI continuum image</span>
+              </p>
+              <h2 data-zh="水星经过圆心了吗？">Did it cross the centre?</h2>
+              <p
+                class="dek"
+                data-zh="十字标出日面圆心，红圈圈住水星。在同一张曝光里，两点仍然分开。地心星历则从另一视角给出最近距离。"
+              >
+                The cross marks the Sun’s centre. The ring picks out Mercury. Two points remain separate in
+                the same exposure. A geocentric catalog gives a second view.
+              </p>
+              <p class="measure">75.9<small>″</small></p>
+              <p class="aside" data-zh="星历表给出的最小角距，单位为角秒。">
+                Minimum angular separation in the catalog, in arcseconds.
+              </p>
+            </section>
+          </div>
+          <div class="stage-foot">
+            <div class="steps" aria-label="Photographic studies">
+              <a href="#journey" data-step="0"><b>01</b> <span data-zh="原图">Prints</span></a
+              ><a href="#mars-study" data-step="1"><b>02</b> <span data-zh="影子">Shadow</span></a
+              ><a href="#solar-study" data-step="2"><b>03</b> <span data-zh="黑点">Transit</span></a>
+            </div>
+            <span class="source-line">NASA / JPL-Caltech · NASA SVS</span>
+          </div>
+        </section>
+      </div>
+      <section class="screening" id="screening">
+        <div class="section-head">
+          <p class="slug">
+            <i></i><span data-zh="正片放映 · 英文原声">Screening room · English audio</span>
+          </p>
+          <h2 data-zh="两份影像记录">Two films on record</h2>
+        </div>
+        <article class="film" data-film="mars">
+          <div class="frame">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="mars-poster.webp"
+              aria-label="Thirty-Nine Seconds"
+            >
+              <source src="media/mars.mp4" type="video/mp4" />
+              <track kind="captions" srclang="en" label="English" src="media/mars.vtt" />
+            </video>
+          </div>
+          <div class="program">
+            <p class="folio">01 <i></i> 01:05</p>
+            <h3 lang="en">Thirty-Nine Seconds</h3>
+            <p
+              class="syn"
+              data-zh="毅力号在远处记录升空，机智号从空中拍下自己的影子。哪一份记录能告诉我们它飞了多久、飞了多高？"
+            >
+              Perseverance filmed the lift-off from a distance. Ingenuity photographed its own shadow from
+              the air. Which record tells us how long it flew, and how high?
+            </p>
+            <div class="chapters" aria-label="Film chapters">
+              <button data-seek="8.9">
+                <time>00:09</time> <span data-zh="飞行时钟">The flight clock</span></button
+              ><button data-seek="26.9">
+                <time>00:27</time> <span data-zh="核对两种视角">Two viewpoints</span></button
+              ><button data-seek="41.7">
+                <time>00:42</time> <span data-zh="任务记录">The mission record</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="film" data-film="mercury">
+          <div class="frame">
+            <video controls playsinline preload="none" poster="mercury-poster.webp" aria-label="Off Center">
+              <source src="media/mercury.mp4" type="video/mp4" />
+              <track kind="captions" srclang="en" label="English" src="media/mercury.vtt" />
+            </video>
+          </div>
+          <div class="program">
+            <p class="folio">02 <i></i> 01:17</p>
+            <h3 lang="en">Off Center</h3>
+            <p
+              class="syn"
+              data-zh="2019 年 11 月 11 日，水星用五个多小时横过日面。跟着黑点走到最近处，再用另一台望远镜和一行星历表核对。"
+            >
+              On 11 November 2019, Mercury spent over five hours crossing the Sun. Follow the dot to its
+              closest approach, then check a second telescope and a line in an astronomical catalog.
+            </p>
+            <div class="chapters" aria-label="Film chapters">
+              <button data-seek="18.5">
+                <time>00:19</time> <span data-zh="找日面圆心">Find the centre</span></button
+              ><button data-seek="33.233">
+                <time>00:33</time> <span data-zh="放大同一帧">Enlarge one frame</span></button
+              ><button data-seek="51.167">
+                <time>00:51</time> <span data-zh="核对星历">Read the catalog</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="sound" id="sound">
+        <div class="section-head">
+          <p class="slug">
+            <i></i><span data-zh="独立音轨 · Google Gemini">Isolated scores · Google Gemini</span>
+          </p>
+          <h2 data-zh="在旁白的间隙">Between the words</h2>
+        </div>
+        <div class="tracks">
+          <div>
+            <p class="folio">A <i></i> MARS</p>
+            <h3>Thirty-Nine Seconds</h3>
+            <p data-zh="毡音钢琴用两颗音符数着时间，让开的位置留给英文旁白。">
+              A felt piano counts in pairs, leaving room for the narrator.
+            </p>
+            <audio
+              controls
+              preload="none"
+              src="media/mars-score.m4a"
+              aria-label="Thirty-Nine Seconds isolated score"
+            ></audio>
+          </div>
+          <div>
+            <p class="folio">B <i></i> MERCURY</p>
+            <h3>Across the Solar Disc</h3>
+            <p data-zh="水星越过日面的几小时，在这条按影片时长剪辑的配乐里走完。">
+              Hours of solar motion pass in this score, cut to the clock of the film.
+            </p>
+            <audio
+              controls
+              preload="none"
+              src="media/mercury-score.m4a"
+              aria-label="Across the Solar Disc isolated score"
+            ></audio>
+          </div>
+        </div>
+      </section>
+      <section class="notes">
+        <div>
+          <p class="slug"><i></i><span data-zh="原始记录">Primary records</span></p>
+          <h2 data-zh="查阅原件">Check the originals</h2>
+          <ul>
+            <li>
+              <a
+                href="https://www.jpl.nasa.gov/images/pia24584-ingenuitys-first-black-and-white-image-from-the-air/"
+                >NASA / JPL-Caltech <span data-zh="机智号的影子 ↗">Ingenuity’s shadow ↗</span></a
+              >
+            </li>
+            <li>
+              <a href="https://science.nasa.gov/blog/were-getting-ready-for-ingenuitys-second-flight/"
+                >NASA <span data-zh="飞行团队日志 ↗">Flight team’s account ↗</span></a
+              >
+            </li>
+            <li>
+              <a href="https://svs.gsfc.nasa.gov/4763/"
+                >NASA SVS <span data-zh="水星凌日影像 ↗">Transit imagery ↗</span></a
+              >
+            </li>
+            <li>
+              <a href="https://eclipse.gsfc.nasa.gov/transit/catalog/MercuryCatalog.html"
+                >NASA / GSFC <span data-zh="水星凌日星历表 ↗">Catalog of Mercury transits ↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="slug"><i></i><span data-zh="制作方法">Production method</span></p>
+          <h2 data-zh="自己做一部">Make an investigation</h2>
+          <p
+            data-zh="从两份独立记录和一个可以检验的问题开始。空白工程提供画面裁切、红圈与引线；时间标记跟随各自的原始记录。"
+          >
+            Start with two independent records and a question they can test. The blank project supplies
+            crops, rings and leaders. Keep each clock attached to its own source.
+          </p>
+          <a
+            class="method"
+            href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/visual-investigation/STYLE.md"
+            data-zh="打开风格手册 ↗"
+            >Read the style guide ↗</a
+          >
+          <details>
+            <summary data-zh="用此风格制作短片">Start a film in this style</summary>
+            <film-agent-start style-id="visual-investigation"></film-agent-start>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="../../../#library" data-all data-zh="← 返回全部风格">← Back to all styles</a
+      ><span>Codex Film Studio</span>
+    </footer>
+  </body>
+</html>

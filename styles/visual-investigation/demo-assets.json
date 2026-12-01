@@ -1,0 +1,18 @@
+{
+  "release": "visual-investigation-screening-v1",
+  "archive": {
+    "name": "visual-investigation-screening-v1.tar.gz",
+    "bytes": 40801878,
+    "sha256": "8556ee91c7d4c79026f093dbdb62ec304d8bdf84e122434f36a68c1f0ab50cd8",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/visual-investigation-screening-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/mars-score.m4a",
+    "media/mars.mp4",
+    "media/mars.vtt",
+    "media/mercury-score.m4a",
+    "media/mercury.mp4",
+    "media/mercury.vtt"
+  ]
+}

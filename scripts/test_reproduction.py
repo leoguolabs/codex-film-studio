@@ -206,6 +206,15 @@ class ReproductionTests(unittest.TestCase):
                         self.assertIn('drawFrame', (p / 'film.js').read_text())
                         self.assertFalse((p / 'audio/edit.json').exists())
                         continue
+                    if entry['id'] == 'visual-investigation':
+                        self.assertIn('Pillow==', (p / 'requirements.txt').read_text())
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        probe = ('from scripts.desk import Desk; '
+                                 'desk = Desk(); desk.tag((10, 10), "TEST"); '
+                                 'desk.ring((200, 200), 30); '
+                                 'assert desk.image.size == (1920, 1080)')
+                        subprocess.run([sys.executable, '-c', probe], cwd=p, check=True)
+                        continue
                     if entry['id'] == 'vintage-collage':
                         for asset in ('stage.py', 'printmaking.py', 'render.py', 'sound.py', 'scripts/ffmpeg_serial.py'):
                             self.assertTrue((p / asset).is_file(), asset)

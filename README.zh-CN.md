@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**40 种风格** · 40 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**41 种风格** · 41 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -466,6 +466,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Silhouette Rhythm</sub>
 <p>随一支船桨划开夕阳的倒影，沿水纹看水黾托起种子。滚动水面、观看两部英文短片，并单听配乐与拟音。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh">进入滚动水面</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/visual-investigation.jpg" alt="视觉调查 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>41 / <code>visual-investigation</code></sub>
+<h3>视觉调查</h3>
+<sub>Visual Investigation</sub>
+<p>从火星上的一道影子到太阳面前的黑点，用照片、时钟和原始记录核对两次观测。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
