@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**44 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**45 styles** · 43 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -502,6 +502,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">The Missing Minute at Black Fell</a> · <a href="../styles/one-bit-inquiry/STYLE.md">Style guide</a> · <a href="../styles/one-bit-inquiry/prompt.txt">Prompt</a> · <a href="../styles/one-bit-inquiry/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/urban-sketch.jpg" alt="Urban Sketch · Pen and Wash — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>45 / <code>urban-sketch</code></sub>
+<h3>Urban Sketch · Pen and Wash</h3>
+<sub>城市速写 · 钢笔淡彩</sub>
+<p>A deckhand casts a line past the quay clock. A baker sends breakfast upstairs. Follow their gestures across two pages of ink and watercolour.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Follow the mooring line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">The Morning Line &amp; The Bread Lift</a> · <a href="../styles/urban-sketch/STYLE.md">Style guide</a> · <a href="../styles/urban-sketch/prompt.txt">Prompt</a> · <a href="../styles/urban-sketch/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -552,6 +563,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [分子剧场 / Molecular Stage](molecular-stage/README.md) | `toolkit-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en) · [The Folding Chamber](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [体育战术板 / Sports Telestrator](telestrator/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en) · [Before the Bounce / Wrong Foot](https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [双色探案 / One-Bit Inquiry](one-bit-inquiry/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en) · [The Missing Minute at Black Fell](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
+| [城市速写 · 钢笔淡彩 / Urban Sketch · Pen and Wash](urban-sketch/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en) · [The Morning Line & The Bread Lift](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -599,6 +611,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **molecular-stage** — 提供空白工程、PDB 坐标读取与表面光照计算工具。镜头、动画和声音随选题创作。 Blank working project with a PDB reader and surface-lighting baker. Camera, animation and sound are authored per film.
 - **telestrator** — 提供追踪画笔、聚光定格、转播包装和逐帧渲染工具。 Blank Canvas kit with tracked marker, spotlight, broadcast package and frame renderer.
 - **one-bit-inquiry** — 含双色布景、定格证人和案卷的制作指南，以及按镜头双向比对每一帧的工具。新片需自行创作场景。 Blank authoring kit with two-ink staging notes and tools for shot-aligned, bidirectional frame review. Each new film needs authored scenes.
+- **urban-sketch** — 可编辑纸面、分时笔画、水彩晕染与人物动作。 Editable pen-and-wash stage with timed ink, wet fronts and articulated figures.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

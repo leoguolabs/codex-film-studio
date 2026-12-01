@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · follow the mooring line ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">The Missing Minute at Black Fell · climb to the observatory ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en">Into the Rings · fly from Saturn to a molecule ↗</a> ·
@@ -60,7 +61,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**44 styles** · 42 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**45 styles** · 43 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -507,6 +508,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>双色探案</sub>
 <p>At Black Fell, the noon signal stays up. Climb the observatory in two inks, find the keeper at the brake and turn to the page that settles the inquiry.</p>
 <p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">Enter the inquiry</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/urban-sketch.jpg" alt="Urban Sketch · Pen and Wash — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>45 / <code>urban-sketch</code></sub>
+<h3>Urban Sketch · Pen and Wash</h3>
+<sub>城市速写 · 钢笔淡彩</sub>
+<p>A deckhand casts a line past the quay clock. A baker sends breakfast upstairs. Follow their gestures across two pages of ink and watercolour.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Follow the mooring line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
