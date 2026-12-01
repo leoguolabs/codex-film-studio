@@ -37,6 +37,7 @@ const categories = {
   'scale-zoom':['drawn','animation'],
   'bauhaus-shapes':['drawn','animation'],
   'stained-glass':['material','drawn','animation'],
+  'pictogram-motion':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],

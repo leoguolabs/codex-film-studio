@@ -2368,8 +2368,8 @@
       "id": "pictogram-motion",
       "name": "Pictogram Motion",
       "name_zh": "象形运动图形",
-      "description": "A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.",
-      "description_zh": "一封贺卡赶上最后一班邮车，一条卡住的拉链耽搁了一名乘客。观看两支象形图形短片，单独试听 Gemini 配乐与实录音效。",
+      "description": "Post a birthday cake. Free a scarf from a zipper. Scroll through four moving signs, then watch both English shorts.",
+      "description_zh": "投一封装着生日蛋糕的信，再从拉链齿间抽出围巾。随滚轮走过四幅活动图形，观看两部英语短片。",
       "status": "renderer-ready",
       "status_note": "Editable grid, sign and sound renderer.",
       "status_note_zh": "可编辑动态图标、网格转场和配音配乐工具。",
@@ -2411,16 +2411,21 @@
       "public_assets": "styles/pictogram-motion/demo-assets.json",
       "landing": {
         "page": "styles/pictogram-motion/showcase/index.html",
-        "card_action": "Watch the shorts",
-        "card_action_zh": "观看短片",
+        "card_action": "Post the letter, pull the zip",
+        "card_action_zh": "滚动投信，拉动拉链",
         "assets": [
           "styles/pictogram-motion/showcase/screen.css",
           "styles/pictogram-motion/showcase/screen.mjs",
           "styles/pictogram-motion/showcase/last.webp",
           "styles/pictogram-motion/showcase/zip.webp",
-          "styles/pictogram-motion/starter/fonts/InterTight-900.ttf",
-          "styles/pictogram-motion/starter/fonts/InterTight-OFL.txt"
-        ]
+          "styles/pictogram-motion/starter/fonts/InterTight-OFL.txt",
+          "styles/pictogram-motion/showcase/board.mjs",
+          "styles/pictogram-motion/showcase/objects.webp",
+          "styles/pictogram-motion/showcase/inter-tight.woff2"
+        ],
+        "readme_action": "Scroll the moving posters",
+        "readme_action_zh": "滚动两张电影海报",
+        "anchor": "journey"
       }
     },
     {
