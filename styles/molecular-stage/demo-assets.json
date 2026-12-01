@@ -1,0 +1,23 @@
+{
+  "release": "molecular-stage-screening-v1",
+  "archive": {
+    "name": "folding-chamber-screening.tar.gz",
+    "bytes": 6508982,
+    "sha256": "98721574b81006744aa616523f1b2d6e8a5db77ca95a23abb1c7495e4fe63fc1",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/molecular-stage-screening-v1/folding-chamber-screening.tar.gz"
+  },
+  "files": [
+    "media/chamber.mp4",
+    "media/english.vtt",
+    "media/films.json",
+    "media/score.m4a"
+  ],
+  "streams": [
+    {
+      "name": "folding-chamber-1080p.mp4",
+      "bytes": 61645674,
+      "sha256": "f039a30a652195d401da0330b9548ad615345a89e7e4c6322dcdd2af775f11f1",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/molecular-stage-screening-v1/folding-chamber-1080p.mp4"
+    }
+  ]
+}

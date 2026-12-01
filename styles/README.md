@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**41 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**42 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -469,6 +469,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">Two films on record</a> · <a href="../styles/visual-investigation/STYLE.md">Style guide</a> · <a href="../styles/visual-investigation/prompt.txt">Prompt</a> · <a href="../styles/visual-investigation/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/molecular-stage.jpg" alt="Molecular Stage — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>42 / <code>molecular-stage</code></sub>
+<h3>Molecular Stage</h3>
+<sub>分子剧场</sub>
+<p>Turn two protein rings, lower a green cap and open a section through the chamber wall. Watch The Folding Chamber and hear its instrumental score.</p>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en">Open the molecular stage</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">The Folding Chamber</a> · <a href="../styles/molecular-stage/STYLE.md">Style guide</a> · <a href="../styles/molecular-stage/prompt.txt">Prompt</a> · <a href="../styles/molecular-stage/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -516,6 +527,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [象形运动图形 / Pictogram Motion](pictogram-motion/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey) · [Last Post / Zip Trip](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [剪影律动 / Silhouette Rhythm](silhouette-rhythm/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en) · [On the Surface](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [视觉调查 / Visual Investigation](visual-investigation/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en) · [Two films on record](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [分子剧场 / Molecular Stage](molecular-stage/README.md) | `toolkit-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en) · [The Folding Chamber](https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -560,6 +572,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **pictogram-motion** — 可编辑动态图标、网格转场和配音配乐工具。 Editable grid, sign and sound renderer.
 - **silhouette-rhythm** — 可编辑的剪影舞台、夕阳光影、水面倒影与同步英文音轨。 Editable silhouette stage, GPU sunset, reflected action and synchronized English audio.
 - **visual-investigation** — 可编辑的证据台、字体和标注工具。 Blank evidence desk, typography and source-annotation tools for original reconstructions.
+- **molecular-stage** — 提供空白工程、PDB 坐标读取与表面光照计算工具。镜头、动画和声音随选题创作。 Blank working project with a PDB reader and surface-lighting baker. Camera, animation and sound are authored per film.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
