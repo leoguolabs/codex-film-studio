@@ -449,13 +449,13 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en"><img src="docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey"><img src="docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>39 / <code>pictogram-motion</code></sub>
 <h3>Pictogram Motion</h3>
 <sub>象形运动图形</sub>
-<p>A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Post a birthday cake. Free a scarf from a zipper. Scroll through four moving signs, then watch both English shorts.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey">Scroll the moving posters</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>

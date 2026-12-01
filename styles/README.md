@@ -437,14 +437,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en"><img src="../docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey"><img src="../docs/readme/frames/pictogram-motion.jpg" alt="Pictogram Motion — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>39 / <code>pictogram-motion</code></sub>
 <h3>Pictogram Motion</h3>
 <sub>象形运动图形</sub>
-<p>A birthday card catches the last post. A stuck zipper delays a commuter. Watch both pictogram films and hear their Gemini scores and recorded Foley.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
-<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">Last Post / Zip Trip</a> · <a href="../styles/pictogram-motion/STYLE.md">Style guide</a> · <a href="../styles/pictogram-motion/prompt.txt">Prompt</a> · <a href="../styles/pictogram-motion/starter">Project files</a></sub>
+<p>Post a birthday cake. Free a scarf from a zipper. Scroll through four moving signs, then watch both English shorts.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey">Scroll the moving posters</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">Last Post / Zip Trip</a> · <a href="../styles/pictogram-motion/STYLE.md">Style guide</a> · <a href="../styles/pictogram-motion/prompt.txt">Prompt</a> · <a href="../styles/pictogram-motion/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
@@ -502,7 +502,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [灯下皮影 / Shadow Puppetry](shadow-puppet/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en) · [The Sleeping Wheel & The Quiet Bell](https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening) | `unavailable` | `not-yet-revalidated` |
 | [彩色玻璃窗 / Stained Glass](stained-glass/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light) · [Birds in the Glass](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [波普丝网印刷 / Pop Art](pop-art/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [Pop! In Print](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#cover) | `local-source-bundle` | `not-yet-revalidated` |
-| [象形运动图形 / Pictogram Motion](pictogram-motion/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en) · [Last Post / Zip Trip](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [象形运动图形 / Pictogram Motion](pictogram-motion/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#journey) · [Last Post / Zip Trip](https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [剪影律动 / Silhouette Rhythm](silhouette-rhythm/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en) · [On the Surface](https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
