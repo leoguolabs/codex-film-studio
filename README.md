@@ -59,7 +59,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**40 styles** · 40 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**41 styles** · 41 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -466,6 +466,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>剪影律动</sub>
 <p>Follow a kayak stroke into a ripple, then a water strider lifting a seed. Scroll the sunset, watch both English films and hear their music and water Foley.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en">Enter the sunset scroll</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/visual-investigation.jpg" alt="Visual Investigation — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>41 / <code>visual-investigation</code></sub>
+<h3>Visual Investigation</h3>
+<sub>视觉调查</sub>
+<p>Trace a helicopter’s shadow on Mars and a planet crossing the Sun through the photographs, clocks and records that identify them.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

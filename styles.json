@@ -2497,6 +2497,71 @@
         "readme_action": "Enter the sunset scroll",
         "readme_action_zh": "进入滚动水面"
       }
+    },
+    {
+      "id": "visual-investigation",
+      "name": "Visual Investigation",
+      "name_zh": "视觉调查",
+      "description": "Trace a helicopter’s shadow on Mars and a planet crossing the Sun through the photographs, clocks and records that identify them.",
+      "description_zh": "从火星上的一道影子到太阳面前的黑点，用照片、时钟和原始记录核对两次观测。",
+      "status": "renderer-ready",
+      "status_note": "Blank evidence desk, typography and source-annotation tools for original reconstructions.",
+      "status_note_zh": "可编辑的证据台、字体和标注工具。",
+      "guide": "styles/visual-investigation/STYLE.md",
+      "readme": "styles/visual-investigation/README.md",
+      "prompt": "styles/visual-investigation/prompt.txt",
+      "template": "styles/visual-investigation/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": false,
+        "audio_mix": false,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes",
+        "bundled_fonts": true
+      },
+      "showcases": [
+        {
+          "id": "visual-investigation-double-bill",
+          "title": "Two films on record",
+          "title_zh": "两份影像记录",
+          "page": "styles/visual-investigation/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/visual-investigation/showcase/media/films.json"
+        }
+      ],
+      "renderer_entry": "scripts/desk.py",
+      "render_script": "scripts/render.py",
+      "landing": {
+        "page": "styles/visual-investigation/showcase/index.html",
+        "assets": [
+          "styles/visual-investigation/showcase/mars-poster.webp",
+          "styles/visual-investigation/showcase/mercury-poster.webp",
+          "styles/visual-investigation/showcase/rotors.webp",
+          "styles/visual-investigation/showcase/shadow.webp",
+          "styles/visual-investigation/showcase/showcase.css",
+          "styles/visual-investigation/showcase/showcase.mjs",
+          "styles/visual-investigation/showcase/sun-crop.webp",
+          "styles/visual-investigation/showcase/sun.webp",
+          "styles/visual-investigation/starter/fonts/Barlow-Bold.ttf",
+          "styles/visual-investigation/starter/fonts/Barlow-Medium.ttf",
+          "styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf",
+          "styles/visual-investigation/starter/fonts/OFL-barlow.txt",
+          "styles/visual-investigation/starter/fonts/OFL-ibmplexmono.txt"
+        ]
+      },
+      "public_assets": "styles/visual-investigation/demo-assets.json",
+      "preview": "docs/readme/frames/visual-investigation.jpg",
+      "preview_zh": "docs/readme/frames/visual-investigation.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "visual-investigation-double-bill"
     }
   ],
   "capability_schema_version": 2

@@ -572,5 +572,17 @@
       "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
       "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。"
     }
+  },
+  "visual-investigation": {
+    "en": {
+      "use": "Use a visual investigation when independent records can test one observable claim.",
+      "method": "Align moving evidence with its native clock. Enlarge a detail from the same frame and place the source document beside it.",
+      "check": "Follow the location of the ring when the crop changes. Identify what each timestamp and measurement can establish."
+    },
+    "zh": {
+      "use": "用视觉调查讲一个可以让多份独立记录共同检验的问题。",
+      "method": "给运动影像保留原始时钟，从同一次曝光取局部放大，再把相关文件放在旁边。",
+      "check": "裁切后核对红圈的位置，确认每个时标和测量值对应哪一份原始记录。"
+    }
   }
 }
