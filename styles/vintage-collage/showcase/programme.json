@@ -1,0 +1,220 @@
+{
+  "films": [
+    {
+      "id": "nautilus",
+      "title": "The Last Room",
+      "titleZh": "最后一间房",
+      "duration": "00:49.5",
+      "poster": "art/cabinet-nautilus.webp",
+      "vtt": "cabinet-nautilus.vtt",
+      "score": "Rooms Under the Tide",
+      "summary": [
+        "A nautilus lives in the last room it built. The old rooms still have work to do.",
+        "鹦鹉螺住在新造的一间房里。身后的旧房间也有自己的用处。"
+      ],
+      "chapters": [
+        [
+          9.5,
+          "Turn the shell",
+          "翻转贝壳"
+        ],
+        [
+          25.12,
+          "Lift three chambers",
+          "揭起三个壳腔"
+        ],
+        [
+          33.1,
+          "Drain a chamber",
+          "排出腔液"
+        ]
+      ],
+      "heard": [
+        "At 25 seconds, three pieces lift from the printed shell. Each has its own little paper rustle.",
+        "在第 25 秒，三个壳腔从图版上揭起，每一片都有各自的纸声。"
+      ],
+      "foley": [
+        "Thin paper lifting",
+        "薄纸揭起"
+      ],
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus.mp4",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus-score.m4a",
+      "effects": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus-foley.m4a",
+      "sha256": "f94674885c5676468871ae40208991679975ef2231972e52ca2f904488c3eed8",
+      "lines": [
+        "This is a chambered nautilus. How many rooms does it need?",
+        "Count the stripes if you like. They won't tell you.",
+        "Look at the same kind of shell, cut down the middle.",
+        "The animal lives here, in the wide opening at the front.",
+        "As it grows, it moves forward and builds a wall behind it.",
+        "Each curved wall marks an old address.",
+        "A thread of living tissue runs through the walls.",
+        "It draws liquid out of the old chambers. Gas takes its place.",
+        "That helps the animal hang almost weightless in the water.",
+        "One room to live in. A whole spiral to stay afloat."
+      ]
+    },
+    {
+      "id": "pin",
+      "title": "A Place for the Point",
+      "titleZh": "针尖的归处",
+      "duration": "01:04",
+      "poster": "art/cabinet-pin.webp",
+      "vtt": "cabinet-pin.vtt",
+      "score": "A Spring in One Wire",
+      "summary": [
+        "Follow one length of wire through Walter Hunt’s 1849 dress-pin, from its coil to the catch that shelters the point.",
+        "顺着亨特 1849 年专利图上的金属丝，从弹簧走到藏住针尖的扣槽。"
+      ],
+      "chapters": [
+        [
+          13.92,
+          "Lift the patent drawing",
+          "揭下专利图"
+        ],
+        [
+          34.75,
+          "Draw the cloth through",
+          "穿过布料"
+        ],
+        [
+          40.82,
+          "Close the catch",
+          "落入针扣"
+        ]
+      ],
+      "heard": [
+        "The fabric drags against the wire. At 41 seconds, a short metal click places the tip inside its catch.",
+        "布料擦过金属丝。第 41 秒的一声轻响，是针尖落进了扣槽。"
+      ],
+      "foley": [
+        "Cloth and the metal catch",
+        "布料与金属针扣"
+      ],
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin.mp4",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin-score.m4a",
+      "effects": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin-foley.m4a",
+      "sha256": "35f6d9af44f655c9951865dcf9e35b086a074dda27135999d8b233084552178c",
+      "lines": [
+        "Where does the sharp end of a safety pin go?",
+        "This patent drawing from 1849 shows the dress-pin from the side.",
+        "Look at the open pin in figure two.",
+        "Follow the wire from its sharp tip, around the loop, and back to the hook.",
+        "That loop does the work of a spring.",
+        "Free the point and the two arms spread apart.",
+        "Slip the point through the cloth. Squeeze the arms together.",
+        "Guide the tip behind the hook, then let go.",
+        "The spring pushes outward. The hook keeps the sharp end tucked away.",
+        "The last three figures show ornaments for the bar.",
+        "Under all that finery, one bent wire does the holding."
+      ]
+    },
+    {
+      "id": "horse",
+      "title": "Four Hooves in the Air",
+      "titleZh": "四蹄腾空",
+      "duration": "00:48.5",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/horse-poster.webp",
+      "vtt": "media/horse.vtt",
+      "score": "Daylight Under Every Hoof",
+      "summary": [
+        "Twelve cameras catch Sallie Gardner in mid-stride. One exposure settles the question of her hooves.",
+        "十二台相机拍下萨莉·加德纳的一个步幅。第三次曝光留下了马蹄离地的瞬间。"
+      ],
+      "chapters": [
+        [
+          0,
+          "Watch the hooves",
+          "盯住马蹄"
+        ],
+        [
+          6.45,
+          "Twelve cameras",
+          "十二台相机"
+        ],
+        [
+          23.1,
+          "The third exposure",
+          "第三次曝光"
+        ]
+      ],
+      "heard": [
+        "Listen for the gap in the music as the third exposure holds the horse above the track.",
+        "第三次曝光定住奔马时，听配乐在四蹄离地处留出的一拍。"
+      ],
+      "foley": [
+        "The photographic plates",
+        "摄影图版"
+      ],
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse-score.m4a",
+      "effects": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse-effects.m4a",
+      "lines": [
+        "Watch the hooves. Can you catch the moment all four leave the ground?",
+        "At Palo Alto in eighteen seventy-eight, twelve cameras lined the track.",
+        "As Sallie Gardner galloped past, she tripped the shutters one by one.",
+        "Each picture held a different piece of the stride.",
+        "Look at the third picture. There's daylight under every hoof.",
+        "Her legs are gathered beneath her belly.",
+        "Farther along, her legs stretch out. By then, a hoof is on the ground.",
+        "Run the pictures together, and the instant slips away again.",
+        "But now you know where to look."
+      ],
+      "sha256": "99bb1d3ef8cf764b1ca4417926ff9a8bfbff026a7a4e78dab509423b96d5d5f2"
+    },
+    {
+      "id": "flea",
+      "title": "The Flea and the Folding Rule",
+      "titleZh": "跳蚤与折尺",
+      "duration": "00:54",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/flea-poster.webp",
+      "vtt": "media/flea.vtt",
+      "score": "The Little Hinges",
+      "summary": [
+        "Robert Hooke gave his flea a foldout. Follow the long hind leg to see what it shares with a folding rule.",
+        "胡克用一张折页容下一只跳蚤。顺着后腿，看看它与折尺有何相似。"
+      ],
+      "chapters": [
+        [
+          0,
+          "A flea in a book",
+          "书里的一只跳蚤"
+        ],
+        [
+          11.65,
+          "Open the sheet",
+          "展开折页"
+        ],
+        [
+          30.08,
+          "The folding rule",
+          "纸上的折尺"
+        ]
+      ],
+      "heard": [
+        "The engraved hind leg holds still while the jointed paper rule unfolds beside it.",
+        "版画中的跳蚤后腿停住，身旁的纸折尺一节节展开。"
+      ],
+      "foley": [
+        "The paper foldout",
+        "纸张折页"
+      ],
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea.mp4",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea-score.m4a",
+      "effects": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea-effects.m4a",
+      "lines": [
+        "A flea in a book. How much space could it need?",
+        "In Micrographia, Robert Hooke gave his flea a foldout.",
+        "Open the sheet and the speck becomes a suit of armour.",
+        "But look below the armour. Follow the long back leg.",
+        "Hooke marked its parts with three letters.",
+        "G. H. I.",
+        "They reminded him of a folding ruler.",
+        "At each hinge, one length swings up beside the next.",
+        "A long leg, tucked into a little space.",
+        "The flea could do it. So could the page."
+      ],
+      "sha256": "0db3401c4d2167ce87720a2b6647bb2603c9c1b2d5f764142db7149a1c71b1c6"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">会动的版画 · 拨动奔马图版 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">版画珍奇柜 · 翻动鹦鹉螺图版 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh">接住一束光 · 滚动穿过手绘针孔 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">纸上海岸 · 滚动翻开立体书 ↗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh#sound">听两首 Gemini 配乐</a> ·
@@ -404,7 +404,7 @@ codex plugin add codex-film-studio@visiontrail
 <sub>34 / <code>vintage-collage</code></sub>
 <h3>复古版画拼贴</h3>
 <sub>Vintage Engraving Collage</sub>
-<p>用滚轮拨动迈布里奇的奔马连拍，再展开胡克的跳蚤折页。看两部用档案图版、撕边色纸和原创配乐做成的短片。</p>
+<p>用滚轮从书页上揭起一枚鹦鹉螺，翻看壳腔，再让别针穿布入扣。珍奇柜里收藏着四部由撕边色纸、老版画和室内乐做成的短片。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>

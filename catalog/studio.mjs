@@ -215,8 +215,8 @@ async function startDesk() {
     if (cut.anchor) url.hash = cut.anchor;
     return {
       name: localized(entry, 'name'),
-      film: frame ? localized(frame, 'title') ?? '' : '',
-      poster: assetURL(frame?.image ?? localized(entry, 'preview') ?? entry.poster),
+      film: localized(cut, 'title') ?? (frame && localized(frame, 'title')) ?? '',
+      poster: assetURL(cut.poster ?? frame?.image ?? localized(entry, 'preview') ?? entry.poster),
       href: url.href,
     };
   }, t, otherStyles);
