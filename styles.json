@@ -2986,6 +2986,75 @@
       "preview_zh": "docs/readme/frames/watercolor.jpg",
       "preview_kind": "frame",
       "preview_showcase": "watercolor-field-journal"
+    },
+    {
+      "id": "illuminated-folktale",
+      "name": "Illuminated Folktale",
+      "name_zh": "彩饰手抄本动画",
+      "description": "A girl frees a heron from an old bell rope. When fog closes over the harbour, she reaches for the rope again. Follow her through a coast painted like an illuminated manuscript.",
+      "description_zh": "女孩替一只白鹭解开脚上的旧钟绳。浓雾吞没海港时，她又握住了那根绳。沿着彩饰手抄本般的海岸，听钟声怎样穿过雾。",
+      "status": "starter-ready",
+      "status_note": "The starter includes a directing guide and a blank shot sheet for paint, performance, camera and sound. The published film has a separate editable production archive.",
+      "status_note_zh": "起步包提供绘景、人物动作、运镜与声音的制作方法和空白分镜表。展映影片另附可编辑工程。",
+      "guide": "styles/illuminated-folktale/STYLE.md",
+      "readme": "styles/illuminated-folktale/README.md",
+      "prompt": "styles/illuminated-folktale/prompt.txt",
+      "template": "styles/illuminated-folktale/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": false,
+        "published_demo": false,
+        "published_film": true,
+        "original_source": "public-source-bundle",
+        "sample_rebuild": "full",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "the-bell-under-the-tide",
+          "title": "The Bell Under the Tide",
+          "title_zh": "潮下之钟",
+          "page": "styles/illuminated-folktale/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/illuminated-folktale/showcase/art/streams.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/illuminated-folktale/showcase/index.html",
+        "assets": [
+          "styles/illuminated-folktale/showcase/showcase.css",
+          "styles/illuminated-folktale/showcase/showcase.mjs",
+          "styles/illuminated-folktale/showcase/art/belfry.webp",
+          "styles/illuminated-folktale/showcase/art/english.vtt",
+          "styles/illuminated-folktale/showcase/art/eye-0.webp",
+          "styles/illuminated-folktale/showcase/art/eye-1.webp",
+          "styles/illuminated-folktale/showcase/art/eye-2.webp",
+          "styles/illuminated-folktale/showcase/art/eye-3.webp",
+          "styles/illuminated-folktale/showcase/art/folio-serif.woff2",
+          "styles/illuminated-folktale/showcase/art/font-license.txt",
+          "styles/illuminated-folktale/showcase/art/gold.webp",
+          "styles/illuminated-folktale/showcase/art/harbour.webp",
+          "styles/illuminated-folktale/showcase/art/heron-flight.webp",
+          "styles/illuminated-folktale/showcase/art/heron.webp",
+          "styles/illuminated-folktale/showcase/art/impact.webp",
+          "styles/illuminated-folktale/showcase/art/poster.webp",
+          "styles/illuminated-folktale/showcase/art/reeds.webp",
+          "styles/illuminated-folktale/showcase/art/rope.webp",
+          "styles/illuminated-folktale/showcase/art/streams.json",
+          "styles/illuminated-folktale/showcase/art/tide-chart.webp"
+        ],
+        "card_action": "Follow the tide",
+        "card_action_zh": "沿潮声入画",
+        "readme_action": "Enter the painted coast",
+        "readme_action_zh": "走进画中海岸"
+      },
+      "preview": "docs/readme/frames/illuminated-folktale.jpg",
+      "preview_zh": "docs/readme/frames/illuminated-folktale.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "the-bell-under-the-tide"
     }
   ],
   "capability_schema_version": 2

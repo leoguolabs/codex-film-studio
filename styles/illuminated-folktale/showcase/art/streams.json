@@ -1,0 +1,43 @@
+{
+  "release": "illuminated-folktale-tide-v1",
+  "title": "The Bell Under the Tide",
+  "language": "en",
+  "captions": "english.vtt",
+  "assets": [
+    {
+      "role": "screening",
+      "name": "tide-screening.mp4",
+      "bytes": 10133422,
+      "sha256": "c36242b30c45c3e00ef791e387b0fbd5fbe686732bebf695278eb07c59999eff",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-screening.mp4"
+    },
+    {
+      "role": "music",
+      "name": "tide-score.m4a",
+      "bytes": 1213432,
+      "sha256": "c969d740ceffb578ab4457c0a4ab3055b115abbc607572b230647aed4d3bedfb",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-score.m4a"
+    },
+    {
+      "role": "foley",
+      "name": "tide-foley.m4a",
+      "bytes": 873160,
+      "sha256": "0f6685d9081e92317b71d6477b272ba0f6d774132e676efeda74ac1ff7360001",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-foley.m4a"
+    },
+    {
+      "role": "master",
+      "name": "the-bell-under-the-tide.mp4",
+      "bytes": 90422903,
+      "sha256": "5d502e22f37b342cc6c6286a604d344a2d6819042d833522da2260e7426f599a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/the-bell-under-the-tide.mp4"
+    },
+    {
+      "role": "editable",
+      "name": "the-bell-under-the-tide-editable.zip",
+      "bytes": 128277706,
+      "sha256": "1394990a51906e125c1a1ebd4b7d1d07ad9b036f78196fab3c89c5ea26ba0a94",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/the-bell-under-the-tide-editable.zip"
+    }
+  ]
+}

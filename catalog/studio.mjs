@@ -42,6 +42,7 @@ const categories = {
   'colored-pencil':['drawn','material','animation'],
   'molecular-stage':['animation'],
   'one-bit-inquiry':['animation','drawn'],
+  'illuminated-folktale':['drawn','material','animation'],
   'score-track':['drawn','animation'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],
