@@ -743,6 +743,23 @@
       "image": "docs/readme/frames/molecular-stage.jpg",
       "image_sha256": "27a5349f347fdd253ee5747580cccbb7c05fb7dea8067648941cbda0869fd149",
       "treatment": "Complete film frame, resized to 768 × 432."
+    },
+    {
+      "style": "telestrator",
+      "source_video": "Before the Bounce / final master",
+      "source_sha256": "e52ccf8f3bb0477e2a6ad71e580a7c9713c6035946afad3fdce4bd7cb9131442",
+      "title": "Before the Bounce",
+      "title_zh": "落地之前",
+      "seconds": 24.633333333333333,
+      "frame": 739,
+      "fps": "30",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/telestrator.jpg",
+      "image_sha256": "499b83e55126a6cc1f9fbe16291d122a06dcd653dbb0e94f1330c171d68581fc",
+      "treatment": "Full encoded picture at frame 739, sampled without cropping."
     }
   ]
 }

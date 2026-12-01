@@ -596,5 +596,17 @@
       "method": "对齐结构，使每条链在镜头转动时保留同样的颜色，再剖开近侧的腔壁，露出里面的蛋白质。",
       "check": "从外部到剖面追踪同一个部件，标明哪些坐标来自实验、哪些路径为插值示意。"
     }
+  },
+  "telestrator": {
+    "en": {
+      "use": "Break down a real sporting decision where the action, player and result are visible in the wide shot.",
+      "method": "Mark the source frame at contact, track the players, then carry the decision from a spotlight freeze into the overhead diagram.",
+      "check": "Verify the score change, the points under the players and the pitch projection against the native footage."
+    },
+    "zh": {
+      "use": "适合用真实比赛镜头解释球员的一次选择和它的结果。",
+      "method": "找出接触帧，跟踪球员脚下的位置，把定格画面的关键点投到俯视战术板。",
+      "check": "回到原始机位，核对比分变化、脚下标记和场线投影。"
+    }
   }
 }

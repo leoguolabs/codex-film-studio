@@ -231,6 +231,17 @@ class ReproductionTests(unittest.TestCase):
                     package=json.loads((p/'package.json').read_text())
                     lock=json.loads((p/'package-lock.json').read_text())
                     self.assertEqual(package['dependencies'],lock['packages']['']['dependencies'])
+                    if entry['id'] == 'telestrator':
+                        for part in (entry['renderer_entry'], entry['render_script'],
+                                     'engine/package.mjs', 'fonts/BarlowCondensed-ExtraBoldItalic.ttf'):
+                            self.assertTrue((p / part).is_file(), part)
+                        self.assertEqual(package['scripts']['render'], 'node scripts/render.mjs')
+                        subprocess.run(
+                            ['node', '--input-type=module', '-e',
+                             "import {frames,draw} from './scene.mjs'; "
+                             "if (frames !== 0 || typeof draw !== 'function') process.exit(1)"],
+                            cwd=p, check=True)
+                        continue
                     if entry['id'] == 'impasto':
                         self.assertTrue((p/'tools/runtime/build.py').is_file())
                         self.assertIn('export const duration = 0;', (p/'src/film.js').read_text())

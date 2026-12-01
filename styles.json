@@ -2630,6 +2630,76 @@
         "readme_action": "Open the molecular stage",
         "readme_action_zh": "滚动进入分子剧场"
       }
+    },
+    {
+      "id": "telestrator",
+      "name": "Sports Telestrator",
+      "name_zh": "体育战术板",
+      "description": "Scroll through Djokovic’s forehand and Valencia’s penalty with court-camera footage, tracked ball paths and a replay clock.",
+      "description_zh": "逐帧回看德约科维奇的正手和瓦伦西亚的点球，用场边录像、球路和回放时钟看清动作。",
+      "status": "renderer-ready",
+      "status_note": "Blank Canvas kit with tracked marker, spotlight, broadcast package and frame renderer.",
+      "status_note_zh": "提供追踪画笔、聚光定格、转播包装和逐帧渲染工具。",
+      "guide": "styles/telestrator/STYLE.md",
+      "readme": "styles/telestrator/README.md",
+      "prompt": "styles/telestrator/prompt.txt",
+      "template": "styles/telestrator/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "renderer_entry": "engine/ink.mjs",
+      "render_script": "scripts/render.mjs",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "audio_mix": false,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes",
+        "bundled_fonts": true
+      },
+      "showcases": [
+        {
+          "id": "telestrator-double-bill",
+          "title": "Before the Bounce / Wrong Foot",
+          "title_zh": "落地之前 / 扑向另一侧",
+          "page": "styles/telestrator/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/telestrator/showcase/media/films.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/telestrator/showcase/index.html",
+        "assets": [
+          "styles/telestrator/showcase/descent.webp",
+          "styles/telestrator/showcase/forehand.webp",
+          "styles/telestrator/showcase/penalty-film.webp",
+          "styles/telestrator/showcase/return.webp",
+          "styles/telestrator/showcase/showcase.css",
+          "styles/telestrator/showcase/showcase.mjs",
+          "styles/telestrator/showcase/stroke.json",
+          "styles/telestrator/showcase/tennis-film.webp",
+          "styles/telestrator/starter/fonts/Barlow-Medium.ttf",
+          "styles/telestrator/starter/fonts/BarlowCondensed-ExtraBoldItalic.ttf",
+          "styles/telestrator/starter/fonts/IBMPlexMono-Regular.ttf",
+          "styles/telestrator/starter/fonts/OFL-barlow.txt",
+          "styles/telestrator/starter/fonts/OFL-barlowcondensed.txt",
+          "styles/telestrator/starter/fonts/OFL-ibmplexmono.txt"
+        ],
+        "card_action": "Scrub the forehand",
+        "card_action_zh": "逐帧拆解正手",
+        "readme_action": "Replay the forehand",
+        "readme_action_zh": "滚动拆解正手"
+      },
+      "public_assets": "styles/telestrator/demo-assets.json",
+      "preview": "docs/readme/frames/telestrator.jpg",
+      "preview_zh": "docs/readme/frames/telestrator.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "telestrator-double-bill"
     }
   ],
   "capability_schema_version": 2
