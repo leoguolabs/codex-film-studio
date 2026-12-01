@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">北岸速写簿 · 跟着缆绳游北岸 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh">乐谱轨道 · 给钟上弦 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">黑岭消失的一分钟 · 登上山顶天文台 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">版画珍奇柜 · 翻动鹦鹉螺图版 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh">飞入土星环 · 从行星飞到水分子 ↗</a> ·
@@ -61,7 +62,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**45 种风格** · 43 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**46 种风格** · 43 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -518,6 +519,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Urban Sketch · Pen and Wash</sub>
 <p>一圈缆绳掠过码头钟楼，一篮热面包升到二楼窗台。在两页钢笔淡彩里，跟着街上的人看一件小事发生。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">跟着缆绳游北岸</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/score-track.jpg" alt="乐谱轨道 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>46 / <code>score-track</code></sub>
+<h3>乐谱轨道</h3>
+<sub>Score Track</sub>
+<p>镇上的钟就要敲响正午。滚动乐谱，让钟表匠踏着莫扎特的旋律滑下山坡，再逐帧拨动刃尖与音符相遇的瞬间。</p>
+<p><b>创作起步包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh">沿乐谱滑行</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

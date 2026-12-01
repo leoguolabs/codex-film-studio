@@ -794,6 +794,23 @@
       "image": "docs/readme/frames/urban-sketch.jpg",
       "image_sha256": "f63cd2c9f0c546574d2c6b14d3a17485f41cc10d639f763c6bd14493a1fb62f1",
       "treatment": "Complete harbour frame, resized to 768 × 432."
+    },
+    {
+      "style": "score-track",
+      "source_video": "The Clockmaker’s Run / English steep-track master",
+      "source_sha256": "397cf696ada3694bb3f18645512b98859aa766c2aed1595dfbf58891b7737973",
+      "title": "The Clockmaker’s Run",
+      "title_zh": "钟表匠的疾驰",
+      "seconds": 58.792067,
+      "frame": 3524,
+      "fps": "60000/1001",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/score-track.jpg",
+      "image_sha256": "e1c858bef758ede1e1eedcbf110d25395aa7154429aac72d1d90f75655323bec",
+      "treatment": "Full decoded frame at the final climb, resized to 768 × 432."
     }
   ]
 }

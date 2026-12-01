@@ -61,6 +61,6 @@
     "heading_zh": "笑点靠角色的动作和停顿，选哪种风格？",
     "advice": "A clay puppet holding still after touching a prop gives a small joke time to land. For dialogue between two characters, a cartoon reaction shot can show the change of mind. Use microgames when the audience should recognize a command, see one attempt and immediately understand the result.",
     "advice_zh": "黏土偶碰到道具后停半拍，观众就有时间看懂一个小笑点。两个人物对话时，卡通的反应镜头更容易让人看清表情变化。要让观众读懂指令、看一次尝试就明白输赢，可以把故事拆成一连串微游戏。",
-    "styles": ["workbench-clay", "scifi-sitcom", "midcentury-cartoon", "microgame", "art-deco"]
+    "styles": ["workbench-clay", "score-track", "scifi-sitcom", "midcentury-cartoon", "microgame", "art-deco"]
   }
 ]

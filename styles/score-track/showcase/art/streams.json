@@ -1,0 +1,29 @@
+{
+  "release": "score-track-clockmakers-run-v1",
+  "title": "The Clockmaker’s Run",
+  "language": "en",
+  "captions": "english.vtt",
+  "assets": [
+    {
+      "role": "screening",
+      "name": "the-clockmakers-run-steep-cut.mp4",
+      "bytes": 10196798,
+      "sha256": "397cf696ada3694bb3f18645512b98859aa766c2aed1595dfbf58891b7737973",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/the-clockmakers-run-steep-cut.mp4"
+    },
+    {
+      "role": "review",
+      "name": "the-clockmakers-run-steep-review.mp4",
+      "bytes": 14176904,
+      "sha256": "cfec528de49d6ae0d6a8be15d459c915d00aaa48adc692af2722f1b6a0fc5f62",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/the-clockmakers-run-steep-review.mp4"
+    },
+    {
+      "role": "music",
+      "name": "rondo-orchestra.m4a",
+      "bytes": 1283474,
+      "sha256": "ea696eb312ec87d13b7c5cd7c8ddc796abfdb61e95b7b1bc6ad0bbf008c4403b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/rondo-orchestra.m4a"
+    }
+  ]
+}
