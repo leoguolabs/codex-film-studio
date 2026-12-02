@@ -29,3 +29,5 @@ After sealing an independent first encode, install requirements-review.txt. From
     python scripts/compare_manuals.py review/map.json
 
 Author map.json beside the scan folders. Set scan to the production folder name and out to the comparison folder name. Set segments to an array of [action name, reference start frame, reference end frame, production start frame, production end frame]. Use exclusive end frames and cover both films exactly once. Match the function of the picture, allowing actions to occur in a different order. Inspect the numbered pairs and their role boundaries. Each direction has its own CSV. The sheets place the reference above the new frame and show every new frame. Ink, paper, signal colour and motion measurements help locate differences for inspection.
+
+For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](SOUND.md).

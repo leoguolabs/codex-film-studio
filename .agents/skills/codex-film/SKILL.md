@@ -14,7 +14,7 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
-For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison.
+For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison. For mechanical sound, follow the kit’s SOUND.md. Spot the attack and decay from the model clock, distinguish moving and stationary phases, and check the contact in the encoded mix.
 
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films. For a Gemini soundtrack revision, follow the starter’s SOUND.md and retain the generated recording, timed Foley and separate auditions.
 
@@ -163,6 +163,8 @@ For Stained Glass, build the four illustrated lancets with the blank glass and l
 
 For Pop Art (pop-art, 波普丝网印刷), use the page-anchored four-ink printer and the English caption slip. For a fresh skill-only production, give the independent author the pop-art-print-film skill and its blank kit. Retain the first encode before matching its poster, dot, plate and wall shots to the comparison film. For final audio, retain the Gemini performance, edit its phrases to picture and use frame-marked recordings of each material. Deliver isolated music and Foley as well as the mix.
 
+For `foldout-manual`, follow the copied SOUND.md and place recorded material contacts on picture frames. Carry one contact across inset changes and time repeated friction to the visible rotation.
+
 For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a physical change. Follow starter/SOUND.md for Gemini music and frame-spotted recorded Foley. The standalone `pictogram-motion-film` skill supports reference-blind production.
 
 For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the Gemini performance and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
@@ -172,3 +174,7 @@ For `watercolor`, use the transparent bristle, field-journal and diagram kit. Pa
 For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores. For a new score or sound revision, follow starter/SOUND.md. Generate a distinct Gemini instrumental and frame-spot credited material recordings; deliver the updated mix and solo auditions.
 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.
+
+For Moving Manga Panels, use the screened page stage and the stand-alone manga-panels-film kit. Follow the starter’s FOLEY.md to spot and verify physical contacts against the finished animation.
+
+For Lamplit Plotter (`pen-plotter`), use the [plotting-bench Foley guide](../../../styles/pen-plotter/starter/SOUND.md) to place recorded carriage, nib and rack sounds on the machine clock.

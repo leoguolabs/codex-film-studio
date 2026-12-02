@@ -880,5 +880,45 @@
         }
       ]
     }
+  },
+  "manga-panels": {
+    "en": {
+      "use": "Tell a small mechanical or human story through the turning pages of a black-and-white manga.",
+      "method": "Draw the changing action in screened ink, carry one vermilion prop through the gutters and spot its recorded sound at contact.",
+      "check": "Step from the last open frame to the first closed frame, then listen for each strike in the mono mix.",
+      "best_for": [
+        "A small, decisive gesture",
+        "A story carried by a familiar sound"
+      ],
+      "faq": [
+        {
+          "q": "How do the panels convey movement?",
+          "a": "Successive cells show different phases of the same action. The grid then opens back into a spread."
+        },
+        {
+          "q": "Can I hear the physical effects separately?",
+          "a": "The screening page has a solo effects player for each film."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用翻动的黑白漫画书讲述一个动作，或讲一个靠声音相认的故事。",
+      "method": "用网点绘制动作的各个阶段，让朱红道具穿过分格，按接触时刻放置实物录音。",
+      "check": "逐帧找出工具刚好闭合的时刻，再用单声道试听每一次接触。",
+      "best_for": [
+        "一个决定结果的小动作",
+        "靠熟悉的声音推动的故事"
+      ],
+      "faq": [
+        {
+          "q": "怎样让分格看起来在动？",
+          "a": "在连续格子中画出同一动作的不同相位，再把整页收成一幅跨页画。"
+        },
+        {
+          "q": "能单独听动作音效吗？",
+          "a": "两部短片都可以在放映页切换到单独的音效轨。"
+        }
+      ]
+    }
   }
 }

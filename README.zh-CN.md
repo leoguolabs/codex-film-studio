@@ -16,7 +16,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh">金箔彩绘 · 沿金箔移光 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh">潮下之钟 · 走进彩绘海岸 ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">北岸速写簿 · 跟着缆绳游北岸 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">北岸速写簿 · 从码头翻到蓝门前 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh">乐谱轨道 · 给钟上弦 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh">黑岭消失的一分钟 · 登上山顶天文台 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh">版画珍奇柜 · 翻动鹦鹉螺图版 ↗</a> ·
@@ -35,6 +35,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh">剖面工厂剧场 · 拧动八音盒 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh">松籽乘风 · 彩铅放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh">最后一件 · 滚动展开装配折页 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#sound">试听折页双片的配乐与拟音 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh">纸上有数 · 马克笔放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh">一跃，一旋 · 平板速写放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=zh">城市交响曲 · 滚动三城影像 ↗</a> ·
@@ -69,7 +70,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**61 种风格** · 57 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**62 种风格** · 58 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -524,8 +525,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>45 / <code>urban-sketch</code></sub>
 <h3>城市速写 · 钢笔淡彩</h3>
 <sub>Urban Sketch · Pen and Wash</sub>
-<p>一圈缆绳掠过码头钟楼，一篮热面包升到二楼窗台。在两页钢笔淡彩里，跟着街上的人看一件小事发生。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">跟着缆绳游北岸</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>滚动鼠标，跟着缆绳掠过钟楼。翻到第二页，让一篮热面包升到蓝色百叶窗前，再动手给街角的钢笔线稿铺一层水彩。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh">从码头翻到蓝门前</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
@@ -584,8 +585,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>51 / <code>spy-titles</code></sub>
 <h3>剪纸谍影片头</h3>
 <sub>Cut-Paper Spy Titles</sub>
-<p>舞台监督追着一枚金音符，缺角音叉穿过暗下来的乐池。滚动翻动纸景，再看两部英文谍影片头。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入剪纸剧场，追回第一拍</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>舞台监督追着丢失的节拍穿过署名。滚动鼠标，跟随缺角音叉穿过乐池、嵌进片名；点纸条就能看正片里的这一幕。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入滚轮剪纸剧场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
@@ -654,7 +655,7 @@ codex plugin add codex-film-studio@visiontrail
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>灯下绘图仪</h3>
 <sub>Lamplit Plotter</sub>
-<p>《循着红线》在台灯下放映两张图纸。在《两道水波之间》寻找静水，再看《第七圈》的齿轮花首尾相接。</p>
+<p>在《两道水波之间》和《第七圈》里，跟着红笔看水波相消、齿轮花合拢。进入试听区，还能分别听到两部片的配乐和笔尖擦过纸面的声音。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh">循着红线，进入绘图台</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
@@ -686,6 +687,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Foldout Manual</sub>
 <p>用滚轮装起街角书柜，再看两部英文短片，寻找最后由人亲手送到的那一件。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh">展开折页，滚动装配</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel"><img src="docs/readme/frames/manga-panels.jpg" alt="黑白漫画分格 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>黑白漫画分格</h3>
+<sub>Moving Manga Panels</sub>
+<p>以黑白网点、朱红道具和踩拍展开的分格演出一个动作。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">观看短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

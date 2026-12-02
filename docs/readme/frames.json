@@ -1001,8 +1001,8 @@
     },
     {
       "style": "pen-plotter",
-      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Seventh-Lap.mp4",
-      "source_sha256": "b1c580983a32a244b352d29c036a62ea3a5ad2d89d3fe944735abd96807fced4",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4",
+      "source_sha256": "3635dd5f3c77bd15bb1d0517ac68f5712f578426bd9fd576e7a1406f1b27f346",
       "title": "The Seventh Lap",
       "title_zh": "第七圈",
       "seconds": 25.0,
@@ -1052,8 +1052,8 @@
     },
     {
       "style": "foldout-manual",
-      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book.mp4",
-      "source_sha256": "9b19bfc575246a5542e80e9651f7b17885a6d1646e087cf5af54894641bb119c",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4",
+      "source_sha256": "333e847befe9a4d3038740932a76096cda3d2896dfabc9641ab276bd7618ffb4",
       "title": "The First Book",
       "title_zh": "第一本书",
       "seconds": 22.933333333333334,
@@ -1066,6 +1066,23 @@
       "image": "docs/readme/frames/foldout-manual.jpg",
       "image_sha256": "d2243b2a3bb8f92b2db1318a6d0c2dfc6bbde51df56bc116a957ed754b6f9b53",
       "treatment": "Full decoded master frame showing the hand turning the shelf fastener and its circular detail. Resized for the gallery."
+    },
+    {
+      "style": "manga-panels",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4",
+      "source_sha256": "532ab733fd8c65c4a8a8a9a4545355e6353a7b72d66fb0f5396e75bb98b0b971",
+      "title": "The Last Good Frame",
+      "title_zh": "最后一格好胶片",
+      "seconds": 34.46666666666667,
+      "frame": 1034,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/manga-panels.jpg",
+      "image_sha256": "38b30564605da4dc072ead073c42e4842e76b7b7c7b409b2e87d1c91a6c7823c",
+      "treatment": "Complete frame of the projectionist, resized for the gallery."
     }
   ]
 }

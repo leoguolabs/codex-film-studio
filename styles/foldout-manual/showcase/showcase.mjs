@@ -83,7 +83,8 @@ function selectFilm(id,initial=false){
 function sound(){
   const f=findFilm(soundFilm);if(!f)return;
   byId('sound-film').value=soundFilm;buttons('[data-track]','track',stem);
-  audio.setAttribute('aria-label',title(f)+' · '+(stem==='score'?tr('Original score','原创配乐'):tr('Foley','动作拟音')));
+  byId('track-title').textContent=stem==='score'?f.scoreTitle:tr('Recorded material sounds','材料接触录音');
+  audio.setAttribute('aria-label',title(f)+' · '+(stem==='score'?tr('Gemini score','Gemini 配乐'):tr('Foley','动作拟音')));
   if(audio.getAttribute('src')!==f[stem]){audio.pause();audio.src=f[stem];audio.load();}
 }
 function language() {
@@ -102,10 +103,12 @@ byId('sound-film').addEventListener('change',event=>{soundFilm=event.target.valu
 video.addEventListener('play',()=>audio.pause());audio.addEventListener('play',()=>video.pause());
 language();
 try{
-  const response=await fetch(new URL('media/films.json',import.meta.url));
+  const programme=new URL('media/films.json',import.meta.url);
+  programme.search=new URL(import.meta.url).search;
+  const response=await fetch(programme);
   if(!response.ok)throw Error(response.status);
   films=(await response.json()).films;selectFilm(selection,true);sound();
 }catch{
   byId('direct').textContent=tr('Open the film on GitHub ↗','在 GitHub 打开影片 ↗');
-  byId('direct').href='https://github.com/leoguolabs/codex-film-studio/releases/tag/foldout-manual-screening-v1';
+  byId('direct').href='https://github.com/leoguolabs/codex-film-studio/releases/tag/foldout-sound-edition-v2';
 }

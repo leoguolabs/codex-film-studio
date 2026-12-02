@@ -1,4 +1,6 @@
-import {mountTheatre} from './theatre.mjs';
+const theatreURL = new URL('./theatre.mjs', import.meta.url);
+theatreURL.search = new URL(import.meta.url).search;
+const {mountTheatre} = await import(theatreURL);
 const release='https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/';
 const films=[
  {title:'The Lost Downbeat',file:'lost-downbeat.mp4',track:'downbeat',poster:'credit.webp',
@@ -36,6 +38,16 @@ function programme(reload){
  }
 }
 picks.forEach((b,i)=>b.onclick=()=>{if(choice!==i){choice=i;programme(true)}});
+// Index the existing stills to keep the scene link and the programme on the same frame.
+const theatreCuts = [null, [0,1], [1,1], [1,2]];
+$('#scene-cut').onclick=()=>{
+ const cut=theatreCuts[Number($('#theatre').dataset.act)];
+ if(!cut)return;
+ const [film,still]=cut;
+ if(choice!==film){choice=film;programme(true)}
+ player.focus({preventScroll:true});
+ seekCut(films[film].cuts[still][1]);
+};
 const media=[player,...document.querySelectorAll('audio')];
 for(const item of media){item.addEventListener('play',()=>{media.filter(m=>m!==item).forEach(m=>m.pause());$('.record').classList.toggle('playing',item!==player)});
  for(const event of ['pause','ended'])item.addEventListener(event,()=>$('.record').classList.toggle('playing',media.slice(1).some(m=>!m.paused)))}

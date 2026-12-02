@@ -12,7 +12,7 @@ One main reading per shot. Use the projected dot endpoint, a thin elbow leader a
 
 ## Sound and inspection
 
-Record measured English takes with room for the mechanism to answer. Pluck or strike a small acoustic ensemble in a meter related to the input. Let it drop away before the defining contact. Spot several short metal transients to that contact, then let the chord resolve. Preserve stems and takes. Compare exterior scale, contact close-up, separated stack, moving leaders and returning section in the actual encode. For a skill-only trial, have a fresh author choose a different machine using the kit alone. Save the first encode and hash before sharing any film or reference frames with that author.
+Record measured English takes with room for the mechanism to answer. Pluck or strike a small acoustic ensemble in a meter related to the input. Let it drop away before the defining contact. Time the attack to the actual contact and retain its material decay. Follow the mechanical sound guide (`SOUND.md` in the working project) for source takes, dwell, isolated listening and encoded sync. Preserve stems and takes. Compare exterior scale, contact close-up, separated stack, moving leaders and returning section in the actual encode. For a skill-only trial, have a fresh author choose a different machine using the kit alone. Save the first encode and hash before sharing any film or reference frames with that author.
 
 On the slow contact, let colour recede from the broad driver as the small active member takes its accent. Check the insert at viewing size. A coloured dot on a mostly coloured screen can hide the working contact. On return, move the assembly far enough from the title block for the footprint and rules to read separately.
 
