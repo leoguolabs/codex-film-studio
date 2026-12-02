@@ -30,6 +30,8 @@ Separate the data anchor from its label token. When tokens collide, displace onl
 
 Use a distinct, readable convention for projected or interpolated segments. Label an event as context unless there is evidence for a causal claim. Total size, rate of growth and per-person measures are different stories.
 
+The runtime draws short outlined headline cues at the top of the frame. Time these to the change in the chart. Keep full transcripts in the editable project and reserve the bottom of the card for the live legend. If your scene supplies the card border and shadow, pass `drawCard: false` to the chart. For two tokens on the same time cursor, `pairedTokenOffsets(y1, y2, spacing)` gives continuous horizontal offsets through a crossing. Apply them to the token drawings only and connect each token to its original point.
+
 ## Sound
 
 An original light rhythmic score can combine short mallet notes, a syncopated bass, restrained percussion and a soft harmonic bed. Annual or categorical arrivals can make quiet ticks. Cards have a soft swish; impacts have a short transient and elastic answer; camera moves have a restrained sweep. Silence immediately before a major change can make its sound more effective than additional loudness.
