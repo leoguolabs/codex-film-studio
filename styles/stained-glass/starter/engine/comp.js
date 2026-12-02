@@ -7,7 +7,8 @@ const VS = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0,1); }`;
 const MAIN = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D G, S, Rt, Pm;
+uniform sampler2D G, S, Rt, Pm, receiver;
+uniform vec2 slope;
 uniform vec2 res; uniform vec3 cam;
 uniform float sunU, bandW, bandSoft, skew, sunI, skyI, roseI, lb, haze, amb, raysK, floorMode, floorY, camD, eyeH, patchK, texK, time;
 uniform vec3 sunCol, skyCol, roseCol, ambCol;
@@ -106,7 +107,31 @@ void main(){
     vec3 hz = vec3(.52,.55,.58) * haze * (.55 + .9*fbm(w*.018)) * (amb*ambCol + .25*skyI*skyCol);
     c = mix(c, gl + hz, g.a);
   }
-  if (s.a > 0.0) { vec3 A = s.rgb / max(s.a, 1e-3); c = mix(c, A * roomLight(w), s.a); }
+  if (s.a > 0.0) {
+    vec3 material = s.rgb / max(s.a, 1e-3);
+    vec3 light = roomLight(w);
+    vec4 face = texture(receiver, uv);
+    if (face.a > .5) {
+      light = amb * ambCol + .13 * roomLight(w);
+      if (face.r < .5 && sunI > 0.0 && floorMode > .5) {
+        float height = (dot(round(face.gb * 255.0), vec2(256., 1.)) - 32768.) / 8.;
+        vec2 world;
+        if (floorMode > 1.5) {
+          world = topCam.xy - (px - res*.5) / topCam.z;
+        } else {
+          float focal = cam.z * camD;
+          float horizon = res.y*.5 + cam.z*(floorY - cam.y - eyeH);
+          float depth = focal*(eyeH - height)/(px.y - horizon);
+          world = vec2(cam.x + (px.x - res.x*.5)*depth/focal, camD-depth);
+        }
+        vec2 sampleAt = (world + height*slope - pmRect.xy)/pmRect.zw;
+        if (all(greaterThanEqual(sampleAt, vec2(0))) && all(lessThanEqual(sampleAt, vec2(1)))) {
+          light += texture(Pm, vec2(sampleAt.x, 1.-sampleAt.y)).rgb * sunI * sunCol * patchK;
+        }
+      }
+    }
+    c = mix(c, material * light, s.a);
+  }
   c += texture(Rt, uv).rgb * raysK;
   o = vec4(c, 1.0);
 }`;
@@ -154,7 +179,10 @@ export function makeComp(cv) {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const tex = (w, h, fl) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (w) { if (fl) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); } return t; };
   const fbo = (w, h, fl) => { const t = tex(w, h, fl), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; };
-  const T = { G: tex(), S: tex(), R: tex(), P: tex(), O: tex() };
+  const T = { G: tex(), S: tex(), R: tex(), P: tex(), O: tex(), Q: tex(1, 1, false) };
+  gl.bindTexture(gl.TEXTURE_2D, T.Q);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   const A = fbo(W, H, true), Tn = fbo(W, H), D = [fbo(W / 2, H / 2), fbo(W / 4, H / 4), fbo(W / 8, H / 8)], Dt = [fbo(W / 2, H / 2), fbo(W / 4, H / 4), fbo(W / 8, H / 8)];
   const up = (t, c, premul) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premul); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); };
   const locs = new Map(); const U = (p, n) => { const k = p.__id + n; let l = locs.get(k); if (l === undefined) { l = gl.getUniformLocation(p, n); locs.set(k, l); } return l; };
@@ -164,8 +192,10 @@ export function makeComp(cv) {
   function render(L, o) {
     // L = {G,S,R,P,O} canvases ; o = parameters
     up(T.G, L.G, true); up(T.S, L.S, true); up(T.R, L.R, false); if (L.P) up(T.P, L.P, false); up(T.O, L.O, true);
+    if (L.Q) up(T.Q, L.Q, false);
     let p = P.main; gl.useProgram(p);
-    bindT(p, 'G', T.G, 0); bindT(p, 'S', T.S, 1); bindT(p, 'Rt', T.R, 2); bindT(p, 'Pm', T.P, 3);
+    bindT(p, 'G', T.G, 0); bindT(p, 'S', T.S, 1); bindT(p, 'Rt', T.R, 2); bindT(p, 'Pm', T.P, 3); bindT(p, 'receiver', T.Q, 4);
+    gl.uniform2f(U(p, 'slope'), ...(o.slope || [0, 0]));
     const f1 = (n, v) => gl.uniform1f(U(p, n), v), f3 = (n, v) => gl.uniform3f(U(p, n), v[0], v[1], v[2]);
     gl.uniform2f(U(p, 'res'), 1920, 1080); f3('cam', o.cam);
     f1('sunU', o.sunU ?? -9999); f1('bandW', o.bandW ?? 270); f1('bandSoft', o.bandSoft ?? 30); f1('skew', o.skew ?? .3); f1('sunI', o.sunI ?? 0);
