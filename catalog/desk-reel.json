@@ -1,6 +1,6 @@
 {
-  "video": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-720p-aa03ad8b6367.mp4",
-  "mobileVideo": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-540p-80274a70d4a6.mp4",
+  "video": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-720p-f4992db17795.mp4",
+  "mobileVideo": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-540p-9510cf7dd642.mp4",
   "secondsPerCut": 4,
   "fps": 24,
   "cuts": [
@@ -199,6 +199,198 @@
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel.mp4",
       "in": 21,
       "anchor": "wheel"
+    },
+    {
+      "id": "stained-glass",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon.mp4",
+      "in": 42.16667,
+      "anchor": "screening"
+    },
+    {
+      "id": "pop-art",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/kernel.mp4",
+      "in": 34,
+      "anchor": "screening"
+    },
+    {
+      "id": "pictogram-motion",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last.mp4",
+      "in": 22.5,
+      "anchor": "screening"
+    },
+    {
+      "id": "silhouette-rhythm",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery.mp4",
+      "in": 25.91667,
+      "anchor": "screening"
+    },
+    {
+      "id": "visual-investigation",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4",
+      "in": 32.54167,
+      "anchor": "screening"
+    },
+    {
+      "id": "molecular-stage",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/molecular-stage-screening-v1/folding-chamber-1080p.mp4",
+      "in": 40.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "telestrator",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4",
+      "in": 22.625,
+      "anchor": "screening"
+    },
+    {
+      "id": "one-bit-inquiry",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/black-fell.mp4",
+      "in": 57.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "urban-sketch",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4",
+      "in": 24.20833,
+      "anchor": "screening"
+    },
+    {
+      "id": "score-track",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/the-clockmakers-run-steep-cut.mp4",
+      "in": 56.79167,
+      "anchor": "screening"
+    },
+    {
+      "id": "watercolor",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/dune.mp4",
+      "in": 44.91667,
+      "anchor": "screening"
+    },
+    {
+      "id": "illuminated-folktale",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-screening.mp4",
+      "in": 36.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "silkscreen-poster",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/salt-road.mp4",
+      "in": 7.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "gilded-miniature",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/bell.mp4",
+      "in": 30.5,
+      "anchor": "screening"
+    },
+    {
+      "id": "spy-titles",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4",
+      "in": 12.16667,
+      "anchor": "screening"
+    },
+    {
+      "id": "stick-explainer",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/middle.mp4",
+      "in": 36.45833,
+      "anchor": "screening"
+    },
+    {
+      "id": "copperplate",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell.mp4",
+      "in": 16,
+      "anchor": "screening"
+    },
+    {
+      "id": "isometric-route",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp.mp4",
+      "in": 33.625,
+      "anchor": "screening"
+    },
+    {
+      "id": "precise-mechanism",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/picture.mp4",
+      "in": 20.83333,
+      "anchor": "screening"
+    },
+    {
+      "id": "iso-infographic",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4",
+      "in": 39.625,
+      "anchor": "screening"
+    },
+    {
+      "id": "blueprint",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4",
+      "in": 28.75,
+      "anchor": "screening"
+    },
+    {
+      "id": "pen-plotter",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4",
+      "in": 23.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "assembly-line-diagram",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4",
+      "in": 10.83333,
+      "anchor": "screening"
+    },
+    {
+      "id": "rubber-hose",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4",
+      "in": 26.54167,
+      "anchor": "screening"
+    },
+    {
+      "id": "foldout-manual",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4",
+      "in": 20.91667,
+      "anchor": "screening"
+    },
+    {
+      "id": "manga-panels",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame-720p.mp4",
+      "in": 32.45833,
+      "anchor": "reel"
+    },
+    {
+      "id": "night-shift-cels",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4",
+      "in": 20.95833,
+      "anchor": "screening"
+    },
+    {
+      "id": "comic-history",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-720p.mp4",
+      "in": 9.0,
+      "anchor": "screening"
+    },
+    {
+      "id": "countdown",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-countdown-37e0b6145798.mp4",
+      "in": 0,
+      "title": "One Last Runway",
+      "title_zh": "最后一次着陆",
+      "stylePreview": {
+        "name": "Live Countdown Split-screen",
+        "name_zh": "实时倒计时分屏",
+        "preview": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-countdown-ad3593d9db83.jpg"
+      }
+    },
+    {
+      "id": "pixel-rpg",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-pixel-rpg-0ce12cb396b0.mp4",
+      "in": 0,
+      "title": "The Fog Bell",
+      "title_zh": "雾钟",
+      "stylePreview": {
+        "name": "Cartridge Theatre",
+        "name_zh": "像素卡带剧场",
+        "preview": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-pixel-rpg-356703ac9f28.jpg"
+      }
     }
   ]
 }

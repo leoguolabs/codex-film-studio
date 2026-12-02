@@ -231,6 +231,13 @@ async function startDesk() {
   const otherStyles = state.catalog.styles.filter(entry => !edited.has(entry.id));
   deskController = module.mountDesk(reel, cut => {
     const entry = entries.get(cut.id);
+    // A style can premiere in the reel before its full screening page is published.
+    if (!entry) return {
+      name: localized(cut.stylePreview, 'name'),
+      film: localized(cut, 'title'),
+      poster: assetURL(cut.stylePreview.preview),
+      href: null,
+    };
     const frame = state.frames[cut.id];
     const page = samplePage(entry) ?? stylePage(entry);
     const url = new URL(page ? pageURL(page) : guideURL(entry));
@@ -239,7 +246,7 @@ async function startDesk() {
     return {
       name: localized(entry, 'name'),
       film: localized(cut, 'title') ?? (frame && localized(frame, 'title')) ?? '',
-      poster: assetURL(cut.poster ?? frame?.image ?? localized(entry, 'preview') ?? entry.poster),
+      poster: assetURL(cut.poster ?? frame?.image ?? localized(entry, 'preview') ?? entry.poster ?? cut.stylePreview?.preview),
       href: url.href,
     };
   }, t, otherStyles);

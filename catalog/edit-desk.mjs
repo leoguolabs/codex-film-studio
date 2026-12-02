@@ -97,7 +97,9 @@ export function mountDesk(reel, describe, translate, otherStyles) {
     title.textContent = shot.name;
     film.textContent = shot.film;
     number.textContent = pad(index + 1);
-    watch.href = shot.href;
+    watch.hidden = !shot.href;
+    if (shot.href) watch.href = shot.href;
+    else watch.removeAttribute('href');
     poster.src = shot.poster;
     clips[index].setAttribute('aria-pressed', 'true');
     if (follow && !strip.querySelector(':focus-visible') && performance.now() - lastStripGesture > 1500) {

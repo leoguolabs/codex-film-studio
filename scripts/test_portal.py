@@ -91,6 +91,7 @@ class PortalTests(unittest.TestCase):
             cut_ids = [cut['id'] for cut in reel['cuts']]
             self.assertEqual(len(cut_ids), len(set(cut_ids)))
             registered_ids = [entry['id'] for entry in catalog['styles']]
+            premieres = {cut['id']: cut for cut in reel['cuts'] if cut['id'] not in registered_ids}
             desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
                            'catalog/edit-desk.css', 'catalog/edit-desk.mjs']
             for asset in desk_assets:
@@ -99,7 +100,12 @@ class PortalTests(unittest.TestCase):
                 html = (output / relative).read_text()
                 self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
                 extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
-                self.assertCountEqual(cut_ids + extras, registered_ids)
+                self.assertCountEqual(cut_ids + extras, [*registered_ids, *premieres])
+                for cut in premieres.values():
+                    preview = cut['stylePreview']
+                    name = preview['name_zh' if relative.startswith('zh/') else 'name']
+                    self.assertIn(f'title="{name}"', html)
+                    self.assertIn(f'src="{preview["preview"]}"', html)
                 for asset in desk_assets:
                     self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"', html)
             self.assertTrue((output / 'catalog/agent-start.mjs').is_file())
