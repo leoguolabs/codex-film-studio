@@ -1,52 +1,53 @@
 {
-  "release": "foldout-manual-screening-v1",
+  "release": "foldout-sound-edition-v2",
   "archive": {
-    "name": "foldout-programme.tar.gz",
-    "bytes": 2136,
-    "sha256": "812972b162955cb09e3304bfd26e5035db61015c3565a3ae1bc99fd72c93e7c6",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/foldout-programme.tar.gz"
+    "name": "foldout-sound-programme.tar.gz",
+    "bytes": 3766,
+    "sha256": "b662d09366d27d81d0a3002e3263a2f7d1bfa0a4b191508b2dffada09f9880ef",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/foldout-sound-programme.tar.gz"
   },
   "files": [
     "media/book.vtt",
     "media/films.json",
+    "media/sound-credits.html",
     "media/sparrows.vtt"
   ],
   "streams": [
     {
       "name": "book-foley.m4a",
-      "bytes": 241849,
-      "sha256": "9890f94e6c48d6e6d7bab5d5e89f54d4cb2f9baf271fb0ea3fa849006bcb4632",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book-foley.m4a"
+      "bytes": 320243,
+      "sha256": "21c404f80e76f5c4d38c75ac6d58c56a76cc9aeaa444446ac5371c469d07e27d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book-foley.m4a"
     },
     {
       "name": "book-score.m4a",
-      "bytes": 972244,
-      "sha256": "fa3e30c7765c0aef8dd8bdc4e3212d7b5b24d3fa612f2749dd3bc332e8be2249",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book-score.m4a"
+      "bytes": 1322938,
+      "sha256": "f73d22f10b6b52b6e7811e874b2e7aab8535b99edcc6d6d00d02587f27fdf75e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book-score.m4a"
     },
     {
       "name": "book.mp4",
-      "bytes": 22026614,
-      "sha256": "9b19bfc575246a5542e80e9651f7b17885a6d1646e087cf5af54894641bb119c",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book.mp4"
+      "bytes": 22104998,
+      "sha256": "333e847befe9a4d3038740932a76096cda3d2896dfabc9641ab276bd7618ffb4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4"
     },
     {
       "name": "sparrows-foley.m4a",
-      "bytes": 370663,
-      "sha256": "d18472c7378e196008806ab28dd3421c6a7f6f141390aec57be6277454399459",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows-foley.m4a"
+      "bytes": 416170,
+      "sha256": "ba61375ed0ff34b4021e345f5481082683897a7cceb686a2ac9caca37217bd95",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/sparrows-foley.m4a"
     },
     {
       "name": "sparrows-score.m4a",
-      "bytes": 1001171,
-      "sha256": "14a0eb1cb2ce95153c76c088a74aa2b4e28503554eca81089f8c7ac1cd411a48",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows-score.m4a"
+      "bytes": 1313769,
+      "sha256": "628d482b5c0e1af6a1aaec65f9cf0ea02d799308d0ca2f6cbb367ae85be3c1de",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/sparrows-score.m4a"
     },
     {
       "name": "sparrows.mp4",
-      "bytes": 19850770,
-      "sha256": "d7e7c10d8594b5e0b627a1deb369a011d7cd83bc0e30bcd3cb28b29c5e7b0952",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows.mp4"
+      "bytes": 19935340,
+      "sha256": "e9db7949a7d644217641ab0892273e6f5c367f6e82e6f09b30c6f5771ef179fa",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/sparrows.mp4"
     }
   ]
 }

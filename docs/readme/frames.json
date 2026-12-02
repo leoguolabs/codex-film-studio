@@ -1052,8 +1052,8 @@
     },
     {
       "style": "foldout-manual",
-      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book.mp4",
-      "source_sha256": "9b19bfc575246a5542e80e9651f7b17885a6d1646e087cf5af54894641bb119c",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4",
+      "source_sha256": "333e847befe9a4d3038740932a76096cda3d2896dfabc9641ab276bd7618ffb4",
       "title": "The First Book",
       "title_zh": "第一本书",
       "seconds": 22.933333333333334,

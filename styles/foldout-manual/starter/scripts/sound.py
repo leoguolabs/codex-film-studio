@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import argparse, json, math, subprocess
+from material_foley import recorded_effects
 import mido
 import numpy as np
 import soundfile as sf
@@ -169,15 +170,20 @@ def main():
             np.clip((c["speech_end"] + 0.28 - axis) / 0.28, 0, 1),
         )
         duck = np.minimum(duck, 1 - 0.62 * e)
-    rng = np.random.default_rng(data.get("seed", 109))
-    for sec, kind, duration, level, pan in data["effects"]:
-        a = round(sec * RATE)
-        if not 0 <= a < n:
-            raise ValueError("Foley outside film")
-        sig = effect(kind, duration, rng)[: n - a] * level
-        foley[a : a + len(sig)] += sig[:, None] * np.sqrt(
-            [(1 - pan) / 2, (1 + pan) / 2]
-        )
+    sheet_path = ROOT / "content/foley.json"
+    sheet = json.loads(sheet_path.read_text()) if sheet_path.exists() else {}
+    if sheet.get("cues"):
+        foley = recorded_effects(ROOT, sheet, d["duration"], RATE)
+    else:
+        rng = np.random.default_rng(data.get("seed", 109))
+        for sec, kind, duration, level, pan in data["effects"]:
+            a = round(sec * RATE)
+            if not 0 <= a < n:
+                raise ValueError("Foley outside film")
+            sig = effect(kind, duration, rng)[: n - a] * level
+            foley[a : a + len(sig)] += sig[:, None] * np.sqrt(
+                [(1 - pan) / 2, (1 + pan) / 2]
+            )
     final = (
         voice[:, None] + music * duck[:, None] + foley * (0.55 + 0.45 * duck[:, None])
     )

@@ -18,3 +18,6 @@ h1{font-size:clamp(66px,min(9.7vw,14.8vh),177px);letter-spacing:-.072em;line-hei
 @media(max-height:510px){.leaf{height:auto;min-height:100svh}.journey{height:auto}.spread{min-height:270px}.plate{min-height:245px}.lead h1,html:lang(zh) .lead h1{font-size:48px}.lead{padding:10px 0}.plate figcaption{min-height:25px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.leaf{position:relative}.base-plate{transition:none}}
 @media print{.journey,.leaf{height:auto;position:relative}.drawing{height:290px}.mast nav,.fold-edge,.ticket,.sound,.chapters,.direct,footer{display:none}.cinema{background:white;color:black}.spread{min-height:390px}}
+
+.track-title{margin:.65rem 0 .45rem;font-weight:600;line-height:1.3}
+.track-title:empty{display:none}
