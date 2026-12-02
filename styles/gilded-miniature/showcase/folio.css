@@ -83,3 +83,6 @@ h1,html[lang=en] h1{font-size:clamp(2.9rem,9.5vw,4.6rem);line-height:1.07;margin
 .pinned{top:var(--head);height:calc(100svh - var(--head));min-height:0}
 @media(max-width:779px){:root{--head:56px}}
 @media(max-height:540px) and (min-width:650px){.rubric,.other-title{display:none}.deck{font-size:.9rem}.watch-link{margin-top:7px}.cover-copy h1{font-size:3.4rem}.medallion{width:55svh}.turn-controls{bottom:15px}.rule.foot{bottom:4px}}
+.colophon{max-width:640px;margin:0 auto;text-align:left;border-top:1px solid #c3b28e;color:#624d36}.colophon summary{padding:12px 0;cursor:pointer;font:1rem var(--serif)}.colophon film-agent-start{display:block;margin-bottom:12px}
+.invitation p.credit{color:#665d4f;font:.9rem/1.7 var(--serif);margin:22px auto 0}.credit a{color:#805033;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:500px){.stations button,.wheel-cue{white-space:nowrap}.stations{gap:8px}.wheel-cue{font-size:.72rem}.stations button{font-size:.78rem}}
