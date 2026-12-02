@@ -10,7 +10,7 @@ const args=process.argv.slice(2);
 const target=path.resolve(args[0]||'frames');
 const selection=args[1]; // comma-separated zero-based frame indices, or all
 await mkdir(target,{recursive:true});
-const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf'};
+const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer(async(req,res)=>{
  try{
    if(req.method==='POST'&&/^\/frame\/\d+$/.test(req.url)){

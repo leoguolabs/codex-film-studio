@@ -78,8 +78,10 @@ for cue in read('cues'):
     duck=np.minimum(duck,1-.63*inside)
 tail=np.clip((duration-times)/.30,0,1)
 score*=tail[:,None];effects*=tail[:,None]
-master=score*duck[:,None]+effects*(.25+.75*duck[:,None])+voice
-master*=min(1.65,.93/max(.001,np.max(np.abs(master))))
+score*=duck[:,None]
+effects*=(.25+.75*duck[:,None])
+master=score+effects+voice
+gain=min(1.65,.93/max(.001,np.max(np.abs(master))))
 out=root/'audio';out.mkdir(exist_ok=True)
 for name,track in [('score',score),('effects',effects),('voice',voice),('mix',master)]:
-    sf.write(out/(name+'.wav'),track,rate,subtype='PCM_24')
+    sf.write(out/(name+'.wav'),track*gain,rate,subtype='PCM_24')
