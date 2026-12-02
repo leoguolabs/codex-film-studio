@@ -4,7 +4,7 @@ const opentype = require('opentype.js');
 const path = require('node:path');
 const file = name => path.join(__dirname,'fonts',name+'.ttf');
 const gothic=opentype.loadSync(file('LeagueGothic'));
-const spartan=opentype.loadSync(file('LeagueSpartan'));
+const spartan=opentype.loadSync(file('StudioCutDisplay-Black'));
 GlobalFonts.registerFromPath(file('LeagueSpartan'),'Spartan');
 const C={ink:'#191612',paper:'#e7dbc0',red:'#cb3821',gold:'#db9e27',umber:'#a97522',brick:'#a43224',slate:'#37312b',buff:'#d9cdb1'};
 const tau=Math.PI*2;
