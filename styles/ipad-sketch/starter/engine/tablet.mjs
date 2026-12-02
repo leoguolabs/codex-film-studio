@@ -109,7 +109,7 @@ function PEN(pts, o, t0, d) {
   const lay = o.layer || 'graph';
   const w = (o.w ?? 2.4) * 1.18, wob = o.wob ?? 0.8, press = o.p ?? 1, ta = o.ta ?? 0.18, tb = o.tb ?? 0.22, seed = rnd(0, 999);
   let P = o.smooth === false ? pts : spline(pts, 2); P = resample(P, 0.55); if (P.length < 2) return t0;
-  const N = P.length, tot = (N - 1) * 0.55, st = new Float32Array(N * 4), nib = [];
+  const N = P.length, tot = (N - 1) * 0.55, st = new Float32Array(N * 4);
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (let i = 0; i < N; i++) {
     const a = P[Math.max(0, i - 2)], b = P[Math.min(N - 1, i + 2)]; let tx_ = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx_, ty) || 1; tx_ /= l; ty /= l;
@@ -120,12 +120,15 @@ function PEN(pts, o, t0, d) {
     const r = w * 0.5 * (0.5 + 0.5 * p) * S, cx = PX(qx), cy = PY(qy);
     st[i * 4] = cx; st[i * 4 + 1] = cy; st[i * 4 + 2] = r; st[i * 4 + 3] = 0.3 + 0.7 * p;
     x0 = Math.min(x0, cx - r); y0 = Math.min(y0, cy - r); x1 = Math.max(x1, cx + r); y1 = Math.max(y1, cy + r);
-    if (i % 8 === 0 || i === N - 1) nib.push([qx, qy]);
   }
   const bx0 = Math.max(0, Math.floor(x0 - 2)), by0 = Math.max(0, Math.floor(y0 - 2)), bx1 = Math.min(BW - 1, Math.ceil(x1 + 2)), by1 = Math.min(BH - 1, Math.ceil(y1 + 2));
   const bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
-  return addEl({ t0, d, bounds: [bx0,by0,bw,bh], ghost: o.ghost, kind: lay === 'light' ? 'light' : (o.kind || 'pencil'), wx: centroid(nib),
-    nib: p => nib[Math.min(nib.length - 1, Math.floor(clamp(p) * (nib.length - 1)))],
+  return addEl({ t0, d, bounds: [bx0,by0,bw,bh], ghost: o.ghost, kind: lay === 'light' ? 'light' : (o.kind || 'pencil'), wx: centroid(P),
+    nib(progress) {
+      // Place the tip on the last stamp that apply() has put down this frame.
+      const last = Math.max(0, Math.floor(clamp(progress) * N) - 1) * 4;
+      return [X0 + st[last] / S, Y0 + st[last + 1] / S];
+    },
     apply(prog) {
       const n = prog >= 1 ? N : Math.floor(prog * N); if (n < 2) return;
       const B = new Float32Array(bw * bh);
