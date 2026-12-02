@@ -1005,16 +1005,16 @@
       "source_sha256": "b1c580983a32a244b352d29c036a62ea3a5ad2d89d3fe944735abd96807fced4",
       "title": "The Seventh Lap",
       "title_zh": "第七圈",
-      "seconds": 20.066666666666666,
-      "frame": 602,
+      "seconds": 25.0,
+      "frame": 750,
       "fps": "30",
       "native_dimensions": [
         1920,
         1080
       ],
       "image": "docs/readme/frames/pen-plotter.jpg",
-      "image_sha256": "abe9853d0262e1550cd3b27dfddedf9753b0027ef4dc58f880dcf3feda3088f3",
-      "treatment": "Full authored frame of the red nib above the gear field, resized for the gallery."
+      "image_sha256": "4536ba6566230251950fc32e58b08b65efde3064f877fa5d98fb3ef05765af51",
+      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained."
     },
     {
       "style": "assembly-line-diagram",
