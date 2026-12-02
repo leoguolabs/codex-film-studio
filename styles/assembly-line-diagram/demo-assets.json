@@ -1,0 +1,52 @@
+{
+  "release": "factory-cutaway-double-bill-v1",
+  "archive": {
+    "name": "factory-programme.tar.gz",
+    "bytes": 2080,
+    "sha256": "b6225eff7c92dccd6be97921a4f4c2918f9fd2ba1997470316fc4e5abf2c9684",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/factory-programme.tar.gz"
+  },
+  "files": [
+    "media/clockwork.vtt",
+    "media/films.json",
+    "media/point.vtt"
+  ],
+  "streams": [
+    {
+      "name": "clockwork-score.m4a",
+      "bytes": 711512,
+      "sha256": "4a57c901e219810b8b60fb66cebc2eb2dba7b9102e7caeed38e398eedf2101a9",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork-score.m4a"
+    },
+    {
+      "name": "clockwork-foley.m4a",
+      "bytes": 418705,
+      "sha256": "4aa78dc971e98631c9e679abf04eb82b97dffd76fa0df501acaf13ca17244794",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork-foley.m4a"
+    },
+    {
+      "name": "clockwork.mp4",
+      "bytes": 40909858,
+      "sha256": "2c1327f4471323e8b5223585a99a80430a68d203f62ad59ad1c7fa03e35a8929",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork.mp4"
+    },
+    {
+      "name": "point-score.m4a",
+      "bytes": 624407,
+      "sha256": "2c0127c71b984b55d8ac3613a40916fd4cc4e888bf46ca6ed99a109528b9120f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point-score.m4a"
+    },
+    {
+      "name": "point-foley.m4a",
+      "bytes": 393458,
+      "sha256": "e8446f265e66c05622790ded15408560efe31b276eeab50a0eec458a6ed7e1f7",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point-foley.m4a"
+    },
+    {
+      "name": "point.mp4",
+      "bytes": 45826756,
+      "sha256": "6a9401a4f99752f11bee8feeb1b0258319ce0252a676219ff1f31b61e0ec257f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point.mp4"
+    }
+  ]
+}

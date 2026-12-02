@@ -1,0 +1,52 @@
+{
+  "release": "rubber-hose-matinee-v1",
+  "archive": {
+    "name": "matinee-programme.tar.gz",
+    "bytes": 1780,
+    "sha256": "078de8de95b9f1902694cf692c45f89843eafddc28aa748f2bafc5b4fbcf2113",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/matinee-programme.tar.gz"
+  },
+  "files": [
+    "media/dot.vtt",
+    "media/films.json",
+    "media/soda.vtt"
+  ],
+  "streams": [
+    {
+      "name": "dot.mp4",
+      "bytes": 17353383,
+      "sha256": "cd010cb0e341a66d1fb4af88e4dc70c9740312e8281872533c4f1d815a94bd23",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4"
+    },
+    {
+      "name": "dot-score.m4a",
+      "bytes": 810226,
+      "sha256": "4af08f6739e01dbdf2bad833b691a28a754711f0f58603d553d22b739416cb08",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot-score.m4a"
+    },
+    {
+      "name": "dot-foley.m4a",
+      "bytes": 237461,
+      "sha256": "faa677aa19540586366a532dba6f3bcbd4deb108aee1dadd86b5781974605b2b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot-foley.m4a"
+    },
+    {
+      "name": "soda.mp4",
+      "bytes": 14347284,
+      "sha256": "9c43908e962ea52489875842334c6a103a013f6276d6484d8d098a2bb3cfbfa0",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/soda.mp4"
+    },
+    {
+      "name": "soda-score.m4a",
+      "bytes": 850548,
+      "sha256": "5604e266dbacaa912bccddd47de327c018006cf6b62678a0b50e829cfafa5f21",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/soda-score.m4a"
+    },
+    {
+      "name": "soda-foley.m4a",
+      "bytes": 177591,
+      "sha256": "38a704aa2a1eb6e46605d30a84b68c794bf8c28851d9efb31b7c6c1022733619",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/soda-foley.m4a"
+    }
+  ]
+}

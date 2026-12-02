@@ -777,6 +777,70 @@
       "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
     }
   },
+  "pen-plotter": {
+    "en": {
+      "use": "Plot a pattern whose answer lives on a single sheet, such as a line of still water between two ripple fields.",
+      "method": "Draw the field in sepia. Lower the camera until the ink rises into relief, then follow the red nib to the measured result.",
+      "check": "Watch where the nib meets the paper and where it parks. Keep the scale and final reading legible when the camera pulls away."
+    },
+    "zh": {
+      "use": "适合把一个问题画在一张图纸上，例如两组水波之间为什么会出现一线静水。",
+      "method": "先用棕墨绘出纹路。贴着纸面看墨线升起来，再跟着红笔找出量到的结果。",
+      "check": "观察笔尖落在何处，又停在何处。镜头拉远时，比例尺和最后的读数都要能辨认。"
+    }
+  },
+  "assembly-line-diagram": {
+    "en": {
+      "use": "Look inside a familiar object. The Clockwork Orchestra follows a music-box key. The Point Works follows a blunt pencil.",
+      "method": "Put the real mechanism on cutaway floors. A tiny operator works beside each physical contact.",
+      "check": "Watch the gear teeth meet, the pin release the steel comb and the cutter touch the wood before the shavings drop."
+    },
+    "zh": {
+      "use": "适合剖开熟悉的小物件。《发条乐团》跟着八音盒钥匙走，《铅笔工厂》跟着一支钝铅笔走。",
+      "method": "把真实机构放进分层厂房，给每个接触点安排一个能做事的小工人。",
+      "check": "看齿轮如何咬合，销钉如何放开钢齿，滚刀接触木头后木屑才落下。"
+    }
+  },
+  "rubber-hose": {
+    "en": {
+      "use": "Stage a physical comedy with elastic object actors and an English radio announcer.",
+      "method": "Draw the cast and room in warm silver greys. Time glove contacts, musical steps and a closing iris to the same 24 fps clock.",
+      "check": "Scrub the catch, the feet and the final pose in the encoded print. Check the swing accents beneath the English calls.",
+      "best_for": [
+        "A chase or rescue around one lively room",
+        "A performance which turns tools and furniture into a band"
+      ],
+      "faq": [
+        {
+          "q": "How does the elastic action work?",
+          "a": "The arm keeps its shoulder anchored while the hand follows a moving target along a drawn curve."
+        },
+        {
+          "q": "Can I change the performers and score?",
+          "a": "The independent kit includes drawing primitives, a projector, voice timing and MIDI tools. The new production supplies its own actors, setting and arrangement."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用有表情的物件角色和英文电台报幕，演一出动作喜剧。",
+      "method": "以暖灰色画出戏台和角色，把手套接触、脚步落点和片尾收圈放在同一条每秒 24 帧的时间线上。",
+      "check": "逐帧查看接住物件、鞋底着地和最后定格的动作，核对英文报幕下面的乐队重音。",
+      "best_for": [
+        "发生在同一间屋里的追逐和营救",
+        "工具和家具一起加入乐队的表演"
+      ],
+      "faq": [
+        {
+          "q": "手臂怎样拉长？",
+          "a": "肩膀留在身体上，手套追随目标，中间用连续的曲线连接。"
+        },
+        {
+          "q": "可以更换演员和乐曲吗？",
+          "a": "独立制作包提供画笔、片门、英文配音计时和 MIDI 工具。每部片另外设计角色、场景和编曲。"
+        }
+      ]
+    }
+  },
   "foldout-manual": {
     "en": {
       "use": "Draw the assembly and everyday use of a physical object on a numbered instruction sheet.",
