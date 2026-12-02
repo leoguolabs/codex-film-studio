@@ -45,7 +45,7 @@ function renderProgram() {
   }
   document.querySelectorAll('[data-film]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.film===film)));
   document.querySelectorAll('[data-stem]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stem===stem)));
-  byId('track-film').textContent=entry.name[language];
+  byId('track-film').value=film;
   byId('sound-note').textContent=entry.sound[stem==='score'?0:1][language];
   audio.setAttribute('aria-label',entry.name[language]+' · '+(stem==='score'?(language?'配乐':'Score'):(language?'拟音':'Foley')));
 }
@@ -57,10 +57,12 @@ function setVideo() {
   video.querySelectorAll('track').forEach(t=>t.src='art/'+film+'-'+t.srclang+'.vtt');
   video.load();
 }
-document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>{
-  if (film===b.dataset.film) return;
-  film=b.dataset.film;url.searchParams.set('film',film);rememberURL();setVideo();setAudio();renderProgram();
-}));
+function selectFilm(key) {
+  if(film===key || !Object.hasOwn(films,key)) return;
+  film=key;url.searchParams.set('film',film);rememberURL();setVideo();setAudio();renderProgram();
+}
+document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>selectFilm(b.dataset.film)));
+byId('track-film').addEventListener('change',event=>selectFilm(event.target.value));
 document.querySelectorAll('[data-stem]').forEach(b=>b.addEventListener('click',()=>{
   if(stem===b.dataset.stem)return;
   stem=b.dataset.stem;setAudio();renderProgram();
