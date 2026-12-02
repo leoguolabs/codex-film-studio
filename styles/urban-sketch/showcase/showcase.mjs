@@ -79,7 +79,15 @@ const quayNotes = [
 ];
 const leaves = [
   {
-    id: "quay", prefix: "turn", last: 150, cover: "quay", swatch: "pigments",
+    id: "quay", sheets: [
+      "art/turn-00.avif", "art/turn-01.avif", "art/turn-02.avif",
+      "art/turn-03.avif", "art/turn-04.avif", "art/turn-05.avif",
+      "art/turn-06.avif", "art/turn-07.avif", "art/turn-08.avif",
+      "art/turn-09.avif", "art/turn-10.avif", "art/turn-11.avif",
+      "art/turn-12.avif", "art/turn-13.avif", "art/turn-14.avif",
+      "art/turn-15.avif", "art/turn-16.avif", "art/turn-17.avif",
+      "art/turn-18.avif"
+    ], last: 150, cover: "quay", swatch: "pigments",
     title: [["Quayside", "北岸"], ["Sketchbook", "速写簿"]], place: ["North Quay", "北岸码头"],
     alt: ["A line stretches between a launch and the quay below the harbour clock.", "钟楼下，一条绳索连接小艇与码头。"],
     palette: ["viridian · olive · raw sienna", "翠绿 · 橄榄绿 · 生赭"],
@@ -87,7 +95,14 @@ const leaves = [
     fallback: ["quay","line","morning","contact","quay"],
   },
   {
-    id: "bakery", prefix: "lift", last: 143, cover: "bread", swatch: "bakery-pigments",
+    id: "bakery", sheets: [
+      "art/lift-00.avif", "art/lift-01.avif", "art/lift-02.avif",
+      "art/lift-03.avif", "art/lift-04.avif", "art/lift-05.avif",
+      "art/lift-06.avif", "art/lift-07.avif", "art/lift-08.avif",
+      "art/lift-09.avif", "art/lift-10.avif", "art/lift-11.avif",
+      "art/lift-12.avif", "art/lift-13.avif", "art/lift-14.avif",
+      "art/lift-15.avif", "art/lift-16.avif", "art/lift-17.avif"
+    ], last: 143, cover: "bread", swatch: "bakery-pigments",
     title: [["The blue", "蓝门"], ["window", "楼上的窗"]], place: ["The bakery", "街角面包店"],
     alt: ["The bakery shares a pavement with a blue door and a shuttered upstairs window.", "街角面包店旁是一扇蓝门，楼上是一对蓝色百叶窗。"],
     palette: ["blue-green · ochre · terracotta", "蓝绿 · 赭黄 · 陶土红"],
@@ -276,14 +291,15 @@ const animated = () => Boolean(ctx && !reduced.matches && !landscape.matches);
 
 function loadSheet(book, number) {
   if (number < 0 || number > Math.floor(book.last / 8)) return;
-  const key = book.prefix + number;
+  const key = book.sheets[number];
   if (failed.has(key)) return;
   if (sheets.has(key)) return sheets.get(key);
   const image = new Image();
   sheets.set(key, image);
   image.onload = () => { if (wanted === key) schedule(); };
   image.onerror = () => { failed.add(key); if (wanted === key) schedule(); };
-  image.src = "art/" + book.prefix + "-" + String(number).padStart(2, "0") + ".avif";
+  image.crossOrigin = "anonymous";
+  image.src = key;
   return image;
 }
 function changeLeaf(index) {
@@ -337,17 +353,17 @@ function draw() {
     return;
   }
   const number = Math.floor(frame / 8);
-  wanted = book.prefix + number;
+  wanted = book.sheets[number];
   const image = loadSheet(book, number);
   if (moving) loadSheet(book, number + 1);
   if (moving && number > 0) loadSheet(book, number - 1);
   if (sheets.size > 9) {
     for (const key of sheets.keys()) {
-      if (![number-1,number,number+1].some(n => key === book.prefix+n)) sheets.delete(key);
+      if (![number-1,number,number+1].some(n => key === book.sheets[n])) sheets.delete(key);
     }
   }
   if (image?.complete && image.naturalWidth) {
-    const key = book.prefix + "/" + frame;
+    const key = book.id + "/" + frame;
     if (painted !== key) {
       const cell = frame % 8;
       ctx.drawImage(image,(cell%2)*640, Math.floor(cell/2)*360, 640,360,0,0,640,360);

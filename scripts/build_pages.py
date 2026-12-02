@@ -209,21 +209,24 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         # A generic style landing page can ship independently of its local film.
         # Only these explicitly registered sources enter the public artifact.
         if landing := style.get("landing"):
-            if web_gallery and (pin := landing.get("pinned_webp_revision")):
-                if not re.fullmatch(r"[a-f0-9]{40}", pin):
+            pins = {suffix: pin for suffix in (".webp", ".avif")
+                    if (pin := landing.get(f"pinned_{suffix[1:]}_revision"))}
+            if web_gallery and pins:
+                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in pins.values()):
                     raise ValueError("Showcase artwork needs a full commit hash")
                 gallery = Path(landing["page"]).parent
-                raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}/{pin}"
+                raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}"
                 links = {}
                 for name in landing["assets"]:
-                    if Path(name).suffix != ".webp":
+                    pin = pins.get(Path(name).suffix)
+                    if pin is None:
                         continue
                     retained = subprocess.check_output(["git", "show", f"{pin}:{name}"], cwd=ROOT)
                     if (ROOT / name).read_bytes() != retained:
                         raise ValueError(f"Update the pinned showcase artwork revision for {name}")
                     relative_image = Path(name).relative_to(gallery).as_posix()
-                    links[relative_image] = f"{raw_root}/{name}"
-                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix != ".webp"]
+                    links[relative_image] = f"{raw_root}/{pin}/{name}"
+                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix not in pins]
                 for name in [landing["page"], *landing["assets"]]:
                     if Path(name).suffix in {".html", ".css", ".mjs"}:
                         pinned_image_links[name] = links

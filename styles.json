@@ -2881,7 +2881,8 @@
         "card_action": "Turn the two painted leaves",
         "card_action_zh": "翻开两页街头速写",
         "readme_action": "Scroll from the quay to the blue door",
-        "readme_action_zh": "从码头翻到蓝门前"
+        "readme_action_zh": "从码头翻到蓝门前",
+        "pinned_avif_revision": "471a254d6c2147ab67b05b273214b5aa611fa422"
       },
       "preview": "docs/readme/frames/urban-sketch.jpg",
       "preview_zh": "docs/readme/frames/urban-sketch.jpg",
