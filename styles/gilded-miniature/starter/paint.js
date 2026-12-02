@@ -32,7 +32,7 @@ function erase(p,d){p.m.save();p.m.globalCompositeOperation='destination-out';p.
 function paint(p,d,color,rim=null,w=3){
  d=path(d);p.g.fillStyle=color;p.g.fill(d);erase(p,d);
  if(rim){p.g.save();p.g.clip(d);stroke(p.g,d,rim,w*3.4);p.g.restore();}
- if(w)stroke(p.g,d,C.ink,w);
+ if(w)line(p,d,C.ink,w);
 }
 function line(p,d,color=C.white,w=2){d=path(d);stroke(p.g,d,color,w);p.m.save();p.m.globalCompositeOperation='destination-out';stroke(p.m,d,'black',w);p.m.restore();}
 const cellResponse=createCanvas(512,512),cellG=cellResponse.getContext('2d'),cellRandom=rng(1731);
