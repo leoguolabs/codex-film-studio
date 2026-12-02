@@ -1,5 +1,6 @@
 import {mountPlate} from './plate.mjs';
 
+const posters={book:'book-still.webp',sparrows:'sparrows-still.webp'};
 const byId=id=>document.getElementById(id);
 const all=sel=>[...document.querySelectorAll(sel)];
 const params=new URL(location.href).searchParams;
@@ -73,7 +74,7 @@ function selectFilm(id,initial=false){
   selection=id;
   if(!initial)updateQuery('film',id);
   if(video.getAttribute('src')!==f.src){
-    video.pause();video.poster=f.poster;
+    video.pause();video.poster=posters[id];
     const track=document.createElement('track');track.kind='subtitles';track.srclang='en';track.label='English';track.src=f.captions;
     video.replaceChildren(track);video.src=f.src;video.load();
   }
