@@ -17,6 +17,31 @@ function placeStroke(source,x,y,scale=1){
   return {source,x,y,scale,len:source.len*scale,start:point(source.start),end:point(source.end),color:source.color};
 }
 
+function compose(a,b){
+  return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],
+          a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],
+          a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+}
+function poseAt(pose,time){
+  if(!pose)return null;
+  const transform=pose(time);
+  if(!Array.isArray(transform)||transform.length!==6||!transform.every(Number.isFinite))
+    throw Error('A moving mark needs a finite 2D affine transform.');
+  return transform;
+}
+
+function drawMarker(ctx,point,M,color){
+  ctx.save();ctx.setTransform(...M);ctx.translate(...point);ctx.rotate(-.72);
+  const nib={black:'#292a2d',red:'#a73327',blue:'#273e78'}[color]||'#292a2d';
+  ctx.fillStyle=nib;ctx.beginPath();ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(3,-4,16,-7);ctx.lineTo(30,-7);ctx.lineTo(30,7);
+  ctx.lineTo(16,7);ctx.quadraticCurveTo(3,4,0,0);ctx.fill();
+  ctx.fillStyle='#c9c9be';ctx.beginPath();ctx.roundRect(22,-11,146,22,6);ctx.fill();
+  ctx.fillStyle='#e6e5d9';ctx.fillRect(34,-8,106,3);
+  ctx.fillStyle=nib;ctx.beginPath();ctx.roundRect(148,-11,28,22,5);ctx.fill();
+  ctx.restore();
+}
+
 function camera(keys,t){
   let i=1;
   while(i<keys.length&&keys[i][0]<t)i++;
@@ -106,14 +131,14 @@ export function prepareFilm(film,cues=[]){
         const it=T(s,x,y,{...opts,color});
         x+=it.T.w;return it;
       });
-      const E=(start,end,kind,marks)=>{
+      const E=(start,end,kind,marks,{motion:pose,marker=false}={})=>{
         if(!(end>start))throw Error('A pen action needs positive duration.');
         const items=[marks].flat(Infinity);
         if(!items.length)return;
         const lengths=items.map(itemLength);
         const total=lengths.reduce((a,b)=>a+b,0)+22*(items.length-1);
         if(!Number.isFinite(total)||total<=0)throw Error('Malformed drawing or empty lettering.');
-        acts.push({start,end,items,lengths,total});
+        acts.push({start,end,items,lengths,total,pose,marker});
         if(cel!==0)return;
         let done=0;
         for(const [j,it] of items.entries()){
@@ -121,7 +146,10 @@ export function prepareFilm(film,cues=[]){
           if(it.T)writing.push({text:it.T.str,x:it.T.x,y:it.T.y,w:it.T.w,size:it.T.size,sheet:index,start,end});
           const glyphs=it.T?.gl;
           const segments=glyphs?glyphs.map(g=>[at+dur*g.L0/it.T.L,dur*g.len/it.T.L*.9]):[[at,dur]];
-          const x=it.T?it.T.x:(it.start[0]+it.end[0])/2;
+          const localX=it.T?it.T.x:(it.start[0]+it.end[0])/2;
+          const localY=it.T?it.T.y:(it.start[1]+it.end[1])/2;
+          const transform=poseAt(pose,at);
+          const x=transform?transform[0]*localX+transform[2]*localY+transform[4]:localX;
           if(start>=spec.at-.001 && end-start>.025)for(const [t,d] of segments)
             sounds.push({t,d,type:kind,col:it.T?.color||it.color,v:lengths[j]/Math.max(.001,dur),pan:clamp(x/W*2-1,-1,1)});
           done+=lengths[j]+22;
@@ -145,25 +173,42 @@ export function prepareFilm(film,cues=[]){
   function draw(s,t,slot){
     const tick=Math.floor(t*12+1e-7),acts=s.cels[tick%3],M=matrix(camera(s.keys,t));
     const progress=acts.map(a=>clamp((tick/12-a.start)/(a.end-a.start)));
-    const key=[s.at,tick%3,M[0],M[4],M[5],...progress].join('|');
+    const poses=acts.map(a=>poseAt(a.pose,tick/12));
+    const key=[s.at,s.surface?tick:tick%3,M[0],M[4],M[5],...progress,...poses.flat()].join('|');
     if(cacheKey[slot]===key)return cache[slot];
     ink.clear();ink.setCamera(M);
+    let nibTip;
     acts.forEach((act,i)=>{
+      const base=poses[i]?compose(M,poses[i]):M;
+      ink.setCamera(base);
       const p=progress[i];let length=p>=1?Infinity:p*act.total;
       for(let j=0;j<act.items.length&&length>0;j++){
         const it=act.items[j];
+        if(act.marker && !it.T && length<act.lengths[j]){
+          const src=it.source||it;
+          const point=src.at(it.source?length/it.scale:length);
+          const x=it.source?it.x+point[0]*it.scale:point[0];
+          const y=it.source?it.y+point[1]*it.scale:point[1];
+          const pose=poses[i];
+          nibTip={point:pose?[pose[0]*x+pose[2]*y+pose[4],pose[1]*x+pose[3]*y+pose[5]]:[x,y],color:src.color};
+        }
         if(it.T)ink.write(it.T,length);
         else if(it.source){
-          ink.setCamera([M[0]*it.scale,0,0,M[3]*it.scale,M[4]+it.x*M[0],M[5]+it.y*M[3]]);
-          ink.stroke(it.source,length/it.scale);ink.setCamera(M);
+          ink.setCamera(compose(base,[it.scale,0,0,it.scale,it.x,it.y]));
+          ink.stroke(it.source,length/it.scale);ink.setCamera(base);
         }else ink.stroke(it,length);
         length-=act.lengths[j]+22;
       }
     });
     px.setTransform(1,0,0,1,0,0);px.fillStyle='#f8f7f3';px.fillRect(0,0,W,H);
-    px.setTransform(...M);px.drawImage(s.paper,0,0);px.setTransform(1,0,0,1,0,0);
+    px.setTransform(...M);px.drawImage(s.paper,0,0);
+    if(s.surface){px.save();s.surface(px,tick/12);px.restore();}
+    px.setTransform(1,0,0,1,0,0);
     composeOn(px.getImageData(0,0,W,H).data,ink,im);
-    cache[slot].getContext('2d').putImageData(im,0,0);cacheKey[slot]=key;
+    const out=cache[slot].getContext('2d');
+    out.putImageData(im,0,0);
+    if(nibTip)drawMarker(out,nibTip.point,M,nibTip.color);
+    cacheKey[slot]=key;
     return cache[slot];
   }
   return {sounds,writing,render(t){
