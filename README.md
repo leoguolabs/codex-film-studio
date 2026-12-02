@@ -34,6 +34,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en">Rubber Hose Matinee · hand-crank the cartoons ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Factory Cutaway Theatre · wind the music box ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Salt &amp; Water · pull the inks and lift the lock ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en">Brass-Pin Atlas Theatre · scroll the map and watch two histories ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">The Last Piece · Unfold the manual ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#sound">Listen to the Foldout Manual scores and Foley ↗</a> ·
@@ -71,7 +72,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**63 styles** · 59 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -698,6 +699,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>黑白漫画分格</sub>
 <p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/comic-history.jpg" alt="Brass-Pin Atlas Theatre — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>63 / <code>comic-history</code></sub>
+<h3>Brass-Pin Atlas Theatre</h3>
+<sub>铜钉地图漫画剧场</sub>
+<p>Articulated paper actors change the printed map while the camera travels over a comic page.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en">Open the theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

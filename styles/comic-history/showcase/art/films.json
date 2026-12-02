@@ -1,0 +1,53 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "breakfast-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/breakfast-1080p.mp4",
+      "bytes": 25650739,
+      "sha256": "34bafa2403b6c872f7acd44370eed9fb9d71f35a06225aa27753b106836ecdd6"
+    },
+    {
+      "name": "breakfast-720p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/breakfast-720p.mp4",
+      "bytes": 6266965,
+      "sha256": "4374f684750ef31975ea8295cdf8f84c6a52bef4f3c72ed67bf8e44675ab4a5f"
+    },
+    {
+      "name": "breakfast-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/breakfast-foley.m4a",
+      "bytes": 266674,
+      "sha256": "af0ac68506998c4d321ddeed4676bc02e2eed253b8a35a1362afacc8797e8eab"
+    },
+    {
+      "name": "breakfast-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/breakfast-score.m4a",
+      "bytes": 767081,
+      "sha256": "504fb69e3719c367c8c18453a18b088b5fdd6cb17ce407117263fa3186368702"
+    },
+    {
+      "name": "harbour-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-1080p.mp4",
+      "bytes": 41268949,
+      "sha256": "0e269981cb6f93f9951ebd18008e3451524767cfb27cc6148f719d387161a59e"
+    },
+    {
+      "name": "harbour-720p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-720p.mp4",
+      "bytes": 8401450,
+      "sha256": "bdb97872a892a0bf3af4b105bc160cd7e8a117dd204782e0101e0ce7bf88430a"
+    },
+    {
+      "name": "harbour-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-foley.m4a",
+      "bytes": 431023,
+      "sha256": "2827620c1d1f97d5924ac8581d31f38360ac8229f383ba4f00e360fd17f2da5d"
+    },
+    {
+      "name": "harbour-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-score.m4a",
+      "bytes": 769676,
+      "sha256": "bc92e4765253e84d1c4fa11a41a6aa9ceb0e59d1d7943bd6ba9628ce49bcb6ff"
+    }
+  ]
+}
