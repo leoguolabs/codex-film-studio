@@ -41,7 +41,11 @@ def voice():
         speaker, speed = story.get('voice', 'af_heart'), story.get('speed', 1.0)
         digest = hashlib.sha256(json.dumps([row['text'], speaker, speed]).encode()).hexdigest()[:12]
         name = takes / f"{row['id']}-{digest}.wav"
-        if not name.exists():
+        if 'wav' in row:
+            name = Path(row['wav'])
+            if not name.is_file():
+                raise FileNotFoundError(f"Missing narration take for {row['id']}: {name}")
+        elif not name.exists():
             if engine is None:
                 from kokoro_onnx import Kokoro
                 models = Path(os.environ.get('KOKORO_MODELS', Path.home() / '.cache/lightbox-voice'))
@@ -76,6 +80,19 @@ def tone(pitch, length, kind):
     return wave*np.minimum(t/.007,1)*np.minimum((length-t)/.045,1)
 
 
+def recording(path, start=0, duration=None):
+    """Read an excerpt at its native sample rate and keep its stereo placement."""
+    with sf.SoundFile(path) as source:
+        first = round(start * source.samplerate)
+        count = len(source) - first if duration is None else round(duration * source.samplerate)
+        if source.channels not in (1, 2) or first < 0 or count <= 0 or first + count > len(source):
+            raise ValueError(f'Invalid recording excerpt in {path}')
+        source.seek(first)
+        audio = source.read(count, dtype='float32', always_2d=True)
+        divisor = math.gcd(SR, source.samplerate)
+        return signal.resample_poly(audio, SR // divisor, source.samplerate // divisor, axis=0)
+
+
 def mix():
     cues = read('cues.json')
     duration = read('clock.json')['duration']
@@ -95,7 +112,7 @@ def mix():
         add(voice,cue['c0'],wave,.112/level)
     arrangement = read('score.json')
     times = {c['id']:c['c0'] for c in cues}
-    for section in arrangement['sections']:
+    for section in arrangement.get('sections', []):
         start = times.get(section['at'],section['at'])
         stop = times.get(section['until'],section['until']) if 'until' in section else duration
         chord, beat = section['chord'],60/section.get('bpm',102)
@@ -107,6 +124,12 @@ def mix():
     for event in arrangement.get('notes',[]):
         at,delta,pitch,kind,length,amp,pan=event
         add(score,times.get(at,at)+delta,tone(pitch,length,kind),amp,pan)
+    if 'music_wav' in arrangement:
+        bed = recording(arrangement['music_wav'])
+        if abs(len(bed) - total) > 1:
+            raise ValueError('music_wav must cover the exact film clock from frame zero.')
+        count = min(total, len(bed))
+        score[:count] += bed[:count] * arrangement.get('music_gain', 1.)
     rng = np.random.default_rng(619)
     # Each sound has a bounded contact envelope. Multiple simultaneous nibs share headroom.
     for e in read('events.json'):
@@ -118,6 +141,13 @@ def mix():
         env = np.minimum(1,t/.014)*np.minimum(1,(d-t)/.023)*(.6+.4*np.cos(2*np.pi*(8 if marker else 11)*t)**2)
         add(foley,e['t'],raw*env,.033 if marker else .024,e['pan']*.5)
     foley = .11*np.tanh(foley/.11)
+    for contact in arrangement.get('contacts', []):
+        data = recording(contact['wav'], contact.get('source_start', 0), contact.get('duration'))
+        first = round(times.get(contact['at'], contact['at']) * SR)
+        if first < 0 or first >= total:
+            raise ValueError(f"Contact falls outside the film clock: {contact['at']}")
+        count = min(len(data), total - first)
+        foley[first:first + count] += data[:count] * contact.get('gain', 1.)
     block = np.abs(voice[:,0])
     activity = np.maximum.reduceat(block,np.arange(0,total,480))
     mask = gaussian_filter1d(np.minimum(1,activity*16),6)
