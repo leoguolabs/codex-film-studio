@@ -69,7 +69,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**61 种风格** · 57 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**62 种风格** · 58 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -686,6 +686,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Foldout Manual</sub>
 <p>用滚轮装起街角书柜，再看两部英文短片，寻找最后由人亲手送到的那一件。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh">展开折页，滚动装配</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel"><img src="docs/readme/frames/manga-panels.jpg" alt="黑白漫画分格 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>黑白漫画分格</h3>
+<sub>Moving Manga Panels</sub>
+<p>以黑白网点、朱红道具和踩拍展开的分格演出一个动作。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">观看短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**61 styles** · 57 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -689,6 +689,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">The Last Piece • A double bill</a> · <a href="../styles/foldout-manual/STYLE.md">Style guide</a> · <a href="../styles/foldout-manual/prompt.txt">Prompt</a> · <a href="../styles/foldout-manual/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel"><img src="../docs/readme/frames/manga-panels.jpg" alt="Moving Manga Panels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>Moving Manga Panels</h3>
+<sub>黑白漫画分格</sub>
+<p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">Moving Manga Panels · Sound Edition</a> · <a href="../styles/manga-panels/STYLE.md">Style guide</a> · <a href="../styles/manga-panels/prompt.txt">Prompt</a> · <a href="../styles/manga-panels/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -756,6 +767,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [剖面工厂剧场 / Factory Cutaway Theatre](assembly-line-diagram/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en) · [The Clockwork Orchestra & The Point Works](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [橡皮管动画小剧场 / Rubber Hose Matinee](rubber-hose/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) · [Mind the Dot! & Soda Serenade](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [折页装配说明书 / Foldout Manual](foldout-manual/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en) · [The Last Piece • A double bill](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [黑白漫画分格 / Moving Manga Panels](manga-panels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en) · [Moving Manga Panels · Sound Edition](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -820,6 +832,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **assembly-line-diagram** — 可编辑的矢量工厂、运镜、工票字幕、配音和配乐。 Editable vector factory, camera, work tickets, measured speech and chamber score.
 - **rubber-hose** — 曲线角色、旧片门、乐队编曲与英文电台配音。 Skia drawing rig, projection effects, swing-band scoring and English radio voice.
 - **foldout-manual** — 可编辑等轴关节、纸面镜头、英文配音和接触音效。 Editable isometric rig, free page camera, English voice and scored contacts.
+- **manga-panels** — 含空白漫画舞台、网点印版、英文拟声字与串行编码器。 Blank Skia stage, screened plates, English lettering and serialized encoder.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

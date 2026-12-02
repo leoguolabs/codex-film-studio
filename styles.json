@@ -4066,6 +4066,69 @@
       "preview_zh": "docs/readme/frames/foldout-manual.jpg",
       "preview_kind": "frame",
       "preview_showcase": "foldout-manual-double-bill"
+    },
+    {
+      "id": "manga-panels",
+      "name": "Moving Manga Panels",
+      "name_zh": "黑白漫画分格",
+      "description": "Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.",
+      "description_zh": "以黑白网点、朱红道具和踩拍展开的分格演出一个动作。",
+      "status": "renderer-ready",
+      "status_note": "Blank Skia stage, screened plates, English lettering and serialized encoder.",
+      "status_note_zh": "含空白漫画舞台、网点印版、英文拟声字与串行编码器。",
+      "guide": "styles/manga-panels/STYLE.md",
+      "readme": "styles/manga-panels/README.md",
+      "prompt": "styles/manga-panels/prompt.txt",
+      "template": "styles/manga-panels/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "moving-manga-double-feature",
+          "title": "Moving Manga Panels · Sound Edition",
+          "title_zh": "黑白漫画分格 · 声音修订版",
+          "page": "styles/manga-panels/showcase/index.html",
+          "anchor": "reel",
+          "access": "release",
+          "media_manifest": "styles/manga-panels/showcase/art/films.json"
+        }
+      ],
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "lib/page.mjs",
+      "preview": "docs/readme/frames/manga-panels.jpg",
+      "preview_zh": "docs/readme/frames/manga-panels.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "moving-manga-double-feature",
+      "landing": {
+        "page": "styles/manga-panels/showcase/index.html",
+        "assets": [
+          "styles/manga-panels/showcase/art/credits.html",
+          "styles/manga-panels/showcase/art/films.json",
+          "styles/manga-panels/showcase/art/reel.jpg",
+          "styles/manga-panels/showcase/art/reel.vtt",
+          "styles/manga-panels/showcase/art/window.jpg",
+          "styles/manga-panels/showcase/art/window.vtt",
+          "styles/manga-panels/showcase/showcase.css",
+          "styles/manga-panels/showcase/showcase.mjs"
+        ],
+        "card_action": "Watch the double feature",
+        "card_action_zh": "观看两部漫画短片",
+        "readme_action": "Watch the films",
+        "readme_action_zh": "观看短片"
+      }
     }
   ],
   "capability_schema_version": 2

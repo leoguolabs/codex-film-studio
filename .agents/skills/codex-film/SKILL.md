@@ -172,3 +172,5 @@ For `watercolor`, use the transparent bristle, field-journal and diagram kit. Pa
 For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores. For a new score or sound revision, follow starter/SOUND.md. Generate a distinct Gemini instrumental and frame-spot credited material recordings; deliver the updated mix and solo auditions.
 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.
+
+For Moving Manga Panels, use the screened page stage and the stand-alone manga-panels-film kit. Follow the starter’s FOLEY.md to spot and verify physical contacts against the finished animation.
