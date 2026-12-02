@@ -4,7 +4,7 @@ let lang = params.get('lang') === 'zh' || (!params.has('lang') && navigator.lang
 const bilingual = (en, zh) => lang === 'zh' ? zh : en;
 const words = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const film = $('#film'), audio = $('#audio'), record = $('#record'), chapters = $('#chapters');
-const sources = 'https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/';
+const sources = 'https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/';
 const films = {
  picture: {title:['One Picture at Rest','静止的一格'], format:'35 mm · 00:49 · EN',poster:'picture-poster.webp',
   desc:['A four-slot Geneva wheel advances the film by exactly four perforations. For the rest of the turn, the picture waits in the gate.','四槽槽轮每次带动胶片走过四个齿孔。手柄转完余下的角度时，这一格画面稳稳地留在片门里。'],
@@ -82,7 +82,7 @@ function language(){
  $('.brand').href='../../../?lang='+lang;document.querySelectorAll('.library').forEach(a=>a.href='../../../?lang='+lang+'#library');
  $('#guide').href=bilingual('../','../../../zh/styles/precise-mechanism/');
  plate.setAttribute('aria-label',bilingual('Cutaway of a film transport with a brass driver, green Geneva wheel and violet sprocket','胶片输送装置剖面，黄铜主动轮、绿色槽轮和紫色链轮随手柄转动'));
- arm(position);programme();
+ arm(position);programme();contactLabel();
 }
 $('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';changeUrl({lang});language()});
 document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>{
@@ -98,8 +98,20 @@ function drawWave(){
   ink.fillStyle=i/values.length<played?'#e9bb65':'#9fc2aa';ink.fillRect(x,50-h,Math.max(1,wave.width/values.length-1),2*h);
  }
 }
-function loadSound(){audio.pause();audio.src=sources+record.value+'.m4a';audio.load();drawWave()}
+function contactLabel(){
+ const isPin=record.value.startsWith('picture-');
+ $('#hear-contact').textContent=isPin?bilingual('Hear the pin leave · 00:35','试听拨销离槽 · 00:35'):bilingual('Hear the tooth release · 00:31','试听钢簧释放 · 00:31');
+}
+function loadSound(){contactLabel();audio.pause();audio.src=sources+record.value+'.m4a';audio.load();drawWave()}
+$('#hear-contact').addEventListener('click',()=>{
+ const id=record.value.split('-')[0];
+ const time=id==='picture'?34.94:30.68;
+ if(record.value!==id+'-foley'){record.value=id+'-foley';loadSound()}
+ function seek(){audio.currentTime=time}
+ if(audio.readyState>=1){seek()}else{audio.addEventListener('loadedmetadata',seek,{once:true});audio.load()}
+ audio.play().catch(()=>{});
+});
 record.addEventListener('change',loadSound);audio.addEventListener('timeupdate',drawWave);audio.addEventListener('play',()=>film.pause());film.addEventListener('play',()=>audio.pause());
-fetch('waveforms.json').then(r=>r.json()).then(rows=>{amplitudes=rows;drawWave()}).catch(()=>{});
+fetch('waveforms.json'+new URL(import.meta.url).search).then(r=>r.json()).then(rows=>{amplitudes=rows;drawWave()}).catch(()=>{});
 record.value=selected+'-foley';programme(true);language();loadSound();fromScroll();
 if(params.has('t'))cue(Number(params.get('t')),false);
