@@ -1,7 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const release =
-  "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/";
+  "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/";
 const films = {
   morning: {
     title: ["The Morning Line", "清晨的缆绳"],
@@ -142,6 +142,16 @@ function chooseFilm(id) {
   $("#media-error").hidden = true;
   refreshFilm();
 }
+const scoreTitles = { morning: "Slack Water", bread: "Up to the Blue Window" };
+const foleyTitles = {
+  morning: ["The cast and the catch", "甩绳与套桩"],
+  bread: ["Two knocks on wicker", "藤篮上的两下轻敲"],
+};
+const stemLabels = {
+  score: ["Film score", "片中配乐"],
+  foley: ["Foley", "片中拟音"],
+  original: ["Full Gemini take", "Gemini 完整原曲"],
+};
 function updateAudio() {
   const src = release + soundFilm + "-" + stem + ".m4a";
   if (audio.src !== src) {
@@ -153,16 +163,9 @@ function updateAudio() {
   all("[data-stem]").forEach((el) =>
     el.setAttribute("aria-pressed", String(el.dataset.stem === stem)),
   );
-  audio.setAttribute(
-    "aria-label",
-    pick(films[soundFilm].title) +
-      " · " +
-      pick(
-        stem === "score"
-          ? ["Original score", "原创配乐"]
-          : ["Foley", "片中拟音"],
-      ),
-  );
+  const title = stem === "foley" ? pick(foleyTitles[soundFilm]) : scoreTitles[soundFilm];
+  $("#track-name").textContent = title;
+  audio.setAttribute("aria-label", [pick(films[soundFilm].title), title, pick(stemLabels[stem])].join(" · "));
 }
 function setStage(index) {
   if (index === currentStage) return;

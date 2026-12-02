@@ -1,5 +1,5 @@
 import {mountTheatre} from './theatre.mjs';
-const release='https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/';
+const release='https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/';
 const films=[
  {title:'The Lost Downbeat',file:'lost-downbeat.mp4',track:'downbeat',poster:'credit.webp',
   en:'One beat has slipped out of the metronome. A stage manager follows it past the brass and across four taut strings before the conductor lifts his baton.',
