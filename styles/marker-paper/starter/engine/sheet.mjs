@@ -150,8 +150,11 @@ export function prepareFilm(film,cues=[]){
           const localY=it.T?it.T.y:(it.start[1]+it.end[1])/2;
           const transform=poseAt(pose,at);
           const x=transform?transform[0]*localX+transform[2]*localY+transform[4]:localX;
-          if(start>=spec.at-.001 && end-start>.025)for(const [t,d] of segments)
-            sounds.push({t,d,type:kind,col:it.T?.color||it.color,v:lengths[j]/Math.max(.001,dur),pan:clamp(x/W*2-1,-1,1)});
+          if(end-start>.025)for(const [t,d] of segments){
+            const from=Math.max(t,spec.at),to=Math.min(t+d,film.sheets[index+1]?.at??film.duration);
+            if(to>from)sounds.push({t:from,d:to-from,type:kind,col:it.T?.color||it.color,
+              v:lengths[j]/Math.max(.001,dur),pan:clamp(x/W*2-1,-1,1)});
+          }
           done+=lengths[j]+22;
         }
       };
