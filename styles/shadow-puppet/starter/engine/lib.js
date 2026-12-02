@@ -42,3 +42,18 @@ export function track(keys) {
 }
 // segment: a 0→1→0 envelope over [a,b]
 export const env = (t, a, b, fi = .3, fo = .3) => Math.min(seg(t, a, a + fi), 1 - seg(t, b - fo, b));
+
+export function pinPoint(local, x, y, rotation=0, scale=1, pin=[0,0]) {
+  const dx=(local[0]-pin[0])*scale, dy=(local[1]-pin[1])*scale;
+  const c=Math.cos(rotation), s=Math.sin(rotation);
+  return [x+c*dx-s*dy, y+s*dx+c*dy];
+}
+
+export function bendJoint(start, end, upper, lower, side=1) {
+  const dx=end[0]-start[0], dy=end[1]-start[1], distance=Math.hypot(dx,dy);
+  if (upper<=0 || lower<=0 || distance<1e-9 || distance>upper+lower+1e-6 ||
+      distance<Math.abs(upper-lower)-1e-6) throw Error('Unreachable puppet joint');
+  const along=(upper*upper-lower*lower+distance*distance)/(2*distance);
+  const across=Math.sign(side)*Math.sqrt(Math.max(0,upper*upper-along*along));
+  return [start[0]+(dx*along-dy*across)/distance,start[1]+(dy*along+dx*across)/distance];
+}

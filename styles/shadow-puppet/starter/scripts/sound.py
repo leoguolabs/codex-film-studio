@@ -68,7 +68,9 @@ for i,c in enumerate(film['voice']):
     speaker=c.get('speaker',film.get('speaker','am_michael'))
     speed=c.get('speed',film.get('speed',.96))
     tag=hashlib.sha256(json.dumps([c['text'],speaker,speed]).encode()).hexdigest()[:12]
-    wav=takes/f'{i+1:02}-{tag}.wav'
+    wav=root/c['wav'] if 'wav' in c else takes/f'{i+1:02}-{tag}.wav'
+    if 'wav' in c and not wav.is_file():
+        raise FileNotFoundError(wav)
     if not wav.exists():
         if engine is None:
             from kokoro_onnx import Kokoro
@@ -76,12 +78,14 @@ for i,c in enumerate(film['voice']):
             engine=Kokoro(str(cache/'kokoro-v1.0.onnx'),str(cache/'voices-v1.0.bin'))
         pcm,sr=engine.create(c['text'],voice=speaker,speed=speed,lang='en-gb' if speaker.startswith('b') else 'en-us')
         sf.write(wav,pcm,sr,subtype='PCM_24')
-    raw,sr=sf.read(wav); gcd=math.gcd(rate,sr); raw=signal.resample_poly(raw,rate//gcd,sr//gcd)
+    raw,sr=sf.read(wav,always_2d=True); raw=raw.mean(axis=1)
+    gcd=math.gcd(rate,sr); raw=signal.resample_poly(raw,rate//gcd,sr//gcd)
     end=c['at']+len(raw)/rate
     next_at=film['voice'][i+1]['at'] if i+1<len(film['voice']) else film['duration']
     if end>next_at: raise ValueError(f'Take {i+1} overlaps the next cue by {end-next_at:.2f}s')
     c['end']=round(min(next_at,max(c['at']+1.8,end+.42)),3)
     active=raw[np.abs(raw)>.012]
+    if not active.size:raise ValueError(f'Silent voice take: {wav}')
     add(voice,c['at'],raw,.128/max(.01,np.sqrt(np.mean(active**2))))
     subs.extend([str(i+1),stamp(c['at'])+' --> '+stamp(c['end']),c.get('caption',c['text']),''])
 if (root / 'sound/cues.json').is_file():

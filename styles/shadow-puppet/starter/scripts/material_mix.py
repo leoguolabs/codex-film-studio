@@ -87,6 +87,16 @@ def render(root):
         samples = min(len(stereo),length-begin)
         if samples > 0:
             effects[begin:begin+samples] += stereo[:samples]
+    if 'master_ride_db' in settings:
+        from scipy.ndimage import maximum_filter1d
+        mix = voice + score + effects
+        ride = gain_curve(time, settings['master_ride_db']) * 10**(settings['master_gain_db']/20)
+        ceiling = 10**(settings.get('peak_dbfs', -1.5)/20)
+        peaks = maximum_filter1d(np.max(np.abs(mix*ride[:,None]), axis=1), size=961)
+        master_envelope = (ride*np.minimum(1,ceiling/np.maximum(peaks,1e-12)))[:,None]
+        for name, stem in [('voice-mix',voice),('score',score),('foley',effects),('mix',mix)]:
+            sf.write(audio/f'{name}.wav',stem*master_envelope,RATE,subtype='PCM_24')
+        return
     mix = voice + score + effects
     for name, data in [('score',score),('foley',effects),('premaster',mix)]:
         if np.max(abs(data))>=.999:
