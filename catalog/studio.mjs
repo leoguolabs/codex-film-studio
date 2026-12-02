@@ -24,6 +24,7 @@ const categories = {
   'line-chart-comedy':['animation'], 'art-deco':['animation','material'],
   'lidar-survey':['geography'], 'newsreel':['material'],
   'line-cutaway':['drawn','animation'],
+  'precise-mechanism':['animation'],
   'exploded-teardown':['animation','material'],
   'halftone-dossier':['animation','material'],
   'prismatic-atlas':['animation'],
