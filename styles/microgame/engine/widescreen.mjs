@@ -89,7 +89,8 @@ export function wideAnnotations(g,s,t,film,camera){
   lead('CENTRE LINE',742,202,projectPoint(camera,355,465));for(let i=0;i<3;i++){const pt=projectPoint(camera,255,475+i*95);label(String(i+1).padStart(2,'0'),pt[0]-45,pt[1],17);line(g,[[pt[0]-14,pt[1]],[pt[0]+15,pt[1]]],p.ink,.65)}
  }
  const railX=698;line(g,[[railX,159],[railX,443]],'#e1eff680',.65);for(let i=0;i<7;i++){let y=170+i*43;line(g,[[railX-5,y],[railX+5,y]],p.ink,.65);label(String(7-i),railX+12,y,11)}
- rr(g,738,421,190,53,0,null,p.ink,.8);line(g,[[738,447],[928,447]],p.ink,.6);label(`DWG ${s.command.replace(/[!.]/g,'')}-${String(s.game).padStart(2,'0')}`,747,435,12);label('DETAIL A / 2:1',747,461,11);label('mm',919,461,11,'right');
+ rr(g,738,421,190,53,0,null,p.ink,.8);line(g,[[738,447],[928,447]],p.ink,.6);const number=s.game==null?'':'-'+String(s.game).padStart(2,'0');
+ label(`DWG ${s.command.replace(/[!.]/g,'')}${number}`,747,435,12);label('DETAIL A / 2:1',747,461,11);label('mm',919,461,11,'right');
  if(t/dur>.76){rr(g,225,425,58,36,1,null,p.accent,1.5);text(g,'OK',254,443,23,p.accent,null,0,'monospace')}
 }
 export function wideCollage(g,{createCanvas,cache,time=0,garden=false}){
