@@ -13,7 +13,7 @@
     "heading_zh": "怎样让观众看见产品内部是怎么工作的？",
     "advice": "To explain a microphone, separate the grille, diaphragm and coil if the viewer needs to identify the parts. Cut through the assembly and follow the coil through the magnetic gap if the question is how sound becomes a signal. For an inspection sequence, a scan can isolate the part being examined.",
     "advice_zh": "讲动圈麦克风时，想让观众认清零件，可以用爆炸拆解依次移开网罩、振膜和音圈。想讲声音怎样变成电信号，可以用线稿剖面跟着音圈进入磁隙。要表现检测过程，则适合用全息扫描逐个定位部件。",
-    "styles": ["line-cutaway", "pictogram-motion", "exploded-teardown", "hologram-hud"]
+    "styles": ["iso-infographic", "line-cutaway", "pictogram-motion", "exploded-teardown", "hologram-hud"]
   },
   {
     "id": "science",

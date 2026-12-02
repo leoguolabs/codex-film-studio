@@ -728,5 +728,17 @@
       "method": "先在铜面刻出轮廓，揭纸印样，再用排线塑造明暗。把局部送入放大圆图，最后薄薄敷上一层颜色。",
       "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。"
     }
+  },
+  "iso-infographic": {
+    "en": {
+      "use": "Follow one visible part through a working landscape, such as a porthole in a canal lock or a marked fibre in a papermill.",
+      "method": "Give the map three-tone faces. Track the same part between close-up, cutaway and the final whole model.",
+      "check": "Follow the contact as the gates close or a wet sheet leaves the mould. The water gauge and the object should move together."
+    },
+    "zh": {
+      "use": "适合跟随一个小物件讲清工作过程，例如一扇过闸的舷窗，或纸坊里一根可辨认的纤维。",
+      "method": "把地形画成三面分色的等距模型，让同一个物件经过特写、剖面和最后的全景。",
+      "check": "留意闸门合拢、湿纸离开纸帘的交接瞬间，水尺读数要和物件的升降对得上。"
+    }
   }
 }
