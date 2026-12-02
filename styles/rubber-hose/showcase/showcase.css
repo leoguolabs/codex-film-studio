@@ -1,14 +1,14 @@
 @font-face {
   font-family: Showcard;
-  src: url("shrikhand.woff2");
+  src: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/28afa7a483280677abc46726caa292f473dc76aa/styles/rubber-hose/showcase/shrikhand.woff2");
 }
 @font-face {
   font-family: Marquee;
-  src: url("limelight.woff2");
+  src: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/28afa7a483280677abc46726caa292f473dc76aa/styles/rubber-hose/showcase/limelight.woff2");
 }
 @font-face {
   font-family: Playbill;
-  src: url("imfell.woff2");
+  src: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/28afa7a483280677abc46726caa292f473dc76aa/styles/rubber-hose/showcase/imfell.woff2");
 }
 :root {
   --ink: #201e19;
@@ -153,7 +153,7 @@ footer a:hover {
   pointer-events: none;
   opacity: 0.22;
   z-index: 8;
-  background-image: url("grain.png");
+  background-image: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/28afa7a483280677abc46726caa292f473dc76aa/styles/rubber-hose/showcase/grain.png");
   mix-blend-mode: multiply;
 }
 .opening,
