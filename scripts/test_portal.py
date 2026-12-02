@@ -66,11 +66,14 @@ class PortalTests(unittest.TestCase):
             build_site(demo, output, 'portal-test', published_roots, web_gallery=True)
             for style in catalog['styles']:
                 landing = style.get('landing', {})
-                if pin := landing.get('pinned_webp_revision'):
+                for suffix in ('.webp', '.avif'):
+                    pin = landing.get(f'pinned_{suffix[1:]}_revision')
+                    if not pin:
+                        continue
                     sources = [landing['page'], *landing['assets']]
                     pages = [name for name in sources if Path(name).suffix in {'.html', '.mjs', '.css'}]
                     public_text = '\n'.join((output / name).read_text() for name in pages)
-                    for image in (name for name in sources if name.endswith('.webp')):
+                    for image in (name for name in sources if name.endswith(suffix)):
                         self.assertIn(f'/{pin}/{image}', public_text)
                         self.assertFalse((output / image).exists())
                 if source := published_roots.get(style['id']):

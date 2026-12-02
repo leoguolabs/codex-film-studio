@@ -5,6 +5,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
 from scipy.ndimage import gaussian_filter1d
+from material_foley import recorded_effects
 ROOT=Path(__file__).resolve().parents[1]
 SR=48000
 timeline=json.loads((ROOT/'content/cues.json').read_text())
@@ -44,18 +45,23 @@ for b in range(math.ceil(end/beat)):
     if pitch:put(music,note(pitch,.83,'bell')*.087,t+.014,.24)
     if b%4==3 and pitch:put(music,note(pitch-12,.42,'reed')*.025,t+beat/2,-.12)
     if b%2:put(music,note(bass[(b//2)%len(bass)]+19,.32,'bell')*.026,t+beat*.48,-.42)
-for event in score['events']:
-    t=event.get('time')
-    if t is None:t=timeline['cues'][event['cue']]['start']+event.get('offset',0)
-    tone=event.get('kind','clack'); level=event.get('gain',.16)
-    for i in range(event.get('count',1)):
-        when=t+i*event.get('period',beat)
-        if tone in ('bell','bass','reed'):wave=note(event.get('midi',76),event.get('length',.95),tone)
-        else:
-            dur=.36 if tone=='whirr' else .085; u=np.arange(round(SR*dur))/SR
-            noise=sosfilt(butter(2,3800 if tone=='click' else 1250,fs=SR,output='sos'),rng.normal(size=len(u)))
-            wave=(noise*(.65+.35*np.cos(2*np.pi*28*u))+.27*np.sin(2*np.pi*(125 if tone=='clack' else 275)*u))*np.exp(-u*(11 if tone=='whirr' else 53))
-        put(foley,wave*level,when,event.get('pan',0))
+sheet_file=ROOT/'content/foley.json'
+sheet=json.loads(sheet_file.read_text()) if sheet_file.exists() else None
+if sheet and sheet['cues']:
+    foley=recorded_effects(ROOT,sheet,length/SR,SR)
+else:
+    for event in score['events']:
+        t=event.get('time')
+        if t is None:t=timeline['cues'][event['cue']]['start']+event.get('offset',0)
+        tone=event.get('kind','clack'); level=event.get('gain',.16)
+        for i in range(event.get('count',1)):
+            when=t+i*event.get('period',beat)
+            if tone in ('bell','bass','reed'):wave=note(event.get('midi',76),event.get('length',.95),tone)
+            else:
+                dur=.36 if tone=='whirr' else .085; u=np.arange(round(SR*dur))/SR
+                noise=sosfilt(butter(2,3800 if tone=='click' else 1250,fs=SR,output='sos'),rng.normal(size=len(u)))
+                wave=(noise*(.65+.35*np.cos(2*np.pi*28*u))+.27*np.sin(2*np.pi*(125 if tone=='clack' else 275)*u))*np.exp(-u*(11 if tone=='whirr' else 53))
+            put(foley,wave*level,when,event.get('pan',0))
 # Open a little space for speech; maintain the pulse through station changes.
 block=480
 rms=np.sqrt(np.mean(np.pad(speech,(0,(-len(speech))%block)).reshape(-1,block)**2,axis=1))

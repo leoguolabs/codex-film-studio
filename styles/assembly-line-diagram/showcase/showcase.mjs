@@ -6,8 +6,8 @@ let active=params.get('film')==='point'?'point':'clockwork';
 let soundFilm=active,track='score',films=[];
 const posters={clockwork:'clockwork-screen.webp',point:'point-screen.webp'};
 const copy={
-  clockwork:{synopsis:['A brass pin plucks a steel tooth. Follow the tune back through the little workshops to the first turn of the key.','音筒上的销钉依次拨动钢齿。木盒里响起的曲子，能一路追回钥匙的第一转。'],score:['A plucked bass counts time under the bright notes of the box.','低音拨弦数着拍子，八音盒清亮的音符从上面跳过。'],foley:['Ratchet clicks, turning gears and the release of a steel tooth.','棘轮咔嗒、齿轮转动，还有钢齿被拨响的一瞬。']},
-  point:{synopsis:['A blunt pencil clocks in for its shift. Inside a hand-cranked sharpener, a spinning steel cutter takes off ribbons of wood and leaves a point for the first line.','一支钝铅笔来上早班。手摇削笔器里，滚刀一圈圈削下木屑，露出能在白纸上画出第一道线的笔尖。'],score:['Short pitched pulses keep time for the pencil’s morning shift.','短促的乐音一拍接一拍，陪铅笔上完这趟早班。'],foley:['Listen for the crank, the rasp of the cutter and graphite meeting paper.','听摇柄起转、滚刀刮过木头，最后是石墨落上纸面。']}
+  clockwork:{synopsis:['A brass pin plucks a steel tooth. Follow the tune back through the little workshops to the first turn of the key.','音筒上的销钉依次拨动钢齿。木盒里响起的曲子，能一路追回钥匙的第一转。'],score:['The Brass Key Waltz pairs felt piano and pizzicato cello. Listen for the space it leaves for the steel teeth.','《黄铜钥匙圆舞曲》里，弱音钢琴和大提琴拨弦踏着三拍子，给钢齿留出回响的空隙。'],foley:['A hand winch gives the key its ratchet. Each pin releases a recorded music-box note.','上弦的咔嗒声取自手摇绞盘。销钉每松开一枚钢齿，就响起一个实录的八音盒单音。']},
+  point:{synopsis:['A blunt pencil clocks in for its shift. Inside a hand-cranked sharpener, a spinning steel cutter takes off ribbons of wood and leaves a point for the first line.','一支钝铅笔来上早班。手摇削笔器里，滚刀一圈圈削下木屑，露出能在白纸上画出第一道线的笔尖。'],score:['First Line on Paper gives the pencil a quick swing on clarinet, acoustic guitar and upright bass.','《纸上第一笔》让单簧管、木吉他和低音提琴摇摆起来，陪铅笔走过早班。'],foley:['A real pencil sharpener rasps under load. In the last shot the blade falls quiet and graphite drags across paper.','滚刀吃力时，听到的是实录的削笔声。最后一幕刀声停住，只留笔尖划过纸面的沙沙声。']}
 };
 const choose=(en,zh)=>lang==='en'?en:zh;
 const name=f=>choose(f.title,f.titleZh);
@@ -34,6 +34,7 @@ function selectFilm(id,reset){
 function setSound(reset){
   const f=films.find(f=>f.id===soundFilm);if(!f)return;
   $('sound-film').value=soundFilm;$('sound-note').textContent=choose(...copy[soundFilm][track]);
+  $('original-score').href=new URL(soundFilm+'-original.mp3',f.score).href;
   audio.setAttribute('aria-label',name(f)+' · '+choose(track==='score'?'Score':'Machine sounds',track==='score'?'原创配乐':'机械拟音'));
   document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===track)));
   if(reset){audio.pause();audio.src=f[track];audio.load();}
@@ -54,6 +55,6 @@ document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{track=b.data
 audio.addEventListener('play',()=>video.pause());video.addEventListener('play',()=>audio.pause());
 language();
 try{
-  const r=await fetch('media/films.json');if(!r.ok)throw new Error('Programme unavailable');
+  const r=await fetch('media/films.json?v=sound-edition-2');if(!r.ok)throw new Error('Programme unavailable');
   films=(await r.json()).films;selectFilm(active,true);setSound(true);
-}catch{ $('synopsis').textContent=choose('Open the films and sound recordings in the published programme.','可从已发布的节目单打开影片和原声。');$('direct').href='https://github.com/leoguolabs/codex-film-studio/releases/tag/factory-cutaway-double-bill-v1';$('direct').textContent=choose('Open programme ↗','打开节目单 ↗'); }
+}catch{ $('synopsis').textContent=choose('Open the films and sound recordings in the published programme.','可从已发布的节目单打开影片和原声。');$('direct').href='https://github.com/leoguolabs/codex-film-studio/releases/tag/factory-cutaway-sound-edition-v2';$('direct').textContent=choose('Open programme ↗','打开节目单 ↗'); }
