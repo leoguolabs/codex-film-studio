@@ -845,6 +845,23 @@
       "image": "docs/readme/frames/illuminated-folktale.jpg",
       "image_sha256": "8aaa11bfe5573efa7a3b40f01b2a0ed392cf60d77d782256022593a029774d03",
       "treatment": "Complete frame of the heron taking flight, resized to 768 × 432."
+    },
+    {
+      "style": "silkscreen-poster",
+      "source_video": "Before the Flats Turn White / English master",
+      "source_sha256": "54c442bc6c0d8086ccd45c32d80eca07d95d38a98fa884c41a4056779cec5777",
+      "title": "Before the Flats Turn White",
+      "title_zh": "盐田泛白之前",
+      "seconds": 9.0,
+      "frame": 216,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/silkscreen-poster.jpg",
+      "image_sha256": "206ec06983b18029c8f34b1fde273f0c6ae8ad637ce54d37b2769b0fc374262b",
+      "treatment": "Uncropped film frame, resized to 768 × 432."
     }
   ]
 }
