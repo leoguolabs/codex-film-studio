@@ -6,7 +6,23 @@ export const mix=(a,b,t)=>a+(b-a)*t;
 export const tau=Math.PI*2;
 export function path(g,p,close=false){g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath()}
 export function gold(g,x=0,y=0,w=1080,h=1920,t=0){let z=g.createLinearGradient(x,y,x+w,y+h);z.addColorStop(0,'#6F5220');z.addColorStop(.23,'#C9A24B');z.addColorStop(.42+.08*Math.sin(t),'#FFF4D2');z.addColorStop(.57+.08*Math.sin(t),'#F3D98B');z.addColorStop(.79,'#C9A24B');z.addColorStop(1,'#6F5220');return z}
-export function line(g,p,w=2,t=0,closed=false,alpha=1){g.save();g.globalAlpha*=alpha;path(g,p,closed);g.lineWidth=w+1.6;g.strokeStyle='#241808';g.stroke();g.lineWidth=w;g.strokeStyle=gold(g,p[0][0],p[0][1],300,420,t);g.stroke();g.lineWidth=.42;g.strokeStyle='rgba(255,244,210,.45)';g.stroke();g.restore()}
+export function line(g, points, width=2, phaseOrColor=0, closed=false, alpha=1){
+  g.save();
+  try {
+    g.globalAlpha*=alpha;
+    path(g,points,closed);
+    g.lineWidth=width+1.6;
+    g.strokeStyle='#241808';
+    g.stroke();
+    g.lineWidth=width;
+    g.strokeStyle=typeof phaseOrColor==='string' ? phaseOrColor
+      : gold(g,points[0][0],points[0][1],300,420,phaseOrColor);
+    g.stroke();
+    g.lineWidth=.42;
+    g.strokeStyle='rgba(255,244,210,.45)';
+    g.stroke();
+  } finally {g.restore();}
+}
 export function poly(g,p,base='#332717',light='#80652e',rim=true){let xs=p.map(v=>v[0]),ys=p.map(v=>v[1]);const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;let z=g.createLinearGradient(x,y,x+w,y+h*.5);z.addColorStop(0,light);z.addColorStop(.42,base);const end={'#bd8c68':'#b07a58','#a5684a':'#a46c4e','#a97350':'#ae7854','#8E1B2E':'#5a1220','#1D6B57':'#153e31','#163f31':'#123729','#b9a878':'#d4c7a5','#b2a475':'#d8cba9','#627b4e':'#284c37'}[base]||'#0b0907';z.addColorStop(1,end);path(g,p,true);g.fillStyle=z;g.fill();if(rim)line(g,p,1.5,0,true)}
 export function rect(g,x,y,w,h,base='#20180e',light='#6a5325'){poly(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],base,light)}
 export function ellipse(g,x,y,rx,ry,fill=C.gold,stroke=true){g.beginPath();g.ellipse(x,y,Math.abs(rx),Math.abs(ry),0,0,tau);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=gold(g,x-rx,y-ry,rx*2,ry*2);g.lineWidth=1.5;g.stroke()}}
