@@ -1,4 +1,4 @@
-"""Score the chart and synthesize its stepper and nib from the captured machine clock."""
+"""Score the chart and render the carriage and nib from the captured machine clock."""
 import json
 from pathlib import Path
 import numpy as np
@@ -55,24 +55,37 @@ else:
             if degree is not None:play(at+beat*(j+.02),key+24+degree,.047,1.35,'mallet',.32)
     for delay,gain in [(.04,.10),(.079,.07),(.143,.055),(.213,.03)]:
         d=round(delay*sr);score[d:]+=gain*score[:-d,::-1]
-active=np.array([c[6]!='card' for c in clock])
-def motion(col):
-    return np.interp(t,np.arange(len(clock))/30,np.array([c[col] for c in clock])*active)
-v=np.clip(motion(4),0,280); down=motion(3)
-phase=np.cumsum(2*np.pi*(72+2.7*v)/sr)
-motor=(np.sin(phase)+.24*np.sin(2*phase)+.14*np.sin(3*phase))*np.sqrt(v/260)*.078
-noise=sosfilt(butter(2,[800,5200],fs=sr,btype='bandpass',output='sos'),rng.normal(size=n))
-scratch=noise*down*np.minimum(1,v/70)*.030
-pan=np.clip((motion(0)-297)/700,-.32,.32)
-machine[:,0]=(motor+scratch)*np.sqrt(.5-pan);machine[:,1]=(motor+scratch)*np.sqrt(.5+pan)
-for i,c in enumerate(clock[1:],1):
-    if not active[i]:continue
-    if c[7]!=clock[i-1][7] and c[7] in ('grip','drop','lift'):
-        grip=c[7]=='grip';local=np.arange(sr//9)/sr
-        tap=np.exp(-local*(38 if grip else 85))*(np.sin(2*np.pi*(740 if grip else 1210)*local)+.35*rng.normal(size=len(local)))
-        add(machine,i/30,tap*(.19 if grip else .075),float(pan[min(n-1,i*1600)]))
-room=(.003*np.sin(2*np.pi*60*t)+.0008*rng.normal(size=n))
-machine+=room[:,None]
+bank_path = Path('audio/foley/bank.json')
+if bank_path.is_file():
+    from plotter_foley import render_foley
+    machine, events = render_foley(clock, bank_path, sr)
+    # Match a quiet moving bed across recording sessions while preserving jaw attacks.
+    active_frames = np.array([row[6] != 'card' for row in clock])
+    moving = machine.reshape(len(clock), -1, 2)[active_frames]
+    if moving.size and np.any(moving):
+        rms = np.sqrt(np.mean(moving ** 2))
+        machine *= min(.027 / rms, .40 / np.max(np.abs(moving)))
+    Path('audio/foley-cues.json').write_text(json.dumps(events, indent=2) + '\n')
+else:
+    Path('audio/foley-cues.json').unlink(missing_ok=True)
+    active=np.array([c[6]!='card' for c in clock])
+    def motion(col):
+        return np.interp(t,np.arange(len(clock))/30,np.array([c[col] for c in clock])*active)
+    v=np.clip(motion(4),0,280); down=motion(3)
+    phase=np.cumsum(2*np.pi*(72+2.7*v)/sr)
+    motor=(np.sin(phase)+.24*np.sin(2*phase)+.14*np.sin(3*phase))*np.sqrt(v/260)*.078
+    noise=sosfilt(butter(2,[800,5200],fs=sr,btype='bandpass',output='sos'),rng.normal(size=n))
+    scratch=noise*down*np.minimum(1,v/70)*.030
+    pan=np.clip((motion(0)-297)/700,-.32,.32)
+    machine[:,0]=(motor+scratch)*np.sqrt(.5-pan);machine[:,1]=(motor+scratch)*np.sqrt(.5+pan)
+    for i,c in enumerate(clock[1:],1):
+        if not active[i]:continue
+        if c[7]!=clock[i-1][7] and c[7] in ('grip','drop','lift'):
+            grip=c[7]=='grip';local=np.arange(sr//9)/sr
+            tap=np.exp(-local*(38 if grip else 85))*(np.sin(2*np.pi*(740 if grip else 1210)*local)+.35*rng.normal(size=len(local)))
+            add(machine,i/30,tap*(.19 if grip else .075),float(pan[min(n-1,i*1600)]))
+    room=(.003*np.sin(2*np.pi*60*t)+.0008*rng.normal(size=n))
+    machine+=room[:,None]
 for c in cues:
     a,rate=sf.read(c['wav']);a=resample_poly(a,sr,rate) if rate!=sr else a
     start=round(sr*c['start']);level=np.sqrt(np.mean(a[np.abs(a)>.018]**2))

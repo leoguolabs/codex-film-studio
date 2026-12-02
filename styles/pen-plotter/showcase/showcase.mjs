@@ -1,4 +1,4 @@
-import { waves } from "./waves.mjs";
+import { waves } from "./waves.mjs?v=sound-v2";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -243,6 +243,7 @@ const editions = {
     duration: 48.4,
     poster: "art/water.webp",
     master: "The-Quiet-Between-Two-Ripples.mp4",
+    scoreTitle: "Still Water, Red Ink",
     synopsis: [
       "Two needles tap the water together. Where one crest meets an equal trough, the red pen finds a line of still water.",
       "两根针同时轻点水面。一道波峰遇上同样深的波谷，红笔在两者之间找到了一线静水。",
@@ -260,6 +261,7 @@ const editions = {
     duration: 50.5,
     poster: "art/gear.webp",
     master: "The-Seventh-Lap.mp4",
+    scoreTitle: "Seven Turns Home",
     synopsis: [
       "A 21-tooth wheel rolls inside a ring of 60. Its centre comes home on every lap. Its off-centre pen takes seven.",
       "21 齿的小轮沿着 60 齿的大环滚动。每转一圈，轮心都回到原位。偏心的笔尖却要走完七圈。",
@@ -273,7 +275,7 @@ const editions = {
   },
 };
 const release =
-  "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/";
+  "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/";
 let activeFilm = "water",
   track = "machine",
   soundFilm = "water",
@@ -337,6 +339,13 @@ function drawWave() {
     ctx.fillRect(x, (95 - h) / 2, 2.6, h);
   });
 }
+function labelSound() {
+  const title = track === "score"
+    ? editions[soundFilm].scoreTitle
+    : word(["Carriage, clamp and paper", "滑架、夹爪与纸面"]);
+  $("#track-label").textContent = title;
+  audio.setAttribute("aria-label", localTitle(editions[soundFilm]) + " · " + title);
+}
 function chooseSound() {
   audio.pause();
   soundFilm = $("#sound-film").value;
@@ -345,14 +354,7 @@ function chooseSound() {
   all("[data-track]").forEach((b) =>
     b.setAttribute("aria-pressed", b.dataset.track === track),
   );
-  audio.setAttribute(
-    "aria-label",
-    word(
-      track === "score"
-        ? ["Chamber score", "室内乐"]
-        : ["Motors and nib", "电机与笔尖"],
-    ),
-  );
+  labelSound();
   drawWave();
 }
 $("#sound-film").onchange = chooseSound;
@@ -382,14 +384,7 @@ function language() {
   all(".all,.brand").forEach(
     (a) => (a.href = "../../../?lang=" + (zh ? "zh" : "en") + "#library"),
   );
-  audio.setAttribute(
-    "aria-label",
-    word(
-      track === "score"
-        ? ["Chamber score", "室内乐"]
-        : ["Motors and nib", "电机与笔尖"],
-    ),
-  );
+  labelSound();
   updatePlateText();
   renderFilmText();
   queueScroll();
