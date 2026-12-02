@@ -26,3 +26,32 @@ export function cubicRibbonPath(points,{rootWidth=6,tipWidth=0.5,steps=24}={}){
  const edge=pts=>{let path='';for(let i=1;i<pts.length-1;i++)path+=` Q ${pts[i]} ${(pts[i][0]+pts[i+1][0])/2} ${(pts[i][1]+pts[i+1][1])/2}`;return path+` L ${pts.at(-1)}`;};
  return `M ${left[0]}${edge(left)} Q ${d} ${right.at(-1)}${edge(right.reverse())} Z`;
 }
+
+/** Trace the visible lit region of a sphere under distant directional light.
+ * Use view coordinates: +X right, +Y down, +Z toward the viewer.
+ * The path can fill a colour plane or clip a detailed illustration.
+ */
+export function traceLitSphere(ctx, radius, light) {
+  if (!Number.isFinite(radius) || radius <= 0 || !Array.isArray(light) ||
+      light.length !== 3 || !light.every(Number.isFinite)) {
+    throw new RangeError('Expected a positive radius and three finite light coordinates');
+  }
+  const [x, y, z] = light;
+  const length = Math.hypot(x, y, z);
+  if (!Number.isFinite(length) || length === 0) throw new RangeError('Light direction must be nonzero');
+  const depth = z / length;
+  ctx.beginPath();
+  if (Math.hypot(x, y) === 0) {
+    if (z > 0) ctx.arc(0, 0, radius, 0, Math.PI * 2);
+  } else {
+    ctx.save();
+    ctx.rotate(Math.atan2(y, x));
+    ctx.arc(0, 0, radius, -Math.PI / 2, Math.PI / 2);
+    if (depth === 0) ctx.lineTo(0, -radius);
+    else ctx.ellipse(0, 0, Math.abs(depth) * radius, radius, 0,
+      Math.PI / 2, Math.PI * 1.5, depth < 0);
+    ctx.restore();
+  }
+  ctx.closePath();
+  return (1 + depth) / 2;
+}
