@@ -141,7 +141,7 @@ for (const [index, s] of film.sheets.entries()) {
     keys.set(index, await raster(key));
   }
   const rep =
-    s.representAt ?? (index === film.sheets.length - 1 ? s.seconds - 7.2 : s.seconds * 0.58);
+    Math.max(0, Math.min(s.seconds, s.representAt ?? (index === film.sheets.length - 1 ? s.seconds - 7.2 : s.seconds * 0.58)));
   const proof = mk(),
     p = proof.getContext('2d');
   p.drawImage(base, 0, 0);
@@ -188,7 +188,7 @@ function backdrop(x) {
 }
 function drawSheet(x, i, t) {
   const s = film.sheets[i],
-    local = Math.max(0, t - times[i]),
+    local = Math.max(0, Math.min(s.seconds, t - times[i])),
     beg = s.reprint ? 1.38 : 0.35;
   x.save();
   x.translate(slot(i), 0);
@@ -220,9 +220,9 @@ function drawSheet(x, i, t) {
     s.weather?.(x, poseTime(local, s.weatherFps ?? film.weatherFps ?? 12), s.seconds);
     x.restore();
     x.save();
-    x.globalAlpha = ss((local - (introLayers.has(i) ? beg + 2.0 : 0.55)) / 0.3);
+    const revealed = ss((local - (introLayers.has(i) ? beg + 2.0 : 0.55)) / 0.3);
     const closing = s.cartoucheAt ?? s.seconds - (i === film.sheets.length - 1 ? 8.7 : 2.55);
-    x.globalAlpha = ss((local - closing) / 0.28);
+    x.globalAlpha = revealed * ss((local - closing) / 0.28);
     if (x.globalAlpha > 0) {
       x.translate(0, 8 * (1 - x.globalAlpha));
       slip(x, s, i);
@@ -287,7 +287,8 @@ function frame(n) {
     cx = track + W / 2 + (view.x ?? 0) * (1 - slide) - stride * slide,
     cy = H / 2 + (view.y ?? 0) * (1 - slide);
   if (pull) {
-    const fit = W / (stride * plates.length - gap + 600);
+    // Fit between the title and footer even when only one or two prints are mounted.
+    const fit = Math.min(W / (stride * plates.length - gap + 600), (H - 2 * 378) / H);
     z = lerp(z, fit, pull);
     cx = lerp(cx, (stride * plates.length - gap) / 2, pull);
     cy = lerp(cy, H / 2, pull);
@@ -304,9 +305,14 @@ function frame(n) {
   backdrop(ctx);
   for (let k = 0; k < plates.length; k++) {
     if (slot(k) + W < cx - W / (2 * z) - 100 || slot(k) > cx + W / (2 * z) + 100) continue;
-    if (pull > 0 && (k !== i || z < 0.45)) {
+    const miniature = pull === 0 ? 0 : k === i ? ss((pull - 0.65) / 0.3) : 1;
+    if (miniature < 1) drawSheet(ctx, k, pull > 0 ? elapsed - 7.2 : t);
+    if (miniature > 0) {
+      ctx.save();
+      ctx.globalAlpha = miniature;
       ctx.drawImage(plates[k].thumb, slot(k), 0, W, H);
-    } else drawSheet(ctx, k, pull > 0 ? elapsed - 7.2 : t);
+      ctx.restore();
+    }
   }
   ctx.restore();
   const c = cues.find((v) => v.start <= t && t < v.end);
