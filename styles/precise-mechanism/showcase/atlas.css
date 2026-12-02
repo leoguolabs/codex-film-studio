@@ -8,3 +8,5 @@ html[lang^=zh] h1,html[lang^=zh] h2,html[lang^=zh] h3{font-family:"Songti SC","S
 
 :root{--nav-height:62px}header{height:var(--nav-height);position:sticky;top:0;z-index:4;background:var(--paper)}.journey{height:calc(100svh - var(--nav-height) + min(100vh,850px))}.pinned{height:calc(100svh - var(--nav-height));top:var(--nav-height);padding-block:clamp(12px,2.3vh,30px)}.model{max-height:57svh}#screening{scroll-margin-top:var(--nav-height)}.make{padding:20px var(--edge);border-bottom:1px solid var(--line)}.make summary{font-size:.9rem;cursor:pointer}.make film-agent-start{display:block;margin:14px 0}
 @media(max-width:760px){:root{--nav-height:50px}.model{max-height:35svh}}@media(prefers-reduced-motion:reduce){.journey,.pinned{height:auto}.pinned{position:relative;top:auto}}
+
+.audition{color:#e3c27e;text-align:left;justify-self:start;padding:8px 0;border-bottom:1px solid currentColor;font-size:.88rem}.credits{margin-top:6px;font-size:.82rem;color:#d9d9ca}.credits summary{cursor:pointer}.credits a{text-decoration:underline;text-underline-offset:.2em}.credits p{font-size:.9rem;line-height:1.5}
