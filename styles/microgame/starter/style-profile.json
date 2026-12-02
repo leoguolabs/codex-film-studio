@@ -1,7 +1,7 @@
 {
   "id": "microgame",
-  "width": 540,
-  "height": 960,
+  "width": 960,
+  "height": 540,
   "background": "#a73998",
   "ink": "#21182e",
   "accent": "#f2c642",
