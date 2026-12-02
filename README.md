@@ -14,34 +14,6 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Gilded Miniature · turn the gold leaf ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">The Bell Under the Tide · enter the painted coast ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · from the quay to the blue door ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Score Track · wind the clock ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">The Missing Minute at Black Fell · climb to the observatory ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en">Into the Rings · fly from Saturn to a molecule ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en">Catch the light · through a hand-drawn pinhole ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">The Paper Coast · turn the pop-up book ↗</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en#sound">Listen to the Gemini scores</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=en">Anatomy of a Voice · open the microphone and hear the Gemini scores ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=en">Night Windows · enter the paper lightbox ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=en">Between Strokes · unroll two ink films ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en">Cut from the Dark · pull a woodcut print ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en#sound">Woodcut sound room ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en">Midway Press · pull a three-colour print ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Island Post · carry a postcard across the strait ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the Red Line · scroll with the plotter ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en">Rubber Hose Matinee · hand-crank the cartoons ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Factory Cutaway Theatre · wind the music box ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Salt &amp; Water · pull the inks and lift the lock ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en">Brass-Pin Atlas Theatre · scroll the map and watch two histories ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">The Last Piece · Unfold the manual ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#sound">Listen to the Foldout Manual scores and Foley ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en">A Pop &amp; a Pirouette · tablet sketch films ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=en">City Symphony · scroll through three films ↗</a> ·
-  <a href="#the-style-atlas">Explore styles</a> ·
   <a href="#make-your-film">Start creating</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="README.zh-CN.md">简体中文</a>
