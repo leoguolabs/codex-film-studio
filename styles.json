@@ -3441,6 +3441,76 @@
       "preview_zh": "docs/readme/frames/copperplate.jpg",
       "preview_kind": "frame",
       "preview_showcase": "copperplate-double-bill"
+    },
+    {
+      "id": "precise-mechanism",
+      "name": "Mechanism Atlas",
+      "name_zh": "分色机械图谱",
+      "description": "Turn a film transport, then listen to a music box. Two cutaway films follow the instant a pin lets go.",
+      "description_zh": "转动胶片输送装置，再听一只八音盒。两部剖面短片都追到了拨销松开的那一瞬间。",
+      "status": "renderer-ready",
+      "status_note": "Editable depth-tested cel renderer, part profiles and synchronized English sound.",
+      "status_note_zh": "可编辑的三维分色、机械剖面与英文声音工具。",
+      "guide": "styles/precise-mechanism/STYLE.md",
+      "readme": "styles/precise-mechanism/README.md",
+      "prompt": "styles/precise-mechanism/prompt.txt",
+      "template": "styles/precise-mechanism/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "scripts/render.py",
+      "renderer_entry": "film.py",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "mechanism-atlas-double-bill",
+          "title": "Between movements · two English films",
+          "title_zh": "动作里的瞬间 · 两部英文短片",
+          "page": "styles/precise-mechanism/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/precise-mechanism/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/precise-mechanism.jpg",
+      "preview_zh": "docs/readme/frames/precise-mechanism.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "mechanism-atlas-double-bill",
+      "public_assets": "styles/precise-mechanism/demo-assets.json",
+      "landing": {
+        "page": "styles/precise-mechanism/showcase/index.html",
+        "assets": [
+          "styles/precise-mechanism/showcase/atlas.css",
+          "styles/precise-mechanism/showcase/atlas.mjs",
+          "styles/precise-mechanism/showcase/cover.webp",
+          "styles/precise-mechanism/showcase/note-poster.webp",
+          "styles/precise-mechanism/showcase/picture-poster.webp",
+          "styles/precise-mechanism/showcase/serif-OFL.txt",
+          "styles/precise-mechanism/showcase/serif.woff2",
+          "styles/precise-mechanism/showcase/waveforms.json",
+          "styles/precise-mechanism/showcase/wheel-0.webp",
+          "styles/precise-mechanism/showcase/wheel-1.webp",
+          "styles/precise-mechanism/showcase/wheel-2.webp",
+          "styles/precise-mechanism/showcase/wheel-3.webp",
+          "styles/precise-mechanism/showcase/wheel-4.webp"
+        ],
+        "pinned_webp_revision": "068decd2c55c0cc74acea5ab75760ed1a24c7d8e",
+        "card_action": "Turn the handle",
+        "card_action_zh": "转动手柄",
+        "readme_action": "Turn the handle",
+        "readme_action_zh": "转动手柄"
+      }
     }
   ],
   "capability_schema_version": 2

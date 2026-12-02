@@ -277,6 +277,16 @@ class ReproductionTests(unittest.TestCase):
                         subprocess.run(['node', '--input-type=module'], input=source + '\n' + probe,
                                        text=True, cwd=p, check=True)
                         continue
+                    if entry['id'] == 'precise-mechanism':
+                        import ast
+                        source = (p / entry['renderer_entry']).read_text()
+                        film_class = next(node for node in ast.parse(source).body
+                                          if isinstance(node, ast.ClassDef) and node.name == 'Film')
+                        self.assertIn('frame', [node.name for node in film_class.body if isinstance(node, ast.FunctionDef)])
+                        self.assertFalse(json.loads((p / 'content/narration.json').read_text())['lines'])
+                        for asset in ('engine/plate.py', 'engine/solid.py', 'engine/atlas.py', 'scripts/render.py'):
+                            self.assertTrue((p / asset).is_file())
+                        continue
                     if entry.get('render_script', '').endswith('.py'):
                         self.assertTrue((p / entry['render_script']).is_file())
                         self.assertTrue((p / entry['renderer_entry']).is_file())

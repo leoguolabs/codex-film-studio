@@ -930,6 +930,23 @@
       "image": "docs/readme/frames/copperplate.jpg",
       "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
       "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
+    },
+    {
+      "style": "precise-mechanism",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4",
+      "source_sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
+      "title": "One Picture at Rest",
+      "title_zh": "静止的一格",
+      "seconds": 22.833333333333332,
+      "frame": 548,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/precise-mechanism.jpg",
+      "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
+      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
     }
   ]
 }
