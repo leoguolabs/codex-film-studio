@@ -163,6 +163,8 @@ For Stained Glass, build the four illustrated lancets with the blank glass and l
 
 For Pop Art (pop-art, 波普丝网印刷), use the page-anchored four-ink printer and the English caption slip. For a fresh skill-only production, give the independent author the pop-art-print-film skill and its blank kit. Retain the first encode before matching its poster, dot, plate and wall shots to the comparison film. For final audio, retain the Gemini performance, edit its phrases to picture and use frame-marked recordings of each material. Deliver isolated music and Foley as well as the mix.
 
+For `foldout-manual`, follow the copied SOUND.md and place recorded material contacts on picture frames. Carry one contact across inset changes and time repeated friction to the visible rotation.
+
 For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a physical change. Follow starter/SOUND.md for Gemini music and frame-spotted recorded Foley. The standalone `pictogram-motion-film` skill supports reference-blind production.
 
 For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the Gemini performance and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
