@@ -7,7 +7,10 @@ const angle=Math.PI*2;
 const images={};
 const marks=[0,.36,.65,1];
 const words={en:['Overture','Letter street','The handoff','The last letter'],zh:['序曲','字母街','暗中交接','最后一个字母']};
-const captions={en:['','The brass is waiting.','Pass the tuning fork.','The fork becomes the U.'],zh:['','铜管声部在等第一拍。','两只手，交接一把音叉。','音叉落下，补全了 U。']};
+const cutLabels = {
+ en: ['', 'Walk the letters on film', 'Watch the handoff', 'See the fork become the U'],
+ zh: ['', '看正片里的字母街', '看两只手交接音叉', '看音叉嵌进片名']
+};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 export function mountTheatre(getLanguage){
  const roll=document.querySelector('#roll'),stage=document.querySelector('#theatre'),canvas=document.querySelector('#rostrum'),ctx=canvas.getContext('2d');
@@ -50,27 +53,34 @@ export function mountTheatre(getLanguage){
   const x=left+sw*(.485+k*.033),rh=Math.min(h*.36,sw*.135);runner(x,bottom,rh,3+p*145);
   graphic('note',x+rh*.21,bottom-rh*(.39+.16*Math.sin(k*angle)),rh*.15,rh*.225);
  }
- function handoff(w,h,p){
-  fill(w,h,palette.ink);const k=phase(p,.48,.73),rad=Math.min(w*.34,h*.34)*(1+.10*k),x=w*.52,y=h*.45;
+ function handoffLayout(w,h,p){
+  const k=phase(p,.48,.73), rad=Math.min(w*.34,h*.34)*(1+.10*k);
+  const x=w*.52, y=h*.45, pw=Math.min(w*1.17,rad*3.14), ph=pw*.39;
+  const top=y+rad*.65-ph, meet=phase(p,.535,.64), part=phase(p,.665,.738);
+  const left=(meet-1)*pw*.15-part*pw*.07, right=(1-meet)*pw*.16+part*pw*.12;
+  return {k,rad,x,y,pw,ph,top,left,right,gripX:x+(p<.655?left:right),gripY:top+ph*.40};
+ }
+ function handoff(w,h,layout){
+  const {k,rad,x,y,pw,ph,top,left,right}=layout, cast=images.handoff;
+  fill(w,h,palette.ink);
   disc(x+3,y+5,rad*1.02,'#524436');disc(x,y,rad,palette.paper);
-  const pw=Math.min(w*1.17,rad*3.14),ph=pw*.39,top=y+rad*.65-ph;
-  const cast=images.handoff,meet=phase(p,.535,.64),part=phase(p,.665,.738);
-  const left=(meet-1)*pw*.15-part*pw*.07,right=(1-meet)*pw*.16+part*pw*.12;
   if(cast?.naturalWidth){
    ctx.drawImage(cast,0,0,500,390,x-pw*.5+left,top,pw*.5,ph);
    ctx.drawImage(cast,500,0,500,390,x+right,top,pw*.5,ph);
   }
-  const fh=ph*.30,fx=x+(p<.655?left:right);
-  graphic('fork',fx-fh*.327,top+ph*.40-fh*.90,fh*.655,fh);
   stroke([[w*.11,y+rad*.65],[w*.9,y+rad*.645]],3,palette.paper);
   for(let i=0;i<17;i++){const dx=(i-2)*w*.083-k*w*.035,up=y+rad*.83+h*(.025*Math.sin(i*4));
    polygon([[dx,up],[dx+w*.078,up-2],[dx+w*.073,h],[dx+1,h]],i%3?palette.red:'#9d3221');
    for(let j=1;j<=3;j++)polygon([[dx+w*.017*j,up+8],[dx+w*(.017*j+.007),up+7],[dx+w*(.017*j+.006),up+17],[dx+w*.017*j,up+18]],palette.gold);
   }
  }
- function title(w,h,p){
-  fill(w,h,palette.paper);const k=phase(p,.76,.96),cw=Math.min(w*(w<760?1.25:1.04),h*1.8),ch=cw*9/16;
-  const x=(w-cw)/2,y=h*.47-ch*.50;
+ function titleLayout(w,h){
+  const cw=Math.min(w*(w<760?1.25:1.04),h*1.8), ch=cw*9/16;
+  return {cw,ch,x:(w-cw)/2,y:h*.47-ch*.50};
+ }
+ function title(w,h,p,layout){
+  const {cw,ch,x,y}=layout;
+  fill(w,h,palette.paper);
   for(let i=-4;i<18;i++){const x0=i*w*.12;stroke([[x0,h],[x0+w*.36,0]],.65,'#dbcfb3')}
   const plate=images['witness-letters'];
   if(plate?.naturalWidth){
@@ -83,10 +93,22 @@ export function mountTheatre(getLanguage){
     ctx.drawImage(plate,l*1.5,top*1.5,(r-l)*1.5,(bottom-top)*1.5,x+l*a+offset,y+top*a+dy,(r-l)*a,(bottom-top)*a);i++;
    }
   }
-  // Socket and fork use the same 960-unit rostrum as the bespoke MUTE lettering.
-  const a=cw/960,fh=241*a,fx=x+412*a,fy=y+282*a-(1-k)*h*.58;
-  ctx.save();ctx.translate(fx,fy);ctx.rotate((1-k)*-.78-.023);graphic('fork',-90*a,-fh*.90,180*a,fh);ctx.restore();
   runner(x+cw*.912,y+ch*.805,ch*.11,3);stroke([[x+cw*.11,y+ch*.83],[x+cw*.94,y+ch*.82]],2,palette.ink)
+ }
+ // The same cutout changes hands, lifts over the passing paper edge, and seats
+ // in the hole in the original 960-unit title. Every pose also works in reverse.
+ function drawFork(p,h,hand,plate){
+  const travel=phase(p,.696,.952), arc=Math.sin(Math.PI*travel);
+  const lerp=(from,to)=>from+(to-from)*travel;
+  const unit=plate.cw/960, heldHeight=hand.ph*.30;
+  const x=lerp(hand.gripX,plate.x+412*unit);
+  const y=lerp(hand.gripY,plate.y+282*unit)-h*.23*arc;
+  const width=lerp(heldHeight*.655,180*unit), height=lerp(heldHeight,241*unit);
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(-.40*arc-.023*travel);
+  graphic('fork',-width*.5,-height*.90,width,height);
+  ctx.restore();
  }
  function reveal(w,h,x,draw){if(x<=0)return;if(x>=1){draw();return}
   const edge=(w+h*.37)*x;ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(edge,0);ctx.lineTo(edge-h*.37,h);ctx.lineTo(0,h);ctx.closePath();ctx.clip();draw();ctx.restore()}
@@ -97,14 +119,27 @@ export function mountTheatre(getLanguage){
   const mast=document.querySelector('.mast').offsetHeight;
   const p=reduced.matches?manual:clamp((mast-roll.getBoundingClientRect().top)/(roll.offsetHeight-h));
   const a=p<.215?0:p<.497?1:p<.765?2:3;
-  if(p<.263){opening(w,h,Math.min(.25,p));reveal(w,h,phase(p,.145,.263),()=>street(w,h,p))}
-  else if(p<.55){street(w,h,p);reveal(w,h,phase(p,.453,.55),()=>handoff(w,h,p))}
-  else if(p<.805){handoff(w,h,p);reveal(w,h,phase(p,.717,.805),()=>title(w,h,p))}
-  else title(w,h,p);
+  if(p<.263){
+   opening(w,h,Math.min(.25,p));reveal(w,h,phase(p,.145,.263),()=>street(w,h,p));
+  }else if(p<.453){
+   street(w,h,p);
+  }else{
+   const hand=handoffLayout(w,h,p), plate=titleLayout(w,h);
+   if(p<.55){
+    street(w,h,p);
+    reveal(w,h,phase(p,.453,.55),()=>{handoff(w,h,hand);drawFork(p,h,hand,plate)});
+   }else{
+    if(p<.805){
+     handoff(w,h,hand);
+     reveal(w,h,phase(p,.717,.805),()=>title(w,h,p,plate));
+    }else title(w,h,p,plate);
+    drawFork(p,h,hand,plate);
+   }
+  }
   const v=1-phase(p,.085,.174);lead.style.opacity=v;lead.style.transform='translateX('+(-32*(1-v))+'px)';lead.style.visibility=v===0?'hidden':'visible';
   stage.dataset.act=a;const l=getLanguage();
   stage.querySelector('.wheel span').textContent=reduced.matches?(l==='zh'?'选择纸景':'Choose a scene'):(l==='zh'?'滚动翻动纸景':'Scroll to work the paper');
-  cue.textContent=captions[l][a];where.textContent=words[l][a];stage.dataset.position=p.toFixed(4);
+  cue.textContent=cutLabels[l][a];where.textContent=words[l][a];stage.dataset.position=p.toFixed(4);
   stops.forEach((b,i)=>b.setAttribute('aria-current',String(i===a)));
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(render)}

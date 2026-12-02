@@ -3217,8 +3217,8 @@
       "id": "spy-titles",
       "name": "Cut-Paper Spy Titles",
       "name_zh": "剪纸谍影片头",
-      "description": "A stage manager chases a missing downbeat. A chipped tuning fork crosses a dark opera pit. Travel through their cut-paper credits and watch both English films.",
-      "description_zh": "舞台监督追着一枚金音符，缺角音叉穿过暗下来的乐池。滚动翻动纸景，再看两部英文谍影片头。",
+      "description": "A missing beat sends a stage manager through the credits. Follow a chipped tuning fork across an opera pit and into the title, then play the matching scene in either film.",
+      "description_zh": "舞台监督追着丢失的节拍穿过署名。滚动鼠标，跟随缺角音叉穿过乐池、嵌进片名；点纸条就能看正片里的这一幕。",
       "status": "renderer-ready",
       "status_note": "Editable paper, lettering, silhouette and synchronized scoring kit.",
       "status_note_zh": "可编辑纸片、字形、剪影和同步配乐工具。",
@@ -3283,10 +3283,10 @@
           "styles/spy-titles/starter/fonts/leaguegothic-OFL.txt",
           "styles/spy-titles/starter/fonts/leaguespartan-OFL.txt"
         ],
-        "card_action": "Work the paper theatre",
-        "card_action_zh": "滚动翻动纸景",
-        "readme_action": "Chase the missing downbeat",
-        "readme_action_zh": "进入剪纸剧场，追回第一拍",
+        "card_action": "Scroll the paper theatre",
+        "card_action_zh": "滚动剪纸剧场",
+        "readme_action": "Enter the scrolling paper theatre",
+        "readme_action_zh": "进入滚轮剪纸剧场",
         "pinned_webp_revision": "38d4c878724effc16d6caa4fda06fe1c1650f2fc"
       }
     },

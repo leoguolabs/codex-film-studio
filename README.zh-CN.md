@@ -584,8 +584,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>51 / <code>spy-titles</code></sub>
 <h3>剪纸谍影片头</h3>
 <sub>Cut-Paper Spy Titles</sub>
-<p>舞台监督追着一枚金音符，缺角音叉穿过暗下来的乐池。滚动翻动纸景，再看两部英文谍影片头。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入剪纸剧场，追回第一拍</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>舞台监督追着丢失的节拍穿过署名。滚动鼠标，跟随缺角音叉穿过乐池、嵌进片名；点纸条就能看正片里的这一幕。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入滚轮剪纸剧场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
