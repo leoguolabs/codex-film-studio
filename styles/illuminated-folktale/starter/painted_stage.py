@@ -17,6 +17,20 @@ class Camera:
         if self.zoom <= 0 or min(self.size) <= 0:
             raise ValueError("Use a positive zoom and a nonempty picture.")
 
+    @classmethod
+    def frame_points(cls, points, size, margin=32, max_zoom=1):
+        """Contain painted contact marks at the delivery size, with a screen-space margin."""
+        points = tuple(points)
+        if not points or margin < 0 or 2 * margin >= min(size) or max_zoom <= 0:
+            raise ValueError('A detail crop needs marks, positive zoom and a visible margin.')
+        xs, ys = zip(*points)
+        center = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+        zoom = max_zoom
+        for extent, span in zip(size, (max(xs) - min(xs), max(ys) - min(ys))):
+            if span:
+                zoom = min(zoom, (extent - 2 * margin) / span)
+        return cls(center, zoom, size)
+
     def point(self, xy):
         return tuple((value - origin) * self.zoom + extent / 2
                      for value, origin, extent in zip(xy, self.center, self.size))
