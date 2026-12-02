@@ -56,7 +56,11 @@ def voice(f):
         take=A/f'take-{i+1:02}.wav'
         tag=take.with_suffix('.json')
         args={k:c.get(k,default) for k,default in [('say',''),('voice','bf_emma'),('speed',.94)]}
-        if not(take.is_file() and tag.is_file() and json.loads(tag.read_text())==args):
+        if c.get('recording'):
+            take=Path(c['recording'])
+            if not take.is_file():
+                raise FileNotFoundError(take)
+        elif not(take.is_file() and tag.is_file() and json.loads(tag.read_text())==args):
             if engine is None:
                 from kokoro_onnx import Kokoro
                 engine=Kokoro(os.environ['KOKORO_MODEL'],os.environ['KOKORO_VOICES'])
@@ -64,7 +68,8 @@ def voice(f):
             raw,sr=engine.create(args['say'],voice=args['voice'],speed=args['speed'],lang=lang)
             sf.write(take,raw,sr,subtype='PCM_24')
             tag.write_text(json.dumps(args,indent=2))
-        raw,sr=sf.read(take)
+        raw,sr=sf.read(take,always_2d=True)
+        raw=raw.mean(axis=1)
         end=c['at']+len(raw)/sr
         next_at=cues[i+1]['at'] if i+1<len(cues) else f['duration']
         if end > next_at+.001:
