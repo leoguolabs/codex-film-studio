@@ -130,7 +130,7 @@ function wJ(e, T) {
   const sc = popS(T - e.appear); if (sc <= .01) return null;
   const S = e.S * sc, p = e.pose(T), j = joints({ x: 0, gy: 0, S }, p);
   const c = Math.cos(e.rot || 0), s = Math.sin(e.rot || 0), M = q => [e.x + c * q[0] - s * q[1], e.y + s * q[0] + c * q[1]];
-  return { S, sc, p, Sh: M(j.Sh), aL: [M(j.aL[0]), M(j.aL[1])], aR: [M(j.aR[0]), M(j.aR[1])], head: M(j.Hd), down: [-s, c] };
+  return { S, sc, p, Sh: M(j.Sh), aL: [M(j.aL[0]), M(j.aL[1])], aR: [M(j.aR[0]), M(j.aR[1])], head: M(j.Hd), feet: [M(j.lL[1]), M(j.lR[1])], down: [-s, c] };
 }
 // A handshake between a (its right hand) and b (its left hand):
 // {a, b, c: clasp time, rel?: release time, sag(T): how far the joined hands hang below the shoulders (× S; negative = lifted),
@@ -157,10 +157,24 @@ const engaged = (L, T) => T >= L.c - .3 && (L.rel == null || T < L.rel + .32);
 function lwOf(e, J) { return Math.max(1.2, FIGS.A.w * (e.lws ?? clamp(Math.sqrt(J.S / 380), .6, 1.05)) * clamp(J.sc * 1.6)); }
 function pathOf(G) { return quadPts(G.Si, G.Qi, G.hi).concat(quadPts(G.hj, G.Qj, G.Sj).slice(1)); }
 
+// Hold a point on any moving prop with the same curved arm used for a clasp.
+function gripGeo(grip,joint,t) {
+  const neutral = grip.side === 'left' ? joint.aL[1] : joint.aR[1];
+  const target = grip.point(t,joint);
+  const into = ss(seg(t,grip.c-.3,grip.c));
+  const out = grip.rel == null ? 1 : 1-ss(seg(t,grip.rel,grip.rel+.32));
+  const hand = L2D(neutral,target,Math.min(into,out));
+  const shoulder = joint.Sh, upper = GEO.upper*joint.S, fore = GEO.fore*joint.S;
+  const elbow = elbowD(shoulder,hand,upper,fore,joint.down);
+  return {shoulder,hand,control:ctrl(shoulder,elbow,hand,FIGS.A.k),
+    holding:t>=grip.c && (grip.rel==null || t<=grip.rel),
+    reachable:V.len(V.sub(hand,shoulder))<=upper+fore+1e-6};
+}
+
 // draw a group: links first (behind), red runs on top of them, then people (minus the arms that are holding hands)
 function drawGroup(P, Ls, T, o = {}) {
   const J = P.map(e => wJ(e, T)), alpha = o.alpha ?? 1;
-  if (alpha <= 0) return { J, G: [] };
+  if (alpha <= 0) return { J, G: [], grips: [] };
   g.save(); g.globalAlpha *= alpha;
   const G = [];
   for (const L of Ls) {
@@ -183,16 +197,28 @@ function drawGroup(P, Ls, T, o = {}) {
       strokePoly(ov.rev ? pts.slice().reverse() : pts, f * len);
     }
   }
+  const grips = [], hidden = new Map();
+  for (const grip of o.grips ?? []) {
+    const joint = J[grip.person];
+    if (!joint || !engaged(grip,T)) continue;
+    if (grip.side!=='left' && grip.side!=='right') throw new RangeError('Choose left or right for a prop grip.');
+    const geo = gripGeo(grip,joint,T);
+    grips.push({grip,...geo});
+    hidden.set(grip.person,(hidden.get(grip.person)??0) | (grip.side==='left'?1:2));
+    g.lineCap='round'; g.lineJoin='round';
+    g.strokeStyle=P[grip.person].col(T); g.lineWidth=lwOf(P[grip.person],joint);
+    g.beginPath(); g.moveTo(...geo.shoulder); g.quadraticCurveTo(...geo.control,...geo.hand); g.stroke();
+  }
   P.forEach((e, i) => {
     const j = J[i]; if (!j) return;
-    let noL = false, noR = false;
+    let noL = Boolean(hidden.get(i)&1), noR = Boolean(hidden.get(i)&2);
     for (const L of Ls) { if (!engaged(L, T) || !J[L.a] || !J[L.b]) continue; if (L.a === i) noR = true; if (L.b === i) noL = true; }
     g.save(); g.translate(e.x, e.y); g.rotate(e.rot || 0);
     figure({ x: 0, gy: 0, S: j.S, col: e.col(T), fill: e.fill(T), lwk: clamp(j.sc * 1.6), lws: e.lws, noL, noR }, j.p);
     g.restore();
   });
   g.restore();
-  return { J, G };
+  return { J, G, grips };
 }
 
 function label(value,x,y,{size=28,weight=500,color=C.ink,align='left',tracking=0,alpha=1}={}){
