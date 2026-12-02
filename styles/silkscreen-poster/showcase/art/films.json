@@ -6,7 +6,7 @@
     "summary": "A worker leaves before dawn. The lamp on the wind pump is still lit when the salt crust gives under his rake.",
     "summaryZh": "天还没亮，巡盐人就出了门。耙齿划开盐壳，回头看，风泵上的那盏灯还亮着。",
     "seconds": 48,
-    "poster": "art/salt-screen.webp",
+    "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/c7a7494ab6f1f60a252c74594c526a885461b748/styles/silkscreen-poster/showcase/art/salt-screen.webp",
     "captions": "art/salt.vtt",
     "film": {
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/salt-road.mp4",
@@ -73,7 +73,7 @@
     "summary": "A map shows a flat blue line. Aboard a narrowboat, a passenger watches a brick wall slide down past the window as the lock fills.",
     "summaryZh": "地图上的运河是一条平直的蓝线。闸室蓄水时，船上的乘客看见舷窗外的砖墙一寸寸往下走。",
     "seconds": 44,
-    "poster": "art/canal-screen.webp",
+    "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/c7a7494ab6f1f60a252c74594c526a885461b748/styles/silkscreen-poster/showcase/art/canal-screen.webp",
     "captions": "art/canal.vtt",
     "film": {
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/alder-canal.mp4",

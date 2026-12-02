@@ -5,7 +5,7 @@ const clamp = x => Math.min(1, Math.max(0, x));
 const params = new URL(location.href).searchParams;
 let zh = (params.get('lang') || document.documentElement.dataset.pageLanguage || navigator.language).startsWith('zh');
 const bilingual = $$('[data-zh]').map(el => [el, el.textContent]);
-const filenames = ['salt-print', 'ochre', 'sage', 'key', 'canal-print'];
+const filenames = ['art/salt-print.webp', 'art/ochre.webp', 'art/sage.webp', 'art/key.webp', 'art/canal-print.webp'];
 const ink = ['#d1a268', '#79988b', '#253e45', '#ce733f'];
 const labels = [
   ['Salt road impression', '盐田 · 第一张印样'], ['Buff paper & ochre', '纸色与土黄'],
@@ -84,7 +84,8 @@ $('#step').addEventListener('click',()=>{
 });
 Promise.all(filenames.map(async name=>{
   const img = new Image();
-  img.src=new URL('art/'+name+'.webp',import.meta.url).href;
+  img.crossOrigin='anonymous';
+  img.src=new URL(name,import.meta.url).href;
   await img.decode();return img;
 })).then(loaded=>{images.push(...loaded);schedule();}).catch(()=>{
   // Keep the native image and a direct route to the films when an ink plate is unavailable.
