@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**51 styles** · 47 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**52 styles** · 48 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -574,9 +574,19 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/spy-titles.jpg" alt="Cut-Paper Spy Titles — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>51 / <code>spy-titles</code></sub>
+<h3>Cut-Paper Spy Titles</h3>
+<sub>剪纸谍影片头</sub>
+<p>A stage manager chases a missing downbeat. A chipped tuning fork crosses a dark opera pit. Travel through their cut-paper credits and watch both English films.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Chase the missing downbeat</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/stick-explainer.jpg" alt="Stick-figure Explainer — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>51 / <code>stick-explainer</code></sub>
+<sub>52 / <code>stick-explainer</code></sub>
 <h3>Stick-figure Explainer</h3>
 <sub>火柴人讲解</sub>
 <p>Follow a red squeeze along a line of people, then follow an empty place in the opposite direction.</p>
