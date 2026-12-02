@@ -3441,6 +3441,82 @@
       "preview_zh": "docs/readme/frames/copperplate.jpg",
       "preview_kind": "frame",
       "preview_showcase": "copperplate-double-bill"
+    },
+    {
+      "id": "isometric-route",
+      "name": "Isometric Route Atlas",
+      "name_zh": "等距路线图",
+      "description": "Follow a red stamp by mail van and ferry, then follow a striped marble through a gravity garden.",
+      "description_zh": "跟着一枚红邮票搭邮车、渡海，再跟着一颗红纹弹珠穿过机械花园。",
+      "status": "renderer-ready",
+      "status_note": "Editable 1080p map renderer with camera, geometric primitives, English timed voice and sound.",
+      "status_note_zh": "可编辑的 1080p 等距地图、运镜、英文配音和声音时间线。",
+      "guide": "styles/isometric-route/STYLE.md",
+      "readme": "styles/isometric-route/README.md",
+      "prompt": "styles/isometric-route/prompt.txt",
+      "template": "styles/isometric-route/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "build.py",
+      "renderer_entry": "render.mjs",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "isometric-postroads",
+          "title": "Island Post · two miniature journeys",
+          "title_zh": "海岛邮路 · 两部微缩旅程",
+          "page": "styles/isometric-route/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/isometric-route/showcase/art/films.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/isometric-route/showcase/index.html",
+        "card_action": "Scroll the island mail route",
+        "card_action_zh": "沿海岛邮路滚动投递",
+        "readme_action": "Open Island Post",
+        "readme_action_zh": "进入海岛邮路",
+        "assets": [
+          "styles/isometric-route/showcase/art/carriers.webp",
+          "styles/isometric-route/showcase/art/ferry.webp",
+          "styles/isometric-route/showcase/art/films.json",
+          "styles/isometric-route/showcase/art/island.webp",
+          "styles/isometric-route/showcase/art/lines.json",
+          "styles/isometric-route/showcase/art/marble-screen.webp",
+          "styles/isometric-route/showcase/art/post-screen.webp",
+          "styles/isometric-route/showcase/art/postcard.webp",
+          "styles/isometric-route/showcase/art/red-stamp.vtt",
+          "styles/isometric-route/showcase/art/round-trip.vtt",
+          "styles/isometric-route/showcase/art/route.json",
+          "styles/isometric-route/showcase/art/sorting.webp",
+          "styles/isometric-route/showcase/art/sun.webp",
+          "styles/isometric-route/showcase/art/tunnel.webp",
+          "styles/isometric-route/showcase/atlas.mjs",
+          "styles/isometric-route/showcase/showcase.css",
+          "styles/isometric-route/showcase/showcase.mjs",
+          "styles/isometric-route/starter/fonts/Jost-400.ttf",
+          "styles/isometric-route/starter/fonts/Jost-600.ttf",
+          "styles/isometric-route/starter/fonts/OFL.txt"
+        ],
+        "pinned_webp_revision": "ed4672f99afc16b32e166eee0460ec60973f2192"
+      },
+      "preview": "docs/readme/frames/isometric-route.jpg",
+      "preview_zh": "docs/readme/frames/isometric-route.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "isometric-postroads"
     }
   ],
   "capability_schema_version": 2

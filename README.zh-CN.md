@@ -29,6 +29,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh">从暗处刻出光 · 揭开木刻印张 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh#sound">木刻配乐与拟音 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh">游艺印社 · 滚动套印一张木马海报 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh">海岛邮路 · 滚动把明信片送到灯塔 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh">松籽乘风 · 彩铅放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh">纸上有数 · 马克笔放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh">一跃，一旋 · 平板速写放映页 ↗</a> ·
@@ -64,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**53 种风格** · 49 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**54 种风格** · 50 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -601,6 +602,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Copperplate Studies</sub>
 <p>在两部手工敷色的铜版短片里，沿扇贝的壳肋追到壳缘，再跟着槭果的翅脉找到种室。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh">进入铜版博物图谱</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/isometric-route.jpg" alt="等距路线图 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>54 / <code>isometric-route</code></sub>
+<h3>等距路线图</h3>
+<sub>Isometric Route Atlas</sub>
+<p>跟着一枚红邮票搭邮车、渡海，再跟着一颗红纹弹珠穿过机械花园。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh">进入海岛邮路</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

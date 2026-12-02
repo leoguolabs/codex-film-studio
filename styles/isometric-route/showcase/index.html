@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eedf">
+<title>Island Post · Isometric Route Atlas</title>
+<meta name="description" content="Turn the wheel to carry a postcard across a miniature island, then watch The Red Stamp and The Round Trip, two English isometric films.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="showcase.css">
+<link rel="preload" as="image" href="art/island.webp">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="back" href="../../../?lang=en#library"><span aria-hidden="true">↙</span> <span data-zh="全部风格">All styles</span></a><a class="imprint" href="#route">Codex Film Studio</a><nav><a href="#screening" data-zh="放映室">Screening</a><a href="#sound" data-zh="听声音">Sound</a><button type="button" id="lang" lang="zh">中文</button></nav></div></header>
+<main>
+<section id="route" class="route" aria-labelledby="title"><div class="pin"><div class="folio">
+<div class="folio-top"><span><i class="diamond" aria-hidden="true"></i><b data-zh="等距路线图">Isometric Route Atlas</b></span><span class="folio-meta" data-zh="北码头邮局">North Quay Post Office</span></div>
+<div class="spread">
+<div class="letter"><p class="super" data-zh="寄往东灯塔">For East Light</p>
+<h1 id="title"><span data-zh="海岛">Island</span><em data-zh="邮路">Post.</em></h1>
+<div class="journey-copy"><h2 id="stage-title" data-zh="一张去灯塔的明信片。">A postcard for the lighthouse.</h2><p id="stage-line" data-zh="孩子把太阳画在背面。翻过这张微型海图，送它过海。">A child drew the sun on the back. Carry it across this little stretch of sea.</p></div>
+<a class="watch" href="#screening"><span aria-hidden="true">▶</span><b data-zh="观看两部短片">Watch the two films</b></a>
+</div>
+<figure class="plate" aria-labelledby="map-caption">
+<div class="map-window"><div class="draft-grid"></div><img class="map-fallback" src="art/island.webp" alt="" width="2400" height="1520"><canvas id="atlas" aria-hidden="true"></canvas>
+<div class="map-head"><span data-zh="北码头">North Quay</span><i></i><span data-zh="东灯塔">East Light</span></div>
+<div class="frank" aria-hidden="true"><span>ISLAND POST</span><b>✳</b><small>NORTH QUAY</small></div></div>
+<figcaption id="map-caption"><span data-zh="海峡邮路 · 立体图">The island crossing · Relief map</span><span class="ratio">30° / 30°</span></figcaption>
+</figure></div>
+<div class="route-foot"><div class="scroll-sign"><span class="arrow" aria-hidden="true">↓</span><b data-zh="滚动投递">Scroll to deliver</b></div><div id="stops" class="stops" role="group" aria-label="Postal stops / 邮路站点"></div><span id="way-count" aria-hidden="true">01 — 05</span></div>
+</div></div></section>
+<section id="screening" class="screening" aria-labelledby="screen-title"><div class="section-inner">
+<div class="screen-head"><div><p class="kicker"><i></i><span data-zh="双片放映">Double feature</span></p><h2 id="screen-title" data-zh="沿路放映">Route pictures.</h2></div><p data-zh="两段 58 秒的旅程。一张邮票渡海，一颗弹珠绕回起点。">Two journeys in 58 seconds each. A stamp crosses the water. A marble comes full circle.</p></div>
+<div id="film-picks" class="film-picks" role="group" aria-label="Choose a film / 选择影片"><button type="button" data-film="0" aria-pressed="true"><i></i><span data-zh="红邮票">The Red Stamp</span></button><button type="button" data-film="1" aria-pressed="false"><i></i><span data-zh="弹珠环游记">The Round Trip</span></button></div>
+<figure class="screen"><video id="film" playsinline controls preload="none" poster="art/post-screen.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp.mp4"><track id="captions" kind="subtitles" srclang="en" label="English" src="art/red-stamp.vtt"></video><figcaption><strong id="film-title">The Red Stamp</strong><span id="film-format">00:58 · EN · 1080p</span></figcaption></figure>
+<div class="film-notes"><p id="synopsis"></p><a id="open-mp4" href="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp.mp4" data-zh="打开原画质 MP4 ↗">Open the original MP4 ↗</a></div>
+<div id="chapters" class="chapters" role="group" aria-label="Scenes / 选看一幕"></div><details class="transcript"><summary data-zh="读英文旁白">Read the English narration</summary><ol id="lines" lang="en"></ol></details>
+</div></section>
+<section class="studies" id="studies"><div class="section-inner">
+<p class="kicker"><i></i><span data-zh="片中细看">Details from the films</span></p><h2 data-zh="小物件的尺度">Small enough to follow.</h2>
+<div class="study-grid">
+<figure><img src="art/sorting.webp" width="660" height="371" loading="lazy" data-zh-alt="屋顶移开后，红邮票露在分拣架里" alt="An open sorting room with its roof lifted"><figcaption><b data-zh="掀开屋顶">Lift the roof</b><p data-zh="拿走分拣所临街的那面墙，就能看清十二个信格。">Take away the street wall of the sorting room and all twelve pigeonholes come into view.</p></figcaption></figure>
+<figure><img src="art/ferry.webp" width="660" height="371" loading="lazy" data-zh-alt="渡船载着邮袋横过蓝色海峡" alt="The mailbag aboard the ferry on blue water"><figcaption><b data-zh="跟住一只邮袋">Cross with the bag</b><p data-zh="船身转过去，海岸仍沿着同一对等距轴线延伸。">The hull turns under the mailbag. The two axes of the shoreline hold steady.</p></figcaption></figure>
+<figure><img src="art/tunnel.webp" width="660" height="371" loading="lazy" data-zh-alt="弹珠在打开的隧道剖面中露出红纹" alt="The striped marble in the cut-open tunnel"><figcaption><b data-zh="认出那条红纹">Find the stripe</b><p data-zh="隧道外壳打开，剖面留下排线。只看那条红纹，也认得出刚才的弹珠。">The tunnel opens along a hatched seam. One red stripe gives the marble away.</p></figcaption></figure>
+</div></div></section>
+<section id="sound" class="sound"><div class="section-inner sound-spread"><div><p class="kicker"><i></i><span data-zh="原声分轨">Original sound</span></p><h2 data-zh="闭上眼，听路。">Hear the crossing.</h2><p class="sound-copy" data-zh="把乐器和动作拆开听。邮票贴下的轻响、木吉他的节拍，以及弹珠抵达时的钟声，都来自这两部片的原声。">Listen to the music and the movements separately. A stamp touches paper, the guitar keeps time, and a bell marks the marble’s arrival.</p></div><div class="sound-ticket"><label for="sound-film" data-zh="选一部原声">Soundtrack from</label><select id="sound-film"><option value="0" data-zh="红邮票">The Red Stamp</option><option value="1" data-zh="弹珠环游记">The Round Trip</option></select><div class="sound-mode"><button type="button" data-track="music" aria-pressed="true" data-zh="原创配乐">Original score</button><button type="button" data-track="effects" aria-pressed="false" data-zh="动作音效">Sound effects</button></div><audio id="audio" controls preload="none" aria-label="Soundtrack / 原声"></audio></div></div></section>
+</main>
+<footer><div class="section-inner"><div class="endmark"><i class="diamond"></i><b>Codex Film Studio</b><a href="#route" data-zh="回到北码头 ↑">Back to North Quay ↑</a></div><details><summary data-zh="制作与署名">Production &amp; credits</summary><p data-zh="地图、人物、机关与配乐均为两支短片创作。等距绘制使用 Lemomo / LemoLab 的 MIT 授权引擎，文字使用 Jost，英文旁白使用 Kokoro。">Maps, figures, mechanisms and scores were created for the two films. Isometric drawing uses the MIT-licensed Lemomo / LemoLab engine, with Jost lettering and English narration by Kokoro.</p><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/isometric-route" data-zh="查看风格制作包 ↗">Explore the style kit ↗</a></details><details><summary data-zh="用这个风格拍片">Make a film in this style</summary><film-agent-start style-id="isometric-route"></film-agent-start></details></div></footer>
+</body></html>
