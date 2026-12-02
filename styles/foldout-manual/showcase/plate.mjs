@@ -73,7 +73,7 @@ export function paint(g,p,assets) {
     mark(g,617,140,'B–B','center');g.restore();
   }
   if(p<.58){
-    g.save();g.globalAlpha=1-ramp(p,.30,.58);const roofTip=v.P([0,144+rise,0]);
+    g.save();g.globalAlpha=1-ramp(p,.30,.58);const roofTip=v.P([-42,141+rise,8]);
     line(g,[[roofTip[0]-35,roofTip[1]-5],[roofTip[0]-88,roofTip[1]-30],[roofTip[0]-144,roofTip[1]-30]],'#5f5d52',1);
     mark(g,roofTip[0]-144,roofTip[1]-37,'01 / A');g.restore();
   }
@@ -95,8 +95,10 @@ export function mountPlate(canvas,onUpdate) {
     const w=Math.round(bounds.width*dpr),h=Math.round(bounds.height*dpr);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);
-    const scale=Math.min(w/710,h/550);
-    g.setTransform(scale,0,0,scale,(w-710*scale)/2,(h-550*scale)/2);paint(g,progress,assets);
+    const narrow=bounds.width/bounds.height<1.05;
+    const left=narrow?151:0, viewWidth=narrow?530:710;
+    const scale=Math.min(w/viewWidth,h/550);
+    g.setTransform(scale,0,0,scale,(w-viewWidth*scale)/2-left*scale,(h-550*scale)/2);paint(g,progress,assets);
     canvas.dataset.progress=progress.toFixed(3);onUpdate(progress);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(render);}
