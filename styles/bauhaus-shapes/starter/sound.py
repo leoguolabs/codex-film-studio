@@ -16,15 +16,20 @@ A=ROOT/'audio'
 SR=48000
 
 def voice(cues):
-    import kokoro_onnx
     api=None
     for i,c in enumerate(cues):
+        if 'wav' in c:
+            source = ROOT / c['wav']
+            if not source.is_file():
+                raise FileNotFoundError(source)
+            continue
         out=A/f'line-{i+1:02d}.wav'
         tag=out.with_suffix('.json')
         source={'speech':c['say'],'voice':c.get('voice','af_heart'),'speed':c.get('speed',.86)}
         if out.exists() and tag.exists() and json.loads(tag.read_text())==source:
             continue
         if api is None:
+            import kokoro_onnx
             api=kokoro_onnx.Kokoro(os.environ['KOKORO_MODEL'],os.environ['KOKORO_VOICES'])
         samples, sr=api.create(source['speech'],voice=source['voice'],speed=source['speed'],lang='en-us')
         sf.write(out,samples,sr,subtype='PCM_24')
@@ -96,32 +101,43 @@ def mixdown(cues,cfg,seconds):
     shape=(round(seconds*SR),2)
     vox=np.zeros(shape,np.float32); music=np.zeros_like(vox); effects=np.zeros_like(vox)
     for i,cue in enumerate(cues):
-        line=read_audio(A/f'line-{i+1:02d}.wav')
+        line=read_audio(ROOT/cue['wav'] if 'wav' in cue else A/f'line-{i+1:02d}.wav')
         end=cue['start']+len(line)/SR
         limit=cues[i+1]['start'] if i+1<len(cues) else seconds
         if end>limit+.01:raise ValueError(f'Speech {i+1} ends at {end:.2f}, next boundary {limit:.2f}')
         if end>cue['end']+.08:raise ValueError(f'Caption {i+1} finishes before speech ends at {end:.2f}')
         put(vox,line,cue['start'])
-    put(music,read_audio(A/'instrumental.wav'),0)
+    put(music,read_audio(ROOT/cfg.get('instrumental','audio/instrumental.wav')),0)
     fade=min(len(music),round(.8*SR));music[-fade:]*=np.linspace(1,0,fade)[:,None]
     rng=np.random.default_rng(21)
-    for t,kind,pitch,*rest in cfg['events']:
+    draft_events = cfg['events'] if cfg.get('synth_marks', True) else []
+    for t,kind,pitch,*rest in draft_events:
         pan=rest[0] if rest else 0.
         clip=fx(kind,pitch,rng)[:,None]*np.array([[1-pan*.45,1+pan*.45]])
         put(effects,clip,t)
+    if 'foley' in cfg:
+        from material_foley import recorded_effects
+        sheet = json.loads((ROOT / cfg['foley']).read_text())
+        effects += recorded_effects(ROOT, sheet, seconds, SR)
     active=np.abs(vox[:,0])>.012
     target=rms(vox[active]) if np.any(active) else .14
-    music*=target*.29/rms(music)
+    music*=target*cfg.get('music_ratio', .29)/rms(music)
     # Smooth the speech envelope before keying the chamber accompaniment.
     blocks=np.array([rms(x) for x in np.array_split(vox[:,0],max(1,len(vox)//960))])
     weights=np.minimum(1.,blocks/.035)
     env=signal.sosfilt(signal.butter(2,.13,output='sos'),weights)
     vol=1-.28*np.interp(np.arange(len(vox)),np.linspace(0,len(vox)-1,len(env)),env)
-    summed=vox+music*vol[:,None]+effects*.78
+    music *= vol[:,None]
+    effects *= .78
+    summed=vox+music+effects
     gain=min(.91/max(.001,float(np.max(np.abs(summed)))),.15/rms(summed))
     for name,buf in [('voice',vox),('score',music),('effects',effects),('premaster',summed)]:
         sf.write(A/(name+'.wav'),np.clip(buf*gain,-.99,.99),SR,subtype='PCM_24')
 
+    if 'master' in cfg:
+        from master import master_stems
+        master_stems(A, {'voice': vox, 'score': music, 'effects': effects}, SR, cfg['master'])
+        return
     from master import master
     master(A/'premaster.wav',A/'mix.wav',A/'master.json')
 
@@ -132,5 +148,6 @@ if __name__=='__main__':
     cues=json.loads((ROOT/'cues.json').read_text())
     cfg=json.loads((ROOT/'score.json').read_text())
     if opt.step in ('all','voice'):voice(cues)
-    if opt.step in ('all','score'):sequence(cfg,film.SECONDS)
+    if opt.step == 'score' or (opt.step == 'all' and 'instrumental' not in cfg):
+        sequence(cfg,film.SECONDS)
     if opt.step in ('all','mix'):mixdown(cues,cfg,film.SECONDS)
