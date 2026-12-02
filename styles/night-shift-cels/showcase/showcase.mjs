@@ -1,12 +1,12 @@
 const films = {
   'borrowed-light': {
-    name: ['Borrowed Light', '借来的光'], seconds: 44, poster: 'borrowed',
+    name: ['Borrowed Light', '借来的光'], seconds: 44, poster: 'art/borrowed.webp',
     synopsis: ['The lamp is burning, but its clock has stopped. With a ferry closing on the rocks, the keeper takes the handle herself.', '灯还亮着，带动它旋转的钟却停了。渡船离礁石越来越近，守夜人握住摇柄，亲手转动灯光。'],
     cues: [[16.5,'Up the stairs','赶上灯塔'],[20.96,'The handle catches','手柄落位'],[28.25,'The beam returns','灯束重新扫过海面']],
     sound: [['Warm keys, muted guitar and flugelhorn carry the ferry into dawn.', '温润的电钢琴、闷音吉他和柔音号，伴着渡船驶进晨光。'],['Follow the boots up the stairs. The socket wrench supplies the teeth of the hand-cranked drive.', '跟着靴声走上楼梯。摇柄咬合的声音，取自套筒扳手里一颗颗棘齿。']]
   },
   'the-dark-mile': {
-    name: ['The Dark Mile','暗河一程'], seconds: 40, poster: 'moon',
+    name: ['The Dark Mile','暗河一程'], seconds: 40, poster: 'art/moon.webp',
     synopsis: ['A flock circles a lit glass tower. The operator has one switch and a moonlit stretch of river to give them.', '鹤群绕着通亮的玻璃塔打转。值守员眼前有一只开关，窗外有一程洒满月光的河。'],
     cues: [[19.22,'A hand on the switch','手伸向开关'],[24.12,'Three lights go dark','三层灯光依次熄灭'],[25.92,'Alongside the wings','与鹤并飞']],
     sound: [['A breathy flute rides above brushed drums and fretless bass as the river opens.', '河面渐宽，长笛浮在鼓刷和无品贝斯之上。'],['The switch lands against its metal casing. Close wingbeats use the rush of a bed sheet swung through air.', '开关撞上金属外壳。近处鹤翼推开空气的声音，来自挥动床单的实录。']]
@@ -53,7 +53,7 @@ function setAudio() {
   audio.pause();audio.src=release+film+'-'+stem+'.m4a';audio.load();drawWave();
 }
 function setVideo() {
-  video.pause();video.poster='art/'+films[film].poster+'.webp';video.querySelector('source').src=release+film+'.mp4';
+  video.pause();video.poster=films[film].poster;video.querySelector('source').src=release+film+'.mp4';
   video.querySelectorAll('track').forEach(t=>t.src='art/'+film+'-'+t.srclang+'.vtt');
   video.load();
 }
