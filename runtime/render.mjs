@@ -123,7 +123,13 @@ export function drawCaption(c,text,plan,profile) {
   if(style.backing==='slip'){
     const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.3;
     c.fillStyle=style.paper;
-    c.fillRect((plan.width-width)/2,y,width,h);
+    const left=(plan.width-width)/2;
+    c.fillRect(left,y,width,h);
+    if(style.outline){
+      c.strokeStyle=style.outline;
+      c.lineWidth=Math.max(1,plan.height/720);
+      c.strokeRect(left,y,width,h);
+    }
     c.fillStyle=style.ink;
   }else{
     c.fillStyle='#11121bea';c.fillRect(plan.width*.05,y,plan.width*.9,h);c.fillStyle='#fff8e8';
