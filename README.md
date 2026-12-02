@@ -69,7 +69,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**61 styles** · 57 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -686,6 +686,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>折页装配说明书</sub>
 <p>Scroll to fit a street library together, then watch two English films about the final piece that arrives by hand.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Unfold the illustrated manual</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel"><img src="docs/readme/frames/manga-panels.jpg" alt="Moving Manga Panels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>Moving Manga Panels</h3>
+<sub>黑白漫画分格</sub>
+<p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
