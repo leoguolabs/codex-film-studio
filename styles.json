@@ -3441,6 +3441,80 @@
       "preview_zh": "docs/readme/frames/copperplate.jpg",
       "preview_kind": "frame",
       "preview_showcase": "copperplate-double-bill"
+    },
+    {
+      "id": "blueprint",
+      "name": "Cyanotype Drawing Office",
+      "name_zh": "蓝晒制图室",
+      "description": "Lift a folded paper boat on a traced tide, then tip an embossed moth towards the light. Two English films on one blue drawing sheet.",
+      "description_zh": "让纸船沿潮线浮起，再将藏书票转向侧光，看飞蛾的翅脉从蓝纸上浮现。",
+      "status": "renderer-ready",
+      "status_note": "Editable sheet optics, drafting, original mechanisms, measured voice and sound.",
+      "status_note_zh": "可编辑蓝晒纸、制图线条、机构、配音与音轨。",
+      "guide": "styles/blueprint/STYLE.md",
+      "readme": "styles/blueprint/README.md",
+      "prompt": "styles/blueprint/prompt.txt",
+      "template": "styles/blueprint/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "subject.js",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "drawing-office-double-bill",
+          "title": "Paper Tides & Inkless Wings",
+          "title_zh": "纸上潮汐与无墨之翼",
+          "page": "styles/blueprint/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/blueprint/showcase/media/films.json"
+        }
+      ],
+      "public_assets": "styles/blueprint/demo-assets.json",
+      "preview": "docs/readme/frames/blueprint.jpg",
+      "preview_zh": "docs/readme/frames/blueprint.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "drawing-office-double-bill",
+      "landing": {
+        "page": "styles/blueprint/showcase/index.html",
+        "assets": [
+          "styles/blueprint/showcase/OFL-Cormorant.txt",
+          "styles/blueprint/showcase/OFL-NotoSerifSC.txt",
+          "styles/blueprint/showcase/boat-plate.webp",
+          "styles/blueprint/showcase/card-plate.webp",
+          "styles/blueprint/showcase/coated-paper.webp",
+          "styles/blueprint/showcase/exposure.mjs",
+          "styles/blueprint/showcase/impression-italic.woff2",
+          "styles/blueprint/showcase/impression.woff2",
+          "styles/blueprint/showcase/moth-screen.webp",
+          "styles/blueprint/showcase/press-plate.webp",
+          "styles/blueprint/showcase/print-song.woff2",
+          "styles/blueprint/showcase/showcase.css",
+          "styles/blueprint/showcase/showcase.mjs",
+          "styles/blueprint/showcase/tide-plate.webp",
+          "styles/blueprint/showcase/tide-screen.webp",
+          "styles/blueprint/starter/fonts/Architects.ttf",
+          "styles/blueprint/starter/fonts/OFL-ArchitectsDaughter.txt"
+        ],
+        "card_action": "Expose the cyanotype",
+        "card_action_zh": "滚动让蓝图显影",
+        "readme_action": "Lift the paper boat and reveal the moth",
+        "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
+        "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a"
+      }
     }
   ],
   "capability_schema_version": 2

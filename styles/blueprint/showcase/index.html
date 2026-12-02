@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173965">
+  <title>纸上潮汐 · 蓝晒制图室</title>
+  <meta name="description" content="滚动一张蓝晒图，让纸船随潮浮起，在侧光下看飞蛾浮雕。两部英文短片、一间制图室。">
+  <link rel="icon" href="../../../catalog/mark.svg">
+  <link rel="preload" as="image" href="boat-plate.webp">
+  <link rel="stylesheet" href="showcase.css">
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  <script type="module" src="showcase.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#screening" data-en="Skip to the films">跳到正片</a>
+<main>
+  <section class="journey" id="top" aria-labelledby="page-title">
+    <div class="pinned" id="pinned">
+      <div class="grain" aria-hidden="true"></div>
+      <header class="mast">
+        <a class="studio" href="../../../?lang=zh#library"><span class="studio-mark" aria-hidden="true">✳</span><span>Codex Film Studio</span></a>
+        <span class="mast-rule" aria-hidden="true"></span>
+        <nav aria-label="展览导航" data-aria-en="Exhibition navigation"><a class="library" href="../../../?lang=zh#library" data-en="All styles">全部风格</a><span class="nav-rule"></span><button id="language" type="button" lang="en">English</button></nav>
+      </header>
+      <div class="exposure" aria-hidden="true">
+        <div class="stage-rules"></div>
+        <div class="art tide-art">
+          <img class="mechanism tide-machine" src="tide-plate.webp" alt="">
+          <div class="sighting"></div>
+          <div class="boat-shadow"></div>
+          <img class="boat" src="boat-plate.webp" alt="" fetchpriority="high">
+          <span class="hand boat-note">high water</span>
+        </div>
+        <div class="art moth-art">
+          <img class="mechanism moth-machine" src="press-plate.webp" alt="">
+          <div class="card-shadow"></div>
+          <img class="bookplate" src="card-plate.webp" alt="">
+          <span class="hand moth-note">blind impression</span>
+        </div>
+        <canvas class="tidelines" id="tidelines"></canvas>
+        <div class="blade"></div>
+      </div>
+      <div class="hero-body">
+        <div class="titles">
+          <p class="medium"><span class="rule"></span><span data-en="Cyanotype Drawing Office">蓝晒制图室</span></p>
+          <h1 id="page-title"><span class="chapter-title tide-title"><span data-en="Paper">纸上</span><em data-en="tides.">潮汐</em></span><span class="chapter-title moth-title" aria-hidden="true"><span data-en="Inkless">无墨</span><em data-en="wings.">之翼</em></span></h1>
+          <div class="deck"><p class="tide-title" data-en="A harbour float lifts a pencil. A small paper boat comes off the drawing.">浮子提笔记下潮水。纸船从蓝图上折起。</p><p class="moth-title" aria-hidden="true" data-en="A bookplate turns towards the light. The wings rise from the paper.">藏书票转向侧光，翅脉从一张纸上浮现。</p></div>
+          <a class="watch-link" href="#screening"><span class="play-small" aria-hidden="true"></span><span data-en="Enter the screening room">进入放映室</span></a>
+        </div>
+      </div>
+      <div class="margin">
+        <span class="scroll-cue"><span class="down-arrow" aria-hidden="true">↓</span><span class="wheel" data-en="Scroll to expose the print">滚动，让图纸显影</span><span class="swipe" data-en="Swipe to expose the print">轻扫，让图纸显影</span></span>
+        <div class="positions" role="group" aria-label="选择印样" data-aria-en="Choose a print">
+          <button type="button" data-position="tide" aria-pressed="true"><i></i><span data-en="Tide">潮汐</span></button>
+          <span class="scale"><b></b></span>
+          <button type="button" data-position="moth" aria-pressed="false"><i></i><span data-en="Wings">翅脉</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <noscript><style>.journey{height:auto}.pinned{position:relative}.positions,.scroll-cue{visibility:hidden}</style><p class="plain-films"><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4">The Tide Scribe · MP4</a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth.mp4">The Moth Press · MP4</a></p></noscript>
+  <section class="screening" id="screening" aria-labelledby="screen-title" tabindex="-1">
+    <div class="folio">
+      <div class="screen-head"><div><p class="edition-label"><i></i><span data-en="The drawing office presents">制图室放映</span></p><h2 id="screen-title" data-en="Two films on paper">纸上双片</h2></div>
+        <div class="film-tabs" role="group" aria-label="选择影片" data-aria-en="Choose a film"><button data-film="tide" type="button" aria-pressed="true"><span data-en="The Tide Scribe">潮汐记录仪</span></button><button data-film="moth" type="button" aria-pressed="false"><span data-en="The Moth Press">飞蛾压印机</span></button></div>
+      </div>
+      <div class="film-spread">
+        <figure class="projection">
+          <div class="aperture" id="aperture">
+            <img id="poster" src="tide-screen.webp" width="1056" height="594" loading="lazy" alt="潮位记录仪上方折起一只纸船">
+            <video id="film" playsinline controls preload="none" aria-label="The Tide Scribe"></video>
+            <button id="play" type="button" aria-label="放映正片" data-aria-en="Play the full film"><i aria-hidden="true"></i><span data-en="Play film">播放正片</span></button>
+          </div>
+          <figcaption><span id="film-meta">00:47 · 1080p · EN</span><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4" data-en="Open MP4 ↗">打开 MP4 ↗</a></figcaption>
+        </figure>
+        <article class="film-sheet">
+          <p class="hand" id="plate-name" lang="en">The Tide Scribe</p><h3 id="film-name">潮汐记录仪</h3>
+          <p id="synopsis">港口的浮子牵动铅笔。高潮位时，一只纸船从蓝图上折起。</p>
+          <div class="chapters"><h4 data-en="Take a closer look">选看一幕</h4><div id="chapters"></div></div>
+          <details class="transcript"><summary data-en="Read the English narration">读英文旁白</summary><div id="words" lang="en"></div></details>
+        </article>
+      </div>
+      <p id="film-error" class="error" hidden data-en="The browser could not play the film. Use the MP4 link below the screen.">浏览器未能播放影片，可用画面下方的 MP4 链接观看。</p>
+    </div>
+  </section>
+  <section class="listening" id="sound" aria-labelledby="sound-title">
+    <div class="sound-inner">
+      <div class="sound-copy"><p class="edition-label"><i></i><span data-en="From the cutting room">从声音分轨里</span></p><h2 id="sound-title" data-en="Listen to the paper">听见纸上的声音</h2><p data-en="Hear the two original scores on their own, or leave only the pen, the sliding paper and the press.">可以单听两首原创配乐，也可以只留下笔尖、走纸和压模落下的声音。</p></div>
+      <div class="sound-player">
+        <label for="audio-film" data-en="Sound from">选择原声</label><select id="audio-film"><option value="tide">The Tide Scribe</option><option value="moth">The Moth Press</option></select>
+        <div class="sound-tabs" role="group" aria-label="音轨" data-aria-en="Audio track"><button type="button" data-track="score" aria-pressed="true" data-en="Original score">原创配乐</button><button type="button" data-track="foley" aria-pressed="false" data-en="Foley">拟音</button></div>
+        <p id="sound-caption">羽管键琴、巴松、拨弦与竖琴</p><audio id="audio" controls preload="none" aria-label="原创配乐"></audio>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner"><details class="colophon"><summary data-en="Print notes & credits">制作手记与署名</summary>
+    <p data-en="The boat folds, instrument outlines and embossed bookplate in this exhibition come from the films’ editable drawings. The Prussian-blue paper is a frame from The Tide Scribe.">展页上的纸船折面、机器线稿与飞蛾压纹取自两部正片的可编辑绘图。普鲁士蓝的纸面取自《潮汐记录仪》的一帧。</p>
+    <p data-en="The films use English Kokoro voices, Daniel and Emma. The original scores were composed for the films and performed with the GeneralUser GS instrument bank by S. Christian Collins.">两部正片分别由 Kokoro 的 Daniel 和 Emma 作英文旁白。两首配乐均为影片创作，使用 S. Christian Collins 的 GeneralUser GS 音色库演奏。</p>
+    <p><a href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/blueprint/" id="reference" data-en="Blueprint inspiration by Lemomo / LemoLab ↗">蓝晒风格原作 · Lemomo / LemoLab ↗</a> · <a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/blueprint" data-en="Drawing kit & licences ↗">绘图工具与授权 ↗</a></p>
+    <details><summary data-en="Make a cyanotype film">制作一部蓝晒短片</summary><film-agent-start style-id="blueprint"></film-agent-start></details>
+  </details><div class="foot-links"><a href="#top" data-en="Back to the print ↑">回到图纸 ↑</a><a class="library" href="../../../?lang=zh#library" data-en="All styles ↗">全部风格 ↗</a></div></div>
+</footer>
+</body></html>

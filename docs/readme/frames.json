@@ -930,6 +930,23 @@
       "image": "docs/readme/frames/copperplate.jpg",
       "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
       "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
+    },
+    {
+      "style": "blueprint",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4",
+      "source_sha256": "685ceb7d758cc58ce1ceed933b06b0b783c0124299e1d00e17aa0ab05d5071c6",
+      "title": "The Tide Scribe",
+      "title_zh": "潮汐记录仪",
+      "seconds": 30.75,
+      "frame": 738,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/blueprint.jpg",
+      "image_sha256": "4882b2d13088edf227f79126b3fc9a1432815ff59ebf3a66b741b691a874b760",
+      "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery."
     }
   ]
 }

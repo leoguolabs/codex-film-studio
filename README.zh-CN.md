@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**53 种风格** · 49 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**54 种风格** · 50 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -601,6 +601,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Copperplate Studies</sub>
 <p>在两部手工敷色的铜版短片里，沿扇贝的壳肋追到壳缘，再跟着槭果的翅脉找到种室。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh">进入铜版博物图谱</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/blueprint.jpg" alt="蓝晒制图室 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>54 / <code>blueprint</code></sub>
+<h3>蓝晒制图室</h3>
+<sub>Cyanotype Drawing Office</sub>
+<p>让纸船沿潮线浮起，再将藏书票转向侧光，看飞蛾的翅脉从蓝纸上浮现。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh">翻开蓝晒图，浮起纸船，显出翅脉</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
