@@ -1,0 +1,52 @@
+{
+  "release": "lamplit-plotter-screening-v1",
+  "archive": {
+    "name": "lamplit-screening.tar.gz",
+    "bytes": 1641,
+    "sha256": "1bd4f7218a421cc16f34f6bea72b9639a14dcacb66e4c93a5538a594b05b1e8c",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/lamplit-screening.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/gear.vtt",
+    "media/water.vtt"
+  ],
+  "streams": [
+    {
+      "name": "The-Quiet-Between-Two-Ripples.mp4",
+      "bytes": 133984393,
+      "sha256": "6073bd3dc366b93ff798076bffdbe48fb74353ecaa25b6deb376250ba0563310",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Quiet-Between-Two-Ripples.mp4"
+    },
+    {
+      "name": "water-score.m4a",
+      "bytes": 729290,
+      "sha256": "c6c730dd27dd65e16d23ad2931945927c6a12ba664e757652b9b408294f612a9",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/water-score.m4a"
+    },
+    {
+      "name": "water-machine.m4a",
+      "bytes": 733420,
+      "sha256": "d071325fc0ca018b8ee0a82b66d3bc614bf0a2e9adb1e8ee85741b6e0391e8c8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/water-machine.m4a"
+    },
+    {
+      "name": "The-Seventh-Lap.mp4",
+      "bytes": 106377667,
+      "sha256": "b1c580983a32a244b352d29c036a62ea3a5ad2d89d3fe944735abd96807fced4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Seventh-Lap.mp4"
+    },
+    {
+      "name": "gear-score.m4a",
+      "bytes": 762684,
+      "sha256": "b6fd9c35457df1ab20587f8935765f408afa205e1de7785be82b75bc5e47536f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/gear-score.m4a"
+    },
+    {
+      "name": "gear-machine.m4a",
+      "bytes": 769889,
+      "sha256": "602ab4c0da59f560e2efff5a93536a4aa1f4b560950884b9729524771768955e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/gear-machine.m4a"
+    }
+  ]
+}
