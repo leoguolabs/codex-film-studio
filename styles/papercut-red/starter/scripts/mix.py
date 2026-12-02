@@ -4,6 +4,7 @@ from pathlib import Path
 import wave
 
 import numpy as np
+import soundfile as sf
 
 RATE = 48000
 TAU = 2 * np.pi
@@ -18,12 +19,18 @@ def write_wav(path, samples):
 
 
 def read_wav(path):
-    with wave.open(str(path), 'rb') as source:
-        if source.getsampwidth() != 2 or source.getnchannels() != 1:
-            raise ValueError(f'Expected mono PCM16: {path}')
-        samples = np.frombuffer(source.readframes(source.getnframes()), dtype='<i2').astype(np.float32) / 32768
-        rate = source.getframerate()
-    return np.interp(np.arange(round(len(samples)*RATE/rate))*rate/RATE, np.arange(len(samples)), samples)
+    samples, rate = sf.read(path, dtype='float32', always_2d=True)
+    mono = samples.mean(axis=1)
+    if rate == RATE:
+        return mono
+    return np.interp(np.arange(round(len(mono)*RATE/rate))*rate/RATE, np.arange(len(mono)), mono)
+
+
+def recording(path):
+    samples, rate = sf.read(path, dtype='float32', always_2d=True)
+    if rate != RATE or samples.shape[1] not in (1, 2):
+        raise ValueError(f'Expected mono or stereo audio at {RATE} Hz: {path}')
+    return samples
 
 
 def put(track, signal, at, level=1, pan=0):
@@ -119,6 +126,17 @@ def mix():
             sequence += 1
     for seq, cue in enumerate(design['effects']):
         put(foley,effect(cue['kind'],seq),cue['at'],cue.get('gain',.18),cue.get('pan',0))
+    if design.get('score_file'):
+        score = recording(ROOT/design['score_file'])
+        width = min(count, len(score))
+        music[:width] += score[:width] * design.get('score_gain', 1)
+    for cue in design.get('recorded_effects', []):
+        source = recording(ROOT/cue['file'])
+        first = round(cue.get('source_start', 0)*RATE)
+        width = round(cue['duration']*RATE)
+        if first < 0 or width <= 0 or first+width > len(source):
+            raise ValueError(f'Recorded effect excerpt lies outside its source: {cue}')
+        put(foley,source[first:first+width].mean(axis=1),cue['at'],cue.get('gain',1),cue.get('pan',0))
     duck = np.ones(count,dtype=np.float32)
     for cue in cues:
         voice = read_wav(ROOT/cue['wav'])

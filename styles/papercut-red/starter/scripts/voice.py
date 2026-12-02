@@ -29,7 +29,11 @@ for i,line in enumerate(lines):
     speed=line.get('speed',config.get('speed',.84))
     digest=hashlib.sha256(json.dumps([text,speaker,lang,speed]).encode()).hexdigest()[:12]
     take=takes/(line['id']+'-'+digest+'.wav')
-    if not take.exists():
+    if line.get('recording'):
+        take = root/line['recording']
+        if not take.is_file():
+            raise ValueError(f'Missing narration recording: {take}')
+    elif not take.exists():
         if not args.models: raise ValueError('Missing '+str(take)+'. Pass --models to record changed narration.')
         if voice is None:
             exe=shutil.which('espeak-ng')
