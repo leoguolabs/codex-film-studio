@@ -65,9 +65,15 @@ function ring(x, y, r, col, k = 1, t = 0, o = {}) {
     X.globalAlpha = 1;
   }
   X.beginPath(); X.ellipse(x, y, r * eo(k), ry * eo(k), 0, 0, Math.PI * 2); X.fillStyle = col + '30'; X.fill();
-  X.lineWidth = 11; X.strokeStyle = 'rgba(0,0,0,0.5)';
-  X.beginPath(); X.ellipse(x, y, r, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * eo(k)); X.stroke();
-  X.shadowColor = col; X.shadowBlur = 16; X.lineWidth = 6; X.strokeStyle = col; X.stroke(); X.shadowBlur = 0;
+  // A completed arc beginning at a negative angle can become an empty path in Skia.
+  // Use the canonical complete ellipse once the write-on finishes.
+  const start = k >= 1 ? 0 : -Math.PI / 2;
+  const end = k >= 1 ? 2 * Math.PI : start + 2 * Math.PI * eo(k);
+  X.beginPath(); X.ellipse(x,y,r,ry,0,start,end);
+  X.lineWidth = 10; X.strokeStyle = 'rgba(0,0,0,.60)'; X.stroke();
+  X.lineWidth = 5; X.strokeStyle = col; X.stroke();
+  X.lineWidth = 1.2; X.strokeStyle = 'rgba(255,255,255,.55)'; X.stroke();
+  X.strokeStyle = col;
   X.setLineDash([16, 14]); X.lineDashOffset = -t * 60; X.lineWidth = 3; X.globalAlpha = .85 * k;
   X.beginPath(); X.ellipse(x, y, r * 1.32, ry * 1.32, 0, 0, Math.PI * 2); X.stroke();
   X.restore();
