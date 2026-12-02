@@ -21,6 +21,7 @@ const categories = {
   'midcentury-cartoon':['animation','drawn'], 'satellite-briefing':['geography'], 'scifi-sitcom':['animation'],
   'caption-news':['animation','material'],
   'microgame':['animation','material'],
+  'rubber-hose':['animation','drawn'],
   'line-chart-comedy':['animation'], 'art-deco':['animation','material'],
   'lidar-survey':['geography'], 'newsreel':['material'],
   'line-cutaway':['drawn','animation'],
