@@ -31,3 +31,23 @@ export function printFinish(c,frame,width,height){
   }
   c.putImageData(im,0,0);
 }
+
+// Project the finished image into the rounded aperture. Set all typography after
+// this pass if it must stay as clean as a subtitle or a source caption.
+export function finishNewsreel(c,frame,width,height,{captionBand=true}={}) {
+  printFinish(c,frame,width,height);
+  const left=width*.115, gate=width-2*left, radius=height*.028;
+  c.save();
+  c.fillStyle='#000';
+  c.beginPath();c.rect(0,0,width,height);c.roundRect(left,0,gate,height,radius);
+  c.fill('evenodd');
+  if (captionBand) {
+    c.beginPath();c.roundRect(left,0,gate,height,radius);c.clip();
+    const band=c.createLinearGradient(0,height*.855,0,height*.965);
+    band.addColorStop(0,'rgba(8,8,6,0)');
+    band.addColorStop(.72,'rgba(8,8,6,.96)');
+    band.addColorStop(1,'rgb(8,8,6)');
+    c.fillStyle=band;c.fillRect(left,height*.855,gate,height*.145);
+  }
+  c.restore();
+}
