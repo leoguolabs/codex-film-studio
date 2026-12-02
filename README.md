@@ -651,7 +651,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>Lamplit Plotter</h3>
 <sub>灯下绘图仪</sub>
-<p>Follow the red pen across a sheet of ripples and through seven laps of a gear flower at a lamplit drafting table.</p>
+<p>In Follow the Red Line, a mechanical pen traces still water in The Quiet Between Two Ripples and draws a gear flower in The Seventh Lap.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the red line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
