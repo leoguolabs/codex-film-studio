@@ -7,6 +7,7 @@ Use the absolute path of **this** SKILL.md from the skill listing. The sibling
 `studio.py` is the launcher. Run `python3 "/absolute/path/to/studio.py" root`
 to locate the installed library. Resolve every library path below against that
 printed directory. The user's working directory is the production workspace.
+The installed studio includes every registered style’s guide and starter. When a dedicated standalone skill is mentioned, its installed equivalent is the corresponding style guide and copied working kit.
 Read the requested
 style's entry, `DIRECTOR.md`, `TECHNIQUE.md` and its `STYLE.md`. Only choose
 styles actually listed. All visual styles live in `styles/<id>/`; check the
@@ -78,6 +79,8 @@ the next necessary step. Report the concrete gap; never invent credentials or
 silently substitute a different reproduction. Carry the request through
 production, review and delivery of the actual MP4 and editable project.
 A starter, plan or material proof is not the finished film.
+
+For registered personal kits, use the launcher’s `resolve`, `register` and `unregister` commands as described in [personal styles](personal-styles.md).
 
 ## Agent execution
 
@@ -177,7 +180,7 @@ For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper 
 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.
 
-For Brass-Pin Atlas Theatre, follow the [paper atlas skill](../brass-pin-atlas-film/SKILL.md) and its frame-spotted Foley guide for recorded contacts, material changes and passing traffic.
+For Brass-Pin Atlas Theatre, follow the [paper atlas skill](../../../styles/comic-history/STYLE.md) and its frame-spotted Foley guide for recorded contacts, material changes and passing traffic.
 
 For Moving Manga Panels, use the screened page stage and the stand-alone manga-panels-film kit. Follow the starter’s FOLEY.md to spot and verify physical contacts against the finished animation.
 
