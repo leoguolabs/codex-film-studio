@@ -91,3 +91,17 @@ def place_cel(canvas, cel, anchors, targets, width_scale=1):
     tile = cel.transform((right-left, bottom-top), Image.Transform.AFFINE, inverse,
                          Image.Resampling.BILINEAR)
     canvas.alpha_composite(tile, (left, top))
+
+
+def print_exposure(picture, material_mask, *, pale=False, grain=None):
+    """Expose one drawn contact on paper. Limit the coloured ink to its own cel."""
+    from PIL import ImageChops, ImageOps
+
+    light = picture.convert('L')
+    if grain is not None:
+        light = ImageChops.add(light, grain.convert('L'), scale=1, offset=-128)
+    if pale:
+        return ImageOps.colorize(light, '#494c4c', '#f8f8ed', blackpoint=20, whitepoint=135)
+    charcoal = ImageOps.colorize(light, '#171c1e', '#e4e3d4', blackpoint=29, whitepoint=157)
+    ink = ImageOps.colorize(light, '#361d20', '#bd4c3e', blackpoint=25, whitepoint=182)
+    return Image.composite(ink, charcoal, material_mask.convert('L'))
