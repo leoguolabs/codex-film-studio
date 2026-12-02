@@ -6,6 +6,14 @@ A `body` takes positive ellipse radii `rx`, `ry` and material colours
 set four `pointsTo` to deform it through the shot. Draw the ribbon before
 its host body to tuck its root underneath.
 
+Draw a sphere under distant light with `type: "lit-sphere"`, `radius`,
+`light: [x, y, z]`, `fill` and `shadow`. Express the source direction
+in the current view, with positive Z toward the viewer. Derive it again
+when the camera moves. To shade original surface markings with the same
+boundary, call `traceLitSphere(ctx, radius, light)` from `lib/vector.mjs`
+and clip your light-coloured marks to its path. The return value is the
+lit fraction of the projected disc.
+
 The existing `npm run proof` command creates the abstract material still.
 Use `npm run proof:video` for the animated diagnostic.
 

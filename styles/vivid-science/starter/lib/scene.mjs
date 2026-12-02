@@ -1,5 +1,5 @@
 import {Path2D} from '@napi-rs/canvas';
-import {cubicRibbonPath, ellipse, lerp, palette} from './vector.mjs';
+import {cubicRibbonPath, ellipse, lerp, palette, traceLitSphere} from './vector.mjs';
 import {ease, renderMaterialLayers} from '../tools/runtime/layers.mjs';
 
 function draw(ctx, layer, state) {
@@ -11,6 +11,11 @@ function draw(ctx, layer, state) {
     ellipse(ctx, -rx * .09, -ry * .14, rx, ry, fill);
     ctx.rotate(-.38);
     ellipse(ctx, -rx * .18, -ry * .64, rx * .38, ry * .12, highlight);
+  } else if (layer.type === 'lit-sphere') {
+    ellipse(ctx, 0, 0, layer.radius, layer.radius, layer.shadow ?? palette.plum);
+    traceLitSphere(ctx, layer.radius, layer.light);
+    ctx.fillStyle = layer.fill ?? palette.cream;
+    ctx.fill();
   } else if (layer.type === 'ribbon') {
     let points = layer.points;
     if (layer.pointsTo) {
