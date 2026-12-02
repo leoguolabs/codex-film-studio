@@ -95,7 +95,7 @@ export async function main() {
       seconds:frame/plan.fps,shot,plan,profile,assets,canvas,createCanvas});
     ctx.resetTransform();
     const caption=(plan.captions||[]).find(c=>frame>=c.start&&frame<c.end);
-    if (caption) drawCaption(ctx,caption.text,plan,profile);
+    if (caption) drawCaption(ctx,caption.text,plan,profile,caption.emphasis === true);
     if (shot.proof) {
       ctx.fillStyle='#101018dd';ctx.fillRect(0,plan.height-52,plan.width,52);
       ctx.fillStyle='#ffffff';ctx.font=`20px "${profile.font}"`;ctx.textAlign='left';
@@ -108,7 +108,7 @@ export async function main() {
   } } finally {await dispose?.();}
   console.log(JSON.stringify({output,start,end,frames:end-start}));
 }
-export function drawCaption(c,text,plan,profile) {
+export function drawCaption(c,text,plan,profile,emphasis=false) {
   const style=profile.captionStyle ?? {};
   const size=Math.round(plan.height*(style.sizeFraction ?? .04)),max=plan.width*.86;
   c.font=`${size}px "${style.font ?? profile.font}"`;c.textAlign='center';c.textBaseline='middle';
@@ -122,7 +122,7 @@ export function drawCaption(c,text,plan,profile) {
   const h=lines.length*size*1.3+size;
   const y=style.topFraction === undefined ? plan.height*(style.bottomFraction ?? .94)-h : plan.height*style.topFraction;
   if(style.backing==='outlined'){
-    c.fillStyle=style.fill;
+    c.fillStyle=emphasis ? style.emphasisFill ?? style.fill : style.fill;
     c.strokeStyle=style.outline;
     c.lineWidth=plan.height*style.outlineWidthFraction;
     c.lineJoin='round';

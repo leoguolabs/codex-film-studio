@@ -14,6 +14,7 @@
     "topFraction": 0,
     "fill": "#fffdf7",
     "outline": "#26282a",
-    "outlineWidthFraction": 0.006
+    "outlineWidthFraction": 0.006,
+    "emphasisFill": "#f8dc58"
   }
 }
