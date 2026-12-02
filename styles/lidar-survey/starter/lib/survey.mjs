@@ -26,7 +26,11 @@ export function renderSurvey(c,data,options,width,height){
     c.globalAlpha=options.surfaceOpacity ?? 1;
     const a=p[1].map((q,i)=>q-p[0][i]),b=p[2].map((q,i)=>q-p[0][i]);
     const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=Math.hypot(...n)||1;
-    const light=.25+.75*Math.abs((n[0]*.78+n[1]*.25+n[2]*.57)/len);
+    const lambert=Math.min(1,Math.abs((n[0]*.78+n[1]*.25+n[2]*.57)/len));
+    const reflectance=p.reduce((sum,q)=>sum+Math.min(1,Math.max(0,q[4]??1)),0)/3;
+    const intensityMix=options.surfaceIntensity ?? 0;
+    const light=(.25+.75*lambert)*(1-intensityMix+intensityMix*reflectance);
+
     c.fillStyle=`rgb(${Math.round(189*light)},${Math.round(181*light)},${Math.round(166*light)})`;
     c.beginPath();v.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
     if (c.globalAlpha===1) {
@@ -38,6 +42,7 @@ export function renderSurvey(c,data,options,width,height){
   // Interleave far-to-near returns and faces so distant points do not repaint nearer ground.
   let nextFace=0;
   const cutClasses=options.cutClasses && new Set(options.cutClasses);
+  const fadedSurfaceClasses=new Set(options.surfacePointClasses ?? [2]);
   const ghostAlpha=Math.max(0,Math.min(1,options.ghostAlpha ?? (options.ghost ? .12 : 0)));
   for(const {p,v} of points){
     while (nextFace<faces.length && faces[nextFace].z>=v[2]) drawFace(faces[nextFace++]);
@@ -45,7 +50,7 @@ export function renderSurvey(c,data,options,width,height){
     const h=p[5]??p[2],ground=p[3]===2,removed=(cutClasses ? cutClasses.has(p[3]) : !ground)&&h>cut;
     if(removed&&!ghostAlpha)continue;
     const t=Math.max(0,Math.min(1,h/(options.heightRange||30))),intensity=Math.max(.2,Math.min(1,p[4]??1));
-    const groundAlpha = options.surface && ground && p[0]<=surfaceFront ? options.surfacePointOpacity ?? 1 : 1;
+    const groundAlpha = options.surface && fadedSurfaceClasses.has(p[3]) && p[0]<=surfaceFront ? options.surfacePointOpacity ?? 1 : 1;
     c.globalAlpha=(removed?ghostAlpha:1)*intensity*groundAlpha;
     c.fillStyle=options.classColors?.[p[3]] ?? (ground?'#c8b38c':`rgb(${31+195*t},${63+180*t},${53+167*t})`);
     const size=options.pointSize||2;c.fillRect(v[0],v[1],size,size);
