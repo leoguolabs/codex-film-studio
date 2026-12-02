@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Shift Cels · After Hours Double Feature</title>
+<meta name="description" content="Turn a lighthouse beam across a painted night harbour. Watch Borrowed Light and The Dark Mile, two original cel-animated shorts, then hear their music and Foley separately.">
+<meta name="theme-color" content="#120f23"><link rel="icon" href="../../../catalog/mark.svg">
+<link rel="preload" as="image" href="art/keeper.webp"><link rel="stylesheet" href="showcase.css">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+</head><body>
+<a class="skip" href="#screening" data-zh="跳至影片">Skip to the films</a>
+<main>
+<section class="journey" id="harbour" aria-labelledby="title"><div class="pin">
+  <div class="world" aria-hidden="true">
+    <img class="sky night" src="art/night.webp" alt=""><img class="sky dawn" src="art/dawn.webp" alt="">
+    <div class="island"><img src="art/tower.webp" alt=""><div class="lamp"><i class="ray"></i><i class="flare"></i></div></div>
+    <div class="keeper"><img src="art/keeper.webp" alt=""></div><div class="crane"></div><div class="shade"></div><div class="screenlines"></div>
+  </div>
+  <header class="mast"><a class="brand" href="../../../?lang=en#library"><img src="../../../catalog/brand/studio-logo.svg" alt="">Codex Film Studio</a>
+  <nav><a class="back" href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a class="head-sound" href="#sound" data-zh="听声音">Sound</a><button class="language" type="button" id="lang">中文</button></nav></header>
+  <div class="hero-copy"><p class="over"><i></i><span data-zh="午夜场 · 双片连映">After hours · Double feature</span></p>
+    <h1 id="title"><span>Night Shift</span><em>Cels</em></h1>
+    <p class="intro" data-zh="一座灯塔为渡船亮起。河对岸，另一束灯为鹤群熄灭。">One light comes on for a ferry. Across the river, another goes out for the cranes.</p>
+    <a class="watch" href="#screening"><span aria-hidden="true">▶</span><b data-zh="观看两部短片">Watch the films</b></a>
+  </div>
+  <div class="flight-copy"><span class="over" data-zh="《暗河一程》">The Dark Mile</span><p data-zh="“把月亮还给它们吧。”">“Let’s give them the moon.”</p></div>
+  <div class="track"><span class="roll"><i aria-hidden="true">↓</i><span data-zh="滚动，转动灯束">Scroll to turn the light</span></span>
+  <div class="bearing" aria-hidden="true"><i></i></div><span class="exposure" id="phase">Night harbour</span></div>
+</div></section>
+<section class="screening wrap" id="screening" aria-labelledby="theater-title">
+  <div class="section-head"><div><p class="over"><i></i><span data-zh="夜港放映室">The harbour cinema</span></p><h2 id="theater-title" data-zh="午夜双片场">The midnight double bill</h2></div>
+  <div class="film-switch" role="group" aria-label="Choose a film" data-zh-aria="选片"><button type="button" data-film="borrowed-light" aria-pressed="true" data-zh="借来的光">Borrowed Light</button><button type="button" data-film="the-dark-mile" aria-pressed="false" data-zh="暗河一程">The Dark Mile</button></div></div>
+  <div class="cinema"><div class="projection"><video id="film" controls playsinline preload="none" poster="art/borrowed.webp" aria-label="Borrowed Light"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4" type="video/mp4"><track kind="subtitles" srclang="zh" label="中文" src="art/borrowed-light-zh.vtt"><track kind="captions" srclang="en" label="English" src="art/borrowed-light-en.vtt"></video></div>
+  <div class="program"><p class="time" id="runtime">44 s · English</p><h3 id="film-name">Borrowed Light</h3><p id="synopsis">The lamp is burning, but its clock has stopped. With a ferry closing on the rocks, the keeper takes the handle herself.</p>
+  <div class="cue-list" id="chapters"></div><a id="original" class="text-link" href="https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4" data-zh="打开原片 ↗">Open the original ↗</a></div></div>
+</section>
+<section class="sound wrap" id="sound" aria-labelledby="sound-title"><div class="sleeve">
+  <p class="over"><i></i><span data-zh="立体声 · 分轨试听">Stereo · Isolated tracks</span></p><h2 id="sound-title" data-zh="听见夜港">Hear the night.</h2>
+  <p id="sound-note"></p><a class="text-link" href="art/credits.html" data-zh="声音与画面署名 ↗">Sound and picture credits ↗</a></div>
+  <div class="deck"><div class="deck-top"><span id="track-film">Borrowed Light</span><div class="stems" role="group" aria-label="Soundtrack layer" data-zh-aria="选择分轨"><button data-stem="score" aria-pressed="true" data-zh="配乐">Score</button><button data-stem="effects" aria-pressed="false" data-zh="拟音">Foley</button></div></div>
+  <div class="tape-window" aria-hidden="true"><i class="spool"></i><canvas id="wave" width="640" height="80"></canvas><i class="spool"></i></div>
+  <audio id="audio" controls preload="none" aria-label="Isolated soundtrack"></audio></div></section>
+<section class="notes wrap" id="cels" aria-labelledby="notes-title">
+  <div class="notes-heading"><p class="over"><i></i><span data-zh="原画与透射光">Ink &amp; transmitted light</span></p><h2 id="notes-title" data-zh="画格之间">Between the cels</h2></div>
+  <div class="filmstrip"><figure><img loading="lazy" src="art/eyes.webp" width="1280" height="720" alt="The lighthouse keeper in close-up" data-zh-alt="守夜人眼部与双色面影特写"><figcaption data-zh="脸颊的阴影只有两块颜色。眼神稍稍转动，守夜人已经拿定了主意。">Two flat tones shape the cheek. A small turn of the eyes gives away the keeper’s decision.</figcaption></figure>
+  <figure><img loading="lazy" src="art/lens.webp" width="1280" height="720" alt="Light inside the Fresnel lens" data-zh-alt="透镜玻璃后透出的灯光"><figcaption data-zh="灯光单独画在一层上。光能透过玻璃，也会被灯罩的金属骨架挡住。">The lamp has its own painted layer. Light passes through the glass and stops at the metal ribs.</figcaption></figure>
+  <figure><img loading="lazy" src="art/flight-still.webp" width="1280" height="720" alt="A crane banking above the river" data-zh-alt="鹤掠过河岸"><figcaption data-zh="翅膀隔一帧才换一张画，河岸却每帧都在后退。两种速度让鹤从背景中飞了出来。">The wings hold a drawing for two frames. The bank slips back on every frame, carrying the bird clear of the skyline.</figcaption></figure></div>
+</section>
+<footer class="wrap"><details><summary data-zh="用这个风格拍片">Make a film in this style</summary><film-agent-start style-id="night-shift-cels"></film-agent-start></details>
+<a class="back" href="../../../?lang=en#library" data-zh="← 返回全部风格">← Back to all styles</a></footer></main></body></html>

@@ -1,0 +1,5 @@
+---
+name: night-shift-cels-film
+description: Draw and score an editable English late-eighties cel animation with painted environments, a performed two-tone actor, backlit plates, chrome lettering and videotape playback.
+---
+Copy kit into an independent project. Read STYLE.md and kit/README.md. Choose a subject and design its actor, place, working object and sound. Develop the head, eyes, hand and matching object at the scales used in the edit. Lay out a wide, a working insert, one expressive close-up, a movement across space, a peak held composition and a resolving change of light according to the story. Check drawn objects through contact and release. Follow kit/FOLEY.md to place recorded material sounds on the contact drawings and review them alone, under dialogue and in mono. Inspect the actual decoded film, the lighting change, typography, speech and music. Preserve the editable materials. For a requested reference-free trial use this package on its own, save and hash the first complete encode before obtaining any comparative material.

@@ -71,7 +71,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**62 种风格** · 58 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**63 种风格** · 59 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -698,6 +698,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Moving Manga Panels</sub>
 <p>以黑白网点、朱红道具和踩拍展开的分格演出一个动作。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">翻开《格间一瞬》</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/night-shift-cels.jpg" alt="夜班赛璐璐 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>63 / <code>night-shift-cels</code></sub>
+<h3>夜班赛璐璐</h3>
+<sub>Night Shift Cels</sub>
+<p>喷绘夜景、双色人物与透射光，经显像管呈现。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh">进入夜港</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

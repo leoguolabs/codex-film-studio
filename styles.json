@@ -4146,6 +4146,85 @@
         "title": "Between the Panels",
         "title_zh": "格间一瞬"
       }
+    },
+    {
+      "id": "night-shift-cels",
+      "name": "Night Shift Cels",
+      "name_zh": "夜班赛璐璐",
+      "description": "Painted OVA worlds, stepped character cels and backlit practicals through a CRT.",
+      "description_zh": "喷绘夜景、双色人物与透射光，经显像管呈现。",
+      "status": "renderer-ready",
+      "status_note": "Two-plate WebGL compositor, actor underdrawing, English cues, score and H.264 renderer.",
+      "status_note_zh": "双层 WebGL 合成、人物底稿、英文配音、配乐与成片渲染。",
+      "guide": "styles/night-shift-cels/STYLE.md",
+      "readme": "styles/night-shift-cels/README.md",
+      "prompt": "styles/night-shift-cels/prompt.txt",
+      "template": "styles/night-shift-cels/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "night-shift-double-feature",
+          "title": "After Hours Double Feature",
+          "title_zh": "午夜双片场",
+          "page": "styles/night-shift-cels/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/night-shift-cels/showcase/art/films.json"
+        }
+      ],
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "lib/expose.js",
+      "preview": "docs/readme/frames/night-shift-cels.jpg",
+      "preview_zh": "docs/readme/frames/night-shift-cels.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "night-shift-double-feature",
+      "landing": {
+        "page": "styles/night-shift-cels/showcase/index.html",
+        "assets": [
+          "styles/night-shift-cels/showcase/art/OFL-Barlow.txt",
+          "styles/night-shift-cels/showcase/art/OFL-Kanit.txt",
+          "styles/night-shift-cels/showcase/art/borrowed-light-en.vtt",
+          "styles/night-shift-cels/showcase/art/borrowed-light-zh.vtt",
+          "styles/night-shift-cels/showcase/art/borrowed.webp",
+          "styles/night-shift-cels/showcase/art/credits.html",
+          "styles/night-shift-cels/showcase/art/dawn.webp",
+          "styles/night-shift-cels/showcase/art/display.ttf",
+          "styles/night-shift-cels/showcase/art/eyes.webp",
+          "styles/night-shift-cels/showcase/art/films.json",
+          "styles/night-shift-cels/showcase/art/flight-still.webp",
+          "styles/night-shift-cels/showcase/art/flight.webp",
+          "styles/night-shift-cels/showcase/art/keeper.webp",
+          "styles/night-shift-cels/showcase/art/lens.webp",
+          "styles/night-shift-cels/showcase/art/moon.webp",
+          "styles/night-shift-cels/showcase/art/night.webp",
+          "styles/night-shift-cels/showcase/art/regular.ttf",
+          "styles/night-shift-cels/showcase/art/the-dark-mile-en.vtt",
+          "styles/night-shift-cels/showcase/art/the-dark-mile-zh.vtt",
+          "styles/night-shift-cels/showcase/art/tower.webp",
+          "styles/night-shift-cels/showcase/art/voice.ttf",
+          "styles/night-shift-cels/showcase/art/waves.json",
+          "styles/night-shift-cels/showcase/showcase.css",
+          "styles/night-shift-cels/showcase/showcase.mjs"
+        ],
+        "card_action": "Enter the night harbour",
+        "card_action_zh": "进入夜港",
+        "readme_action": "Enter the night harbour",
+        "readme_action_zh": "进入夜港"
+      }
     }
   ],
   "capability_schema_version": 2

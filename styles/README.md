@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**63 styles** · 59 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -700,6 +700,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">Moving Manga Panels · Sound Edition</a> · <a href="../styles/manga-panels/STYLE.md">Style guide</a> · <a href="../styles/manga-panels/prompt.txt">Prompt</a> · <a href="../styles/manga-panels/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/night-shift-cels.jpg" alt="Night Shift Cels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>63 / <code>night-shift-cels</code></sub>
+<h3>Night Shift Cels</h3>
+<sub>夜班赛璐璐</sub>
+<p>Painted OVA worlds, stepped character cels and backlit practicals through a CRT.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en">Enter the night harbour</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening">After Hours Double Feature</a> · <a href="../styles/night-shift-cels/STYLE.md">Style guide</a> · <a href="../styles/night-shift-cels/prompt.txt">Prompt</a> · <a href="../styles/night-shift-cels/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -768,6 +779,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [橡皮管动画小剧场 / Rubber Hose Matinee](rubber-hose/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) · [Mind the Dot! & Soda Serenade](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [折页装配说明书 / Foldout Manual](foldout-manual/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en) · [The Last Piece • A double bill](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [黑白漫画分格 / Moving Manga Panels](manga-panels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en) · [Moving Manga Panels · Sound Edition](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel) | `local-source-bundle` | `not-yet-revalidated` |
+| [夜班赛璐璐 / Night Shift Cels](night-shift-cels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en) · [After Hours Double Feature](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -833,6 +845,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **rubber-hose** — 曲线角色、旧片门、乐队编曲与英文电台配音。 Skia drawing rig, projection effects, swing-band scoring and English radio voice.
 - **foldout-manual** — 可编辑等轴关节、纸面镜头、英文配音和接触音效。 Editable isometric rig, free page camera, English voice and scored contacts.
 - **manga-panels** — 含空白漫画舞台、网点印版、英文拟声字与串行编码器。 Blank Skia stage, screened plates, English lettering and serialized encoder.
+- **night-shift-cels** — 双层 WebGL 合成、人物底稿、英文配音、配乐与成片渲染。 Two-plate WebGL compositor, actor underdrawing, English cues, score and H.264 renderer.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
