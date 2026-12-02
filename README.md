@@ -72,7 +72,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**63 styles** · 59 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**64 styles** · 60 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -698,13 +698,23 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <h3>Moving Manga Panels</h3>
 <sub>黑白漫画分格</sub>
 <p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Open Between the Panels</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/night-shift-cels.jpg" alt="Night Shift Cels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>63 / <code>night-shift-cels</code></sub>
+<h3>Night Shift Cels</h3>
+<sub>夜班赛璐璐</sub>
+<p>Painted OVA worlds, stepped character cels and backlit practicals through a CRT.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en">Enter the night harbour</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/comic-history.jpg" alt="Brass-Pin Atlas Theatre — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>63 / <code>comic-history</code></sub>
+<sub>64 / <code>comic-history</code></sub>
 <h3>Brass-Pin Atlas Theatre</h3>
 <sub>铜钉地图漫画剧场</sub>
 <p>Articulated paper actors change the printed map while the camera travels over a comic page.</p>

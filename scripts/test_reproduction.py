@@ -333,6 +333,16 @@ class ReproductionTests(unittest.TestCase):
                             self.assertTrue((p / asset).is_file(), asset)
                         subprocess.run(['node', '-e', "if(typeof require('./scene').draw !== 'function') process.exit(1)"], cwd=p, check=True)
                         continue
+                    if entry['id'] == 'night-shift-cels':
+                        for part in (entry['renderer_entry'], entry['render_script'], 'lib/post.js',
+                                     'scripts/material_foley.py', 'FOLEY.md'):
+                            self.assertTrue((p / part).is_file(), part)
+                        self.assertEqual(json.loads((p / 'content/foley.json').read_text())['cues'], [])
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertTrue((p / 'fonts/OFL-Kanit.txt').is_file())
+                        self.assertTrue((p / 'fonts/OFL-Barlow.txt').is_file())
+                        subprocess.run(['node', '--check', 'scene.js'], cwd=p, check=True)
+                        continue
                     if entry['id'] == 'telestrator':
                         for part in (entry['renderer_entry'], entry['render_script'],
                                      'engine/package.mjs', 'fonts/BarlowCondensed-ExtraBoldItalic.ttf'):

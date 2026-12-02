@@ -182,3 +182,5 @@ For Brass-Pin Atlas Theatre, follow the [paper atlas skill](../brass-pin-atlas-f
 For Moving Manga Panels, use the screened page stage and the stand-alone manga-panels-film kit. Follow the starter’s FOLEY.md to spot and verify physical contacts against the finished animation.
 
 For Lamplit Plotter (`pen-plotter`), use the [plotting-bench Foley guide](../../../styles/pen-plotter/starter/SOUND.md) to place recorded carriage, nib and rack sounds on the machine clock.
+
+For Night Shift Cels (80s Cel Anime, 赛璐璐动画), use the two-plate stage in the copied starter. Design the actor, set and score around the working action. Follow FOLEY.md in the new project to spot material recordings on held drawings and check the contacts against the full mix. For the independent second subject delegate only the standalone night-shift-cels-film skill to a fresh author. Preserve its first encode before opening comparison material.

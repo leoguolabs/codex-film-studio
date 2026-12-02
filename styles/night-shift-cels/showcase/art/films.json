@@ -1,0 +1,41 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "borrowed-light-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light-effects.m4a",
+      "bytes": 884880,
+      "sha256": "5589421654fb5b4c05bd64fa91fc3e6698697883e3236ca2e3de603fe9e4e5da"
+    },
+    {
+      "name": "borrowed-light-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light-score.m4a",
+      "bytes": 1077509,
+      "sha256": "d5a9f8868bcf222572987c1e29442b933be0cfe8cd5fda1e313ae9be59bc6fc7"
+    },
+    {
+      "name": "borrowed-light.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4",
+      "bytes": 37773808,
+      "sha256": "7a402a3d239361710fe01530b50d3750103a71c7e4e90eb20a8d1af8b648c028"
+    },
+    {
+      "name": "the-dark-mile-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/the-dark-mile-effects.m4a",
+      "bytes": 969038,
+      "sha256": "0e1cc392dccab4df8eb32b18c2238c7bc7c60f615b05078c4570d6815e4bbc75"
+    },
+    {
+      "name": "the-dark-mile-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/the-dark-mile-score.m4a",
+      "bytes": 970178,
+      "sha256": "f0d2d5167d2fa978b8763980199e8c0797462e9b52ce3b3f408343e75bc3aab4"
+    },
+    {
+      "name": "the-dark-mile.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/the-dark-mile.mp4",
+      "bytes": 22141818,
+      "sha256": "c7a372beb3e88e59f501dbcf9750f4edcd54947d5d3460c48af3fe587ac7b224"
+    }
+  ]
+}
