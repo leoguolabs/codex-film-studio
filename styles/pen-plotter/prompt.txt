@@ -1,0 +1,1 @@
+Make an English pen-plotter short about the supplied question. Let a real pen plot its evidence and mark one result in red.

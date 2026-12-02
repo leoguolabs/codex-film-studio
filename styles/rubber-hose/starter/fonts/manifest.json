@@ -1,0 +1,17 @@
+[
+  {
+    "file": "fonts/imfell.ttf",
+    "sha256": "102324fb5434bb5da7963533426b0ad44c85bbc9e7755067535c9d11464a176b",
+    "license": "fonts/OFL-imfell.txt"
+  },
+  {
+    "file": "fonts/limelight.ttf",
+    "sha256": "f5bf8a9159adfc5b9c756c85d812a4fd1299b8916fefdf39ad4b24ade6d8d0cf",
+    "license": "fonts/OFL-limelight.txt"
+  },
+  {
+    "file": "fonts/shrikhand.ttf",
+    "sha256": "8ba32f6d6a96fb8dbc92fc1acfbc4d2123d5348063d89b2c3dd784e7afcb81af",
+    "license": "fonts/OFL-shrikhand.txt"
+  }
+]
