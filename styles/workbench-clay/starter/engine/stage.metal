@@ -68,6 +68,18 @@ float lidGroove(float2 xy,float handedness){
 float distShape(float3 p,device const Shape &s){
  float3 v=local(p,s),r=float3(s.xx.w,s.yy.w,s.zz.w);
  int typ=int(s.kind.x);
+ if(typ==27){
+   // Exact distance to a triangular sheet and its two flat faces.
+   float2 a=float2(-r.x,-r.y), b=float2(r.x,-r.y), c=float2(s.loc.w,r.y);
+   float2 v0=b-a,v1=c-b,v2=a-c, p0=v.xy-a,p1=v.xy-b,p2=v.xy-c;
+   float2 d0=p0-v0*clamp(dot(p0,v0)/dot(v0,v0),0.f,1.f);
+   float2 d1=p1-v1*clamp(dot(p1,v1)/dot(v1,v1),0.f,1.f);
+   float2 d2=p2-v2*clamp(dot(p2,v2)/dot(v2,v2),0.f,1.f);
+   float edge=sqrt(min(dot(d0,d0),min(dot(d1,d1),dot(d2,d2))));
+   bool inside=v0.x*p0.y-v0.y*p0.x>=0.f && v1.x*p1.y-v1.y*p1.x>=0.f && v2.x*p2.y-v2.y*p2.x>=0.f;
+   float2 d=float2(inside ? -edge : edge,abs(v.z)-r.z);
+   return min(max(d.x,d.y),0.f)+length(max(d,0.f));
+ }
  if(typ==0 && int(s.kind.w)==11 && v.y>-.02){
    float a=atan2(v.x/r.x,v.z/r.z);
    float panel=pow(.5+.5*cos(6.*a+.23),12.);
