@@ -153,7 +153,20 @@ for (const [index, s] of film.sheets.entries()) {
   slip(p, s, index);
   s.escape?.(p, poseTime(rep, s.weatherFps ?? film.weatherFps ?? 12), s.seconds);
   const thumb = mk(640, 360);
-  thumb.getContext('2d').drawImage(proof, 0, 0, 640, 360);
+  const miniature = thumb.getContext('2d');
+  miniature.drawImage(proof, 0, 0, 640, 360);
+  const view = s.camera?.(rep, s.seconds);
+  if (view && ((view.zoom ?? 1) !== 1 || view.x || view.y)) {
+    miniature.save();
+    miniature.scale(640 / W, 360 / H);
+    clip(miniature);
+    miniature.drawImage(TX.paper, 0, 0);
+    miniature.translate(W / 2, H / 2);
+    miniature.scale(view.zoom ?? 1, view.zoom ?? 1);
+    miniature.translate(-W / 2 - (view.x ?? 0), -H / 2 - (view.y ?? 0));
+    miniature.drawImage(proof, 0, 0);
+    miniature.restore();
+  }
   plates.push({ base, thumb: await raster(thumb) });
 }
 const paper = await raster(TX.paper);
@@ -318,17 +331,21 @@ function frame(n) {
   const c = cues.find((v) => v.start <= t && t < v.end);
   if (c) caption(ctx, c, t);
   if (pull > 0.82) {
-    ctx.globalAlpha = ss((pull - 0.82) / 0.18);
+    const mountTop = H / 2 + (-550 - cy) * z;
+    const mountBottom = H / 2 + (H + 550 - cy) * z;
+    const titleBaseline = Math.min(274, mountTop - 90);
+    const footerBaseline = Math.max(795, mountBottom + 56);
+    ctx.globalAlpha = ss((pull - 0.82) / 0.18) * ss((titleBaseline - 60) / 42);
     ctx.fillStyle = PAL.paper;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '67px Shippori';
-    ctx.fillText(film.title, W / 2, 274);
+    ctx.fillText(film.title, W / 2, titleBaseline);
     ctx.font = '32px Shippori';
-    ctx.fillText(film.subtitle || '', W / 2, 346);
+    ctx.fillText(film.subtitle || '', W / 2, titleBaseline + 72);
     ctx.font = '35px Shippori';
-    ctx.fillText('U K I Y O - E', W / 2, 795);
-    ctx.drawImage(sealCanvas(film.seal || 'S', 58), W / 2 - 35, 848);
+    ctx.fillText('U K I Y O - E', W / 2, footerBaseline);
+    ctx.drawImage(sealCanvas(film.seal || 'S', 58), W / 2 - 35, footerBaseline + 53);
     ctx.globalAlpha = 1;
   }
 }
