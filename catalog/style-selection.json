@@ -13,7 +13,7 @@
     "heading_zh": "怎样让观众看见产品内部是怎么工作的？",
     "advice": "To explain a microphone, separate the grille, diaphragm and coil if the viewer needs to identify the parts. Cut through the assembly and follow the coil through the magnetic gap if the question is how sound becomes a signal. For an inspection sequence, a scan can isolate the part being examined.",
     "advice_zh": "讲动圈麦克风时，想让观众认清零件，可以用爆炸拆解依次移开网罩、振膜和音圈。想讲声音怎样变成电信号，可以用线稿剖面跟着音圈进入磁隙。要表现检测过程，则适合用全息扫描逐个定位部件。",
-    "styles": ["line-cutaway", "pictogram-motion", "exploded-teardown", "hologram-hud"]
+    "styles": ["iso-infographic", "line-cutaway", "pictogram-motion", "exploded-teardown", "hologram-hud", "precise-mechanism"]
   },
   {
     "id": "science",
@@ -29,7 +29,7 @@
     "heading_zh": "手上有地图、测绘数据或街头影像，该怎么拍？",
     "advice": "Start with the material you have. Satellite imagery can establish where two places sit relative to each other. A LiDAR point cloud lets you peel back the canopy and show the ground underneath. Street footage and location sound can carry a city portrait, with the score setting the pace of each cut. To draw a street encounter, follow a single gesture across a page of pen and wash.",
     "advice_zh": "从手里的素材出发。卫星影像适合交代两个地点的方位和距离。点云数据可以逐层移开树冠，露出下方地形。拍到的是街巷、人流和车声，就可以剪成城市交响曲，用音乐安排切镜的时机。若用钢笔淡彩画街头一幕，可以让镜头跟着一个动作穿过画页。",
-    "styles": ["satellite-briefing", "lidar-survey", "city-symphony", "urban-sketch"]
+    "styles": ["satellite-briefing", "lidar-survey", "city-symphony", "urban-sketch", "isometric-route"]
   },
   {
     "id": "paper-theatre",
