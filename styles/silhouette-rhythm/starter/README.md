@@ -23,3 +23,4 @@ edit can specify `recording`, a project-relative performance path, and
 optional `mix_gain` time/dB pairs. The source hash is checked for every path.
 Use `hingedLimb(root,target,upper,lower,bend)` for fixed-length arm or leg joints, including folded and fully extended poses. A recorded edit may set `master.lufs`, `master.true_peak` and `master.lra` for its delivery.
 Set `voice_from_cues` to true when individual takes own the dialogue edit. The mix then reconstructs the voice on every render, including after changing lines in an earlier wordless cut.
+Use `master.aac_peak` for a peak ceiling measured after the 256 kbps AAC encode. The master adjusts only the offending time windows and measures again.
