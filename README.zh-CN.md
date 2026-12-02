@@ -65,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**57 种风格** · 53 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**58 种风格** · 54 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -642,6 +642,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Cyanotype Drawing Office</sub>
 <p>让纸船沿潮线浮起，再将藏书票转向侧光，看飞蛾的翅脉从蓝纸上浮现。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh">翻开蓝晒图，浮起纸船，显出翅脉</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/assembly-line-diagram.jpg" alt="剖面工厂剧场 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>58 / <code>assembly-line-diagram</code></sub>
+<h3>剖面工厂剧场</h3>
+<sub>Factory Cutaway Theatre</sub>
+<p>在《发条乐团》里拧动八音盒钥匙，再跟着《铅笔工厂》的一支铅笔，经过滚刀，画出第一道线。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh">拧动发条，观看工厂双片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
