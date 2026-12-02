@@ -930,6 +930,23 @@
       "image": "docs/readme/frames/copperplate.jpg",
       "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
       "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
+    },
+    {
+      "style": "iso-infographic",
+      "source_video": "The Water Stair / English 1080p master",
+      "source_sha256": "ffa7b0af52ce02c5d7b9c00818326d30f308a645a77d052bec577314120b4c66",
+      "title": "The Water Stair",
+      "title_zh": "水上的台阶",
+      "seconds": 41.625,
+      "frame": 999,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/iso-infographic.jpg",
+      "image_sha256": "03ad7b6ec203ecef978a8e7b833e5bfa9d2a0102edb651c00efa4fdfffce4ca0",
+      "treatment": "Native frame of the narrowboat and circular water gauge, reduced to 768 × 432."
     }
   ]
 }
