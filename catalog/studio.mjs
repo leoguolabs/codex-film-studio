@@ -45,6 +45,7 @@ const categories = {
   'blueprint':['drawn','material','animation'],
   copperplate:['drawn','material','animation'],
   'isometric-route':['geography','drawn','animation'],
+  'iso-infographic':['drawn','animation'],
   'molecular-stage':['animation'],
   'one-bit-inquiry':['animation','drawn'],
   'gilded-miniature':['drawn','material','animation'],
