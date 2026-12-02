@@ -36,6 +36,10 @@ Sequential bulbs ignite individually, briefly peak above their settled brightnes
 
 Compose original piano/clarinet/strings/muted-brass jazz or an equivalent period ensemble. Map accents, steps, switches, turns and impacts to integer timeline frames. Narration needs space in the orchestration. Normalize voices consistently, duck the music smoothly, and check both integrated loudness and true peak after mixing.
 
+The default caption sits on a narrow lacquer cartouche with a stepped brass
+rule. Keep faces, physical contact and instrument readings clear of the lower
+caption area while blocking the portrait frame.
+
 Caption intervals come from the actual accepted audio, not equal fractions of a shot. Keep clauses short, remain inside the vertical safe area, and do not leave a spoken caption over a long music-only passage. Original provider WAVs, request hashes and repair history stay in the production.
 
 ## Acceptance
