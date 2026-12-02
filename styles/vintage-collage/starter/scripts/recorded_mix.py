@@ -55,7 +55,8 @@ def accepted_voice(project, cues, length):
     """Use the same placement/gain as the original print renderer."""
     voice = np.zeros((length, 2), dtype='float32')
     for cue in cues:
-        take, rate = sf.read(project / cue['wav'])
+        take, rate = sf.read(project / cue['wav'], always_2d=True)
+        take = take.mean(axis=1)
         divisor = math.gcd(rate, RATE)
         take = resample_poly(take, RATE//divisor, rate//divisor)
         at = round(cue['at'] * RATE)
@@ -87,12 +88,19 @@ def render(project, rebuild_voice=False):
     bed = score * gain(ride-4.8*duck)[:,None]
     # All component exports start at picture zero. The music file includes mix rides.
     voice_level = gain(-17.5-meter.integrated_loudness(voice))
-    mix = voice*voice_level + bed + fx
-    mix *= gain(-15.3-meter.integrated_loudness(mix))
-    peaks = maximum_filter1d(np.max(np.abs(mix),axis=1), size=961)
-    mix *= np.minimum(1,.805/np.maximum(peaks,1e-9))[:,None]
-    for filename, stem in [('score',bed),('effects',fx),('mix',mix)]:
-        sf.write(audio/(filename+'.wav'),stem,RATE,subtype='PCM_24')
+    dialogue = voice*voice_level
+    mix = dialogue + bed + fx
+    target = edit.get('integrated_lufs', -15.3)
+    master_points = edit.get('master_ride_db', [[0, 0]])
+    master_ride = gain(np.interp(clock, *np.array(master_points).T))
+    level = master_ride * gain(target-meter.integrated_loudness(mix * master_ride[:, None]))
+    peaks = maximum_filter1d(np.max(np.abs(mix*level[:,None]),axis=1), size=961)
+    ceiling = gain(edit['peak_dbfs']) if 'peak_dbfs' in edit else .805
+    envelope = (level*np.minimum(1,ceiling/np.maximum(peaks,1e-9)))[:,None]
+    # voice.wav is the retained dialogue input. Keep it available across rebuilds.
+    for filename, stem in [('score',bed),('effects',fx),('voice-mix',dialogue),('mix',mix)]:
+        sf.write(audio/(filename+'.wav'),stem*envelope,RATE,subtype='PCM_24')
+    mix *= envelope
     print(f'Master {meter.integrated_loudness(mix):.2f} LUFS',flush=True)
 
 if __name__=='__main__':
