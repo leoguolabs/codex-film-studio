@@ -1,0 +1,202 @@
+[
+  {
+    "id": "lock",
+    "title": "The Water Stair",
+    "zh": "水上的台阶",
+    "seconds": 60,
+    "summary": "A brass porthole stays in sight as a narrowboat enters a lock. Behind the wall, a paddle opens and the upper canal does the lifting.",
+    "summaryZh": "一艘窄船驶进船闸。盯住船身上的黄铜舷窗，看闸壁里的水道怎样把船托高两米。",
+    "score": "Two Waterlines",
+    "scoreZh": "两道水线",
+    "sound": "Nylon guitar and kalimba pass a short phrase back and forth. Listen for the marimba as the lock begins to fill.",
+    "soundZh": "尼龙弦吉他和拇指琴来回传递一小段旋律。闸室开始涨水时，马林巴也加入了。",
+    "chapters": [
+      {
+        "at": 0,
+        "en": "The porthole",
+        "zh": "黄铜舷窗"
+      },
+      {
+        "at": 17.2,
+        "en": "Gates meet",
+        "zh": "合上闸门"
+      },
+      {
+        "at": 26.1,
+        "en": "Behind the wall",
+        "zh": "闸壁背后"
+      },
+      {
+        "at": 39.5,
+        "en": "Two waterlines",
+        "zh": "两道水线"
+      },
+      {
+        "at": 55.4,
+        "en": "The whole lock",
+        "zh": "船闸全图"
+      }
+    ],
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4",
+      "bytes": 23690743,
+      "sha256": "ffa7b0af52ce02c5d7b9c00818326d30f308a645a77d052bec577314120b4c66"
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/two-waterlines.mp3",
+      "bytes": 1302816,
+      "sha256": "885c0ac0cbf2f946198c1d8448ddca5b2604d99bef08266d72ab24b74182a174"
+    },
+    "captions": "art/lock.vtt",
+    "narration": [
+      {
+        "at": 0.55,
+        "text": "Watch this brass ring."
+      },
+      {
+        "at": 3.62,
+        "text": "Its boat is about to climb a hill."
+      },
+      {
+        "at": 8.45,
+        "text": "Ahead, the canal is two metres higher."
+      },
+      {
+        "at": 12.65,
+        "text": "The boat enters at the lower water level."
+      },
+      {
+        "at": 17.65,
+        "text": "Two wooden doors close behind the boat."
+      },
+      {
+        "at": 21.45,
+        "text": "On the bank, the keeper turns a crank."
+      },
+      {
+        "at": 26.05,
+        "text": "A shutter called a paddle slides up."
+      },
+      {
+        "at": 30.1,
+        "text": "Water from the upper canal flows through the opening."
+      },
+      {
+        "at": 35,
+        "text": "Gravity does the work. Watch the ring."
+      },
+      {
+        "at": 39.55,
+        "text": "As the water rises, it carries the whole boat."
+      },
+      {
+        "at": 45.15,
+        "text": "When the levels match, the upper gates can open."
+      },
+      {
+        "at": 50.5,
+        "text": "The ring sails on, two metres above where it began."
+      }
+    ]
+  },
+  {
+    "id": "paper",
+    "title": "One Blue Thread",
+    "zh": "一根蓝线",
+    "seconds": 68,
+    "summary": "A blue thread drifts into a papermaker’s vat. Follow it through the wire screen, the felt and the press to the corner of a drying sheet.",
+    "summaryZh": "一根蓝线漂进纸浆槽，从纸帘转到毛毡，又经过压榨。晾起的纸张一角，还有它的踪迹。",
+    "score": "Thread Count",
+    "scoreZh": "数线",
+    "sound": "Nylon guitar, clarinet, plucked bass and celesta rock in six-eight, like the mould in the papermaker’s hands.",
+    "soundZh": "吉他、单簧管、拨弦低音和钢片琴以八六拍轻轻摇摆，像抄纸人手中的纸帘。",
+    "chapters": [
+      {
+        "at": 0,
+        "en": "In the pulp",
+        "zh": "在纸浆里"
+      },
+      {
+        "at": 10.85,
+        "en": "Dip the mould",
+        "zh": "纸帘入水"
+      },
+      {
+        "at": 33.5,
+        "en": "Onto the felt",
+        "zh": "贴上毛毡"
+      },
+      {
+        "at": 44.1,
+        "en": "At the press",
+        "zh": "压出水分"
+      },
+      {
+        "at": 56.9,
+        "en": "In the paper",
+        "zh": "纸的角落"
+      }
+    ],
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/one-blue-thread.mp4",
+      "bytes": 31031569,
+      "sha256": "13421eda700b30737ebd761948bce4537e32a63817f800a82e2d757099c32d18"
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/thread-count.mp3",
+      "bytes": 1285104,
+      "sha256": "981ea89aed49979edf8168b0890c3e2922d34264c607010ade34b84e531ef879"
+    },
+    "captions": "art/paper.vtt",
+    "narration": [
+      {
+        "at": 0.65,
+        "text": "Watch the blue thread in the pulp."
+      },
+      {
+        "at": 6.85,
+        "text": "Let's see if we can find it again."
+      },
+      {
+        "at": 10.85,
+        "text": "A papermaker dips a wire screen into the pulp."
+      },
+      {
+        "at": 15.4,
+        "text": "The wooden rim sets the edges of one sheet."
+      },
+      {
+        "at": 20.2,
+        "text": "Water slips through the wires."
+      },
+      {
+        "at": 23.15,
+        "text": "The fibres catch, cross, and settle together."
+      },
+      {
+        "at": 28.05,
+        "text": "Off comes the rim. The screen turns face down onto damp felt."
+      },
+      {
+        "at": 34.3,
+        "text": "Lift the screen, and the wet sheet stays behind."
+      },
+      {
+        "at": 39.6,
+        "text": "Layers of felt carry the sheets into the press."
+      },
+      {
+        "at": 44.45,
+        "text": "One turn of the screw squeezes out more water."
+      },
+      {
+        "at": 50.25,
+        "text": "Then the sheets go up on lines, where moving air dries them."
+      },
+      {
+        "at": 56.9,
+        "text": "Look near the corner. The blue thread made it."
+      }
+    ]
+  }
+]
