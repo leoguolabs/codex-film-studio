@@ -30,6 +30,42 @@ export function solveTwoBone(root,target,upper,lower,bend=1){
   const direction=Math.atan2(dy,dx),offset=Math.acos(clamp((upper*upper+reach*reach-lower*lower)/(2*upper*reach),-1,1));
   return{joint:[root[0]+upper*Math.cos(direction+bend*offset),root[1]+upper*Math.sin(direction+bend*offset)],end:[root[0]+reach*Math.cos(direction),root[1]+reach*Math.sin(direction)],reached:Math.abs(reach-distance)<1e-8};
 }
+/** One foot holds its ground for half a stride. Distance follows the body along the ground. */
+export function plantedStep(distance, {stride, lift, offset = 0}) {
+  if (![distance, stride, lift, offset].every(Number.isFinite) || stride <= 0 || lift < 0) {
+    throw new RangeError('Expected a positive stride and nonnegative foot lift');
+  }
+  const cycle = distance / stride + offset;
+  const step = Math.floor(cycle);
+  const swing = clamp(2 * (cycle - step) - 1);
+  const contact = (step - offset + 0.25) * stride;
+  return {
+    x: contact + stride * smooth(swing),
+    y: -lift * Math.sin(Math.PI * swing) ** 2,
+    planted: cycle - step < 0.5,
+  };
+}
+
+/** Reflect the same world-space drawing around its waterline, clipped to the receiving surface. */
+export function waterReflection(ctx, {waterline, compression = 1, opacity = 1, clip}, draw) {
+  if (!Number.isFinite(waterline) || !Number.isFinite(compression) || compression <= 0 ||
+      !Number.isFinite(opacity) || opacity < 0 || opacity > 1) {
+    throw new RangeError('Invalid reflection geometry or opacity');
+  }
+  ctx.save();
+  try {
+    ctx.beginPath();
+    clip(ctx);
+    ctx.clip();
+    ctx.globalAlpha *= opacity;
+    ctx.translate(0, waterline);
+    ctx.scale(1, -compression);
+    ctx.translate(0, -waterline);
+    draw(ctx);
+  } finally {
+    ctx.restore();
+  }
+}
 /** Exactly one owner renders a transferred prop at each integer frame. */
 export function propOwner(frame,{take,place}){
   if(![frame,take,place].every(Number.isInteger)||take<0||place<=take)throw new RangeError('Invalid transfer frames');
