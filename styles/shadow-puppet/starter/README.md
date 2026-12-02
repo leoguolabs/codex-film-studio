@@ -10,3 +10,9 @@ Python 3.11 dependencies are in requirements.txt. To generate speech, put kokoro
 For release loudness, measure the actual mix and set optional master_gain_db in the timeline. sound.py retains audio/premaster.wav and applies the chosen gain with peak limiting to audio/mix.wav. Measure the encoded AAC again.
 
 For a Gemini instrumental and recorded physical effects, use [Giving a shadow stage its sound](SOUND.md). The recorded-sound build also requires the Rubber Band command-line program.
+
+The last argument of place is an optional local pin [x,y]. Use pinPoint(local, x, y, angle, scale, pin) for the location of a beak, jaw, rod or ankle on the printed piece. bendJoint(start, end, upperLength, lowerLength, side) locates the middle of two rigid links. Keep a planted foot or a jointly held prop fixed while the rest of the body moves. A shot may specify rodFloor in world coordinates. Set stageCaptions to true only when the production draws its own caption boards in the stage.
+
+Voice cues may supply a mono or stereo wav path relative to the film. In sound/cues.json use master_ride_db (time/decibel pairs) with master_gain_db and optional peak_dbfs to ride all components together. In that mode voice-mix.wav, score.wav and foley.wav add to mix.wav at picture zero. Raw voice.wav remains the reusable input to the mix.
+
+Use castAtGap(ctx, {lamp, distance, gap, lampRadius}, draw) when a figure moves toward or away from the cloth. Supply the lamp's stage point and all three lengths in the same units. Draw the complete figure and its attached object in the callback and return their rod pins. The function projects the silhouette and the returned pins together and softens the edge according to the source radius. A gap of zero presses the hide against the cloth.
