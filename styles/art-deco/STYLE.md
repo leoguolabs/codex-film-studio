@@ -32,6 +32,10 @@ Characteristic transitions include center-opening cartouches, hinged brass doors
 
 Sequential bulbs ignite individually, briefly peak above their settled brightness, then decay over about 0.18 seconds. Glows are restrained local light, not a uniform bloom over the frame. Searchlights, reflections and material sheens move independently of rigid geometry.
 
+The fourth argument of `line(context, points, width, phaseOrColor)` accepts a
+numeric time for travelling brass or a CSS colour for a fixed lacquer edge.
+Keep practical-light and upholstery lines separate from the metal highlights.
+
 ## Sound and captions
 
 Compose original piano/clarinet/strings/muted-brass jazz or an equivalent period ensemble. Map accents, steps, switches, turns and impacts to integer timeline frames. Narration needs space in the orchestration. Normalize voices consistently, duck the music smoothly, and check both integrated loudness and true peak after mixing.
