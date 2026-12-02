@@ -151,5 +151,9 @@ if __name__=='__main__':
             ms=round(t*1000)
             return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
         (A/'english.srt').write_text('\n'.join(f"{i+1}\n{srt(c['start'])} --> {srt(c['end'])}\n{c['say']}\n" for i,c in enumerate(cues)))
-    if opt.step in ('all','score'):sequence(cfg,seconds)
-    if opt.step in ('all','mix'):mixdown(cues,cfg,seconds)
+    if (ROOT/'sound-edit.json').is_file() and opt.step in ('score','mix','all'):
+        from recorded_sound import mix_recordings
+        mix_recordings(ROOT,cues,seconds,score_only=opt.step == "score")
+    else:
+        if opt.step in ('all','score'):sequence(cfg,seconds)
+        if opt.step in ('all','mix'):mixdown(cues,cfg,seconds)

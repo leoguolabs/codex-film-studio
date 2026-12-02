@@ -1,4 +1,4 @@
-import {waves} from './waveforms.mjs';
+import {waves} from './waveforms.mjs?v=gemini-v2';
 
 const study = [
   {names:['Unfold the circle','把圆环展开'], start:51.12, end:46.68, open:'art/ring-open.webp',
@@ -119,7 +119,7 @@ $$('.film').forEach(film=>{
     video.play().catch(()=>{});
   });
 });
-const release='https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/';
+const release='https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/';
 let film='middle',track='score';
 function selectAudio(){
   const playing=!player.paused, position=player.currentTime || 0;
