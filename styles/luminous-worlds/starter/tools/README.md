@@ -4,8 +4,9 @@ Install Python dependencies in an isolated environment: NumPy, OpenCV, Pillow
 and PyAV (tested with 18.1.0). Pin the versions used by the production. These tools do
 not launch the ffmpeg executable; PyAV decodes through its bundled FFmpeg libraries.
 
-The reader requires declared SDR BT.709 primaries, transfer, matrix and a known
-limited or full range. Other or missing colour metadata raises an error instead
+The reader requires BT.709 primaries and matrix, a declared BT.709 or sRGB
+transfer, and a known limited or full range. It converts sRGB samples to
+BT.709 signal values before comparing the two movies. Other or missing colour metadata raises an error instead
 of silently choosing a conversion. HDR and display/ICC colour management are
 outside this tool's scope. A stream without a declared frame count reports its
 decoded count and EOF completion; it cannot claim agreement with an unknown
