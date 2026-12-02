@@ -118,7 +118,7 @@ function drawFilmNotes() {
 function showFilm(i){
   if(!films || (i===selected && video.dataset.ready)) return;
   selected=i;
-  const f=films[i];video.pause();video.poster=f.poster;video.src=f.film.url;
+  const f=films[i];video.pause();video.poster=$$('.programme button')[i].dataset.poster;video.src=f.film.url;
   video.querySelector('track').src=f.captions;video.load();video.dataset.ready='true';
   $('#direct').href=f.film.url;
   $$('.programme button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
