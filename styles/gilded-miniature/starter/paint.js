@@ -50,6 +50,14 @@ function metal(p,d,w=2,scale=1){
  p.m.fillStyle=scale===1?'white':materialPattern(p.m,cellResponse,scale);p.m.fill(d);
  if(w)line(p,d,C.ink,w);
 }
+// Move an ornament along a predictable screen path while magnification changes.
+function anchoredPull(anchor,from,to,progress){
+ const [x,y]=anchor;
+ if(!(from.z>0&&to.z>0))throw new RangeError('Camera scales must be positive.');
+ const u=clamp(progress),z=from.z*(to.z/from.z)**u;
+ const screenOffset=(point,a,b)=>(1-u)*(point-a)*from.z+u*(point-b)*to.z;
+ return {x:x-screenOffset(x,from.x,to.x)/z,y:y-screenOffset(y,from.y,to.y)/z,z};
+}
 // Cast a raised painted detail onto its backing plane from a finite point light.
 function shadowOnPlane(point, light, planeZ=0){
  const [x,y,z]=point,[lx,ly,lz]=light;
@@ -89,3 +97,4 @@ function punch(p,x,y,r,count=24){for(let i=0;i<count;i++){let a=tau*i/count,s=Ma
 module.exports.aperture=aperture;module.exports.punch=punch;
 
 module.exports.shadowOnPlane=shadowOnPlane;
+module.exports.anchoredPull=anchoredPull;
