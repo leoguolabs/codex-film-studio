@@ -109,7 +109,8 @@ export async function main() {
   console.log(JSON.stringify({output,start,end,frames:end-start}));
 }
 export function drawCaption(c,text,plan,profile) {
-  const size=Math.round(plan.height*.04),max=plan.width*.86;
+  const style=profile.captionStyle ?? {};
+  const size=Math.round(plan.height*(style.sizeFraction ?? .04)),max=plan.width*.86;
   c.font=`${size}px "${profile.font}"`;c.textAlign='center';c.textBaseline='middle';
   const lines=[];let line='';
   // Word wrapping for spaced languages; character fallback for unspaced scripts.
@@ -119,6 +120,13 @@ export function drawCaption(c,text,plan,profile) {
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
   const h=lines.length*size*1.3+size,y=plan.height*.94-h;
-  c.fillStyle='#11121bea';c.fillRect(plan.width*.05,y,plan.width*.9,h);c.fillStyle='#fff8e8';
+  if(style.backing==='slip'){
+    const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.3;
+    c.fillStyle=style.paper;
+    c.fillRect((plan.width-width)/2,y,width,h);
+    c.fillStyle=style.ink;
+  }else{
+    c.fillStyle='#11121bea';c.fillRect(plan.width*.05,y,plan.width*.9,h);c.fillStyle='#fff8e8';
+  }
   lines.forEach((l,i)=>c.fillText(l,plan.width/2,y+size*(1.1+1.3*i)));
 }
