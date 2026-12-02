@@ -3752,6 +3752,81 @@
         "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
         "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a"
       }
+    },
+    {
+      "id": "pen-plotter",
+      "name": "Lamplit Plotter",
+      "name_zh": "灯下绘图仪",
+      "description": "Follow the red pen across a sheet of ripples and through seven laps of a gear flower at a lamplit drafting table.",
+      "description_zh": "在台灯下跟着红色笔尖走，看纸上的水波隆起，再看齿轮画出的花在第七圈合拢。",
+      "status": "renderer-ready",
+      "status_note": "Editable A2 plotter, four-pen rack, focus optics, stroke alphabet and machine-driven sound.",
+      "status_note_zh": "可编辑的 A2 绘图台、四笔架、镜头、单线字体和机械声。",
+      "guide": "styles/pen-plotter/STYLE.md",
+      "readme": "styles/pen-plotter/README.md",
+      "prompt": "styles/pen-plotter/prompt.txt",
+      "template": "styles/pen-plotter/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "engine/stage.js",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": false,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "lamplit-red-line",
+          "title": "Follow the Red Line · two plotter films",
+          "title_zh": "循着红线 · 绘图仪双片",
+          "page": "styles/pen-plotter/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/pen-plotter/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/pen-plotter.jpg",
+      "preview_zh": "docs/readme/frames/pen-plotter.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "lamplit-red-line",
+      "public_assets": "styles/pen-plotter/demo-assets.json",
+      "landing": {
+        "page": "styles/pen-plotter/showcase/index.html",
+        "assets": [
+          "styles/pen-plotter/showcase/showcase.css",
+          "styles/pen-plotter/showcase/showcase.mjs",
+          "styles/pen-plotter/showcase/waves.mjs",
+          "styles/pen-plotter/showcase/art/gear.webp",
+          "styles/pen-plotter/showcase/art/home-0.webp",
+          "styles/pen-plotter/showcase/art/home-1.webp",
+          "styles/pen-plotter/showcase/art/home-2.webp",
+          "styles/pen-plotter/showcase/art/home-3.webp",
+          "styles/pen-plotter/showcase/art/lift-0.webp",
+          "styles/pen-plotter/showcase/art/lift-1.webp",
+          "styles/pen-plotter/showcase/art/lift-2.webp",
+          "styles/pen-plotter/showcase/art/lift-3.webp",
+          "styles/pen-plotter/showcase/art/nib-0.webp",
+          "styles/pen-plotter/showcase/art/nib-1.webp",
+          "styles/pen-plotter/showcase/art/nib-2.webp",
+          "styles/pen-plotter/showcase/art/nib-3.webp",
+          "styles/pen-plotter/showcase/art/opening.jpg",
+          "styles/pen-plotter/showcase/art/water.webp"
+        ],
+        "pinned_webp_revision": "7dcf22346d44cb5fd583eb1160b3a54ef718ab84",
+        "card_action": "Scroll with the pen",
+        "card_action_zh": "滚动，跟着笔尖走",
+        "readme_action": "Follow the red line",
+        "readme_action_zh": "循着红线，进入绘图台"
+      }
     }
   ],
   "capability_schema_version": 2

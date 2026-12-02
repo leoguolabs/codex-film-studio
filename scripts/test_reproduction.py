@@ -395,6 +395,12 @@ class ReproductionTests(unittest.TestCase):
                             self.assertTrue((p / asset).is_file(), asset)
                         self.assertEqual(json.loads((p / 'content/cues.json').read_text()), [])
                         self.assertEqual(json.loads((p / 'content/drawing.json').read_text())['duration'], 0)
+                    elif entry['id'] == 'pen-plotter':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'fonts/strokes.json', 'engine/sheet.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertFalse((p / 'content/plot.json').exists())
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/score.json').read_text())['chords'], [])
                     elif entry['id'] == 'colored-pencil':
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertTrue((p / 'fonts/glyphs.json').is_file())
