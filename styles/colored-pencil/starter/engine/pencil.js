@@ -112,6 +112,8 @@ void main(){
 }`;
 const FS = /* glsl */`
 uniform mat4 projectionMatrix;
+uniform vec3 uRevOrigin, uRevAxis;
+uniform float uRevRoughness, uErase;
 uniform float uTip, uPass, uId, uKind, uDirMode, uAngle, uOutline, uDens, uAspect, uTime, uDisc, uRevMode, uRevT, uRevD;
 uniform vec3 uColor; uniform mat4 uRefVP; uniform vec2 uOut;
 varying vec3 vN, vW, vC, vT; varying float vZ, vAO, vRev;
@@ -165,14 +167,17 @@ vec3 albedo(){
 float revealTime(){
   if(uRevMode < 0.5) return vRev;
   // a sweep across the cut face, left to right, with a ragged front
-  float x = clamp((vW.x + 6.0)/14.0, 0.0, 1.0);
-  return uRevT + uRevD*x + 0.10*(fbm3(vec3(vW.x*1.3, vW.y*2.0, 0.0)) - 0.5);
+  float x = clamp(dot(vW-uRevOrigin, uRevAxis), 0.0, 1.0);
+  return uRevT + uRevD*x + uRevRoughness*(fbm3(vec3(vW.x*1.3, vW.y*2.0, 0.0)) - 0.5);
 }
 void main(){
   vec3 N = normalize(vN); if(!gl_FrontFacing) N = -N;
   vec3 vn = normalize((viewMatrix*vec4(N,0.0)).xyz);
   float rt = revealTime() + uTip*length(vn.xy);    // uTip: the middle of a root leads its edges → a rounded growing tip
-  if(uDisc > 0.5 && uTime < rt) discard;          // not drawn yet: leave what is behind
+  if(uErase > 0.5) {
+    if(uTime >= rt) discard;
+    rt = -100.; // The surviving surface already carries pigment.
+  } else if(uDisc > 0.5 && uTime < rt) discard;          // not drawn yet: leave what is behind
   if(uPass > 2.5){                                 // pass 3: anchor (reference-camera pixel) + reveal time
     vec4 c = uRefVP*vec4(vW,1.0);
     vec2 px = (c.xy/c.w*0.5 + 0.5)*uOut;
@@ -204,12 +209,22 @@ void main(){
   gl_FragColor = vec4(dv*0.5+0.5, uOutline, uDens);
 }`;
 function mat({ id, kind = 0, color = [1, 1, 1], dir = 0, angle = 0.8, outline = 1, dens = 1, side = THREE.FrontSide, disc = 0, wind = 0, rev = null, tip = 0 }) {
+  // The legacy [start,duration] contract swept the original page from -6 to +8.
+  const sweep = Array.isArray(rev) ? {start:rev[0], duration:rev[1]} : rev;
+  const origin = V(...(sweep?.from ?? [-6,0,0]));
+  const axis = V(...(sweep?.to ?? [8,0,0])).sub(origin);
+  if (sweep && (!Number.isFinite(sweep.start) || !Number.isFinite(sweep.duration) ||
+      sweep.duration < 0 || !Number.isFinite(axis.lengthSq()) || axis.lengthSq() === 0))
+    throw new RangeError('Invalid pencil sweep time or endpoints');
+  axis.divideScalar(axis.lengthSq());
   return new THREE.ShaderMaterial({
     vertexShader: VS, fragmentShader: FS, side,
     uniforms: {
       uPass: SHARED.uPass, uTime: SHARED.uTime, uWindT: SHARED.uWindT, uRefVP: SHARED.uRefVP, uOut: SHARED.uOut,
       uDisc: { value: disc }, uWind: { value: wind }, uTip: { value: tip },
-      uRevMode: { value: rev ? 1 : 0 }, uRevT: { value: rev ? rev[0] : 0 }, uRevD: { value: rev ? rev[1] : 0 },
+      uRevMode: { value: rev ? 1 : 0 }, uRevT: { value: sweep?.start ?? 0 }, uRevD: { value: sweep?.duration ?? 0 },
+      uRevOrigin: { value: origin }, uRevAxis: { value: axis },
+      uRevRoughness: { value: sweep?.roughness ?? 0.10 }, uErase: { value: sweep?.erase ? 1 : 0 },
       uId: { value: id }, uKind: { value: kind }, uDirMode: { value: dir },
       uAngle: { value: angle }, uOutline: { value: outline }, uDens: { value: dens },
       uAspect: { value: W / H }, uColor: { value: new THREE.Color(...color) },
