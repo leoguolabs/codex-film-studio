@@ -776,5 +776,17 @@
       "method": "在一张折过的图纸上画出机构，沿装配轴拆开零件，再从接触点跟到试验结果。",
       "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
     }
+  },
+  "pen-plotter": {
+    "en": {
+      "use": "Plot a pattern whose answer lives on a single sheet, such as a line of still water between two ripple fields.",
+      "method": "Draw the field in sepia. Lower the camera until the ink rises into relief, then follow the red nib to the measured result.",
+      "check": "Watch where the nib meets the paper and where it parks. Keep the scale and final reading legible when the camera pulls away."
+    },
+    "zh": {
+      "use": "适合把一个问题画在一张图纸上，例如两组水波之间为什么会出现一线静水。",
+      "method": "先用棕墨绘出纹路。贴着纸面看墨线升起来，再跟着红笔找出量到的结果。",
+      "check": "观察笔尖落在何处，又停在何处。镜头拉远时，比例尺和最后的读数都要能辨认。"
+    }
   }
 }

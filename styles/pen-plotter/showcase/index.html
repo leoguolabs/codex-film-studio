@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f1eadb" />
+    <title>Follow the Red Line · Lamplit Plotter | Codex Film Studio</title>
+    <meta
+      name="description"
+      content="Turn the wheel and follow a real plotted line through two short films about ripples and a wandering gear."
+    />
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body>
+    <a href="#screening" class="skip" data-zh="跳到放映区">Skip to the films</a>
+    <main>
+      <section id="journey" class="journey" aria-labelledby="title">
+        <div class="sticky">
+          <header class="mast">
+            <a class="brand" href="../../../?lang=en#library"
+              ><i class="brand-mark" aria-hidden="true"></i>Codex Film Studio</a
+            >
+            <nav>
+              <a class="all" href="../../../?lang=en#library" data-zh="全部风格"
+                >All styles</a
+              ><a href="#screening" data-zh="放映">Screening</a
+              ><a href="#sound" data-zh="声音">Sound</a
+              ><button id="language" type="button" lang="zh">中文</button>
+            </nav>
+          </header>
+          <div class="spread">
+            <div class="story">
+              <p class="series">
+                <i></i><span data-zh="灯下绘图仪">Lamplit Plotter</span>
+              </p>
+              <h1 id="title">
+                <span data-zh="循着">Follow the</span
+                ><em data-zh="红线">red line.</em>
+              </h1>
+              <p class="lede" id="lede">
+                A red nib touches the paper. Roll the wheel and follow the mark
+                it leaves.
+              </p>
+              <div class="specimen" aria-hidden="true">
+                <canvas id="drawing" width="600" height="212"></canvas>
+                <div class="annotation">
+                  <span id="spec-name">Offset pen</span
+                  ><small id="spec-measure">60 / 21 T</small>
+                </div>
+              </div>
+              <div class="story-foot">
+                <span class="arrow" aria-hidden="true">↓</span
+                ><span id="gesture" data-zh="滚动，跟着笔尖走"
+                  >Scroll with the pen</span
+                ><a href="#screening" data-zh="直接看片 ↗"
+                  >Watch the films ↗</a
+                >
+              </div>
+            </div>
+            <figure class="plate">
+              <div class="exposure">
+                <img
+                  id="opening"
+                  src="art/opening.jpg"
+                  alt="Vermilion plotter nib over overlapping sepia gear curves"
+                  width="1280"
+                  height="720"
+                  fetchpriority="high"
+                /><canvas
+                  id="frames"
+                  width="800"
+                  height="450"
+                  aria-hidden="true"
+                ></canvas>
+                <div class="viewfinder" aria-hidden="true"></div>
+              </div>
+              <figcaption>
+                <span
+                  ><b id="plate-no">01</b><i></i
+                  ><span id="plate-name">Pen on paper</span></span
+                ><span class="stock" id="plate-source">The Seventh Lap</span
+                ><button id="next" type="button" aria-label="Next exposure">
+                  →
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="ruler" aria-hidden="true"><i id="ruler-mark"></i></div>
+        </div>
+      </section>
+      <section
+        class="screening"
+        id="screening"
+        aria-labelledby="screen-heading"
+        tabindex="-1"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-zh="灯下放映">The screening room</p>
+              <h2 id="screen-heading" data-zh="两张图纸">
+                Two sheets of paper.
+              </h2>
+            </div>
+            <div class="film-switch" role="group" aria-label="Films">
+              <button data-film="water" aria-pressed="true">
+                <i>01</i><span data-zh="两道水波之间">Two Ripples</span></button
+              ><button data-film="gear" aria-pressed="false">
+                <i>02</i><span data-zh="第七圈">The Seventh Lap</span>
+              </button>
+            </div>
+          </div>
+          <figure class="projection">
+            <video
+              id="film"
+              controls
+              playsinline
+              preload="none"
+              poster="art/water.webp"
+              aria-label="The Quiet Between Two Ripples"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Quiet-Between-Two-Ripples.mp4"
+            >
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="media/water.vtt"
+              />
+            </video>
+            <figcaption>
+              <h3 id="film-title">The Quiet Between Two Ripples</h3>
+              <span id="runtime">48.4 s · EN / CC</span>
+            </figcaption>
+          </figure>
+          <div class="screen-notes">
+            <p id="synopsis">
+              Two needles tap the water together. Where one crest meets an equal
+              trough, the red pen finds a line of still water.
+            </p>
+            <a
+              id="mp4"
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Quiet-Between-Two-Ripples.mp4"
+              data-zh="打开 MP4 ↗"
+              >Open MP4 ↗</a
+            >
+          </div>
+          <div class="extras">
+            <details>
+              <summary data-zh="选看一幕">Jump to a scene</summary>
+              <div id="chapters"></div>
+            </details>
+            <details>
+              <summary data-zh="读英文旁白">Read the English narration</summary>
+              <div id="transcript" lang="en"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="listening" id="sound" aria-labelledby="sound-heading">
+        <div class="wrap sound-grid">
+          <div>
+            <p class="kicker" data-zh="绘图台原声">At the drafting table</p>
+            <h2 id="sound-heading">
+              <span data-zh="听，笔在">Listen to</span
+              ><em data-zh="纸上走。">the carriage.</em>
+            </h2>
+            <p
+              class="sound-copy"
+              data-zh="落笔时，纸面响起细细的刮擦声。把室内乐单独放出来，再听电机怎样跟着笔尖加速。"
+            >
+              When the nib touches down, the paper scratches back. Play the
+              chamber score on its own, then listen to the motors gather speed
+              with the pen.
+            </p>
+          </div>
+          <div class="audition">
+            <label for="sound-film" data-zh="选一张图纸">Choose a sheet</label
+            ><select id="sound-film">
+              <option value="water" data-zh="两道水波之间">
+                The Quiet Between Two Ripples
+              </option>
+              <option value="gear" data-zh="第七圈">The Seventh Lap</option>
+            </select>
+            <div class="tracks">
+              <button
+                data-track="machine"
+                aria-pressed="true"
+                data-zh="电机与笔尖"
+              >
+                Motors &amp; nib</button
+              ><button data-track="score" aria-pressed="false" data-zh="室内乐">
+                Chamber score
+              </button>
+            </div>
+            <canvas
+              id="wave"
+              width="800"
+              height="95"
+              aria-hidden="true"
+            ></canvas>
+            <audio
+              controls
+              preload="none"
+              id="audio"
+              aria-label="Plotter sounds"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/water-machine.m4a"
+            ></audio>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <details class="make wrap">
+          <summary data-zh="用灯下绘图仪拍一部短片">
+            Make a Lamplit Plotter film
+          </summary>
+          <film-agent-start style-id="pen-plotter"></film-agent-start>
+        </details>
+        <div class="wrap">
+          <span class="foot-name" data-zh="灯下绘图仪">Lamplit Plotter</span
+          ><a
+            href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/pen-plotter/STYLE.md"
+            data-zh="绘图手记 ↗"
+            >Plotting notes ↗</a
+          ><a
+            href="https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter"
+            data-zh="绘图机原作 · LemoLab ↗"
+            >Original plotter · LemoLab ↗</a
+          ><a class="all" href="../../../?lang=en#library" data-zh="全部风格 ↗"
+            >All styles ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <script type="module" src="showcase.mjs"></script>
+  </body>
+</html>
