@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**49 styles** · 45 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**51 styles** · 47 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -547,9 +547,31 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/silkscreen-poster.jpg" alt="Silkscreen Travel Poster — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>silkscreen-poster</code></sub>
+<h3>Silkscreen Travel Poster</h3>
+<sub>丝印旅行海报</sub>
+<p>Pull the inks across a saltworks wind pump and an English canal, then watch the two travel posters come to life.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Print Salt &amp; Water</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">Salt &amp; Water</a> · <a href="../styles/silkscreen-poster/STYLE.md">Style guide</a> · <a href="../styles/silkscreen-poster/prompt.txt">Prompt</a> · <a href="../styles/silkscreen-poster/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/gilded-miniature.jpg" alt="Gilded Miniature — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>50 / <code>gilded-miniature</code></sub>
+<h3>Gilded Miniature</h3>
+<sub>金箔彩绘</sub>
+<p>A moving light picks out punched gold across one painted landscape.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Follow the light on the gold leaf</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">A Star for the Bell · The Heron’s Pin</a> · <a href="../styles/gilded-miniature/STYLE.md">Style guide</a> · <a href="../styles/gilded-miniature/prompt.txt">Prompt</a> · <a href="../styles/gilded-miniature/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/stick-explainer.jpg" alt="Stick-figure Explainer — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>49 / <code>stick-explainer</code></sub>
+<sub>51 / <code>stick-explainer</code></sub>
 <h3>Stick-figure Explainer</h3>
 <sub>火柴人讲解</sub>
 <p>Follow a red squeeze along a line of people, then follow an empty place in the opposite direction.</p>
@@ -611,6 +633,8 @@ Ask your Agent to open local showcases and check their retained project files.
 | [乐谱轨道 / Score Track](score-track/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en) · [The Clockmaker’s Run](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [水彩田野手记 / Watercolor Field Journal](watercolor/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en) · [Where the Dune Walks / A Raindrop’s Passenger](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [彩饰手抄本动画 / Illuminated Folktale](illuminated-folktale/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en) · [The Bell Under the Tide](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening) | `public-source-bundle` | `full` |
+| [丝印旅行海报 / Silkscreen Travel Poster](silkscreen-poster/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en) · [Salt & Water](https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [金箔彩绘 / Gilded Miniature](gilded-miniature/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en) · [A Star for the Bell · The Heron’s Pin](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [火柴人讲解 / Stick-figure Explainer](stick-explainer/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en) · [Between Hands · Two short films](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
@@ -663,6 +687,8 @@ Ask your Agent to open local showcases and check their retained project files.
 - **score-track** — 含轨道与角色制作方法、受重力驱动的动作设计和画面节奏检查工具。每部新片需按演奏重新创作轨道。 Drawing and gravity-driven choreography guide with a frame-cadence tool. Each new route and performance is authored for its film.
 - **watercolor** — 独立的每秒 60 帧绘制工具，支持重绘题材、英文配音和分轨混音。 Independent 60 fps painting kit with authored subjects, English voice and stereo stems.
 - **illuminated-folktale** — 起步包提供绘景、人物动作、运镜与声音的制作方法和空白分镜表。展映影片另附可编辑工程。 The starter includes a directing guide and a blank shot sheet for paint, performance, camera and sound. The published film has a separate editable production archive.
+- **silkscreen-poster** — 可编辑印版、运镜、英文配音及混音。 Editable screen-print stage with registered plates, camera, English voice and sound.
+- **gilded-miniature** — 可编辑颜料和金箔图层、运镜、英文旁白与配乐。 Editable pigment and metal plates with camera, English voice and sound.
 - **stick-explainer** — 60 帧火柴人骨架、牵手动画、英文配音和配乐均可编辑。 Editable 60 fps figure rig, joined hands, English voice and picture-timed score.
 
 Publication, executable rendering, source access and rebuild scope are independent.
