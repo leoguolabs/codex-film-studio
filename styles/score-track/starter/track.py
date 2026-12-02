@@ -195,3 +195,38 @@ def course_state(rails, starts, t):
     u = elapsed / (following.t - rail.t - rail.duration)
     pos = ballistic(rail.rest[-1], rail.release_v, elapsed)
     return pos, rail.a1 + (following.a0 - rail.a1) * u, 0.0, index, True, u
+
+
+def receiving_surface(rail, previous_blade, extension, front_limit, clearance):
+    """Trim a receiving rail against the world-space blade on the preceding pose.
+
+    Distances refer to the new rider's blade and stroke thickness. Return the
+    contact polyline and its corresponding rail ages, usable for a second course.
+    """
+    previous_blade = np.asarray(previous_blade, dtype=float)
+    if (
+        previous_blade.ndim != 2
+        or previous_blade.shape[1] != 2
+        or not len(previous_blade)
+    ):
+        raise ValueError("Supply the preceding displayed blade contour as Nx2 points")
+    if min(extension, front_limit, clearance) < 0:
+        raise ValueError("Use nonnegative approach distances")
+    probe = np.arange(-extension, front_limit + 1)
+    direction = tangent(rail.a0)
+    points = rail.rest[0] + probe[:, None] * direction
+    distance = np.linalg.norm(points[:, None, :] - previous_blade[None, :, :], axis=2)
+    near = probe[distance.min(axis=1) < clearance]
+    lead = min(front_limit, near[-1] + 1) if len(near) else -extension
+    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rail.rest, axis=0), axis=1))]
+    first_age = np.interp(max(0, lead), along, rail.samples)
+    first = (
+        rail.rest[0] + lead * direction
+        if lead < 0
+        else np.array(
+            [np.interp(first_age, rail.samples, axis) for axis in rail.rest.T]
+        )
+    )
+    sample = np.unique(np.r_[np.arange(0, len(rail.samples), 5), len(rail.samples) - 1])
+    sample = sample[along[sample] > lead]
+    return np.vstack([first, rail.rest[sample]]), np.r_[first_age, rail.samples[sample]]
