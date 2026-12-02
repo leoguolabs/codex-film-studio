@@ -552,8 +552,8 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>49 / <code>silkscreen-poster</code></sub>
 <h3>Silkscreen Travel Poster</h3>
 <sub>丝印旅行海报</sub>
-<p>Pull the inks across a saltworks wind pump and an English canal, then watch the two travel posters come to life.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Print Salt &amp; Water</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Pull four inks across a salt-marsh poster, then scroll to lift a narrowboat eight feet inside its brick lock.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Enter the Salt &amp; Water print room</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">Salt &amp; Water</a> · <a href="../styles/silkscreen-poster/STYLE.md">Style guide</a> · <a href="../styles/silkscreen-poster/prompt.txt">Prompt</a> · <a href="../styles/silkscreen-poster/starter">Project files</a></sub>
 </td>
 </tr>

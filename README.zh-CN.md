@@ -33,6 +33,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh">循着红线 · 滚动绘图台 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh">橡皮管小剧场 · 滚动放映黑白卡通 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh">剖面工厂剧场 · 拧动八音盒 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh">盐与水 · 拉过四色油墨，让窄船升高八英尺 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh">松籽乘风 · 彩铅放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh">最后一件 · 滚动展开装配折页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#sound">试听折页双片的配乐与拟音 ↗</a> ·
@@ -565,8 +566,8 @@ codex plugin add codex-film-studio@visiontrail
 <sub>49 / <code>silkscreen-poster</code></sub>
 <h3>丝印旅行海报</h3>
 <sub>Silkscreen Travel Poster</sub>
-<p>拉动刮板，让盐田风泵和运河窄船在纸上显影，再沿水路看两部丝印旅行短片。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh">套印《盐与水》</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>滚轮拉过四层油墨，盐田海报逐色换成运河，再让窄船沿船闸砖墙升高八英尺。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh">走进《盐与水》丝印展</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>

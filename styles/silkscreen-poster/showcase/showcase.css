@@ -25,3 +25,38 @@
 .effect-track{grid-column:2;min-width:0}
 .effect-track summary{width:fit-content;cursor:pointer;font-size:.9rem;line-height:1.5;text-decoration:underline;text-underline-offset:.2em}
 .effect-track[open] audio{display:block;margin-top:.55rem}
+
+/* A two-colour title and a perforated admission ticket on the same stock as the print. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.intro h1>span:first-child::after{
+  content:"";display:inline-block;width:.56em;aspect-ratio:1;margin-left:.15em;vertical-align:.22em;border-radius:50%;
+  background:radial-gradient(circle,var(--cream) 0 .62px,transparent .94px) 0 0 / 3.2px 3.2px,#b94e35;
+  box-shadow:.023em .022em 0 #d4a367;
+}
+.screen-link{
+  gap:0;min-height:53px;margin-top:clamp(14px,2.7vh,27px);background:#a84530;color:#fff1d6;
+  clip-path:polygon(0 0,100% 0,100% 39%,97.8% 50%,100% 61%,100% 100%,0 100%,0 61%,2.2% 50%,0 39%);
+  transform:rotate(-1.6deg);transition:transform .18s ease;
+}
+.screen-link:hover,.screen-link:focus-visible{transform:rotate(0);background:#843728}
+.screen-link:focus-visible .ticket-copy{outline:2px solid #fff1d6;outline-offset:-4px}
+.ticket-copy{display:grid;align-content:center;padding:8px 20px;gap:3px}
+.ticket-copy small,.ticket-stub small{font:600 9px/1.2 var(--text);letter-spacing:.10em;text-transform:uppercase}
+.ticket-copy strong{font:800 23px/.94 var(--display);letter-spacing:.008em}
+.ticket-stub{align-self:stretch;display:grid;align-content:center;justify-items:center;gap:5px;border-left:2px dotted #e6b190;padding:7px 14px 7px 12px}
+.ticket-stub b{font-size:12px}.ticket-stub small{font-size:8px;letter-spacing:.04em}
+.screen-link:hover span:last-child{text-decoration:none}
+.folio[data-ink="1"] .swatches i:nth-child(2),.folio[data-ink="2"] .swatches i:nth-child(3),.folio[data-ink="3"] .swatches i:nth-child(4),.folio[data-ink="4"] .swatches i:first-child{transform:translateY(-.22em)}
+.swatches i{transition:transform .15s ease}
+.ink-track{height:6px;background:repeating-linear-gradient(90deg,#b0a58c 0 1px,transparent 1px 12.5%)}
+.scene-cut{display:inline-flex;align-items:center;gap:.55em;margin-top:12px;color:#913c29;font-size:.9rem;font-variant-numeric:tabular-nums;text-decoration:none}
+.scene-cut b{font-weight:650;text-decoration:underline;text-underline-offset:.23em}
+.scene-cut span{font-size:.64em}
+@media(min-width:851px){.spread{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:4vw}.plate-name{font-size:clamp(42px,5.35vw,84px)}}
+@media(min-height:551px) and (prefers-reduced-motion:no-preference){.journey{height:365vh;height:365svh}}
+@media(max-width:680px){.screen-link{min-height:35px;margin-top:11px}.ticket-copy{gap:2px;padding:6px 14px}.ticket-copy small{font-size:8px}.ticket-copy strong{font-size:16px}.ticket-stub{padding:4px 9px;gap:2px}.ticket-stub b{font-size:9px}.intro h1>span:first-child::after{display:none}}
+@media(max-height:550px) and (max-width:680px){.rail #step{display:inline-block;margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.screen-link,.swatches i,.folio{transition:none}}
+.intro h1>span:first-child::after{transform:translateY(var(--sun-lift,0))}
+.lock-visit .screen-link{background:#275d59}
+.lock-visit .screen-link:hover,.lock-visit .screen-link:focus-visible{background:#1b4546}
