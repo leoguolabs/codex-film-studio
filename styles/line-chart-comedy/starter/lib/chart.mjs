@@ -16,9 +16,22 @@ export function seriesPath(series,domain,bounds,progress=1){
   }
   return output;
 }
+// Two tokens sharing a time cursor separate sideways as they approach a crossing.
+export function pairedTokenOffsets(y1, y2, spacing) {
+  if (![y1, y2, spacing].every(Number.isFinite) || spacing < 0) {
+    throw Error('Token coordinates and nonnegative spacing must be finite');
+  }
+  const dy = Math.abs(y1 - y2);
+  if (dy >= spacing) return [0, 0];
+  const offset = Math.sqrt(spacing ** 2 - dy ** 2) / 2;
+  return [-offset, offset];
+}
+
 export function drawChart(c,chart,progress){
   const {bounds:b,domain,series}=chart;
-  c.fillStyle='#fff';c.strokeStyle='#d9dfe7';c.lineWidth=2;c.beginPath();c.roundRect(b.x-40,b.y-45,b.width+80,b.height+100,18);c.fill();c.stroke();
+  if (chart.drawCard !== false) {
+    c.fillStyle='#fff';c.strokeStyle='#d9dfe7';c.lineWidth=2;c.beginPath();c.roundRect(b.x-40,b.y-45,b.width+80,b.height+100,18);c.fill();c.stroke();
+  }
   c.strokeStyle='#e3e7ec';c.lineWidth=1;
   for(let i=0;i<=5;i++){let y=b.y+b.height*i/5;c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.width,y);c.stroke();}
   for(const item of series){let active=false,last=null;c.strokeStyle=item.color;c.lineWidth=3;c.beginPath();

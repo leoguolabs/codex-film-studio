@@ -111,7 +111,7 @@ export async function main() {
 export function drawCaption(c,text,plan,profile) {
   const style=profile.captionStyle ?? {};
   const size=Math.round(plan.height*(style.sizeFraction ?? .04)),max=plan.width*.86;
-  c.font=`${size}px "${profile.font}"`;c.textAlign='center';c.textBaseline='middle';
+  c.font=`${size}px "${style.font ?? profile.font}"`;c.textAlign='center';c.textBaseline='middle';
   const lines=[];let line='';
   // Word wrapping for spaced languages; character fallback for unspaced scripts.
   const words=/\s/.test(text)?text.split(/\s+/):Array.from(text),separator=/\s/.test(text)?' ':'';
@@ -119,7 +119,8 @@ export function drawCaption(c,text,plan,profile) {
     if(c.measureText(next).width>max&&line){lines.push(line);line=word;}else line=next;}
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
-  const h=lines.length*size*1.3+size,y=plan.height*(style.bottomFraction ?? .94)-h;
+  const h=lines.length*size*1.3+size;
+  const y=style.topFraction === undefined ? plan.height*(style.bottomFraction ?? .94)-h : plan.height*style.topFraction;
   if(style.backing==='outlined'){
     c.fillStyle=style.fill;
     c.strokeStyle=style.outline;
