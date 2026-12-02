@@ -67,6 +67,26 @@ def tube(points, radius, sides=10):
     return np.stack((a[:-1,:-1],a[:-1,1:],a[1:,:-1],a[:-1,1:],a[1:,1:],a[1:,:-1]),axis=2).reshape(-1,6).astype('f4')
 
 
+def guided_path(guide, length, advance):
+    """Slide a fixed length of wire along a polyline, continuing along its end tangents.
+
+    The leading tip is at arc length advance from the first guide point.
+    Negative advance approaches the guide along its first segment.
+    """
+    vertices = np.asarray(guide, dtype=float)
+    if vertices.ndim != 2 or vertices.shape[1] != 3 or len(vertices) < 2:
+        raise ValueError('A guide needs at least two 3D points.')
+    segment = np.diff(vertices, axis=0)
+    lengths = np.linalg.norm(segment, axis=1)
+    if length <= 0 or np.any(lengths <= 0):
+        raise ValueError('Wire and guide segments must have positive lengths.')
+    distance = np.r_[0., np.cumsum(lengths)]
+    start = advance - length
+    sample = np.r_[start, distance[(distance > start) & (distance < advance)], advance]
+    index = np.clip(np.searchsorted(distance, sample, side='right') - 1, 0, len(segment) - 1)
+    return vertices[index] + segment[index] * ((sample - distance[index]) / lengths[index])[:, None]
+
+
 def box(width,height,depth):
     result=[]
     for index in range(3):

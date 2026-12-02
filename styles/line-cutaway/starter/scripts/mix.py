@@ -30,7 +30,8 @@ def mix():
         start=max(0,round(t*SR)); n=min(len(wave),count-start)
         if n>0:stem[start:start+n]+=wave[:n,None]*np.sqrt([(1-pan)/2,(1+pan)/2])
     for cue in cfg['cues']:
-        data,rate=sf.read(ROOT/cue['wav']); d=gcd(rate,SR)
+        data,rate=sf.read(ROOT/cue['wav'],always_2d=True); d=gcd(rate,SR)
+        data=data.mean(axis=1)
         add(voice,cue['start'],resample_poly(data,SR//d,rate//d)*.96)
     note_list=ROOT/'content/music.json'
     if sound.get('score_file'):

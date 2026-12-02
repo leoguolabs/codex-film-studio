@@ -47,10 +47,10 @@ void main(){
 """
 
 class Plate:
-    def __init__(self,width=1920,height=1080,quality=1.25):
+    def __init__(self,width=1920,height=1080,quality=1.25,context=None):
         self.w,self.h=width,height
         self.size=tuple(round(v*quality) for v in (width,height))
-        self.ctx=gl.create_standalone_context(require=330)
+        self.ctx=context if context is not None else gl.create_standalone_context(require=330)
         ctx=self.ctx
         self.shader=ctx.program(vertex_shader=VERT,fragment_shader=FRAG)
         self.ink=ctx.program(vertex_shader=PV,fragment_shader=PF)
