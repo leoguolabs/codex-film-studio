@@ -20,3 +20,4 @@ and sun direction as the floor. The opaque front receives room light.
 For imported voice takes, give `film.json` one local path per line in
 `voice_files` (null selects synthesis). Use `recorded_notes` and
 `recorded_effects` for [start seconds, WAV path, gain] entries.
+Set `mastered_mix` to true to retain a previously mastered mix’s dynamics during encoding.
