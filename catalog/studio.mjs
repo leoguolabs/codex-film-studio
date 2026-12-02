@@ -44,6 +44,7 @@ const categories = {
   'one-bit-inquiry':['animation','drawn'],
   'illuminated-folktale':['drawn','material','animation'],
   'score-track':['drawn','animation'],
+  'silkscreen-poster':['material','drawn','animation'],
   'ink-wash':['drawn','material','animation'],
   'popup-storybook':['material','drawn','animation'],
   'paper-lantern':['material','animation','drawn'],
