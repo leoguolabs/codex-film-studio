@@ -729,6 +729,30 @@
       "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。"
     }
   },
+  "isometric-route": {
+    "en": {
+      "use": "Choose this style when a small object travels through a place or mechanism that can fit on one miniature map.",
+      "method": "Keep both map axes at 30 degrees. Follow a marked object, open the roof at a working station and pull back to reveal the route.",
+      "check": "Keep the stamp or stripe visible through each handoff. Match each count to the modeled objects."
+    },
+    "zh": {
+      "use": "适合讲一个小物件如何穿过一片地方或一套机关，整条路线可以画进同一幅微缩地图。",
+      "method": "两条等距轴线各保持三十度。跟随物件记号，在工作站掀开屋顶，最后拉远看清路线。",
+      "check": "交接前后要能认出相同的邮票或红纹，标注数量要与模型实物相符。"
+    }
+  },
+  "precise-mechanism": {
+    "en": {
+      "use": "Show where continuous motion becomes an intermittent advance, a pluck or a release. Try a film transport or a music box.",
+      "method": "Cut away the housing. Give the driver, follower and load distinct pigments. Keep the camera on the pin as it leaves its slot or tooth.",
+      "check": "Drive every part from the same clock. Check how far the load moves and whether the contact sound lands on the frame of release."
+    },
+    "zh": {
+      "use": "用剖面展现连续转动如何变成间歇送片、拨弦或脱离。可以从放映机或八音盒开始。",
+      "method": "剖开外壳，为主动轮、从动件和负载分色。镜头跟随拨销，直到它离开槽口或钢簧。",
+      "check": "让所有零件共享一个时钟，核对负载行程，并逐帧检查离槽声与脱离动作是否对齐。"
+    }
+  },
   "iso-infographic": {
     "en": {
       "use": "Follow one visible part through a working landscape, such as a porthole in a canal lock or a marked fibre in a papermill.",

@@ -495,3 +495,7 @@ Scroll through Lighthouse Point, the button crossing and the delivery in an illu
 ## Visual Investigation
 
 The wheel moves through Ingenuity’s shadow photograph and a measured HMI solar exposure. The screening includes both full English films, timed chapters, captions and the two isolated Gemini scores. [English](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh)
+
+## Island Post · Isometric Route Atlas
+
+Carry a postcard from North Quay to East Light with the wheel, then watch The Red Stamp and The Round Trip. The page includes scene selections, English transcripts, isolated scores and effects. [English](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh)
