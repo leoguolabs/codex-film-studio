@@ -48,6 +48,7 @@ const categories = {
   copperplate:['drawn','material','animation'],
   'isometric-route':['geography','drawn','animation'],
   'iso-infographic':['drawn','animation'],
+  'assembly-line-diagram':['drawn','animation'],
   'molecular-stage':['animation'],
   'one-bit-inquiry':['animation','drawn'],
   'gilded-miniature':['drawn','material','animation'],
