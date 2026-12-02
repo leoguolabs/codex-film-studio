@@ -1,3 +1,4 @@
+import { cameraView } from './views.mjs';
 export function broadcast(X, ink) {
   const { COL, seg, eo, marker, wob, bez } = ink;
   function rect(x,y,w,h,color) { X.fillStyle=color; X.fillRect(x,y,w,h); }
@@ -12,11 +13,15 @@ export function broadcast(X, ink) {
     const g=X.createRadialGradient(750,500,120,750,500,1250);
     g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(0,0,0,.44)');rect(0,0,1920,1080,g);
   }
-  function sting(t,title,brand,line) {
+  function sting(t,title,brand,line,markings) {
     board(); X.save(); X.globalAlpha=.28;
+    if (markings) {
+      for (const path of markings) marker(path,seg(t,.03,.79),COL.chalk,4);
+    } else {
     marker([[160,980],[520,300],[1400,300],[1760,980]],seg(t,.03,.79),COL.chalk,4);
     marker([[435,470],[1475,470]],seg(t,.16,.7),COL.chalk,4);
     marker([[700,300],[655,385],[1265,385],[1220,300]],seg(t,.2,.75),COL.chalk,4);
+    }
     X.restore(); marker(wob(bez([165,900],[900,753],[1750,830]),3,19),eo(seg(t,.12,.48)),COL.ink,24,{arrow:true});
     if(t>.40) {
       const p=seg(t,.40,.64);X.save();X.translate(960,505);const z=1.62-.62*ink.back(p);X.scale(z,z);X.globalAlpha=seg(p,0,.24);
@@ -39,11 +44,16 @@ export function broadcast(X, ink) {
     rect(1526,942,122,49,COL.ink);type(value,1587,979,41,'#0b100e','ShowItalic',800,'center');
     type(right,1702,978,35,'white','ShowCond',700,'center');type(minute,1813,977,32,COL.ink,'ShowItalic',800,'center');
   }
-  function sub(line) {
+  function sub(line, {scoreVisible=false}={}) {
     if(!line) return;
-    X.save();X.font='700 38px ShowSans';const w=Math.min(1360,X.measureText(line).width+64);
-    rect(960-w/2,945,w,72,'rgba(7,11,12,.89)');rect(960-w/2,945,5,72,COL.ink);
-    type(line,960,991,38,'white','ShowSans',700,'center');X.restore();
+    X.save();X.font='700 38px ShowSans';
+    const maxWidth=scoreVisible?1250:1360;
+    const size=Math.min(38,38*(maxWidth-64)/Math.max(1,X.measureText(line).width));
+    X.font='700 '+size+'px ShowSans';
+    const w=X.measureText(line).width+64;
+    const cx=scoreVisible?Math.min(960,1360-w/2):960;
+    rect(cx-w/2,945,w,72,'rgba(7,11,12,.89)');rect(cx-w/2,945,5,72,COL.ink);
+    type(line,cx,991,size,'white','ShowSans',700,'center');X.restore();
   }
   function dataCard(t, {title, kicker, rows, highlight, image, crop, caption, credit}) {
     board();
@@ -68,7 +78,7 @@ export function broadcast(X, ink) {
     if(image){
       X.save();X.translate(1510,505);X.rotate(.045);
       rect(-212,-306,424,610,COL.paper);
-      X.drawImage(image,...crop,-194,-286,388,478);
+      cameraView(crop,[-194,-286,388,478]).paint(X,image);
       type(caption,0,239,37,'#1a2822','ShowItalic',800,'center');
       type(credit,0,276,21,'#35463e','ShowMono',500,'center');
       rect(-66,-320,132,39,'rgba(255,211,38,.83)');X.restore();
