@@ -22,3 +22,6 @@
 @media(max-width:680px) and (min-height:690px){.impression{aspect-ratio:1.68}.impression img,.impression canvas{object-fit:cover}:lang(zh) .intro h1{font-size:clamp(50px,16vw,70px)}}
 
 .end{display:grid;grid-template-columns:1.4fr 1fr auto}.end .credits p a{margin:0}@media(max-width:680px){.end{grid-template-columns:1fr auto;gap:0 16px}.end .credits{grid-row:2}.end>.library{grid-column:2;grid-row:1}}
+.effect-track{grid-column:2;min-width:0}
+.effect-track summary{width:fit-content;cursor:pointer;font-size:.9rem;line-height:1.5;text-decoration:underline;text-underline-offset:.2em}
+.effect-track[open] audio{display:block;margin-top:.55rem}
