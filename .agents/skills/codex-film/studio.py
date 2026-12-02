@@ -80,14 +80,17 @@ def doctor(style):
     else:
         build_tools = [("node", f"install Node.js {minimum}+ with npm (Node 24 is used in CI)"),
                        ("npm", "install npm with Node.js")]
+    if style == "stick-explainer":
+        build_tools.extend([("fluidsynth", "install FluidSynth for the score"),
+                            ("espeak-ng", "install eSpeak NG for English narration")])
     for name, hint in build_tools + media:
         exe = shutil.which(name)
         if not exe:
             problems.append(f"{name} missing: {hint}.")
             continue
         command = [exe]
-        if style == "silhouette-rhythm" and name == "ffmpeg":
-            command = [sys.executable, str(ROOT / "styles/silhouette-rhythm/starter/ffmpeg_serial.py"), "--"]
+        if style in {"silhouette-rhythm", "stick-explainer"} and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles" / style / "starter/ffmpeg_serial.py"), "--"]
         if style in {"ink-wash", "papercut-red", "paper-lantern", "shadow-puppet", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
             gate = ROOT / "styles" / style / "starter/scripts/ffmpeg_serial.py"
             command = [sys.executable, str(gate), "--"]
@@ -158,6 +161,8 @@ def prepare(project):
         style = "silhouette-rhythm"
     if (project / "puppet.js").is_file() and (project / "paper.js").is_file():
         style = "spy-titles"
+    if (project / "rig.mjs").is_file() and (project / "LICENSE-rig.txt").is_file():
+        style = "stick-explainer"
     doctor(style)
 
     def run(cmd):
