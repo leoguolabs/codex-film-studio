@@ -1,11 +1,303 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2eee5"><title>Moving Manga Panels · Sound Edition</title><meta name="description" content="Two English moving-manga shorts. Watch a projectionist rescue a film and hear a railway clerk punch the last ticket. Play the music and recorded effects separately."><link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="showcase.css"><script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script></head>
-<body><header><a href="../../../#library" data-zh="← 全部风格">← All styles</a><span>Codex Film Studio</span><button id="lang" type="button">中文</button></header>
-<main><h1><span data-zh="黑白漫画">Moving Manga</span> <em data-zh="分格">Panels</em></h1>
-<div class="ed"><b data-zh="声音修订版">Sound edition</b><span data-zh="双片放映 · 英语对白">Double feature · English dialogue</span></div>
-<div class="bill">
-<article id="reel"><div class="player"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/3696ed395e827f6fc59e04ac4191d45cce44d8bd/styles/manga-panels/showcase/art/reel.jpg" aria-label="The Last Good Frame"><source type="video/mp4" src="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame-720p.mp4"><track kind="captions" srclang="en" label="English" src="art/reel.vtt"></video></div><div class="copy"><small>48 s · 30 fps</small><h2>The Last Good Frame</h2><p data-zh="楼下的男孩还在银幕上骑车，楼上的胶片却断了。放映员只剩一次接片的机会。">Downstairs, a boy is riding across the cinema screen. Upstairs, the print breaks. The projectionist has one chance to make the join.</p><div class="actions"><button type="button" data-jump="21" data-zh="播放接片动作">Play the splice</button><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4" data-zh="下载 1080p">Download 1080p</a></div></div></article>
-<article id="window"><div class="player"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/3696ed395e827f6fc59e04ac4191d45cce44d8bd/styles/manga-panels/showcase/art/window.jpg" aria-label="One More Click"><source type="video/mp4" src="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click-720p.mp4"><track kind="captions" srclang="en" label="English" src="art/window.vtt"></video></div><div class="copy"><small>70.5 s · 30 fps</small><h2>One More Click</h2><p data-zh="售票窗口即将永久关闭。一位退休司机打来电话，想再听一次过去的发车信号。">The ticket window closes for good at midnight. A retired driver calls to hear the signal that used to tell him he could take everyone home.</p><div class="actions"><button type="button" data-jump="41.7" data-zh="播放两声检票钳">Play the double punch</button><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click.mp4" data-zh="下载 1080p">Download 1080p</a></div></div></article>
-</div>
-<section class="sound" aria-labelledby="sound-title"><div><h2 id="sound-title" data-zh="分轨试听">Listen separately</h2><p data-zh="两首配乐均由 Google Gemini 为本片生成。音效使用放映机、打孔器、经过站台的列车和纸张实录。">Google Gemini generated an instrumental for each film. The effects come from recorded projectors, paper punches, a passing train and handled paper.</p><a href="art/credits.html" data-zh="配乐与录音署名">Music and recording credits</a></div><div class="deck"><label><span data-zh="短片">Film</span><select id="film"><option value="reel">The Last Good Frame</option><option value="window">One More Click</option></select></label><label><span data-zh="声部">Track</span><select id="stem"><option value="effects" data-zh="音效">Sound effects</option><option value="score" data-zh="配乐">Music</option></select></label><audio aria-label="Solo soundtrack" controls preload="none"></audio></div></section>
-</main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f3efe4" />
+    <title>Between the Panels · Moving Manga Panels</title>
+    <meta
+      name="description"
+      content="Turn the illustrated pages of two moving-manga shorts. Step inside a projection booth and a midnight ticket window, then watch and listen to both films."
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <script type="module" src="showcase.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#screening" data-zh="跳至双片放映">Skip to the films</a>
+    <main>
+      <section class="folio" id="cover" aria-labelledby="style-name">
+        <div class="sticky">
+          <div class="cover-sheet">
+            <header class="mast">
+              <a class="library" href="../../../?lang=en#library"
+                ><i aria-hidden="true">←</i> <span data-zh="全部风格">All styles</span></a
+              >
+              <span class="publisher"><b aria-hidden="true">▰</b> CODEX FILM STUDIO</span>
+              <button id="lang" lang="zh-CN" type="button">中文</button>
+            </header>
+            <div class="spread">
+              <div class="editorial">
+                <div class="kicker">
+                  <span class="lozenge"></span
+                  ><span id="style-name" data-zh="黑白漫画分格">Moving Manga Panels</span>
+                </div>
+                <div class="titles">
+                  <div class="leaf-copy current">
+                    <h1 id="issue-title">
+                      <span data-zh="格间">Between</span><em data-zh="一瞬">the panels.</em>
+                    </h1>
+                    <p data-zh="楼上，放映员举起一截断片。楼下，男孩还在银幕上骑车。">
+                      Upstairs, a projectionist holds a torn strip of film. Downstairs, the boy on the screen
+                      is still riding.
+                    </p>
+                  </div>
+                  <div class="leaf-copy" hidden>
+                    <h2><span data-zh="午夜">Midnight</span><em data-zh="窗口">window.</em></h2>
+                    <p data-zh="米娜就要关上售票窗。有人递来一张旧车票，想再听一次她的检票钳。">
+                      Mina is about to close the ticket window. Someone has brought an old ticket to hear her
+                      punch it once more.
+                    </p>
+                  </div>
+                  <div class="leaf-copy" hidden>
+                    <h2><span data-zh="再响">One more</span><em data-zh="一声">click.</em></h2>
+                    <p data-zh="纸片碰到钳口。电话那端，一位退休司机正等着那声熟悉的发车信号。">
+                      Paper meets steel. On the other end of the line, a retired driver is listening for his
+                      old departure signal.
+                    </p>
+                  </div>
+                </div>
+                <a class="screen-link" href="#screening"
+                  ><span class="play-mark" aria-hidden="true">▶</span>
+                  <span data-zh="双片放映">Watch the double feature</span></a
+                >
+              </div>
+              <div class="print" aria-hidden="true">
+                <div class="plate booth-plate">
+                  <div class="back-panel"><img class="setting" src="art/projection-room.webp" alt="" /></div>
+                  <img class="actor projectionist" src="art/loose-end.webp" alt="" fetchpriority="high" />
+                  <div class="inset"><img src="art/film-eyes.webp" alt="" /></div>
+                  <b class="hit whirr">WHIRR</b>
+                </div>
+                <div class="plate station-plate">
+                  <div class="back-panel"><img class="setting" src="art/station.webp" alt="" /></div>
+                  <img class="actor clerk" src="art/clerk.webp" alt="" />
+                  <div class="inset"><img src="art/ticket-eyes.webp" alt="" /></div>
+                </div>
+                <div class="plate punch-plate">
+                  <div class="burst"></div>
+                  <img class="hand ticket" src="art/ticket-hand.webp" alt="" /><img
+                    class="hand steel"
+                    src="art/punch-hand.webp"
+                    alt=""
+                  /><b class="hit tik">TIK!</b>
+                </div>
+              </div>
+            </div>
+            <div class="margin">
+              <div class="wheel">
+                <i aria-hidden="true">↓</i><span data-zh="向下滚动翻页">Scroll to turn the page</span>
+              </div>
+              <div class="leaf-list" role="group" aria-label="Pages / 分格">
+                <button type="button" data-leaf="0" aria-pressed="true" data-zh="放映室">Booth</button
+                ><button type="button" data-leaf="1" aria-pressed="false" data-zh="售票窗">Window</button
+                ><button type="button" data-leaf="2" aria-pressed="false" data-zh="检票钳">Punch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="screening" class="screening" aria-labelledby="bill-title">
+        <div class="content">
+          <div class="section-head">
+            <div>
+              <div class="kicker">
+                <span class="lozenge"></span><span data-zh="银幕上的两篇故事">Two stories on screen</span>
+              </div>
+              <h2 id="bill-title" data-zh="双片放映">Double feature.</h2>
+            </div>
+            <a href="#sound" data-zh="听听分轨 ↓">Listen to the tracks ↓</a>
+          </div>
+
+          <article class="screen-spread" id="reel">
+            <div class="movie">
+              <div class="sprockets"></div>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/3696ed395e827f6fc59e04ac4191d45cce44d8bd/styles/manga-panels/showcase/art/reel.jpg"
+                aria-label="The Last Good Frame"
+              >
+                <source
+                  type="video/mp4"
+                  src="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame-720p.mp4"
+                />
+                <track kind="captions" srclang="en" label="English" src="art/reel.vtt" />
+              </video>
+            </div>
+            <div class="film-copy">
+              <div class="running">
+                <span data-zh="放映室">Projection booth</span> <span>00:48 · EN</span>
+              </div>
+              <h3 lang="en">The Last Good Frame</h3>
+              <p data-zh="楼下的男孩还在银幕上骑车，楼上的胶片却断了。放映员只剩一次接片的机会。">
+                Downstairs, a boy is riding across the cinema screen. Upstairs, the print breaks. The
+                projectionist has one chance to make the join.
+              </p>
+              <button class="watch-scene" type="button" data-jump="21">
+                <span aria-hidden="true">▷</span> <span data-zh="看放映员接片">Play the splice</span>
+              </button>
+              <div class="film-links">
+                <a
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4"
+                  data-zh="下载 1080p ↗"
+                  >Download 1080p ↗</a
+                >
+              </div>
+              <details>
+                <summary data-zh="英文台词">English dialogue</summary>
+                <div class="dialogue" lang="en">
+                  <p>Up here, light makes a sound.</p>
+                  <p>I heard the picture tear before the screen went white.</p>
+                  <p>The loose end came back like a spring.</p>
+                  <p>Two clean edges. Four little holes to a frame.</p>
+                  <p>Both ends have to sit on the pins.</p>
+                  <p>Now.</p>
+                  <p>For a second, I held the whole house still.</p>
+                  <p>Then one frame pulled the next.</p>
+                  <p>Downstairs, the boy on the bicycle kept riding.</p>
+                  <p>I let the wheel go.</p>
+                  <p>Nobody looked up. Good.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article class="screen-spread" id="window">
+            <div class="movie">
+              <div class="sprockets"></div>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/3696ed395e827f6fc59e04ac4191d45cce44d8bd/styles/manga-panels/showcase/art/window.jpg"
+                aria-label="One More Click"
+              >
+                <source
+                  type="video/mp4"
+                  src="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click-720p.mp4"
+                />
+                <track kind="captions" srclang="en" label="English" src="art/window.vtt" />
+              </video>
+            </div>
+            <div class="film-copy">
+              <div class="running"><span data-zh="售票窗">Ticket window</span> <span>01:10.5 · EN</span></div>
+              <h3 lang="en">One More Click</h3>
+              <p data-zh="售票窗午夜就要永久关闭。一位退休司机打来电话，想再听一次当年载大家回家的发车信号。">
+                The ticket window closes for good at midnight. A retired driver calls to hear the signal that
+                used to tell him he could take everyone home.
+              </p>
+              <button class="watch-scene" type="button" data-jump="41.7">
+                <span aria-hidden="true">▷</span> <span data-zh="听两声检票钳">Play the double punch</span>
+              </button>
+              <div class="film-links">
+                <a
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click.mp4"
+                  data-zh="下载 1080p ↗"
+                  >Download 1080p ↗</a
+                >
+              </div>
+              <details>
+                <summary data-zh="英文台词">English dialogue</summary>
+                <div class="dialogue" lang="en">
+                  <p>At midnight, they closed my ticket window for good.</p>
+                  <p>Forty years. I thought I&#x27;d heard my last fare.</p>
+                  <p>Wait! Do you still have the crescent punch?</p>
+                  <p>This ticket&#x27;s older than you are.</p>
+                  <p>Dad kept it in his wallet.</p>
+                  <p>He used to drive the last train. He&#x27;s on the phone.</p>
+                  <p>Ken? You old night owl.</p>
+                  <p>Go on, Mina. Give it the double.</p>
+                  <p>There it is.</p>
+                  <p>I could hear it through the cab window. Meant everybody was on. I could take us home.</p>
+                  <p>Last train, Ken.</p>
+                  <p>All aboard.</p>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="sound" class="listening" aria-labelledby="sound-title">
+        <div class="content sound-layout">
+          <div>
+            <div class="kicker">
+              <span class="lozenge"></span><span data-zh="片中原声">From the soundtrack</span>
+            </div>
+            <h2 id="sound-title" data-zh="纸与钢之声">Paper &amp; steel.</h2>
+            <p data-zh="单听音效，能听见接片时刀刃落下，或两声检票之间车票挪动的细响。换到配乐，就只剩旋律。">
+              In the effects track you can hear the splice blade drop, or the ticket shift between two
+              punches. Switch to the score to hear the melody on its own.
+            </p>
+            <a href="art/credits.html" data-zh="录音与配乐署名 ↗">Recording and music credits ↗</a>
+          </div>
+          <div class="sound-slip">
+            <div class="slip-line">
+              <span aria-hidden="true">♫</span><b id="track-name" lang="en">The Last Good Frame</b>
+            </div>
+            <div class="choices">
+              <label
+                ><span data-zh="影片">Film</span
+                ><select id="film">
+                  <option value="reel">The Last Good Frame</option>
+                  <option value="window">One More Click</option>
+                </select></label
+              >
+              <label
+                ><span data-zh="声部">Track</span
+                ><select id="stem">
+                  <option value="effects" data-zh="现场与拟音">Recorded effects</option>
+                  <option value="score" data-zh="配乐">Score</option>
+                </select></label
+              >
+            </div>
+            <audio aria-label="Solo soundtrack / 独立声轨" controls preload="none"></audio>
+          </div>
+        </div>
+      </section>
+      <section class="notes" aria-labelledby="notes-title">
+        <div class="content">
+          <div class="kicker">
+            <span class="lozenge"></span><span data-zh="画稿边上">In the margins</span>
+          </div>
+          <h2 id="notes-title" data-zh="为什么只用一抹红？">Why just one red?</h2>
+          <div class="studies">
+            <figure>
+              <img
+                loading="lazy"
+                src="art/registration.webp"
+                alt="Two hands fit the film onto the splicer's registration pins."
+                data-alt-zh="两只手将胶片的齿孔套在接片器的定位销上。"
+              />
+              <figcaption data-zh="看接片器。画里铺满钢铁的线条，红把视线引到即将按下的手柄上。">
+                Look at the splicer. In a thicket of steel lines, red leads the eye to the handle about to
+                come down.
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="art/crescent.webp"
+                alt="The used red ticket lies beside its steel punch."
+                data-alt-zh="带月牙缺口的红色车票放在钢制检票钳旁。"
+              />
+              <figcaption data-zh="看车票的边。检票钳收走了，朱红色的纸上还留着月牙形的缺口。">
+                Look at the ticket’s edge. The steel punch is at rest. Its crescent bites are still there in
+                the red paper.
+              </figcaption>
+            </figure>
+          </div>
+          <details class="make">
+            <summary data-zh="用这个风格做一部短片">Make a film in this style</summary>
+            <film-agent-start style-id="manga-panels" compact></film-agent-start>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="content">
+      <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a
+      ><span>CODEX FILM STUDIO</span><a href="#cover" data-zh="回到封面 ↑">Back to cover ↑</a>
+    </footer>
+  </body>
+</html>

@@ -921,6 +921,46 @@
       ]
     }
   },
+  "night-shift-cels": {
+    "en": {
+      "use": "Tell a late-night story with painted harbour light and hand-drawn actors.",
+      "method": "Hold character poses on twos while moving the camera and exposing a separate plate for lamps.",
+      "check": "Follow the hand into the hard stop and the wing into its glide.",
+      "best_for": [
+        "Coastal night scenes",
+        "Small gestures that change a landscape"
+      ],
+      "faq": [
+        {
+          "q": "Which films are showing?",
+          "a": "Borrowed Light and The Dark Mile are two English-language animated shorts."
+        },
+        {
+          "q": "Can I hear the Foley separately?",
+          "a": "Choose a film in the cinema and select Foley in the listening deck."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用夜港灯光与手绘人物，讲一段夜班故事。",
+      "method": "人物动作隔帧换画，摄影机和独立的灯光层逐帧移动。",
+      "check": "找准手柄落位的画格，再观察鹤翼怎样收进滑翔。",
+      "best_for": [
+        "滨海夜景",
+        "用一个动作改变风景的故事"
+      ],
+      "faq": [
+        {
+          "q": "放映哪两部片？",
+          "a": "《借来的光》和《暗河一程》，两片均为英语对白。"
+        },
+        {
+          "q": "能单独听拟音吗？",
+          "a": "在放映室选片后，到分轨试听区选择拟音。"
+        }
+      ]
+    }
+  },
   "comic-history": {
     "en": {
       "use": "Show what a historical change meant to someone who lived through it.",
