@@ -26,6 +26,24 @@ def land(t, a, b):
 def mix(a, b, k):
     return a+(b-a)*k
 
+def rolling_point(start, baseline, radius, radians, local_point):
+    """Map a point on a clockwise wheel rolling to the right on a horizontal line."""
+    dx, dy = local_point
+    c, s = math.cos(radians), math.sin(radians)
+    return (start + radius*radians + c*dx - s*dy,
+            baseline - radius + s*dx + c*dy)
+
+
+def notch_contact(vertex, slope, radius):
+    """Circle centre and both points of tangency in a symmetric upward-opening V."""
+    if slope <= 0 or radius <= 0:
+        raise ValueError('A V-seat needs a positive slope and circle radius')
+    x, y = vertex
+    factor = math.hypot(1, slope)
+    offset = radius*slope/factor
+    return (x, y-radius*factor), (x-offset, y-slope*offset), (x+offset, y-slope*offset)
+
+
 # Compensation for full-range 4:2:0 encoding of flat spot inks.
 PRINT={PAPER:'f9f7f4',INK:'171b3a',BLUE:'2238c9',GREEN:'0f9e7a',YELLOW:'f4df4d',TINT:'d5dcee'}
 
@@ -69,6 +87,13 @@ class Plate:
         self.c.scale(scale,scale)
         try: yield
         finally: self.c.restore()
+
+    @contextmanager
+    def registered(self, world, screen, scale=1, angle=0):
+        """Keep a point on the print at a specified screen point as the camera moves."""
+        with self.pose(*screen, scale, angle):
+            self.c.translate(-world[0], -world[1])
+            yield
 
     @contextmanager
     def clip(self,x,y,w,h):
