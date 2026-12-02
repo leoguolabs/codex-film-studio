@@ -162,13 +162,13 @@ const films = {
   bell: {
     zh:'给钟一颗星', en:'A Star for the Bell', length:'48.8', poster:'bell-poster.webp',
     synopsis:words('一口钟丢了铃舌。守钟人摊开手掌，一只蛾带着坠落的星星，飞过沉睡的村庄。','A bell has lost its tongue. A keeper opens his hand, and a moth sets off across the sleeping village with a fallen star between her feet.'),
-    score:'A Thimbleful of Starlight',
+    score:'A Thimbleful of Starlight', contact:32.50, cue:words('听触钟','Hear the bell strike'),
     note:words('为这只夜蛾谱写的 Gemini 夜曲。纸页的轻擦贴着翅膀，32.50 秒的钟声从一记桌铃录音生长出来。音乐在余响里重新进入。','An instrumental nocturne generated with Gemini. Paper brushes follow the wings. At 32.50 seconds a pitched-down desk bell opens into a bronze resonance, and the score returns beneath its tail.')
   },
   heron: {
     zh:'苍鹭的金销', en:'The Heron’s Pin', length:'50', poster:'heron-poster.webp',
     synopsis:words('夜潮卷走了水闸的金销。清晨，一只灰鹭在芦苇间看见一点反光。守闸人正等在河湾的尽头。','The night tide takes the hinge pin from a sluice. At dawn a grey heron spots a glint in the reeds. Beyond the long bend in the river, the keeper waits.'),
-    score:'Where the Reeds Part',
+    score:'Where the Reeds Part', contact:34.80, cue:words('听落销','Hear the pin seat'),
     note:words('Gemini 为河湾写下这首室内乐。布料拂动配合苍鹭的下拍，34.80 秒的金销声由金属轻擦与销孔闷响叠成，随后水流渐宽。','Gemini’s chamber piece follows the bend in the river. Cloth strokes follow the heron’s wingbeats. At 34.80 seconds a metal scrape settles into a short socket knock, and the water opens out.')
   }
 };
@@ -195,6 +195,7 @@ function selectFilm(id) {
   $('#film-info').textContent = info.length + words(' 秒 · 英文旁白',' seconds · English narration');
   $('#score-heading').textContent = info.score;
   $('#score-text').textContent = info.note;
+  $('#audition-contact').textContent = info.cue + ' · ' + info.contact.toFixed(2) + ' s';
   all('[data-film]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.film === id)));
 }
 all('[data-film]').forEach(button => button.addEventListener('click', () => selectFilm(button.dataset.film)));
@@ -203,6 +204,10 @@ for (const player of [film, score, foley]) {
     for (const other of [film, score, foley]) if (other !== player) other.pause();
   });
 }
+$('#audition-contact').addEventListener('click', () => {
+  foley.currentTime = films[current].contact - .7;
+  foley.play().catch(() => foley.focus());
+});
 selectFilm('bell');
 $('#copy').addEventListener('click', async () => {
   const prompt = $('#prompt');
