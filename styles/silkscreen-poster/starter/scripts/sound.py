@@ -63,6 +63,11 @@ def main():
     opts=args.parse_args()
     film=json.loads(Path('content/film.json').read_text());cues=json.loads(Path('content/cues.json').read_text())
     folder=Path('audio');folder.mkdir(exist_ok=True)
+    edit = Path("content/sound-edit.json")
+    if edit.is_file():
+        from sound_edition import render
+        render(film, cues, json.loads(edit.read_text()))
+        return
     midi_score(film,folder/'score.mid')
     subprocess.run(['fluidsynth','-ni','-q','-g','.72','-r',str(RATE),'-F',str(folder/'performance.wav'),str(opts.bank),str(folder/'score.mid')],check=True)
     samples=int(round(film['duration']*RATE))

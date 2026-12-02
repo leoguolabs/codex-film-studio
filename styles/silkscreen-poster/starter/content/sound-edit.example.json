@@ -1,0 +1,19 @@
+{
+  "score": {
+    "file": "audio/gemini/source.wav",
+    "sha256": "",
+    "excerpts": [],
+    "overlaps": [],
+    "edge_fades": [
+      0.06,
+      0.35
+    ]
+  },
+  "recordings": "audio/field",
+  "effects": [],
+  "score_rms_dbfs": -24,
+  "dialogue_duck_db": 6,
+  "line_duck_db": {},
+  "master_gain_db": 1,
+  "contact_pockets": []
+}
