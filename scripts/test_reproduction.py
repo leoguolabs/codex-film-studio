@@ -127,6 +127,15 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'gilded-miniature':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'paint.js', 'scene.js',
+                                      'sound.py', 'fonts/IMFellEnglish-Regular.ttf', 'fonts/Uncial.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual(film['duration'], 0)
+                        for track in ('lines', 'notes', 'effects'):
+                            self.assertEqual(film[track], [])
+                        continue
                     if entry['id'] == 'watercolor':
                         for name in (entry['renderer_entry'], entry['render_script'], 'engine/brush.cjs', 'master.py'):
                             self.assertTrue((p / name).is_file(), name)
