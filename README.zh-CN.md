@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**51 种风格** · 47 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**52 种风格** · 48 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -574,9 +574,19 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/spy-titles.jpg" alt="剪纸谍影片头 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>51 / <code>spy-titles</code></sub>
+<h3>剪纸谍影片头</h3>
+<sub>Cut-Paper Spy Titles</sub>
+<p>舞台监督追着一枚金音符，缺角音叉穿过暗下来的乐池。滚动翻动纸景，再看两部英文谍影片头。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入剪纸剧场，追回第一拍</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/copperplate.jpg" alt="铜版博物图谱 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>51 / <code>copperplate</code></sub>
+<sub>52 / <code>copperplate</code></sub>
 <h3>铜版博物图谱</h3>
 <sub>Copperplate Studies</sub>
 <p>在两部手工敷色的铜版短片里，沿扇贝的壳肋追到壳缘，再跟着槭果的翅脉找到种室。</p>
