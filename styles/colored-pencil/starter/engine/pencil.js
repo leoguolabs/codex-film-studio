@@ -581,9 +581,13 @@ export function lens(wide,detail,world,time,start,duration=2,closing=false,detai
   const ir={cx,cy,r:lerp(70,2300,u*u),inner:u>0,ring:ss(q/.22),ringA:1-ss((u-.55)/.4)};
   const inset={...detail,pos:detail.pos.clone()};
   // Move the inset camera until the subject is precisely under the graphite ring.
-  const z=Array.isArray(detailWorld)?detailWorld[2]:detailWorld.z;
-  const d=(detail.pos.z-z)*2*Math.tan(17*Math.PI/180)/H;
-  inset.pos.x+=(b[0]-cx)*d; inset.pos.y+=(cy-b[1])*d;
+  // project(detail, ...) left the camera at the detail view. Translate in
+  // its image plane so the landmark's camera-space depth stays constant.
+  const landmark = Array.isArray(detailWorld) ? V(...detailWorld) : detailWorld.clone();
+  const depth = -landmark.applyMatrix4(camera.matrixWorldInverse).z;
+  const unitsPerPixel = 2 * depth / (camera.projectionMatrix.elements[5] * H);
+  const offset = V(b[0]-cx, cy-b[1], 0).multiplyScalar(unitsPerPixel);
+  inset.pos.add(offset.applyQuaternion(camera.quaternion));
   if(!closing)inset.redraw={t:start+duration*.22-.1,cx,cy,k:.0006};
   return {main:wide,inset:u>0?inset:null,iris:ir};
 }
