@@ -1249,7 +1249,8 @@
           "styles/colored-pencil/showcase/field-serif-OFL.txt",
           "styles/colored-pencil/starter/fonts/KleeLatin.ttf",
           "styles/colored-pencil/starter/fonts/OFL.txt"
-        ]
+        ],
+        "pinned_webp_revision": "c4e44e3d7964d600a6bbf54fc86a874f03a0d58a"
       },
       "public_assets": "styles/colored-pencil/demo-assets.json"
     },
