@@ -42,6 +42,7 @@ const categories = {
   'urban-sketch':['drawn','material','animation'],
   'stick-explainer':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
+  'pen-plotter':['drawn','material','animation'],
   'blueprint':['drawn','material','animation'],
   copperplate:['drawn','material','animation'],
   'isometric-route':['geography','drawn','animation'],
