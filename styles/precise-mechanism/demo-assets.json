@@ -1,10 +1,10 @@
 {
   "release": "mechanism-atlas-sound-v2",
   "archive": {
-    "name": "atlas-programme-v2.tar.gz",
+    "name": "atlas-programme-v2.1.tar.gz",
     "bytes": 1596,
     "sha256": "20dfa22a253e60552848937011a4fbb3aef24232a575e3ba3cfb1f386c6f39dd",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/atlas-programme-v2.tar.gz"
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/atlas-programme-v2.1.tar.gz"
   },
   "files": [
     "media/films.json",
