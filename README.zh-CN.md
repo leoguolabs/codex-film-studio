@@ -630,7 +630,7 @@ codex plugin add codex-film-studio@visiontrail
 <sub>56 / <code>iso-infographic</code></sub>
 <h3>等距信息图</h3>
 <sub>Isometric Infographic</sub>
-<p>滚动让窄船升高两米，再翻动造纸人的纸帘。两座等距小世界，把船闸和手工造纸的动作画给你看。</p>
+<p>在《水的手艺》里，滚动让窄船升高两米，再翻动造纸人的纸帘。两部等距短片带你走进船闸和纸坊。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh">进入《水的手艺》</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>

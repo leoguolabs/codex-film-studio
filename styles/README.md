@@ -629,7 +629,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>56 / <code>iso-infographic</code></sub>
 <h3>Isometric Infographic</h3>
 <sub>等距信息图</sub>
-<p>Scroll a narrowboat up two metres, then turn a papermaker’s mould. Two small worlds explain their workings in isometric animation.</p>
+<p>In Water at Work, scroll a narrowboat up two metres, then turn a papermaker’s mould. Two isometric films take you inside a canal lock and a paper mill.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en">Enter Water at Work</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening">Water at Work</a> · <a href="../styles/iso-infographic/STYLE.md">Style guide</a> · <a href="../styles/iso-infographic/prompt.txt">Prompt</a> · <a href="../styles/iso-infographic/starter">Project files</a></sub>
 </td>
