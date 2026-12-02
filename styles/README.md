@@ -696,7 +696,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <h3>Moving Manga Panels</h3>
 <sub>黑白漫画分格</sub>
 <p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Open Between the Panels</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">Moving Manga Panels · Sound Edition</a> · <a href="../styles/manga-panels/STYLE.md">Style guide</a> · <a href="../styles/manga-panels/prompt.txt">Prompt</a> · <a href="../styles/manga-panels/starter">Project files</a></sub>
 </td>
 </tr>

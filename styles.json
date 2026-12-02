@@ -4119,17 +4119,30 @@
       "landing": {
         "page": "styles/manga-panels/showcase/index.html",
         "assets": [
+          "styles/manga-panels/showcase/art/OFL-barlowcondensed.txt",
+          "styles/manga-panels/showcase/art/barlow-print.woff2",
+          "styles/manga-panels/showcase/art/clerk.webp",
           "styles/manga-panels/showcase/art/credits.html",
+          "styles/manga-panels/showcase/art/crescent.webp",
+          "styles/manga-panels/showcase/art/film-eyes.webp",
           "styles/manga-panels/showcase/art/films.json",
+          "styles/manga-panels/showcase/art/loose-end.webp",
+          "styles/manga-panels/showcase/art/projection-room.webp",
+          "styles/manga-panels/showcase/art/punch-hand.webp",
           "styles/manga-panels/showcase/art/reel.vtt",
+          "styles/manga-panels/showcase/art/registration.webp",
+          "styles/manga-panels/showcase/art/station.webp",
+          "styles/manga-panels/showcase/art/ticket-eyes.webp",
+          "styles/manga-panels/showcase/art/ticket-hand.webp",
           "styles/manga-panels/showcase/art/window.vtt",
           "styles/manga-panels/showcase/showcase.css",
           "styles/manga-panels/showcase/showcase.mjs"
         ],
-        "card_action": "Watch the double feature",
-        "card_action_zh": "观看两部漫画短片",
-        "readme_action": "Watch the films",
-        "readme_action_zh": "观看短片"
+        "card_action": "Turn the manga pages",
+        "card_action_zh": "翻开《格间一瞬》",
+        "readme_action": "Open Between the Panels",
+        "readme_action_zh": "翻开《格间一瞬》",
+        "pinned_webp_revision": "a9279406f7cb7868757010f028eb7c8dfaf1bd79"
       }
     }
   ],
