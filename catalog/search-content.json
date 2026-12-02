@@ -920,5 +920,45 @@
         }
       ]
     }
+  },
+  "comic-history": {
+    "en": {
+      "use": "Show what a historical change meant to someone who lived through it.",
+      "method": "Pin paper actors to an engraved map. Let a hand lower the field, stamp the order or uncover the new road sign.",
+      "check": "Watch the changed coast or road carry into the next panel. Listen at the moment of contact.",
+      "best_for": [
+        "A landscape that changed shape",
+        "An everyday rule with a visible consequence"
+      ],
+      "faq": [
+        {
+          "q": "Can I move the map myself?",
+          "a": "Scroll down to lower the Schokland polder and cross into Stockholm. Scroll back to undo the actions."
+        },
+        {
+          "q": "Can I listen to the material sounds?",
+          "a": "The sound table plays each film’s recorded effects and score separately."
+        }
+      ]
+    },
+    "zh": {
+      "use": "借亲历者的一个小动作，讲清楚一次历史变迁。",
+      "method": "将纸偶钉在刻印地图上，让一只手放下田块、在公文上盖章，或揭开新路牌。",
+      "check": "看海岸或道路的变化能否延续到下一格，听音效是否落在接触的瞬间。",
+      "best_for": [
+        "轮廓发生变化的地方",
+        "影响日常生活的新规则"
+      ],
+      "faq": [
+        {
+          "q": "我能亲手翻动地图吗？",
+          "a": "向下滚动可铺下斯霍克兰的田块，越过格线进入斯德哥尔摩。反向滚动可以倒着看。"
+        },
+        {
+          "q": "可以单独听到哪些声音？",
+          "a": "声音工作台可以分别播放两部影片的实录拟音和配乐。"
+        }
+      ]
+    }
   }
 }

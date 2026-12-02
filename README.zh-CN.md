@@ -34,6 +34,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh">橡皮管小剧场 · 滚动放映黑白卡通 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh">剖面工厂剧场 · 拧动八音盒 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh">盐与水 · 拉过四色油墨，让窄船升高八英尺 ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh">铜钉地图漫画剧场 · 滚动地图与双片放映 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh">松籽乘风 · 彩铅放映页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh">最后一件 · 滚动展开装配折页 ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#sound">试听折页双片的配乐与拟音 ↗</a> ·
@@ -71,7 +72,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**62 种风格** · 58 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**63 种风格** · 59 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -698,6 +699,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Moving Manga Panels</sub>
 <p>以黑白网点、朱红道具和踩拍展开的分格演出一个动作。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">观看短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/comic-history.jpg" alt="铜钉地图漫画剧场 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>63 / <code>comic-history</code></sub>
+<h3>铜钉地图漫画剧场</h3>
+<sub>Brass-Pin Atlas Theatre</sub>
+<p>铜钉纸偶在印刷地图上演出，镜头穿越同一页漫画。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh">进入漫画剧场</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

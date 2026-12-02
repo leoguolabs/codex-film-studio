@@ -448,6 +448,11 @@ class ReproductionTests(unittest.TestCase):
                         self.assertTrue((p / 'SOUND.md').is_file())
                         timeline = json.loads((p / 'timeline.json').read_text())
                         self.assertEqual((timeline['duration'], timeline['voice']), (0, []))
+                    elif entry['id'] == 'comic-history':
+                        for file in (entry['renderer_entry'], entry['render_script'], 'FOLEY.md', 'scripts/render_foley.py'):
+                            self.assertTrue((p / file).is_file(), file)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/foley.json').read_text())['cues'], [])
                     elif entry['id'] == 'manga-panels':
                         for file in (entry['renderer_entry'], entry['render_script'], 'lib/ink.mjs', 'FOLEY.md'):
                             self.assertTrue((p / file).is_file(), file)

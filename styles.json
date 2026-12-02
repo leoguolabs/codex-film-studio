@@ -4131,6 +4131,88 @@
         "readme_action": "Watch the films",
         "readme_action_zh": "观看短片"
       }
+    },
+    {
+      "id": "comic-history",
+      "name": "Brass-Pin Atlas Theatre",
+      "name_zh": "铜钉地图漫画剧场",
+      "description": "Articulated paper actors change the printed map while the camera travels over a comic page.",
+      "description_zh": "铜钉纸偶在印刷地图上演出，镜头穿越同一页漫画。",
+      "status": "renderer-ready",
+      "status_note": "A blank Skia stage with paper actors, typography, timed narration and a serialized encoder.",
+      "status_note_zh": "含纸偶、地图文字、旁白时间轴和串行编码工具。",
+      "guide": "styles/comic-history/STYLE.md",
+      "readme": "styles/comic-history/README.md",
+      "prompt": "styles/comic-history/prompt.txt",
+      "template": "styles/comic-history/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "full",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "brass-pin-double-feature",
+          "title": "Two paper histories",
+          "title_zh": "纸上的两段历史",
+          "page": "styles/comic-history/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/comic-history/showcase/art/films.json"
+        }
+      ],
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "lib/paper.mjs",
+      "preview": "docs/readme/frames/comic-history.jpg",
+      "preview_zh": "docs/readme/frames/comic-history.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "brass-pin-double-feature",
+      "landing": {
+        "page": "styles/comic-history/showcase/index.html",
+        "assets": [
+          "styles/comic-history/showcase/art/OFL-IMFell.txt",
+          "styles/comic-history/showcase/art/OFL-NotoSerifSC.txt",
+          "styles/comic-history/showcase/art/breakfast-still.webp",
+          "styles/comic-history/showcase/art/breakfast.vtt",
+          "styles/comic-history/showcase/art/cab.webp",
+          "styles/comic-history/showcase/art/credits.html",
+          "styles/comic-history/showcase/art/fell-italic.woff2",
+          "styles/comic-history/showcase/art/fell.woff2",
+          "styles/comic-history/showcase/art/fibre.webp",
+          "styles/comic-history/showcase/art/films.json",
+          "styles/comic-history/showcase/art/harbour-still.webp",
+          "styles/comic-history/showcase/art/harbour.vtt",
+          "styles/comic-history/showcase/art/map-song.woff2",
+          "styles/comic-history/showcase/art/pass.webp",
+          "styles/comic-history/showcase/art/polder.webp",
+          "styles/comic-history/showcase/art/pumphand.webp",
+          "styles/comic-history/showcase/art/saloon.webp",
+          "styles/comic-history/showcase/art/sea.webp",
+          "styles/comic-history/showcase/art/skiff.webp",
+          "styles/comic-history/showcase/art/skipper.webp",
+          "styles/comic-history/showcase/art/stamp.webp",
+          "styles/comic-history/showcase/art/street.webp",
+          "styles/comic-history/showcase/art/surveyor.webp",
+          "styles/comic-history/showcase/art/worker.webp",
+          "styles/comic-history/showcase/theatre.css",
+          "styles/comic-history/showcase/theatre.mjs"
+        ],
+        "pinned_webp_revision": "2856de5a1480058d0acedaf862ae996bb5e59db5",
+        "card_action": "Open the moving atlas",
+        "card_action_zh": "翻开铜钉地图",
+        "readme_action": "Open the theatre",
+        "readme_action_zh": "进入漫画剧场"
+      }
     }
   ],
   "capability_schema_version": 2
