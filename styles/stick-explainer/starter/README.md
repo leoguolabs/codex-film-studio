@@ -10,3 +10,5 @@ Use Node 20+, Python 3.11+, FluidSynth, FFmpeg and espeak-ng. Run npm ci. Instal
 6. Inspect the encoded picture at the actual framing. Keep the original edit, accepted WAVs, score MIDI and captions with the master.
 
 Rig code is adapted from MIT-licensed generic geometry by Lemomo (LemoLab), copyright 2026 SecondFirst Pty Ltd. See LICENSE-rig.txt. The bundled static Jost instances are derived from the variable font under fonts/OFL.txt. The audio export oversamples the final limiter before encoding AAC.
+
+For a recorded score and Foley, see [SOUND.md](SOUND.md) and sound-edit.example.json. A completed sound-edit.json selects this mix when you run python sound.py mix.
