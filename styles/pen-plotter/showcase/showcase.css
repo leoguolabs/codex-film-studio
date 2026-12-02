@@ -764,5 +764,6 @@ footer a {
   }
   .specimen canvas {
     object-fit: cover;
+    object-position: center;
   }
 }
