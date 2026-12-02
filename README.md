@@ -33,6 +33,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the Red Line · scroll with the plotter ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en">Rubber Hose Matinee · hand-crank the cartoons ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Factory Cutaway Theatre · wind the music box ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Salt &amp; Water · pull the inks and lift the lock ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">The Last Piece · Unfold the manual ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#sound">Listen to the Foldout Manual scores and Foley ↗</a> ·
@@ -565,8 +566,8 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>49 / <code>silkscreen-poster</code></sub>
 <h3>Silkscreen Travel Poster</h3>
 <sub>丝印旅行海报</sub>
-<p>Pull the inks across a saltworks wind pump and an English canal, then watch the two travel posters come to life.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Print Salt &amp; Water</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Pull four inks across a salt-marsh poster, then scroll to lift a narrowboat eight feet inside its brick lock.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Enter the Salt &amp; Water print room</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>

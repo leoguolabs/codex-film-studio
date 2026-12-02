@@ -6,6 +6,7 @@ const params = new URL(location.href).searchParams;
 let zh = (params.get('lang') || document.documentElement.dataset.pageLanguage || navigator.language).startsWith('zh');
 const bilingual = $$('[data-zh]').map(el => [el, el.textContent]);
 const filenames = ['art/salt-print.webp', 'art/ochre.webp', 'art/sage.webp', 'art/key.webp', 'art/canal-print.webp'];
+const lockFiles = ['art/lock-wall.webp', 'art/lock-water.webp', 'art/lock-sill.webp'];
 const ink = ['#d1a268', '#79988b', '#253e45', '#ce733f'];
 const labels = [
   ['Salt road impression', '盐田 · 第一张印样'], ['Buff paper & ochre', '纸色与土黄'],
@@ -54,23 +55,74 @@ function impression(p) {
     ctx.beginPath();ctx.ellipse(x,inkFront(x,y,w,reverse)-5*direction,r*1.8,r,.1,0,Math.PI*2);ctx.fill();
   }
 }
+// The four ink pulls leave a registered print. The last pull opens its lock.
+const inkEnd = .60, lockStart = .63, lockOpen = .73, highWater = .97;
+const stops = [.15, .30, .43, inkEnd, lockOpen, .85, highWater];
+const lockPlates = [];
+const visitTicket = $('.screen-link');
+const lede = $('.intro .lede');
+const routeNotes = [
+  [lede.textContent, lede.dataset.zh],
+  ['On the map, the canal is one flat blue line. The narrowboat has reached a step.', '地图上的运河只是一条蓝线。窄船驶到这里，却遇上了一级台阶。'],
+  ['From the cabin window, the bricks seem to slide down. The boat is rising with the water.', '从舷窗看出去，一排排砖仿佛在下滑。水面正托着船，慢慢往上走。'],
+  ['Eight feet higher, the boat floats out. A passenger pencils one small stair into the blue line.', '船升高八英尺，驶出闸室。乘客掏出铅笔，在地图的蓝线上添了一级台阶。']
+];
+const ease = t => t * t * (3 - 2 * t);
+function chamber(p, level) {
+  if (!ctx || p <= lockStart || lockPlates.length !== 3) return;
+  const {width, height} = canvas;
+  const opening = clamp((p-lockStart)/(lockOpen-lockStart));
+  ctx.save();
+  if (opening < 1) {
+    // The incoming print emerges below the same angled edge as the ink passes.
+    const front = (1-opening)*(height+160)-80;
+    ctx.beginPath();
+    ctx.moveTo(0,front+70); ctx.lineTo(width,front-70);
+    ctx.lineTo(width,height); ctx.lineTo(0,height); ctx.closePath(); ctx.clip();
+  }
+  ctx.drawImage(lockPlates[0],0,0);
+  ctx.drawImage(lockPlates[1],0,-148*level);
+  ctx.drawImage(lockPlates[2],0,0);
+  ctx.restore();
+}
 function updatePrint() {
   animation = 0;
   const range = journey.offsetHeight - pin.offsetHeight;
-  const p = range > 3 && !reduced.matches ? clamp(-journey.getBoundingClientRect().top / range) : staticPrint;
-  const phase = p < .035 ? 0 : p >= .945 ? 5 : Math.floor((p-.035)/.91*4)+1;
-  proof=p;
-  $('#ink-name').textContent=labels[phase][zh ? 1 : 0];
-  $('.ink-track i').style.transform='scaleX('+p+')';
-  const canal = p >= .23;
-  $('.plate-name').textContent=canal?'ALDER CANAL':'THE SALT ROAD';
-  $('.plate-no').textContent=canal?'02':'01';
-  $('.plate-locus').textContent=canal?'LOWER REACH':'WIND PUMP';
-  $('.plate-time').textContent=canal?'0 FT':'04·10';
-  $('.folio').style.transform='rotate('+(-1.6+2.2*p)+'deg)';
-  $('#step').textContent=range<=3 || reduced.matches ? (p ? (zh?'看盐田海报 ↺':'See salt print ↺') : (zh?'看运河海报 →':'See canal print →')) :
-    (p>=.944 ? (zh?'重新套印 ↺':'Print again ↺') : (zh?'印下一色 ↓':'Pull next ink ↓'));
-  impression(p);
+  const manual = range <= 3 || reduced.matches;
+  const p = manual ? staticPrint : clamp(-journey.getBoundingClientRect().top / range);
+  proof = p;
+  const press = clamp(p / inkEnd);
+  const phase = press < .035 ? 0 : press >= .945 ? 5 : Math.floor((press-.035)/.91*4)+1;
+  const inLock = p >= lockOpen && lockPlates.length === 3;
+  const level = ease(clamp((p-lockOpen)/(highWater-lockOpen)));
+  const feet = Math.floor(8*level);
+  const canal = press >= .23;
+  const languageIndex = zh ? 1 : 0;
+  const note = inLock ? (feet===8 ? 3 : 2) : canal ? 1 : 0;
+  lede.textContent = routeNotes[note][languageIndex];
+  visitTicket.dataset.lock = String(inLock);
+  visitTicket.querySelector('.ticket-copy small').textContent = inLock ? (zh ? '磨坊船闸' : 'Mill Lock') : (zh ? '双片联映' : 'Double bill');
+  visitTicket.querySelector('.ticket-copy strong').textContent = inLock ? (zh ? '上船看这一幕' : 'Board the boat') : (zh ? '入场看电影' : 'Admit one');
+  visitTicket.querySelector('.ticket-stub small').textContent = inLock ? '00:17' : '48s / 44s';
+  pin.style.setProperty('--sun-lift',(-.22*level)+'em');
+  pin.classList.toggle('lock-visit',inLock);
+  $('#ink-name').textContent = inLock ? (zh ? '磨坊船闸 · '+feet+' 英尺' : 'Mill Lock · '+feet+' ft') : labels[phase][zh ? 1 : 0];
+  $('#gesture').textContent = inLock ? (zh ? '滚动升降水位' : 'Scroll to lift the boat') : (zh ? '滚动拉墨' : 'Scroll to pull the ink');
+  $('.ink-track i').style.transform = 'scaleX('+p+')';
+  $('.plate-name').textContent = inLock ? 'MILL LOCK' : canal ? 'ALDER CANAL' : 'THE SALT ROAD';
+  $('.plate-no').textContent = canal ? '02' : '01';
+  $('.plate-locus').textContent = inLock ? 'CHAMBER LIFT' : canal ? 'LOWER REACH' : 'WIND PUMP';
+  $('.plate-time').textContent = inLock ? feet+' FT' : canal ? '0 FT' : '04·10';
+  $('.folio').style.transform = 'rotate('+(-1.6+1.8*press)+'deg) scale('+(1+.02*press)+')';
+  $('.folio').dataset.ink = String(Math.min(4,phase));
+  $('#scene-caption').textContent = inLock
+    ? (zh ? '水面和船一同升起，砖墙固定。水位 '+feet+' 英尺。' : 'The boat floats up beside the fixed brick wall. Water level '+feet+' feet.')
+    : labels[phase][zh ? 1 : 0];
+  const nextText = p >= highWater-.001 ? ['Print again ↺','重新套印 ↺'] : p >= inkEnd-.001
+    ? (p < lockOpen-.001 ? ['Enter the lock →','进入船闸 →'] : ['Raise the water ↑','升高水位 ↑']) : ['Pull next ink ↓','印下一色 ↓'];
+  $('#step').textContent = nextText[zh ? 1 : 0];
+  impression(press);
+  chamber(p,level);
 }
 function schedule() { if (!animation) animation=requestAnimationFrame(updatePrint); }
 window.addEventListener('scroll',schedule,{passive:true});
@@ -78,16 +130,20 @@ window.addEventListener('resize',schedule);
 reduced.addEventListener('change',schedule);
 $('#step').addEventListener('click',()=>{
   const range = journey.offsetHeight - pin.offsetHeight;
-  if (range<=3 || reduced.matches) { staticPrint=staticPrint ? 0 : 1; schedule();return; }
-  const dest=[.2625,.49,.7175,.95].find(x=>x>proof+.005)??0;
+  const dest = stops.find(value=>value>proof+.005) ?? 0;
+  if (range<=3 || reduced.matches) { staticPrint=dest; schedule(); return; }
   scrollTo({top:scrollY+journey.getBoundingClientRect().top+dest*range,behavior:'smooth'});
 });
-Promise.all(filenames.map(async name=>{
+async function loadPlate(name) {
   const img = new Image();
   img.crossOrigin='anonymous';
-  img.src=new URL(name,import.meta.url).href;
-  await img.decode();return img;
-})).then(loaded=>{images.push(...loaded);schedule();}).catch(()=>{
+  img.src = new URL(name,import.meta.url).href;
+  await img.decode(); return img;
+}
+Promise.all(lockFiles.map(loadPlate)).then(loaded=>{lockPlates.push(...loaded);schedule();}).catch(()=>{
+  // The four-ink proof continues to work if the separate lock illustration is unavailable.
+});
+Promise.all(filenames.map(loadPlate)).then(loaded=>{images.push(...loaded);schedule();}).catch(()=>{
   // Keep the native image and a direct route to the films when an ink plate is unavailable.
   canvas.hidden=true;
   $('.rail').hidden=true;
@@ -95,6 +151,13 @@ Promise.all(filenames.map(async name=>{
 });
 
 const video=$('#film');
+function playFrom(seconds) {
+  const seek = () => { video.currentTime=seconds; };
+  if(video.readyState>=1) seek();
+  else video.addEventListener('loadedmetadata',seek,{once:true,signal:filmSelection.signal});
+  video.play().catch(()=>{});
+}
+let filmSelection = new AbortController();
 function drawFilmNotes() {
   if(!films)return;
   const f=films[selected];
@@ -106,17 +169,15 @@ function drawFilmNotes() {
   for(const cut of f.chapters){
     const button=document.createElement('button');
     button.type='button';button.textContent=number(cut.at)+' · '+cut[zh?'zh':'en'];
-    button.onclick=()=>{
-      const seek=()=>{video.currentTime=cut.at;};
-      if(video.readyState>=1)seek();else video.addEventListener('loadedmetadata',seek,{once:true});
-      video.play().catch(()=>{});
-    };chapters.append(button);
+    button.onclick=()=>playFrom(cut.at);
+    chapters.append(button);
   }
   const transcript=$('#transcript');transcript.replaceChildren();
   for(const line of f.narration){const p=document.createElement('p');p.textContent=line;transcript.append(p);}
 }
 function showFilm(i){
   if(!films || (i===selected && video.dataset.ready)) return;
+  filmSelection.abort(); filmSelection=new AbortController();
   selected=i;
   const f=films[i];video.pause();video.poster=$$('.programme button')[i].dataset.poster;video.src=f.film.url;
   video.querySelector('track').src=f.captions;video.load();video.dataset.ready='true';
@@ -125,6 +186,14 @@ function showFilm(i){
   drawFilmNotes();
 }
 $$('.programme button').forEach((btn,i)=>btn.onclick=()=>showFilm(i));
+visitTicket.addEventListener('click',()=>{
+  if(visitTicket.dataset.lock==='true' && films){showFilm(1);playFrom(17);}
+});
+$$('.scene-cut').forEach(link=>link.addEventListener('click',()=>{
+  if (!films) return;
+  showFilm(Number(link.dataset.filmIndex));
+  playFrom(Number(link.dataset.seconds));
+}));
 const media=$$('audio, video');
 media.forEach(el=>el.addEventListener('play',()=>media.forEach(other=>{if(other!==el)other.pause();})));
 function language(){
