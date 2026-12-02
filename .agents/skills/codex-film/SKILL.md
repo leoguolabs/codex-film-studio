@@ -50,6 +50,8 @@ For `papercut-red`, use the copied Vermilion Paper Cut guide and blank kit. Auth
 
 For `bauhaus-shapes`, use the matte plate, Jost type and synchronized sound kit. For an independent transfer, give a fresh author only the standalone skill and preserve its first encode.
 
+For `copperplate`, adapt the blank intaglio stage to a new specimen. Track the burin to the printed line, move the loupe over the same structure and keep ink visible through the final wash. The style README links to the bilingual print cabinet.
+
 ## Start from the user's brief
 
 A natural-language request is sufficient to start. The Agent

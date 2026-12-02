@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**52 styles** · 48 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**53 styles** · 49 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -590,6 +590,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening">Between Hands · Two short films</a> · <a href="../styles/stick-explainer/STYLE.md">Style guide</a> · <a href="../styles/stick-explainer/prompt.txt">Prompt</a> · <a href="../styles/stick-explainer/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/copperplate.jpg" alt="Copperplate Studies — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>53 / <code>copperplate</code></sub>
+<h3>Copperplate Studies</h3>
+<sub>铜版博物图谱</sub>
+<p>Read the ribs of a scallop shell and the veins of a maple key in two hand-coloured copperplate films.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en">Open the print cabinet</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">The shell and the maple key</a> · <a href="../styles/copperplate/STYLE.md">Style guide</a> · <a href="../styles/copperplate/prompt.txt">Prompt</a> · <a href="../styles/copperplate/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -648,6 +659,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [金箔彩绘 / Gilded Miniature](gilded-miniature/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en) · [A Star for the Bell · The Heron’s Pin](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [剪纸谍影片头 / Cut-Paper Spy Titles](spy-titles/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) · [Catch the Downbeat · a cut-paper double bill](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [火柴人讲解 / Stick-figure Explainer](stick-explainer/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en) · [Between Hands · Two short films](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [铜版博物图谱 / Copperplate Studies](copperplate/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en) · [The shell and the maple key](https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -703,6 +715,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **gilded-miniature** — 可编辑颜料和金箔图层、运镜、英文旁白与配乐。 Editable pigment and metal plates with camera, English voice and sound.
 - **spy-titles** — 可编辑纸片、字形、剪影和同步配乐工具。 Editable paper, lettering, silhouette and synchronized scoring kit.
 - **stick-explainer** — 60 帧火柴人骨架、牵手动画、英文配音和配乐均可编辑。 Editable 60 fps figure rig, joined hands, English voice and picture-timed score.
+- **copperplate** — 可编辑铜版舞台，支持重新绘制题材并制作英文声轨。 Generic intaglio stage with author-drawn specimens and English sound.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

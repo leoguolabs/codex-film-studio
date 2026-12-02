@@ -716,5 +716,17 @@
       "method": "先定双脚，再让相邻的两条手臂共用一个握点。让红色沿手臂传递，然后把镜头推向那次接触。",
       "check": "在推镜过程中盯住同一对手，核对落脚的节拍，检查镜头切换前后红色是否指向同一件事。"
     }
+  },
+  "copperplate": {
+    "en": {
+      "use": "Choose copperplate for a natural-history subject with a contour, texture and detail worth magnifying.",
+      "method": "Cut the contour into copper. Lift a paper proof, build the ribs with curved hatching, enlarge a detail and lay a thin wash over the ink.",
+      "check": "Watch the tip and shaving meet, match the groove across the paper lift and leave the printed labels legible after the wash."
+    },
+    "zh": {
+      "use": "适合有鲜明轮廓、表面纹理和可供放大观察细节的自然史题材。",
+      "method": "先在铜面刻出轮廓，揭纸印样，再用排线塑造明暗。把局部送入放大圆图，最后薄薄敷上一层颜色。",
+      "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。"
+    }
   }
 }

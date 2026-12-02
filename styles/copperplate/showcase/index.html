@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#192b26">
+<title>Copperplate Studies · The Print Cabinet</title>
+<meta name="description" content="Turn the plate, draw a proof and watch two English natural-history films, engraved from a great scallop and a pair of maple keys.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="showcase.css">
+<link rel="preload" href="art/shell-figure.webp" as="image">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+</head>
+<body>
+<header class="mast"><a class="home" href="../../../?lang=en#library"><span aria-hidden="true">↙</span> <span data-zh="全部风格">All styles</span></a><a class="imprint" href="#cabinet">Codex Film Studio</a><nav><a href="#screening" data-zh="放映室">Screening</a><a href="#sound" data-zh="声音">Sound</a><button id="lang" type="button" lang="zh">中文</button></nav></header>
+<main>
+<section class="journey" id="cabinet" aria-labelledby="title">
+<div class="pinned">
+<div class="cover">
+<div class="intro">
+<p class="rubric"><i></i><span data-zh="自然史版画室">Natural history · Intaglio</span></p>
+<h1 id="title"><span data-zh="铜版">Copperplate</span><em data-zh="博物图谱">Studies</em></h1>
+<div class="chapter"><h2 id="phase-title" data-zh="一枚贝壳，两种读法。">One shell, read two ways.</h2><p id="phase-note" data-zh="顺着一道肋读向壳缘，再横过它，寻找贝壳从前的边界。">Follow a rib out to the rim, then read across it to find the shell’s earlier edges.</p></div>
+<a href="#screening" class="watch"><b aria-hidden="true">▶</b><span data-zh="观看两部短片">Watch the two films</span><i aria-hidden="true">↘</i></a>
+</div>
+<figure class="mount">
+<div class="folio"><div class="pressmark"></div>
+<div class="frontispiece">
+<div class="foliohead"><span>MOLLUSCA</span><span>Pl. IV</span></div>
+<div class="specimen"><img src="art/shell-figure.webp" alt="Engraved great scallop with radiating ribs and a pale rose wash" data-zh-alt="铜版刻绘的大扇贝，放射状壳肋上铺着薄薄的玫瑰色。" width="1100" height="854" fetchpriority="high"></div>
+<button class="lens-toggle" type="button" aria-pressed="false" title="Magnify the ribs / 放大壳肋" aria-label="Magnify the ribs / 放大壳肋">⌕</button><div class="glass" aria-hidden="true"></div>
+<div class="colophon"><span class="latin">Pecten maximus</span><span class="smallcaps" data-zh="大扇贝 · 左壳外侧">Great scallop · Exterior of the left valve</span></div>
+</div>
+<div class="movingproof" aria-hidden="true"><div class="window"><canvas width="560" height="315"></canvas></div><i id="print-caption">Ex officina</i></div>
+</div>
+<figcaption><span data-zh="自然史图版 · 贝类">A shell cabinet</span><span class="platecount" data-zh="图版 IV">Plate IV</span></figcaption>
+</figure></div>
+<div class="guide"><span class="scrollcue"><i aria-hidden="true">↓</i><span data-zh="滚动揭印">Scroll to pull the proof</span></span><div class="stops" role="group" aria-label="Plate sequence / 图版工序">
+<button data-step="0" aria-label="Frontispiece / 扉页" aria-pressed="true"><i></i></button>
+<button data-step="1" aria-label="Burin / 刻铜" aria-pressed="false"><i></i></button>
+<button data-step="2" aria-label="Lift / 揭纸" aria-pressed="false"><i></i></button>
+<button data-step="3" aria-label="Ink / 排线" aria-pressed="false"><i></i></button>
+<button data-step="4" aria-label="Loupe / 放大" aria-pressed="false"><i></i></button>
+<button data-step="5" aria-label="Wash / 敷色" aria-pressed="false"><i></i></button>
+</div><span id="counter">I / VI</span></div>
+</div></section>
+<section id="screening" class="screening" aria-labelledby="screen-title">
+<div class="leafhead"><div><p class="rubric"><i></i><span data-zh="放映室">The screening room</span></p><h2 id="screen-title" data-zh="两张印样">Two impressions</h2></div><p data-zh="一张来自潮下的贝壳，一张来自乘风而落的槭果。两部短片均为英文原声。">One from the tidal bed, one from the wind. Two short films, narrated in English.</p></div>
+<div class="program" role="group" aria-label="Choose a film / 选择影片">
+<button type="button" data-film="shell" aria-pressed="true"><em>Pl. IV</em><span data-zh="大扇贝">The great scallop</span></button>
+<button type="button" data-film="maple" aria-pressed="false"><em>Pl. IX</em><span data-zh="槭树的双翅果">The maple keys</span></button></div>
+<div class="screen"><video id="film" controls playsinline preload="none" poster="art/shell-poster.webp" aria-label="The Shell That Writes Two Ways"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="art/shell.vtt"></video></div>
+<div class="filmfoot"><div><p class="rubric" id="timing">Pl. IV · 00:46 · EN</p><h3 id="film-name" data-zh="一枚贝壳，两种读法">The Shell That Writes Two Ways</h3><p id="film-note" data-zh="在扇贝的放大图里，一圈圈生长线记录着旧日的壳缘。">In the magnified shell, fine growth lines preserve a series of former edges.</p></div><a id="master" class="textlink" href="https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-1080p.mp4"><span data-zh="1080p 原片">1080p master</span> ↗</a></div>
+</section>
+<section id="sound" class="listening" aria-labelledby="sound-title">
+<div class="soundart"><img src="art/maple-figure.webp" alt="" loading="lazy"><span>Acer pseudoplatanus</span></div>
+<div class="audiodesk"><p class="rubric"><i></i><span data-zh="单独聆听">Listen in isolation</span></p><h2 id="sound-title" data-zh="刻刀与琴弦">Burin &amp; strings</h2><p data-zh="先听槭果落下时的拨弦，再听刻刀擦过铜面、纸张揭起的声音。">Listen to the plucked strings beneath the falling maple key, then to the scrape of the steel and the lift of the paper.</p>
+<div class="soundpick"><label><span data-zh="图版">Plate</span><select id="audio-film"><option value="maple" data-zh="槭树的双翅果">The maple keys</option><option value="shell" data-zh="大扇贝">The great scallop</option></select></label><label><span data-zh="声轨">Track</span><select id="audio-stem"><option value="music" data-zh="室内乐">Chamber score</option><option value="foley" data-zh="工坊拟音">Workshop sounds</option></select></label></div><audio controls preload="none" id="audio" aria-label="Selected studio recording"></audio>
+</div></section>
+<section id="make" class="make"><p class="rubric"><i></i><span data-zh="版画工作台">At the print bench</span></p><h2 data-zh="下一张，刻什么？">What would you engrave?</h2><p data-zh="选一个值得放大观察的对象。一枚蕨叶或一片蝉翼，都可以从第一道刻痕讲起。">Choose a subject worth magnifying. A fern frond or a cicada wing can begin with a single cut.</p><details><summary><span data-zh="用铜版图谱风格制作短片">Make a Copperplate Studies film</span><span aria-hidden="true">＋</span></summary><film-agent-start style-id="copperplate" compact></film-agent-start></details></section>
+</main><footer><a class="home" href="../../../?lang=en#library" data-zh="↙ 全部风格">↙ All styles</a><span>Codex Film Studio</span><a href="#cabinet" data-zh="回到扉页 ↑">Frontispiece ↑</a></footer>
+</body></html>

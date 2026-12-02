@@ -159,6 +159,17 @@ class ReproductionTests(unittest.TestCase):
                         self.assertEqual(json.loads((p/'film.json').read_text())['lines'], [])
                         self.assertEqual(json.loads((p/'sound-edit.example.json').read_text())['contacts'], [])
                         continue
+                    if entry['id'] == 'copperplate':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/burin.js',
+                                      'engine/wash.js', 'subject.js', 'scripts/chamber.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        plate = json.loads((p / 'content/plate.json').read_text())
+                        self.assertEqual((plate['title'], plate['details'], plate['colors']), ('', [], []))
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        samples = p / 'audio/instruments'
+                        for instrument in json.loads((samples / 'sources.json').read_text()):
+                            self.assertTrue((samples / instrument['file']).is_file())
+                        continue
                     if entry['id'] == 'woodcut':
                         for asset in (entry['renderer_entry'], entry['render_script'], 'engine/press.js',
                                       'scripts/compare_frames.py', 'fonts/Fell.ttf', 'fonts/OFL-IMFell.txt'):

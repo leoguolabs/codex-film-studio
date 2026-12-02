@@ -1,0 +1,3 @@
+The material and stage code derive from Lemo-Opuscar by Lemomo (LemoLab), revision 439b98af08b04400f8fd8a8dd19cd773c0c96532. The five engine modules and generic portions of the demo stage are MIT licensed. This kit replaces the specimen interface, narration clock, credits and pigment mapping and adds a mixer and local production tools. The code license is in engine/LICENSE-MIT.txt inside the kit. Bodoni Moda and Pinyon Script use the SIL Open Font License, included with each font. [Upstream repository](https://github.com/lemomo-ai/lemo-opuscar)
+
+The chamber kit includes CC0 samples from the Versilian Studios Chamber Orchestra Community Edition. See audio/instruments/sources.json and LICENSE.txt for the recordings and license.
