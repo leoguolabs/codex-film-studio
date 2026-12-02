@@ -7,3 +7,5 @@ Move in millimetres. A single machine clock drives travel, acceleration, lift, g
 Use the warm shaded task lamp, a cool sliver of window, a neutral steel carriage, visible directional shadows, paper grain, fine multiply ink and physical lens focus. Populate both sides of the sheet with a keyed diagram, units, scale, panel rules and a clear large result. Separate tiny production annotations from evidence that an audience must read. Let the result dictate its own scale. A portrait, insignia or branded instrument called for by a brief must be drawn as identifiable strokes from appropriate supplied assets.
 
 Build a new sparse instrumental and drive machine sound from the actual edit. Leave air around the English spoken takes. Recheck the rack contact, pen shadow, density of the raised drawing, the line under the working tip, cropped labels, and the final figure in the encoded film. Compare all frames in both directions by shot function for an adaptation. Preserve an independent Skill-only first encode before showing its maker comparative material.
+
+For the rack, carriage and moving nib, follow the [recorded plotting-bench Foley guide](starter/SOUND.md).

@@ -1,10 +1,10 @@
 {
-  "release": "mechanism-atlas-screening-v1",
+  "release": "mechanism-atlas-sound-v2",
   "archive": {
-    "name": "atlas-programme.tar.gz",
-    "bytes": 1534,
-    "sha256": "f1136b6607219db0bc5d4bf7d1255c3a65bab359dfbd7d144ee8a83e84ffe993",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/atlas-programme.tar.gz"
+    "name": "atlas-programme-v2.1.tar.gz",
+    "bytes": 1596,
+    "sha256": "20dfa22a253e60552848937011a4fbb3aef24232a575e3ba3cfb1f386c6f39dd",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/atlas-programme-v2.1.tar.gz"
   },
   "files": [
     "media/films.json",
@@ -14,39 +14,39 @@
   "streams": [
     {
       "name": "picture.mp4",
-      "bytes": 41014747,
-      "sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4"
+      "bytes": 41215898,
+      "sha256": "0894ea02d7168a85cf1baea1281e95abebaf247bb6ea49d3adc67c6c3ee4690a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/picture.mp4"
     },
     {
       "name": "picture-score.m4a",
-      "bytes": 919404,
-      "sha256": "7437c020b223b9af15d673d564af23f55efd65bf27bf73577ecc9991426b6421",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture-score.m4a"
+      "bytes": 1172646,
+      "sha256": "d1c0be3779a031b3578a4614d5409be9c0aaac3c37d76dd2b9a4d24148f13c09",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/picture-score.m4a"
     },
     {
       "name": "picture-foley.m4a",
-      "bytes": 282279,
-      "sha256": "3a30760ac72be1df8649586d3f57b2cc39d5d9ac407b9074c454a753cf8d5e52",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture-foley.m4a"
+      "bytes": 388808,
+      "sha256": "6307ea015f0fb0eec6867220608b75ccb91a1a596c373f172138a2183e1f0938",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/picture-foley.m4a"
     },
     {
       "name": "note.mp4",
-      "bytes": 30249794,
-      "sha256": "e26d19741134b83670dc1d7bf5635f152243a8958ed024c9c6e868760220838f",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note.mp4"
+      "bytes": 30438990,
+      "sha256": "c1c7bd19ed534e909c1854ff56c6fad443b1eff1bbfd18b522691d2987507b31",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/note.mp4"
     },
     {
       "name": "note-score.m4a",
-      "bytes": 461418,
-      "sha256": "e9257d10537b036e6978cdd214cd90e5f7c7596c58e87d3121b44b104f3c076a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note-score.m4a"
+      "bytes": 922787,
+      "sha256": "9cd3d2ef95700e9c26ca87076d0c76c09b58510f34f7e660bf37ad2330b66a32",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/note-score.m4a"
     },
     {
       "name": "note-foley.m4a",
-      "bytes": 435662,
-      "sha256": "4258608d0d8289edd2f788aa164e1c1d8ff7c14a84b076c37a741190f0ccab9a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note-foley.m4a"
+      "bytes": 664042,
+      "sha256": "af2b753ee641ab2b7c24b1c7cf1ae3ff1f511b00cb0bab9196ba1a4850aad5f3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/note-foley.m4a"
     }
   ]
 }

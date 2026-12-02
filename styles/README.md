@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**61 styles** · 57 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -508,8 +508,8 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>45 / <code>urban-sketch</code></sub>
 <h3>Urban Sketch · Pen and Wash</h3>
 <sub>城市速写 · 钢笔淡彩</sub>
-<p>A deckhand casts a line past the quay clock. A baker sends breakfast upstairs. Follow their gestures across two pages of ink and watercolour.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Follow the mooring line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Scroll past the quay clock with a flying mooring line, turn the leaf and lift a breakfast basket to a blue-shuttered window. Brush watercolour over the bakery’s pen drawing.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Scroll from the quay to the blue door</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">The Morning Line &amp; The Bread Lift</a> · <a href="../styles/urban-sketch/STYLE.md">Style guide</a> · <a href="../styles/urban-sketch/prompt.txt">Prompt</a> · <a href="../styles/urban-sketch/starter">Project files</a></sub>
 </td>
 </tr>
@@ -574,8 +574,8 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>51 / <code>spy-titles</code></sub>
 <h3>Cut-Paper Spy Titles</h3>
 <sub>剪纸谍影片头</sub>
-<p>A stage manager chases a missing downbeat. A chipped tuning fork crosses a dark opera pit. Travel through their cut-paper credits and watch both English films.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Chase the missing downbeat</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>A missing beat sends a stage manager through the credits. Follow a chipped tuning fork across an opera pit and into the title, then play the matching scene in either film.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Enter the scrolling paper theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">Catch the Downbeat · a cut-paper double bill</a> · <a href="../styles/spy-titles/STYLE.md">Style guide</a> · <a href="../styles/spy-titles/prompt.txt">Prompt</a> · <a href="../styles/spy-titles/starter">Project files</a></sub>
 </td>
 </tr>
@@ -651,7 +651,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>Lamplit Plotter</h3>
 <sub>灯下绘图仪</sub>
-<p>In Follow the Red Line, a mechanical pen traces still water in The Quiet Between Two Ripples and draws a gear flower in The Seventh Lap.</p>
+<p>Follow the red pen through The Quiet Between Two Ripples and The Seventh Lap, then listen to each film’s score and the nib on paper.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the red line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">Follow the Red Line · two plotter films</a> · <a href="../styles/pen-plotter/STYLE.md">Style guide</a> · <a href="../styles/pen-plotter/prompt.txt">Prompt</a> · <a href="../styles/pen-plotter/starter">Project files</a></sub>
 </td>
@@ -687,6 +687,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <p>Scroll to fit a street library together, then watch two English films about the final piece that arrives by hand.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Unfold the illustrated manual</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">The Last Piece • A double bill</a> · <a href="../styles/foldout-manual/STYLE.md">Style guide</a> · <a href="../styles/foldout-manual/prompt.txt">Prompt</a> · <a href="../styles/foldout-manual/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel"><img src="../docs/readme/frames/manga-panels.jpg" alt="Moving Manga Panels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>Moving Manga Panels</h3>
+<sub>黑白漫画分格</sub>
+<p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">Moving Manga Panels · Sound Edition</a> · <a href="../styles/manga-panels/STYLE.md">Style guide</a> · <a href="../styles/manga-panels/prompt.txt">Prompt</a> · <a href="../styles/manga-panels/starter">Project files</a></sub>
 </td>
 </tr>
 </table>
@@ -756,6 +767,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [剖面工厂剧场 / Factory Cutaway Theatre](assembly-line-diagram/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en) · [The Clockwork Orchestra & The Point Works](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [橡皮管动画小剧场 / Rubber Hose Matinee](rubber-hose/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) · [Mind the Dot! & Soda Serenade](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [折页装配说明书 / Foldout Manual](foldout-manual/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en) · [The Last Piece • A double bill](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [黑白漫画分格 / Moving Manga Panels](manga-panels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en) · [Moving Manga Panels · Sound Edition](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -820,6 +832,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **assembly-line-diagram** — 可编辑的矢量工厂、运镜、工票字幕、配音和配乐。 Editable vector factory, camera, work tickets, measured speech and chamber score.
 - **rubber-hose** — 曲线角色、旧片门、乐队编曲与英文电台配音。 Skia drawing rig, projection effects, swing-band scoring and English radio voice.
 - **foldout-manual** — 可编辑等轴关节、纸面镜头、英文配音和接触音效。 Editable isometric rig, free page camera, English voice and scored contacts.
+- **manga-panels** — 含空白漫画舞台、网点印版、英文拟声字与串行编码器。 Blank Skia stage, screened plates, English lettering and serialized encoder.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

@@ -11,3 +11,5 @@ Give each action a sound with a distinct attack. Compose a spare score for small
 Check occlusion through the entire gesture. Render a front operator as a depth group, keep the leader anchored to the fastener as the person leans, and test the carried object's silhouette against the head. At contact, allow the hands to let go. A still of the stationary end pose and a strip through the approach catch different faults. For a wait or weather change, let a repeated material signal pass across an actual location before moving on. Check the page once at full-sheet scale to see whether the quiet cell still reads.
 
 Give the number, guide, part and verdict enough information to carry a step. Keep instructional prose in the spoken cue and margin caption. Writing that belongs to a real prop can stay on the prop. Avoid adding an elliptical shadow under each operator. At page-wide scale, the final colour should still lead the eye to the completed action.
+
+For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](starter/SOUND.md).

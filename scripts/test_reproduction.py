@@ -448,6 +448,11 @@ class ReproductionTests(unittest.TestCase):
                         self.assertTrue((p / 'SOUND.md').is_file())
                         timeline = json.loads((p / 'timeline.json').read_text())
                         self.assertEqual((timeline['duration'], timeline['voice']), (0, []))
+                    elif entry['id'] == 'manga-panels':
+                        for file in (entry['renderer_entry'], entry['render_script'], 'lib/ink.mjs', 'FOLEY.md'):
+                            self.assertTrue((p / file).is_file(), file)
+                        self.assertEqual(json.loads((p / 'content/voice.json').read_text()), [])
+                        self.assertIn('export const frames=1;', (p / 'scene.mjs').read_text())
                     elif entry.get('uses_shared_runtime', True):
                         self.assertTrue((p/'tools/runtime/build.py').is_file())
                         self.assertTrue((p/'lib/scene.mjs').is_file())

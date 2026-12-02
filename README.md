@@ -16,7 +16,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Gilded Miniature · turn the gold leaf ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">The Bell Under the Tide · enter the painted coast ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · follow the mooring line ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · from the quay to the blue door ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Score Track · wind the clock ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">The Missing Minute at Black Fell · climb to the observatory ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
@@ -35,6 +35,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Factory Cutaway Theatre · wind the music box ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">The Last Piece · Unfold the manual ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#sound">Listen to the Foldout Manual scores and Foley ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en">A Pop &amp; a Pirouette · tablet sketch films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=en">City Symphony · scroll through three films ↗</a> ·
@@ -69,7 +70,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**61 styles** · 57 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**62 styles** · 58 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -524,8 +525,8 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>45 / <code>urban-sketch</code></sub>
 <h3>Urban Sketch · Pen and Wash</h3>
 <sub>城市速写 · 钢笔淡彩</sub>
-<p>A deckhand casts a line past the quay clock. A baker sends breakfast upstairs. Follow their gestures across two pages of ink and watercolour.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Follow the mooring line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Scroll past the quay clock with a flying mooring line, turn the leaf and lift a breakfast basket to a blue-shuttered window. Brush watercolour over the bakery’s pen drawing.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Scroll from the quay to the blue door</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>
@@ -584,8 +585,8 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>51 / <code>spy-titles</code></sub>
 <h3>Cut-Paper Spy Titles</h3>
 <sub>剪纸谍影片头</sub>
-<p>A stage manager chases a missing downbeat. A chipped tuning fork crosses a dark opera pit. Travel through their cut-paper credits and watch both English films.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Chase the missing downbeat</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>A missing beat sends a stage manager through the credits. Follow a chipped tuning fork across an opera pit and into the title, then play the matching scene in either film.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Enter the scrolling paper theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>
@@ -654,7 +655,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>Lamplit Plotter</h3>
 <sub>灯下绘图仪</sub>
-<p>In Follow the Red Line, a mechanical pen traces still water in The Quiet Between Two Ripples and draws a gear flower in The Seventh Lap.</p>
+<p>Follow the red pen through The Quiet Between Two Ripples and The Seventh Lap, then listen to each film’s score and the nib on paper.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the red line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
@@ -686,6 +687,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>折页装配说明书</sub>
 <p>Scroll to fit a street library together, then watch two English films about the final piece that arrives by hand.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Unfold the illustrated manual</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel"><img src="docs/readme/frames/manga-panels.jpg" alt="Moving Manga Panels — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>62 / <code>manga-panels</code></sub>
+<h3>Moving Manga Panels</h3>
+<sub>黑白漫画分格</sub>
+<p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
