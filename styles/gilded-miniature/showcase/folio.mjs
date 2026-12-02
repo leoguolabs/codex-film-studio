@@ -14,7 +14,10 @@ if (english) {
   for (const el of all('[data-alt-en]')) el.alt = el.dataset.altEn;
   for (const el of all('[data-label-en]')) el.setAttribute('aria-label', el.dataset.labelEn);
 }
-for (const el of all('.brand, .all')) el.href = '../../../index.html?lang=' + lang + '#library';
+const catalog = location.hostname === 'leoguolabs.github.io'
+  ? words('../../../zh/#library', '../../../#library')
+  : '../../../index.html?lang=' + lang + '#library';
+for (const el of all('.brand, .all')) el.href = catalog;
 const language = $('#language');
 function alternateLink() {
   const target = new URL(location.href);
