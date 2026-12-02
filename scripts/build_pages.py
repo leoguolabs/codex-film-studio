@@ -119,12 +119,12 @@ def optimize_large_jpegs(output, progressive_target=0):
     return saved
 
 
-def optimize_rgb_jpegs(output, target):
-    """Try the compact progressive scan on remaining RGB JPEGs without changing their coefficients."""
+def optimize_rgb_jpegs(output, target, scan_file):
+    """Use a lossless progressive scan on RGB JPEGs until the remaining byte target is met."""
     from PIL import Image
 
     jpegtran = shutil.which("jpegtran")
-    scans = Path(__file__).with_name("review-thumbnail-scans.txt")
+    scans = Path(__file__).with_name(scan_file)
     candidates = output.rglob("*.jpg")
     saved = 0
     for path in sorted(candidates, key=lambda p: p.stat().st_size, reverse=True):
@@ -340,8 +340,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             extra = optimize_large_pngs(output, total_bytes - 999_800_000)
             total_bytes -= extra
             saved += extra
-        if total_bytes > 1_000_000_000:
-            extra = optimize_rgb_jpegs(output, total_bytes - 999_800_000)
+        for scan_file in ("review-thumbnail-scans.txt", "review-frequency-scans.txt"):
+            if total_bytes <= 1_000_000_000:
+                break
+            extra = optimize_rgb_jpegs(output, total_bytes - 999_800_000, scan_file)
             total_bytes -= extra
             saved += extra
         print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
