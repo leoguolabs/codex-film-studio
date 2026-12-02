@@ -14,3 +14,10 @@ blade, then use the same rail's displacement for the visible tongue. A world
 point translated to the camera once can be drawn with `ink.Pen`. Draw the
 subject's own blade contour, rider, cloth and receiving point. Check the entire
 runner against the approach, the first contact frame and the final support.
+
+Use `receiving_surface` with the *preceding displayed pose's* world-space blade
+contour and the usable front length of the new blade. This trims a receiving
+rail before it crosses the runner a frame early. Check the first dark connection
+in the encoded picture and the attack in the final mix. If orchestration moves
+the audible attack, choose the closest displayed pose again and rebuild the
+course from those times.
