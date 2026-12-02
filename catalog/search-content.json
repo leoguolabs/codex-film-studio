@@ -728,5 +728,17 @@
       "method": "先在铜面刻出轮廓，揭纸印样，再用排线塑造明暗。把局部送入放大圆图，最后薄薄敷上一层颜色。",
       "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。"
     }
+  },
+  "isometric-route": {
+    "en": {
+      "use": "Choose this style when a small object travels through a place or mechanism that can fit on one miniature map.",
+      "method": "Keep both map axes at 30 degrees. Follow a marked object, open the roof at a working station and pull back to reveal the route.",
+      "check": "Keep the stamp or stripe visible through each handoff. Match each count to the modeled objects."
+    },
+    "zh": {
+      "use": "适合讲一个小物件如何穿过一片地方或一套机关，整条路线可以画进同一幅微缩地图。",
+      "method": "两条等距轴线各保持三十度。跟随物件记号，在工作站掀开屋顶，最后拉远看清路线。",
+      "check": "交接前后要能认出相同的邮票或红纹，标注数量要与模型实物相符。"
+    }
   }
 }
