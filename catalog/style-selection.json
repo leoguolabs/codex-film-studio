@@ -37,7 +37,7 @@
     "heading_zh": "讲一个寓言，选立体书、剪纸还是皮影？",
     "advice": "Use a pop-up book when turning a page takes a character to the next place. A paper lightbox lets light pass between several layers of scenery. Choose vermilion paper cut for a reveal made by unfolding one sheet. Choose shadow puppetry when a hand, a rod and a jointed silhouette perform the decisive action. In an illuminated folktale, one small gesture can change the fate of a whole painted landscape.",
     "advice_zh": "旅途每到一站就换景，适合做成立体书。需要让灯光穿过层层布景，可以选纸雕灯影。谜底藏在对折的纸里，可以用窗花剪纸的展开动作揭晓。故事成败系在角色的一抬手、一转身上，就让皮影的操杆和关节来演。若一个小动作改变了整幅风景中其他人的命运，可以把它画成彩饰手抄本动画。",
-    "styles": ["popup-storybook", "paper-lantern", "papercut-red", "shadow-puppet", "illuminated-folktale", "gilded-miniature"]
+    "styles": ["popup-storybook", "paper-lantern", "papercut-red", "shadow-puppet", "illuminated-folktale", "gilded-miniature", "spy-titles"]
   },
   {
     "id": "print-paint",

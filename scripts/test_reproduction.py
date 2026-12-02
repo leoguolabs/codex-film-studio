@@ -279,6 +279,13 @@ class ReproductionTests(unittest.TestCase):
                     package=json.loads((p/'package.json').read_text())
                     lock=json.loads((p/'package-lock.json').read_text())
                     self.assertEqual(package['dependencies'],lock['packages']['']['dependencies'])
+                    if entry['id'] == 'spy-titles':
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        for asset in ('paper.js', 'puppet.js', 'scripts/voice.py', 'scripts/sound.py', 'fonts/LeagueGothic.ttf', 'fonts/LeagueSpartan.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run(['node', '-e', "if(typeof require('./scene').draw !== 'function') process.exit(1)"], cwd=p, check=True)
+                        continue
                     if entry['id'] == 'telestrator':
                         for part in (entry['renderer_entry'], entry['render_script'],
                                      'engine/package.mjs', 'fonts/BarlowCondensed-ExtraBoldItalic.ttf'):

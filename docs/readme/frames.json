@@ -881,6 +881,23 @@
       "treatment": "Full frame from the final render sequence, resized to 768 × 432."
     },
     {
+      "style": "spy-titles",
+      "source_video": "The Lost Downbeat / English master",
+      "source_sha256": "df6809f8bc8bf52be048178c0c651cd87b81faa874477a8b22c99f0f28bc8d8f",
+      "title": "The Lost Downbeat",
+      "title_zh": "丢失的第一拍",
+      "seconds": 14.166666666666666,
+      "frame": 340,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/spy-titles.jpg",
+      "image_sha256": "ae8eb7dc1ec9595f37e4450e2a010efecd239c45d80f13f25095d1e779c0e576",
+      "treatment": "Complete frame of the stage manager inside the credit, resized to 768 × 432."
+    },
+    {
       "style": "copperplate",
       "source_video": "The Shell That Writes Two Ways / English 1080p master",
       "source_sha256": "ad0deebe9c8bfe7ee2f1d12dfd78055d1bed08accbe863694b52d26c4018afa2",
