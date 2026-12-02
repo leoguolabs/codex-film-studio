@@ -1,0 +1,11 @@
+{
+  "name": "factory-cutaway-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**59 styles** · 55 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**60 styles** · 56 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -657,9 +657,20 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/assembly-line-diagram.jpg" alt="Factory Cutaway Theatre — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>59 / <code>assembly-line-diagram</code></sub>
+<h3>Factory Cutaway Theatre</h3>
+<sub>剖面工厂剧场</sub>
+<p>Turn a brass key in The Clockwork Orchestra, then follow one pencil through the cutters of The Point Works.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Wind the key and watch the double feature</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening">The Clockwork Orchestra &amp; The Point Works</a> · <a href="../styles/assembly-line-diagram/STYLE.md">Style guide</a> · <a href="../styles/assembly-line-diagram/prompt.txt">Prompt</a> · <a href="../styles/assembly-line-diagram/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/rubber-hose.jpg" alt="Rubber Hose Matinee — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>59 / <code>rubber-hose</code></sub>
+<sub>60 / <code>rubber-hose</code></sub>
 <h3>Rubber Hose Matinee</h3>
 <sub>橡皮管动画小剧场</sub>
 <p>Hand-crank two swing-time cartoons. Chase a runaway dot in Mind the Dot! and lead the soda-fountain band in Soda Serenade.</p>
@@ -731,6 +742,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [等距信息图 / Isometric Infographic](iso-infographic/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en) · [Water at Work](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [蓝晒制图室 / Cyanotype Drawing Office](blueprint/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en) · [Paper Tides & Inkless Wings](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [灯下绘图仪 / Lamplit Plotter](pen-plotter/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en) · [Follow the Red Line · two plotter films](https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [剖面工厂剧场 / Factory Cutaway Theatre](assembly-line-diagram/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en) · [The Clockwork Orchestra & The Point Works](https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [橡皮管动画小剧场 / Rubber Hose Matinee](rubber-hose/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) · [Mind the Dot! & Soda Serenade](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
@@ -793,6 +805,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **iso-infographic** — 配备可编辑的几何绘制、摄影、标注和英文音频工具。 Editable blank geometry, camera, label and English audio kit.
 - **blueprint** — 可编辑蓝晒纸、制图线条、机构、配音与音轨。 Editable sheet optics, drafting, original mechanisms, measured voice and sound.
 - **pen-plotter** — 可编辑的 A2 绘图台、四笔架、镜头、单线字体和机械声。 Editable A2 plotter, four-pen rack, focus optics, stroke alphabet and machine-driven sound.
+- **assembly-line-diagram** — 可编辑的矢量工厂、运镜、工票字幕、配音和配乐。 Editable vector factory, camera, work tickets, measured speech and chamber score.
 - **rubber-hose** — 曲线角色、旧片门、乐队编曲与英文电台配音。 Skia drawing rig, projection effects, swing-band scoring and English radio voice.
 
 Publication, executable rendering, source access and rebuild scope are independent.

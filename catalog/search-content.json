@@ -789,6 +789,18 @@
       "check": "观察笔尖落在何处，又停在何处。镜头拉远时，比例尺和最后的读数都要能辨认。"
     }
   },
+  "assembly-line-diagram": {
+    "en": {
+      "use": "Look inside a familiar object. The Clockwork Orchestra follows a music-box key. The Point Works follows a blunt pencil.",
+      "method": "Put the real mechanism on cutaway floors. A tiny operator works beside each physical contact.",
+      "check": "Watch the gear teeth meet, the pin release the steel comb and the cutter touch the wood before the shavings drop."
+    },
+    "zh": {
+      "use": "适合剖开熟悉的小物件。《发条乐团》跟着八音盒钥匙走，《铅笔工厂》跟着一支钝铅笔走。",
+      "method": "把真实机构放进分层厂房，给每个接触点安排一个能做事的小工人。",
+      "check": "看齿轮如何咬合，销钉如何放开钢齿，滚刀接触木头后木屑才落下。"
+    }
+  },
   "rubber-hose": {
     "en": {
       "use": "Stage a physical comedy with elastic object actors and an English radio announcer.",

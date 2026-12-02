@@ -66,7 +66,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**59 种风格** · 55 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**60 种风格** · 56 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -656,9 +656,19 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/assembly-line-diagram.jpg" alt="剖面工厂剧场 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>59 / <code>assembly-line-diagram</code></sub>
+<h3>剖面工厂剧场</h3>
+<sub>Factory Cutaway Theatre</sub>
+<p>在《发条乐团》里拧动八音盒钥匙，再跟着《铅笔工厂》的一支铅笔，经过滚刀，画出第一道线。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh">拧动发条，观看工厂双片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/rubber-hose.jpg" alt="橡皮管动画小剧场 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>59 / <code>rubber-hose</code></sub>
+<sub>60 / <code>rubber-hose</code></sub>
 <h3>橡皮管动画小剧场</h3>
 <sub>Rubber Hose Matinee</sub>
 <p>滚动放映两部摇摆乐黑白卡通。在《当心那颗点！》里追圆点，到《汽水小夜曲》的柜台前听合奏。</p>
