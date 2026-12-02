@@ -16,7 +16,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Gilded Miniature · turn the gold leaf ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">The Bell Under the Tide · enter the painted coast ↗</a> ·
-  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · follow the mooring line ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · from the quay to the blue door ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Score Track · wind the clock ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en">The Missing Minute at Black Fell · climb to the observatory ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en">The Engraver’s Cabinet · turn the shell ↗</a> ·
@@ -524,8 +524,8 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>45 / <code>urban-sketch</code></sub>
 <h3>Urban Sketch · Pen and Wash</h3>
 <sub>城市速写 · 钢笔淡彩</sub>
-<p>A deckhand casts a line past the quay clock. A baker sends breakfast upstairs. Follow their gestures across two pages of ink and watercolour.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Follow the mooring line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Scroll past the quay clock with a flying mooring line, turn the leaf and lift a breakfast basket to a blue-shuttered window. Brush watercolour over the bakery’s pen drawing.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Scroll from the quay to the blue door</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>
