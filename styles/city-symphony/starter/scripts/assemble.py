@@ -73,11 +73,11 @@ class Plates:
             raise ValueError(f'Incomplete plate cache at frame {n}')
         return image
 
-    def exposure(self, leaf, age, fps):
+    def exposure(self, leaf, age, fps, frames=None):
         source = self.assets[leaf['asset']]
         zoom = leaf.get('zoom', 1.0)
         if isinstance(zoom,list):
-            progress = min(1, max(0, age / max(1,leaf['frames']-1)))
+            progress = min(1, max(0, age / max(1,leaf.get('frames', frames)-1)))
             zoom = zoom[0] + (zoom[1]-zoom[0])*progress*progress*(3-2*progress)
         if isinstance(source,np.ndarray):
             return cover(source,self.width,self.height,zoom,leaf.get('center',(.5,.5)))
@@ -126,28 +126,43 @@ def render(spec_file, output):
     try:
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             try:
+                preceding = None
                 for shot in shots:
                     kind = shot['type']
+                    if kind == 'grid':
+                        cols,rows = shot['grid']
+                        if len(shot['plates']) != cols*rows:
+                            raise ValueError('Grid cells and assigned plates differ.')
+                        entries = shot.get('entrances', [0]*len(shot['plates']))
+                        if (len(entries) != len(shot['plates']) or
+                            any(type(t) is not int or not 0 <= t < shot['frames'] for t in entries)):
+                            raise ValueError('Supply one entry frame within the grid shot for every cell.')
                     for age in range(shot['frames']):
                         if kind=='black':
                             image = np.zeros((height,width,3),np.uint8)
+                            if age == shot['frames']-1:
+                                preceding = image
                         else:
                             if kind in ('clip','still'):
                                 image = plates.exposure(shot,age,fps)
                             elif kind=='split':
-                                left,right = [plates.exposure(p,age,fps) for p in shot['plates']]
+                                left,right = [plates.exposure(p,age,fps,shot['frames']) for p in shot['plates']]
                                 image = split(left,right,age,shot.get('gutter',4))
                             elif kind=='grid':
-                                cols,rows = shot['grid']
-                                if len(shot['plates'])!=cols*rows:
-                                    raise ValueError('Grid cells and assigned plates differ.')
-                                images = [plates.exposure(p,age,fps) for p in shot['plates']]
-                                image = grid(images,cols,rows,width,height,shot.get('gutter',4))
+                                images = [
+                                    plates.exposure(plate, age-entry, fps, shot['frames']-entry)
+                                    if age >= entry else None
+                                    for plate,entry in zip(shot['plates'],entries)
+                                ]
+                                background = preceding if any(im is None for im in images) else None
+                                image = grid(images,cols,rows,width,height,shot.get('gutter',4),background)
                             elif kind=='flicker':
                                 leaf = shot['plates'][(age//shot.get('hold',2))%len(shot['plates'])]
-                                image = plates.exposure(leaf,age,fps)
+                                image = plates.exposure(leaf,age,fps,shot['frames'])
                             else:
                                 raise ValueError(f'Unknown shot type: {kind}')
+                            if age == shot['frames']-1:
+                                preceding = image
                             image = treatment.grade(image,f,shot.get('night',False))
                             if 'phase' in shot:
                                 a,b = shot['phase']
