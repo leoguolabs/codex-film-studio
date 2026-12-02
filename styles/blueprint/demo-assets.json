@@ -1,0 +1,52 @@
+{
+  "release": "blueprint-drawing-office-v1",
+  "archive": {
+    "name": "cyanotype-programme.tar.gz",
+    "bytes": 1746,
+    "sha256": "b7a515c6832025390a6251065a41986f6a905d5ea724aa62db9c680ab54cd85e",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/cyanotype-programme.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/moth.vtt",
+    "media/tide.vtt"
+  ],
+  "streams": [
+    {
+      "name": "moth-foley.m4a",
+      "bytes": 394099,
+      "sha256": "30915bd194c795b010edf9dc411a08659c637316684e0fdf63cf7c0a668bcce3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth-foley.m4a"
+    },
+    {
+      "name": "moth-score.m4a",
+      "bytes": 959046,
+      "sha256": "e935530878bf55f0b53773d25414365ee2d354d819c26372115ccd7ee3a84b57",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth-score.m4a"
+    },
+    {
+      "name": "moth.mp4",
+      "bytes": 97845569,
+      "sha256": "1ccf21411dd59944c955ffd70a29d6e9eb5679a937b1a92e616fee4b2acdc56e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth.mp4"
+    },
+    {
+      "name": "tide-foley.m4a",
+      "bytes": 341395,
+      "sha256": "919d54c5b819f333cb4970e9ee10aa2e9729be71b9eecd727695e4872454f3d6",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide-foley.m4a"
+    },
+    {
+      "name": "tide-score.m4a",
+      "bytes": 829768,
+      "sha256": "c4aa571b0139fdc1923d174a0fd12b661b16e1036e6136d58028b435cff22367",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide-score.m4a"
+    },
+    {
+      "name": "tide.mp4",
+      "bytes": 100099779,
+      "sha256": "685ceb7d758cc58ce1ceed933b06b0b783c0124299e1d00e17aa0ab05d5071c6",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4"
+    }
+  ]
+}

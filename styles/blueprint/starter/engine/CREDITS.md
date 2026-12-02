@@ -1,0 +1,3 @@
+# Production dependencies
+
+The low-level draw.js primitives and paper.js compositor are by Lemomo (LemoLab), copyright 2026 SecondFirst Pty Ltd trading as LemoLab, used under MIT (engine/LICENSE-MIT.txt). The coating has a small exposure correction in the drawing-office version. The base modules come from revision 439b98af08b04400f8fd8a8dd19cd773c0c96532 of the lemo-opuscar repository. The sheet layout, camera and caption utilities, delivery workflow and new productions were authored separately. Architects Daughter (Kimberly Geswein), B612 (PolarSys / Airbus and its designers) and Allura (Robert E. Leuschke) carry their SIL open font licences in fonts/.

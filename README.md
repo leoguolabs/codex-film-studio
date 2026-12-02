@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**53 styles** · 49 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**54 styles** · 50 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -601,6 +601,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>铜版博物图谱</sub>
 <p>Read the ribs of a scallop shell and the veins of a maple key in two hand-coloured copperplate films.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en">Open the print cabinet</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/blueprint.jpg" alt="Cyanotype Drawing Office — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>54 / <code>blueprint</code></sub>
+<h3>Cyanotype Drawing Office</h3>
+<sub>蓝晒制图室</sub>
+<p>Lift a folded paper boat on a traced tide, then tip an embossed moth towards the light. Two English films on one blue drawing sheet.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en">Lift the paper boat and reveal the moth</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

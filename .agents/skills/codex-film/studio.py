@@ -159,6 +159,8 @@ def prepare(project):
         style = "pop-art"
     if (project / "engine/sky.js").is_file() and (project / "engine/stage.js").is_file():
         style = "silhouette-rhythm"
+    if (project / "engine/sheet.js").is_file() and (project / "engine/paper.js").is_file():
+        style = "blueprint"
     if (project / "puppet.js").is_file() and (project / "paper.js").is_file():
         style = "spy-titles"
     if (project / "rig.mjs").is_file() and (project / "LICENSE-rig.txt").is_file():
@@ -178,7 +180,7 @@ def prepare(project):
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+        python = lightbox_python() if style in {"blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
