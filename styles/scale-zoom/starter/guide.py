@@ -2,6 +2,14 @@
 import math
 from ink import *
 
+def eye_position(x,y,scale,aim,pulse,tilt):
+    """Position of the iris after the same squash and rotation used to draw it."""
+    sy=1+.09*pulse
+    dx=(3+5.7*aim)*scale/sy
+    dy=-3*scale*sy
+    angle=math.radians(tilt)
+    return x+dx*math.cos(angle)-dy*math.sin(angle), y+dx*math.sin(angle)+dy*math.cos(angle)
+
 def guide(d,x,y,s,t,aim=0,pulse=0,blink=0,tilt=0):
     sy=1+.09*pulse
     with d.layer(x,y,s/sy,s*sy,tilt):
@@ -36,4 +44,4 @@ def guide(d,x,y,s,t,aim=0,pulse=0,blink=0,tilt=0):
                 edge=dy-22+44*blink
                 d.box(dx-25,dy-25,50,edge-dy+25,SD)
                 if blink<.98:d.line(dx-25,edge,dx+25,edge,SUN,1.6)
-    return (x+3*s,y-3*s)
+    return eye_position(x,y,s,aim,pulse,tilt)

@@ -9,6 +9,12 @@ NIGHT,N2,N3,MIST='#1d2052','#252a63','#30367c','#9298d4'
 BLUE,BD,MINT,MD='#4d7cfe','#3a5fd9','#3fd8ae','#22b38c'
 CORAL,CD,SUN,SD,CREAM,CS='#ff6b5e','#e14b45','#ffc84a','#f2a12f','#fff4e2','#f0dcc0'
 
+def measured_pixels(metres, width_m):
+    """Length in logical pixels before the scale camera is applied."""
+    if not math.isfinite(width_m) or width_m<=0 or not math.isfinite(metres) or metres<0:
+        raise ValueError('A measured length must be finite, with a positive field width')
+    return 1280*metres/width_m
+
 def clamp(x): return min(1,max(0,x))
 def ease(x):
     x=clamp(x)
@@ -57,6 +63,12 @@ class Sheet:
     def dot(self,x,y,r,col,stroke=0):self.oval(x,y,r,r,col,stroke)
     def line(self,x1,y1,x2,y2,col,w): self.c.drawLine(x1,y1,x2,y2,paint(col,w))
     def path(self,d,col,w=0): self.c.drawPath(path(d),paint(col,w))
+    def cutout(self,outline,holes,col):
+        """Fill a silhouette with apertures that show the actual scene behind it."""
+        shape=path(outline)
+        for hole in holes:
+            shape=skia.Op(shape,path(hole),skia.PathOp.kDifference_PathOp)
+        self.c.drawPath(shape,paint(col))
     def poly(self,pts,col):
         p=skia.Path();p.addPoly(pts,True);self.c.drawPath(p,paint(col))
     def text(self,x,y,s,size,col=CREAM,weight=600,align='left'):
