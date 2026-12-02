@@ -120,6 +120,18 @@ export function drawCaption(c,text,plan,profile) {
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
   const h=lines.length*size*1.3+size,y=plan.height*.94-h;
+  if(style.backing==='outlined'){
+    c.fillStyle=style.fill;
+    c.strokeStyle=style.outline;
+    c.lineWidth=plan.height*style.outlineWidthFraction;
+    c.lineJoin='round';
+    lines.forEach((line,index)=>{
+      const baseline=y+size*(1.1+1.3*index);
+      c.strokeText(line,plan.width/2,baseline);
+      c.fillText(line,plan.width/2,baseline);
+    });
+    return;
+  }
   if(style.backing==='briefing'){
     const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.2;
     const left=plan.width*.035;

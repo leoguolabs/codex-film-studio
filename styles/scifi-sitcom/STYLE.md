@@ -93,6 +93,13 @@ portal into the wipe instead of introducing a second, newly positioned portal.
 Inspect frames immediately before and after cuts. Keep actors visible until
 the intended occlusion; avoid a glow or rim accidentally covering the speaker.
 
+In prop-holding shots, use the jacket shoulder, bent elbow and grip as three
+explicit joints. The starter’s `drawSleeve(ink, {shoulder, elbow, cuff, radii,
+fill, width})` builds the sleeve contour from those joints. Place the hand
+over the cuff, layer the prop handle between the palm and fingers, and retain
+the same grip in the wide view, insert and reaction. A sleeve extending to
+the edge of the shot is appropriate only when its shoulder is offscreen.
+
 ## Typography and real identities
 
 Use rounded heavy caption lettering, an off-white fill and a dark outline.
