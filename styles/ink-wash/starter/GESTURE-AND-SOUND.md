@@ -12,6 +12,8 @@ Choose a single point on the subject where the force changes hands. It can be a 
 
 Use `loadBrush(points, width, seed)` from `engine/loaded-brush.js` in setup or module scope. Each point is `[x, y, pressure]`. Its return value paints with `paint(ink, progress, opacity)`. Drive progress on the shared 24 fps timeline. `splinters(count, seed, makeParticle)` caches deterministic pigment trajectories. Each particle supplies local position, velocity, gravity, size, opacity, birth time, flight time and fade. Paint it with `paintDrops(wetContext, ageSeconds, opacity)`.
 
+For a reed under pressure, pass an optional final object to `reed()` with `restLength` in sheet units and `direction` of 1 or −1. Set its root and crown from the contact pose. The stalk bows to preserve its length as the ends approach. Leaves stay attached along that curve. The returned crown coordinates can anchor a brush mark or droplet.
+
 ## Score the transfer of weight
 
 - Keep the accepted instrumental, the brief used to generate it, the source offsets and fades. For generated music, retain the downloaded audio and identify its actual provider.
