@@ -50,6 +50,14 @@ function metal(p,d,w=2,scale=1){
  p.m.fillStyle=scale===1?'white':materialPattern(p.m,cellResponse,scale);p.m.fill(d);
  if(w)line(p,d,C.ink,w);
 }
+// Cast a raised painted detail onto its backing plane from a finite point light.
+function shadowOnPlane(point, light, planeZ=0){
+ const [x,y,z]=point,[lx,ly,lz]=light;
+ if(![x,y,z,lx,ly,lz,planeZ].every(Number.isFinite)||z<planeZ||lz<=z)
+  throw new RangeError('The light must be above the detail and its receiving plane.');
+ const depth=(z-planeZ)/(lz-z);
+ return [x+(x-lx)*depth,y+(y-ly)*depth];
+}
 function group(p,x,y,k,a,draw){for(let g of [p.g,p.m]){g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);}draw();p.g.restore();p.m.restore();}
 function pearls(p,x,y,r,n,size=2){for(let i=0;i<n;i++){let a=i*tau/n;paint(p,circle(x+r*Math.cos(a),y+r*Math.sin(a),size),C.white,null,0);}}
 function triad(p,x,y,r=2){for(let i=0;i<3;i++){let a=i*tau/3;paint(p,circle(x+Math.cos(a)*r*2,y+Math.sin(a)*r*2,r),C.white,null,0);}}
@@ -79,3 +87,5 @@ function aperture(p,r,cx=960,cy=514,phase=0){
 }
 function punch(p,x,y,r,count=24){for(let i=0;i<count;i++){let a=tau*i/count,s=Math.max(.38,r*.035),xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;paint(p,circle(xx,yy,s),'#866331',null,0);paint(p,circle(xx+s*.3,yy+s*.42,s*.42),'#dcc48b',null,0);}}
 module.exports.aperture=aperture;module.exports.punch=punch;
+
+module.exports.shadowOnPlane=shadowOnPlane;
