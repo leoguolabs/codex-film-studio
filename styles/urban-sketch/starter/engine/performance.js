@@ -40,3 +40,11 @@ export function circleBetweenGrips(first, second, radius, side = 1) {
   return [(first[0] + second[0]) / 2 + dy * offset,
           (first[1] + second[1]) / 2 - dx * offset];
 }
+
+// Bridge a held-on-twos wrist to a rim moving on ones, before the fingers release.
+export function contactOnRim(centre, radius, wrist) {
+  const dx = wrist[0] - centre[0], dy = wrist[1] - centre[1];
+  const length = Math.hypot(dx, dy);
+  if (!(length > 0 && radius > 0)) throw new RangeError('Place the wrist beside the rim.');
+  return [centre[0] + radius * dx / length, centre[1] + radius * dy / length];
+}
