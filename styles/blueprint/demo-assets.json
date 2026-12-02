@@ -1,10 +1,10 @@
 {
-  "release": "blueprint-drawing-office-v1",
+  "release": "blueprint-drawing-office-sound-v2",
   "archive": {
-    "name": "cyanotype-programme.tar.gz",
-    "bytes": 1746,
-    "sha256": "b7a515c6832025390a6251065a41986f6a905d5ea724aa62db9c680ab54cd85e",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/cyanotype-programme.tar.gz"
+    "name": "cyanotype-sound-programme.tar.gz",
+    "bytes": 1729,
+    "sha256": "218df38262fad38471266b388faf3b3f9cd0287bbf996833f5fb186d5f1b1aa5",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/cyanotype-sound-programme.tar.gz"
   },
   "files": [
     "media/films.json",
@@ -14,39 +14,51 @@
   "streams": [
     {
       "name": "moth-foley.m4a",
-      "bytes": 394099,
-      "sha256": "30915bd194c795b010edf9dc411a08659c637316684e0fdf63cf7c0a668bcce3",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth-foley.m4a"
+      "bytes": 587351,
+      "sha256": "f37d816a03c6d9e7e819ac5633cee44514db0d4239f356120ea8dc0e60908f38",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/moth-foley.m4a"
+    },
+    {
+      "name": "moth-performance.m4a",
+      "bytes": 1438736,
+      "sha256": "5a0d0cb5748255cf944b0c66c2b57de5f8e6ca70ec4eb70a286d3a76928b5e78",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/moth-performance.m4a"
     },
     {
       "name": "moth-score.m4a",
-      "bytes": 959046,
-      "sha256": "e935530878bf55f0b53773d25414365ee2d354d819c26372115ccd7ee3a84b57",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth-score.m4a"
+      "bytes": 1543864,
+      "sha256": "f11afb17d53e0afdfe149824c2cf81903eed6c50686516496d9f2e5aef56507e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/moth-score.m4a"
     },
     {
       "name": "moth.mp4",
-      "bytes": 97845569,
-      "sha256": "1ccf21411dd59944c955ffd70a29d6e9eb5679a937b1a92e616fee4b2acdc56e",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/moth.mp4"
+      "bytes": 97833425,
+      "sha256": "01c7a2ce71816e5bd46444523fa10befacae65666bb173a35d40287798713119",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/moth.mp4"
     },
     {
       "name": "tide-foley.m4a",
-      "bytes": 341395,
-      "sha256": "919d54c5b819f333cb4970e9ee10aa2e9729be71b9eecd727695e4872454f3d6",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide-foley.m4a"
+      "bytes": 904485,
+      "sha256": "f9c6abb332994f2369e4ececc24d299386ed1061fee0a7ff843272ee42825053",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide-foley.m4a"
+    },
+    {
+      "name": "tide-performance.m4a",
+      "bytes": 1478253,
+      "sha256": "37e27980ed4e6ec1380bd4e3d6587d436fdb4df282397872b29774872cd90455",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide-performance.m4a"
     },
     {
       "name": "tide-score.m4a",
-      "bytes": 829768,
-      "sha256": "c4aa571b0139fdc1923d174a0fd12b661b16e1036e6136d58028b435cff22367",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide-score.m4a"
+      "bytes": 1321902,
+      "sha256": "1619fd8d95987f83d768ac8db85dc439d806dbcb6f8dcf7e021340aacf52e6bc",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide-score.m4a"
     },
     {
       "name": "tide.mp4",
-      "bytes": 100099779,
-      "sha256": "685ceb7d758cc58ce1ceed933b06b0b783c0124299e1d00e17aa0ab05d5071c6",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4"
+      "bytes": 100064439,
+      "sha256": "e0b46d49852ddfcb819f657aa6bf0170ed3dd3aff977ef649b2f9eecb6abe626",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4"
     }
   ]
 }
