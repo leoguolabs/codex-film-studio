@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**50 种风格** · 46 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**51 种风格** · 47 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -571,6 +571,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Gilded Miniature</sub>
 <p>一道光掠过彩绘山水，逐块照亮带錾点的金箔。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh">沿金箔移光</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/spy-titles.jpg" alt="剪纸谍影片头 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>51 / <code>spy-titles</code></sub>
+<h3>剪纸谍影片头</h3>
+<sub>Cut-Paper Spy Titles</sub>
+<p>舞台监督追着一枚金音符，缺角音叉穿过暗下来的乐池。滚动翻动纸景，再看两部英文谍影片头。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh">进入剪纸剧场，追回第一拍</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

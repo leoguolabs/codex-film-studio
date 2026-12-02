@@ -1,0 +1,40 @@
+{
+  "release": "spy-titles-screening-v1",
+  "archive": {
+    "name": "spy-programme.tar.gz",
+    "bytes": 1023,
+    "sha256": "d682e770a26eacbc3657f28c3e2d04ea15efa199ccb02384ff3a5b00bfabf306",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/spy-programme.tar.gz"
+  },
+  "files": [
+    "media/downbeat.vtt",
+    "media/films.json",
+    "media/witness.vtt"
+  ],
+  "streams": [
+    {
+      "name": "downbeat-score.m4a",
+      "bytes": 923975,
+      "sha256": "50238ffde21b73cbe800dd464edb651dfb847be729f4cb32f6d9488041db3375",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/downbeat-score.m4a"
+    },
+    {
+      "name": "lost-downbeat.mp4",
+      "bytes": 17300419,
+      "sha256": "df6809f8bc8bf52be048178c0c651cd87b81faa874477a8b22c99f0f28bc8d8f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/lost-downbeat.mp4"
+    },
+    {
+      "name": "mute-witness.mp4",
+      "bytes": 15462719,
+      "sha256": "ab8247e0e7b12e0d32db2fe9a433b92ffd3efb11ce0aee049abf95665c217433",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/mute-witness.mp4"
+    },
+    {
+      "name": "witness-score.m4a",
+      "bytes": 770743,
+      "sha256": "9c3b8ba15d824174e5e23015f296a8f35f34ec9ad13db9e85cd12faa6329256a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-screening-v1/witness-score.m4a"
+    }
+  ]
+}

@@ -54,6 +54,7 @@ const categories = {
   'ipad-sketch':['drawn','animation','material'],
   'city-symphony':['geography','material'],
   'visual-investigation':['geography','material'],
+  'spy-titles':['animation','material','drawn'],
   telestrator:['material','drawn','animation'],
   'risograph':['material','drawn','animation'],
   'woodcut':['material','drawn','animation'],
