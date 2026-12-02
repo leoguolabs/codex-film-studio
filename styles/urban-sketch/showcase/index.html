@@ -143,7 +143,7 @@
                 height="720"
                 poster="art/morning.webp"
                 aria-label="The Morning Line"
-                src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning.mp4"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4"
               >
                 <track
                   kind="subtitles"
@@ -163,14 +163,14 @@
               <a
                 class="quiet"
                 id="master"
-                href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning-1080p.mp4"
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-1080p.mp4"
                 data-zh="下载 1080p 成片"
                 >Download the 1080p film</a
               >
               <p id="media-error" hidden>
                 <a
                   id="direct"
-                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning.mp4"
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4"
                   data-zh="直接打开影片"
                   >Open the film directly</a
                 >
@@ -257,11 +257,12 @@
               With your eyes closed
             </h2>
             <p
-              data-zh="码头上，单簧管陪着钢琴数三拍。面包店门前，尼龙弦吉他与双簧管接过了旋律。选一部片，可以单独听配乐，也可以只听动作的声音。"
+              data-zh="在码头，听绳圈离手、擦过铁桩，再慢慢绷紧。蓝门前，琼轻敲两下篮沿，藤条随之作响。这里可以单听动作声，也可以比较片中的配乐与 Gemini 原曲。"
             >
-              At the quay, clarinet and piano count in threes. Outside the
-              bakery, nylon strings and oboe take the tune. Listen to the music
-              or to the small sounds of the action on their own.
+              At the quay, listen for the line leaving the hand, slipping over
+              the post and taking the boat’s weight. At the blue door, two knocks
+              set the wicker trembling. Play the Foley on its own, or compare the
+              film score with the full Gemini take.
             </p>
           </div>
           <div class="sound-sheet">
@@ -280,9 +281,9 @@
                 data-stem="score"
                 type="button"
                 aria-pressed="true"
-                data-zh="原创配乐"
+                data-zh="片中配乐"
               >
-                Original score</button
+                Film score</button
               ><button
                 data-stem="foley"
                 type="button"
@@ -290,14 +291,15 @@
                 data-zh="片中拟音"
               >
                 Foley
-              </button>
+              </button><button data-stem="original" type="button" aria-pressed="false" data-zh="Gemini 完整原曲">Full Gemini take</button>
             </div>
+            <p id="track-name" aria-live="polite">Slack Water</p>
             <audio
               id="audio"
               controls
               preload="none"
               aria-label="The Morning Line, original score"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning-score.m4a"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-score.m4a"
             ></audio>
           </div>
         </div>
@@ -314,19 +316,25 @@
           <summary data-zh="制作手记、工程与署名">
             Studio notes, projects &amp; credits
           </summary>
-          <p
-            data-zh="序幕和画页均直接取自这两部英文短片。《清晨的缆绳》和《升上楼的面包》分别创作了场景、音乐和拟音。英文旁白由 Kokoro 合成。"
-          >
-            The opening and drawing studies use frames from the finished films.
-            Each short has its own scenes, instrumental score and Foley. Kokoro
-            voices the English narration.
+          <p data-zh="Google Gemini 为两片分别创作了《Slack Water》和《Up to the Blue Window》。Kokoro 提供英文旁白。画页和序幕取自成片。">
+            Google Gemini composed “Slack Water” and “Up to the Blue Window” for these films.
+            Kokoro voices the English narration. The opening and drawing studies come from the finished pictures.
+          </p>
+          <p>
+            <span data-zh="拟音剪取并混合了以下实录">The Foley edits and layers these recordings</span> ·
+            <a href="https://freesound.org/people/pfranzen/sounds/326351/">pfranzen · Bundle falling to ground</a> ·
+            <a href="https://freesound.org/people/matucha/sounds/439442/">matucha · basket_wicker_creak_01</a>
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+            <span data-zh="完整录音署名随可编辑工程提供。">The editable projects include the full recording credits.</span>
           </p>
           <p>
             <a
-              href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/urban-sketch-projects.zip"
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-projects.zip"
               data-zh="下载两部可编辑工程"
               >Download both editable projects</a
             >
+            ·
+            <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-skill.zip" data-zh="下载城市速写 Skill">Download the Urban Sketch skill</a>
             ·
             <a
               href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/urban-sketch/"

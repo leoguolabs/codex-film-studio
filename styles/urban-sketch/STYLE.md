@@ -9,3 +9,5 @@ Make colour arrive as a physical event. Lay down thin transparent washes that se
 Check the drawn hand, contact surface and prop together at the frame of load. An object passing behind iron, wood or clothing needs a visible occlusion; measure the hand projection at that frame. Keep the opening note clear of the head at both ends of the first camera move. Bring architectural details in while the camera still holds on them.
 
 For a skill-only trial, give a fresh author the installed skill alone and retain the first encoded cut before introducing comparison images. Compare every decoded frame by its dramatic role. Inspect enlarged frames around hand contact, wet fronts and page reveals. Evaluate paper, contour, wash, performance, camera, writing and sound separately.
+
+For an instrumental commission, material recordings and contact-frame mixing, follow [Score the street action](starter/SOUND.md).
