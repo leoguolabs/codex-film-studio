@@ -669,6 +669,30 @@
       "check": "逐帧看手握紧或松开的一刻，手指、受力的物件和踩实的脚是否一起作出反应。再按原速播放，听碰触声怎样在画面里响起，又怎样延续到下个镜头。"
     }
   },
+  "silkscreen-poster": {
+    "en": {
+      "use": "Print a journey with recognisable stops, from a marsh path at dawn to a boat climbing a lock.",
+      "method": "Build each landscape from opaque silhouettes. Pull the ink across the mesh, register the shapes and stamp the time or water level onto a perforated ticket.",
+      "check": "Follow the ink bead across the sheet, then look at the same object in long shot and close-up. Give the finished impression time to read."
+    },
+    "zh": {
+      "use": "适合沿一条路逐站讲述的短片，比如晨雾中的巡盐路，或窄船驶过的一道船闸。",
+      "method": "将沿途风景拆成不透明的色版，沿网面刮墨，逐层套准，最后把时刻或水位印在票根上。",
+      "check": "跟着刮板看墨珠与纸面的接触，再看同一个物件的远景和特写。最后一张海报要停得足够久，让人能读完。"
+    }
+  },
+  "gilded-miniature": {
+    "en": {
+      "use": "Tell a fable in mineral paint and gold leaf. A moving glint can lead the eye to a gift or a lost object passing between hands.",
+      "method": "Paint the animal, hands and landscape in flat pigment. Register one metal mask with the punched sheet and carry a narrow light across its seams.",
+      "check": "Reverse the passage through a contact frame. The light should break at the leaf seams, while the surrounding pigment stays matte."
+    },
+    "zh": {
+      "use": "用矿物颜料与金箔画一则寓言。让一缕反光把观众的目光带到一件转手的信物上。",
+      "method": "用平涂颜料画鸟兽、手和山水。给錾纹金箔单独留一层，让窄光束沿着箔片接缝移动。",
+      "check": "倒回物件交接的一帧。光在箔片接缝处断开，相邻的颜料仍然哑光。"
+    }
+  },
   "copperplate": {
     "en": {
       "use": "Choose copperplate for a natural-history subject with a contour, texture and detail worth magnifying.",

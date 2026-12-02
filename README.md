@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Gilded Miniature · turn the gold leaf ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">The Bell Under the Tide · enter the painted coast ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · follow the mooring line ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Score Track · wind the clock ↗</a> ·
@@ -63,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**49 styles** · 45 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**51 styles** · 47 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -553,9 +554,29 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/silkscreen-poster.jpg" alt="Silkscreen Travel Poster — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>silkscreen-poster</code></sub>
+<h3>Silkscreen Travel Poster</h3>
+<sub>丝印旅行海报</sub>
+<p>Pull the inks across a saltworks wind pump and an English canal, then watch the two travel posters come to life.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en">Print Salt &amp; Water</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/gilded-miniature.jpg" alt="Gilded Miniature — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>50 / <code>gilded-miniature</code></sub>
+<h3>Gilded Miniature</h3>
+<sub>金箔彩绘</sub>
+<p>A moving light picks out punched gold across one painted landscape.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Follow the light on the gold leaf</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/copperplate.jpg" alt="Copperplate Studies — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>49 / <code>copperplate</code></sub>
+<sub>51 / <code>copperplate</code></sub>
 <h3>Copperplate Studies</h3>
 <sub>铜版博物图谱</sub>
 <p>Read the ribs of a scallop shell and the veins of a maple key in two hand-coloured copperplate films.</p>
