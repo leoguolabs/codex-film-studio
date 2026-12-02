@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**52 种风格** · 48 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**53 种风格** · 49 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -584,9 +584,19 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/stick-explainer.jpg" alt="火柴人讲解 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>52 / <code>stick-explainer</code></sub>
+<h3>火柴人讲解</h3>
+<sub>Stick-figure Explainer</sub>
+<p>沿着一排相握的手追踪红色信号，再跟着脚边的空位往相反方向走。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh">进入《手与手之间》</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/copperplate.jpg" alt="铜版博物图谱 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>52 / <code>copperplate</code></sub>
+<sub>53 / <code>copperplate</code></sub>
 <h3>铜版博物图谱</h3>
 <sub>Copperplate Studies</sub>
 <p>在两部手工敷色的铜版短片里，沿扇贝的壳肋追到壳缘，再跟着槭果的翅脉找到种室。</p>
