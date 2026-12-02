@@ -651,7 +651,7 @@ codex plugin add codex-film-studio@visiontrail
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>灯下绘图仪</h3>
 <sub>Lamplit Plotter</sub>
-<p>在台灯下跟着红色笔尖走，看纸上的水波隆起，再看齿轮画出的花在第七圈合拢。</p>
+<p>《循着红线》在台灯下放映两张图纸。在《两道水波之间》寻找静水，再看《第七圈》的齿轮花首尾相接。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh">循着红线，进入绘图台</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
