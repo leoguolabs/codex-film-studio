@@ -214,6 +214,14 @@ class ReproductionTests(unittest.TestCase):
                         self.assertIn('drawFrame', (p / 'film.js').read_text())
                         self.assertFalse((p / 'audio/edit.json').exists())
                         continue
+                    if entry['id'] == 'stick-explainer':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'sound.py',
+                                      'ffmpeg_serial.py', 'fonts/Jost.ttf', 'LICENSE-rig.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertEqual(json.loads((p / 'film.json').read_text())['duration'], 0)
+                        self.assertEqual(json.loads((p / 'cues.json').read_text()), [])
+                        self.assertIn('export function draw', (p / 'scene.mjs').read_text())
+                        continue
                     if entry['id'] == 'visual-investigation':
                         self.assertIn('Pillow==', (p / 'requirements.txt').read_text())
                         self.assertTrue((p / entry['render_script']).is_file())

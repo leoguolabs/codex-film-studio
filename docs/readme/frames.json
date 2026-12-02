@@ -845,6 +845,23 @@
       "image": "docs/readme/frames/illuminated-folktale.jpg",
       "image_sha256": "8aaa11bfe5573efa7a3b40f01b2a0ed392cf60d77d782256022593a029774d03",
       "treatment": "Complete frame of the heron taking flight, resized to 768 × 432."
+    },
+    {
+      "style": "stick-explainer",
+      "source_video": "Who’s in the Middle? / English master",
+      "source_sha256": "c2681c9aa4e3ec2b7c3d55770d2dfa0a721a10dc07b32ac465d65ec0ba2d05ff",
+      "title": "Who’s in the Middle?",
+      "title_zh": "谁在正中间？",
+      "seconds": 38.45,
+      "frame": 2307,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/stick-explainer.jpg",
+      "image_sha256": "24c173f017904f5a5e7c5c4707a6ed62e444ef4b80b81ce2c7145724e4002060",
+      "treatment": "Full encoded frame of the two lines, resized to 768 × 432."
     }
   ]
 }

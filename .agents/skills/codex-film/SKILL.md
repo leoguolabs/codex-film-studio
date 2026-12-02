@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films.
+
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
 For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.

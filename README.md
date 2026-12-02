@@ -63,7 +63,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**48 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**49 styles** · 45 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -550,6 +550,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>彩饰手抄本动画</sub>
 <p>A girl frees a heron from an old bell rope. When fog closes over the harbour, she reaches for the rope again. Follow her through a coast painted like an illuminated manuscript.</p>
 <p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">Enter the painted coast</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/stick-explainer.jpg" alt="Stick-figure Explainer — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>stick-explainer</code></sub>
+<h3>Stick-figure Explainer</h3>
+<sub>火柴人讲解</sub>
+<p>Follow a red squeeze along a line of people, then follow an empty place in the opposite direction.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en">Enter Between Hands</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
