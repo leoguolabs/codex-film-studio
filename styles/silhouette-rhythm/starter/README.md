@@ -13,3 +13,13 @@ stage.ring(x,z,radius,opacity) and stage.bead(x,y,z,radius,opacity) draw water l
 The stage runs locally in a batch WebKit canvas. No login is required. Place additional drawing source in art/ and import it from film.js. Inspect selected frames with `python render.py --frames 0,15,90`. JPEGs are cached by drawing-source hash. Use `python render.py --output final.mp4` to render all frames and mux the retained master. The FFmpeg wrapper waits for other running jobs. Deliver the MP4, sources, score, cues and optional English subtitles. For independent practice, seal the first encode and its hash before any visual comparison.
 
 Read SOUND.md in the production kit for Google Gemini scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+
+Keep deck-relative feet, sockets and hands registered with `rigPoint(pose,x,y)`
+and `rigSpace(ctx,pose,draw)`. The pose supplies x, y and angle in radians.
+`pierced(ctx,outline,holes)` cuts openings in the current drawing while
+preserving figures already painted behind it. `holdClock(t,start,end)` pauses
+a shared action/water clock and resumes it continuously. A recorded sound
+edit can specify `recording`, a project-relative performance path, and
+optional `mix_gain` time/dB pairs. The source hash is checked for every path.
+Use `hingedLimb(root,target,upper,lower,bend)` for fixed-length arm or leg joints, including folded and fully extended poses. A recorded edit may set `master.lufs`, `master.true_peak` and `master.lra` for its delivery.
+Set `voice_from_cues` to true when individual takes own the dialogue edit. The mix then reconstructs the voice on every render, including after changing lines in an earlier wordless cut.

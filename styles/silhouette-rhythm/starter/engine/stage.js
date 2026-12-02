@@ -65,3 +65,32 @@ export function endCard(ctx,t,words,credit){
  if(credit&&t>=credit[1]){ctx.font='38px BarlowC';ctx.fillText(credit[0],107,909);}
  ctx.restore();
 }
+
+// Rigid deck, handheld prop and their contact points in the same metre-based space.
+export function rigPoint({x=0,y=0,angle=0},px,py){
+  const c=Math.cos(angle),s=Math.sin(angle);
+  return [x+px*c-py*s,y+px*s+py*c];
+}
+export function rigSpace(ctx,{x=0,y=0,angle=0},draw){
+  ctx.save();
+  try { ctx.translate(x,y);ctx.rotate(angle);draw(); }
+  finally {ctx.restore();}
+}
+export function pierced(ctx,outer,holes){
+  const outline=new Path2D(outer);
+  for(const hole of holes)outline.addPath(new Path2D(hole));
+  ctx.fill(outline,'evenodd');
+}
+export function holdClock(t,start,end){
+  return t<=start?t:t<end?start:t-(end-start);
+}
+export function hingedLimb(root,target,upper,lower,bend=1){
+  if(!(upper>0 && lower>0))throw new RangeError('Limb lengths must be positive');
+  const dx=target[0]-root[0],dy=target[1]-root[1],requested=Math.hypot(dx,dy);
+  const ux=requested?dx/requested:1,uy=requested?dy/requested:0;
+  const reach=Math.min(upper+lower,Math.max(Math.abs(upper-lower),requested));
+  const along=reach?(upper*upper-lower*lower+reach*reach)/(2*reach):0;
+  const side=Math.sqrt(Math.max(0,upper*upper-along*along))*Math.sign(bend||1);
+  return [root,[root[0]+ux*along-uy*side,root[1]+uy*along+ux*side],
+          [root[0]+ux*reach,root[1]+uy*reach]];
+}

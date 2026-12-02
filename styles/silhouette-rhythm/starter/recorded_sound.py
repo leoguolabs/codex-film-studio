@@ -70,7 +70,7 @@ def render(project):
     sec = json.loads((p / "film.json").read_text())["duration"]
     n = round(sec * SR)
     t = np.arange(n) / SR
-    recording = a / "gemini" / edit["score_file"]
+    recording = p / edit["recording"] if edit.get("recording") else a / "gemini" / edit["score_file"]
     if hashlib.sha256(recording.read_bytes()).hexdigest() != edit["score_sha256"]:
         raise ValueError("Unexpected music source")
     take = read(recording)
@@ -124,7 +124,7 @@ def render(project):
         fade(clip, hit["fade_in"], hit["fade_out"])
         place(effects, clip, hit["frame"] / 30 - (hit["contact"] - hit["start"]))
     voice_path = a / "voice.wav"
-    if not voice_path.exists():
+    if edit.get("voice_from_cues", False) or not voice_path.exists():
         voice = np.zeros((n, 2), "float32")
         for cue in cues:
             place(voice, read(p / cue["wav"]), cue["start"])
@@ -143,11 +143,13 @@ def render(project):
         )
         duck = np.minimum(duck, db(-edit["speech_duck_db"] * ramp))
     mix = music * duck[:, None] + effects + voice
+    if edit.get("mix_gain"):
+        mix *= contour(t, edit["mix_gain"])[:, None]
     gain = min(1, 0.90 / max(0.001, float(np.abs(mix).max())))
     sf.write(a / "score.wav", music, SR, subtype="PCM_24")
     sf.write(a / "effects.wav", effects, SR, subtype="PCM_24")
     sf.write(a / "premaster.wav", mix * gain, SR, subtype="PCM_24")
-    master(a / "premaster.wav", a / "mix.wav", a / "master.json")
+    master(a / "premaster.wav", a / "mix.wav", a / "master.json", **edit.get("master", {}))
 
 
 if __name__ == "__main__":
