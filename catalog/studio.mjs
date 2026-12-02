@@ -43,6 +43,7 @@ const categories = {
   'urban-sketch':['drawn','material','animation'],
   'stick-explainer':['drawn','animation'],
   'comic-history':['drawn','material','geography','animation'],
+  'night-shift-cels':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   'pen-plotter':['drawn','material','animation'],
   'foldout-manual':['drawn','material','animation'],
