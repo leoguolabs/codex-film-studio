@@ -692,5 +692,17 @@
       "method": "用平涂颜料画鸟兽、手和山水。给錾纹金箔单独留一层，让窄光束沿着箔片接缝移动。",
       "check": "倒回物件交接的一帧。光在箔片接缝处断开，相邻的颜料仍然哑光。"
     }
+  },
+  "spy-titles": {
+    "en": {
+      "use": "Stage a chase or a handoff in an English cut-paper spy title sequence.",
+      "method": "Cut credits into scenery. Separate the stepped silhouette from its travelling camera. Let the pursued object finish a letter in the title.",
+      "check": "Look for the instant when the hand meets the object and when each brass accent lands on a cut."
+    },
+    "zh": {
+      "use": "让追逐或暗中交接发生在英文剪纸谍影片头里。",
+      "method": "把署名刻成布景，人物隔帧换姿势，镜头连续横移。让被追逐的道具最后嵌进片名。",
+      "check": "在交接处逐帧看手与物是否相接，再核对铜管重音与剪辑点。"
+    }
   }
 }

@@ -154,3 +154,5 @@ For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a 
 For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the Gemini performance and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
 
 For `watercolor`, use the transparent bristle, field-journal and diagram kit. Paint new specimens and tie their physical actions to the measured English takes. For an independent transfer, supply only the standalone `watercolor-field-journal-film` skill and retain its first encode before comparative review.
+
+For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores.
