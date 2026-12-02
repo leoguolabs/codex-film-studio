@@ -705,6 +705,18 @@
       "check": "在交接处逐帧看手与物是否相接，再核对铜管重音与剪辑点。"
     }
   },
+  "stick-explainer": {
+    "en": {
+      "use": "Use a row of people when a rule becomes visible through hands meeting, a gap opening or one signal passing to the next person.",
+      "method": "Place the feet first. Draw each joined pair of arms around a common clasp, carry a red pulse along those curves, then move the camera into the contact.",
+      "check": "Follow one clasp through the camera move. Check that feet land on the beat and that the red accent names the same thing from shot to shot."
+    },
+    "zh": {
+      "use": "当一个规律能通过牵手、腾出空位或逐人传递信号看懂时，可以用一排火柴人把它演出来。",
+      "method": "先定双脚，再让相邻的两条手臂共用一个握点。让红色沿手臂传递，然后把镜头推向那次接触。",
+      "check": "在推镜过程中盯住同一对手，核对落脚的节拍，检查镜头切换前后红色是否指向同一件事。"
+    }
+  },
   "copperplate": {
     "en": {
       "use": "Choose copperplate for a natural-history subject with a contour, texture and detail worth magnifying.",

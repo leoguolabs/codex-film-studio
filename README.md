@@ -64,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**52 styles** · 48 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**53 styles** · 49 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -584,9 +584,19 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/stick-explainer.jpg" alt="Stick-figure Explainer — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>52 / <code>stick-explainer</code></sub>
+<h3>Stick-figure Explainer</h3>
+<sub>火柴人讲解</sub>
+<p>Follow a red squeeze along a line of people, then follow an empty place in the opposite direction.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en">Enter Between Hands</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/copperplate.jpg" alt="Copperplate Studies — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>52 / <code>copperplate</code></sub>
+<sub>53 / <code>copperplate</code></sub>
 <h3>Copperplate Studies</h3>
 <sub>铜版博物图谱</sub>
 <p>Read the ribs of a scallop shell and the veins of a maple key in two hand-coloured copperplate films.</p>

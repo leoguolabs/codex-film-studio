@@ -1,0 +1,52 @@
+{
+  "release": "stick-explainer-between-hands-v1",
+  "archive": {
+    "name": "stick-explainer-screening-v1.tar.gz",
+    "bytes": 1607,
+    "sha256": "bd1746c9db1a52628688c925f9318556918a447df0a8dd161e261567f38826de",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/stick-explainer-screening-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/middle.vtt",
+    "media/vacancy.vtt"
+  ],
+  "streams": [
+    {
+      "name": "middle-effects.m4a",
+      "bytes": 175244,
+      "sha256": "a6d1ccc68a2b0ba822903162171428f9f151d1d87d062762d0b654b77d438296",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/middle-effects.m4a"
+    },
+    {
+      "name": "middle-score.m4a",
+      "bytes": 1240273,
+      "sha256": "e9edf791a3258084974e16d002f912d90d72243365839cf3addd41e655b0e4ba",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/middle-score.m4a"
+    },
+    {
+      "name": "middle.mp4",
+      "bytes": 22046172,
+      "sha256": "c2681c9aa4e3ec2b7c3d55770d2dfa0a721a10dc07b32ac465d65ec0ba2d05ff",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/middle.mp4"
+    },
+    {
+      "name": "vacancy-effects.m4a",
+      "bytes": 155941,
+      "sha256": "a7e08bfac56a089172fc12796d15913772ed15333aaa944c569b31474ec92fd5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/vacancy-effects.m4a"
+    },
+    {
+      "name": "vacancy-score.m4a",
+      "bytes": 1104256,
+      "sha256": "44e69e059ca39ab137a654d23c5b1ade08d9b62ef7982cdd8c59af3c148063ea",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/vacancy-score.m4a"
+    },
+    {
+      "name": "vacancy.mp4",
+      "bytes": 19143996,
+      "sha256": "91a4d981e5ca7fdf8ab1c12e75aacb3a264c8828567936697ad4a7779c765f70",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-between-hands-v1/vacancy.mp4"
+    }
+  ]
+}
