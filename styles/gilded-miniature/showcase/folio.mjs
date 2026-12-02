@@ -157,33 +157,34 @@ addEventListener('resize', invalidate);
 motion.addEventListener('change', invalidate);
 invalidate();
 
-const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/';
+const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/';
 const films = {
   bell: {
     zh:'给钟一颗星', en:'A Star for the Bell', length:'48.8', poster:'bell-poster.webp',
     synopsis:words('一口钟丢了铃舌。守钟人摊开手掌，一只蛾带着坠落的星星，飞过沉睡的村庄。','A bell has lost its tongue. A keeper opens his hand, and a moth sets off across the sleeping village with a fallen star between her feet.'),
-    score:words('蛾的飞行乐句','Music for the moth'),
-    note:words('跟着竖琴穿过夜色。到了钟沿，留心星星落下前的停顿。','Follow the harp through the night. At the rim of the bell, listen for the pause before the star falls.')
+    score:'A Thimbleful of Starlight',
+    note:words('为这只夜蛾谱写的 Gemini 夜曲。纸页的轻擦贴着翅膀，32.50 秒的钟声从一记桌铃录音生长出来。音乐在余响里重新进入。','An instrumental nocturne generated with Gemini. Paper brushes follow the wings. At 32.50 seconds a pitched-down desk bell opens into a bronze resonance, and the score returns beneath its tail.')
   },
   heron: {
     zh:'苍鹭的金销', en:'The Heron’s Pin', length:'50', poster:'heron-poster.webp',
     synopsis:words('夜潮卷走了水闸的金销。清晨，一只灰鹭在芦苇间看见一点反光。守闸人正等在河湾的尽头。','The night tide takes the hinge pin from a sluice. At dawn a grey heron spots a glint in the reeds. Beyond the long bend in the river, the keeper waits.'),
-    score:words('潮水转弯处','Music for the turning tide'),
-    note:words('低音管风琴托着竖琴的短音。循着木笛的旋律，听苍鹭如何飞过长长的河湾。','A low organ note holds beneath the plucked harp. Follow the recorder as the heron rounds the long bend.')
+    score:'Where the Reeds Part',
+    note:words('Gemini 为河湾写下这首室内乐。布料拂动配合苍鹭的下拍，34.80 秒的金销声由金属轻擦与销孔闷响叠成，随后水流渐宽。','Gemini’s chamber piece follows the bend in the river. Cloth strokes follow the heron’s wingbeats. At 34.80 seconds a metal scrape settles into a short socket knock, and the water opens out.')
   }
 };
-const film = $('#film'), score = $('#score');
+const film = $('#film'), score = $('#score'), foley = $('#foley');
 let current;
 function selectFilm(id) {
   if (id === current) return;
   const info = films[id];
   const videoUrl = release + id + '.mp4';
   if (current) {
-    film.pause(); score.pause();
+    film.pause(); score.pause(); foley.pause();
     film.src = videoUrl;
     film.querySelector('track').src = asset('media/' + id + '.vtt');
     score.src = release + id + '-score.m4a';
-    film.load(); score.load();
+    foley.src = release + id + '-foley.m4a';
+    film.load(); score.load(); foley.load();
   }
   current = id;
   film.poster = asset(info.poster);
@@ -197,8 +198,11 @@ function selectFilm(id) {
   all('[data-film]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.film === id)));
 }
 all('[data-film]').forEach(button => button.addEventListener('click', () => selectFilm(button.dataset.film)));
-film.addEventListener('play', () => score.pause());
-score.addEventListener('play', () => film.pause());
+for (const player of [film, score, foley]) {
+  player.addEventListener('play', () => {
+    for (const other of [film, score, foley]) if (other !== player) other.pause();
+  });
+}
 selectFilm('bell');
 $('#copy').addEventListener('click', async () => {
   const prompt = $('#prompt');

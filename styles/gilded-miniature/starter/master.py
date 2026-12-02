@@ -19,7 +19,7 @@ def main():
     src=ROOT/'audio/premaster.wav';out=ROOT/'audio/mix.wav';loud,peak=meter(src)
     gain=target-loud
     for _ in range(4):
-        chain=f'volume={gain:.3f}dB,alimiter=limit=0.84:attack=5:release=65:level=0:latency=1'
+        chain=f'aresample=192000,volume={gain:.3f}dB,alimiter=limit=0.82:attack=5:release=65:level=0:latency=1,aresample=48000'
         ff(['-y','-i',src,'-af',chain,'-ar','48000','-c:a','pcm_s24le',out])
         final_loud,final_peak=meter(out)
         if abs(final_loud-target)<.16:break
