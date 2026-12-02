@@ -84,6 +84,14 @@ function readout(ctx, layer) {
 
 function draw(ctx, layer, state) {
   if (layer.type === 'wireframe') return wireframe(ctx, layer, state);
+  if (layer.type === 'heading') {
+    const {text,size=100,tracking=size*.14}=layer;
+    if(typeof text!=='string'||!text||!Number.isFinite(size)||size<=0||!Number.isFinite(tracking)) throw Error('heading needs text, positive size and finite tracking');
+    ctx.font=`${size}px "Rajdhani Light"`;ctx.fillStyle=layer.ink??'#c4e3e3';ctx.textAlign='left';
+    let x=0;
+    for(const letter of text){ctx.fillText(letter,x,0);x+=ctx.measureText(letter).width+tracking;}
+    return;
+  }
   if (layer.type === 'readout') return readout(ctx,layer);
   if (layer.type !== 'projector') throw Error(`Unknown HUD layer: ${layer.type}`);
   const {radius,squash=.19,divisions=0}=layer;
