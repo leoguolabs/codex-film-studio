@@ -5,6 +5,13 @@ export const phase=(t,start,end)=>clamp((t-start)/(end-start));
 export const ease=p=>p*p*(3-2*p);
 export const mix=(a,b,p)=>a+(b-a)*p;
 export const optical=(a,b,p)=>Math.exp(mix(Math.log(a),Math.log(b),p));
+// The endpoints are centres. For a sphere, subtract its radius from the contact surface Y.
+export function flight(t, start, end, from, to, lift = 0) {
+  if (!(end > start)) throw new Error('A flight needs positive duration');
+  const u = phase(t, start, end);
+  return [mix(from[0], to[0], u), mix(from[1], to[1], u) - 4 * lift * u * (1 - u)];
+}
+
 export function makeStage(pop){
   const unit=pop.W/1920;
   function begin({x=0,y=0,zoom=1,rot=0}={}){
@@ -58,5 +65,21 @@ export function makeStage(pop){
       }
     }
   }
-  return {pop,begin,screen,label,caption,tiles};
+  // A rigid sheet turns about its local y axis. Both faces share the hinge and the edge pose.
+  function turn(progress, width, height, front, back, thickness = 3) {
+    const cosine = Math.cos(Math.PI * clamp(progress));
+    const projected = width * Math.abs(cosine);
+    pop.save();
+    try {
+      if (projected <= thickness) {
+        pop.fill(rectPts(-thickness / 2, -height / 2, thickness, height), T.paper);
+      } else {
+        pop.scale(Math.abs(cosine), 1);
+        (cosine > 0 ? front : back)();
+      }
+    } finally {
+      pop.restore();
+    }
+  }
+  return {pop,begin,screen,label,caption,tiles,turn};
 }

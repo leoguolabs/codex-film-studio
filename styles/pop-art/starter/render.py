@@ -1,5 +1,6 @@
 """Render selected stills or an entire film with a local WebKit canvas."""
 import argparse
+import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -23,6 +24,19 @@ def main():
     if not total: raise SystemExit('Author film.json and film.js first.')
     cache=ROOT/args.cache
     cache.mkdir(parents=True,exist_ok=True)
+    # New artwork, cue text or fonts must not be mixed with an older press run.
+    inputs = {*ROOT.glob('*.js'), *ROOT.glob('*.html'), ROOT/'film.json', ROOT/'audio/cues.json'}
+    inputs.update((ROOT/'engine').rglob('*.js'))
+    inputs.update(path for path in (ROOT/'fonts').rglob('*') if path.is_file())
+    inputs.update(ROOT / path for path in film.get('picture_inputs', []))
+    signature = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                 for path in sorted(inputs)}
+    manifest = cache/'picture-inputs.json'
+    if manifest.is_file() and json.loads(manifest.read_text()) != signature:
+        raise SystemExit('Picture inputs changed. Choose a new frame cache for this revision.')
+    if not manifest.exists() and any(cache.glob('*.jpg')):
+        raise SystemExit('Unverified frames already exist. Choose a new frame cache.')
+    manifest.write_text(json.dumps(signature, indent=2))
     requested=[int(i) for i in args.frames.split(',')] if args.frames else list(range(total))
     queue=[i for i in requested if not (cache/f'{i:05}.jpg').exists()]
     if queue:

@@ -226,7 +226,7 @@ export function createPop(out, { W = 1920, H = 1080 } = {}) {
   const fs = `#version 300 es
   precision highp float;
   uniform sampler2D uP, uL, uS; uniform vec2 uR; uniform mat3 uInv; uniform float uZoom, uCell, uGain, uAdd, uSeed, uAge, uRough;
-  uniform vec2 uOff0, uOff1, uOff2; uniform vec4 uMask; uniform float uPaperK; uniform vec3 cR, cY, cB, cK, cPaper;
+  uniform vec2 uOff0, uOff1, uOff2; uniform vec4 uMask; uniform vec4 uFront[4]; uniform float uPaperK; uniform vec3 cR, cY, cB, cK, cPaper;
   out vec4 o;
   float h21(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
@@ -256,6 +256,10 @@ export function createPop(out, { W = 1920, H = 1080 } = {}) {
     float cellPx = uCell * uZoom;
     return mix(d, cov, smoothstep(2.2, 4.5, cellPx));
   }
+  float deposited(vec2 page, vec4 front) {
+    if (dot(front.xy, front.xy) < .5) return 1.;
+    return 1. - smoothstep(front.z-front.w, front.z+front.w, dot(front.xy, page));
+  }
   void main(){
     vec2 frag = gl_FragCoord.xy; frag.y = uR.y - frag.y;   // top-left origin like canvas
     vec2 pp = toPage(frag);
@@ -266,14 +270,16 @@ export function createPop(out, { W = 1920, H = 1080 } = {}) {
     float r = plate(0, frag, uOff0, vec2(0., 0.));
     float y = plate(1, frag, uOff1, vec2(.5, .0));
     float b = plate(2, frag, uOff2, vec2(.5, .5));
-    r *= uMask.x; y *= uMask.y; b *= uMask.z;
+    r *= uMask.x * deposited(pp, uFront[0]);
+    y *= uMask.y * deposited(pp, uFront[1]);
+    b *= uMask.z * deposited(pp, uFront[2]);
     vec3 col = paper * mix(vec3(1.), cR, r) * mix(vec3(1.), cY, y) * mix(vec3(1.), cB, b);
     vec2 uv = frag / uR;
     vec4 sp = texture(uS, uv);
     col = mix(col, sp.rgb / max(sp.a, 1e-4), sp.a);
     float k = texture(uL, uv).a;
     float kn = 1. - uRough * .04 * smoothstep(.8, .98, vn(pp * .05 + 9.) );
-    col = mix(col, cK, k * kn * uMask.w);
+    col = mix(col, cK, k * kn * uMask.w * deposited(pp, uFront[3]));
     o = vec4(col, 1.);
   }`;
   const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -312,6 +318,15 @@ export function createPop(out, { W = 1920, H = 1080 } = {}) {
       const m = Math.hypot(ox, oy); if (m > maxPx) { ox *= maxPx / m; oy *= maxPx / m; }
       gl.uniform2f(U(n), ox, oy);
     });
+    const fronts = new Float32Array(16);
+    (fx.fronts || []).slice(0, 4).forEach((front, i) => {
+      if (!front) return;
+      const [x, y] = front.normal;
+      const length = Math.hypot(x, y);
+      if (!length || !Number.isFinite(front.position)) throw new Error('A print front needs a direction and position');
+      fronts.set([x / length, y / length, front.position, Math.max(.02, front.softness ?? 1)], i * 4);
+    });
+    gl.uniform4fv(U('uFront[0]'), fronts);
     const mk = fx.mask || [1, 1, 1, 1]; gl.uniform4f(U('uMask'), mk[0], mk[1], mk[2], mk[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
