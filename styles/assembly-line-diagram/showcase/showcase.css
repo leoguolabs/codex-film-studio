@@ -40,3 +40,6 @@ h1,html[lang=en] h1{font-size:clamp(46px,min(11.3vw,8.6svh),85px);line-height:1;
 
 .brief{margin-top:15px}.brief summary{cursor:pointer;font-weight:700}.brief film-agent-start{display:block;margin-top:12px}html[lang=zh-CN] .letterpress>p#deck{max-width:20em}
 @media(max-width:780px) and (min-height:651px){.journey{margin-top:-52px}.letterpress{top:calc(52px + 2.4%)}.engraving{inset:25% 1.5% 8% 5%}.bar{background:var(--paper)}}
+
+.sound-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-top: .85rem; font-size: .85rem; }
+.sound-links a { color: inherit; text-underline-offset: .22em; }

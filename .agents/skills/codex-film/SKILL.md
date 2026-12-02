@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `assembly-line-diagram`, read the copied starter’s FOLEY.md. Spot each physical contact on the picture clock, keep its credited recording and compare the solo effects with the encoded full mix.
+
 For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison. For mechanical sound, follow the kit’s SOUND.md. Spot the attack and decay from the model clock, distinguish moving and stationary phases, and check the contact in the encoded mix.
 
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films. For a Gemini soundtrack revision, follow the starter’s SOUND.md and retain the generated recording, timed Foley and separate auditions.
