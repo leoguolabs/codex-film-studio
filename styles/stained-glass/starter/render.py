@@ -74,5 +74,5 @@ def main():
     if any(not (cache/f'{i:05}.jpg').exists() for i in requested):raise ValueError('Missing frames')
     if not args.frames:
         output=ROOT/args.output
-        encode(cache,ROOT/'audio/mix.wav',total/24,output)
+        encode(cache,ROOT/'audio/mix.wav',total/24,output,mastered_mix=film.get('mastered_mix', False))
 if __name__=='__main__':main()
