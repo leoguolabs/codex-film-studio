@@ -290,13 +290,17 @@ def render_guide(style, content, group, base, prefix, lang, date, revision, stri
     preview = loc(style, 'preview', lang) or style.get('poster','')
     links = {}
     if (landing := style.get('landing')) and landing.get('access') != 'local':
-        links[landing['page']] = ('风格展示' if zh else 'Style showcase', '')
+        landing_label = loc(landing, 'title', lang) or ('风格展示' if zh else 'Style showcase')
+        links[landing['page']] = (landing_label, '')
     for sample in style.get('showcases', []):
         if sample['access'] == 'release':
             links[sample['page']] = (loc(sample, 'title', lang), sample.get('anchor', ''))
     resources = []
     for path, (label, anchor) in links.items():
         href = canonical(base, path) + ('?lang=zh' if zh else '')
+        # A titled cover and a screening can occupy different parts of one page.
+        if anchor and landing and path == landing['page'] and landing.get('title') and landing.get('access') != 'local':
+            resources.append((href, loc(landing, 'title', lang)))
         if anchor:
             href += '#' + quote(anchor, safe='')
         resources.append((href, label))

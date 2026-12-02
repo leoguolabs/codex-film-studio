@@ -4142,7 +4142,9 @@
         "card_action_zh": "翻开《格间一瞬》",
         "readme_action": "Open Between the Panels",
         "readme_action_zh": "翻开《格间一瞬》",
-        "pinned_webp_revision": "a9279406f7cb7868757010f028eb7c8dfaf1bd79"
+        "pinned_webp_revision": "a9279406f7cb7868757010f028eb7c8dfaf1bd79",
+        "title": "Between the Panels",
+        "title_zh": "格间一瞬"
       }
     }
   ],
