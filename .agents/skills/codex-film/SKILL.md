@@ -22,7 +22,7 @@ For `gilded-miniature`, follow the starter’s SOUND.md for Gemini source retent
 
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
-For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.
+For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison. Use the style’s [sound method](../../../styles/urban-sketch/starter/SOUND.md) to commission music and spot recorded contacts against the locked picture.
 
 For `one-bit-inquiry`, stage the clue, witness and moving observer together before drawing the scene in two inks. Read the style guide for the frozen action, engraved casebook and recorded sound. The blank starter includes a pair of tools for measuring every decoded frame and aligning corresponding shots.
 
@@ -167,6 +167,6 @@ For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md.
 
 For `watercolor`, use the transparent bristle, field-journal and diagram kit. Paint new specimens and tie their physical actions to the measured English takes. For an independent transfer, supply only the standalone `watercolor-field-journal-film` skill and retain its first encode before comparative review.
 
-For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores.
+For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores. For a new score or sound revision, follow starter/SOUND.md. Generate a distinct Gemini instrumental and frame-spot credited material recordings; deliver the updated mix and solo auditions.
 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.

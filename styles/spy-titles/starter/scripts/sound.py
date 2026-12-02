@@ -7,8 +7,18 @@ from scipy.signal import butter,sosfilt,resample_poly
 from math import gcd
 from mido import Message,MidiFile,MidiTrack,MetaMessage
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--bank',type=Path,required=True)
+p.add_argument('--bank',type=Path,help='Render the authored MIDI arrangement instead of the recorded edition')
+p.add_argument('--edition',type=Path,default=None,help='Recorded score and material-effects edit plan')
 a=p.parse_args()
+edition = a.edition or Path('content/sound-edition.json')
+if a.edition and a.bank:
+    p.error('Choose one score source per render.')
+if not a.bank:
+    if not edition.is_file():
+        p.error('Supply a recorded score plan in content/sound-edition.json or --edition, or a MIDI bank via --bank.')
+    from mix_recorded import mix
+    mix(edition, Path('audio'))
+    raise SystemExit(0)
 film=json.loads(Path('content/narration.json').read_text())
 score=json.loads(Path('content/score.json').read_text())
 cues=json.loads(Path('content/cues.json').read_text())
