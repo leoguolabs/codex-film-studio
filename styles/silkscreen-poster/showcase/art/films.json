@@ -1,0 +1,125 @@
+[
+  {
+    "id": "salt",
+    "title": "Before the Flats Turn White",
+    "zh": "盐田泛白之前",
+    "summary": "A worker leaves before dawn. The lamp on the wind pump is still lit when the salt crust gives under his rake.",
+    "summaryZh": "天还没亮，巡盐人就出了门。耙齿划开盐壳，回头看，风泵上的那盏灯还亮着。",
+    "seconds": 48,
+    "poster": "art/salt-screen.webp",
+    "captions": "art/salt.vtt",
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/salt-road.mp4",
+      "sha256": "54c442bc6c0d8086ccd45c32d80eca07d95d38a98fa884c41a4056779cec5777",
+      "bytes": 37457920
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/salt-score.mp3",
+      "sha256": "cd24f5bb4ec4f5209ce567a5d48c0a089ac56928db227235e7a96ba1cf8e2834",
+      "bytes": 936336
+    },
+    "chapters": [
+      {
+        "at": 0,
+        "en": "Wind pump",
+        "zh": "风泵"
+      },
+      {
+        "at": 9.1,
+        "en": "Intake gate",
+        "zh": "进水闸"
+      },
+      {
+        "at": 16.0,
+        "en": "Salt pans",
+        "zh": "盐池"
+      },
+      {
+        "at": 22.0,
+        "en": "First raking",
+        "zh": "第一耙"
+      },
+      {
+        "at": 29.0,
+        "en": "Salt house",
+        "zh": "盐仓"
+      },
+      {
+        "at": 37.4,
+        "en": "Return walk",
+        "zh": "归途"
+      },
+      {
+        "at": 42.5,
+        "en": "First light",
+        "zh": "晨光"
+      }
+    ],
+    "narration": [
+      "At four in the morning, I can still see the lamp.",
+      "It hangs from the old wind pump.",
+      "I lift the gate. The sea slips in without a sound.",
+      "Further down, yesterday's water has left a crust.",
+      "My rake finds it before my eyes do.",
+      "One barrow for the salt house. Then another.",
+      "On the walk back, the lamp is still burning.",
+      "But now the whole field shines."
+    ]
+  },
+  {
+    "id": "canal",
+    "title": "A Stair in the Water",
+    "zh": "水中的一级台阶",
+    "summary": "A map shows a flat blue line. Aboard a narrowboat, a passenger watches a brick wall slide down past the window as the lock fills.",
+    "summaryZh": "地图上的运河是一条平直的蓝线。闸室蓄水时，船上的乘客看见舷窗外的砖墙一寸寸往下走。",
+    "seconds": 44,
+    "poster": "art/canal-screen.webp",
+    "captions": "art/canal.vtt",
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/alder-canal.mp4",
+      "sha256": "a0ff61f017c40c91c4a0165e99828f3958aaf63ec63b1e2566f775e05dd6e0dd",
+      "bytes": 37037479
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-v1/canal-score.mp3",
+      "sha256": "22894840f958d2018133a515684728662d13102ef5bc8dfcc46226e29009b6fe",
+      "bytes": 856872
+    },
+    "chapters": [
+      {
+        "at": 0,
+        "en": "Lower reach",
+        "zh": "下游"
+      },
+      {
+        "at": 10,
+        "en": "Oak gates",
+        "zh": "橡木闸门"
+      },
+      {
+        "at": 17,
+        "en": "Mill lock",
+        "zh": "磨坊船闸"
+      },
+      {
+        "at": 30,
+        "en": "Upper pound",
+        "zh": "上游水道"
+      },
+      {
+        "at": 37,
+        "en": "Night reach",
+        "zh": "入夜"
+      }
+    ],
+    "narration": [
+      "On my map, the canal was one flat blue line.",
+      "Then our boat came to a step.",
+      "Two oak doors swung shut behind us.",
+      "The keeper raised a paddle. Water rushed in from above.",
+      "I watched the bricks slip down past my elbow.",
+      "At the top, the gates opened. We floated out.",
+      "I pencilled one small stair into the blue line."
+    ]
+  }
+]

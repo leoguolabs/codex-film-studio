@@ -1,0 +1,40 @@
+{
+  "release": "gilded-miniature-folios-v1",
+  "archive": {
+    "name": "gilded-folios-captions.tar.gz",
+    "bytes": 1187,
+    "sha256": "76e42afd87d70548a151988c01e7f4f6c3644bf9d976c105b2a8813fe7087a20",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/gilded-folios-captions.tar.gz"
+  },
+  "files": [
+    "media/bell.vtt",
+    "media/films.json",
+    "media/heron.vtt"
+  ],
+  "streams": [
+    {
+      "name": "bell-score.m4a",
+      "bytes": 1129489,
+      "sha256": "4109883735c5f0165b3b78b803f9f4ec9cc0ea281e98053ce8256e51093b2aeb",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/bell-score.m4a"
+    },
+    {
+      "name": "bell.mp4",
+      "bytes": 45590893,
+      "sha256": "f9fbef453bf7786378290dbedd88b981e182aacd04d1da9cd75491917c1a7b99",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/bell.mp4"
+    },
+    {
+      "name": "heron-score.m4a",
+      "bytes": 1131919,
+      "sha256": "ba6d525b711823d315aaeb85175801f9594d6a3f6a0ac0b9d5db7ec26a12f005",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/heron-score.m4a"
+    },
+    {
+      "name": "heron.mp4",
+      "bytes": 143907986,
+      "sha256": "bdffb3762ca523e7626d9cc226ceb6539a668eca220ded8b0c3df4d19420634d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-miniature-folios-v1/heron.mp4"
+    }
+  ]
+}
