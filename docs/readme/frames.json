@@ -847,6 +847,40 @@
       "treatment": "Complete frame of the heron taking flight, resized to 768 × 432."
     },
     {
+      "style": "silkscreen-poster",
+      "source_video": "Before the Flats Turn White / English master",
+      "source_sha256": "54c442bc6c0d8086ccd45c32d80eca07d95d38a98fa884c41a4056779cec5777",
+      "title": "Before the Flats Turn White",
+      "title_zh": "盐田泛白之前",
+      "seconds": 9.0,
+      "frame": 216,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/silkscreen-poster.jpg",
+      "image_sha256": "206ec06983b18029c8f34b1fde273f0c6ae8ad637ce54d37b2769b0fc374262b",
+      "treatment": "Uncropped film frame, resized to 768 × 432."
+    },
+    {
+      "style": "gilded-miniature",
+      "source_video": "A Star for the Bell / English master",
+      "source_sha256": "f9fbef453bf7786378290dbedd88b981e182aacd04d1da9cd75491917c1a7b99",
+      "title": "A Star for the Bell",
+      "title_zh": "给钟一颗星",
+      "seconds": 32.5,
+      "frame": 975,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/gilded-miniature.jpg",
+      "image_sha256": "16ca976468c0cba2b0fe7ea8d4d49439d39337da0d0c6180b2142b10c2169a5e",
+      "treatment": "Full frame from the final render sequence, resized to 768 × 432."
+    },
+    {
       "style": "stick-explainer",
       "source_video": "Who’s in the Middle? / English master",
       "source_sha256": "c2681c9aa4e3ec2b7c3d55770d2dfa0a721a10dc07b32ac465d65ec0ba2d05ff",

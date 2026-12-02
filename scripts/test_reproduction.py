@@ -127,6 +127,24 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'silkscreen-poster':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'engine/silk.mjs', 'scripts/sound.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        film = json.loads((p / 'content/film.json').read_text())
+                        self.assertEqual((film['duration'], film['stops']), (0, []))
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'package.json').read_text())['dependencies'],
+                                         json.loads((p / 'package-lock.json').read_text())['packages']['']['dependencies'])
+                        continue
+                    if entry['id'] == 'gilded-miniature':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'paint.js', 'scene.js',
+                                      'sound.py', 'fonts/IMFellEnglish-Regular.ttf', 'fonts/Uncial.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual(film['duration'], 0)
+                        for track in ('lines', 'notes', 'effects'):
+                            self.assertEqual(film[track], [])
+                        continue
                     if entry['id'] == 'watercolor':
                         for name in (entry['renderer_entry'], entry['render_script'], 'engine/brush.cjs', 'master.py'):
                             self.assertTrue((p / name).is_file(), name)

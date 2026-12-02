@@ -16,6 +16,8 @@ authored scenes and assets. `methods/` holds cross-style workflows only.
 
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films.
 
+For `gilded-miniature`, stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
+
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
 For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.
@@ -27,6 +29,8 @@ For `telestrator`, use the tracked marker and broadcast kit. Select real sports 
 For `visual-investigation`, use the evidence desk kit and build from primary moving records, photographs and documents. The dedicated `visual-investigation-film` skill supports a fresh-context production. Retain its first encode and pair all decoded frames by shot function.
 
 For `workbench-clay`, read the copied STYLE.md and starter README. Use the practical wooden set, simple round-headed clay puppets, quiet poses on twos and quick contacts on ones. On a restrained revision, preserve the selected sculpt and tune the clay colour and a few proportions. Time the English dialogue, Gemini score and recorded Foley to the picture edit. The style README links to the public screening of its sole example, *Ring Quietly*. For an independent trial, use the blank kit and a neutral brief until the first encode is saved. Open the example for comparison afterward.
+
+For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the new subjects with the opaque plate stage and draw the changing places at three scales. Use silkscreen-travel-film in a fresh context for an independent second film. Preserve the first encode before both directions of frame comparison.
 
 For `impasto`, use the copied STYLE.md, the plate API in README.md, and its dedicated npm render commands. Calibrate a close-up and moving action with the actual height-field renderer. The project’s scripts/compare_frames.py supports two-way per-frame checks within matched shot roles. For a requested independent transfer, give the fresh production only the skill kit, then compare its first encoded result with the reference. On a motion or sound revision, compare both cuts at native speed, keep the accepted music source and stems, and give the film showcase a visible music-making section with the actual generator, source/film edit points, credits and separate auditions.
 
