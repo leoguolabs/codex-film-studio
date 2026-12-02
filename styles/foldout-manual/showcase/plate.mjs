@@ -103,7 +103,7 @@ export function mountPlate(canvas,onUpdate) {
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(render);}
   for(const [key,src] of Object.entries({reader:'reader.webp',pin:'pin-detail.webp'})){
-    const img=new Image();img.onload=()=>{assets[key]=img;schedule();};img.src=new URL(src,import.meta.url);
+    const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{assets[key]=img;schedule();};img.src=new URL(src,import.meta.url);
   }
   new ResizeObserver(schedule).observe(canvas);schedule();
   return p=>{progress=clamp(p);schedule();};

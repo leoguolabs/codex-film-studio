@@ -4033,7 +4033,8 @@
         "card_action": "Assemble the street library",
         "card_action_zh": "滚动装配街角书柜",
         "readme_action": "Unfold the illustrated manual",
-        "readme_action_zh": "展开折页，滚动装配"
+        "readme_action_zh": "展开折页，滚动装配",
+        "pinned_webp_revision": "fc9cd7d6882aeede05248bbaf1efa7385d0655c1"
       },
       "public_assets": "styles/foldout-manual/demo-assets.json",
       "preview": "docs/readme/frames/foldout-manual.jpg",
