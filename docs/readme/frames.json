@@ -1083,6 +1083,23 @@
       "image": "docs/readme/frames/manga-panels.jpg",
       "image_sha256": "38b30564605da4dc072ead073c42e4842e76b7b7c7b409b2e87d1c91a6c7823c",
       "treatment": "Complete frame of the projectionist, resized for the gallery."
+    },
+    {
+      "style": "night-shift-cels",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4",
+      "source_sha256": "7a402a3d239361710fe01530b50d3750103a71c7e4e90eb20a8d1af8b648c028",
+      "title": "Borrowed Light",
+      "title_zh": "借来的光",
+      "seconds": 22.958333333333332,
+      "frame": 551,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/night-shift-cels.jpg",
+      "image_sha256": "f9ee7d75bc566658b784870a1a33c7347589e597dd8820704e7c1e33689117f5",
+      "treatment": "Complete film frame of the keeper at the hand crank, resized for the gallery."
     }
   ]
 }

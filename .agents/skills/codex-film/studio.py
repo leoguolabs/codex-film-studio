@@ -167,6 +167,8 @@ def prepare(project):
         style = "spy-titles"
     if (project / "rig.mjs").is_file() and (project / "LICENSE-rig.txt").is_file():
         style = "stick-explainer"
+    if (project / "lib/expose.js").is_file() and (project / "lib/post.js").is_file():
+        style = "night-shift-cels"
     doctor(style)
 
     def run(cmd):
@@ -176,13 +178,15 @@ def prepare(project):
         run(["npm", "ci"])
         if style == "risograph" and not os.environ.get("RISO_CHROMIUM"):
             run(["npx", "playwright-core", "install", "chromium"])
+        if style == "night-shift-cels" and not os.environ.get("CEL_RENDER_BROWSER"):
+            run(["npx", "playwright-core", "install", "chromium"])
         scripts = json.loads((project / "package.json").read_text()).get("scripts", {})
         if "setup-renderer" in scripts:
             run(["npm", "run", "setup-renderer"])
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+        python = lightbox_python() if style in {"night-shift-cels", "assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
