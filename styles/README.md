@@ -651,7 +651,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>58 / <code>pen-plotter</code></sub>
 <h3>Lamplit Plotter</h3>
 <sub>灯下绘图仪</sub>
-<p>In Follow the Red Line, a mechanical pen traces still water in The Quiet Between Two Ripples and draws a gear flower in The Seventh Lap.</p>
+<p>Follow the red pen through The Quiet Between Two Ripples and The Seventh Lap, then listen to each film’s score and the nib on paper.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the red line</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">Follow the Red Line · two plotter films</a> · <a href="../styles/pen-plotter/STYLE.md">Style guide</a> · <a href="../styles/pen-plotter/prompt.txt">Prompt</a> · <a href="../styles/pen-plotter/starter">Project files</a></sub>
 </td>
