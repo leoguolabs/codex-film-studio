@@ -21,3 +21,8 @@ rail before it crosses the runner a frame early. Check the first dark connection
 in the encoded picture and the attack in the final mix. If orchestration moves
 the audible attack, choose the closest displayed pose again and rebuild the
 course from those times.
+
+Stream the displayed BGR frames through `encode.write_picture` to retain
+a neutral grey ground and tag the Rec.709 matrix and transfer. Supply the
+output dimensions and exact rational display rate; include every hold. Mux
+the accepted score and dialogue into that locked picture.
