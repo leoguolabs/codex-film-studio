@@ -63,7 +63,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**48 种风格** · 44 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**49 种风格** · 45 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -550,6 +550,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Illuminated Folktale</sub>
 <p>女孩替一只白鹭解开脚上的旧钟绳。浓雾吞没海港时，她又握住了那根绳。沿着彩饰手抄本般的海岸，听钟声怎样穿过雾。</p>
 <p><b>创作起步包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh">走进画中海岸</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/copperplate.jpg" alt="铜版博物图谱 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>copperplate</code></sub>
+<h3>铜版博物图谱</h3>
+<sub>Copperplate Studies</sub>
+<p>在两部手工敷色的铜版短片里，沿扇贝的壳肋追到壳缘，再跟着槭果的翅脉找到种室。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh">进入铜版博物图谱</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
