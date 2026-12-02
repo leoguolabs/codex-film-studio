@@ -60,6 +60,8 @@ For `isometric-route`, follow one marked object through a continuous 30-degree m
 
 For `copperplate`, adapt the blank intaglio stage to a new specimen. Track the burin to the printed line, move the loupe over the same structure and keep ink visible through the final wash. The style README links to the bilingual print cabinet.
 
+For a copperplate sound revision, use the copied starter’s SOUND.md to edit a retained Gemini performance, record Foley contacts by frame and verify the muxed picture.
+
 ## Start from the user's brief
 
 A natural-language request is sufficient to start. The Agent

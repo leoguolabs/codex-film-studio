@@ -23,3 +23,5 @@ At frame zero and a second later, check that the freshly cut dark groove and its
 A detail can have a world-space waypoint [x,y] for its leader. Route the line above or beside the writing. The footer is cut after the final subtitle slip lifts. If the viewer has too little reading time, add `read_hold` in seconds to plate.json and adjust the narration duration to the resulting film length. The rolled tissue follows that hold. Check the whole frame sequence and the final encoded audio.
 
 The mixer uses retained CC0 Versilian harp, bowed strings and pizzicato samples. Each file and its origin are listed in audio/instruments/sources.json. Supply an original motif and progression per film. Optional `score.cello` entries are [seconds, MIDI pitch, duration]. Keep the low instrument out of the pause before the wash.
+
+For a Gemini score or a sound-only revision, follow [the recorded-score and Foley workflow](SOUND.md). Use the returned recording, align audible material contacts to picture frames and retain the final musical decay.

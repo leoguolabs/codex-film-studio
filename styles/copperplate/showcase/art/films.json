@@ -3,51 +3,51 @@
   "assets": [
     {
       "name": "maple-1080p.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-1080p.mp4",
-      "bytes": 59524126,
-      "sha256": "d7d048c3f65b149440096286ca2ff4cb94f671e21f7d63fb31dcb728e68ebc21"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-1080p.mp4",
+      "bytes": 59545953,
+      "sha256": "6e254569d53dd2890f1bfc95705e22638954c52a631f34d66dbc7f1d8f96150e"
     },
     {
       "name": "maple-foley.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-foley.m4a",
-      "bytes": 331127,
-      "sha256": "13e6527559bda613a9e1aa6a54a503db845cfbe063e29c678b7eb82db985881f"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-foley.m4a",
+      "bytes": 388983,
+      "sha256": "ca1461c2a39e42759f4691d321c88d345ec7299dbcd52808fc5c1ea277fbbe9d"
     },
     {
       "name": "maple-music.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-music.m4a",
-      "bytes": 627200,
-      "sha256": "81bb0bb92288545fc1a43b8297ee881ae03f8e10540e3d057695ac1f5dbfe466"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-music.m4a",
+      "bytes": 938560,
+      "sha256": "f4b16980456845b5e9c17c044d00a997f937721b4f3c82918001c1bb08c0eb22"
     },
     {
       "name": "maple.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple.mp4",
-      "bytes": 10162630,
-      "sha256": "ecabe5f298bdaa567cee842f81a54100c27a49ca7780b05bb1b1f3ce27788d1f"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple.mp4",
+      "bytes": 10326150,
+      "sha256": "04b7491da8b7b87c74da3b592ce8923459285bc572416a240ae32090f84ee590"
     },
     {
       "name": "shell-1080p.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-1080p.mp4",
-      "bytes": 72745113,
-      "sha256": "ad0deebe9c8bfe7ee2f1d12dfd78055d1bed08accbe863694b52d26c4018afa2"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-1080p.mp4",
+      "bytes": 72770737,
+      "sha256": "c07a9ab61ecc64e773e62057f5bbd031600787116fa89eb8a826d5d44bdb3424"
     },
     {
       "name": "shell-foley.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-foley.m4a",
-      "bytes": 335422,
-      "sha256": "1a252b041c5245fb1f970b3b97130cc2ebce744810acde462a67a72624d30f33"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-foley.m4a",
+      "bytes": 389224,
+      "sha256": "0db2bc522a99fb92194e3f9ba3cd3f5c2f66fc2e09097519a4cdca1c642592c7"
     },
     {
       "name": "shell-music.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-music.m4a",
-      "bytes": 730544,
-      "sha256": "693614480949eb1a8a25e7956902a5bcfeff7d6670cd962a30f6e83989b9c70d"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-music.m4a",
+      "bytes": 1083561,
+      "sha256": "310aff80a110f9bb3cce8cfd271a768a01fbdca49eb5da5582bbdb3973f442b9"
     },
     {
       "name": "shell.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell.mp4",
-      "bytes": 13515618,
-      "sha256": "0efe9807c715623d3c5eb37e1ae4bf580e0d1f944d46ff71e07947891cc37b64"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell.mp4",
+      "bytes": 13701128,
+      "sha256": "4851c8bb68b695aabe99e19541966919bad4cb4dce92202f0606036e0fde114f"
     }
   ]
 }
