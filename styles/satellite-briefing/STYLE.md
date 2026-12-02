@@ -77,6 +77,9 @@ For a range line, use a documented distance model and one shared progress value
 for the line endpoint and counter. Round only the displayed result. A direct
 surface distance is not a driving or rail distance. An itinerary count may be
 shown as an itinerary count; it must not stand in for a measurement.
+For a coast-to-coast reading, choose the points on the coast segments rather
+than the nearest stored vertices. Check the two ends over the most detailed
+photograph after projection. An accurate counter can still terminate offshore.
 
 Optional real-footage inserts are spatially linked to the identified subject.
 Reveal the clip, backing, brackets, title and leader with compatible masks and
