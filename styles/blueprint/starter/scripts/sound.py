@@ -7,6 +7,8 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, resample_poly, sosfilt
 
+from material_foley import recorded_effects
+
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 48000
 
@@ -126,17 +128,42 @@ def effect(kind, dur, rng):
     return wave / (np.max(abs(wave)) + 0.0001)
 
 
+def foley_track(data, duration):
+    sheet = data.get("recorded_foley")
+    if sheet:
+        cues = json.loads((ROOT / sheet).read_text())
+        return recorded_effects(ROOT, cues, duration, RATE)
+    n = round(duration * RATE)
+    foley = np.zeros((n, 2))
+    rng = np.random.default_rng(data.get("seed", 109))
+    for sec, kind, duration, level, pan in data["effects"]:
+        a = round(sec * RATE)
+        if not 0 <= a < n:
+            raise ValueError("Foley outside film")
+        sig = effect(kind, duration, rng)[: n - a] * level
+        foley[a : a + len(sig)] += sig[:, None] * np.sqrt(
+            [(1 - pan) / 2, (1 + pan) / 2]
+        )
+    return foley
+
+
 def main():
     arg = argparse.ArgumentParser()
     arg.add_argument(
         "--bank", type=Path, default=ROOT / "audio/instruments/GeneralUser-GS.sf2"
     )
+    arg.add_argument("--foley-only", action="store_true", help="Render the effects stem for audition")
     args = arg.parse_args()
     data = json.loads((ROOT / "content/sound.json").read_text())
     d = json.loads((ROOT / "content/drawing.json").read_text())
     cues = json.loads((ROOT / "content/cues.json").read_text())
     folder = ROOT / "audio"
     folder.mkdir(exist_ok=True)
+    foley = foley_track(data, d["duration"])
+    if args.foley_only:
+        peak = np.max(np.abs(foley), initial=0)
+        sf.write(folder / "foley.wav", foley / max(1, peak / 0.96), RATE, subtype="PCM_24")
+        return
     raw = performance(data, folder, args.bank)
     n = round(d["duration"] * RATE)
     axis = np.arange(n) / RATE
@@ -151,7 +178,6 @@ def main():
         music *= (1 - cut)[:, None]
     voice = np.zeros(n)
     duck = np.ones(n)
-    foley = np.zeros((n, 2))
     for c in cues:
         raw, sr = sf.read(ROOT / c["wav"])
         g = math.gcd(sr, RATE)
@@ -169,15 +195,6 @@ def main():
             np.clip((c["speech_end"] + 0.28 - axis) / 0.28, 0, 1),
         )
         duck = np.minimum(duck, 1 - 0.62 * e)
-    rng = np.random.default_rng(data.get("seed", 109))
-    for sec, kind, duration, level, pan in data["effects"]:
-        a = round(sec * RATE)
-        if not 0 <= a < n:
-            raise ValueError("Foley outside film")
-        sig = effect(kind, duration, rng)[: n - a] * level
-        foley[a : a + len(sig)] += sig[:, None] * np.sqrt(
-            [(1 - pan) / 2, (1 + pan) / 2]
-        )
     final = (
         voice[:, None] + music * duck[:, None] + foley * (0.55 + 0.45 * duck[:, None])
     )

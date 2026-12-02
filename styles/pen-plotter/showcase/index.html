@@ -119,7 +119,7 @@
               preload="none"
               poster="art/water.webp"
               aria-label="The Quiet Between Two Ripples"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Quiet-Between-Two-Ripples.mp4"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
             >
               <track
                 kind="captions"
@@ -140,7 +140,7 @@
             </p>
             <a
               id="mp4"
-              href="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/The-Quiet-Between-Two-Ripples.mp4"
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
               data-zh="打开 MP4 ↗"
               >Open MP4 ↗</a
             >
@@ -167,11 +167,11 @@
             </h2>
             <p
               class="sound-copy"
-              data-zh="落笔时，纸面响起细细的刮擦声。把室内乐单独放出来，再听电机怎样跟着笔尖加速。"
+              data-zh="先听夹爪合拢的轻响。笔尖悬空时，只有滑架在走；一落到纸上，就多了一层细细的摩擦声。切换到配乐，可以单独听 Gemini 为这张图纸写的曲子。"
             >
-              When the nib touches down, the paper scratches back. Play the
-              chamber score on its own, then listen to the motors gather speed
-              with the pen.
+              Listen for the jaws catching the pen. The carriage runs alone until the nib
+              touches down and the paper starts to rasp. Switch tracks to hear
+              the Gemini score for each drawing.
             </p>
           </div>
           <div class="audition">
@@ -189,10 +189,11 @@
                 data-zh="电机与笔尖"
               >
                 Motors &amp; nib</button
-              ><button data-track="score" aria-pressed="false" data-zh="室内乐">
-                Chamber score
+              ><button data-track="score" aria-pressed="false" data-zh="配乐">
+                Film score
               </button>
             </div>
+            <p id="track-label" class="track-label" aria-live="polite"></p>
             <canvas
               id="wave"
               width="800"
@@ -204,7 +205,7 @@
               preload="none"
               id="audio"
               aria-label="Plotter sounds"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-screening-v1/water-machine.m4a"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/water-machine.m4a"
             ></audio>
           </div>
         </div>
@@ -233,6 +234,6 @@
       </footer>
     </main>
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
-    <script type="module" src="showcase.mjs"></script>
+    <script type="module" src="showcase.mjs?v=sound-v2"></script>
   </body>
 </html>

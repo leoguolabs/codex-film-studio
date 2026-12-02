@@ -50,16 +50,15 @@ function updateFilmText() {
 }
 function updateSound(reload) {
   const f=getFilm(audioFilm); if(!f) return;
-  const score=track==='score';
-  const note=score ? choose(...f.scoreName) : activeFoley(f.id);
-  $('sound-caption').textContent=note;
-  audio.setAttribute('aria-label',name(f)+' · '+choose(score?'original score':'Foley',score?'原创配乐':'拟音'));
+  const trackName = track==='foley' ? choose('Foley','拟音') : track==='performance' ? choose('full Gemini performance','Gemini 完整原曲') : choose('film score','片中配乐');
+  $('sound-caption').textContent = track==='foley' ? activeFoley(f.id) : choose(...f.scoreName);
+  audio.setAttribute('aria-label',name(f)+' · '+trackName);
   all('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===track)));
   $('audio-film').value=audioFilm;
   if(reload) {audio.pause();audio.src=f[track];audio.load();}
 }
 function activeFoley(id) {
-  return id==='tide' ? choose('Pencil strokes, clock ticks and a drop of water.','笔尖划线、时钟走动、一滴水落下。') : choose('Sliding stock, spring travel and the strike of the dies.','纸张滑动、弹簧回位、上下模合拢。');
+  return id==='tide' ? choose('Graphite, mooring line, three folded facets and drops on the sheet.','铅笔划线、绳索受力、纸船折起，以及落在纸上的水滴。') : choose('A dry first pull, a packing sheet sliding in and the loaded strike of the dies.','手柄第一次空行，垫纸滑入，第二次拉下时上下模才压实。');
 }
 function language() {
   document.documentElement.lang=choose('en','zh-CN');
@@ -108,7 +107,7 @@ $('audio-film').addEventListener('change',e=>{audioFilm=e.target.value;updateSou
 all('[data-track]').forEach(b=>b.addEventListener('click',()=>{if(track!==b.dataset.track){track=b.dataset.track;updateSound(true);}}));
 exposePrint();language();
 try{
-  const response=await fetch('media/films.json');
+  const response=await fetch('media/films.json?edition=sound-v2');
   if(!response.ok) throw Error('Programme '+response.status);
   films=await response.json();
   selectFilm(active);

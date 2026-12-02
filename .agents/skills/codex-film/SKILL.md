@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `assembly-line-diagram`, read the copied starter’s FOLEY.md. Spot each physical contact on the picture clock, keep its credited recording and compare the solo effects with the encoded full mix.
+
 For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison. For mechanical sound, follow the kit’s SOUND.md. Spot the attack and decay from the model clock, distinguish moving and stationary phases, and check the contact in the encoded mix.
 
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films. For a Gemini soundtrack revision, follow the starter’s SOUND.md and retain the generated recording, timed Foley and separate auditions.
@@ -46,7 +48,7 @@ fonts or successful rendering alone do not establish the example's quality.
 
 For `ukiyoe`, use the copied plate renderer, its STYLE.md and project README. Author new actions, generate the voice and check the moving print, registration and scroll reveal. For an independent skill trial, give a fresh context only the kit and the new brief. Retain its first encode before comparative review. For a performer or soundtrack, follow the ukiyoe starter’s PERFORMANCE-AND-MUSIC.md. Draw every illustration in code, isolate the rigid head from the arm joints, and compare face crops through the full working gesture. Preserve the drawing source, timings, music prompts and masters. Credit the actual music source and give the showcase a score-only audition.
 
-For `blueprint`, draw a new instrument and test on one folded cyanotype. The [Cyanotype Drawing Office](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html) exhibits the paper, mechanical contact and relief in two English films. Use the copied kit for drafting, sound and review.
+For `blueprint`, draw a new instrument and test on one folded cyanotype. The [Cyanotype Drawing Office](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html) exhibits the paper, mechanical contact and relief in two English films. Use the copied kit for drafting and review. For a sound pass, spot the drawn contacts against source recordings using [the cyanotype Foley method](../../../styles/blueprint/starter/FOLEY.md).
 
 For `colored-pencil`, use the bundled perspective world and graphite lens in the copied kit. Follow its README for geometry, surface anchors, pressure and the serialized final mux. For skill-only transfer, keep the new production context free of reference material until its first encoded film is saved. Give the film showcase a visible music section with the actual generator, track title, generation brief, timeline edit and separate score and effects players. Retain the accepted source audio and credit the field recordings.
 
@@ -176,3 +178,5 @@ For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.
 
 For Moving Manga Panels, use the screened page stage and the stand-alone manga-panels-film kit. Follow the starter’s FOLEY.md to spot and verify physical contacts against the finished animation.
+
+For Lamplit Plotter (`pen-plotter`), use the [plotting-bench Foley guide](../../../styles/pen-plotter/starter/SOUND.md) to place recorded carriage, nib and rack sounds on the machine clock.

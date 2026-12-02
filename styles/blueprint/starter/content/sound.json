@@ -1,1 +1,8 @@
-{"bpm":104,"seed":14,"parts":[],"effects":[],"rests":[]}
+{
+  "bpm": 104,
+  "seed": 14,
+  "parts": [],
+  "effects": [],
+  "rests": [],
+  "recorded_foley": "content/foley.json"
+}

@@ -767,3 +767,10 @@ footer a {
     object-position: center;
   }
 }
+
+.audition .track-label {
+  margin: 1.15rem 0 0;
+  color: #624c39;
+  font-family: Georgia, "Songti SC", serif;
+  font-style: italic;
+}
