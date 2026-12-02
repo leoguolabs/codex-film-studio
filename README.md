@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Gilded Miniature · turn the gold leaf ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">The Bell Under the Tide · enter the painted coast ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en">Quayside Sketchbook · follow the mooring line ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en">Score Track · wind the clock ↗</a> ·
@@ -63,7 +64,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**48 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**49 styles** · 45 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -550,6 +551,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>彩饰手抄本动画</sub>
 <p>A girl frees a heron from an old bell rope. When fog closes over the harbour, she reaches for the rope again. Follow her through a coast painted like an illuminated manuscript.</p>
 <p><b>Authoring starter</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">Enter the painted coast</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/gilded-miniature.jpg" alt="Gilded Miniature — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>gilded-miniature</code></sub>
+<h3>Gilded Miniature</h3>
+<sub>金箔彩绘</sub>
+<p>A moving light picks out punched gold across one painted landscape.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Follow the light on the gold leaf</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

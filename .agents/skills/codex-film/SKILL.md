@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `gilded-miniature`, stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
+
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
 For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.
