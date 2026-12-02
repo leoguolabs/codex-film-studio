@@ -229,13 +229,15 @@ def desk_clips(reel, catalog, lang, prefix, revision):
     entries = {style['id']: style for style in catalog['styles']}
     buttons = []
     for index, cut in enumerate(reel['cuts']):
-        style = entries[cut['id']]
+        style = entries.get(cut['id']) or cut['stylePreview']
         name = escape(loc(style, 'name', lang))
-        poster = prefix + (loc(style, 'preview', lang) or style['poster'])
-        if revision:
-            poster += '?v=' + quote(revision, safe='')
+        poster = cut.get('poster') or loc(style, 'preview', lang) or style.get('poster') or cut['stylePreview']['preview']
+        if not poster.startswith('https://'):
+            poster = prefix + poster
+            if revision:
+                poster += '?v=' + quote(revision, safe='')
         buttons.append(
-            f'<button type="button" class="desk-clip" data-shot="{escape(style["id"])}" '
+            f'<button type="button" class="desk-clip" data-shot="{escape(cut["id"])}" '
             f'aria-pressed="{str(index == 0).lower()}" title="{name}" disabled>'
             f'<img src="{escape(poster)}" width="128" height="72" alt="" loading="{"eager" if index < 5 else "lazy"}">'
             f'<span><span class="desk-clip-no" aria-hidden="true">{index + 1:02d}</span>'
