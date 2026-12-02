@@ -3101,7 +3101,6 @@
       "landing": {
         "page": "styles/silkscreen-poster/showcase/index.html",
         "assets": [
-          "styles/silkscreen-poster/showcase/art/bigshoulders.woff2",
           "styles/silkscreen-poster/showcase/art/canal-print.webp",
           "styles/silkscreen-poster/showcase/art/canal-screen.webp",
           "styles/silkscreen-poster/showcase/art/canal.vtt",
@@ -3109,7 +3108,6 @@
           "styles/silkscreen-poster/showcase/art/key.webp",
           "styles/silkscreen-poster/showcase/art/lock.webp",
           "styles/silkscreen-poster/showcase/art/ochre.webp",
-          "styles/silkscreen-poster/showcase/art/outfit.woff2",
           "styles/silkscreen-poster/showcase/art/sage.webp",
           "styles/silkscreen-poster/showcase/art/salt-beds.webp",
           "styles/silkscreen-poster/showcase/art/salt-print.webp",
@@ -3124,7 +3122,8 @@
         "card_action": "Pull the inks",
         "card_action_zh": "拉动刮板",
         "readme_action": "Print Salt & Water",
-        "readme_action_zh": "套印《盐与水》"
+        "readme_action_zh": "套印《盐与水》",
+        "pinned_webp_revision": "c7a7494ab6f1f60a252c74594c526a885461b748"
       },
       "preview": "docs/readme/frames/silkscreen-poster.jpg",
       "preview_zh": "docs/readme/frames/silkscreen-poster.jpg",
