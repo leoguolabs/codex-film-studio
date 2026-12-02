@@ -697,7 +697,7 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <h3>Moving Manga Panels</h3>
 <sub>黑白漫画分格</sub>
 <p>Screened ink drawings, one vermilion prop and panels that split, travel and settle on the beat.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Watch the films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en">Open Between the Panels</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

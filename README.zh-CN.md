@@ -697,7 +697,7 @@ codex plugin add codex-film-studio@visiontrail
 <h3>黑白漫画分格</h3>
 <sub>Moving Manga Panels</sub>
 <p>以黑白网点、朱红道具和踩拍展开的分格演出一个动作。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">观看短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh">翻开《格间一瞬》</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
