@@ -20,7 +20,7 @@ const films = {
   shell:{plate:'IV',seconds:46,title:['The Shell That Writes Two Ways','一枚贝壳，两种读法'],note:['In the magnified shell, fine growth lines preserve a series of former edges.','在扇贝的放大图里，一圈圈生长线记录着旧日的壳缘。'],poster:'art/shell-poster.webp'},
   maple:{plate:'IX',seconds:40,title:['The Maple Keys, Plate IX','槭树的双翅果 · 图版 IX'],note:['A pair of paper wings parts at the joint. Each carries a seed chamber of its own.','一对薄翼从连接处分开。每一枚翅果都带着自己的种室。'],poster:'art/maple-poster.webp'}
 };
-const media = 'https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/';
+const media = 'https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/';
 const stops = all('[data-step]'), buttons = all('[data-film]');
 const front = $('.frontispiece'), proof = $('.movingproof'), player=$('#film'), audio=$('#audio');
 let selected='shell', phase=-1, tile=-1, queued=false, still=0, ready=false;

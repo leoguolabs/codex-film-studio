@@ -8,6 +8,11 @@ from math import gcd
 from chamber import play
 
 root=Path(__file__).resolve().parents[1]
+if (root / "content/sound-edit.json").is_file():
+    from print_mix import mix_recordings
+    mix_recordings(root)
+    raise SystemExit(0)
+
 timeline=json.loads((root/'content/timeline.json').read_text())
 plate=json.loads((root/'content/plate.json').read_text())
 cues=json.loads((root/'content/cues.json').read_text())
