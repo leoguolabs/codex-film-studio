@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**48 styles** · 44 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**49 styles** · 45 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -546,6 +546,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">The Bell Under the Tide</a> · <a href="../styles/illuminated-folktale/STYLE.md">Style guide</a> · <a href="../styles/illuminated-folktale/prompt.txt">Prompt</a> · <a href="../styles/illuminated-folktale/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/copperplate.jpg" alt="Copperplate Studies — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>49 / <code>copperplate</code></sub>
+<h3>Copperplate Studies</h3>
+<sub>铜版博物图谱</sub>
+<p>Read the ribs of a scallop shell and the veins of a maple key in two hand-coloured copperplate films.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en">Open the print cabinet</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">The shell and the maple key</a> · <a href="../styles/copperplate/STYLE.md">Style guide</a> · <a href="../styles/copperplate/prompt.txt">Prompt</a> · <a href="../styles/copperplate/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -600,6 +611,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [乐谱轨道 / Score Track](score-track/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en) · [The Clockmaker’s Run](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [水彩田野手记 / Watercolor Field Journal](watercolor/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en) · [Where the Dune Walks / A Raindrop’s Passenger](https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [彩饰手抄本动画 / Illuminated Folktale](illuminated-folktale/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en) · [The Bell Under the Tide](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening) | `public-source-bundle` | `full` |
+| [铜版博物图谱 / Copperplate Studies](copperplate/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en) · [The shell and the maple key](https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -651,6 +663,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **score-track** — 含轨道与角色制作方法、受重力驱动的动作设计和画面节奏检查工具。每部新片需按演奏重新创作轨道。 Drawing and gravity-driven choreography guide with a frame-cadence tool. Each new route and performance is authored for its film.
 - **watercolor** — 独立的每秒 60 帧绘制工具，支持重绘题材、英文配音和分轨混音。 Independent 60 fps painting kit with authored subjects, English voice and stereo stems.
 - **illuminated-folktale** — 起步包提供绘景、人物动作、运镜与声音的制作方法和空白分镜表。展映影片另附可编辑工程。 The starter includes a directing guide and a blank shot sheet for paint, performance, camera and sound. The published film has a separate editable production archive.
+- **copperplate** — 可编辑铜版舞台，支持重新绘制题材并制作英文声轨。 Generic intaglio stage with author-drawn specimens and English sound.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

@@ -1,0 +1,53 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "maple-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-1080p.mp4",
+      "bytes": 59524126,
+      "sha256": "d7d048c3f65b149440096286ca2ff4cb94f671e21f7d63fb31dcb728e68ebc21"
+    },
+    {
+      "name": "maple-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-foley.m4a",
+      "bytes": 331127,
+      "sha256": "13e6527559bda613a9e1aa6a54a503db845cfbe063e29c678b7eb82db985881f"
+    },
+    {
+      "name": "maple-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple-music.m4a",
+      "bytes": 627200,
+      "sha256": "81bb0bb92288545fc1a43b8297ee881ae03f8e10540e3d057695ac1f5dbfe466"
+    },
+    {
+      "name": "maple.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/maple.mp4",
+      "bytes": 10162630,
+      "sha256": "ecabe5f298bdaa567cee842f81a54100c27a49ca7780b05bb1b1f3ce27788d1f"
+    },
+    {
+      "name": "shell-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-1080p.mp4",
+      "bytes": 72745113,
+      "sha256": "ad0deebe9c8bfe7ee2f1d12dfd78055d1bed08accbe863694b52d26c4018afa2"
+    },
+    {
+      "name": "shell-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-foley.m4a",
+      "bytes": 335422,
+      "sha256": "1a252b041c5245fb1f970b3b97130cc2ebce744810acde462a67a72624d30f33"
+    },
+    {
+      "name": "shell-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell-music.m4a",
+      "bytes": 730544,
+      "sha256": "693614480949eb1a8a25e7956902a5bcfeff7d6670cd962a30f6e83989b9c70d"
+    },
+    {
+      "name": "shell.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-studies-screening-v1/shell.mp4",
+      "bytes": 13515618,
+      "sha256": "0efe9807c715623d3c5eb37e1ae4bf580e0d1f944d46ff71e07947891cc37b64"
+    }
+  ]
+}
