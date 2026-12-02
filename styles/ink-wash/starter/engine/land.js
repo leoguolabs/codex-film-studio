@@ -127,17 +127,44 @@ export function pine(L, x, y, s, seed = 5, t = 0, wind = 0, flip = 1) {
 }
 
 // Reed: long thin curved stem + a few leaves + plume
-export function reed(L, x, y, h, s, seed = 9, bend = 0, tone = .8) {
+// With an authored rest length, a pressed stalk bows between its fixed root and moving crown.
+function bowedStem(x, y, top, length, direction) {
+  const dx = top[0]-x, dy = top[1]-y, chord = Math.hypot(dx,dy);
+  const sign = direction < 0 ? -1 : 1;
+  const points = amplitude => Array.from({length: 25}, (_, i) => {
+    const u = i/24;
+    return [x + dx*u + sign*amplitude*Math.sin(Math.PI*u), y + dy*u];
+  });
+  let lo = 0, hi = length;
+  if (length > chord) {
+    for (let i=0; i<16; i++) {
+      const mid = (lo+hi)/2, p = points(mid);
+      const arc = p.slice(1).reduce((sum, next, j) =>
+        sum + Math.hypot(next[0]-p[j][0], next[1]-p[j][1]), 0);
+      if (arc < length) lo = mid; else hi = mid;
+    }
+  } else hi = 0;
+  return points((lo+hi)/2);
+}
+export function reed(L, x, y, h, s, seed = 9, bend = 0, tone = .8, shape = {}) {
   const R = mulberry(seed);
   const top = [x + bend * h * .35, y - h];
-  draw(L, mk([[x, y], [x + bend * h * .1, y - h * .5], top], { w: 2.4 * s, tone, dry: .35, wet: .3, prof: 'tip', seed: seed * 3 }));
+  const knots = shape.restLength > 0
+    ? bowedStem(x, y, top, shape.restLength, shape.direction)
+    : [[x, y], [x + bend * h * .1, y - h * .5], top];
+  const stem = mk(knots, { w: 2.4 * s, tone, dry: .35, wet: .3, prof: 'tip', seed: seed * 3 });
+  draw(L, stem);
   for (let i = 0; i < 3; i++) {
-    const u = .25 + i * .2 + R() * .08, px = x + bend * h * .1 * u * 2, py = y - h * u;
+    const u = .25 + i * .2 + R() * .08, py = y - h * u;
+    const j = Math.max(1, stem.P.findIndex(pt => pt[1] <= py));
+    const [ax, ay] = stem.P[j - 1], [bx, by] = stem.P[j];
+    const px = lerp(ax, bx, by === ay ? 0 : (py - ay) / (by - ay));
     const dir = R() < .5 ? -1 : 1, L2 = h * (.3 + R() * .25);
     draw(L, mk([[px, py], [px + dir * L2 * .45, py - L2 * .35], [px + dir * L2 * .9 + bend * 10, py - L2 * .1]], { w: 5 * s, tone: tone * .9, dry: .4, wet: .4, prof: 'lens', seed: seed * 10 + i }));
   }
   // Plume
   draw(L, mk([top, [top[0] + bend * 14 * s + 6 * s, top[1] - 4 * s], [top[0] + bend * 26 * s + 14 * s, top[1] + 8 * s]], { w: 6 * s, tone: tone * .7, dry: .7, wet: .3, prof: 'lens', seed: seed * 17 }));
+  return top;
 }
 
 // Ink-ring ripple: a perspective ellipse, heavy at the start of the stroke and light at the end, with a small gap left open (as if drawn in one stroke)

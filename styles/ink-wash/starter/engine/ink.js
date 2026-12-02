@@ -112,9 +112,17 @@ export function draw(L, s, p = 1, am = 1) {
     // ink load decreases along the stroke direction (more visible with a dry brush)
     const g = (c, a) => {
       if (a <= .003) return;
-      const gr = c.createLinearGradient(P[0][0], P[0][1], P[n - 1][0], P[n - 1][1]);
-      gr.addColorStop(0, `rgba(${CC},${clamp(a)})`); gr.addColorStop(1, `rgba(${CC},${clamp(a * (1 - s.fade))})`);
-      c.fillStyle = gr; c.fill(path);
+      const first = P[0], last = P[n - 1];
+      if (Math.hypot(last[0] - first[0], last[1] - first[1]) < .01) {
+        // A closed contour has no linear gradient axis. Keep its body and bristle taper.
+        c.fillStyle = `rgba(${CC},${clamp(a * (1 - .5 * s.fade))})`;
+      } else {
+        const gr = c.createLinearGradient(first[0], first[1], last[0], last[1]);
+        gr.addColorStop(0, `rgba(${CC},${clamp(a)})`);
+        gr.addColorStop(1, `rgba(${CC},${clamp(a * (1 - s.fade))})`);
+        c.fillStyle = gr;
+      }
+      c.fill(path);
     };
     if (s.color) { if (L.col) g(L.col, bodyA); }
     else {
