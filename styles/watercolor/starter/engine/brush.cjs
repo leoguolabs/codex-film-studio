@@ -84,8 +84,48 @@ function mk(pts, w, col, o = {}) {
   return { pts, ws, nx, ny, col, a: o.a ?? .92, rib: o.rib ?? (nb ? .62 : .92), br };
 }
 
+// A broad glaze stays underneath its later dry marks in the same moving sprite.
+function glaze(points, color, {opacity = .58, roughness = 1.5} = {}) {
+  if (points.length < 3) throw new Error('A glaze needs a closed painted area.');
+  const layers = Array.from({length: 3}, () => points.map(([x, y]) =>
+    [x + rnd(-roughness, roughness), y + rnd(-roughness, roughness)]));
+  return {pts: points, layers, col: color, a: opacity, pad: Math.abs(roughness)};
+}
+
+// Distance on a drawn contour gives the material surface and its upward normal.
+function surfaceSampler(points) {
+  const segments = [];
+  let length = 0;
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1], dx = points[i][0] - x, dy = points[i][1] - y;
+    const span = Math.hypot(dx, dy);
+    if (span > 0) {
+      segments.push({x, y, dx: dx / span, dy: dy / span, start: length, span});
+      length += span;
+    }
+  }
+  if (!segments.length) throw new Error('A surface needs two distinct points.');
+  return (progress, normalOffset = 0) => {
+    const distance = clamp(progress) * length;
+    const s = segments.find(s => distance < s.start + s.span) ?? segments.at(-1);
+    const along = distance - s.start;
+    return [s.x + s.dx * along + s.dy * normalOffset, s.y + s.dy * along - s.dx * normalOffset];
+  };
+}
+
 function drawS(c, s, p = 1, col = null, am = 1) {
   if (p <= 0) return;
+  if (s.layers) {
+    const alpha = clamp(s.a * am * clamp(p));
+    c.fillStyle = rgba(col ?? s.col, 1 - Math.pow(1 - alpha, 1 / s.layers.length));
+    for (const polygon of s.layers) {
+      c.beginPath();
+      polygon.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+      c.closePath();
+      c.fill();
+    }
+    return;
+  }
   const P = s.pts, n = P.length, m = (n - 1) * clamp(p), k = Math.floor(m), f = m - k, cc = col || s.col;
   const cnt = f > .001 && k < n - 1 ? k + 2 : k + 1;
   const X = i => i <= k ? P[i][0] : lerp(P[k][0], P[k + 1][0], f), Y = i => i <= k ? P[i][1] : lerp(P[k][1], P[k + 1][1], f);
@@ -115,7 +155,7 @@ function drawList(c, L, p = 1, col = null, am = 1) {
 
 function bbox(L, pad = 6) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (const s of L) for (let i = 0; i < s.pts.length; i++) { const [x, y] = s.pts[i], w = s.ws[i]; x0 = Math.min(x0, x - w); y0 = Math.min(y0, y - w); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + w); }
+  for (const s of L) for (let i = 0; i < s.pts.length; i++) { const [x, y] = s.pts[i], w = s.pad ?? s.ws[i]; x0 = Math.min(x0, x - w); y0 = Math.min(y0, y - w); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + w); }
   return [Math.floor(x0 - pad), Math.floor(y0 - pad), Math.ceil(x1 + pad), Math.ceil(y1 + pad)];
 }
 function sprite(L, col = null) {
@@ -140,4 +180,4 @@ function edgeOf(s, side, w, col, a = .85) {
   return mk(pts, w, col, { prof: 'even', nb: 0, a, rough: .35 });
 }
 
-module.exports = {W,H,PAPER,INK,INK2,mulberry,rnd,pick,withSeed,clamp,lerp,seg,ss,eio,eo,monotone,hash,vnoise,fbm,rgba,mixc,qcurve,qctrl,polar,mk,drawS,drawList,bbox,sprite,clump,edgeOf};
+module.exports = {W,H,PAPER,INK,INK2,mulberry,rnd,pick,withSeed,clamp,lerp,seg,ss,eio,eo,monotone,hash,vnoise,fbm,rgba,mixc,qcurve,qctrl,polar,mk,glaze,surfaceSampler,drawS,drawList,bbox,sprite,clump,edgeOf};
