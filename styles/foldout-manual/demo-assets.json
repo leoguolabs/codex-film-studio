@@ -1,0 +1,52 @@
+{
+  "release": "foldout-manual-screening-v1",
+  "archive": {
+    "name": "foldout-programme.tar.gz",
+    "bytes": 2136,
+    "sha256": "812972b162955cb09e3304bfd26e5035db61015c3565a3ae1bc99fd72c93e7c6",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/foldout-programme.tar.gz"
+  },
+  "files": [
+    "media/book.vtt",
+    "media/films.json",
+    "media/sparrows.vtt"
+  ],
+  "streams": [
+    {
+      "name": "book-foley.m4a",
+      "bytes": 241849,
+      "sha256": "9890f94e6c48d6e6d7bab5d5e89f54d4cb2f9baf271fb0ea3fa849006bcb4632",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book-foley.m4a"
+    },
+    {
+      "name": "book-score.m4a",
+      "bytes": 972244,
+      "sha256": "fa3e30c7765c0aef8dd8bdc4e3212d7b5b24d3fa612f2749dd3bc332e8be2249",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book-score.m4a"
+    },
+    {
+      "name": "book.mp4",
+      "bytes": 22026614,
+      "sha256": "9b19bfc575246a5542e80e9651f7b17885a6d1646e087cf5af54894641bb119c",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/book.mp4"
+    },
+    {
+      "name": "sparrows-foley.m4a",
+      "bytes": 370663,
+      "sha256": "d18472c7378e196008806ab28dd3421c6a7f6f141390aec57be6277454399459",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows-foley.m4a"
+    },
+    {
+      "name": "sparrows-score.m4a",
+      "bytes": 1001171,
+      "sha256": "14a0eb1cb2ce95153c76c088a74aa2b4e28503554eca81089f8c7ac1cd411a48",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows-score.m4a"
+    },
+    {
+      "name": "sparrows.mp4",
+      "bytes": 19850770,
+      "sha256": "d7e7c10d8594b5e0b627a1deb369a011d7cd83bc0e30bcd3cb28b29c5e7b0952",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-manual-screening-v1/sparrows.mp4"
+    }
+  ]
+}

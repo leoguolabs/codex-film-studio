@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**57 styles** · 53 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**58 styles** · 54 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -645,6 +645,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening">Paper Tides &amp; Inkless Wings</a> · <a href="../styles/blueprint/STYLE.md">Style guide</a> · <a href="../styles/blueprint/prompt.txt">Prompt</a> · <a href="../styles/blueprint/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/foldout-manual.jpg" alt="Foldout Manual — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>58 / <code>foldout-manual</code></sub>
+<h3>Foldout Manual</h3>
+<sub>折页装配说明书</sub>
+<p>Scroll to fit a street library together, then watch two English films about the final piece that arrives by hand.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Unfold the illustrated manual</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">The Last Piece • A double bill</a> · <a href="../styles/foldout-manual/STYLE.md">Style guide</a> · <a href="../styles/foldout-manual/prompt.txt">Prompt</a> · <a href="../styles/foldout-manual/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -708,6 +719,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [分色机械图谱 / Mechanism Atlas](precise-mechanism/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en) · [Between movements · two English films](https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [等距信息图 / Isometric Infographic](iso-infographic/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en) · [Water at Work](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [蓝晒制图室 / Cyanotype Drawing Office](blueprint/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en) · [Paper Tides & Inkless Wings](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [折页装配说明书 / Foldout Manual](foldout-manual/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en) · [The Last Piece • A double bill](https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -768,6 +780,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **precise-mechanism** — 可编辑的三维分色、机械剖面与英文声音工具。 Editable depth-tested cel renderer, part profiles and synchronized English sound.
 - **iso-infographic** — 配备可编辑的几何绘制、摄影、标注和英文音频工具。 Editable blank geometry, camera, label and English audio kit.
 - **blueprint** — 可编辑蓝晒纸、制图线条、机构、配音与音轨。 Editable sheet optics, drafting, original mechanisms, measured voice and sound.
+- **foldout-manual** — 可编辑等轴关节、纸面镜头、英文配音和接触音效。 Editable isometric rig, free page camera, English voice and scored contacts.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

@@ -776,5 +776,45 @@
       "method": "在一张折过的图纸上画出机构，沿装配轴拆开零件，再从接触点跟到试验结果。",
       "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
     }
+  },
+  "foldout-manual": {
+    "en": {
+      "use": "Draw the assembly and everyday use of a physical object on a numbered instruction sheet.",
+      "method": "Use fixed isometric axes, interlocking parts, a detailed hand and a camera that can travel between distant steps.",
+      "check": "Inspect the grip, the coloured active part and the final wide view at their encoded sizes.",
+      "best_for": [
+        "Assembly with a visible contact or latch",
+        "An everyday object that gains meaning in use"
+      ],
+      "faq": [
+        {
+          "q": "How does the viewer follow the moving part?",
+          "a": "A yellow face and a guide arrow identify it. The colour recedes as it seats."
+        },
+        {
+          "q": "Can a new story use its own operators?",
+          "a": "The starter accepts original figure proportions, clothing colours and hand targets."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用一张编号装配说明书讲述物品怎样装好，以及谁会使用它。",
+      "method": "保持等轴视角，画出关节和手，沿着整张纸移动到下一步。",
+      "check": "在成片里查看握持位置、活动件的颜色和拉远后的整张纸。",
+      "best_for": [
+        "有清晰接触或锁紧动作的装配过程",
+        "会在使用中获得意义的日常物件"
+      ],
+      "faq": [
+        {
+          "q": "观众怎样认出正在安装的零件？",
+          "a": "用黄色和箭头标出它，装到位后颜色退回白色。"
+        },
+        {
+          "q": "新故事怎样设定人物？",
+          "a": "在工程中设置人物比例、衣着颜色和两只手触碰的位置。"
+        }
+      ]
+    }
   }
 }

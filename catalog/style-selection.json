@@ -5,7 +5,7 @@
     "heading_zh": "逐步推导一道题，用哪种手绘动画？",
     "advice": "For a geometry lesson, decide what counts as the proof. A marker can label the dimensions on a drawing of a pizza. A moving Bauhaus construction can show that the very same pieces fit inside a second shape. Use a whiteboard when the viewer will need to refer back to an earlier step.",
     "advice_zh": "先想清楚，观众凭什么能看懂这道题。要算一张披萨的面积，可以用马克笔直接标出尺寸。要证明两块图形等面积，可以用包豪斯几何把同一组拼块移到另一个轮廓里。推到后面还要回看第一步时，白板能保留前面的图。",
-    "styles": ["whiteboard", "stick-explainer", "marker-paper", "bauhaus-shapes", "ipad-sketch", "sketchnote"]
+    "styles": ["whiteboard", "foldout-manual", "stick-explainer", "marker-paper", "bauhaus-shapes", "ipad-sketch", "sketchnote"]
   },
   {
     "id": "engineering",
