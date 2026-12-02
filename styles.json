@@ -3877,9 +3877,6 @@
       "landing": {
         "page": "styles/assembly-line-diagram/showcase/index.html",
         "assets": [
-          "styles/assembly-line-diagram/showcase/Barlow-Bold.woff2",
-          "styles/assembly-line-diagram/showcase/Barlow-Medium.woff2",
-          "styles/assembly-line-diagram/showcase/WorksDisplay.woff2",
           "styles/assembly-line-diagram/showcase/cabinet.webp",
           "styles/assembly-line-diagram/showcase/clockwork-screen.webp",
           "styles/assembly-line-diagram/showcase/comb-cycle.webp",
@@ -3891,7 +3888,6 @@
           "styles/assembly-line-diagram/showcase/key.webp",
           "styles/assembly-line-diagram/showcase/movement.mjs",
           "styles/assembly-line-diagram/showcase/operator.webp",
-          "styles/assembly-line-diagram/showcase/paper.png",
           "styles/assembly-line-diagram/showcase/point-screen.webp",
           "styles/assembly-line-diagram/showcase/showcase.css",
           "styles/assembly-line-diagram/showcase/showcase.mjs",
