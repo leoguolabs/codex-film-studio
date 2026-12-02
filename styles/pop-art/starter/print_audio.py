@@ -100,9 +100,11 @@ def mix_print(root, models):
         spots.append({'action':cue['action'], 'frame':cue['frame'], 'source':file,
                       'source_mark':cue['mark'], 'placed_at':(start+lead)/RATE})
     final = voice + music * duck[:, None] + effects
-    final *= db(-15.1 - meter.integrated_loudness(final))
+    for ride in cfg.get('mix_rides', []):
+        final *= db(np.interp(secs, ride['time'], ride['db']))[:, None]
+    final *= db(cfg.get('mix_lufs', -15.1) - meter.integrated_loudness(final))
     peak = maximum_filter1d(np.max(np.abs(final), axis=1), size=481)
-    final *= np.minimum(1, db(-2.1) / np.maximum(1e-6, peak))[:, None]
+    final *= np.minimum(1, db(cfg.get('ceiling_db', -2.1)) / np.maximum(1e-6, peak))[:, None]
     for name, data in [('voice',voice),('score',music),('effects',effects),('mix',final)]:
         sf.write(folder / (name+'.wav'), data, RATE, subtype='PCM_24')
     (folder/'contact-check.json').write_text(json.dumps(spots,indent=2)+'\n')
