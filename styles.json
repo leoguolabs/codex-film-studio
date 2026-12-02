@@ -4121,9 +4121,7 @@
         "assets": [
           "styles/manga-panels/showcase/art/credits.html",
           "styles/manga-panels/showcase/art/films.json",
-          "styles/manga-panels/showcase/art/reel.jpg",
           "styles/manga-panels/showcase/art/reel.vtt",
-          "styles/manga-panels/showcase/art/window.jpg",
           "styles/manga-panels/showcase/art/window.vtt",
           "styles/manga-panels/showcase/showcase.css",
           "styles/manga-panels/showcase/showcase.mjs"
