@@ -3,8 +3,45 @@ export const smooth = x => {x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export function lift(progress, delay=0) {
   return smooth((progress-.15-delay)/.22)*(1-smooth((progress-.67+delay)/.22));
 }
+const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+
+export function validateAssemblyShot(model, assembly) {
+  const {camera = {}, poses = {}, explosion = true} = assembly;
+  const {azimuth = 32, travel = -30, elevation = 28, zoom = 1, magnification = 1, targetOffset = [0, 0, 0]} = camera;
+  if (![azimuth, travel, elevation, zoom, magnification].every(Number.isFinite) || Math.abs(elevation) > 80 || zoom <= 0 || magnification <= 0 || !vector(targetOffset))
+    throw Error('Camera needs finite angles, elevation between −80 and 80 degrees, positive zoom and magnification, plus a 3D targetOffset');
+  if (typeof explosion !== 'boolean') throw Error('explosion must be true or false');
+  if (!poses || Array.isArray(poses) || typeof poses !== 'object') throw Error('poses must map part IDs to keyframes');
+  const ids = new Set(model.parts.map(part => part.id));
+  for (const [id, keys] of Object.entries(poses)) {
+    if (!ids.has(id) || !Array.isArray(keys) || !keys.length) throw Error(`Invalid pose track for ${id}`);
+    let previous = -1;
+    for (const key of keys) {
+      if (!Number.isFinite(key?.at) || key.at < 0 || key.at > 1 || key.at <= previous)
+        throw Error(`Part ${id}: pose times must increase within [0,1]`);
+      if ((!key.position && !key.rotation) || (key.position !== undefined && !vector(key.position)) || (key.rotation !== undefined && !vector(key.rotation)))
+        throw Error(`Part ${id}: each pose needs a finite position or Euler rotation`);
+      previous = key.at;
+    }
+  }
+}
+
+// Each channel holds its end keys. An unkeyed channel retains the assembly transform.
+export function samplePose(keys, progress, channel) {
+  let before;
+  for (const key of keys || []) {
+    if (!key[channel]) continue;
+    if (progress <= key.at) {
+      if (!before) return key[channel];
+      const fraction = (progress - before.at) / (key.at - before.at);
+      return before[channel].map((value, axis) => value + fraction * (key[channel][axis] - value));
+    }
+    before = key;
+  }
+  return before?.[channel];
+}
+
 export function validateModel(model) {
-  const vector=(v,n=3)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
   if(!model || !Array.isArray(model.parts) || !model.parts.length || model.parts.length>1000)
     throw Error('Assembly needs 1–1000 parts');
   const ids=new Set();
@@ -21,7 +58,12 @@ export function validateModel(model) {
       throw Error(`Part ${p.id}: material needs color, roughness and metalness in [0,1]`);
     if(p.delay!==undefined&&(!Number.isFinite(p.delay)||p.delay<0||p.delay>.12))throw Error(`Part ${p.id}: delay must be in [0,.12]`);
     if(p.label!==undefined&&(typeof p.label!=='string'||p.label.length>28))throw Error(`Part ${p.id}: label must have at most 28 characters`);
+    if (p.labelAnchor !== undefined && !vector(p.labelAnchor)) throw Error(`Part ${p.id}: labelAnchor must be a local 3D point`);
+    if (p.labelDetail !== undefined && (typeof p.labelDetail !== 'string' || p.labelDetail.length > 48)) throw Error(`Part ${p.id}: labelDetail must have at most 48 characters`);
     if(p.labelSide!==undefined&&!['left','right'].includes(p.labelSide))throw Error(`Part ${p.id}: labelSide must be left or right`);
+    if (p.normals !== undefined && (p.shape !== 'mesh' || !Array.isArray(p.normals) ||
+        p.normals.length !== p.vertices?.length || !p.normals.every(Number.isFinite)))
+      throw Error(`Part ${p.id}: supply one finite normal per mesh vertex`);
     if(p.shape==='mesh'&&(!Array.isArray(p.vertices)||p.vertices.length<9||p.vertices.length>300000||p.vertices.length%9||!p.vertices.every(Number.isFinite)))
       throw Error(`Part ${p.id}: mesh needs finite non-indexed triangle vertices`);
   }
