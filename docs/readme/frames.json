@@ -913,6 +913,23 @@
       "image": "docs/readme/frames/stick-explainer.jpg",
       "image_sha256": "24c173f017904f5a5e7c5c4707a6ed62e444ef4b80b81ce2c7145724e4002060",
       "treatment": "Full encoded frame of the two lines, resized to 768 × 432."
+    },
+    {
+      "style": "copperplate",
+      "source_video": "The Shell That Writes Two Ways / English 1080p master",
+      "source_sha256": "ad0deebe9c8bfe7ee2f1d12dfd78055d1bed08accbe863694b52d26c4018afa2",
+      "title": "The Shell That Writes Two Ways",
+      "title_zh": "一枚贝壳，两种读法",
+      "seconds": 39.25,
+      "frame": 942,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/copperplate.jpg",
+      "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
+      "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
     }
   ]
 }

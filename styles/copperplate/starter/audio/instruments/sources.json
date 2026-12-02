@@ -1,0 +1,50 @@
+[
+  {
+    "group": "cello",
+    "nameMidi": 55,
+    "file": "cello-55.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav"
+  },
+  {
+    "group": "harp",
+    "nameMidi": 55,
+    "file": "harp-55.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G3_mf.wav"
+  },
+  {
+    "group": "harp",
+    "nameMidi": 69,
+    "file": "harp-69.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A4_mf.wav"
+  },
+  {
+    "group": "harp",
+    "nameMidi": 72,
+    "file": "harp-72.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C5_mf.wav"
+  },
+  {
+    "group": "violin",
+    "nameMidi": 69,
+    "file": "violin-69.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_p.wav"
+  },
+  {
+    "group": "pizz",
+    "nameMidi": 59,
+    "file": "pizz-59.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/pizzT/pizzT_B3_v2_RR1.wav"
+  },
+  {
+    "group": "pizz",
+    "nameMidi": 52,
+    "file": "pizz-52.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/pizzT/pizzT_E3_v2_RR1.wav"
+  },
+  {
+    "group": "pizz",
+    "nameMidi": 41,
+    "file": "pizz-41.flac",
+    "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/pizzT/pizzT_F2_v2_RR1.wav"
+  }
+]
