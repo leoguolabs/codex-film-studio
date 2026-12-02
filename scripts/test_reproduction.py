@@ -333,6 +333,17 @@ class ReproductionTests(unittest.TestCase):
                              "if (frames !== 0 || typeof draw !== 'function') process.exit(1)"],
                             cwd=p, check=True)
                         continue
+                    if entry['id'] == 'foldout-manual':
+                        for source in (entry['renderer_entry'], 'engine/iso.js', 'engine/sheet.js',
+                                       'engine/rig.js', 'engine/hand.js', 'fonts/Inter.ttf', 'fonts/OFL.txt'):
+                            self.assertTrue((p / source).is_file(), source)
+                        self.assertEqual(json.loads((p/'content/drawing.json').read_text())['duration'], 0)
+                        self.assertEqual(json.loads((p/'content/narration.json').read_text())['lines'], [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {cells,keys,footer} from './subject.js'; "
+                                        "if(cells.length || keys.length || footer) process.exit(1)"],
+                                       cwd=p, check=True)
+                        continue
                     if entry['id'] == 'impasto':
                         self.assertTrue((p/'tools/runtime/build.py').is_file())
                         self.assertIn('export const duration = 0;', (p/'src/film.js').read_text())

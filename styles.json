@@ -3752,6 +3752,76 @@
         "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
         "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a"
       }
+    },
+    {
+      "id": "foldout-manual",
+      "name": "Foldout Manual",
+      "name_zh": "折页装配说明书",
+      "description": "Scroll to fit a street library together, then watch two English films about the final piece that arrives by hand.",
+      "description_zh": "用滚轮装起街角书柜，再看两部英文短片，寻找最后由人亲手送到的那一件。",
+      "status": "renderer-ready",
+      "status_note": "Editable isometric rig, free page camera, English voice and scored contacts.",
+      "status_note_zh": "可编辑等轴关节、纸面镜头、英文配音和接触音效。",
+      "guide": "styles/foldout-manual/STYLE.md",
+      "readme": "styles/foldout-manual/README.md",
+      "prompt": "styles/foldout-manual/prompt.txt",
+      "template": "styles/foldout-manual/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "subject.js",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "foldout-manual-double-bill",
+          "title": "The Last Piece • A double bill",
+          "title_zh": "最后一件 · 双片放映",
+          "page": "styles/foldout-manual/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/foldout-manual/showcase/media/films.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/foldout-manual/showcase/index.html",
+        "assets": [
+          "styles/foldout-manual/showcase/book-still.webp",
+          "styles/foldout-manual/showcase/grain.png",
+          "styles/foldout-manual/showcase/opening.webp",
+          "styles/foldout-manual/showcase/pin-detail.webp",
+          "styles/foldout-manual/showcase/plate.mjs",
+          "styles/foldout-manual/showcase/reader.webp",
+          "styles/foldout-manual/showcase/showcase.css",
+          "styles/foldout-manual/showcase/showcase.mjs",
+          "styles/foldout-manual/showcase/sparrow.webp",
+          "styles/foldout-manual/showcase/sparrows-still.webp",
+          "styles/foldout-manual/starter/engine/iso.js",
+          "styles/foldout-manual/showcase/manual.woff2",
+          "styles/foldout-manual/starter/fonts/OFL.txt",
+          "styles/foldout-manual/starter/engine/LICENSE-upstream.txt"
+        ],
+        "card_action": "Assemble the street library",
+        "card_action_zh": "滚动装配街角书柜",
+        "readme_action": "Unfold the illustrated manual",
+        "readme_action_zh": "展开折页，滚动装配"
+      },
+      "public_assets": "styles/foldout-manual/demo-assets.json",
+      "preview": "docs/readme/frames/foldout-manual.jpg",
+      "preview_zh": "docs/readme/frames/foldout-manual.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "foldout-manual-double-bill"
     }
   ],
   "capability_schema_version": 2
