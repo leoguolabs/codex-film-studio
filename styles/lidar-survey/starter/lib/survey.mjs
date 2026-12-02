@@ -38,14 +38,15 @@ export function renderSurvey(c,data,options,width,height){
   // Interleave far-to-near returns and faces so distant points do not repaint nearer ground.
   let nextFace=0;
   const cutClasses=options.cutClasses && new Set(options.cutClasses);
+  const ghostAlpha=Math.max(0,Math.min(1,options.ghostAlpha ?? (options.ghost ? .12 : 0)));
   for(const {p,v} of points){
     while (nextFace<faces.length && faces[nextFace].z>=v[2]) drawFace(faces[nextFace++]);
     if(p[0]>scan||v[2]<=1)continue;
     const h=p[5]??p[2],ground=p[3]===2,removed=(cutClasses ? cutClasses.has(p[3]) : !ground)&&h>cut;
-    if(removed&&!options.ghost)continue;
+    if(removed&&!ghostAlpha)continue;
     const t=Math.max(0,Math.min(1,h/(options.heightRange||30))),intensity=Math.max(.2,Math.min(1,p[4]??1));
     const groundAlpha = options.surface && ground && p[0]<=surfaceFront ? options.surfacePointOpacity ?? 1 : 1;
-    c.globalAlpha=(removed?.12:1)*intensity*groundAlpha;
+    c.globalAlpha=(removed?ghostAlpha:1)*intensity*groundAlpha;
     c.fillStyle=ground?'#c8b38c':`rgb(${31+195*t},${63+180*t},${53+167*t})`;
     const size=options.pointSize||2;c.fillRect(v[0],v[1],size,size);
   }
