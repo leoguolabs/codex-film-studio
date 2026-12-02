@@ -12,6 +12,31 @@ export function project(point,camera,width,height){
   const scale=(camera.focal||height)/depth;
   return [width/2+side*scale,height/2-vertical*scale,depth];
 }
+function faceLight(a,b,c) {
+  const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+  const vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+  const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  const length=Math.hypot(nx,ny,nz)||1;
+  return .25+.75*Math.min(1,Math.abs((nx*.78+ny*.25+nz*.57)/length));
+}
+
+function stoneColor(light) {
+  return `rgb(${Math.round(189*light)},${Math.round(181*light)},${Math.round(166*light)})`;
+}
+
+// Interpolate illumination across a projected triangle, keeping every vertex fixed.
+function smoothFaceFill(c,vertices,levels) {
+  const [a,b,d]=vertices, [la,lb,ld]=levels;
+  const ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-a[0],vy=d[1]-a[1];
+  const determinant=ux*vy-uy*vx, low=Math.min(...levels), high=Math.max(...levels);
+  if (high-low<.012 || Math.abs(determinant)<.001) return stoneColor((la+lb+ld)/3);
+  const gx=((lb-la)*vy-(ld-la)*uy)/determinant,gy=(ux*(ld-la)-vx*(lb-la))/determinant;
+  const [x,y]=vertices[levels.indexOf(low)],scale=(high-low)/(gx*gx+gy*gy);
+  const gradient=c.createLinearGradient(x,y,x+gx*scale,y+gy*scale);
+  gradient.addColorStop(0,stoneColor(low));gradient.addColorStop(1,stoneColor(high));
+  return gradient;
+}
+
 export function renderSurvey(c,data,options,width,height){
   validateSurvey(data);
   const camera=options.camera||{},scan=options.scan??Infinity,cut=options.cut??Infinity;
@@ -19,19 +44,22 @@ export function renderSurvey(c,data,options,width,height){
   const surfaceFront = Math.min(scan, options.surfaceScan ?? Infinity);
   const triangles = options.surface ? data.triangles : [];
   if (options.surface && !triangles?.length) throw Error('A surface reveal requires measured triangle topology');
-  const faces = triangles.map(t=>({t,z:t.reduce((sum,i)=>sum+xyz[i][2],0)/3})).sort((a,b)=>b.z-a.z);
-  function drawFace({t}) {
-    const p=t.map(i=>data.points[i]),v=t.map(i=>xyz[i]);
-    if(v.some(q=>q[2]<=1)||p.some(q=>q[0]>surfaceFront))return;
+  const intensityMix=options.surfaceIntensity ?? 0;
+  const reflectance=i=>1-intensityMix+intensityMix*Math.min(1,Math.max(0,data.points[i][4]??1));
+  const lights=options.smoothSurface ? new Float32Array(data.points.length) : null;
+  const counts=lights ? new Uint32Array(data.points.length) : null;
+  const faces=triangles.map(t=>{
+    const light=faceLight(data.points[t[0]],data.points[t[1]],data.points[t[2]]);
+    if (lights) for (const i of t) { lights[i]+=light;counts[i]++; }
+    return {t,light,z:(xyz[t[0]][2]+xyz[t[1]][2]+xyz[t[2]][2])/3};
+  }).sort((a,b)=>b.z-a.z);
+  function drawFace({t,light}) {
+    const v=t.map(i=>xyz[i]);
+    if(v.some(q=>q[2]<=1)||t.some(i=>data.points[i][0]>surfaceFront))return;
     c.globalAlpha=options.surfaceOpacity ?? 1;
-    const a=p[1].map((q,i)=>q-p[0][i]),b=p[2].map((q,i)=>q-p[0][i]);
-    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=Math.hypot(...n)||1;
-    const lambert=Math.min(1,Math.abs((n[0]*.78+n[1]*.25+n[2]*.57)/len));
-    const reflectance=p.reduce((sum,q)=>sum+Math.min(1,Math.max(0,q[4]??1)),0)/3;
-    const intensityMix=options.surfaceIntensity ?? 0;
-    const light=(.25+.75*lambert)*(1-intensityMix+intensityMix*reflectance);
-
-    c.fillStyle=`rgb(${Math.round(189*light)},${Math.round(181*light)},${Math.round(166*light)})`;
+    c.fillStyle=lights
+      ? smoothFaceFill(c,v,t.map(i=>lights[i]/counts[i]*reflectance(i)))
+      : stoneColor(light*(reflectance(t[0])+reflectance(t[1])+reflectance(t[2]))/3);
     c.beginPath();v.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
     if (c.globalAlpha===1) {
       // Seal rasterization seams between neighbouring opaque ground faces.
