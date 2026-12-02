@@ -19,3 +19,8 @@ actor.hand.L, radius, side)` locates its centre from the actual projected
 hands. Choose a reachable pose, register the support to the final rim, then
 keep the object on that support as the performer withdraws. Inspect the frame
 before contact and the first frame on the support.
+
+Check the full bounds of the final inscription against the painted edge with
+`isClearPaper(edge, [left,top,right,bottom], clearance)`. Include the ink height,
+descenders and the second line in those bounds. Inspect the encoded final hold
+at playback size and move any lettering that crosses the spatter.

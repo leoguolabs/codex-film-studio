@@ -48,3 +48,21 @@ export function contactOnRim(centre, radius, wrist) {
   if (!(length > 0 && radius > 0)) throw new RangeError('Place the wrist beside the rim.');
   return [centre[0] + radius * dx / length, centre[1] + radius * dy / length];
 }
+
+// Scan the actual signed page mask under the complete lettering box.
+export function isClearPaper(edge, box, clearance = 0, spacing = 8) {
+  const [left, top, right, bottom] = box;
+  if (!(right >= left && bottom >= top && spacing > 0 && clearance >= 0)) {
+    throw new RangeError('Supply an ordered lettering box and positive sample spacing.');
+  }
+  const columns = Math.max(1, Math.ceil((right-left)/spacing));
+  const rows = Math.max(1, Math.ceil((bottom-top)/spacing));
+  for (let row = 0; row <= rows; row++) {
+    const y = top+(bottom-top)*row/rows;
+    for (let col = 0; col <= columns; col++) {
+      const x = left+(right-left)*col/columns;
+      if (edge(x,y) >= -clearance) return false;
+    }
+  }
+  return true;
+}
