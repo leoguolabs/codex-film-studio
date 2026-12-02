@@ -118,6 +118,12 @@ requirement for specific people. A label does not compensate for a generic face
 when recognizable likeness is required. Keep factual statements and their
 qualifications together. None of these identities belongs in the method's defaults.
 
+For a recorded line, run `python3 scripts/speech_envelope.py take.wav --fps 24
+--start 48` with the production’s actual rate and cue start. The JSON contains
+one opening level per frame. Apply it only to the speaker’s jaw on those frames,
+and use the closed pose outside the take. Add authored lip shapes for consonants
+or sustained vowels when the recorded envelope alone loses a syllable.
+
 ## Sound
 
 Choose contrasting voices by listening to representative lines in this project.
