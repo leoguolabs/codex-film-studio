@@ -29,6 +29,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en">Cut from the Dark · pull a woodcut print ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en#sound">Woodcut sound room ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en">Midway Press · pull a three-colour print ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Island Post · carry a postcard across the strait ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en">A Pop &amp; a Pirouette · tablet sketch films ↗</a> ·
@@ -64,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**54 styles** · 50 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**55 styles** · 51 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -604,9 +605,19 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/isometric-route.jpg" alt="Isometric Route Atlas — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>54 / <code>isometric-route</code></sub>
+<h3>Isometric Route Atlas</h3>
+<sub>等距路线图</sub>
+<p>Follow a red stamp by mail van and ferry, then follow a striped marble through a gravity garden.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Open Island Post</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/precise-mechanism.jpg" alt="Mechanism Atlas — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>54 / <code>precise-mechanism</code></sub>
+<sub>55 / <code>precise-mechanism</code></sub>
 <h3>Mechanism Atlas</h3>
 <sub>分色机械图谱</sub>
 <p>Turn a film transport, then listen to a music box. Two cutaway films follow the instant a pin lets go.</p>
