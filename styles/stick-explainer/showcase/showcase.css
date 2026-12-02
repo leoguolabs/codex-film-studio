@@ -10,3 +10,5 @@
 @media(min-width:741px){.pinned{height:calc(100svh - 64px)}}
 @media(max-width:740px){.pinned{height:calc(100svh - 48px)}}
 @media(prefers-reduced-motion:reduce){.pinned{height:auto}}
+
+.listening .sound-credit{font-size:12px;line-height:1.5;max-width:none;margin:12px 0 0;color:var(--muted)}
