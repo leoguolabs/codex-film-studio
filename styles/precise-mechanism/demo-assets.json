@@ -1,0 +1,52 @@
+{
+  "release": "mechanism-atlas-screening-v1",
+  "archive": {
+    "name": "atlas-programme.tar.gz",
+    "bytes": 1534,
+    "sha256": "f1136b6607219db0bc5d4bf7d1255c3a65bab359dfbd7d144ee8a83e84ffe993",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/atlas-programme.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/note.vtt",
+    "media/picture.vtt"
+  ],
+  "streams": [
+    {
+      "name": "picture.mp4",
+      "bytes": 41014747,
+      "sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4"
+    },
+    {
+      "name": "picture-score.m4a",
+      "bytes": 919404,
+      "sha256": "7437c020b223b9af15d673d564af23f55efd65bf27bf73577ecc9991426b6421",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture-score.m4a"
+    },
+    {
+      "name": "picture-foley.m4a",
+      "bytes": 282279,
+      "sha256": "3a30760ac72be1df8649586d3f57b2cc39d5d9ac407b9074c454a753cf8d5e52",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture-foley.m4a"
+    },
+    {
+      "name": "note.mp4",
+      "bytes": 30249794,
+      "sha256": "e26d19741134b83670dc1d7bf5635f152243a8958ed024c9c6e868760220838f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note.mp4"
+    },
+    {
+      "name": "note-score.m4a",
+      "bytes": 461418,
+      "sha256": "e9257d10537b036e6978cdd214cd90e5f7c7596c58e87d3121b44b104f3c076a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note-score.m4a"
+    },
+    {
+      "name": "note-foley.m4a",
+      "bytes": 435662,
+      "sha256": "4258608d0d8289edd2f788aa164e1c1d8ff7c14a84b076c37a741190f0ccab9a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/note-foley.m4a"
+    }
+  ]
+}

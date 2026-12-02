@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6efdf" />
+    <title>Water at Work · Isometric Infographic</title>
+    <meta
+      name="description"
+      content="Take a narrowboat up a working canal lock with the scroll wheel, then follow one blue thread through a papermill. An interactive isometric atlas and two original English films."
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="preload" href="art/canal-map.webp" as="image" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="showcase.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#screening" data-zh="跳到影片">Skip to the films</a>
+    <main>
+      <section class="journey" id="canal" aria-labelledby="exhibit">
+        <div class="pinned">
+          <header class="mast wrap">
+            <a class="imprint library" href="../../../?lang=en#library"
+              ><span class="cube" aria-hidden="true"></span
+              ><span>Codex Film Studio</span></a
+            >
+            <nav aria-label="Exhibition">
+              <a
+                class="library all"
+                href="../../../?lang=en#library"
+                data-zh="全部风格"
+                >All styles</a
+              ><a href="#screening" data-zh="放映">Films</a
+              ><a href="#sound" data-zh="原声">Sound</a
+              ><button type="button" id="language" lang="zh">中文</button>
+            </nav>
+          </header>
+          <div class="hero-spread wrap">
+            <div class="hero-copy">
+              <p class="eyebrow">
+                <i></i><span data-zh="等距信息图">Isometric Infographic</span>
+              </p>
+              <h1 id="exhibit">
+                <span data-zh="水的">Water</span
+                ><em data-zh="手艺">at work.</em>
+              </h1>
+              <p
+                class="lede"
+                data-zh="一扇黄铜舷窗，随船升高两米。一根蓝线，留在一张手工纸里。"
+              >
+                A brass porthole rides two metres up. A blue thread comes to
+                rest in a sheet of paper.
+              </p>
+              <a class="film-invite" href="#screening"
+                ><b aria-hidden="true">▶</b
+                ><span data-zh="看两部短片">Watch the two films</span></a
+              >
+            </div>
+            <figure class="map-figure" aria-label="Canal lock in motion">
+              <div class="map-plate">
+                <img
+                  class="base"
+                  src="art/canal-map.webp"
+                  width="960"
+                  height="624"
+                  fetchpriority="high"
+                  alt="A narrowboat between two green banks on a floating isometric canal map."
+                  data-alt="浮在纸面上的运河模型，窄船在两岸之间等候过闸。"
+                />
+                <canvas
+                  id="map-canvas"
+                  width="960"
+                  height="624"
+                  aria-hidden="true"
+                ></canvas>
+                <div class="map-pin" aria-hidden="true">
+                  <i></i><b id="pin-name">Brass porthole</b>
+                </div>
+              </div>
+              <figcaption>
+                <span class="station-dot"></span
+                ><span id="station">The lower reach</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="hero-foot wrap">
+            <div class="wheel">
+              <span aria-hidden="true">↓</span
+              ><b data-zh="滚动，让船过闸">Scroll to work the lock</b>
+            </div>
+            <div class="lift">
+              <span class="lift-label" data-zh="抬升">Lift</span
+              ><span class="ruler" aria-hidden="true"><i></i></span
+              ><output id="level" aria-label="Lock lift">0.0 m</output>
+            </div>
+            <button class="next-mark" id="next-stop" type="button">
+              <span data-zh="下一站">Next stop</span>
+              <span aria-hidden="true">↘</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        class="screening"
+        id="screening"
+        aria-labelledby="screen-title"
+        tabindex="-1"
+      >
+        <div class="room wrap">
+          <p class="eyebrow light">
+            <i></i><span data-zh="两部英语短片">Two English films</span>
+          </p>
+          <div class="room-heading">
+            <h2 id="screen-title" data-zh="沿岸放映">Along the water.</h2>
+            <div class="programme" aria-label="Choose a film">
+              <button type="button" data-film="lock" aria-pressed="true">
+                <img loading="lazy" src="art/gauge.webp" alt="" /><span
+                  ><strong data-zh="水上的台阶">The Water Stair</strong
+                  ><small>01:00</small></span
+                >
+              </button>
+              <button type="button" data-film="paper" aria-pressed="false">
+                <img loading="lazy" src="art/fibres.webp" alt="" /><span
+                  ><strong data-zh="一根蓝线">One Blue Thread</strong
+                  ><small>01:08</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <figure class="projection">
+            <div class="screen">
+              <video
+                id="film"
+                playsinline
+                preload="none"
+                controls
+                poster="art/lock-poster.webp"
+                aria-label="The Water Stair"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4"
+              >
+                <track
+                  kind="captions"
+                  src="art/lock.vtt"
+                  srclang="en"
+                  label="English"
+                />
+              </video>
+              <button type="button" class="start-film" id="start-film">
+                <span aria-hidden="true">▶</span
+                ><strong data-zh="播放全片">Play film</strong>
+              </button>
+            </div>
+            <figcaption>
+              <div>
+                <h3 id="film-title">The Water Stair</h3>
+                <p
+                  id="synopsis"
+                  data-zh="一艘窄船驶进船闸。盯住船身上的黄铜舷窗，看闸壁里的水道怎样把船托高两米。"
+                >
+                  A brass porthole stays in sight as a narrowboat enters a lock.
+                  Behind the wall, a paddle opens and the upper canal does the
+                  lifting.
+                </p>
+              </div>
+              <a
+                id="direct"
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4"
+                data-zh="打开 MP4 ↗"
+                >Open MP4 ↗</a
+              >
+            </figcaption>
+          </figure>
+          <div class="reader">
+            <details>
+              <summary data-zh="选看一幕">Choose a scene</summary>
+              <div id="chapters" class="chapters"></div>
+            </details>
+            <details>
+              <summary data-zh="读英文旁白">Read the English narration</summary>
+              <ol id="narration" lang="en"></ol>
+            </details>
+          </div>
+          <p class="error" id="media-error" role="status" hidden></p>
+        </div>
+      </section>
+      <section id="paper" class="paper-journey" aria-labelledby="paper-title">
+        <div class="paper-pin">
+          <div class="paper-spread wrap">
+            <div class="paper-copy">
+              <p class="eyebrow">
+                <i></i><span data-zh="造纸坊">At the papermill</span>
+              </p>
+              <h2 id="paper-title" data-zh="纸帘翻过来。">Turn the mould.</h2>
+              <p
+                data-zh="抄纸人把纸帘翻扣在湿毛毡上。纸帘再抬起来时，找找那根蓝线。"
+              >
+                The papermaker turns the wire mould onto damp felt. Look for the
+                blue thread when the mould comes away.
+              </p>
+              <button type="button" id="turn-paper" class="text-action">
+                <span data-zh="翻动纸帘">Turn the mould</span>
+                <span aria-hidden="true">↘</span>
+              </button>
+            </div>
+            <figure class="paper-figure">
+              <div class="paper-window">
+                <img
+                  loading="lazy"
+                  class="base"
+                  src="art/paper-turn.webp"
+                  width="744"
+                  height="444"
+                  data-alt="抄纸人的两只手握着纸帘，准备把湿纸贴上毛毡。"
+                  alt="The papermaker holds the mould over a bed of felt."
+                /><canvas
+                  id="paper-canvas"
+                  width="744"
+                  height="444"
+                  aria-hidden="true"
+                ></canvas>
+              </div>
+              <figcaption>
+                <span class="station-dot blue"></span
+                ><span id="paper-note">On the wire</span><i></i
+                ><span class="wheel-tiny" data-zh="滚动翻页 ↓"
+                  >Scroll to turn ↓</span
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="sound" class="sound" aria-labelledby="listen-title">
+        <div class="sound-spread wrap">
+          <div class="sound-copy">
+            <p class="eyebrow">
+              <i></i><span data-zh="原创配乐">Original scores</span>
+            </p>
+            <h2 id="listen-title" data-zh="听见水声">Music by the water.</h2>
+            <p id="score-note"></p>
+            <div class="score-selector" aria-label="Choose a score">
+              <button data-score="lock" aria-pressed="true" type="button">
+                Two Waterlines</button
+              ><button data-score="paper" aria-pressed="false" type="button">
+                Thread Count
+              </button>
+            </div>
+            <label id="score-title" for="score" lang="en">Two Waterlines</label>
+            <audio
+              id="score"
+              controls
+              preload="none"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/two-waterlines.mp3"
+            ></audio>
+          </div>
+          <div class="record-art" aria-hidden="true">
+            <div class="record"><i></i></div>
+            <div class="sleeve">
+              <div class="sleeve-image"></div>
+              <div class="sleeve-label">
+                <span>Water at Work</span
+                ><b id="record-title">Two Waterlines</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="end wrap">
+      <div>
+        <p class="mini-title" data-zh="水的手艺">Water at Work</p>
+        <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格"
+          >← All styles</a
+        >
+      </div>
+      <div class="colophon">
+        <details>
+          <summary data-zh="自己画一部">Make a film in this style</summary>
+          <p
+            data-zh="挑一个会移动的小物件，画出它经过的地方。让地图在动作发生时靠近，等它抵达再拉远。"
+          >
+            Choose something small that moves. Draw the places it passes
+            through. Bring the map close for the action and pull back when it
+            arrives.
+          </p>
+          <film-agent-start
+            style-id="iso-infographic"
+            compact
+          ></film-agent-start
+          ><a
+            href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/iso-infographic/STYLE.md"
+            data-zh="阅读风格手册 ↗"
+            >Read the style guide ↗</a
+          >
+        </details>
+        <details>
+          <summary data-zh="创作与署名">
+            Drawing &amp; recording credits
+          </summary>
+          <p
+            data-zh="两次滚动都来自成片的场景。船闸模型为网页重新取景，翻帘的画面取自《一根蓝线》。两米是这座模型设定的高差。"
+          >
+            Both scroll studies come from the films. The canal model was
+            reframed for this page. The mould turn uses pictures from One Blue
+            Thread. The two-metre rise belongs to this model lock.
+          </p>
+          <p
+            data-zh="英文旁白由 Kokoro Alice 配音。两首乐曲均为原创，以 MIDI 写作，采用 FluidSynth 和 GeneralUser GS 演奏。等距投影工具改编自 Lemomo（LemoLab）的 MIT 授权代码。"
+          >
+            Kokoro Alice voices the English narration. Both scores were composed
+            in MIDI and performed with FluidSynth and GeneralUser GS. The
+            geometry tools adapt MIT-licensed work by Lemomo (LemoLab).
+          </p>
+          <p>
+            <a
+              href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/iso-infographic/"
+              data-zh="上游风格原作 ↗"
+              >Original style ↗</a
+            >
+            · <a href="../starter/fonts/OFL.txt">Jost</a> ·
+            <a href="art/OFL-instrument-serif.txt">Instrument Serif</a> ·
+            <a href="art/OFL-noto.txt">Noto Serif SC</a>
+          </p>
+        </details>
+      </div>
+      <a href="#canal" class="top" data-zh="回到船闸 ↑">Back to the lock ↑</a>
+    </footer>
+    <noscript
+      ><p>
+        Watch the films directly:
+        <a
+          href="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4"
+          >The Water Stair</a
+        >
+        ·
+        <a
+          href="https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/one-blue-thread.mp4"
+          >One Blue Thread</a
+        >.
+      </p></noscript
+    >
+  </body>
+</html>

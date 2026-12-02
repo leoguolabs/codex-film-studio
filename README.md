@@ -29,6 +29,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en">Cut from the Dark · pull a woodcut print ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en#sound">Woodcut sound room ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en">Midway Press · pull a three-colour print ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Island Post · carry a postcard across the strait ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en">A Pop &amp; a Pirouette · tablet sketch films ↗</a> ·
@@ -64,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**54 styles** · 50 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**57 styles** · 53 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -604,9 +605,39 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/isometric-route.jpg" alt="Isometric Route Atlas — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>54 / <code>isometric-route</code></sub>
+<h3>Isometric Route Atlas</h3>
+<sub>等距路线图</sub>
+<p>Follow a red stamp by mail van and ferry, then follow a striped marble through a gravity garden.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Open Island Post</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/precise-mechanism.jpg" alt="Mechanism Atlas — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>55 / <code>precise-mechanism</code></sub>
+<h3>Mechanism Atlas</h3>
+<sub>分色机械图谱</sub>
+<p>Turn a film transport, then listen to a music box. Two cutaway films follow the instant a pin lets go.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en">Turn the handle</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/iso-infographic.jpg" alt="Isometric Infographic — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>56 / <code>iso-infographic</code></sub>
+<h3>Isometric Infographic</h3>
+<sub>等距信息图</sub>
+<p>Scroll a narrowboat up two metres, then turn a papermaker’s mould. Two small worlds explain their workings in isometric animation.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en">Enter Water at Work</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/blueprint.jpg" alt="Cyanotype Drawing Office — film frame" width="320"></a></td>
 <td width="62%" valign="top">
-<sub>54 / <code>blueprint</code></sub>
+<sub>57 / <code>blueprint</code></sub>
 <h3>Cyanotype Drawing Office</h3>
 <sub>蓝晒制图室</sub>
 <p>Lift a folded paper boat on a traced tide, then tip an embossed moth towards the light. Two English films on one blue drawing sheet.</p>

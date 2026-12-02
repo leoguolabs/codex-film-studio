@@ -932,6 +932,57 @@
       "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
     },
     {
+      "style": "isometric-route",
+      "title": "The Red Stamp",
+      "title_zh": "红邮票",
+      "source_video": "The Red Stamp / English 1080p master",
+      "source_sha256": "8444777cda411647d8ba74b81872338f618d2ceba892f88560cb9bc97db3e315",
+      "fps": "24",
+      "frame": 855,
+      "seconds": 35.625,
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/isometric-route.jpg",
+      "image_sha256": "4d217f22b47d1d5de085394c7ae5ba7ff5ecddbf5047d4ce87851e60f474c905",
+      "treatment": "Full decoded frame of the mail ferry crossing the strait, resized to 768 × 432."
+    },
+    {
+      "style": "precise-mechanism",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4",
+      "source_sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
+      "title": "One Picture at Rest",
+      "title_zh": "静止的一格",
+      "seconds": 22.833333333333332,
+      "frame": 548,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/precise-mechanism.jpg",
+      "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
+      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
+    },
+    {
+      "style": "iso-infographic",
+      "source_video": "The Water Stair / English 1080p master",
+      "source_sha256": "ffa7b0af52ce02c5d7b9c00818326d30f308a645a77d052bec577314120b4c66",
+      "title": "The Water Stair",
+      "title_zh": "水上的台阶",
+      "seconds": 41.625,
+      "frame": 999,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/iso-infographic.jpg",
+      "image_sha256": "03ad7b6ec203ecef978a8e7b833e5bfa9d2a0102edb651c00efa4fdfffce4ca0",
+      "treatment": "Native frame of the narrowboat and circular water gauge, reduced to 768 × 432."
+    },
+    {
       "style": "blueprint",
       "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4",
       "source_sha256": "685ceb7d758cc58ce1ceed933b06b0b783c0124299e1d00e17aa0ab05d5071c6",

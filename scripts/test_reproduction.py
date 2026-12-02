@@ -127,6 +127,24 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'isometric-route':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'scene.mjs', 'stage.mjs', 'iso.mjs'):
+                            self.assertTrue((p / name).is_file(), name)
+                        film = json.loads((p / 'content/narration.json').read_text())
+                        self.assertEqual((film['duration'], film['lines']), (0, []))
+                        self.assertEqual(json.loads((p / 'content/cues.json').read_text()), [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {draw} from './scene.mjs'; if (typeof draw !== 'function') process.exit(1)"],
+                                       cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'iso-infographic':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'iso.mjs', 'stage.mjs', 'scripts/sound.py', 'fonts/OFL.txt'):
+                            self.assertTrue((p / name).is_file(), name)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/score.json').read_text())['notes'], [])
+                        self.assertEqual(json.loads((p / 'package.json').read_text())['dependencies'],
+                                         json.loads((p / 'package-lock.json').read_text())['packages']['']['dependencies'])
+                        continue
                     if entry['id'] == 'silkscreen-poster':
                         for name in (entry['renderer_entry'], entry['render_script'], 'engine/silk.mjs', 'scripts/sound.py'):
                             self.assertTrue((p / name).is_file(), name)
@@ -276,6 +294,16 @@ class ReproductionTests(unittest.TestCase):
                                  "process.exit(1)")
                         subprocess.run(['node', '--input-type=module'], input=source + '\n' + probe,
                                        text=True, cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'precise-mechanism':
+                        import ast
+                        source = (p / entry['renderer_entry']).read_text()
+                        film_class = next(node for node in ast.parse(source).body
+                                          if isinstance(node, ast.ClassDef) and node.name == 'Film')
+                        self.assertIn('frame', [node.name for node in film_class.body if isinstance(node, ast.FunctionDef)])
+                        self.assertFalse(json.loads((p / 'content/narration.json').read_text())['lines'])
+                        for asset in ('engine/plate.py', 'engine/solid.py', 'engine/atlas.py', 'scripts/render.py'):
+                            self.assertTrue((p / asset).is_file())
                         continue
                     if entry.get('render_script', '').endswith('.py'):
                         self.assertTrue((p / entry['render_script']).is_file())

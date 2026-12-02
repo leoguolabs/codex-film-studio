@@ -14,6 +14,8 @@ entry's completion status, capabilities and template kind. Executable production
 kits include material renderers and a shared runtime; new subjects still need
 authored scenes and assets. `methods/` holds cross-style workflows only.
 
+For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison.
+
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films.
 
 For `gilded-miniature`, stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
@@ -29,6 +31,8 @@ For `telestrator`, use the tracked marker and broadcast kit. Select real sports 
 For `visual-investigation`, use the evidence desk kit and build from primary moving records, photographs and documents. The dedicated `visual-investigation-film` skill supports a fresh-context production. Retain its first encode and pair all decoded frames by shot function.
 
 For `workbench-clay`, read the copied STYLE.md and starter README. Use the practical wooden set, simple round-headed clay puppets, quiet poses on twos and quick contacts on ones. On a restrained revision, preserve the selected sculpt and tune the clay colour and a few proportions. Time the English dialogue, Gemini score and recorded Foley to the picture edit. The style README links to the public screening of its sole example, *Ring Quietly*. For an independent trial, use the blank kit and a neutral brief until the first encode is saved. Open the example for comparison afterward.
+
+For Isometric Infographic (iso-infographic, 等距信息图), use the three-tone map, track an object through its working mechanism, and count quantities in pictures. The standalone isometric-infographic-film skill includes the blank stage and sound kit for an independent production. Seal its first encode before reference comparison. The [Water at Work exhibition](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html) lets the viewer operate the lock and turn the mould.
 
 For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the new subjects with the opaque plate stage and draw the changing places at three scales. Use silkscreen-travel-film in a fresh context for an independent second film. Preserve the first encode before both directions of frame comparison.
 
@@ -51,6 +55,8 @@ For `marker-paper`, draw a worked question across numbered sheets. Register the 
 For `papercut-red`, use the copied Vermilion Paper Cut guide and blank kit. Author pierced paper paths, pinned profile actions and a practical fold or light reveal. Keep separate paper Foley and narration. When a score generator is requested, retain its original recording and edit points and use the kit’s score-replacement workflow. [Paper Holds Light](https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html) demonstrates four gestures and screens the two examples.
 
 For `bauhaus-shapes`, use the matte plate, Jost type and synchronized sound kit. For an independent transfer, give a fresh author only the standalone skill and preserve its first encode.
+
+For `isometric-route`, follow one marked object through a continuous 30-degree miniature map. See the style README for the Island Post double screening.
 
 For `copperplate`, adapt the blank intaglio stage to a new specimen. Track the burin to the printed line, move the loupe over the same structure and keep ink visible through the final wash. The style README links to the bilingual print cabinet.
 

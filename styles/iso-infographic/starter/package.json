@@ -1,0 +1,1 @@
+{"name":"isometric-infographic-film","version":"1.0.0","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"@napi-rs/canvas":"1.0.13"}}
