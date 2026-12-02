@@ -1,10 +1,10 @@
 {
-  "release": "factory-cutaway-double-bill-v1",
+  "release": "factory-cutaway-sound-edition-v2",
   "archive": {
-    "name": "factory-programme.tar.gz",
-    "bytes": 2080,
-    "sha256": "b6225eff7c92dccd6be97921a4f4c2918f9fd2ba1997470316fc4e5abf2c9684",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/factory-programme.tar.gz"
+    "name": "factory-sound-programme.tar.gz",
+    "sha256": "87df6f2a6a00f5a2794e71bce1d3faee8a91293feb27e0efe1c9e0492ae29a99",
+    "bytes": 2094,
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/factory-sound-programme.tar.gz"
   },
   "files": [
     "media/clockwork.vtt",
@@ -13,40 +13,40 @@
   ],
   "streams": [
     {
+      "name": "clockwork.mp4",
+      "sha256": "51a03f7695314daafada657483fcae3626839af3161852515b0c2ee05d3e3b34",
+      "bytes": 41094698,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4"
+    },
+    {
       "name": "clockwork-score.m4a",
-      "bytes": 711512,
-      "sha256": "4a57c901e219810b8b60fb66cebc2eb2dba7b9102e7caeed38e398eedf2101a9",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork-score.m4a"
+      "sha256": "354fad64ca0cc66dc75a7b46491164c13c2a0a29b22403dca462093c23742d52",
+      "bytes": 1200026,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork-score.m4a"
     },
     {
       "name": "clockwork-foley.m4a",
-      "bytes": 418705,
-      "sha256": "4aa78dc971e98631c9e679abf04eb82b97dffd76fa0df501acaf13ca17244794",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork-foley.m4a"
-    },
-    {
-      "name": "clockwork.mp4",
-      "bytes": 40909858,
-      "sha256": "2c1327f4471323e8b5223585a99a80430a68d203f62ad59ad1c7fa03e35a8929",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork.mp4"
-    },
-    {
-      "name": "point-score.m4a",
-      "bytes": 624407,
-      "sha256": "2c0127c71b984b55d8ac3613a40916fd4cc4e888bf46ca6ed99a109528b9120f",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point-score.m4a"
-    },
-    {
-      "name": "point-foley.m4a",
-      "bytes": 393458,
-      "sha256": "e8446f265e66c05622790ded15408560efe31b276eeab50a0eec458a6ed7e1f7",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point-foley.m4a"
+      "sha256": "c3eed6ef030bebdc7fda6c17f21debf95d9af03a7c9b74b6f5d12c617b1e466c",
+      "bytes": 872756,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork-foley.m4a"
     },
     {
       "name": "point.mp4",
-      "bytes": 45826756,
-      "sha256": "6a9401a4f99752f11bee8feeb1b0258319ce0252a676219ff1f31b61e0ec257f",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/point.mp4"
+      "sha256": "6f510b51c26e69e5c03ceee4ef1efbbe9238ecc6ce401310eb6419b21facff63",
+      "bytes": 46031851,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point.mp4"
+    },
+    {
+      "name": "point-score.m4a",
+      "sha256": "b04a37bef099f84de9ffe70353141b8cebbfd5c1eb2a9cd2c1e2167d7803e060",
+      "bytes": 1189369,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point-score.m4a"
+    },
+    {
+      "name": "point-foley.m4a",
+      "sha256": "37079f99b7bd8231faedd72302dcf2a7708ca9c02d8e7c1a224ab558ebc984d2",
+      "bytes": 733579,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point-foley.m4a"
     }
   ]
 }
