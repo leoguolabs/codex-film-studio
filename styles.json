@@ -3117,7 +3117,9 @@
           "styles/silkscreen-poster/showcase/art/salt.vtt",
           "styles/silkscreen-poster/showcase/art/stock.webp",
           "styles/silkscreen-poster/showcase/showcase.css",
-          "styles/silkscreen-poster/showcase/showcase.mjs"
+          "styles/silkscreen-poster/showcase/showcase.mjs",
+          "styles/silkscreen-poster/starter/fonts/OFL-bigshoulders.txt",
+          "styles/silkscreen-poster/starter/fonts/OFL-outfit.txt"
         ],
         "card_action": "Pull the inks",
         "card_action_zh": "拉动刮板",
