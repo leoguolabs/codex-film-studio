@@ -3283,7 +3283,8 @@
         "card_action": "Work the paper theatre",
         "card_action_zh": "滚动翻动纸景",
         "readme_action": "Chase the missing downbeat",
-        "readme_action_zh": "进入剪纸剧场，追回第一拍"
+        "readme_action_zh": "进入剪纸剧场，追回第一拍",
+        "pinned_webp_revision": "38d4c878724effc16d6caa4fda06fe1c1650f2fc"
       }
     },
     {

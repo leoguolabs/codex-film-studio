@@ -13,8 +13,9 @@ export function mountTheatre(getLanguage){
  const roll=document.querySelector('#roll'),stage=document.querySelector('#theatre'),canvas=document.querySelector('#rostrum'),ctx=canvas.getContext('2d');
  const lead=stage.querySelector('.lead'),stops=[...stage.querySelectorAll('[data-stop]')],cue=document.querySelector('#cue-label'),where=document.querySelector('#where');
  let manual=0,frame=0;
- for(const name of ['stride','note','street','handoff','fork','witness-letters']){
-  const im=new Image();im.onload=schedule;im.src=new URL(name+'.webp',import.meta.url).href;images[name]=im;
+ const assets={stride:'stride.webp',note:'note.webp',street:'street.webp',handoff:'handoff.webp',fork:'fork.webp','witness-letters':'witness-letters.webp'};
+ for(const [name,file] of Object.entries(assets)){
+  const im=new Image();im.onload=schedule;im.src=new URL(file,import.meta.url).href;images[name]=im;
  }
  function graphic(name,x,y,w,h){const img=images[name];if(img?.naturalWidth)ctx.drawImage(img,x,y,w,h)}
  function polygon(points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
