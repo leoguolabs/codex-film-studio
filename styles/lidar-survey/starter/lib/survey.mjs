@@ -47,7 +47,7 @@ export function renderSurvey(c,data,options,width,height){
     const t=Math.max(0,Math.min(1,h/(options.heightRange||30))),intensity=Math.max(.2,Math.min(1,p[4]??1));
     const groundAlpha = options.surface && ground && p[0]<=surfaceFront ? options.surfacePointOpacity ?? 1 : 1;
     c.globalAlpha=(removed?ghostAlpha:1)*intensity*groundAlpha;
-    c.fillStyle=ground?'#c8b38c':`rgb(${31+195*t},${63+180*t},${53+167*t})`;
+    c.fillStyle=options.classColors?.[p[3]] ?? (ground?'#c8b38c':`rgb(${31+195*t},${63+180*t},${53+167*t})`);
     const size=options.pointSize||2;c.fillRect(v[0],v[1],size,size);
   }
   while (nextFace<faces.length) drawFace(faces[nextFace++]);
