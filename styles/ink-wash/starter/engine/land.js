@@ -156,7 +156,7 @@ export function reed(L, x, y, h, s, seed = 9, bend = 0, tone = .8, shape = {}) {
   draw(L, stem);
   for (let i = 0; i < 3; i++) {
     const u = .25 + i * .2 + R() * .08, py = y - h * u;
-    const j = Math.max(1, stem.P.findIndex(pt => pt[1] <= py));
+    const j = Math.max(1, stem.P.findIndex(pt => h >= 0 ? pt[1] <= py : pt[1] >= py));
     const [ax, ay] = stem.P[j - 1], [bx, by] = stem.P[j];
     const px = lerp(ax, bx, by === ay ? 0 : (py - ay) / (by - ay));
     const dir = R() < .5 ? -1 : 1, L2 = h * (.3 + R() * .25);
