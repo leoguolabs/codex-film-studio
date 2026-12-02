@@ -42,6 +42,7 @@ const categories = {
   'stick-explainer':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
   copperplate:['drawn','material','animation'],
+  'isometric-route':['geography','drawn','animation'],
   'molecular-stage':['animation'],
   'one-bit-inquiry':['animation','drawn'],
   'gilded-miniature':['drawn','material','animation'],
