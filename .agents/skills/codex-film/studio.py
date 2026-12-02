@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 
+import personal_styles
+
 HERE = Path(__file__).resolve().parent
 INSTALLED = (HERE / "studio/styles.json").is_file()
 ROOT = HERE / "studio" if INSTALLED else HERE.parents[2]
@@ -45,7 +47,7 @@ def lightbox_python():
                                 capture_output=True, text=True)
         if result.returncode == 0:
             return result.stdout.strip()
-    raise SystemExit("Paper Lightbox voice preparation requires Python 3.11, 3.12 or 3.13.")
+    raise SystemExit("Kokoro voice preparation requires Python 3.11, 3.12 or 3.13.")
 
 
 def doctor(style):
@@ -185,8 +187,10 @@ def prepare(project):
             run(["npm", "run", "setup-renderer"])
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
-    if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"night-shift-cels", "assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+    requirements = project / "requirements.txt"
+    if requirements.is_file():
+        needs_voice = "kokoro-onnx" in requirements.read_text(encoding="utf-8").lower()
+        python = lightbox_python() if needs_voice else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
@@ -199,14 +203,21 @@ def main():
     commands.add_parser("root")
     commands.add_parser("list")
     catalog = json.loads((ROOT / "styles.json").read_text())
-    ids = [s["id"] for s in catalog["styles"]]
+    builtins = [{**style, "scope": "builtin"} for style in catalog["styles"]]
+    ids = [s["id"] for s in builtins]
     commands.add_parser("doctor").add_argument("--style", choices=ids)
     commands.add_parser("prepare").add_argument("project", type=Path)
+    commands.add_parser("resolve", help="Find a style by ID, name or personal alias").add_argument("style")
+    personal = commands.add_parser("register", help="Register a trusted local personal style kit")
+    personal.add_argument("kit", type=Path)
+    personal.add_argument("--alias", action="append", default=[])
+    commands.add_parser("unregister", help="Remove a personal registration").add_argument("style_id")
     new = commands.add_parser("new")
     new.add_argument("name")
-    new.add_argument("--style", required=True, choices=ids)
+    new.add_argument("--style", required=True)
     new.add_argument("--output", type=Path)
     new.add_argument("--replay-bundle", type=Path)
+    new.add_argument("--language", help="Language for a personal style kit that accepts it")
     args = parser.parse_args()
     if args.command == "root":
         print(ROOT)
@@ -214,20 +225,47 @@ def main():
         doctor(args.style)
     elif args.command == "prepare":
         prepare(args.project)
+    elif args.command == "list":
+        for style in personal_styles.registered():
+            labels = ", ".join([style["name"], *style.get("aliases", [])])
+            print(f"{style['id']} — {labels} (personal, v{style['version']})", flush=True)
+        subprocess.run([sys.executable, str(ROOT / "scripts/new_film.py"), "--list"], check=True)
+    elif args.command == "resolve":
+        print(json.dumps(personal_styles.resolve(args.style, builtins), ensure_ascii=False))
+    elif args.command == "register":
+        style = personal_styles.register(args.kit, args.alias, builtins, PACKAGE)
+        print(f"Registered {style['id']} v{style['version']}")
+    elif args.command == "unregister":
+        personal_styles.unregister(args.style_id)
     else:
-        cmd = [sys.executable, str(ROOT / "scripts/new_film.py")]
-        if args.command == "list":
-            cmd.append("--list")
+        style = personal_styles.resolve(args.style, builtins)
+        output = args.output or Path.cwd() / args.name
+        if not INSTALLED and not args.output and Path.cwd().resolve().is_relative_to(ROOT):
+            output = ROOT.parent / f"{ROOT.name}-projects" / args.name
+        if output.expanduser().resolve().is_relative_to(PACKAGE):
+            parser.error("Choose a project destination outside the installed plugin.")
+        if style["scope"] == "personal":
+            if args.replay_bundle:
+                parser.error("Use the personal kit's instructions to replay its samples.")
+            # Use the same safe project naming and destination rules as built-in styles.
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from new_film import destination_for
+            kit = Path(style["kit"])
+            dest = destination_for(args.name, kit, output)
+            cmd = [sys.executable, str(kit / "scripts/new_project.py"), str(dest)]
+            if args.language:
+                cmd.extend(["--language", args.language])
+            subprocess.run(cmd, cwd=kit, check=True)
+            if not dest.is_dir():
+                raise ValueError(f"Personal style initializer did not create {dest}")
         else:
-            output = args.output or Path.cwd() / args.name
-            if not INSTALLED and not args.output and Path.cwd().resolve().is_relative_to(ROOT):
-                output = ROOT.parent / f"{ROOT.name}-projects" / args.name
-            if PACKAGE == output.resolve() or PACKAGE in output.resolve().parents:
-                parser.error("Choose a project destination outside the installed plugin.")
-            cmd.extend([args.name, "--style", args.style, "--output", str(output)])
+            if args.language:
+                parser.error("Set the film language in the built-in project's brief.")
+            cmd = [sys.executable, str(ROOT / "scripts/new_film.py"), args.name,
+                   "--style", style["id"], "--output", str(output)]
             if args.replay_bundle:
                 cmd.extend(["--replay-bundle", str(args.replay_bundle)])
-        subprocess.run(cmd, check=True)
+            subprocess.run(cmd, check=True)
 
 
 if __name__ == "__main__":
@@ -236,3 +274,5 @@ if __name__ == "__main__":
         main()
     except subprocess.CalledProcessError as exc:
         sys.exit(f"Command failed ({exc.returncode}): {exc.cmd}. Check the error above, then retry.")
+    except (ValueError, OSError) as exc:
+        sys.exit(str(exc))

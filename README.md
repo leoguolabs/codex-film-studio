@@ -31,10 +31,11 @@ Working with existing footage? [Choose video editing software for your task](htt
 
 ## Install the Codex plugin
 
-Install once from any directory, then describe the film in a new local Codex chat. For example, “Make a ten-second Caption News film about leap day. Deliver the MP4 and editable project.”
+Build the default plugin from the repository root and install it, then describe the film in a new local Codex chat. For example, “Make a ten-second Caption News film about leap day. Deliver the MP4 and editable project.”
 
 ```sh
-codex plugin marketplace add https://github.com/leoguolabs/codex-film-studio.git --ref plugin-v0.1.0
+python3 scripts/package_plugin.py --output ../film-studio-distribution
+codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
 codex plugin add codex-film-studio@visiontrail
 ```
 
