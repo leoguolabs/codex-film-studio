@@ -134,6 +134,8 @@ class Stage:
             ext = np.array([max(r[0], r[2]), r[1] + max(r[0], r[2]), max(r[0], r[2])])
         if typ == 3:
             ext[2] = r[0]
+        if typ == 27:
+            ext[0] = max(ext[0], abs(bevel) * k)
         if typ == 23:
             ext[1] += abs(bevel) * k
         if typ == 19:
@@ -207,6 +209,26 @@ class Stage:
             mat,
             rough,
         )
+
+    def panel(self, a, b, c, thickness, color, mat=10, rough=0.72):
+        """A two-sided triangular panel with full thickness in local scene units."""
+        a, b, c = (np.asarray(p, dtype=float) for p in (a, b, c))
+        if any(p.shape != (3,) or not np.isfinite(p).all() for p in (a, b, c)):
+            raise ValueError("Panel vertices must be finite 3D points")
+        along = b - a
+        width = np.linalg.norm(along)
+        normal = np.cross(along, c - a)
+        area = np.linalg.norm(normal)
+        if width < 1e-8 or area < 1e-8 or not np.isfinite(thickness) or thickness <= 0:
+            raise ValueError("Panel requires non-collinear vertices and positive thickness")
+        x = along / width
+        z = normal / area
+        y = np.cross(z, x)
+        base = (a + b) / 2
+        half_height = np.dot(c - base, y) / 2
+        apex_x = np.dot(c - base, x)
+        self._shape(27, base + half_height*y, (width/2, half_height, thickness/2),
+                    color, np.column_stack((x, y, z)), apex_x, 0, False, mat, rough)
 
     def disc(self, p, r, h, c, angles=(0, 0, 0), bevel=0.01, mat=4, rough=0.65):
         self._shape(
