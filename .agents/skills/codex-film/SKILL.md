@@ -22,7 +22,7 @@ For `gilded-miniature`, stage a visible handoff on painted ground. Register the 
 
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
-For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison.
+For `urban-sketch`, use the continuous pen-and-wash page kit. Attach the moving object to the performer, time colour arrival and field notes to the action, and preserve the first independent encode from the standalone `urban-sketch-film` skill before frame comparison. Use the style’s [sound method](../../../styles/urban-sketch/starter/SOUND.md) to commission music and spot recorded contacts against the locked picture.
 
 For `one-bit-inquiry`, stage the clue, witness and moving observer together before drawing the scene in two inks. Read the style guide for the frozen action, engraved casebook and recorded sound. The blank starter includes a pair of tools for measuring every decoded frame and aligning corresponding shots.
 

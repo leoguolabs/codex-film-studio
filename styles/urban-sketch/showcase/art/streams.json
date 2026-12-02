@@ -1,60 +1,78 @@
 {
-  "release": "urban-sketch-quayside-v1",
+  "release": "urban-sketch-quayside-sound-v2",
   "language": "en",
   "assets": [
     {
       "name": "bread-1080p.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/bread-1080p.mp4",
-      "bytes": 50472623,
-      "sha256": "2ecd91343233a41446d296f9e2d8657c8c2114939687d8592b672006e8bb0c67"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/bread-1080p.mp4",
+      "bytes": 50460570,
+      "sha256": "febf75885973351d1af1c48e0ddc96b74d1459ebfacf2ddd9f536df186e8be0d"
     },
     {
       "name": "bread-foley.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/bread-foley.m4a",
-      "bytes": 183924,
-      "sha256": "2cb7ba04805af5714b10a7dea85df67c345f9642b4c3a99191d856ff0c8085a2"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/bread-foley.m4a",
+      "bytes": 390512,
+      "sha256": "16b4a0717a05a9d053f4daa548e852558027774b7e7da752d1dd8f0e1110437b"
+    },
+    {
+      "name": "bread-original.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/bread-original.m4a",
+      "bytes": 1407320,
+      "sha256": "28eb191f3afa2cb82bb8613c4e8fe92956aa9bcd21d3787ef9671f9b8b46c7a1"
     },
     {
       "name": "bread-score.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/bread-score.m4a",
-      "bytes": 510455,
-      "sha256": "5f8706f294d6d5342d3d44409b8873b946f5d793c36ac60a7aebaf002e87fce4"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/bread-score.m4a",
+      "bytes": 1007886,
+      "sha256": "bf45fa994e4627ad2029d9c2cd55e770053f10d63dbf05f0ea85d29eaca75cb7"
     },
     {
       "name": "bread.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/bread.mp4",
-      "bytes": 9874881,
-      "sha256": "5b5bb7b685d52bf360b8f8acaf137772bca63bf7d9bff0e15b8afd9883f27df7"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/bread.mp4",
+      "bytes": 10358238,
+      "sha256": "53789a217ff5661ff6e255891931e3db6b947054e00a9f18ad5c0ba96652f3d5"
     },
     {
       "name": "morning-1080p.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning-1080p.mp4",
-      "bytes": 74364067,
-      "sha256": "5debfe3e745d746a8aed50ffea9cae522bf86ef981651861cbc75f8987954097"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-1080p.mp4",
+      "bytes": 74350961,
+      "sha256": "9458b9ae7f8f69ddc7954c8109a0cba57e4e6317c832ef2935b4def1ae1b4414"
     },
     {
       "name": "morning-foley.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning-foley.m4a",
-      "bytes": 186467,
-      "sha256": "3c593f0950295d5d76548d3503c67dc5026b9e1bf597402c23e082302cf371f4"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-foley.m4a",
+      "bytes": 898994,
+      "sha256": "8d83ab17c0bfa96e99554c01326c05081f7b631dea9116f415d8b829a70eeede"
+    },
+    {
+      "name": "morning-original.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-original.m4a",
+      "bytes": 1289093,
+      "sha256": "3a12d3b7ec76802484cec3ea239730ea4e90daf72e5c1400c8fc3338b4006b7a"
     },
     {
       "name": "morning-score.m4a",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning-score.m4a",
-      "bytes": 440139,
-      "sha256": "7a906bd3fd39209cdca00861dc517120395f42f9f4a3d950be0d896e7d3d9fb3"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-score.m4a",
+      "bytes": 879434,
+      "sha256": "4612d4921fb90d7996fe902e45446238a05d15c7df47f4056aa0af9443e53d4f"
     },
     {
       "name": "morning.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/morning.mp4",
-      "bytes": 11720703,
-      "sha256": "057250a22020e6f104764e25e00c5c702c84bcb778ef4d0f51a4692a1df4436e"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4",
+      "bytes": 12134600,
+      "sha256": "794530c20341d85b40a9a33f8f4e08b98e8bb271b9638b7877cbb4642a02b80c"
     },
     {
       "name": "urban-sketch-projects.zip",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-v1/urban-sketch-projects.zip",
-      "bytes": 108462305,
-      "sha256": "801429d89bc9e222e8575785ec9dc89a074c1bf964327654e8d0b6d0d9b3af76"
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-projects.zip",
+      "bytes": 139404681,
+      "sha256": "458e633bac5e330743b0ca6b20369b4342244106625acef5a51acf528cf11364"
+    },
+    {
+      "name": "urban-sketch-skill.zip",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-skill.zip",
+      "bytes": 243957,
+      "sha256": "34cf12bbb12ea617e925ea29a17c8e5f8f55e1760a942fe7b0251e4b9a629484"
     }
   ]
 }
