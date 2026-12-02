@@ -119,7 +119,7 @@ export function drawCaption(c,text,plan,profile) {
     if(c.measureText(next).width>max&&line){lines.push(line);line=word;}else line=next;}
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
-  const h=lines.length*size*1.3+size,y=plan.height*.94-h;
+  const h=lines.length*size*1.3+size,y=plan.height*(style.bottomFraction ?? .94)-h;
   if(style.backing==='outlined'){
     c.fillStyle=style.fill;
     c.strokeStyle=style.outline;
@@ -153,6 +153,15 @@ export function drawCaption(c,text,plan,profile) {
       c.strokeStyle=style.outline;
       c.lineWidth=Math.max(1,plan.height/720);
       c.strokeRect(left,y,width,h);
+      if(style.steppedBorder){
+        const step=Math.max(2,size*.23),right=left+width,bottom=y+h;
+        const points=[[left+step,y-step],[right-step,y-step],[right-step,y],[right+step,y],
+          [right+step,bottom],[right-step,bottom],[right-step,bottom+step],
+          [left+step,bottom+step],[left+step,bottom],[left-step,bottom],[left-step,y],[left+step,y]];
+        c.beginPath();
+        points.forEach(([x,py],i)=>i?c.lineTo(x,py):c.moveTo(x,py));
+        c.closePath();c.stroke();
+      }
     }
     c.fillStyle=style.ink;
   }else{
