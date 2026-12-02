@@ -34,8 +34,33 @@ export function drawChart(c,chart,progress){
   }
   c.strokeStyle='#e3e7ec';c.lineWidth=1;
   for(let i=0;i<=5;i++){let y=b.y+b.height*i/5;c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.width,y);c.stroke();}
+  const fraction = Math.max(0, Math.min(1, progress));
+  const [start, end] = domain.x;
+  const time = start + (end - start) * fraction;
+  if (chart.drawCursor !== false) {
+    const x = b.x + b.width * fraction;
+    c.save();
+    c.strokeStyle='#b3bbc1';c.setLineDash([3, 5]);
+    c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.height);c.stroke();
+    const label = chart.cursorLabel ?? String(Number(time.toFixed(1)));
+    c.font='14px monospace';c.textAlign='center';c.textBaseline='middle';
+    const w=c.measureText(label).width+12;
+    c.fillStyle='#293239';c.fillRect(x-w/2,b.y-22,w,19);
+    c.fillStyle='#fff';c.fillText(label,x,b.y-12);
+    c.restore();
+  }
   for(const item of series){let active=false,last=null;c.strokeStyle=item.color;c.lineWidth=3;c.beginPath();
     for(const p of seriesPath(item.values,domain,b,progress)){if(!p){active=false;continue;}if(active)c.lineTo(...p);else c.moveTo(...p);active=true;last=p;}c.stroke();
+    if (chart.drawObservations !== false) {
+      c.fillStyle = item.color;
+      for (const [x, y] of item.values) {
+        if (x > time) break;
+        if (y === null) continue;
+        const px = b.x + (x - start) / (end - start) * b.width;
+        const py = b.y + (domain.y[1] - y) / (domain.y[1] - domain.y[0]) * b.height;
+        c.beginPath();c.arc(px,py,2,0,Math.PI*2);c.fill();
+      }
+    }
     if(last){
       c.save();c.translate(...last);const r=item.expression?12:6;
       c.fillStyle=item.color;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
