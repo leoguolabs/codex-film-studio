@@ -21,7 +21,7 @@
     "heading_zh": "看不见的科学过程，适合怎么画？",
     "advice": "For a creek disappearing underground, a colored-pencil cross-section keeps the surface and the rocks beneath it in the same drawing. For a journey from Saturn’s rings to one ice particle, use Scale Zoom and give the viewer a size reference at each stop. For a living system, an animated character can follow the process from one step to the next.",
     "advice_zh": "讲一条溪流为什么消失，彩铅剖面可以把地表和地下岩层画在同一张图上。讲土星环和一颗冰粒的关系，尺度漫游可以让每次推近都有大小参照。讲生命系统里的连续变化，则可以让一个动画角色带着观众走完整个过程。",
-    "styles": ["colored-pencil", "copperplate", "watercolor", "molecular-stage", "scale-zoom", "prismatic-atlas", "vivid-science", "luminous-worlds"]
+    "styles": ["colored-pencil", "pen-plotter", "copperplate", "watercolor", "molecular-stage", "scale-zoom", "prismatic-atlas", "vivid-science", "luminous-worlds"]
   },
   {
     "id": "places",

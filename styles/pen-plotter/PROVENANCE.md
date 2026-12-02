@@ -1,0 +1,3 @@
+The physical room, machine model, kinematics, paper and optical post are adapted from the MIT-licensed Pen Plotter demo and core post renderer by Lemomo, LemoLab. Reusable stage only. The authoring contract, independent timeline, camera controller, sound generator and new production drawings are separately authored. Engine notice in starter/engine/LICENSE-LemoLab.txt. Relief SingleLine stroke outlines are covered by the bundled SIL OFL notice.
+
+Source revision [439b98a](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter/demo). The sampled chamber option uses a bank supplied by the production.
