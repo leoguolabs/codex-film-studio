@@ -1,4 +1,5 @@
 import {iso, palette, polygon, prism} from './atlas.mjs';
+import {pathPrefix} from './motion.mjs';
 import {ease, renderMaterialLayers} from '../tools/runtime/layers.mjs';
 
 function tiles(ctx, layer, progress) {
@@ -21,6 +22,22 @@ function tiles(ctx, layer, progress) {
 }
 
 function draw(ctx, layer, state) {
+  if (layer.type === 'trace') {
+    const {points, startFrame=0, endFrame=state.shot.end-state.shot.start-1, width=5, tipRadius=0} = layer;
+    if (!Number.isFinite(width) || width<=0 || !Number.isFinite(tipRadius) || tipRadius<0 ||
+        !Number.isInteger(startFrame) || !Number.isInteger(endFrame) || endFrame<=startFrame)
+      throw Error('trace needs an increasing local frame range, positive width and a nonnegative tip radius');
+    if (state.localFrame<startFrame) return;
+    const route=pathPrefix(points,(state.localFrame-startFrame)/(endFrame-startFrame));
+    ctx.lineWidth=width;ctx.lineJoin=ctx.lineCap='round';ctx.strokeStyle=layer.ink??palette.cyan;
+    ctx.beginPath();ctx.moveTo(...route[0]);
+    for(const p of route.slice(1))ctx.lineTo(...p);
+    ctx.stroke();
+    if(tipRadius>0) {
+      ctx.fillStyle=layer.tipInk??ctx.strokeStyle;ctx.beginPath();ctx.arc(...route.at(-1),tipRadius,0,2*Math.PI);ctx.fill();
+    }
+    return;
+  }
   if (layer.type === 'prism') return prism(ctx, {...layer, rotation: layer.facetAngle ?? 0});
   if (layer.type === 'tiles') return tiles(ctx, layer, state.progress);
   throw Error(`Unknown atlas layer: ${layer.type}`);

@@ -10,10 +10,21 @@ export function shotAt(timeline,frame){
 }
 export function iso(x,y,z=0,{origin=[0,0],scale=1,slope=.5}={}){return [origin[0]+(x-y)*scale,origin[1]+(x+y)*slope*scale-z*scale];}
 export function polygon(ctx,points,fill){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
-export function prism(ctx,{center=[0,0],radius=100,depth=35,squash=.5,rotation=0,top=palette.highlight,sides=[palette.teal,palette.cyan,palette.violet]}){
- const p=Array.from({length:6},(_,i)=>[center[0]+radius*Math.cos(rotation+i*Math.PI/3),center[1]+radius*squash*Math.sin(rotation+i*Math.PI/3)]);
- // The front half is selected by screen y, so face order follows geometry.
- const faces=p.map((a,i)=>({a,b:p[(i+1)%6],mid:(a[1]+p[(i+1)%6][1])/2})).filter(f=>f.mid>=center[1]).sort((a,b)=>a.mid-b.mid);
- faces.forEach((f,i)=>polygon(ctx,[f.a,f.b,[f.b[0],f.b[1]+depth],[f.a[0],f.a[1]+depth]],sides[i%sides.length]));polygon(ctx,p,top);
+export function prism(ctx,{center=[0,0],radius=100,depth=35,squash=.5,rotation=0,points,extrusion,top=palette.highlight,sides=[palette.teal,palette.cyan,palette.violet]}) {
+ const face=points??Array.from({length:6},(_,i)=>[center[0]+radius*Math.cos(rotation+i*Math.PI/3),center[1]+radius*squash*Math.sin(rotation+i*Math.PI/3)]);
+ const shift=extrusion??[0,depth];
+ const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+ if(!Array.isArray(face)||face.length<3||!face.every(valid)||!valid(shift)||!Array.isArray(sides)||!sides.length)
+   throw Error('A prism needs a convex face, an extrusion vector and at least one side colour');
+ const edges=face.map((a,i)=>({a,b:face[(i+1)%face.length]}));
+ const winding=Math.sign(edges.reduce((area,{a,b})=>area+a[0]*b[1]-b[0]*a[1],0));
+ if(!winding && points)throw Error('Prism face has zero area');
+ const [dx,dy]=shift;
+ const visible=points || extrusion
+   ? edges.filter(({a,b})=>winding*((b[1]-a[1])*dx-(b[0]-a[0])*dy)>1e-8)
+   : edges.filter(({a,b})=>(a[1]+b[1])/2>=center[1]);
+ visible.sort((u,v)=>(u.a[1]+u.b[1])-(v.a[1]+v.b[1]));
+ visible.forEach(({a,b},i)=>polygon(ctx,[a,b,[b[0]+dx,b[1]+dy],[a[0]+dx,a[1]+dy]],sides[i%sides.length]));
+ polygon(ctx,face,top);
 }
 export function eventSample(frame,fps,sampleRate){return Math.round(frame*sampleRate/fps);}
