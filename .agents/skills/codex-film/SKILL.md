@@ -18,7 +18,7 @@ For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working cont
 
 For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films.
 
-For `gilded-miniature`, stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
+For `gilded-miniature`, follow the starter’s SOUND.md for Gemini source retention, frame-spotted Foley and narration-aware stem mixing. Stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
 
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
