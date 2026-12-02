@@ -18,8 +18,8 @@ const plates = [
       "红色绘图笔滑过棕墨画出的回环。",
     ],
     note: [
-      "A red nib touches the paper. Roll the wheel and follow the mark it leaves.",
-      "红色笔尖落在纸上。轻轻滚动鼠标，看它留下一道怎样的线。",
+      "A red nib touches the paper. A flower takes shape, one loop at a time.",
+      "红色笔尖落在纸上。一圈，又一圈，一朵花慢慢成形。",
     ],
     art: [
       "art/nib-0.webp",
@@ -168,9 +168,11 @@ function refreshScroll() {
           Math.max(1, journey.offsetHeight - $(".sticky").offsetHeight),
       )
     : staticPhase / 3;
-  $("#gesture").textContent = fixed
-    ? word(["Scroll with the pen", "滚动，跟着笔尖走"])
-    : word(["Use the arrow to change views", "点箭头切换镜头"]);
+  let gesture = ["Scroll with the pen", "滚动，跟着笔尖走"];
+  if (!fixed) gesture = ["Use the arrow to change views", "点箭头切换镜头"];
+  else if (matchMedia("(pointer: coarse)").matches) gesture = ["Swipe up to follow the pen", "向上轻扫，跟着笔尖走"];
+  const instruction = word(gesture);
+  if ($("#gesture").textContent !== instruction) $("#gesture").textContent = instruction;
   const position = Math.min(2.999999, progress * 3);
   const index = Math.floor(position),
     local = position - index;
