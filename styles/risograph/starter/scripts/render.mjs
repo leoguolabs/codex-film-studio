@@ -10,15 +10,11 @@ const args=process.argv.slice(2);
 const target=path.resolve(args[0]||'frames');
 const selection=args[1]; // comma-separated zero-based frame indices, or all
 await mkdir(target,{recursive:true});
-const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf'};
+const types={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
 const server=http.createServer(async(req,res)=>{
  try{
-   if(req.method==='POST'&&/^\/frame\/\d+$/.test(req.url)){
-     const n=Number(req.url.slice(7)), chunks=[];for await(const c of req)chunks.push(c);
-     await writeFile(path.join(target,String(n).padStart(5,'0')+'.png'),Buffer.concat(chunks));res.end('ok');return;
-   }
    const p=path.resolve(root,'.'+(req.url==='/'?'/index.html':decodeURIComponent(req.url)));
-   if(!p.startsWith(root)||!(await stat(p)).isFile()){res.writeHead(404).end();return}
+   if(!p.startsWith(root.endsWith(path.sep)?root:root+path.sep)||!(await stat(p)).isFile()){res.writeHead(404).end();return}
    res.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');createReadStream(p).pipe(res);
  }catch{res.writeHead(404).end()}
 });
@@ -33,11 +29,11 @@ try{
  const frames=selection&&selection!=='all'?selection.split(',').map(Number):Array.from({length:total},(_,i)=>i);
  for(const i of frames){
    if(!Number.isInteger(i)||i<0||i>=total)throw Error('Invalid frame '+i);
-   await page.evaluate(async n=>{
+   const png=await page.evaluate(n=>{
      window.drawFrame(n);
-     const blob=await new Promise(ok=>document.querySelector('canvas').toBlob(ok,'image/png'));
-     const r=await fetch('/frame/'+n,{method:'POST',body:blob});if(!r.ok)throw Error('Frame write failed');
+     return document.querySelector('canvas').toDataURL('image/png').split(',')[1];
    },i);
+   await writeFile(path.join(target,String(i).padStart(5,'0')+'.png'),Buffer.from(png,'base64'));
    if(i%120===0)console.log('Frame',i,'of',total);
  }
 }finally{await browser?.close();server.closeAllConnections();server.close()}
