@@ -32,6 +32,15 @@ on a map must not silently imply a surveyed boundary, navigable route or event.
   the ray/sphere discriminant constants deliberately; cancellation near the
   ground can damage a shader even when an orbital still looks correct.
 
+The starter accepts transparent geographic overlays as additional equirectangular
+plates. Order plates from regional to local and set each plate’s `opacity` from
+0 to 1 for a reveal. Transparent pixels preserve the terrain underneath.
+Set shot `saturation` from 0 to 1 (default 0.18) and, when appropriate, supply
+`colorFocus: {lat, lon, radius, amount}`. Radius is in degrees of latitude
+and amount blends locally toward the original colour. Inspect the last zoom
+at delivery size and source a finer, credited plate if pixelation hides the
+landmark that supports the reading.
+
 The included helper uses a spherical Earth, not terrain or survey-grade
 geodesy. Document that approximation. Cross-dateline rasters require splitting
 or explicit wrapped sampling; a simple west/east bounding box is insufficient.

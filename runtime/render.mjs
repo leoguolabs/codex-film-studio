@@ -120,7 +120,19 @@ export function drawCaption(c,text,plan,profile) {
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
   const h=lines.length*size*1.3+size,y=plan.height*.94-h;
-  if(style.backing==='slip'){
+  if(style.backing==='briefing'){
+    const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.2;
+    const left=plan.width*.035;
+    const gradient=c.createLinearGradient(left,y,left+width+size*2,y);
+    gradient.addColorStop(0,'rgba(3,10,15,.92)');
+    gradient.addColorStop(width/(width+size*2),'rgba(3,10,15,.78)');
+    gradient.addColorStop(1,'rgba(3,10,15,0)');
+    c.fillStyle=gradient; c.fillRect(left,y,width+size*2,h);
+    c.fillStyle='#ecf0eb'; c.fillRect(left,y,Math.max(1,plan.height/540),h);
+    c.fillStyle='#f5f5ef'; c.textAlign='left';
+    lines.forEach((l,i)=>c.fillText(l,left+size*.5,y+size*(1.1+1.3*i)));
+    return;
+  }else if(style.backing==='slip'){
     const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.3;
     c.fillStyle=style.paper;
     const left=(plan.width-width)/2;
