@@ -3752,6 +3752,80 @@
         "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
         "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a"
       }
+    },
+    {
+      "id": "rubber-hose",
+      "name": "Rubber Hose Matinee",
+      "name_zh": "橡皮管动画小剧场",
+      "description": "Hand-crank two swing-time cartoons. Chase a runaway dot in Mind the Dot! and lead the soda-fountain band in Soda Serenade.",
+      "description_zh": "滚动放映两部摇摆乐黑白卡通。在《当心那颗点！》里追圆点，到《汽水小夜曲》的柜台前听合奏。",
+      "status": "renderer-ready",
+      "status_note": "Skia drawing rig, projection effects, swing-band scoring and English radio voice.",
+      "status_note_zh": "曲线角色、旧片门、乐队编曲与英文电台配音。",
+      "guide": "styles/rubber-hose/STYLE.md",
+      "readme": "styles/rubber-hose/README.md",
+      "prompt": "styles/rubber-hose/prompt.txt",
+      "template": "styles/rubber-hose/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "rubber-hose-double-bill",
+          "title": "Mind the Dot! & Soda Serenade",
+          "title_zh": "当心那颗点！与汽水小夜曲",
+          "page": "styles/rubber-hose/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/rubber-hose/showcase/media/films.json"
+        }
+      ],
+      "render_script": "scripts/render.mjs",
+      "renderer_entry": "lib/gate.mjs",
+      "public_assets": "styles/rubber-hose/demo-assets.json",
+      "preview": "docs/readme/frames/rubber-hose.jpg",
+      "preview_zh": "docs/readme/frames/rubber-hose.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "rubber-hose-double-bill",
+      "landing": {
+        "page": "styles/rubber-hose/showcase/index.html",
+        "assets": [
+          "styles/rubber-hose/showcase/dot-0.webp",
+          "styles/rubber-hose/showcase/dot-1.webp",
+          "styles/rubber-hose/showcase/dot-screen.webp",
+          "styles/rubber-hose/showcase/flywheel.webp",
+          "styles/rubber-hose/showcase/grain.png",
+          "styles/rubber-hose/showcase/headliners.webp",
+          "styles/rubber-hose/showcase/imfell.woff2",
+          "styles/rubber-hose/showcase/limelight.woff2",
+          "styles/rubber-hose/showcase/showcase.css",
+          "styles/rubber-hose/showcase/showcase.mjs",
+          "styles/rubber-hose/showcase/shrikhand.woff2",
+          "styles/rubber-hose/showcase/soda-0.webp",
+          "styles/rubber-hose/showcase/soda-1.webp",
+          "styles/rubber-hose/showcase/soda-screen.webp",
+          "styles/rubber-hose/starter/fonts/OFL-imfell.txt",
+          "styles/rubber-hose/starter/fonts/OFL-limelight.txt",
+          "styles/rubber-hose/starter/fonts/OFL-shrikhand.txt"
+        ],
+        "card_action": "Crank the projector",
+        "card_action_zh": "摇起放映机",
+        "readme_action": "Hand-crank the cartoon double bill",
+        "readme_action_zh": "滚动放映橡皮管双片连映",
+        "pinned_webp_revision": "c2169fa890c7ebce3a78b8897bdd33572749efb5"
+      }
     }
   ],
   "capability_schema_version": 2

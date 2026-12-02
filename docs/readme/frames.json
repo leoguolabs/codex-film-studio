@@ -998,6 +998,23 @@
       "image": "docs/readme/frames/blueprint.jpg",
       "image_sha256": "4882b2d13088edf227f79126b3fc9a1432815ff59ebf3a66b741b691a874b760",
       "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery."
+    },
+    {
+      "style": "rubber-hose",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4",
+      "source_sha256": "cd010cb0e341a66d1fb4af88e4dc70c9740312e8281872533c4f1d815a94bd23",
+      "title": "Mind the Dot!",
+      "title_zh": "当心那颗点！",
+      "seconds": 28.541666666666668,
+      "frame": 685,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/rubber-hose.jpg",
+      "image_sha256": "dc48e96d5a269071c2eb823abcb0b1a1373615b5d906becd9225ef163e2f9253",
+      "treatment": "Decoded frame from the release print with the full picture and side mattes."
     }
   ]
 }

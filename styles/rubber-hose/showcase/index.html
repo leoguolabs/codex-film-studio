@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ece3ca" />
+    <title>Rubber Hose Matinee · Codex Film Studio</title>
+    <meta
+      name="description"
+      content="Hand-crank a pair of original rubber-hose cartoons. Meet a runaway dot and a singing soda fountain, then watch both films with their swing-band scores."
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="preload" href="headliners.webp" as="image" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="showcase.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body>
+    <a href="#screening" class="skip" data-zh="跳到正片">Skip to the films</a>
+    <header class="mast">
+      <a class="wordmark" href="../../../" data-home
+        ><span class="logo-ring" aria-hidden="true">✳</span> Codex Film
+        Studio</a
+      >
+      <nav>
+        <a href="../../../#library" data-library data-zh="全部风格"
+          >All styles</a
+        ><button type="button" id="language">中文</button>
+      </nav>
+    </header>
+    <main>
+      <section id="matinee" class="journey" aria-labelledby="title">
+        <div class="sticky">
+          <div class="proscenium">
+            <div class="drape left" aria-hidden="true"></div>
+            <div class="drape right" aria-hidden="true"></div>
+            <div class="opening">
+              <div class="billing">
+                <p class="overline">
+                  <i></i
+                  ><span data-zh="两部连映 · 有声卡通"
+                    >Two talking cartoons</span
+                  ><i></i>
+                </p>
+                <h1 id="title">
+                  <span data-zh="橡皮管">Rubber Hose</span
+                  ><em data-zh="小剧场">Matinee</em>
+                </h1>
+                <p
+                  class="lead"
+                  data-zh="印章追着一个标点满屋跑，汽水瓶指挥起爵士乐队。今天的两位主演，平时都站在柜台上。"
+                >
+                  A stamp chases a punctuation mark. A soda siphon strikes up
+                  the band. Two unlikely stars from behind the counter.
+                </p>
+                <a class="ticket" href="#screening"
+                  ><b aria-hidden="true">▶</b
+                  ><span data-zh="看双片连映">Watch the double bill</span></a
+                >
+              </div>
+              <div class="cast" aria-hidden="true">
+                <div class="medallion"><div class="rays"></div></div>
+                <div class="cast-shadow"></div>
+                <img
+                  class="actors"
+                  src="headliners.webp"
+                  alt=""
+                  fetchpriority="high"
+                /><span class="star st1">✦</span><span class="star st2">✧</span
+                ><span class="star st3">✦</span
+                ><span class="cast-note"
+                  >In glorious<br /><strong>BLACK &amp; WHITE</strong></span
+                >
+              </div>
+            </div>
+            <div class="projection" aria-hidden="true">
+              <div class="act-copy">
+                <p class="overline">
+                  <i></i><span id="act-number">Act I</span>
+                </p>
+                <h2 id="act-title">Mind the Dot!</h2>
+                <p id="act-gag"></p>
+              </div>
+              <div class="gate">
+                <canvas width="400" height="300" id="frames"></canvas>
+                <div class="perfs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="transport">
+            <img src="flywheel.webp" class="flywheel" alt="" /><span
+              class="scroll-hint"
+              data-zh="滚动，摇起放映机"
+              >Scroll to crank the projector</span
+            >
+            <div class="strip" aria-hidden="true"><i></i></div>
+            <span id="counter">00 / 96</span
+            ><a href="#screening" data-zh="正片 ↓">Films ↓</a>
+          </div>
+        </div>
+      </section>
+      <section id="screening" class="screening">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span data-zh="今日节目单">Today's programme</span>
+          </p>
+          <div class="screen-head">
+            <h2 data-zh="双片连映">The double bill</h2>
+            <p data-zh="英文原声 · 可选英文字幕">
+              English audio · Optional English captions
+            </p>
+          </div>
+          <div class="bill-switch" role="group" aria-label="Films">
+            <button type="button" data-film="dot" aria-pressed="true">
+              <small>I</small
+              ><span data-zh="当心那颗点！">Mind the Dot!</span></button
+            ><button type="button" data-film="soda" aria-pressed="false">
+              <small>II</small><span data-zh="汽水小夜曲">Soda Serenade</span>
+            </button>
+          </div>
+          <div class="screen-layout">
+            <div class="screenbox">
+              <video
+                id="film"
+                controls
+                playsinline
+                preload="metadata"
+                poster="dot-screen.webp"
+              >
+                <source
+                  src="https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4"
+                  type="video/mp4"
+                />
+                <track
+                  kind="captions"
+                  src="media/dot.vtt"
+                  srclang="en"
+                  label="English"
+                />
+              </video>
+            </div>
+            <div class="bill-notes">
+              <p class="runtime" id="runtime">00:46</p>
+              <h3 id="film-title">Mind the Dot!</h3>
+              <p id="synopsis"></p>
+              <ol id="chapters"></ol>
+              <a
+                id="print-file"
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4"
+                data-zh="打开影片文件 ↗"
+                >Open the film file ↗</a
+              >
+            </div>
+          </div>
+          <details class="transcript">
+            <summary data-zh="电台报幕词 · 英文">
+              The announcer’s script · English
+            </summary>
+            <ol id="lines" lang="en"></ol>
+          </details>
+        </div>
+      </section>
+      <section class="pit">
+        <div class="wrap pit-grid">
+          <div class="record" aria-hidden="true">
+            <div class="record-label">
+              <i>Matinee</i><span>ORCHESTRA</span><b></b><small>78 RPM</small>
+            </div>
+          </div>
+          <div class="listen">
+            <p class="eyebrow"><span data-zh="乐池">Orchestra pit</span></p>
+            <h2 data-zh="乐队起拍！">Strike up<br />the band!</h2>
+            <p
+              data-zh="为两位主演各听一遍伴奏，再单独听听是什么声音让动作落在拍上。"
+            >
+              Give the band a solo, then listen for the little sounds that land
+              each gag on the beat.
+            </p>
+            <label for="record-film" data-zh="选一部片">Pick a film</label
+            ><select id="record-film">
+              <option value="dot" data-zh="当心那颗点！">Mind the Dot!</option>
+              <option value="soda" data-zh="汽水小夜曲">Soda Serenade</option>
+            </select>
+            <div class="stems" role="group" aria-label="Sound">
+              <button
+                type="button"
+                data-stem="score"
+                aria-pressed="true"
+                data-zh="乐队配乐"
+              >
+                Band score</button
+              ><button
+                type="button"
+                data-stem="foley"
+                aria-pressed="false"
+                data-zh="动作拟音"
+              >
+                Foley effects
+              </button>
+            </div>
+            <audio controls preload="none" id="sound"></audio>
+          </div>
+        </div>
+      </section>
+      <section class="backstage">
+        <div class="wrap">
+          <p class="eyebrow"><span data-zh="幕后手记">Drawn backstage</span></p>
+          <h2 data-zh="笑点藏在哪一格？">Anatomy of a gag</h2>
+          <div class="notes">
+            <article>
+              <h3 data-zh="先看眼睛">Eyes first</h3>
+              <p
+                data-zh="盯住印章的眼睛。它先瞥见圆点，身子才扑过去。白手套始终连在弯弯的手臂上，让你一眼看清它到底想抓什么。"
+              >
+                Watch the stamp’s pupils. He spots the dot before his body
+                commits. The white glove stays attached to one long curve, so
+                you can follow the reach all the way to its target.
+              </p>
+            </article>
+            <article>
+              <h3 data-zh="十格一拍">Ten frames to a beat</h3>
+              <p
+                data-zh="《汽水小夜曲》以每秒 24 格放映。乐队每十格打一个四分音符，糖罐、吸管架和麦芽罐就在这个拍点上落脚。"
+              >
+                Soda Serenade runs at 24 frames a second. The band gets ten
+                frames to each quarter note. Watch the sugar bowl, straw caddy
+                and malt tin hit their marks together.
+              </p>
+            </article>
+            <article>
+              <h3 data-zh="收在喇叭口">Follow the iris</h3>
+              <p
+                data-zh="乐句结束，圆形片门慢慢合拢，把整家汽水铺收进一朵喇叭花里。"
+              >
+                As the final phrase lands, the circular iris closes on the
+                trumpet flower. A whole soda fountain disappears into its bell.
+              </p>
+            </article>
+          </div>
+          <details class="make">
+            <summary data-zh="用这个风格拍一部短片">
+              Make a rubber-hose cartoon
+            </summary>
+            <film-agent-start style-id="rubber-hose"></film-agent-start
+            ><a
+              href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/rubber-hose/STYLE.md"
+              data-zh="阅读风格手册 ↗"
+              >Read the style guide ↗</a
+            >
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Codex Film Studio</span
+      ><a href="../../../#library" data-library data-zh="返回全部风格 ↑"
+        >Back to all styles ↑</a
+      >
+    </footer>
+  </body>
+</html>

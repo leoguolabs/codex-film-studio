@@ -776,5 +776,45 @@
       "method": "在一张折过的图纸上画出机构，沿装配轴拆开零件，再从接触点跟到试验结果。",
       "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
     }
+  },
+  "rubber-hose": {
+    "en": {
+      "use": "Stage a physical comedy with elastic object actors and an English radio announcer.",
+      "method": "Draw the cast and room in warm silver greys. Time glove contacts, musical steps and a closing iris to the same 24 fps clock.",
+      "check": "Scrub the catch, the feet and the final pose in the encoded print. Check the swing accents beneath the English calls.",
+      "best_for": [
+        "A chase or rescue around one lively room",
+        "A performance which turns tools and furniture into a band"
+      ],
+      "faq": [
+        {
+          "q": "How does the elastic action work?",
+          "a": "The arm keeps its shoulder anchored while the hand follows a moving target along a drawn curve."
+        },
+        {
+          "q": "Can I change the performers and score?",
+          "a": "The independent kit includes drawing primitives, a projector, voice timing and MIDI tools. The new production supplies its own actors, setting and arrangement."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用有表情的物件角色和英文电台报幕，演一出动作喜剧。",
+      "method": "以暖灰色画出戏台和角色，把手套接触、脚步落点和片尾收圈放在同一条每秒 24 帧的时间线上。",
+      "check": "逐帧查看接住物件、鞋底着地和最后定格的动作，核对英文报幕下面的乐队重音。",
+      "best_for": [
+        "发生在同一间屋里的追逐和营救",
+        "工具和家具一起加入乐队的表演"
+      ],
+      "faq": [
+        {
+          "q": "手臂怎样拉长？",
+          "a": "肩膀留在身体上，手套追随目标，中间用连续的曲线连接。"
+        },
+        {
+          "q": "可以更换演员和乐曲吗？",
+          "a": "独立制作包提供画笔、片门、英文配音计时和 MIDI 工具。每部片另外设计角色、场景和编曲。"
+        }
+      ]
+    }
   }
 }

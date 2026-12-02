@@ -409,6 +409,11 @@ class ReproductionTests(unittest.TestCase):
                         subprocess.run(['node', '--input-type=module', '-e',
                                         "import film from './src/film.mjs'; if (film.duration !== 0 || typeof film.build !== 'function') process.exit(1)"],
                                        cwd=p, check=True)
+                    elif entry['id'] == 'rubber-hose':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'lib/ink.mjs', 'scripts/sound.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertEqual(json.loads((p / 'content/drawing.json').read_text())['strap'], 'MATERIAL TEST')
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
                     elif entry['id'] == 'shadow-puppet':
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertTrue((p / 'scripts/material_mix.py').is_file())

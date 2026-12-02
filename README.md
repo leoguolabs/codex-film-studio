@@ -65,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**57 styles** · 53 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**58 styles** · 54 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -642,6 +642,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>蓝晒制图室</sub>
 <p>Lift a folded paper boat on a traced tide, then tip an embossed moth towards the light. Two English films on one blue drawing sheet.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en">Lift the paper boat and reveal the moth</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/rubber-hose.jpg" alt="Rubber Hose Matinee — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>58 / <code>rubber-hose</code></sub>
+<h3>Rubber Hose Matinee</h3>
+<sub>橡皮管动画小剧场</sub>
+<p>Hand-crank two swing-time cartoons. Chase a runaway dot in Mind the Dot! and lead the soda-fountain band in Soda Serenade.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en">Hand-crank the cartoon double bill</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>

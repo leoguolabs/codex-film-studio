@@ -65,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**57 种风格** · 53 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**58 种风格** · 54 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -642,6 +642,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Cyanotype Drawing Office</sub>
 <p>让纸船沿潮线浮起，再将藏书票转向侧光，看飞蛾的翅脉从蓝纸上浮现。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh">翻开蓝晒图，浮起纸船，显出翅脉</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/rubber-hose.jpg" alt="橡皮管动画小剧场 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>58 / <code>rubber-hose</code></sub>
+<h3>橡皮管动画小剧场</h3>
+<sub>Rubber Hose Matinee</sub>
+<p>滚动放映两部摇摆乐黑白卡通。在《当心那颗点！》里追圆点，到《汽水小夜曲》的柜台前听合奏。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh">滚动放映橡皮管双片连映</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
