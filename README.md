@@ -31,6 +31,7 @@
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en">Midway Press · pull a three-colour print ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en">Island Post · carry a postcard across the strait ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en">Follow the Red Line · scroll with the plotter ↗</a> ·
+  <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en">Rubber Hose Matinee · hand-crank the cartoons ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en">A seed on the wind · colored-pencil films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en">Paper Math · marker films ↗</a> ·
   <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en">A Pop &amp; a Pirouette · tablet sketch films ↗</a> ·
