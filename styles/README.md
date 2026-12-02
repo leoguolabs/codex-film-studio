@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**50 styles** · 46 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**51 styles** · 47 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -568,6 +568,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">A Star for the Bell · The Heron’s Pin</a> · <a href="../styles/gilded-miniature/STYLE.md">Style guide</a> · <a href="../styles/gilded-miniature/prompt.txt">Prompt</a> · <a href="../styles/gilded-miniature/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/spy-titles.jpg" alt="Cut-Paper Spy Titles — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>51 / <code>spy-titles</code></sub>
+<h3>Cut-Paper Spy Titles</h3>
+<sub>剪纸谍影片头</sub>
+<p>A stage manager chases a missing downbeat. A chipped tuning fork crosses a dark opera pit. Travel through their cut-paper credits and watch both English films.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Chase the missing downbeat</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">Catch the Downbeat · a cut-paper double bill</a> · <a href="../styles/spy-titles/STYLE.md">Style guide</a> · <a href="../styles/spy-titles/prompt.txt">Prompt</a> · <a href="../styles/spy-titles/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -624,6 +635,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [彩饰手抄本动画 / Illuminated Folktale](illuminated-folktale/README.md) | `starter-ready` | Author per project / 需按选题编写 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en) · [The Bell Under the Tide](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening) | `public-source-bundle` | `full` |
 | [丝印旅行海报 / Silkscreen Travel Poster](silkscreen-poster/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en) · [Salt & Water](https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [金箔彩绘 / Gilded Miniature](gilded-miniature/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en) · [A Star for the Bell · The Heron’s Pin](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [剪纸谍影片头 / Cut-Paper Spy Titles](spy-titles/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) · [Catch the Downbeat · a cut-paper double bill](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -677,6 +689,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **illuminated-folktale** — 起步包提供绘景、人物动作、运镜与声音的制作方法和空白分镜表。展映影片另附可编辑工程。 The starter includes a directing guide and a blank shot sheet for paint, performance, camera and sound. The published film has a separate editable production archive.
 - **silkscreen-poster** — 可编辑印版、运镜、英文配音及混音。 Editable screen-print stage with registered plates, camera, English voice and sound.
 - **gilded-miniature** — 可编辑颜料和金箔图层、运镜、英文旁白与配乐。 Editable pigment and metal plates with camera, English voice and sound.
+- **spy-titles** — 可编辑纸片、字形、剪影和同步配乐工具。 Editable paper, lettering, silhouette and synchronized scoring kit.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
