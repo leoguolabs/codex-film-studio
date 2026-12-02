@@ -231,6 +231,17 @@ class ReproductionTests(unittest.TestCase):
                             self.assertEqual(film[name], [])
                         self.assertIn('export function state(', (p / 'film.js').read_text())
                         continue
+                    if entry['id'] == 'assembly-line-diagram':
+                        for item in (entry['renderer_entry'], entry['render_script'], 'engine/glyphs.json',
+                                     'engine/stage.js', 'engine/ink.js', 'engine/LICENSE-MIT.txt',
+                                     'fonts/WorksDisplay.ttf', 'fonts/Barlow-Medium.ttf', 'fonts/Barlow-Bold.ttf',
+                                     'fonts/OFL-bigshoulders.txt', 'fonts/OFL-barlow.txt'):
+                            self.assertTrue((p / item).is_file(), item)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        score = json.loads((p / 'content/score.json').read_text())
+                        for key in ('bass', 'melody', 'events'):
+                            self.assertEqual(score[key], [])
+                        continue
                     if entry['id'] == 'bauhaus-shapes':
                         for name in (entry['renderer_entry'], entry['render_script'], 'sound.py',
                                      'ffmpeg_serial.py', 'fonts/Jost.ttf', 'fonts/OFL.txt'):

@@ -65,7 +65,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**57 styles** · 53 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**58 styles** · 54 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -642,6 +642,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>蓝晒制图室</sub>
 <p>Lift a folded paper boat on a traced tide, then tip an embossed moth towards the light. Two English films on one blue drawing sheet.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en">Lift the paper boat and reveal the moth</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/assembly-line-diagram.jpg" alt="Factory Cutaway Theatre — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>58 / <code>assembly-line-diagram</code></sub>
+<h3>Factory Cutaway Theatre</h3>
+<sub>剖面工厂剧场</sub>
+<p>Turn a brass key in The Clockwork Orchestra, then follow one pencil through the cutters of The Point Works.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en">Wind the key and watch the double feature</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
