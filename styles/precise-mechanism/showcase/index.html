@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f0ea">
+<title>Mechanism Atlas · A turn, a pause | Codex Film Studio</title>
+<meta name="description" content="Turn a film transport by scrolling. Watch two English mechanical studies and listen to the drive pin and the music box separately.">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><link rel="icon" href="../../../catalog/mark.svg"><link rel="preload" as="image" href="cover.webp"><link rel="stylesheet" href="atlas.css"><script type="module" src="atlas.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#screening" data-zh="跳到放映室">Skip to the films</a>
+<header><a class="brand" href="../../../"><img src="../../../catalog/brand/studio-logo.svg" alt="" width="25" height="25">Codex Film Studio</a><nav><a class="library" href="../../../#library" data-zh="全部风格">All styles</a><span aria-hidden="true">/</span><button id="language" type="button">中文</button></nav></header>
+<main>
+<section class="journey" aria-labelledby="headline"><div class="pinned"><div class="folio"><span data-zh="分色机械图谱">Mechanism Atlas</span><span class="folio-rule"></span><span lang="en">FIG. 01</span></div>
+<div class="hero">
+<div class="intro"><h1 id="headline"><span data-zh="一转，">A turn,</span><em data-zh="一停。">a pause.</em></h1>
+<p data-zh="手柄一直在转，胶片却能停在原处。转动这台放映机，看拨销把一圈运动分成一步和一次等待。">The handle keeps turning, yet the picture stands still. Follow the pin that divides one revolution into a step and a wait.</p>
+<a class="watch" href="#screening"><i aria-hidden="true">▶</i><span data-zh="观看两部短片">Watch the two films</span></a></div>
+<figure class="drawing"><div class="model"><img src="cover.webp" alt="" width="768" height="512"><canvas id="plate" width="768" height="512" role="img" aria-label="Sectioned film transport with a brass driver, green four-slot Geneva wheel and violet sprocket"></canvas></div>
+<figcaption><span class="process-dot"></span><span id="phase">Pin approaching</span><span class="ruler"></span><output id="angle" for="crank">000°</output></figcaption></figure>
+</div><div class="wheelbar"><label for="crank"><span class="scrollmark" aria-hidden="true">↕</span><span data-zh="滚动或拖动，转动手柄">Scroll or drag to turn the handle</span></label><input id="crank" type="range" min="0" max="64" value="0" step="1"><a href="#screening" aria-label="Screening">↓</a></div></div></section>
+<section class="screen spread" id="screening" aria-labelledby="screen-title"><div class="section-kicker"><span data-zh="放映室">Screening room</span><span>01 — 02</span></div>
+<h2 id="screen-title" data-zh="动作里的瞬间">Between movements</h2>
+<div class="film-tabs" aria-label="Films"><button data-film="picture" aria-pressed="true"><small>01</small><span data-zh="静止的一格">One Picture at Rest</span></button><button data-film="note" aria-pressed="false"><small>02</small><span data-zh="音符从哪里开始？">Where Does a Note Begin?</span></button></div>
+<div class="screen-grid"><div class="screen-frame"><video id="film" controls playsinline preload="none" poster="picture-poster.webp" aria-label="One Picture at Rest"></video></div>
+<div class="filminfo"><span class="metadata" id="metadata">35 mm · 00:49 · EN</span><h3 id="film-title">One Picture at Rest</h3><p id="synopsis">A four-slot Geneva wheel advances the film by exactly four perforations. For the rest of the turn, the picture waits in the gate.</p><div class="chapters" id="chapters" aria-label="Chapters"></div><a id="download" class="textlink" data-zh="打开原版 MP4 ↗" href="https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4">Open original MP4 ↗</a></div></div></section>
+<section class="listening"><div class="spread"><div class="section-kicker"><span data-zh="听音台">Listening table</span><span>♫</span></div><div class="sound-layout"><div><h2 data-zh="听见接触。">Hear the contact.</h2><p data-zh="单独听拨销离槽时的轻响，或簧片脱离圆筒时的余音。也可以切到这两部片的原创配乐。">Isolate the click of the drive or the ringing of a released tooth. Switch to the original score to hear what sits underneath each film.</p></div>
+<div class="sound-controls"><label for="record" data-zh="选择录音">Choose a recording</label><select id="record"><option value="picture-foley" data-zh="静止的一格 · 机械声">One Picture at Rest · mechanism</option><option value="note-foley" data-zh="音符从哪里开始？ · 机械声">Where Does a Note Begin? · mechanism</option><option value="picture-score" data-zh="静止的一格 · 配乐">One Picture at Rest · score</option><option value="note-score" data-zh="音符从哪里开始？ · 配乐">Where Does a Note Begin? · score</option></select>
+<canvas id="wave" width="800" height="100" aria-hidden="true"></canvas><audio id="audio" controls preload="none"></audio></div></div></div></section>
+</main><details class="make"><summary data-zh="用这个风格制作自己的影片">Make a film in this style</summary><film-agent-start style-id="precise-mechanism"></film-agent-start></details><footer><a class="library" href="../../../#library" data-zh="← 全部风格">← All styles</a><span>Codex Film Studio</span><a id="guide" href="../" data-zh="风格制作指南 ↗">Production guide ↗</a></footer>
+</body></html>
