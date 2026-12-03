@@ -44,7 +44,7 @@ const labels = [
 ];
 const tube=byId('tube'), journey=byId('glass'), activeWheels=tube.querySelectorAll('[data-wheel]');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let lastProgress=-1, lastChapter=-1, frame=0;
+let lastProgress=-1, lastChapter=-1, frame=0, stillProgress=0;
 function position(element,x,y) {
   element.setAttribute('cx',x);
   element.setAttribute('cy',y);
@@ -53,7 +53,7 @@ function paint() {
   frame=0;
   const rect=journey.getBoundingClientRect();
   const distance=journey.offsetHeight-journey.firstElementChild.offsetHeight;
-  const progress=reduced.matches || distance<=0 ? 0 : range(-rect.top/distance,0,1);
+  const progress=reduced.matches ? stillProgress : distance<=0 ? 0 : range(-rect.top/distance,0,1);
   if(progress===lastProgress) return;
   lastProgress=progress;
   const angle=.87+(Math.PI*2-.87)*progress;
@@ -81,7 +81,29 @@ function paint() {
 function schedule(){ if(!frame) frame=requestAnimationFrame(paint); }
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
-reduced.addEventListener('change',schedule);
+const advance=byId('advance');
+function describeTurn(){
+  const verb=reduced.matches ? local('Turn the wheel','转动小轮') :
+    matchMedia('(pointer: coarse)').matches ? local('Swipe to turn the wheel','轻扫，转动小轮') :
+      local('Scroll to turn the wheel','滚动，转动小轮');
+  advance.querySelector('.roll-copy').textContent=verb;
+  advance.setAttribute('aria-label',local('Turn the wheel to its next position','将小轮转到下一个位置'));
+}
+advance.addEventListener('click',()=>{
+  const next=[.48,.94].find(stop=>stop>lastProgress+.01);
+  if(reduced.matches){
+    stillProgress=next??0;
+    paint();
+  }else if(next!==undefined){
+    const top=scrollY+journey.getBoundingClientRect().top;
+    const distance=journey.offsetHeight-journey.firstElementChild.offsetHeight;
+    scrollTo({top:top+next*distance,behavior:'smooth'});
+  }else{
+    byId('screening').scrollIntoView({behavior:'smooth'});
+  }
+});
+reduced.addEventListener('change',()=>{describeTurn();schedule();});
+describeTurn();
 paint();
 
 const players=[...document.querySelectorAll('audio,video')];
