@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**65 styles** · 61 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**66 styles** · 62 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -733,6 +733,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">Silver Window · Double bill</a> · <a href="../styles/double-exposure/STYLE.md">Style guide</a> · <a href="../styles/double-exposure/prompt.txt">Prompt</a> · <a href="../styles/double-exposure/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><img src="../docs/readme/frames/dark-keynote.jpg" alt="Midnight Keynote — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>66 / <code>dark-keynote</code></sub>
+<h3>Midnight Keynote</h3>
+<sub>暗夜软件发布</sub>
+<p>A software launch on a blue-black stage with timed interface motion and a travelling light.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Screen the sound edition</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Style page</a> · <a href="../styles/dark-keynote/STYLE.md">Style guide</a> · <a href="../styles/dark-keynote/prompt.txt">Prompt</a> · <a href="../styles/dark-keynote/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -804,6 +815,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [夜班赛璐璐 / Night Shift Cels](night-shift-cels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en) · [After Hours Double Feature](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [铜钉地图漫画剧场 / Brass-Pin Atlas Theatre](comic-history/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en) · [Two paper histories](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
+| [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) | `public-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -872,6 +884,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **night-shift-cels** — 双层 WebGL 合成、人物底稿、英文配音、配乐与成片渲染。 Two-plate WebGL compositor, actor underdrawing, English cues, score and H.264 renderer.
 - **comic-history** — 含纸偶、地图文字、旁白时间轴和串行编码工具。 A blank Skia stage with paper actors, typography, timed narration and a serialized encoder.
 - **double-exposure** — 含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。 Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.
+- **dark-keynote** — 含1080p舞台、界面绘制、配音和逐帧导出工具。 Includes a 1080p stage, interface primitives, voice and frame export.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

@@ -1040,5 +1040,37 @@
         }
       ]
     }
+  },
+  "dark-keynote": {
+    "en": {
+      "use": "Show what a new piece of software does through one visible operation in its interface.",
+      "method": "Carry the same window from a perspective reveal into the result. Spot a material recording on the frame a control presses or a panel settles.",
+      "check": "Scrub the press and the landing, then check the contribution of the effects during speech.",
+      "best_for": [
+        "A software feature launch",
+        "An interface with a visible before and after"
+      ],
+      "faq": [
+        {
+          "q": "What is in the screening?",
+          "a": "Two English-language shorts, their editable projects and separate music and effects players."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用一次看得见的界面操作，讲清楚软件解决了什么问题。",
+      "method": "让同一个窗口从侧面转到正面，带出操作结果。按键压下、面板归位时，把实物录音对准画面帧。",
+      "check": "慢放检查按下与归位的两帧，再把音效和旁白放在一起试听。",
+      "best_for": [
+        "软件功能发布",
+        "操作前后变化清楚的界面"
+      ],
+      "faq": [
+        {
+          "q": "放映页上有什么？",
+          "a": "两部英语短片、可编辑工程，以及单独的配乐和音效播放器。"
+        }
+      ]
+    }
   }
 }

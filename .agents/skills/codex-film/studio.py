@@ -91,7 +91,7 @@ def doctor(style):
         command = [exe]
         if style in {"silhouette-rhythm", "stick-explainer"} and name == "ffmpeg":
             command = [sys.executable, str(ROOT / "styles" / style / "starter/ffmpeg_serial.py"), "--"]
-        if style in {"assembly-line-diagram", "ink-wash", "papercut-red", "paper-lantern", "shadow-puppet", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
+        if style in {"dark-keynote", "assembly-line-diagram", "ink-wash", "papercut-red", "paper-lantern", "shadow-puppet", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
             gate = ROOT / "styles" / style / "starter/scripts/ffmpeg_serial.py"
             command = [sys.executable, str(gate), "--"]
         if style == "stained-glass" and name == "ffmpeg":
@@ -169,6 +169,9 @@ def prepare(project):
         style = "stick-explainer"
     if (project / "lib/expose.js").is_file() and (project / "lib/post.js").is_file():
         style = "night-shift-cels"
+    if (project / "lib/stage.mjs").is_file() and (project / "content/score.json").is_file() and (project / "package.json").is_file():
+        if json.loads((project / "package.json").read_text()).get("name") == "dark-keynote":
+            style = "dark-keynote"
     doctor(style)
 
     def run(cmd):
@@ -186,7 +189,7 @@ def prepare(project):
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
     if style or (project / "scripts/paper_sound.py").is_file():
-        python = lightbox_python() if style in {"night-shift-cels", "assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
+        python = lightbox_python() if style in {"dark-keynote", "night-shift-cels", "assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
         run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():

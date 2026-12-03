@@ -4373,6 +4373,69 @@
         "readme_action": "Screen both films",
         "readme_action_zh": "观看两部短片"
       }
+    },
+    {
+      "id": "dark-keynote",
+      "name": "Midnight Keynote",
+      "name_zh": "暗夜软件发布",
+      "description": "A software launch on a blue-black stage with timed interface motion and a travelling light.",
+      "description_zh": "在近黑舞台上用游光、网格吸附和数字特写讲述软件发布。",
+      "status": "renderer-ready",
+      "status_note": "Includes a 1080p stage, interface primitives, voice and frame export.",
+      "status_note_zh": "含1080p舞台、界面绘制、配音和逐帧导出工具。",
+      "guide": "styles/dark-keynote/STYLE.md",
+      "readme": "styles/dark-keynote/README.md",
+      "prompt": "styles/dark-keynote/prompt.txt",
+      "template": "styles/dark-keynote/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "public-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "midnight-keynote-sound-edition",
+          "title": "Slatefold and Starfold",
+          "title_zh": "Slatefold 与 Starfold",
+          "page": "styles/dark-keynote/showcase/index.html",
+          "access": "release",
+          "media_manifest": "styles/dark-keynote/showcase/films.json"
+        }
+      ],
+      "renderer_entry": "lib/stage.mjs",
+      "preview": "docs/readme/frames/dark-keynote.jpg",
+      "preview_zh": "docs/readme/frames/dark-keynote.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "midnight-keynote-sound-edition",
+      "landing": {
+        "page": "styles/dark-keynote/showcase/index.html",
+        "assets": [
+          "styles/dark-keynote/showcase/credits.json",
+          "styles/dark-keynote/showcase/films.json",
+          "styles/dark-keynote/showcase/screening.css",
+          "styles/dark-keynote/showcase/screening.js",
+          "styles/dark-keynote/showcase/slatefold.jpg",
+          "styles/dark-keynote/showcase/slatefold.vtt",
+          "styles/dark-keynote/showcase/starfold.jpg",
+          "styles/dark-keynote/showcase/starfold.vtt"
+        ],
+        "card_action": "Watch the two films",
+        "card_action_zh": "观看两部短片",
+        "readme_action": "Screen the sound edition",
+        "readme_action_zh": "观看声音修订版",
+        "title": "Midnight Keynote",
+        "title_zh": "暗夜软件发布"
+      }
     }
   ],
   "capability_schema_version": 2
