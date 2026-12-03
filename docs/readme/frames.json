@@ -1134,6 +1134,23 @@
       "image": "docs/readme/frames/double-exposure.jpg",
       "image_sha256": "009175822126ef643d83f7b6ace41fbe2efb60e2334271d4bf94f3f6a37646e4",
       "treatment": "Complete picture frame resized for the gallery."
+    },
+    {
+      "style": "dark-keynote",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold.mp4",
+      "source_sha256": "e8f543f83ade10455cb4e9e48f73f1f85670afedaed991abf34026204bebcbf6",
+      "title": "Slatefold",
+      "title_zh": "Slatefold",
+      "seconds": 22.291666666666668,
+      "frame": 535,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/dark-keynote.jpg",
+      "image_sha256": "d2bbd9873b50ceb7b23a1437f8a28013ac0b3d4fe1e30b8ca870e5c2950fcf95",
+      "treatment": "Complete frame of the synchronized harbor sequence, resized for the gallery."
     }
   ]
 }

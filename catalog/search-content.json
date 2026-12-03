@@ -2887,40 +2887,32 @@
   },
   "dark-keynote": {
     "en": {
-      "use": "A software launch on a blue-black stage with timed interface motion and a travelling light.",
-      "method": "Includes a 1080p stage, interface primitives, voice and frame export.",
-      "check": "Check the action, camera and sound against the production timeline.",
+      "use": "Show what a new piece of software does through one visible operation in its interface.",
+      "method": "Carry the same window from a perspective reveal into the result. Spot a material recording on the frame a control presses or a panel settles.",
+      "check": "Scrub the press and the landing, then check the contribution of the effects during speech.",
       "best_for": [
-        "A staged reveal",
-        "One key figure on a dark slide"
+        "A software feature launch",
+        "An interface with a visible before and after"
       ],
       "faq": [
         {
-          "q": "How should the action move?",
-          "a": "Reveal one visual element at each speaking beat."
-        },
-        {
-          "q": "What should I check in the rendered shot?",
-          "a": "Check projected text is legible against the dark stage."
+          "q": "What is in the screening?",
+          "a": "Two English-language shorts, their editable projects and separate music and effects players."
         }
       ]
     },
     "zh": {
-      "use": "在近黑舞台上用游光、网格吸附和数字特写讲述软件发布。",
-      "method": "含1080p舞台、界面绘制、配音和逐帧导出工具。",
-      "check": "核对动作、镜头与声音是否对齐。",
+      "use": "用一次看得见的界面操作，讲清楚软件解决了什么问题。",
+      "method": "让同一个窗口从侧面转到正面，带出操作结果。按键压下、面板归位时，把实物录音对准画面帧。",
+      "check": "慢放检查按下与归位的两帧，再把音效和旁白放在一起试听。",
       "best_for": [
-        "分步揭示",
-        "深色画面上的关键数字"
+        "软件功能发布",
+        "操作前后变化清楚的界面"
       ],
       "faq": [
         {
-          "q": "怎样安排这个动作？",
-          "a": "按讲话节奏逐个揭示视觉元素。"
-        },
-        {
-          "q": "成片里应该重点检查什么？",
-          "a": "检查投影文字在深色舞台上是否清楚。"
+          "q": "放映页上有什么？",
+          "a": "两部英语短片、可编辑工程，以及单独的配乐和音效播放器。"
         }
       ]
     }

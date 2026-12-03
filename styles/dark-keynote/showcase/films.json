@@ -1,0 +1,41 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "Slatefold-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold-foley.m4a",
+      "bytes": 170249,
+      "sha256": "4488837751cf2fda6040bad4984c3b527ad666b8da7a581bc5dbc66ffbdaafde"
+    },
+    {
+      "name": "Slatefold-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold-music.m4a",
+      "bytes": 941413,
+      "sha256": "d2e517777c8a67e4bd94335e63bdefbc75f07f6d7bbae3d64d27af2767c107b4"
+    },
+    {
+      "name": "Slatefold.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold.mp4",
+      "bytes": 16174891,
+      "sha256": "e8f543f83ade10455cb4e9e48f73f1f85670afedaed991abf34026204bebcbf6"
+    },
+    {
+      "name": "Starfold-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Starfold-foley.m4a",
+      "bytes": 188894,
+      "sha256": "8d37f07b7a30820e41126717c76ce92beda7924257da9ea686a795753304141b"
+    },
+    {
+      "name": "Starfold-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Starfold-music.m4a",
+      "bytes": 954857,
+      "sha256": "808327a3642b4353233a9ae2b034eb9adb25cc24225f67420f7d22465c934da6"
+    },
+    {
+      "name": "Starfold.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Starfold.mp4",
+      "bytes": 20776010,
+      "sha256": "0df0b358fef379d794868a1eb497ef077bf4d885cc66f8acbd34d33c47d0e632"
+    }
+  ]
+}
