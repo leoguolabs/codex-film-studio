@@ -143,6 +143,27 @@ export async function loadCast(folder) {
   );
   return Object.fromEntries(entries);
 }
+// Reach a point in the same coordinate system as the puppet's foot origin.
+export function reachHand(pose, target, side = "near") {
+  const { x, y, size = 1, face = 1, lean = 0 } = pose;
+  const tilt = (lean * Math.PI) / 180;
+  const localX = (target[0] - x) / (size * face);
+  const localY = (target[1] - y) / size;
+  const shoulderX = side === "near" ? 29 : -29;
+  const dx = localX * Math.cos(tilt) + localY * Math.sin(tilt) - shoulderX;
+  const dy = -localX * Math.sin(tilt) + localY * Math.cos(tilt) + 180;
+  const upper = 45;
+  const palm = 36;
+  const distance = clamp(Math.hypot(dx, dy), upper - palm, upper + palm);
+  const shoulder = Math.atan2(-dx, dy) + Math.acos(clamp(
+    (upper ** 2 + distance ** 2 - palm ** 2) / (2 * upper * distance), -1, 1,
+  ));
+  const elbow = -Math.acos(clamp(
+    (distance ** 2 - upper ** 2 - palm ** 2) / (2 * upper * palm), -1, 1,
+  ));
+  return [shoulder * 180 / Math.PI, elbow * 180 / Math.PI];
+}
+
 // Origin is between the planted boots. Positive angles swing a down-pointing limb left.
 export function puppet(
   c,
@@ -155,6 +176,8 @@ export function puppet(
     lean = 0,
     head = 0,
     look = false,
+    nearTarget,
+    farTarget,
     near = [-18, -44],
     far = [24, 18],
     legs = [9, 0, -10, 0],
@@ -195,7 +218,9 @@ export function puppet(
   }
   limb(-19, -103, legs[0], legs[1], false);
   limb(17, -103, legs[2], legs[3], false);
-  limb(-29, -180, ...far, true);
+  const pose = { x, y, size, face, lean };
+  const farArm = farTarget ? reachHand(pose, farTarget, "far") : far;
+  limb(-29, -180, ...farArm, true);
   if (parts.dress) {
     c.drawImage(parts.body, -67, -198, 134, 181);
   } else {
@@ -203,7 +228,8 @@ export function puppet(
     pin(-17, -105);
     pin(17, -105);
   }
-  limb(29, -180, ...near, true);
+  const nearArm = nearTarget ? reachHand(pose, nearTarget) : near;
+  limb(29, -180, ...nearArm, true);
   pin(29, -180);
   c.save();
   c.translate(0, -191);
