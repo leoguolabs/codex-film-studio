@@ -4456,18 +4456,42 @@
         "project_creation": true,
         "scene_renderer": true,
         "published_demo": false,
-        "published_film": false,
+        "published_film": true,
         "material_proof": false,
         "locked_dependencies": false,
         "bundled_fonts": true,
         "audio_mix": true,
-        "original_source": "not-audited",
-        "sample_rebuild": "not-yet-revalidated",
+        "original_source": "public-source-bundle",
+        "sample_rebuild": "clip",
         "new_film_scope": "style-tools-and-authored-scenes"
       },
-      "showcases": [],
+      "showcases": [
+        {
+          "id": "emulsion-needle-double-bill",
+          "title": "The Quiet Surface / One Wing Down",
+          "title_zh": "静水之上 / 一翼落下",
+          "page": "styles/scratch-film/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/scratch-film/showcase/media/films.json"
+        }
+      ],
       "render_script": "render.py",
-      "renderer_entry": "emulsion.py"
+      "renderer_entry": "emulsion.py",
+      "preview": "docs/readme/frames/scratch-film.jpg",
+      "preview_zh": "docs/readme/frames/scratch-film.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "emulsion-needle-double-bill",
+      "public_assets": "styles/scratch-film/demo-assets.json",
+      "landing": {
+        "page": "styles/scratch-film/showcase/index.html",
+        "assets": [
+          "styles/scratch-film/showcase/screen.css",
+          "styles/scratch-film/showcase/screen.mjs",
+          "styles/scratch-film/starter/fonts/Jost.ttf",
+          "styles/scratch-film/starter/fonts/OFL-Jost.txt"
+        ]
+      }
     },
     {
       "id": "double-exposure",
