@@ -153,8 +153,19 @@ Published players also work online. Mid-century Cartoon, Satellite Briefing and
 Sci-Fi Sitcom expose their showcase entrances in both modes:
 the catalog server reads retained originals, while Pages uses checksum-pinned
 `style-showcases-v1` Release bundles. README previews and the public collection
-open the online editions; explicit local-preview links use port 8249. A local
-catalog with a missing production falls back to the published edition.
+open the online editions; explicit local-preview links use port 8249. Inside a
+local catalog, all style and showcase links keep the current local origin and
+port, even when media is missing. Missing media does not switch the page to Pages.
+
+Git worktrees automatically share retained production directories and ignored
+whiteboard media with the main checkout identified by Git's common directory.
+The server also searches the adjacent `codex-film-studio-projects/style-page-media/`
+directory of both checkouts; an explicit `--media-root` overrides that discovery.
+Page HTML, scripts and styles always come from the active checkout. Pinned remote
+film URLs in local HTML and media manifests are mapped to local video files;
+the server verifies their byte counts and SHA-256 hashes before serving them.
+The public bundle files are unchanged. Restart the server after changing its code
+or installing additional pinned video files.
 
 Mid-century Cartoon has a bilingual independent page with warm paper, off-register
 colour, local OFL-licensed Alfa Slab One / Oleo Script / Jost type, a short/long
