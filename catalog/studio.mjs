@@ -27,6 +27,7 @@ const categories = {
   'line-cutaway':['drawn','animation'],
   'precise-mechanism':['animation'],
   'dark-keynote':['animation'],
+  'sunlit-relay':['material','animation'],
   'exploded-teardown':['animation','material'],
   'halftone-dossier':['animation','material'],
   'prismatic-atlas':['animation'],

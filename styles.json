@@ -4673,7 +4673,9 @@
         "readme_action": "Explore the desk and watch both films",
         "readme_action_zh": "进入纸卡桌，观看双片",
         "readme_cover_to_landing": true,
-        "pinned_webp_revision": "d367f38d5ee39bc267906e86b56d1989730a1d08"
+        "pinned_webp_revision": "d367f38d5ee39bc267906e86b56d1989730a1d08",
+        "title": "Walk the sunlit desk",
+        "title_zh": "滚动穿过日光纸卡桌"
       }
     }
   ],
