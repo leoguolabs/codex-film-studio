@@ -161,6 +161,14 @@ class ReproductionTests(unittest.TestCase):
                         'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'scratch-film': ('render.py', 'film.json', 'notes', []),
                     }
+                    if entry['id'] == 'streamline-atlas':
+                        for name in ('chart.py', 'render.py', 'compare.py', 'ffmpeg_gate.py', 'requirements.txt'):
+                            self.assertTrue((p / name).is_file(), name)
+                        contract = runpy.run_path(str(p / 'scene.py'))
+                        self.assertEqual(contract['FRAMES'], 0)
+                        self.assertGreater(contract['FPS'], 0)
+                        self.assertTrue(callable(contract['picture']))
+                        continue
                     if entry['id'] == 'phosphor-scope':
                         for name in ('scope.py', 'render.py', 'ffmpeg_gate.py', 'requirements.txt',
                                      'fonts/STIXTwoText.ttf', 'fonts/OFL-STIXTwoText.txt'):

@@ -1,0 +1,147 @@
+{
+  "films": [
+    {
+      "id": "beats",
+      "title": "A Hair Apart",
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/a-hair-apart.mp4",
+      "sha256": "ccdfa99377ea96b838de0c3a5396a99885ccf15cf9a7bf6943130989699eec93",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/beats-compact.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/1dad76d3d5a8cef070fd140ad9427246e13a86e7/styles/phosphor-scope/showcase/beats-print.webp",
+      "seconds": 55,
+      "width": 1920,
+      "height": 1080,
+      "description": "Two steady tones enter the glass at 220 and 222 hertz. Listen for a pulse that neither tone makes alone.",
+      "chapters": [
+        {
+          "time": 0,
+          "title": {
+            "en": "Two tones",
+            "zh": "两个音"
+          }
+        },
+        {
+          "time": 17.3,
+          "title": {
+            "en": "Ride the first tone",
+            "zh": "跟着第一个音旋转"
+          }
+        },
+        {
+          "time": 38.5,
+          "title": {
+            "en": "Measure the gap",
+            "zh": "量出间隔"
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "en": "Listen. Two steady notes, and a pulse that neither one is playing."
+        },
+        {
+          "en": "Can two notes take turns being silent?"
+        },
+        {
+          "en": "Hold one pitch at two hundred and twenty hertz. Set the other just two hertz higher."
+        },
+        {
+          "en": "Turn with the first note. Its arrow stands still. The other slowly walks around it."
+        },
+        {
+          "en": "When the arrows point the same way, their lengths add. When they face each other, they cancel."
+        },
+        {
+          "en": "Trace the distance from the first hinge to the moving tip. That's the amplitude you hear."
+        },
+        {
+          "en": "Freeze the screen. From one loud moment to the next, the cursors span half a second."
+        },
+        {
+          "en": "Two pulses a second. The ear has found the difference between the pitches."
+        },
+        {
+          "en": "A hair apart in pitch. A whole rhythm in the room."
+        }
+      ],
+      "captions": [
+        {
+          "language": "en",
+          "file": "beats.vtt"
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "title": "The Circle That Draws a Line",
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/the-circle-that-draws-a-line.mp4",
+      "sha256": "3f8d0078c78b2010f12e5a6adf39ddff3ee2e5219845e97975a77214244b6e2d",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/wheel-compact.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/1dad76d3d5a8cef070fd140ad9427246e13a86e7/styles/phosphor-scope/showcase/wheel-print.webp",
+      "seconds": 55.625,
+      "width": 1920,
+      "height": 1080,
+      "description": "A wheel rolls inside a ring twice its size. Its centre rises and falls, yet one point on its rim never leaves a straight line.",
+      "chapters": [
+        {
+          "time": 0,
+          "title": {
+            "en": "The fixed ring",
+            "zh": "固定外环"
+          }
+        },
+        {
+          "time": 15.667,
+          "title": {
+            "en": "Follow the centre",
+            "zh": "跟着轮心走"
+          }
+        },
+        {
+          "time": 31,
+          "title": {
+            "en": "Freeze the wheel",
+            "zh": "定格测量"
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "en": "Can a circle draw a perfectly straight line?"
+        },
+        {
+          "en": "Fix this outer ring. Roll a wheel inside it without slipping."
+        },
+        {
+          "en": "Make the wheel exactly half as wide as the ring. Put a bright mark on its rim."
+        },
+        {
+          "en": "Follow its centre. As the centre goes up, the wheel turns the other way."
+        },
+        {
+          "en": "The mark falls below the centre by exactly the distance the centre rises."
+        },
+        {
+          "en": "Look at their heights over time. One rises while the other falls."
+        },
+        {
+          "en": "Freeze the wheel at the top. Its centre is one unit above the axis."
+        },
+        {
+          "en": "The mark sits one unit below the centre. Add the two heights and you get zero."
+        },
+        {
+          "en": "At every angle, those vertical motions cancel. The mark stays on one straight line."
+        },
+        {
+          "en": "Across and back, the mark travels the full diameter of the outer ring."
+        }
+      ],
+      "captions": [
+        {
+          "language": "en",
+          "file": "wheel.vtt"
+        }
+      ]
+    }
+  ]
+}

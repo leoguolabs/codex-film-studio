@@ -2,6 +2,7 @@
 
 [Explore the interactive desk and screen both films](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [中文展映页](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)
 
+
 Lay a real route over a pale dotted mat on an oak desk. Give each station a paper thickness and a legible printed interface whose state changes when the travelling object arrives. Frame a complete handheld interface, a broad work slip and a taller tool from different angles. Leave a clear front pocket for the final title. Add two or three incidental desk objects at the margins so low angles reveal their parallax.
 
 Make an original pixel drawing for the travelling actor. The kit extrudes each occupied pixel, thickens its interior and sets eyes proud of the front. Hinge the flat drawing upright at its feet, anticipate a hop, stretch in flight and compress on landing. Keep the face visible. Give the object a consequence at each station, such as moving a shuttle, admitting a single token or making a printed mark stand up. Draw the change in the work itself. Give a nearby secondary element one smaller response.

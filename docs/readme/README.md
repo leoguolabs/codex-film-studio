@@ -32,7 +32,11 @@ Caption News style page remains separately labelled as an original study.
 Both root READMEs share the looping GIFs in `motion/`. Each GIF shows a short
 excerpt from a style's sample, retaining the full picture area. The
 [motion manifest](motion.json) records the source film, the cut time and the GIF
-checksum. Excerpts retain their films' credits and third-party notices.
+checksum. Caption News and Art Deco each combine three portrait excerpts.
+Excerpts retain their films' credits and third-party notices. The countdown
+preview uses NASA TV footage of Discovery's STS-133 landing, edited in
+*One Last Runway*. [NASA archive](https://images.nasa.gov/details/ksc_030911_sts133_landing) ·
+[NASA TV recording](https://archive.org/details/nasa_tv-Discovery_s_Final_Flight_Ends_Safely_at_Kennedy).
 
 To add a GIF, save it as `motion/<style-id>.gif`, record its source and timing
 in `motion.json`, then run `python3 scripts/update_style_index.py` from the

@@ -51,6 +51,16 @@ For `ukiyoe`, use the copied plate renderer, its STYLE.md and project README. Au
 
 For `blueprint`, draw a new instrument and test on one folded cyanotype. The [Cyanotype Drawing Office](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html) exhibits the paper, mechanical contact and relief in two English films. Use the copied kit for drafting and review. For a sound pass, spot the drawn contacts against source recordings using [the cyanotype Foley method](../../../styles/blueprint/starter/FOLEY.md).
 
+For Sunlit Card Relay, use the standalone sunlit-relay-film kit. For a reference-free second subject, give only that skill and blank kit to a fresh author. Save the first full encode before measuring against reference media.
+
+For Desktop Pixel Theatre (desktop-pixel), Living Screencast or 像素小人录屏, use the pixel actor and camera kit. For an independent production, give a fresh author only desktop-pixel-film, then compare the sealed first encode.
+
+For Streamline Atlas (flow-field, 流场风线), use the standalone streamline-atlas-film kit to integrate measured vectors on an engraved map. For an independent second film, give a fresh author the skill alone and retain its first encode.
+
+For Oscilloscope Math (示波器数学), use Phosphor Scope and the standalone phosphor-scope-film kit. Give a fresh author the skill alone for a reference-free second film and retain its first encode before comparison.
+
+For Firefly Pointillism (萤火光点), use the Firefly Nocturne kit and its five-plane point lens. For a reference-free transfer, give the new author only firefly-nocturne-film and seal the first complete encode before comparison.
+
 For `colored-pencil`, use the bundled perspective world and graphite lens in the copied kit. Follow its README for geometry, surface anchors, pressure and the serialized final mux. For skill-only transfer, keep the new production context free of reference material until its first encoded film is saved. Give the film showcase a visible music section with the actual generator, track title, generation brief, timeline edit and separate score and effects players. Retain the accepted source audio and credit the field recordings.
 
 For `marker-paper`, draw a worked question across numbered sheets. Register the same ink stroke on both sides of a camera push. Group nearby glyphs into a soft felt-tip rub. Retain the requested Gemini performance, its cue edit and the separate page-turn stem. The style README links to the two-film screening. For a skill-only trial, seal the first encode before opening it.
@@ -67,15 +77,7 @@ For a copperplate sound revision, use the copied starter’s SOUND.md to edit a 
 
 For Double Exposure, follow the Silver Window style and its standalone silver-window-film kit. Spot recorded materials against the moving contour using the kit’s FOLEY.md. Preserve a reference-free first encode when performing an independent transfer.
 
-For Desktop Pixel Theatre (desktop-pixel), Living Screencast or 像素小人录屏, use the pixel actor and camera kit. For an independent production, give a fresh author only desktop-pixel-film, then compare the sealed first encode.
-
-For Sunlit Card Relay, use the standalone sunlit-relay-film kit. For a reference-free second subject, give only that skill and blank kit to a fresh author. Save the first full encode before measuring against reference media.
-
 For Copper Signal (copper-signal), Circuit Board or 电路板, use the independent copper-signal-film kit to build plated footprints, travelling current, nested close-ups and frame-spotted sound. For a requested blind transfer, give only that kit to a fresh author and retain the first complete encode before comparison.
-
-For Firefly Pointillism (萤火光点), use the Firefly Nocturne kit and its five-plane point lens. For a reference-free transfer, give the new author only firefly-nocturne-film and seal the first complete encode before comparison.
-
-For Streamline Atlas (flow-field, 流场风线), use the standalone streamline-atlas-film kit to integrate measured vectors on an engraved map. For an independent second film, give a fresh author the skill alone and retain its first encode.
 
 For Rainlit Glass (neon-tubes, 霓虹灯管), use the rainlit-glass-film kit. Give a fresh author only the standalone package for an independent second film. Seal its first encode before opening the comparison.
 
@@ -203,5 +205,3 @@ For Lamplit Plotter (`pen-plotter`), use the [plotting-bench Foley guide](../../
 For Night Shift Cels (80s Cel Anime, 赛璐璐动画), use the two-plate stage in the copied starter. Design the actor, set and score around the working action. Follow FOLEY.md in the new project to spot material recordings on held drawings and check the contacts against the full mix. For the independent second subject delegate only the standalone night-shift-cels-film skill to a fresh author. Preserve its first encode before opening comparison material.
 
 For Midnight Keynote, use the midnight-keynote-film kit. Read its FOLEY.md and spot the press, motion and landing on the picture clock.
-
-For Oscilloscope Math (示波器数学), use Phosphor Scope and the standalone phosphor-scope-film kit. Give a fresh author the skill alone for a reference-free second film and retain its first encode before comparison.

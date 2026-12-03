@@ -1,0 +1,119 @@
+{
+  "release": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/",
+  "films": [
+    {
+      "id": "the-still-eye",
+      "title": "The Still Eye",
+      "title_zh": "几乎不动的风眼",
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-screen.mp4",
+      "seconds": 48,
+      "sha256": "5ee723b845d77c1822feaabc997725a26b7c4026edd6103a59111b0da6d0f05c",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d74cf9f743219cd78b5203b70f7249a5712251f6/styles/streamline-atlas/showcase/the-still-eye.webp",
+      "caption": "the-still-eye.vtt",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-score.mp3",
+      "foley": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-foley.mp3",
+      "stream_sha256": "7835b42d948591d70e2660765fe6aaf71ead21f3c91467bfa0183d447d97d702",
+      "width": 1920,
+      "height": 1080,
+      "stream_width": 960,
+      "stream_height": 540,
+      "description": "Hurricane Dorian’s centre scarcely moves while wind races around the eye.",
+      "captions": [
+        {
+          "language": "en",
+          "file": "the-still-eye.vtt"
+        }
+      ],
+      "transcript": [
+        {
+          "at": 0.45,
+          "en": "An eye can barely move while the wind around it races."
+        },
+        {
+          "at": 5.9,
+          "en": "In September twenty nineteen, Hurricane Dorian crossed the northern Bahamas."
+        },
+        {
+          "at": 12.6,
+          "en": "These dots mark six-hour positions. Watch the space between them disappear."
+        },
+        {
+          "at": 19.7,
+          "en": "The colour measures wind around the eye. The spacing measures the motion of the eye itself."
+        },
+        {
+          "at": 27.5,
+          "en": "Twelve hours separate these two fixes. On the chart, they're just twenty-four kilometres apart."
+        },
+        {
+          "at": 34.4,
+          "en": "At the end of that crawl, the strongest sustained wind was still a hundred and five knots."
+        },
+        {
+          "at": 42.2,
+          "en": "One storm. Two speeds. Only one of them came close to standing still."
+        }
+      ],
+      "stream_hd": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-web.mp4",
+      "stream_hd_sha256": "d1dec4a1e06b9e8459a6e7102e09329b3f44c1ace15e403a4b276a3b631099c7"
+    },
+    {
+      "id": "the-tidal-throat",
+      "title": "The Tidal Throat",
+      "title_zh": "潮过狭口",
+      "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat.mp4",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-screen.mp4",
+      "seconds": 38,
+      "sha256": "4faff9e4d4dab3acb625ca4c88bfcf65c54b4037792f5d64ac2f1d28cdeb90b5",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d74cf9f743219cd78b5203b70f7249a5712251f6/styles/streamline-atlas/showcase/the-tidal-throat.webp",
+      "caption": "the-tidal-throat.vtt",
+      "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-score.mp3",
+      "foley": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-foley.mp3",
+      "stream_sha256": "1bc35dcddf1bbb942e9e336b14beb09204aa6a185c9316edbc0565c64e0dd439",
+      "width": 1920,
+      "height": 1080,
+      "stream_width": 960,
+      "stream_height": 540,
+      "description": "A depth-uniform tide speeds up in the throat of an imaginary sound.",
+      "captions": [
+        {
+          "language": "en",
+          "file": "the-tidal-throat.vtt"
+        }
+      ],
+      "transcript": [
+        {
+          "at": 0.85,
+          "en": "At the mouth of Selkie Sound, the flood tide moves at half a metre per second."
+        },
+        {
+          "at": 7.0,
+          "en": "Here the channel is two hundred and forty metres across."
+        },
+        {
+          "at": 12.0,
+          "en": "Between the headlands, that width falls to eighty metres."
+        },
+        {
+          "at": 16.7,
+          "en": "Give both sections the same ten-metre depth."
+        },
+        {
+          "at": 21.15,
+          "en": "The same twelve hundred cubic metres must pass each section every second."
+        },
+        {
+          "at": 27.45,
+          "en": "So the water in the narrows has to move three times as fast."
+        },
+        {
+          "at": 33.55,
+          "en": "The banks open. The stream slows again."
+        }
+      ],
+      "stream_hd": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-web.mp4",
+      "stream_hd_sha256": "2642c3620ae11f7a011be1952ab708aad8a1061d8486241c1892697d51812080"
+    }
+  ]
+}

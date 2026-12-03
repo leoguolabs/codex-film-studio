@@ -976,7 +976,7 @@
     {
       "style": "sunlit-relay",
       "title": "First in Line",
-      "source": "First in Line.mp4",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/sunlit-card-relay-screening-v1/first-in-line.mp4",
       "start_seconds": 12.8,
       "duration_seconds": 2.38,
       "fps": 8,
@@ -984,7 +984,8 @@
       "height": 144,
       "bytes": 177787,
       "sha256": "7a5c9c59dbebd897583ae62e2c2ef0cb605756195acf8caddf423d404ad41a3a",
-      "frames": 19
+      "frames": 19,
+      "public_showcase": "styles/sunlit-relay/showcase/index.html"
     },
     {
       "style": "desktop-pixel",
