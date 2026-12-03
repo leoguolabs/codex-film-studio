@@ -1168,6 +1168,23 @@
       "image": "docs/readme/frames/scratch-film.jpg",
       "image_sha256": "649b222a7a8470e5aa153303588fddbc220fb6ae9429c8b689c9ea169f8c4c14",
       "treatment": "Decoded film frame, resized with its full composition."
+    },
+    {
+      "style": "sunlit-relay",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/sunlit-card-relay-screening-v1/first-in-line.mp4",
+      "source_sha256": "ab504c3eb62c760dac5a322cbf6a5f5efe4cd6cb7c68bdd3292b2c4d24cb23c5",
+      "title": "First in Line",
+      "title_zh": "轮到你了",
+      "seconds": 21.666666666666668,
+      "frame": 650,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/sunlit-relay.jpg",
+      "image_sha256": "10fe0b9cbf65e5b4f1f158e02dbc53c3986fc36b91c060f5c5e1c237b271e4b8",
+      "treatment": "Full decoded frame of the library holds queue, resized for the gallery."
     }
   ]
 }

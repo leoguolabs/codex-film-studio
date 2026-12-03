@@ -38,6 +38,7 @@
 > ### 🎬 视觉风格与 Codex 插件一键打包
 > 在[风格目录](#风格库一览)里可以找到白板手绘、孔版印刷、赛璐璐动画等制作包。风格库支持一键打包为本地 Codex 插件。
 
+- 进入[**日光纸卡接力**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)，用滚轮送小书去取书格，再看两只甲虫接手售票台。
 - **新增多款风格与在线展映厅**：上线 [*胶片直刻*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh)（`scratch-film`）、[*银盐双重曝光*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh)（`double-exposure`）、[*暗夜软件发布*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh)（`dark-keynote`）等风格，配套逐帧踩点拟音（Foley）与在线预览。
 - **统一的工程操作命令**：生成的独立项目自带 `doctor`、`check`、`preview`、`build`、`verify` 和 `serve` 命令，环境自检、快速预览和成片验收一步到位。
 - **透明的能力与复刻标注**：每种风格有没有内置渲染器、有没有公开样片、能不能拿到原片工程，都在[能力一览表](styles/README.md#capabilities--能力与网页)里写得明明白白。
@@ -101,7 +102,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:start -->
 
-**69 种风格** · 65 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**70 种风格** · 66 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -523,6 +524,11 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh"><img src="docs/readme/frames/popup-storybook.jpg" alt="纸艺立体书 — 影片截图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh"><strong>纸艺立体书</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">播放样片</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh"><img src="docs/readme/frames/sunlit-relay.jpg" alt="日光纸卡接力 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh"><strong>日光纸卡接力</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 </table>

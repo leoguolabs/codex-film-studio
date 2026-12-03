@@ -150,6 +150,13 @@ class ReproductionTests(unittest.TestCase):
                         'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'scratch-film': ('render.py', 'film.json', 'notes', []),
                     }
+                    if entry['id'] == 'sunlit-relay':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'src/stage.js',
+                                      'src/film.js', 'ENGINE-LICENSE.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertIn('three', json.loads((p / 'package.json').read_text())['dependencies'])
+                        self.assertIn('export function build(){return ()=>{};}', (p / 'src/film.js').read_text())
+                        continue
                     if entry['id'] in contracts:
                         renderer, inputs, field, empty = contracts[entry['id']]
                         self.assertTrue((p / renderer).is_file())

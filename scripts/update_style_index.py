@@ -53,7 +53,7 @@ README_CATEGORIES = (
         'dark-keynote', 'hologram-hud',
     )),
     ('Miniatures and Paper Stages', '微缩模型与纸艺舞台', (
-        'workbench-clay', 'popup-storybook',
+        'workbench-clay', 'popup-storybook', 'sunlit-relay',
     )),
     ('Scientific Imaging and Survey', '科学成像与测绘', (
         'satellite-briefing', 'lidar-survey', 'molecular-stage',
