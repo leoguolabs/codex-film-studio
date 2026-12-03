@@ -132,7 +132,15 @@ export class Iso {
     if (opt.out) { const o = this.wn(opt.out[0], opt.out[1], opt.out[2]); if (n[0] * o[0] + n[1] * o[1] + n[2] * o[2] < 0) n = [-n[0], -n[1], -n[2]]; }
     if (!opt.both && n[0] + n[1] + n[2] <= 1e-6) return false;
     const c = opt.color ? opt.color : this.shadeN(t3, n[0] + n[1] + n[2] < 0 ? [-n[0], -n[1], -n[2]] : n);
-    this.poly(W.map(p => this.P(p[0], p[1], p[2])), c, opt.a ?? 1); return true;
+    this.poly(W.map(p => this.P(p[0], p[1], p[2])), c, opt.a ?? 1);
+    if (opt.seal) {
+      this.g.save();
+      this.g.lineWidth = .65;
+      this.g.strokeStyle = this.g.fillStyle;
+      this.g.stroke();
+      this.g.restore();
+    }
+    return true;
   }
   // ---- primitives (queued, auto depth) ----
   box(x, y, z, w, d, h, t3, o = {}) {
@@ -213,6 +221,15 @@ export class Iso {
       const lower = rings[band], upper = rings[band + 1];
       const paint = o.bands?.[band] ?? color;
       const tones = typeof paint === 'string' ? tri(paint) : paint;
+      const fromAxis = profile[band][0] === 0, toAxis = profile[band + 1][0] === 0;
+      if ((fromAxis || toAxis) && profile[band][1] === profile[band + 1][1]) {
+        const ring = fromAxis ? [...upper].reverse() : [...lower];
+        if (sweep < TAU) ring.push([0, 0, profile[band][1]]);
+        const world = this.w(0, 0, profile[band][1]);
+        this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
+          () => this.face3(ring, tones), o.layer ?? 1);
+        continue;
+      }
       for (let i = 0; i < segments; i++) {
         const j = i + 1;
         const quad = [lower[i], lower[j], upper[j], upper[i]];
@@ -221,7 +238,7 @@ export class Iso {
         const polygon = profile[band][0] === 0 ? [lower[i], upper[j], upper[i]]
           : profile[band + 1][0] === 0 ? [lower[i], lower[j], upper[i]] : quad;
         this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
-          () => this.face3(polygon, tones), o.layer ?? 1);
+          () => this.face3(polygon, tones, {seal: true}), o.layer ?? 1);
       }
     }
     if (sweep < TAU && o.section) {
