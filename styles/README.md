@@ -756,13 +756,13 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/scratch-film.jpg" alt="Emulsion Needle — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en"><img src="../docs/readme/frames/scratch-film.jpg" alt="Emulsion Needle — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>68 / <code>scratch-film</code></sub>
 <h3>Emulsion Needle</h3>
 <sub>胶片直刻</sub>
-<p>Cream needle cuts and transparent dyes on moving dark stock, drawn on twos and scored to the contact.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p>Wind a strip of scratched film from a bat’s blue echo over water to the amber spiral of a falling maple seed.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en">Enter the moving filmstrip</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening">The Quiet Surface / One Wing Down</a> · <a href="../styles/scratch-film/STYLE.md">Style guide</a> · <a href="../styles/scratch-film/prompt.txt">Prompt</a> · <a href="../styles/scratch-film/starter">Project files</a></sub>
 </td>
 </tr>

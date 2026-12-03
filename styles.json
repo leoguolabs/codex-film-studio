@@ -4441,8 +4441,8 @@
       "id": "scratch-film",
       "name": "Emulsion Needle",
       "name_zh": "胶片直刻",
-      "description": "Cream needle cuts and transparent dyes on moving dark stock, drawn on twos and scored to the contact.",
-      "description_zh": "用奶白针痕和透明染料在暗色胶片上作画，每两帧重绘一次，声音跟随落针。",
+      "description": "Wind a strip of scratched film from a bat’s blue echo over water to the amber spiral of a falling maple seed.",
+      "description_zh": "滚动一段直刻胶片，看水蝙蝠的蓝色回声掠过池面，再跟着琥珀色的枫树翅果旋转落下。",
       "status": "renderer-ready",
       "status_note": "Editable needle, hatched dye, projected light and stereo sound with measured English takes.",
       "status_note_zh": "可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。",
@@ -4489,8 +4489,20 @@
           "styles/scratch-film/showcase/screen.css",
           "styles/scratch-film/showcase/screen.mjs",
           "styles/scratch-film/starter/fonts/Jost.ttf",
-          "styles/scratch-film/starter/fonts/OFL-Jost.txt"
-        ]
+          "styles/scratch-film/starter/fonts/OFL-Jost.txt",
+          "styles/scratch-film/showcase/bat-cover.webp",
+          "styles/scratch-film/showcase/bat-movement.webp",
+          "styles/scratch-film/showcase/samara-cover.webp",
+          "styles/scratch-film/showcase/samara-movement.webp",
+          "styles/scratch-film/showcase/wing-proof.webp",
+          "styles/scratch-film/showcase/stock-grain.webp"
+        ],
+        "card_action": "Wind the film",
+        "card_action_zh": "滚动胶片",
+        "readme_action": "Enter the moving filmstrip",
+        "readme_action_zh": "进入胶片直刻体验",
+        "readme_cover_to_landing": true,
+        "pinned_webp_revision": "46f57047a1b6545e826ce94aeffa2167db53eb6c"
       }
     },
     {
