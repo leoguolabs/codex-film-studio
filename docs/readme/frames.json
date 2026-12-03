@@ -1202,6 +1202,23 @@
       "image": "docs/readme/frames/desktop-pixel.jpg",
       "image_sha256": "76b0f2618c4d79acd4a46411b87f533e0ac1dc7ad38f22aa6129be938ccc5793",
       "treatment": "Full decoded frame of the beetle arranging the outer sheet of Low Tide."
+    },
+    {
+      "style": "phosphor-scope",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/the-circle-that-draws-a-line.mp4",
+      "source_sha256": "3f8d0078c78b2010f12e5a6adf39ddff3ee2e5219845e97975a77214244b6e2d",
+      "title": "The Circle That Draws a Line",
+      "title_zh": "画直线的圆",
+      "seconds": 6.083333333333333,
+      "frame": 146,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/phosphor-scope.jpg",
+      "image_sha256": "2a7a0e1c49c95a8d64902ff160ae9a85bd88f67216862d7cd47dba540c4112c5",
+      "treatment": "Complete decoded frame, resized."
     }
   ]
 }
