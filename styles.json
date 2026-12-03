@@ -4516,16 +4516,11 @@
       "landing": {
         "page": "styles/double-exposure/showcase/index.html",
         "assets": [
-          "styles/double-exposure/showcase/mail-small.jpg",
-          "styles/double-exposure/showcase/mail.jpg",
           "styles/double-exposure/showcase/mail.vtt",
           "styles/double-exposure/showcase/programme.json",
           "styles/double-exposure/showcase/screen.css",
           "styles/double-exposure/showcase/screen.mjs",
-          "styles/double-exposure/showcase/sea-small.jpg",
-          "styles/double-exposure/showcase/sea.jpg",
-          "styles/double-exposure/showcase/sea.vtt",
-          "styles/double-exposure/starter/fonts/InstrumentSerif.ttf"
+          "styles/double-exposure/showcase/sea.vtt"
         ],
         "card_action": "Watch the double bill",
         "card_action_zh": "观看双片",
