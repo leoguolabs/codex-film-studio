@@ -26,7 +26,7 @@ h1>span,h1 em,h2 em{display:block}h1 em,h2 em{font-weight:340;color:#b6d9bc}h1 e
 .hairlines{fill:none;stroke:#86b790;stroke-width:.7;opacity:.3}
 .outer,.inner,.crank{fill:none}.outer{stroke:#8ceb9e;stroke-width:1.35}.inner{stroke:#c1ffd1;stroke-width:1.75}.crank{stroke:#93d4a1;stroke-width:1.05}.math-ink{font:italic 17px News,serif;fill:#d3f2d5}.measure{font-size:11px}
 .reel-foot{bottom:30px;border-top:1px solid rgba(151,185,153,.25);padding-top:20px;gap:22px;justify-content:space-between}
-.roll{display:inline-flex;align-items:center;gap:10px}.down{font:20px/1 var(--serif);color:var(--mint)}.sweep{position:relative;flex:1;height:1px;background:#324438;max-width:30vw}.sweep i{display:block;height:1px;background:#a8ecb6;width:100%;transform-origin:left;transform:scaleX(.03)}.skip{color:var(--soft)}
+.roll{padding:0;border:0;background:none;color:inherit;font:12px var(--mono);letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}.down{font:20px/1 var(--serif);color:var(--mint)}.sweep{position:relative;flex:1;height:1px;background:#324438;max-width:30vw}.sweep i{display:block;height:1px;background:#a8ecb6;width:100%;transform-origin:left;transform:scaleX(.03)}.skip{color:var(--soft)}
 .screening,.listening,.colophon,.end{padding-inline:var(--edge)}
 .screening{max-width:1740px;margin:auto;padding-top:clamp(70px,9vw,150px);padding-bottom:clamp(66px,8vw,130px)}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:7vw;border-bottom:1px solid var(--rule);padding-bottom:clamp(26px,4vw,70px)}
@@ -58,4 +58,4 @@ html[lang^=zh] h1{font-size:clamp(58px,6.5vw,136px);line-height:1.14;letter-spac
  .section-head h2 em{display:block;margin-left:0}.print,.sound-layout{grid-template-columns:1fr;gap:22px}.sound-layout{gap:36px}.sound-copy h2 em{display:inline;margin-left:.18em}.sound-trace{height:64px}
 }
 @media(max-height:540px) and (min-aspect-ratio:4/5){header{height:46px}.pinned{min-height:320px}.inscription h1{font-size:56px}.reel-foot{bottom:10px;padding-top:8px}.instrument{height:70%}}
-@media(prefers-reduced-motion:reduce){.journey{height:auto}.pinned{position:relative}.roll-copy,.sweep{display:none}}
+@media(prefers-reduced-motion:reduce){.journey{height:auto}.pinned{position:relative}.sweep{display:none}}
