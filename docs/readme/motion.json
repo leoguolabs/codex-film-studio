@@ -1000,6 +1000,20 @@
       "sha256": "f8881af40030e0cd25f5f3f40cc980d3a03ea1e9628ec05f27e8c84d03883244",
       "frames": 19,
       "public_showcase": "styles/desktop-pixel/showcase/index.html"
+    },
+    {
+      "style": "streamline-atlas",
+      "title": "The Still Eye",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4",
+      "start_seconds": 7.366666666666666,
+      "duration_seconds": 2.34,
+      "fps": 7.5,
+      "width": 288,
+      "height": 162,
+      "bytes": 981050,
+      "sha256": "eaf26d56de25f7acb440bf4101f039630978cfc8481044f8661ee92f78fc896e",
+      "frames": 18,
+      "public_showcase": "styles/streamline-atlas/showcase/index.html"
     }
   ]
 }

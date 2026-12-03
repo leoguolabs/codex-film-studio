@@ -59,7 +59,7 @@ README_CATEGORIES = (
         'satellite-briefing', 'lidar-survey', 'molecular-stage', 'phosphor-scope',
     )),
     ('Data and Maps', '数据与地图', (
-        'line-chart-comedy', 'isometric-route', 'iso-infographic', 'prismatic-atlas',
+        'line-chart-comedy', 'isometric-route', 'iso-infographic', 'prismatic-atlas', 'streamline-atlas',
     )),
 )
 
