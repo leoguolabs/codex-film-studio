@@ -127,6 +127,19 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'double-exposure':
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual((film['duration'], film['shots']), (0, []))
+                        narration = json.loads((p / 'content/narration.json').read_text())
+                        self.assertEqual((narration['duration'], narration['lines']), (0, []))
+                        for name in (entry['render_script'], entry['renderer_entry'],
+                                     'lib/print.frag', 'lib/neutral.glsl', 'FOLEY.md',
+                                     'scripts/voice.py', 'scripts/ffmpeg_serial.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        self.assertIn('/*SUBJECT_HOOKS*/', (p / 'lib/print.frag').read_text())
+                        self.assertIn('from develop import Stage', (p / entry['render_script']).read_text())
+                        self.assertIn('moderngl==', (p / 'requirements.txt').read_text())
+                        continue
                     if entry['id'] == 'isometric-route':
                         for name in (entry['renderer_entry'], entry['render_script'], 'scene.mjs', 'stage.mjs', 'iso.mjs'):
                             self.assertTrue((p / name).is_file(), name)
