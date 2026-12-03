@@ -2,7 +2,7 @@ const moduleVersion = new URL(import.meta.url).search;
 const {default: copy} = await import('./strings.mjs' + moduleVersion);
 let deskController;
 const REPO = 'https://github.com/leoguolabs/codex-film-studio';
-const SITE = 'https://leoguolabs.github.io/codex-film-studio/';
+const LOOPBACK = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const LOCAL_SITE = 'http://127.0.0.1:8249/';
 const SITE_ROOT = new URL(document.documentElement.dataset.siteRoot ?? './', location.href);
 let PAGE_LANGUAGE = document.documentElement.dataset.pageLanguage;
@@ -114,9 +114,8 @@ function readCollectionLocation() {
   $('#style-search').value = state.query;
 }
 function pageURL(page) {
-  const usePublicSample = page.access === 'release' && state.availability.mode === 'local' && state.availability.pages[page.id] === false;
-  const base = page.access === 'local' && state.availability.mode !== 'local' ? LOCAL_SITE
-    : usePublicSample ? SITE : SITE_ROOT;
+  const local = LOOPBACK || state.availability.mode === 'local';
+  const base = page.access === 'local' && !local ? LOCAL_SITE : SITE_ROOT;
   const url = new URL(page.page,base);
   url.searchParams.set('lang', state.language);
   if (assetRevision) url.searchParams.set('v', assetRevision);

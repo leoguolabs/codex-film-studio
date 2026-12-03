@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Preview the unified style catalog and retained local showcase media."""
 import argparse
+from functools import lru_cache
+import hashlib
 import importlib.util
 import io
 import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer
+import subprocess
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-MEDIA_ROOT = ROOT.parent / 'codex-film-studio-projects/style-page-media'
+EXTERNAL_MEDIA = 'codex-film-studio-projects/style-page-media'
 # Reuse the existing, range-aware player server without changing the sample.
 spec = importlib.util.spec_from_file_location(
     'whiteboard_media_server', ROOT / 'styles/whiteboard/studio/scripts/serve.py')
@@ -17,12 +20,46 @@ media_server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(media_server)
 
 
+@lru_cache(maxsize=None)
+def shared_repository_root(root):
+    """Find the main checkout so worktrees can reuse ignored production assets."""
+    root = root.resolve()
+    try:
+        result = subprocess.run(
+            ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+            cwd=root, capture_output=True, text=True, check=True)
+        common = Path(result.stdout.strip())
+        if common.name == '.git' and (common.parent / 'styles.json').is_file():
+            return common.parent.resolve()
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return root
+
+
+def source_roots(root, retained_root=None):
+    return tuple(dict.fromkeys((root.resolve(),
+                                (retained_root or shared_repository_root(root)).resolve())))
+
+
+def media_roots(root, media_root=None, retained_root=None):
+    if media_root is not None:
+        return (media_root.resolve(),)
+    return tuple(checkout.parent / EXTERNAL_MEDIA
+                 for checkout in source_roots(root, retained_root))
+
+
+def contained_file(boundary, relative):
+    boundary = boundary.resolve()
+    path = (boundary / relative).resolve()
+    return path if boundary in path.parents and path.is_file() else None
+
+
 def local_pages(catalog):
     return {page['id']: page for style in catalog['styles']
             for page in style.get('showcases', []) if page.get('project')}
 
 
-def resolve_resource(url, root, catalog, media_root=MEDIA_ROOT):
+def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
     """Resolve only catalog routes, keeping project symlinks inside their project."""
     route = unquote(urlsplit(url).path)
     parts = route.strip('/').split('/')
@@ -32,22 +69,31 @@ def resolve_resource(url, root, catalog, media_root=MEDIA_ROOT):
         page = local_pages(catalog).get(parts[1])
         if page is None:
             return None
-        boundary = (root / page['project']).resolve()
         relative = '/'.join(parts[2:])
-        path = (boundary / relative).resolve()
-        # Retained projects can reference a specific video outside their directory.
-        # Only explicitly listed file aliases may cross the project boundary.
-        if relative in page.get('linked_files', []) and path.is_file():
-            return path
+        for checkout in source_roots(root, retained_root):
+            boundary = (checkout / page['project']).resolve()
+            path = (boundary / relative).resolve()
+            # Only explicitly listed aliases may cross a project boundary.
+            if relative in page.get('linked_files', []) and path.is_file():
+                return path
+            if path := contained_file(boundary, relative):
+                return path
+        return None
     elif (parts[0] in ('styles', 'methods', 'catalog')
           or route.startswith('/docs/readme/')
           or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md')):
-        boundary = root.resolve()
-        path = (boundary / ('index.html' if route == '/' else route.lstrip('/'))).resolve()
+        if path := contained_file(root, 'index.html' if route == '/' else route.lstrip('/')):
+            return path
+        # Share only the legacy player's ignored media, never another checkout's
+        # HTML/scripts: local previews must render this worktree's source edits.
+        for prefix in ('/styles/whiteboard/studio/media/',
+                       '/styles/whiteboard/studio/editions/long/media/'):
+            if route.startswith(prefix):
+                for checkout in source_roots(root, retained_root):
+                    if path := contained_file(checkout / prefix.strip('/'), route[len(prefix):]):
+                        return path
     else:
         return None
-    if boundary in path.parents and path.is_file():
-        return path
     # Release media lives outside the library. Serve only the bundle's explicit
     # allowlist, using the same URLs as the deployed site (including Range reads).
     for style in catalog['styles']:
@@ -59,47 +105,103 @@ def resolve_resource(url, root, catalog, media_root=MEDIA_ROOT):
         relative = route[len(prefix):]
         manifest = json.loads((root / style['public_assets']).read_text())
         if relative in manifest['files']:
-            boundary = (media_root / style['id']).resolve()
-            path = (boundary / relative).resolve()
-            if boundary in path.parents and path.is_file():
-                return path
+            for directory in media_roots(root, media_root, retained_root):
+                if path := contained_file(directory / style['id'], relative):
+                    return path
     return None
 
 
-def catalog_availability(root, catalog, media_root=MEDIA_ROOT):
+def catalog_availability(root, catalog, media_root=None, retained_root=None):
     """Report real file availability without exposing local project paths."""
     pages = {}
     for style in catalog['styles']:
         for page in style.get('showcases', []):
             if page.get('project'):
-                pages[page['id']] = (root / page['project'] / page['source_page']).is_file()
+                pages[page['id']] = resolve_resource(
+                    f"/_projects/{page['id']}/{page['source_page']}",
+                    root, catalog, media_root, retained_root) is not None
             elif page.get('media_manifest'):
-                pages[page['id']] = resolve_resource('/' + page['media_manifest'], root, catalog, media_root) is not None
+                pages[page['id']] = resolve_resource(
+                    '/' + page['media_manifest'], root, catalog, media_root, retained_root) is not None
             else:
-                studio = root / 'styles/whiteboard/studio'
-                pages[page['id']] = all((studio / path).is_file() for path in [
+                pages[page['id']] = all(resolve_resource(
+                    '/styles/whiteboard/studio/' + path, root, catalog, media_root, retained_root)
+                    is not None for path in [
                     'media/does-ai-help-you-learn-3min.mp4',
                     'editions/long/media/does-ai-help-you-learn-long.mp4',
                 ])
     return {'mode': 'local', 'pages': pages}
 
 
-def handler_for(root=ROOT, media_root=MEDIA_ROOT):
+def local_video_overrides(root, catalog, media_root=None, retained_root=None):
+    """Keep pinned remote-film URLs local without modifying public bundle files."""
+    files, replacements = {}, {}
+    for style in catalog['styles']:
+        if not style.get('public_assets') or not style.get('landing'):
+            continue
+        bundle = json.loads((root / style['public_assets']).read_text())
+        if not bundle.get('videos'):
+            continue
+        prefix = '/' + str(Path(style['landing']['page']).parent) + '/'
+        films_path = resolve_resource(prefix + 'media/films.json', root, catalog,
+                                      media_root, retained_root)
+        films = json.loads(films_path.read_text()).get('films', []) if films_path else []
+        for video in bundle['videos']:
+            relative = 'media/' + video['name']
+            route = prefix + relative
+            replacements[video['url']] = route
+            aliases = [relative, video['name']]
+            aliases.extend('media/' + film['id'] + '.mp4' for film in films
+                           if film.get('file') == video['url'])
+            for directory in media_roots(root, media_root, retained_root):
+                for alias in aliases:
+                    path = contained_file(directory / style['id'], alias)
+                    if path and path.stat().st_size == video['bytes']:
+                        digest = hashlib.sha256()
+                        with path.open('rb') as handle:
+                            for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+                                digest.update(chunk)
+                        if digest.hexdigest() == video['sha256']:
+                            files[route] = path
+                            break
+                if route in files:
+                    break
+    return files, replacements
+
+
+def handler_for(root=ROOT, media_root=None, retained_root=None):
+    retained_root = retained_root or shared_repository_root(root)
+    catalog = json.loads((root / 'styles.json').read_text())
+    local_videos, replacements = local_video_overrides(root, catalog, media_root, retained_root)
+
     class Handler(media_server.MediaHandler):
         def send_head(self):
             self.catalog = json.loads((root / 'styles.json').read_text())
             if urlsplit(self.path).path == '/catalog-availability.json':
-                body = json.dumps(catalog_availability(root, self.catalog, media_root)).encode('utf-8')
+                body = json.dumps(catalog_availability(root, self.catalog, media_root, retained_root)).encode('utf-8')
                 self.byte_count = None
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.send_header('Content-Length', str(len(body)))
                 self.end_headers()
                 return io.BytesIO(body)
-            self.resource = resolve_resource(self.path, root, self.catalog, media_root)
+            self.resource = local_videos.get(urlsplit(self.path).path) or resolve_resource(
+                self.path, root, self.catalog, media_root, retained_root)
             if self.resource is None:
                 self.send_error(404, 'Page or retained project asset is unavailable')
                 return None
+            if replacements and self.resource.suffix in {'.html', '.json'}:
+                source = self.resource.read_bytes()
+                body = source
+                for remote, local in replacements.items():
+                    body = body.replace(remote.encode(), local.encode())
+                if body != source:
+                    self.byte_count = None
+                    self.send_response(200)
+                    self.send_header('Content-Type', self.guess_type(str(self.resource)))
+                    self.send_header('Content-Length', str(len(body)))
+                    self.end_headers()
+                    return io.BytesIO(body)
             return super().send_head()
 
         def translate_path(self, path):
@@ -113,8 +215,8 @@ def handler_for(root=ROOT, media_root=MEDIA_ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8249)
-    parser.add_argument('--media-root', type=Path, default=MEDIA_ROOT,
-                        help='External directory containing verified showcase bundles by style ID.')
+    parser.add_argument('--media-root', type=Path,
+                        help='Override shared showcase media discovery with a directory of style bundles.')
     args = parser.parse_args()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), handler_for(media_root=args.media_root))
     print(f'Style catalog: http://127.0.0.1:{server.server_port}/', flush=True)

@@ -236,9 +236,10 @@ def static_cards(catalog, base, lang, strings):
         preview = loc(style, 'preview', lang) or style.get('poster', '')
         kind = strings['frame' if style.get('preview_kind') == 'frame' else 'sketch']
         badge = f'<span class="preview-kind">{escape(kind)}</span>' if style.get('preview_kind') != 'frame' else ''
+        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy">' if preview else ''
         status = loc(catalog['statuses'][style['status']], 'name', lang)
         cards.append(f'''<article class="style-card">
-<a class="card-open" href="{href}"><div class="card-art"><img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy">{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
+<a class="card-open" href="{href}"><div class="card-art">{image}{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
 <div class="card-meta"><span>{escape(status)}</span></div>
 <details class="card-capabilities"><summary>{escape(strings['cardCapabilities'])}</summary>{capability_facts(style, strings)}</details>
 <div class="card-actions"><a class="card-page" href="{href}">{escape(strings['styleGuidePage'])} <span aria-hidden="true">→</span></a></div></article>''')
