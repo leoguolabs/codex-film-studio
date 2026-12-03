@@ -6,8 +6,9 @@ creator, readable index and local showcase server. `methods/` is reserved for
 workflows shared by multiple styles. Style-specific drawing and sound rules stay
 with the style, including when they are described as a production method.
 
-Both root READMEs also present every registered style in a visual atlas generated
-from this catalog. Keep their summary and atlas blocks in sync with the readable index.
+Both root READMEs present every registered style by its primary visual treatment.
+Assign each new style to one `README_CATEGORIES` group in `scripts/update_style_index.py`,
+then regenerate both READMEs and the detailed index.
 
 ## Package structure
 

@@ -10,6 +10,59 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://leoguolabs.github.io/codex-film-studio/'
 LOCAL_SITE = 'http://127.0.0.1:8249/'
 
+# The root READMEs group styles by their primary visual treatment.
+README_CATEGORIES = (
+    ('Editing and Documentary', '剪辑与纪实', (
+        'caption-news', 'newsreel', 'countdown', 'city-symphony',
+        'visual-investigation', 'telestrator',
+    )),
+    ('Painting and Illustration', '绘画与插画', (
+        'watercolor', 'impasto', 'urban-sketch', 'colored-pencil',
+        'luminous-worlds', 'vivid-science',
+    )),
+    ('Sketches and Boards', '速写与板书', (
+        'whiteboard', 'marker-paper', 'ipad-sketch', 'sketchnote', 'stick-explainer',
+    )),
+    ('Traditional Crafts', '传统手工艺', (
+        'ink-wash', 'shadow-puppet', 'papercut-red', 'paper-lantern',
+        'stained-glass', 'gilded-miniature', 'illuminated-folktale',
+    )),
+    ('Printmaking and Collage', '版画与拼贴', (
+        'woodcut', 'ukiyoe', 'copperplate', 'risograph', 'silkscreen-poster',
+        'pop-art', 'halftone-dossier', 'art-collage', 'vintage-collage',
+    )),
+    ('Motion Graphics and Typography', '动态图形与字体', (
+        'art-deco', 'spy-titles', 'pictogram-motion', 'bauhaus-shapes',
+        'silhouette-rhythm', 'scale-zoom',
+    )),
+    ('Engineering Diagrams', '工程图解', (
+        'blueprint', 'line-cutaway', 'exploded-teardown', 'precise-mechanism',
+        'foldout-manual', 'pen-plotter', 'assembly-line-diagram',
+    )),
+    ('Cartoons and Comics', '卡通与漫画', (
+        'midcentury-cartoon', 'rubber-hose', 'night-shift-cels',
+        'scifi-sitcom', 'manga-panels', 'comic-history',
+    )),
+    ('Game Aesthetics', '游戏画风', (
+        'pixel-rpg', 'microgame', 'score-track', 'one-bit-inquiry',
+    )),
+    ('Film and Optical Effects', '胶片与光学效果', (
+        'scratch-film', 'double-exposure',
+    )),
+    ('Screens and Interfaces', '屏幕与界面', (
+        'dark-keynote', 'hologram-hud',
+    )),
+    ('Miniatures and Paper Stages', '微缩模型与纸艺舞台', (
+        'workbench-clay', 'popup-storybook',
+    )),
+    ('Scientific Imaging and Survey', '科学成像与测绘', (
+        'satellite-briefing', 'lidar-survey', 'molecular-stage',
+    )),
+    ('Data and Maps', '数据与地图', (
+        'line-chart-comedy', 'isometric-route', 'iso-infographic', 'prismatic-atlas',
+    )),
+)
+
 
 def style_page(entry):
     pages = entry.get('showcases', [])
@@ -71,7 +124,71 @@ def render_summary(catalog, language):
     return f'**{count} {label}** · {production_kit_summary(catalog, language)}'
 
 
-def render_gallery(catalog, language='en', prefix='', include_resource_links=True):
+def gallery_preview(entry, language, prefix='', width=320, published_only=False):
+    zh = language == 'zh'
+    primary = style_page(entry)
+    preview_page = next((page for page in entry.get('showcases', [])
+                         if page['id'] == entry.get('preview_showcase')), None)
+    target = primary if entry.get('landing', {}).get('readme_cover_to_landing') else preview_page or primary
+    if published_only and (not target or target.get('access') == 'local'):
+        target = primary if primary and primary.get('access') != 'local' else None
+    href = page_url(target, language) if target else prefix + entry['guide']
+    preview = entry.get('preview_zh' if zh else 'preview') or entry.get('preview', entry.get('poster'))
+    if not preview:
+        return '预览待补充' if zh else 'Preview to come'
+    name = entry['name_zh' if zh else 'name']
+    frame = entry.get('preview_kind') == 'frame'
+    label = ('影片截图' if frame else '风格示意') if zh else ('film frame' if frame else 'style sketch')
+    return (f'<a href="{escape(href, quote=True)}"><img src="{escape(prefix + preview, quote=True)}" '
+            f'alt="{escape(name)} — {label}" width="{width}"></a>')
+
+
+def render_readme_gallery(catalog, language):
+    """Render the same category navigation and compact cards in both READMEs."""
+    entries = {entry['id']: entry for entry in catalog['styles']}
+    assigned = set()
+    for _, _, style_ids in README_CATEGORIES:
+        for style_id in style_ids:
+            if style_id in assigned:
+                raise ValueError(f'Duplicate README category assignment for {style_id}')
+            assigned.add(style_id)
+    if missing := entries.keys() - assigned:
+        raise ValueError(f'Missing README category for: {", ".join(sorted(missing))}')
+    if unknown := assigned - entries.keys():
+        raise ValueError(f'Unknown styles in README categories: {", ".join(sorted(unknown))}')
+
+    zh = language == 'zh'
+    groups = [(name_zh if zh else name, style_ids) for name, name_zh, style_ids in README_CATEGORIES]
+    navigation = ' · '.join(f'[{name}](#{name.lower().replace(" ", "-")})' for name, _ in groups)
+    lines = [navigation, '']
+    columns = 3
+    for name, style_ids in groups:
+        lines += [f'### {name}', '', '<table>']
+        for start in range(0, len(style_ids), columns):
+            lines.append('<tr>')
+            for style_id in style_ids[start:start + columns]:
+                entry = entries[style_id]
+                title = entry['name_zh' if zh else 'name']
+                primary = style_page(entry)
+                href = page_url(primary, language) if primary and primary.get('access') != 'local' else entry['guide']
+                visual = gallery_preview(entry, language, width=240, published_only=True)
+                lines += [
+                    '<td width="33%" valign="top">',
+                    f'{visual}<br>',
+                    f'<a href="{escape(href, quote=True)}"><strong>{escape(title)}</strong></a>',
+                ]
+                sample = next((page for page in entry.get('showcases', []) if page['access'] == 'release'), None)
+                if sample:
+                    sample_url = escape(page_url(sample, language), quote=True)
+                    watch = '播放样片' if zh else 'Watch sample'
+                    lines.append(f'<br><sub><a href="{sample_url}">{watch}</a></sub>')
+                lines.append('</td>')
+            lines.append('</tr>')
+        lines += ['</table>', '']
+    return '\n'.join(lines).rstrip()
+
+
+def render_gallery(catalog, language='en', prefix=''):
     """GitHub-safe HTML: images and links work without CSS or JavaScript."""
     zh = language == 'zh'
     lines = ['<table>']
@@ -80,22 +197,7 @@ def render_gallery(catalog, language='en', prefix='', include_resource_links=Tru
         other_name = entry['name'] if zh else entry['name_zh']
         description = entry.get('description_zh', entry['description']) if zh else entry['description']
         state = catalog['statuses'][entry['status']]['name_zh' if zh else 'name']
-        guide = escape(prefix + entry['guide'], quote=True)
-        primary = style_page(entry)
-        preview_page = next((p for p in entry.get('showcases', [])
-                             if p['id'] == entry.get('preview_showcase')), None)
-        preview_target_page = primary if entry.get("landing", {}).get("readme_cover_to_landing") else preview_page or primary
-        preview_url = page_url(preview_target_page, language) if preview_target_page else None
-        preview_target = escape(preview_url, quote=True) if preview_url else guide
-        preview = entry.get('preview_zh') if zh else entry.get('preview')
-        preview = preview or entry.get('preview', entry.get('poster'))
-        if preview:
-            kind = entry.get('preview_kind', 'schematic')
-            label = ('风格示意' if zh else 'style sketch') if kind == 'schematic' else ('影片截图' if zh else 'film frame')
-            visual = (f'<a href="{preview_target}"><img src="{escape(prefix + preview, quote=True)}" '
-                      f'alt="{escape(name)} — {label}" width="320"></a>')
-        else:
-            visual = '预览待补充' if zh else 'Preview to come'
+        visual = gallery_preview(entry, language, prefix)
         actions = page_actions(entry, language) + [
             (entry['guide'], '风格说明' if zh else 'Style guide'),
             (entry['prompt'], '提示词' if zh else 'Prompt'),
@@ -129,9 +231,7 @@ def render_gallery(catalog, language='en', prefix='', include_resource_links=Tru
             f'<p>{escape(description)}</p>',
             f'<p><b>{escape(state)}</b> · {availability}</p>',
         ]
-        if include_resource_links:
-            lines.append(f'<sub>{links}</sub>')
-        lines += ['</td>', '</tr>']
+        lines += [f'<sub>{links}</sub>', '</td>', '</tr>']
     lines += ['</table>']
     return '\n'.join(lines)
 
@@ -233,7 +333,7 @@ def main():
         target = ROOT / filename
         expected = target.read_text(encoding='utf-8')
         expected = replace_block(expected, 'capability-summary', render_summary(catalog, language))
-        outputs[target] = replace_block(expected, 'style-atlas', render_gallery(catalog, language, include_resource_links=False))
+        outputs[target] = replace_block(expected, 'style-atlas', render_readme_gallery(catalog, language))
     stale = []
     for target, expected in outputs.items():
         if args.check:
