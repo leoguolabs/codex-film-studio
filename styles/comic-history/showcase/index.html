@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2e7ca"><meta name="description" content="Turn a printed coast into farmland, move two Swedish cars across the road, and watch two short films at the Brass-Pin Atlas Theatre.">
+<title>Brass-Pin Atlas Theatre · Codex Film Studio</title>
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="theatre.css">
+<link rel="preload" as="image" href="art/sea.webp"><script type="module" src="theatre.mjs"></script><script type="module" src="../../../catalog/agent-start.mjs"></script>
+</head><body>
+<header class="mast"><a href="../../../?lang=en#library" class="brand home"><img src="../../../catalog/mark.svg" width="28" height="28" alt="">Codex Film Studio</a><nav aria-label="Site"><a class="home catalogue" href="../../../?lang=en#library" data-zh="全部风格">All styles</a><span class="languages"><a href="?lang=en" hreflang="en" data-lang="en">EN</a><i>/</i><a href="?lang=zh" hreflang="zh" lang="zh" data-lang="zh">中文</a></span></nav></header>
+<main>
+<section class="journey" id="atlas" aria-labelledby="cover-title">
+<div class="sticky"><div class="stage">
+<div class="margin-copy">
+<div class="act act-cover" data-act="0">
+<p class="kicker" data-zh="历史漫画 · 双片放映">Comic history · Double feature</p>
+<h1 id="cover-title"><span data-zh="铜钉地图">Brass-Pin</span><em data-zh="漫画剧场">Atlas Theatre</em></h1>
+<p class="lede" data-zh="一座港口等来了麦田。一个清晨，瑞典的汽车集体换了边。两段历史，在一页纸上动起来。">A harbour wakes in a field. A country wakes on the other side of the road. Two small histories acted out on paper.</p>
+<a class="watch" href="#screening"><i aria-hidden="true"></i><span data-zh="去看两部短片">Watch the films</span></a>
+</div>
+<div class="act" data-act="1" inert aria-hidden="true"><p class="kicker" data-zh="荷兰 · 斯霍克兰">Schokland · The Netherlands</p><h2><span data-zh="港口在，">The harbour</span><em data-zh="海退了。">stayed.</em></h2><p class="lede" data-zh="1859 年，岛民迁走。到了 1942 年，昔日的湖底已经露出水面。把这层纸放下，港口周围就成了田。">The islanders left in 1859. By 1942 the lake bed around their harbour was dry. Lay down the paper fields and see where the water went.</p><a class="text-link open-film" data-film="harbour" href="#screening" data-zh="观看《干草里的港口》">Watch The Harbour in the Hay</a></div>
+<div class="act" data-act="2" inert aria-hidden="true"><p class="kicker" data-zh="瑞典 · 斯德哥尔摩">Stockholm · Sweden</p><h2><span data-zh="清晨五点，">At five,</span><em data-zh="向右走。">keep right.</em></h2><p class="lede" data-zh="1967 年 9 月 3 日凌晨，获准上路的车辆先停在左侧，慢慢越过中线。五点，它们从右侧重新出发。">Before dawn on 3 September 1967, permitted traffic stopped on the left and edged across the centre line. At five, the cars set off on the right.</p><a class="text-link open-film" data-film="breakfast" href="#screening" data-zh="观看《早餐之前》">Watch Before Breakfast</a></div>
+</div>
+<div class="art-table" aria-hidden="true">
+<div class="backleaf"></div><div class="folio">
+<div class="sheet-head"><span data-zh="图绘历史">HISTORIA ILLUSTRATA</span><span class="dots"></span><span data-zh="港口与公路">PORTS &amp; ROADS</span></div>
+<div class="window"><div class="rail">
+<div class="plate coast"><img class="map" src="art/sea.webp" alt=""><img class="field" src="art/polder.webp" alt=""><img class="boat" src="art/skiff.webp" alt=""><img class="mate" src="art/skipper.webp" alt=""><img class="surveyor" src="art/surveyor.webp" alt=""><span class="cartouche">Schokland <small>Zuiderzee</small></span><span class="flag dutch"></span><span class="paper-slip" data-zh="岸线挪了，港口还在。">The shore had moved.</span></div>
+<div class="plate road"><img class="map" src="art/street.webp" alt=""><img class="car taxi" src="art/cab.webp" alt=""><img class="car sedan" src="art/saloon.webp" alt=""><img class="crew" src="art/worker.webp" alt=""><span class="cartouche">Stockholm <small>3 September 1967</small></span><span class="flag swedish"></span><span class="paper-slip" data-zh="早餐之前，全国换道。">Right before breakfast.</span></div>
+</div></div>
+<div class="cutaways"><div><img src="art/stamp.webp" alt=""><span>Schokland</span></div><div><img src="art/pass.webp" alt=""><span>Stockholm</span></div></div>
+<span class="fastener"></span>
+</div></div>
+<div class="rail-control"><span class="wheel-hint"><i aria-hidden="true">↕</i><span data-zh="滚动翻阅地图">Scroll the atlas</span></span><div class="stops" role="group" aria-label="Atlas chapters"><button data-stop="0" aria-current="step" data-zh="封面">Cover</button><button data-stop="1" data-zh="港口">Harbour</button><button data-stop="2" data-zh="公路">Road</button></div></div>
+</div></div></section>
+<section id="screening" class="screening"><div class="wrap">
+<div class="section-line"><span data-zh="放映室">SCREENING ROOM</span><span data-zh="英文原声 · 英文字幕">English sound · English captions</span></div>
+<div class="film-choice" role="group" aria-label="Choose a film"><button data-select="harbour" aria-pressed="true"><span data-zh="干草里的港口">The Harbour in the Hay</span></button><button data-select="breakfast" aria-pressed="false"><span data-zh="早餐之前">Before Breakfast</span></button></div>
+<div class="projection"><div class="screen"><video id="player" controls playsinline preload="none" poster="art/harbour-still.webp" aria-label="The Harbour in the Hay"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-720p.mp4" type="video/mp4"><track id="sub" kind="captions" srclang="en" label="English" src="art/harbour.vtt"></video></div>
+<div class="programme"><span id="place" class="kicker">The Netherlands · 41.7 s</span><h2 id="film-title">The Harbour in the Hay</h2><p id="synopsis">The mooring posts are still there. Follow the islanders, the dike builders and a keeper whose harbour has outlived its shore.</p><button class="jump" id="keyshot" type="button">Play the pump turn</button><a id="master" class="text-link" href="https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-1080p.mp4" data-zh="下载 1080p 成片">Download the 1080p film</a></div></div>
+</div></section>
+<section class="sound" id="sound"><div class="wrap sound-grid"><div><p class="kicker" data-zh="声音工作台">The sound table</p><h2><span data-zh="纸张也有">Paper has</span><em data-zh="自己的声音。">a voice.</em></h2><p class="bodycopy" data-zh="木章落在纸上，布罩从标牌滑下。选一个声部，把这些动作从旁白里单独拿出来听。">A wooden stamp meets paper. A cloth cover slips off a sign. Lift one part out of the mix to hear the hand behind the drawing.</p><img class="pump-detail" loading="lazy" src="art/pumphand.webp" alt=""></div>
+<div class="sounddesk"><label for="sound-film" data-zh="选择影片">Choose a film</label><select id="sound-film"><option value="harbour">The Harbour in the Hay</option><option value="breakfast">Before Breakfast</option></select><div class="stem-choice"><button type="button" data-stem="foley" aria-pressed="true" data-zh="实录拟音">Recorded Foley</button><button type="button" data-stem="score" aria-pressed="false" data-zh="Gemini 配乐">Gemini score</button></div><p id="track-note">Paper, the stamp and the loaded turn of a metal crank.</p><audio id="sound-player" controls preload="none" aria-label="Isolated soundtrack"></audio><button id="sound-jump" class="text-link" type="button">Hear the stamp</button></div></div></section>
+<section class="colophon"><div class="wrap"><p class="kicker" data-zh="制作手记">From the paper workshop</p><h2 data-zh="把历史钉在地图上">Pin a story to a map</h2><p class="bodycopy" data-zh="纸偶的肩、肘和膝各有一枚铜钉。手先抓住道具，再让海岸或路牌发生变化。镜头穿过格线，上一格留下的痕迹仍在纸上。">Each shoulder, elbow and knee turns on a brass pin. Give the hand something to move. As the camera crosses the gutter, the next panel inherits the mark the last one left.</p>
+<details><summary data-zh="用这个风格创作短片">Make a film in this style</summary><film-agent-start style-id="comic-history"></film-agent-start></details>
+<details><summary data-zh="配乐、录音与历史出处">Music, recordings and historical sources</summary>
+<div class="credits"><p data-zh="Google Gemini 为荷兰片生成《The Wooden Pier》，为瑞典片生成《Coffee on the Balcony》。两首曲子都保留原录音的收束乐句。">Google Gemini generated The Wooden Pier for Schokland and Coffee on the Balcony for Sweden. Both film edits keep the recorded cadences.</p><p><a href="art/credits.html" data-zh="逐项录音署名与许可">Field recording credits and licences</a> · <a href="https://whc.unesco.org/en/list/739/" data-zh="联合国教科文组织 · 斯霍克兰">UNESCO · Schokland</a> · <a href="https://stockholmskallan.stockholm.se/teman/stockholmshandelser/hogertrafikomlaggningen-1967/" data-zh="斯德哥尔摩档案 · 靠右行驶">Stockholmskällan · Driving on the right</a></p><p><a href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/comic-history/" data-zh="风格灵感 · Lemomo（LemoLab）的历史漫画">Style inspiration · Comic History Cartoon by Lemomo (LemoLab)</a></p></div></details>
+<footer><a class="home" href="../../../?lang=en#library" data-zh="返回全部风格">Return to All Styles</a><a href="#atlas" data-zh="回到封面">Back to the cover</a></footer>
+</div></section></main></body></html>

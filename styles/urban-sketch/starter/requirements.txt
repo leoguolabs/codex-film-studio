@@ -1,0 +1,6 @@
+numpy
+scipy
+soundfile
+pyloudnorm
+kokoro-onnx
+mido

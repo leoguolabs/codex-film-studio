@@ -1,0 +1,64 @@
+{
+  "release": "pictogram-gemini-sound-v1",
+  "archive": {
+    "name": "pictogram-programme.tar.gz",
+    "bytes": 1269,
+    "sha256": "4ec340c5a401925afe7e1a155287d7994d139636740e3638e53f7a1327800429",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/pictogram-programme.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/last.vtt",
+    "media/zip.vtt"
+  ],
+  "streams": [
+    {
+      "name": "last-foley.m4a",
+      "bytes": 201092,
+      "sha256": "d072151c81be994743fe5ecf3a1d5971a14cb9111fc2852d04615d25f4d7f623",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last-foley.m4a"
+    },
+    {
+      "name": "last-score.m4a",
+      "bytes": 1420632,
+      "sha256": "6314dd671f433ce3e0f24786c7145445bc89f46c568177b9c0cda6eddbc62997",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last-score.m4a"
+    },
+    {
+      "name": "last.mp4",
+      "bytes": 26210235,
+      "sha256": "ad723ab0e71176c1d195a500fc1f0df386b37c8d32e912d559336cc931fa61aa",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last.mp4"
+    },
+    {
+      "name": "zip-foley.m4a",
+      "bytes": 336519,
+      "sha256": "1431da7d1422fa6088e8ab8e21a8a872d34c98548e998a1dae8ea8b93149b0f5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip-foley.m4a"
+    },
+    {
+      "name": "zip-score.m4a",
+      "bytes": 1312986,
+      "sha256": "2432fd11cc56717c161f4cce4c6e4752eccc7ced03e1ba0adbbdb6aac37ec641",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip-score.m4a"
+    },
+    {
+      "name": "zip.mp4",
+      "bytes": 33035192,
+      "sha256": "28cf2f802f77eae7f81df42836abcc21938ef9733745e7293952b3b6f1a9c4b7",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip.mp4"
+    },
+    {
+      "name": "last-web.mp4",
+      "bytes": 3926067,
+      "sha256": "f2532813552ef0c457e6f343373c7cd19b16a0879118e35e4726eb289a8c8c25",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last-web.mp4"
+    },
+    {
+      "name": "zip-web.mp4",
+      "bytes": 4514874,
+      "sha256": "6e96532512fe8350aad4e7989e309fa0ffefa045d3f5bb8ad986ab246f326ea1",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/zip-web.mp4"
+    }
+  ]
+}

@@ -191,6 +191,7 @@ python3 scripts/fetch_demo.py --edition all
 With Python 3.11 or later:
 
 ```sh
+python3 -m pip install -r scripts/pages-requirements.txt
 python3 scripts/build_pages.py
 python3 styles/whiteboard/studio/scripts/serve.py --port 8248 --directory .site
 ```
@@ -250,10 +251,27 @@ real text and links. The interactive catalog then enhances that same content.
   are present in initial HTML. `catalog/social-card.html` is the editable source
   for that card; render at 1200×630 and export the screenshot as JPEG.
 - Homepages use WebSite, CollectionPage and ItemList structured data. Guides use
-  WebPage and BreadcrumbList. Markup describes visible content; it does not
+  WebPage and BreadcrumbList. Every page shares a SoftwareSourceCode entity
+  (repository, MIT licence, author with GitHub and X profiles) so search and AI
+  answers can identify the project. Markup describes visible content; it does not
   promise rich results, AI recommendations or video eligibility.
+- Guide pages use the style's registered preview frame for Open Graph and Twitter
+  cards when that file is in the artifact; otherwise the shared social card.
+- Public showcase pages get WebPage and BreadcrumbList data (library → guide →
+  page). When the page's verified bundle has `media/films.json` or
+  `media/manifest.json` (Whiteboard: `demo-assets.json` editions and
+  `timeline.json`), each film with a title, an available poster and an MP4 also gets
+  a VideoObject, `og:video`, a `video:video` sitemap entry, and a collapsed,
+  crawlable list of chapters and transcript text. `uploadDate` is the Git commit time of the
+  style's pinned `demo-assets.json`; films without a poster or a commit
+  date are omitted rather than given invented values. Chapters are visible text,
+  not Clip markup, because the players do not accept a time URL parameter.
+- Bare showcase titles shorter than 45 characters are expanded to say whether the
+  page offers sample films or an interactive study.
 - The guide copy in `catalog/search-content.json` summarizes the owning
-  `STYLE.md` files. Add both languages when registering a style. Keep methods
+  `STYLE.md` files: `use`, `method`, `check`, two or three `best_for` items and two
+  or three `faq` question/answer pairs shown as visible text (no FAQPage markup).
+  Add both languages when registering a style; the tests require every field. Keep methods
   generic, source-linked and honest about reusable package capabilities.
 - `catalog/strings.mjs` is a JSON object exported as an ES module, shared by the
   build and the interactive catalog. Keep the object valid JSON.
@@ -263,8 +281,15 @@ real text and links. The interactive catalog then enhances that same content.
 - `sitemap.xml` lists canonical public destinations only. Internal HTML inside
   release asset bundles gets `noindex, follow` and stays out of the sitemap.
   A missing page returns the Pages 404 status with a `noindex` error document.
+- `sitemap.xml` also carries `xhtml:link` language alternates matching each page's
+  hreflang links, and video entries for the films above.
 - `sitemap.txt` exposes the same canonical URLs as plain text for submission
   when the Search Console sitemap report cannot process the XML.
+- `llms.txt` at the site prefix is generated from `styles.json`, the shared strings
+  and the case list. It gives coding agents the tutorial, the agent instructions
+  (`AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, the `codex-film` skill, methods) and
+  one line per style with readiness and showcase URL. Google does not need it;
+  agents that read the convention do. It is not listed in the sitemap.
 
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` before publishing.
 The search tests inspect raw HTML, language pairs, canonical URLs, schema JSON,
@@ -322,6 +347,12 @@ References: [Google JavaScript SEO](https://developers.google.com/search/docs/cr
 [robots.txt scope](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt),
 [Google AI search guidance](https://developers.google.com/search/docs/appearance/ai-features),
 [OpenAI search crawler](https://developers.openai.com/api/docs/bots).
+## City Symphony
+
+The [City Symphony screening room](https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=en) opens on a location photograph. Scroll in either direction to move through excerpts from the selected film. The edit grows from two windows to sixteen, pauses on a single action, pairs archive and present, then cuts to black and a printed document. Selecting a frame opens the complete film at its corresponding time.
+
+The three release reels use the original 30 fps timeline. Paired contact sheets carry the same moving shots through decoder seeks. The smaller on-page print covers the initial load. The prologue is silent, leaves scrolling in the browser’s control and offers a still opening with reduced motion. The screening room holds the English captions, the original scores, a closing mix excerpt for each film and the picture credits.
+
 ## Finished films on style pages
 
 Every primary style page leads with a final MP4. Interactive material studies
@@ -452,5 +483,26 @@ Search Console ownership, sitemap submission, indexing and AI referrals must be
 checked independently. A verification file or HTTP 200 does not establish them.
 The effective robots policy is at the origin root; a project robots.txt cannot
 set it. Follow [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): useful source-backed content and crawlable
-pages are the baseline, with no special AI schema or llms.txt requirement.
+pages are the baseline, with no special AI schema or llms.txt requirement. The
+generated `llms.txt` serves coding agents, not Google ranking.
 FAQ copy serves visitors; [FAQ rich results were retired](https://developers.google.com/search/updates#may-2026).
+
+## Impasto Oil Painting
+
+The [bilingual screening room](https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html) presents two complete English films with captions, chapter seeks, a transcript and a palette-knife study. Each film has a separate Google Gemini cue, edited score and foley audition with source and screen times. The two 720p web editions and their supporting media ship in a checksum-verified Release archive.
+
+## Colored-pencil field notes
+
+The [English](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en) and [Chinese](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh) editions share two full films, timed chapters, English transcripts, a movable pencil loupe and three listening choices per score. The screening MP4s stream from GitHub Releases. The checked Pages bundle supplies captions, posters, music and field recordings.
+
+## Paper Lightbox
+
+[Night Windows](https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=en) follows four reversible scroll studies from the two finished films. Release assets stream both 1080p films, silent previews, frame strips and three listening tracks per film. The small Pages archive supplies first-paint stills, English captions, chapters, narration and cue notes. The All Styles catalog and both root READMEs open the lightbox.
+
+## Pop-Up Storybook
+
+Scroll through Lighthouse Point, the button crossing and the delivery in an illustrated book. The three page stops also work by keyboard. Reduced motion selects a still composition at each stop. Both English films have captions, a transcript, chapter seeks and separate music and paper Foley. The Pages archive contains the painted cutouts and chapter materials. The pinned GitHub Release streams the 720p web films and supplies the original 1080p downloads. [The Paper Coast](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en) · [纸上海岸](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh)
+
+## Visual Investigation
+
+The wheel moves through Ingenuity’s shadow photograph and a measured HMI solar exposure. The screening includes both full English films, timed chapters, captions and the two isolated Gemini scores. [English](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh)

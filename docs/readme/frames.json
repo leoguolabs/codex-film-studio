@@ -318,6 +318,567 @@
       "image": "docs/readme/frames/vivid-science.jpg",
       "image_sha256": "57a12c95cd70c4ad355c8e6f0a8efeb650fb5edb36337f28bdc5873bf885778f",
       "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+    },
+    {
+      "style": "ukiyoe",
+      "source_video": "the-wind-has-a-tail/media/the-wind-has-a-tail.mp4",
+      "source_sha256": "e6e36a4e4d708f59951dfa24f50a7e9f0ae6356540d7cba077fac0a19e2210e0",
+      "title": "The Wind Has a Tail",
+      "title_zh": "风有一条尾巴",
+      "seconds": 162.0,
+      "frame": 3888,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/ukiyoe.jpg",
+      "image_sha256": "47d92b2deb62dddce76f279207b7db5597eab2fbdfb2ab12ecefbacccbe38554",
+      "treatment": "Decoded from the code-drawn final master. Full frame resized to 1440 × 810."
+    },
+    {
+      "style": "impasto",
+      "source_video": "The Last Ferry / final master",
+      "source_sha256": "cf4a35d7e4d72d712f4c4fcf7acedda5b3fcde8601d1b4c2c8a9c3c45457f4c7",
+      "title": "The Last Ferry",
+      "title_zh": "最后一班渡船",
+      "seconds": 127.41666666666667,
+      "frame": 3058,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/impasto.jpg",
+      "image_sha256": "fc20db37349fd984187e46e71e72a61bcd71fdf823ef08c773391fd3198e0751",
+      "treatment": "Full frame from the final master at frame 3058, encoded as a JPEG for the style gallery."
+    },
+    {
+      "style": "colored-pencil",
+      "source_video": "Where the Creek Goes / revised final master",
+      "source_sha256": "e8d808978dd7a67eec922c0266098aba7febcd41b8308778dde9c477a2e9290a",
+      "title": "Where the Creek Goes",
+      "title_zh": "溪流去了哪里",
+      "seconds": 25,
+      "frame": 600,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/colored-pencil.jpg",
+      "image_sha256": "c24de12d1d5e0939b6ef57b57bfae127e3fee2cc69847e79af48d58773153f6f",
+      "treatment": "Full frame from the revised master at frame 600, resized for the style gallery."
+    },
+    {
+      "style": "workbench-clay",
+      "source_video": "Ring Quietly / final master",
+      "source_sha256": "1d4182ee3fbd4a1f5eeee01329e069e7e82ea2fd76b4bb442c7601ae30c2a3ac",
+      "title": "Ring Quietly",
+      "title_zh": "请轻轻按铃",
+      "seconds": 17.52,
+      "frame": 438,
+      "fps": "25",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/workbench-clay.jpg",
+      "image_sha256": "9144ef465815dc3538e3b14094b5fbdcff5958429451d24c8cf41c9d6fb2c020",
+      "treatment": "Full encoded frame at frame 438, preserved at its native size for the style gallery."
+    },
+    {
+      "style": "ipad-sketch",
+      "source_video": "The Long Way Down / final Gemini-scored master",
+      "source_sha256": "ca048854b2edfb3b28bd72636af71e4459a433495bf705ba0dfd4a5479db6d4b",
+      "title": "The Long Way Down",
+      "title_zh": "枫籽慢慢落",
+      "seconds": 17,
+      "frame": 408,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/ipad-sketch.jpg",
+      "image_sha256": "952514213690722d019cbc638036a2173963c1194569239dc682ca3a2a078335",
+      "treatment": "Full encoded frame at 17 seconds, resized to 960 × 540 for the style gallery."
+    },
+    {
+      "style": "marker-paper",
+      "source_video": "Which Pizza Wins? / Gemini mix, final master",
+      "source_sha256": "098257b8434de92817f72beeb3a4e1a1fdf3fc03623d021f8fddd9dff9d2382d",
+      "title": "Which Pizza Wins?",
+      "title_zh": "哪份披萨更多？",
+      "seconds": 8.333333333333334,
+      "frame": 200,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/marker-paper.jpg",
+      "image_sha256": "0940381908acb4817b1d88998220599fff800bf723765480c9b2cd46b6e8c157",
+      "treatment": "The complete encoded frame, resized for the gallery."
+    },
+    {
+      "style": "city-symphony",
+      "source_video": "Where the Street Changes Floors / final English master",
+      "source_sha256": "d7af6c45c703a5fec0a9629e9639227c1d011a999fede414225ff7528e59e88d",
+      "title": "Where the Street Changes Floors",
+      "title_zh": "街道在这里换层",
+      "seconds": 19.1,
+      "frame": 573,
+      "fps": "30",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/city-symphony.jpg",
+      "image_sha256": "c2b4bb737dddf19c3c64590a4c3728a0b3ebcaff90e4980488bf68600339d6b9",
+      "treatment": "Complete sixteen-window frame from the delivered film, resized to 480 × 270 for the catalog."
+    },
+    {
+      "style": "ink-wash",
+      "source_video": "A Mouthful of Moon / final English master",
+      "source_sha256": "67c0b42dd917b37f951910aee562e96ebacaeb84724f0c64921942f072f54950",
+      "title": "A Mouthful of Moon",
+      "title_zh": "一喙月光",
+      "seconds": 30.208333333333332,
+      "frame": 725,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/ink-wash.jpg",
+      "image_sha256": "308c80cf66a9306e414d5f89be11568f6347227c74e8e5cabfc950adc7025d2a",
+      "treatment": "Complete frame at the opening of the ink wave, resized to 960 × 540."
+    },
+    {
+      "style": "paper-lantern",
+      "source_video": "The Bell in the Fog / final Gemini-scored master",
+      "source_sha256": "5936862cfab747c1e4cb4bbdd5d39e254e9ac397b23533748ea94f057a3c677d",
+      "title": "The Bell in the Fog",
+      "title_zh": "雾里的钟声",
+      "seconds": 3.8333333333333335,
+      "frame": 115,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/paper-lantern.jpg",
+      "image_sha256": "4e12ccbcd87b91d00d3b6f64e88eecfd56b3990cfcc67627106ecfae2bc96dc5",
+      "treatment": "Complete harbour frame, resized to 960 × 540."
+    },
+    {
+      "style": "popup-storybook",
+      "source_video": "The Last Blue Letter / final master",
+      "source_sha256": "8aecc88f70914032c84683128c479467621ed0f152eefd0d015cdda0431c9113",
+      "title": "The Last Blue Letter",
+      "title_zh": "最后一封蓝信",
+      "seconds": 34.733333333333334,
+      "frame": 1042,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/popup-storybook.jpg",
+      "image_sha256": "6e54cd1a0489daca8006e5aea8ae94c5b22775beb1229a025ca6a549e3713b65",
+      "treatment": "Full encoded frame at Lighthouse Point, resized to 960 × 540."
+    },
+    {
+      "style": "sketchnote",
+      "title": "The Upside-Down Flame",
+      "title_zh": "倒过来的火焰",
+      "source_video": "The Upside-Down Flame / final master",
+      "source_sha256": "a0c0f3d62f4f1f515edc21f4228466c19dad09bf4786b8387bc54e111b88bcf7",
+      "seconds": 44.166666666666664,
+      "frame": 1060,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/sketchnote.jpg",
+      "image_sha256": "ebeacbeeafd3b503c1289afb82a609a433963d60fe75601fa839e252334d430f",
+      "treatment": "Complete final poster at frame 1060, resized to 960 × 540."
+    },
+    {
+      "style": "line-cutaway",
+      "source_video": "The Voltage in Your Voice / final English master",
+      "source_sha256": "bd5fc88d9bfcb457c0e6984fb7a5c8d50301658eaf418d3c9100d16caf54cf48",
+      "title": "The Voltage in Your Voice",
+      "title_zh": "声音里的电压",
+      "seconds": 21.75,
+      "frame": 522,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/line-cutaway.jpg",
+      "image_sha256": "630ac8c13f42b5cbc5d250f51934234d938cf99f985979fcad7faf9fd3a93f48",
+      "treatment": "Complete winding shot resized to 1280 × 720."
+    },
+    {
+      "style": "woodcut",
+      "title": "A Wick Against the Sea",
+      "title_zh": "守塔人的火柴",
+      "source_video": "A Wick Against the Sea / final English master",
+      "source_sha256": "d9c23671c67381a87955d3a6b878e12cb1b6b6c888a7a8d35852551a90160b7d",
+      "seconds": 40.833333333333336,
+      "frame": 980,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/woodcut.jpg",
+      "image_sha256": "329483bbfa4f5b0a084e8545f1e9e3fa1748ea7a4e7423e88dbf25881dee2d50",
+      "treatment": "Complete lighthouse beam at frame 980, resized to 1280 × 720 from the production render."
+    },
+    {
+      "style": "risograph",
+      "title": "One More Turn",
+      "title_zh": "再坐一圈",
+      "source_video": "One More Turn / final master",
+      "source_sha256": "fa6c6c350bd887570e6c0e7767a954e3792c83131bfbcace8e4d64554555c350",
+      "seconds": 22.5,
+      "frame": 540,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/risograph.jpg",
+      "image_sha256": "1259425f76617b6903a11970be514353fa6d280da82770c6684bc09bc8626790",
+      "treatment": "Full carousel reaction shot at frame 540, resized to 768 × 432."
+    },
+    {
+      "style": "vintage-collage",
+      "title": "Four Hooves in the Air",
+      "title_zh": "四蹄腾空",
+      "source_video": "Four Hooves in the Air / English final master",
+      "source_sha256": "99bb1d3ef8cf764b1ca4417926ff9a8bfbff026a7a4e78dab509423b96d5d5f2",
+      "seconds": 26.458333333333332,
+      "frame": 635,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/vintage-collage.jpg",
+      "image_sha256": "a7a57117f80bd1202df453d9695761615180bba7c68f85934c8c55db751580c4",
+      "treatment": "Complete third-exposure shot from frame 635, resized to 768 × 432."
+    },
+    {
+      "style": "bauhaus-shapes",
+      "title": "Rolling Once",
+      "title_zh": "滚动一圈",
+      "source_video": "Rolling Once / English final master",
+      "source_sha256": "8bccb16b377fd464cfdc28ba094755a525990874a84b24db79d8673fea930dab",
+      "seconds": 8.833333333333334,
+      "frame": 265,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/bauhaus-shapes.jpg",
+      "image_sha256": "860d53abcf2d9f041633558a85dc45f86f7d735ff882bd364b35bd30e17dee2f",
+      "treatment": "Complete frame 265, resized to 768 × 432."
+    },
+    {
+      "style": "shadow-puppet",
+      "title": "The Sleeping Wheel",
+      "title_zh": "沉睡的水车",
+      "source_video": "The Sleeping Wheel / English Gemini sound master",
+      "source_sha256": "1632358e15919cc663806b8dc54ba818de3ca304a47013cf69fe8301786160d7",
+      "seconds": 23,
+      "frame": 552,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/shadow-puppet.jpg",
+      "image_sha256": "b0f01676cbb89eb81524304bb264501f6e5cd4739d547360682a807fa20fddc5",
+      "treatment": "Complete frame 552, resized to 768 × 432."
+    },
+    {
+      "style": "pop-art",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/kernel.mp4",
+      "source_sha256": "dde85084a5e3a11a9e3af9291dce7bb1c0af96d8c1d322c63b059d21cf8d6a54",
+      "title": "The Kernel That Kicks",
+      "title_zh": "起跳的玉米粒",
+      "seconds": 4.0,
+      "frame": 96,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/pop-art.jpg",
+      "image_sha256": "b0ab24b2f3a20a667f468eb8f5bc96fff9b00a3d589d1580ac62be5439b2fed1",
+      "treatment": "Decoded film frame, full composition resized."
+    },
+    {
+      "style": "pictogram-motion",
+      "title": "Last Post",
+      "title_zh": "最后一班邮车",
+      "source_video": "Last Post / English Gemini sound master",
+      "source_sha256": "ad723ab0e71176c1d195a500fc1f0df386b37c8d32e912d559336cc931fa61aa",
+      "seconds": 7.708333333333333,
+      "frame": 185,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/pictogram-motion.jpg",
+      "image_sha256": "1f077d9d1b8e37f71e88d64cec5ca21d36a2f6f94b5d1ddb6ef2bbac3da47ac2",
+      "treatment": "Full title frame, resized to 768 × 432."
+    },
+    {
+      "style": "silhouette-rhythm",
+      "title": "Special Delivery",
+      "title_zh": "水上投递",
+      "source_video": "Special Delivery / English Gemini sound master",
+      "source_sha256": "c42fd1e811ab9e84b4db99cc481300c6438f0ee832c6dedc6176a16d089d29c9",
+      "seconds": 27.9,
+      "frame": 837,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/silhouette-rhythm.jpg",
+      "image_sha256": "74b78c8b806e31adefbf6e8bb0157cb504320d780d700fecaafd53fb2f3c628c",
+      "treatment": "Complete frame 837, resized to 768 × 432."
+    },
+    {
+      "style": "visual-investigation",
+      "source_video": "Thirty-Nine Seconds / final master",
+      "source_sha256": "91b4be5a69b3cc3a37522ba0b18ef3b1636f7f60b277f5ede3dacc2106c8627b",
+      "title": "Thirty-Nine Seconds",
+      "title_zh": "三十九秒",
+      "seconds": 34.53333333333333,
+      "frame": 1036,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/visual-investigation.jpg",
+      "image_sha256": "5244cf9f22f0e0d4ae3c3e0d9fc9fb36e8f9e6e5a33230542edca446d557cca7",
+      "treatment": "Full picture at frame 1036, resized for the gallery."
+    },
+    {
+      "style": "silkscreen-poster",
+      "source_video": "Before the Flats Turn White / Gemini sound edition",
+      "source_sha256": "0d6c006bd78c3165a61c8e9830e54ecc735ec9564da07f20a6c3b7608095f451",
+      "title": "Before the Flats Turn White",
+      "title_zh": "盐田泛白之前",
+      "seconds": 9.0,
+      "frame": 216,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/silkscreen-poster.jpg",
+      "image_sha256": "206ec06983b18029c8f34b1fde273f0c6ae8ad637ce54d37b2769b0fc374262b",
+      "treatment": "Uncropped film frame, resized to 768 × 432."
+    },
+    {
+      "style": "spy-titles",
+      "source_video": "The Lost Downbeat / English master",
+      "source_sha256": "df6809f8bc8bf52be048178c0c651cd87b81faa874477a8b22c99f0f28bc8d8f",
+      "title": "The Lost Downbeat",
+      "title_zh": "丢失的第一拍",
+      "seconds": 14.166666666666666,
+      "frame": 340,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/spy-titles.jpg",
+      "image_sha256": "ae8eb7dc1ec9595f37e4450e2a010efecd239c45d80f13f25095d1e779c0e576",
+      "treatment": "Complete frame of the stage manager inside the credit, resized to 768 × 432."
+    },
+    {
+      "style": "precise-mechanism",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4",
+      "source_sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
+      "title": "One Picture at Rest",
+      "title_zh": "静止的一格",
+      "seconds": 22.833333333333332,
+      "frame": 548,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/precise-mechanism.jpg",
+      "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
+      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
+    },
+    {
+      "style": "isometric-route",
+      "title": "The Red Stamp",
+      "title_zh": "红邮票",
+      "source_video": "The Red Stamp / English 1080p master",
+      "source_sha256": "8444777cda411647d8ba74b81872338f618d2ceba892f88560cb9bc97db3e315",
+      "fps": "24",
+      "frame": 855,
+      "seconds": 35.625,
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/isometric-route.jpg",
+      "image_sha256": "4d217f22b47d1d5de085394c7ae5ba7ff5ecddbf5047d4ce87851e60f474c905",
+      "treatment": "Full decoded frame of the mail ferry crossing the strait, resized to 768 × 432."
+    },
+    {
+      "style": "iso-infographic",
+      "source_video": "The Water Stair / English 1080p master",
+      "source_sha256": "ffa7b0af52ce02c5d7b9c00818326d30f308a645a77d052bec577314120b4c66",
+      "title": "The Water Stair",
+      "title_zh": "水上的台阶",
+      "seconds": 41.625,
+      "frame": 999,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/iso-infographic.jpg",
+      "image_sha256": "03ad7b6ec203ecef978a8e7b833e5bfa9d2a0102edb651c00efa4fdfffce4ca0",
+      "treatment": "Native frame of the narrowboat and circular water gauge, reduced to 768 × 432."
+    },
+    {
+      "style": "blueprint",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-v1/tide.mp4",
+      "source_sha256": "685ceb7d758cc58ce1ceed933b06b0b783c0124299e1d00e17aa0ab05d5071c6",
+      "title": "The Tide Scribe",
+      "title_zh": "潮汐记录仪",
+      "seconds": 30.75,
+      "frame": 738,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/blueprint.jpg",
+      "image_sha256": "4882b2d13088edf227f79126b3fc9a1432815ff59ebf3a66b741b691a874b760",
+      "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery."
+    },
+    {
+      "style": "rubber-hose",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4",
+      "source_sha256": "cd010cb0e341a66d1fb4af88e4dc70c9740312e8281872533c4f1d815a94bd23",
+      "title": "Mind the Dot!",
+      "title_zh": "当心那颗点！",
+      "seconds": 28.541666666666668,
+      "frame": 685,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/rubber-hose.jpg",
+      "image_sha256": "dc48e96d5a269071c2eb823abcb0b1a1373615b5d906becd9225ef163e2f9253",
+      "treatment": "Decoded frame from the release print with the full picture and side mattes."
+    },
+    {
+      "style": "foldout-manual",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4",
+      "source_sha256": "333e847befe9a4d3038740932a76096cda3d2896dfabc9641ab276bd7618ffb4",
+      "title": "The First Book",
+      "title_zh": "第一本书",
+      "seconds": 22.933333333333334,
+      "frame": 688,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/foldout-manual.jpg",
+      "image_sha256": "d2243b2a3bb8f92b2db1318a6d0c2dfc6bbde51df56bc116a957ed754b6f9b53",
+      "treatment": "Full decoded master frame showing the hand turning the shelf fastener and its circular detail. Resized for the gallery."
+    },
+    {
+      "style": "manga-panels",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4",
+      "source_sha256": "532ab733fd8c65c4a8a8a9a4545355e6353a7b72d66fb0f5396e75bb98b0b971",
+      "title": "The Last Good Frame",
+      "title_zh": "最后一格好胶片",
+      "seconds": 34.46666666666667,
+      "frame": 1034,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/manga-panels.jpg",
+      "image_sha256": "38b30564605da4dc072ead073c42e4842e76b7b7c7b409b2e87d1c91a6c7823c",
+      "treatment": "Complete frame of the projectionist, resized for the gallery."
+    },
+    {
+      "style": "pen-plotter",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4",
+      "source_sha256": "3635dd5f3c77bd15bb1d0517ac68f5712f578426bd9fd576e7a1406f1b27f346",
+      "title": "The Seventh Lap",
+      "title_zh": "第七圈",
+      "seconds": 25.0,
+      "frame": 750,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/pen-plotter.jpg",
+      "image_sha256": "4536ba6566230251950fc32e58b08b65efde3064f877fa5d98fb3ef05765af51",
+      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained."
+    },
+    {
+      "style": "night-shift-cels",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4",
+      "source_sha256": "7a402a3d239361710fe01530b50d3750103a71c7e4e90eb20a8d1af8b648c028",
+      "title": "Borrowed Light",
+      "title_zh": "借来的光",
+      "seconds": 22.958333333333332,
+      "frame": 551,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/night-shift-cels.jpg",
+      "image_sha256": "f9ee7d75bc566658b784870a1a33c7347589e597dd8820704e7c1e33689117f5",
+      "treatment": "Complete film frame of the keeper at the hand crank, resized for the gallery."
+    },
+    {
+      "style": "comic-history",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-1080p.mp4",
+      "source_sha256": "0e269981cb6f93f9951ebd18008e3451524767cfb27cc6148f719d387161a59e",
+      "title": "The Harbour in the Hay",
+      "title_zh": "干草里的港口",
+      "seconds": 11,
+      "frame": 264,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/comic-history.jpg",
+      "image_sha256": "952f3791b0b5d6543856cd8bfb639f95f647b54257d68a33ce9da7b30d335089",
+      "treatment": "Complete Schokland film frame, resized for the gallery."
     }
   ]
 }

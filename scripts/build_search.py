@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ORIGIN = 'https://leoguolabs.github.io'
 REPO = 'https://github.com/leoguolabs/codex-film-studio'
 AUTHOR = 'https://x.com/LeoGuoLabs'
+AUTHOR_PROFILES = [AUTHOR, 'https://github.com/leoguolabs']
+SITE_IMAGE = 'catalog/social-card.jpg'
+SITE_IMAGE_ALT = 'Codex Film Studio — animation and video styles'
+KEYWORDS = ['OpenAI Codex', 'AI video', 'animated explainer video', 'whiteboard animation',
+            'motion graphics', 'programmatic video', 'video as code', 'agent skills']
 
 
 def site_base(origin, base_path):
@@ -47,16 +52,17 @@ def route(style, lang):
 
 class Head(HTMLParser):
     def __init__(self, source):
-        super().__init__(); self.title = ''; self.description = ''; self.in_title = False
+        super().__init__(); self.title = ''; self.description = ''; self.in_title = False; self.titled = False
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == 'title': self.in_title = True
+        # Inline SVG <title> elements in the body label graphics, not the document.
+        if tag == 'title' and not self.titled: self.in_title = True
         if tag == 'meta' and attrs.get('name') == 'description': self.description = attrs.get('content', '')
 
     def handle_endtag(self, tag):
-        if tag == 'title': self.in_title = False
+        if tag == 'title' and self.in_title: self.in_title = False; self.titled = True
 
     def handle_data(self, data):
         if self.in_title: self.title += data
@@ -98,23 +104,26 @@ def explicit_document(source):
     return '<!doctype html>' + html + '<head>' + prefix + '</head>' + body + '</html>'
 
 
-def metadata(source, title, description, url, image, lang='en', alternates=None, graph=None, noindex=False):
+def metadata(source, title, description, url, image, lang='en', alternates=None, graph=None, noindex=False,
+             image_alt=SITE_IMAGE_ALT, og_type='website', extra_og=None):
     # Metadata is emitted exactly once in the initial HTML response.
     source = explicit_document(source)
-    source = re.sub(r'<title\b[^>]*>.*?</title>', '', source, flags=re.I | re.S)
+    head, rest = re.split(r'(?=</head\s*>)', source, maxsplit=1, flags=re.I)
+    source = re.sub(r'<title\b[^>]*>.*?</title>', '', head, flags=re.I | re.S) + rest
     source = re.sub(r'<meta\b[^>]*(?:name|property)=["\'](?:description|robots|author|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>', '', source, flags=re.I)
     source = re.sub(r'<link\b[^>]*rel=["\'](?:canonical|alternate)["\'][^>]*>', '', source, flags=re.I)
     tags = [f'<title>{escape(title)}</title>', f'<meta name="description" content="{escape(description, quote=True)}">',
             f'<meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">',
             f'<link rel="canonical" href="{escape(url, quote=True)}">', '<meta name="author" content="LeoGuoLabs">']
-    for name, content in {'og:type': 'website', 'og:site_name': 'Codex Film Studio', 'og:title': title,
-                          'og:description': description, 'og:url': url, 'og:image': image,
-                          'og:image:alt': 'Codex Film Studio — animation and video styles',
-                          'og:locale': 'zh_CN' if lang == 'zh' else 'en_US'}.items():
-        tags.append(f'<meta property="{name}" content="{escape(content, quote=True)}">')
+    og = {'og:type': og_type, 'og:site_name': 'Codex Film Studio', 'og:title': title,
+          'og:description': description, 'og:url': url, 'og:image': image,
+          'og:image:alt': image_alt, 'og:locale': 'zh_CN' if lang == 'zh' else 'en_US'}
+    og.update(extra_og or {})
+    for name, content in og.items():
+        tags.append(f'<meta property="{name}" content="{escape(str(content), quote=True)}">')
     for name, content in {'twitter:card': 'summary_large_image', 'twitter:title': title,
                           'twitter:description': description, 'twitter:image': image,
-                          'twitter:image:alt': 'Codex Film Studio — animation and video styles'}.items():
+                          'twitter:image:alt': image_alt}.items():
         tags.append(f'<meta name="{name}" content="{escape(content, quote=True)}">')
     if alternates:
         for language, href in alternates.items():
@@ -125,13 +134,23 @@ def metadata(source, title, description, url, image, lang='en', alternates=None,
     return re.sub(r'</head\s*>', lambda _: '\n' + '\n'.join(tags) + '\n</head>', source, count=1, flags=re.I)
 
 
+def strings_file():
+    return json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
+
+
 def schema(base, url, title, description, lang, date=None, items=None):
     graph = [
-        {'@type': 'Person', '@id': base + '#author', 'name': 'LeoGuoLabs', 'url': AUTHOR},
-        {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'Codex Film Studio', 'inLanguage': ['en', 'zh-CN']},
+        {'@type': 'Person', '@id': base + '#author', 'name': 'LeoGuoLabs', 'url': AUTHOR, 'sameAs': AUTHOR_PROFILES},
+        {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'Codex Film Studio', 'inLanguage': ['en', 'zh-CN'],
+         'publisher': {'@id': base + '#author'}, 'about': {'@id': base + '#software'}},
+        {'@type': 'SoftwareSourceCode', '@id': base + '#software', 'name': 'Codex Film Studio',
+         'description': strings_file()['en']['productDefinition'], 'url': base, 'codeRepository': REPO,
+         'license': 'https://opensource.org/licenses/MIT', 'programmingLanguage': ['JavaScript', 'Python'],
+         'runtimePlatform': ['Node.js', 'Python', 'FFmpeg'], 'keywords': KEYWORDS,
+         'author': {'@id': base + '#author'}},
         {'@type': 'CollectionPage' if items else 'WebPage', '@id': url + '#page', 'url': url, 'name': title,
          'description': description, 'inLanguage': 'zh-CN' if lang == 'zh' else 'en',
-         'isPartOf': {'@id': base + '#website'}, 'author': {'@id': base + '#author'}}]
+         'isPartOf': {'@id': base + '#website'}, 'about': {'@id': base + '#software'}, 'author': {'@id': base + '#author'}}]
     if date: graph[-1]['dateModified'] = date
     if items:
         graph[-1]['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [
@@ -228,14 +247,34 @@ def agent_entry(style, lang):
     return f'<film-agent-start style-id="{escape(style, quote=True)}"><p>{intro}</p><blockquote>{escape(prompt)}</blockquote></film-agent-start>'
 
 
-def render_guide(style, content, catalog, base, prefix, lang, date, revision, strings):
+def style_image(style, lang, output):
+    """A registered preview that is actually in the artifact, else the site card."""
+    preview = loc(style, 'preview', lang) or style.get('preview') or style.get('poster') or ''
+    return preview if preview and output and (output/preview).is_file() else None
+
+
+def guide_extras(content, zh):
+    best = content.get('best_for') or []
+    faq = content.get('faq') or []
+    best_html = ('<h3>' + ('适合的选题' if zh else 'Good fits') + '</h3><ul class="guide-best-for">'
+                 + ''.join(f'<li>{escape(item)}</li>' for item in best) + '</ul>') if best else ''
+    faq_html = (f'<section class="guide-faq"><h2>{"常见问题" if zh else "Frequently asked questions"}</h2>'
+                + ''.join(f'<h3>{escape(item["q"])}</h3><p>{escape(item["a"])}</p>' for item in faq) + '</section>') if faq else ''
+    return best_html, faq_html
+
+
+def render_guide(style, content, catalog, base, prefix, lang, date, revision, strings, output=None):
     zh = lang == 'zh'; name = loc(style, 'name', lang); url = base + route(style, lang)
     title = name + ('：风格与制作指南' if zh else ' — Style & Production Guide') + ' | Codex Film Studio'
     desc = loc(style, 'description', lang); home = base + ('zh/' if zh else '')
     version = '?v=' + revision if revision else ''
     alternatives = {'en': base + route(style,'en'), 'zh-CN': base + route(style,'zh'), 'x-default': base + route(style,'en')}
     source_url = REPO + '/blob/main/' + style['guide']
-    preview = loc(style, 'preview', lang) or style.get('poster','')
+    preview = style_image(style, lang, output) if output else (loc(style, 'preview', lang) or style.get('poster') or None)
+    figure = (f'<figure><img src="{base+preview}" alt="{escape(name)}" fetchpriority="high"><figcaption>'
+              f'{("样片剧照" if zh else "Film frame") if style.get("preview_kind") == "frame" else ("风格示意" if zh else "Style study")}'
+              '</figcaption></figure>') if preview else ''
+    best_for, faq = guide_extras(content, zh)
     links = []
     if landing := style.get('landing'):
         if landing.get('access') != 'local': links.append((landing['page'], '风格展示' if zh else 'Style showcase'))
@@ -251,15 +290,17 @@ def render_guide(style, content, catalog, base, prefix, lang, date, revision, st
 <a class="skip-link" href="#guide">{'跳转到正文' if zh else 'Skip to content'}</a>
 <header class="guide-header section-wrap studio-page-header"><a class="footer-brand studio-brand-lockup" href="{home}"><img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" width="48" height="48" alt="" aria-hidden="true"><span>CODEX<br>FILM STUDIO<span class="live-dot"></span></span></a><div class="studio-header-actions"><nav aria-label="Language"><a href="{alternatives['en']}" lang="en" hreflang="en" {'aria-current="page"' if not zh else ''}>EN</a><a href="{alternatives['zh-CN']}" lang="zh-CN" hreflang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav><a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a><a class="studio-github-link" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs" aria-label="{'面包屑导航' if zh else 'Breadcrumb'}"><a href="{home}">{'风格片库' if zh else 'Style library'}</a><span aria-hidden="true"> / </span><span>{escape(name)}</span></nav>
-<section class="guide-hero"><div><p class="eyebrow">STYLE / {escape(style['id'].upper())}</p><h1>{escape(name)}</h1><p class="guide-description">{escape(desc)}</p>{credit(lang,date,REPO+'/commits/main/'+style['guide'])}</div><figure><img src="{base+preview}" alt="{escape(name)}" fetchpriority="high"><figcaption>{('样片剧照' if zh else 'Film frame') if style.get('preview_kind') == 'frame' else ('风格示意' if zh else 'Style study')}</figcaption></figure></section>
-<div class="guide-body"><article><section><h2>{'什么时候适合使用？' if zh else 'When should you use this style?'}</h2><p>{escape(content['use'])}</p></section><section><h2>{'如何组织画面与运动？' if zh else 'How do you build the picture and motion?'}</h2><p>{escape(content['method'])}</p><p><a href="{source_url}">{'阅读完整视觉规则' if zh else 'Read the full visual rules'} ↗</a></p></section><section><h2>{'交付前需要检查什么？' if zh else 'What should you check before delivery?'}</h2><p>{escape(content['check'])}</p></section><section><h2>{'如何开始创作？' if zh else 'How do you start a production?'}</h2>{agent_entry(style['id'], lang)}</section></article>
+<section class="guide-hero"><div><p class="eyebrow">STYLE / {escape(style['id'].upper())}</p><h1>{escape(name)}</h1><p class="guide-description">{escape(desc)}</p>{credit(lang,date,REPO+'/commits/main/'+style['guide'])}</div>{figure}</section>
+<div class="guide-body"><article><section><h2>{'什么时候适合使用？' if zh else 'When should you use this style?'}</h2><p>{escape(content['use'])}</p>{best_for}</section><section><h2>{'如何组织画面与运动？' if zh else 'How do you build the picture and motion?'}</h2><p>{escape(content['method'])}</p><p><a href="{source_url}">{'阅读完整视觉规则' if zh else 'Read the full visual rules'} ↗</a></p></section><section><h2>{'交付前需要检查什么？' if zh else 'What should you check before delivery?'}</h2><p>{escape(content['check'])}</p></section>{faq}<section><h2>{'如何开始创作？' if zh else 'How do you start a production?'}</h2>{agent_entry(style['id'], lang)}</section></article>
 <aside><section><h2>{'可复用内容' if zh else 'What is included?'}</h2><p>{escape(loc(style,'status_note',lang))}</p>{capability_facts(style, strings)}</section><section><h2>{'观看与探索' if zh else 'Watch & explore'}</h2><ul>{showcases}</ul></section><section><h2>{'方法与依据' if zh else 'Methods & sources'}</h2><ul>{''.join(f'<li><a href="{REPO}/blob/main/{p}">{label} ↗</a></li>' for p,label in method_links)}</ul></section></aside></div>
 <section class="related-styles"><h2>{'继续探索风格' if zh else 'Explore the collection'}</h2><div>{related}</div></section></main><footer class="footer section-wrap"><a href="{home}">← {'返回风格片库' if zh else 'Back to the style library'}</a><a href="{REPO}">{'源码与文档' if zh else 'Source & documentation'} ↗</a><a href="{base}sitemap.xml">{'站点地图' if zh else 'Sitemap'}</a></footer></body></html>'''
     graph = schema(base,url,title,desc,lang,date)
     graph.append({'@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':1,'name':'风格片库' if zh else 'Style library','item':home},
         {'@type':'ListItem','position':2,'name':name,'item':url}]})
-    return metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,alternatives,graph)
+    image = base + (preview if preview and output else SITE_IMAGE)
+    return metadata(page,title,desc,url,image,lang,alternatives,graph,
+                    image_alt=f'{name} — Codex Film Studio' if preview and output else SITE_IMAGE_ALT)
 
 
 def render_case(case, base, prefix, lang, date, revision):
@@ -326,12 +367,226 @@ def render_make_film(base, prefix, lang, date, revision):
     return metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,alts,graph)
 
 
+def git_time(path):
+    """When the pinned media manifest last changed; Release media carry no other publish date."""
+    result = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', path], cwd=ROOT, text=True, capture_output=True)
+    value = result.stdout.strip()
+    return value if re.fullmatch(r'\d{4}-\d{2}-\d{2}T[\d:]+(?:Z|[+-]\d{2}:\d{2})', value) else None
+
+
+def number(value):
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if result > 0 else None
+
+
+def text_of(value, lang='en'):
+    if isinstance(value, str): return value.strip()
+    if isinstance(value, dict) and isinstance(value.get('lines'), list):
+        return ' '.join(line.strip() for line in value['lines'] if isinstance(line, str))
+    if isinstance(value, dict):
+        for key in [lang, 'en', 'text', 'title']:
+            if isinstance(value.get(key), str): return value[key].strip()
+    return ''
+
+
+def clock(seconds):
+    total = int(seconds); hours, rest = divmod(total, 3600); minutes, secs = divmod(rest, 60)
+    return f'{hours}:{minutes:02}:{secs:02}' if hours else f'{minutes}:{secs:02}'
+
+
+def iso_duration(seconds):
+    total = round(seconds); hours, rest = divmod(total, 3600); minutes, secs = divmod(rest, 60)
+    return 'PT' + (f'{hours}H' if hours else '') + (f'{minutes}M' if minutes else '') + f'{secs}S'
+
+
+def asset_url(output, base, value, *roots):
+    """Absolute URL for an HTTPS asset or a file that exists inside the artifact."""
+    if not isinstance(value, str) or not value: return None
+    if value.startswith('https://'): return value
+    top = output.resolve()
+    for root in roots:
+        candidate = (root / value).resolve()
+        if candidate.is_file() and candidate.is_relative_to(top):
+            return base + candidate.relative_to(top).as_posix()
+    return None
+
+
+def caption_text(path):
+    """Spoken lines from a WebVTT file, for films whose manifest has no transcript."""
+    lines = []
+    for block in re.split(r'\n\s*\n', path.read_text(encoding='utf-8', errors='replace').replace('\r', '')):
+        rows = [row.strip() for row in block.split('\n') if row.strip()]
+        if not rows or rows[0].startswith(('WEBVTT', 'NOTE', 'STYLE', 'REGION')): continue
+        cue = ' '.join(re.sub(r'<[^>]+>', '', row) for row in rows if '-->' not in row and not re.fullmatch(r'\d+', row)).strip()
+        if cue and (not lines or lines[-1] != cue): lines.append(cue)
+    return lines
+
+
+def normalize_film(film, output, base, roots, style, separate_transcript=None):
+    name = text_of(film.get('title')) or (f'{style["name"]} sample film' if not film.get('id') else '')
+    content = asset_url(output, base, film.get('file') or film.get('src') or 'film.mp4', *roots)
+    thumbnail = asset_url(output, base, film.get('poster') or 'poster.jpg', *roots)
+    if not (name and content and thumbnail): return None
+    size = film.get('format') if isinstance(film.get('format'), dict) else film
+    chapters = []
+    for chapter in film.get('chapters') or []:
+        if not isinstance(chapter, dict): continue
+        try:
+            start = float(chapter.get('time', chapter.get('start', chapter.get('startSeconds'))))
+        except (TypeError, ValueError):
+            continue
+        label = text_of(chapter.get('title', chapter))
+        if label and start >= 0: chapters.append((start, label))
+    captions = film.get('captions') or film.get('captionsVtt') or []
+    captions = [captions] if isinstance(captions, str) else captions
+    languages = [c.get('language') for c in captions if isinstance(c, dict) and c.get('language')]
+    transcript = [text_of(line) for line in (film.get('transcript') or separate_transcript or [])]
+    if not any(transcript):
+        files = [c.get('file') if isinstance(c, dict) else c for c in captions]
+        english = [c.get('file') for c in captions if isinstance(c, dict) and c.get('language') == 'en']
+        for value in (english or files)[:1]:
+            url = asset_url(output, base, value, *roots)
+            if url and url.startswith(base) and url.endswith('.vtt'):
+                transcript = caption_text(output.resolve() / url[len(base):])
+    return {'name': name, 'description': text_of(film.get('description') or film.get('synopsis')) or
+            f'{name}: a {style["name"]} sample film made with Codex Film Studio.',
+            'content': content, 'thumbnail': thumbnail,
+            'duration': number(film.get('duration') or film.get('seconds') or film.get('durationSeconds')),
+            'width': number(size.get('width')), 'height': number(size.get('height')),
+            'language': languages[0] if languages else None,
+            'chapters': chapters, 'transcript': [line for line in transcript if line]}
+
+
+def read_json(path):
+    try:
+        return json.loads(path.read_text()) if path.is_file() else None
+    except ValueError:
+        return None
+
+
+def whiteboard_films(style, output, base, page_dir):
+    manifest = json.loads((ROOT / 'styles/whiteboard/demo-assets.json').read_text())
+    frames = json.loads((ROOT / 'docs/readme/frames.json').read_text()).get('frames', [])
+    title = next((f['title'] for f in frames if f['style'] == style['id'] and f.get('title')), style['name'])
+    films = []
+    for edition, entry in manifest['editions'].items():
+        media = page_dir / ('editions/long/' if edition == 'long' else '') / 'media'
+        data = read_json(media / 'timeline.json')
+        data = data if isinstance(data, dict) else {}
+        local = entry['video']['name'] if (media / entry['video']['name']).is_file() else entry['video']['url']
+        label = f'{title} ({"long" if edition == "long" else "short"} edition)'
+        film = normalize_film({'title': label, 'file': local, 'poster': 'poster.jpg', 'duration': data.get('duration'),
+                               'transcript': data.get('captions') or [], 'captions': [{'language': 'en'}]},
+                              output, base, [media], style)
+        if film: films.append(film)
+    return films
+
+
+def page_films(style, output, base, relative):
+    """Finished films declared by a public page's verified media manifest."""
+    page_dir = (output / relative).parent
+    if style['id'] == 'whiteboard':
+        return whiteboard_films(style, output, base, page_dir)
+    media = page_dir / 'media'
+    for name in ['films.json', 'manifest.json']:
+        path = media / name
+        if not path.is_file(): continue
+        data = read_json(path)
+        separate = read_json(media / 'transcript.json')
+        entries = data.get('films') if isinstance(data, dict) and 'films' in data else [data] if isinstance(data, dict) else []
+        films = []
+        for entry in entries:
+            if not isinstance(entry, dict): continue
+            extra = separate.get(entry.get('id')) if isinstance(separate, dict) else separate if len(entries) == 1 else None
+            film = normalize_film(entry, output, base, [media, page_dir], style, extra)
+            if film: films.append(film)
+        return films
+    return []
+
+
+def video_nodes(films, url, base, uploaded):
+    nodes = []
+    for index, film in enumerate(films, 1):
+        node = {'@type': 'VideoObject', '@id': f'{url}#film-{index}', 'name': film['name'], 'description': film['description'],
+                'thumbnailUrl': [film['thumbnail']], 'contentUrl': film['content'], 'uploadDate': uploaded,
+                'isPartOf': {'@id': url + '#page'}, 'creator': {'@id': base + '#author'},
+                'isBasedOn': {'@id': base + '#software'}}
+        if film['duration']: node['duration'] = iso_duration(film['duration'])
+        if film['width'] and film['height']: node.update(width=int(film['width']), height=int(film['height']))
+        if film['language']: node['inLanguage'] = film['language']
+        if film['transcript']: node['transcript'] = ' '.join(film['transcript'])
+        nodes.append(node)
+    return nodes
+
+
+def film_notes(films):
+    """Crawlable film text; interactive players load the same manifest with JavaScript."""
+    blocks = []
+    for film in films:
+        length = f' · {clock(film["duration"])}' if film['duration'] else ''
+        chapters = ''.join(f'<li><span style="opacity:.7">{clock(start)}</span> {escape(label)}</li>' for start, label in film['chapters'])
+        transcript = ''.join(f'<p>{escape(line)}</p>' for line in film['transcript'])
+        blocks.append(f'<details style="margin:10px 0"><summary style="cursor:pointer">{escape(film["name"])}{length}</summary>'
+                      f'<p>{escape(film["description"])}</p>'
+                      + (f'<h3 style="font-size:1em">Chapters / 章节</h3><ol style="padding-left:1.4em">{chapters}</ol>' if chapters else '')
+                      + (f'<h3 style="font-size:1em">Transcript / 文字稿</h3>{transcript}' if transcript else '')
+                      + f'<p><a style="color:inherit" href="{escape(film["content"], quote=True)}">MP4 ↗</a></p></details>')
+    return '<section><h2 style="font-size:1.1em;margin:14px 0 4px">Films &amp; transcripts / 影片与文字稿</h2>' + ''.join(blocks) + '</section>'
+
+
+def primary_page(style):
+    if style.get('landing'): return style['landing']['page']
+    return next((p['page'] for p in style.get('showcases', []) if p['access'] == 'release'), None)
+
+
+def landing_title(style, title):
+    """Replace a bare page name with one that says what the page offers."""
+    if len(title) >= 45: return title
+    caps = style['capabilities']
+    offer = ('Sample Films & Production Guide' if caps.get('published_film', caps.get('published_demo'))
+             else 'Interactive Style Study & Guide')
+    return f'{style["name"]} Animation Style: {offer} | Codex Film Studio'
+
+
+def write_llms(output, catalog, cases, base, strings):
+    lines = ['# Codex Film Studio', '', '> ' + strings['en']['productDefinition'], '',
+             'Coding agents (Codex and others that can read files and run commands) make films by cloning the complete '
+             'repository, reading AGENTS.md, DIRECTOR.md, TECHNIQUE.md and the chosen style\'s STYLE.md, then building an '
+             'independent project outside the library. Deliveries are an MP4 and an editable project with the actual review scope. '
+             'Readiness describes the reusable package; published samples, local source bundles and rebuilds are separate states.', '',
+             '## Start here', '',
+             f'- [How to make a film or animated video with Codex]({base}guides/make-a-film-with-codex/): step-by-step tutorial '
+             f'(Chinese: {base}zh/guides/make-a-film-with-codex/)',
+             f'- [Repository]({REPO}): MIT-licensed source; use the complete checkout, not the Skill folder alone']
+    for path, label in [('AGENTS.md', 'Rules for agents working in the repository'), ('DIRECTOR.md', 'Direction rules for every film'),
+                        ('TECHNIQUE.md', 'Shared production technique'),
+                        ('.agents/skills/codex-film/SKILL.md', 'Repo-local codex-film skill describing the workflow'),
+                        ('methods/WORKFLOW.md', 'Production workflow'), ('methods/narration.md', 'Narration and TTS options'),
+                        ('methods/REVIEW.md', 'Visual and listening review method')]:
+        lines.append(f'- [{path}]({REPO}/blob/main/{path}): {label}')
+    lines += ['', '## Styles', '']
+    for style in catalog['styles']:
+        status = catalog['statuses'][style['status']]['name']
+        line = f'- [{style["name"]}]({base}{route(style, "en")}): {style["description"]} Readiness: {status}.'
+        pages = [p['page'] for p in style.get('showcases', []) if p['access'] == 'release']
+        if style.get('landing') and style['landing'].get('access') != 'local': pages.insert(0, style['landing']['page'])
+        if pages: line += f' Showcase: {canonical(base, pages[0])}'
+        lines.append(line)
+    lines += ['', '## Examples', '']
+    lines += [f'- [{case["en"]["title"]}]({base}cases/{case["id"]}/): {case["en"]["description"]}' for case in cases]
+    lines += ['', '## Optional', '', f'- [中文风格片库]({base}zh/): Chinese edition of the style library',
+              f'- [Sitemap]({base}sitemap.xml): every canonical page']
+    (output / 'llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
 def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-studio/', revision=''):
     base,prefix = site_base(origin,base_path)
     content = json.loads((ROOT/'catalog/search-content.json').read_text())
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = json.loads((ROOT/'catalog/case-studies.json').read_text())
-    entries = {}; home_source = (output/'index.html').read_text()
+    entries = {}; alternates = {}; videos = {}; home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     for lang in ['en','zh']:
         home_path = 'zh/index.html' if lang == 'zh' else 'index.html'; url = canonical(base,home_path)
@@ -355,18 +610,21 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         graph=schema(base,url,title,desc,lang,date,[(loc(s,'name',lang),base+route(s,lang)) for s in catalog['styles']])
         page=metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,{'en':base,'zh-CN':base+'zh/','x-default':base},graph)
         target=output/home_path; target.parent.mkdir(parents=True,exist_ok=True); target.write_text(page)
-        entries[url]=date
+        entries[url]=date; alternates[url]={'en':base,'zh-CN':base+'zh/','x-default':base}
         for style in catalog['styles']:
             style_date=modified(style['guide'],'catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
             target=output/route(style,lang)/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_text(render_guide(style,content[style['id']][lang],catalog,base,prefix,lang,style_date,revision,strings[lang]))
+            target.write_text(render_guide(style,content[style['id']][lang],catalog,base,prefix,lang,style_date,revision,strings[lang],output))
             entries[base+route(style,lang)]=style_date
+            alternates[base+route(style,lang)]={'en':base+route(style,'en'),'zh-CN':base+route(style,'zh'),'x-default':base+route(style,'en')}
     guide_date = modified('scripts/build_search.py', 'methods/WORKFLOW.md', 'methods/narration.md')
     for lang in ['en', 'zh']:
         relative = ('zh/' if lang == 'zh' else '') + 'guides/make-a-film-with-codex/'
         target = output/relative/'index.html'; target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_make_film(base, prefix, lang, guide_date, revision))
         entries[base+relative] = guide_date
+        alternates[base+relative] = {'en': base+'guides/make-a-film-with-codex/', 'zh-CN': base+'zh/guides/make-a-film-with-codex/',
+                                     'x-default': base+'guides/make-a-film-with-codex/'}
     for case in cases:
         case_date = modified('catalog/case-studies.json',case['media']['manifest'],'scripts/build_search.py')
         for lang in ['en','zh']:
@@ -374,6 +632,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             target = output/relative/'index.html'; target.parent.mkdir(parents=True,exist_ok=True)
             target.write_text(render_case(case,base,prefix,lang,case_date,revision))
             entries[base+relative] = case_date
+            alternates[base+relative] = {'en': base+'cases/'+case['id']+'/', 'zh-CN': base+'zh/cases/'+case['id']+'/',
+                                         'x-default': base+'cases/'+case['id']+'/'}
     # Existing sample players keep their compositions. Index public entrypoints;
     # internal bundle HTML is a duplicate/implementation detail, not a search destination.
     for style in catalog['styles']:
@@ -388,21 +648,56 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             desc=head.description.strip() or style['description']+' Explore the public showcase and production guide.'
             is_public=relative in public
             language = 'zh' if re.search(r'<html[^>]*lang=[\"\']zh',source,re.I) else 'en'
-            page=metadata(source,title,desc,url,base+'catalog/social-card.jpg',lang=language,noindex=not is_public)
-            if is_public:
-                backlink=f'<aside style="padding:20px;font:14px/1.8 system-ui;background:#101816;color:#f0eee3"><a style="color:inherit" href="{base+route(style,"en")}">{escape(style["name"])} — production guide</a> · <a style="color:inherit" href="{base+route(style,"zh")}">{escape(style["name_zh"])}：制作指南</a></aside>'
-                page=page.replace('</body>',backlink+'</body>',1)
-                entries[url]=None  # Release media dates are not inferred from a new deployment.
+            if not is_public:
+                path.write_text(metadata(source,title,desc,url,base+SITE_IMAGE,lang=language,noindex=True)); continue
+            pinned = style.get('public_assets') or ('styles/whiteboard/demo-assets.json' if style['id'] == 'whiteboard' else None)
+            uploaded = git_time(pinned) if pinned else None
+            films = page_films(style, output, base, relative) if uploaded else []
+            if relative == primary_page(style): title = landing_title(style, title)
+            preview = style_image(style, 'en', output)
+            image = films[0]['thumbnail'] if films else base + (preview or SITE_IMAGE)
+            graph = schema(base, url, title, desc, language)
+            graph.append({'@type':'BreadcrumbList','itemListElement':[
+                {'@type':'ListItem','position':1,'name':'Style library','item':base},
+                {'@type':'ListItem','position':2,'name':style['name'],'item':base+route(style,'en')},
+                {'@type':'ListItem','position':3,'name':title.split(' | ')[0],'item':url}]})
+            extra_og = None
+            if films:
+                graph.extend(video_nodes(films, url, base, uploaded))
+                next(n for n in graph if n['@id'] == url + '#page')['video'] = [{'@id': f'{url}#film-{i}'} for i in range(1, len(films) + 1)]
+                first = films[0]
+                extra_og = {'og:video': first['content'], 'og:video:secure_url': first['content'], 'og:video:type': 'video/mp4'}
+                if first['width'] and first['height']:
+                    extra_og.update({'og:video:width': int(first['width']), 'og:video:height': int(first['height'])})
+                videos[url] = [dict(film, uploaded=uploaded) for film in films]
+            page=metadata(source,title,desc,url,image,lang=language,graph=graph,
+                          image_alt=f'{style["name"]} — Codex Film Studio' if films or preview else SITE_IMAGE_ALT,
+                          og_type='video.other' if films else 'website', extra_og=extra_og)
+            backlink=(f'<aside style="padding:20px;font:14px/1.8 system-ui;background:#101816;color:#f0eee3"><a style="color:inherit" href="{base+route(style,"en")}">{escape(style["name"])} — production guide</a> · <a style="color:inherit" href="{base+route(style,"zh")}">{escape(style["name_zh"])}：制作指南</a>'
+                      + (film_notes(films) if films else '') + '</aside>')
+            page=page.replace('</body>',backlink+'</body>',1)
+            entries[url]=None  # Release media dates are not inferred from a new deployment.
             path.write_text(page)
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns)
+    xhtml='http://www.w3.org/1999/xhtml'; ET.register_namespace('xhtml',xhtml)
+    video='http://www.google.com/schemas/sitemap-video/1.1'; ET.register_namespace('video',video)
     sitemap=ET.Element('{'+ns+'}urlset')
     sitemap_urls = sorted(entries)
     for url in sitemap_urls:
         lastmod = entries[url]
         node=ET.SubElement(sitemap,'{'+ns+'}url'); ET.SubElement(node,'{'+ns+'}loc').text=url
         if lastmod: ET.SubElement(node,'{'+ns+'}lastmod').text=lastmod
+        for language, href in alternates.get(url, {}).items():
+            ET.SubElement(node,'{'+xhtml+'}link',rel='alternate',hreflang=language,href=href)
+        for film in videos.get(url, []):
+            item=ET.SubElement(node,'{'+video+'}video')
+            for key, value in [('thumbnail_loc',film['thumbnail']),('title',film['name']),('description',film['description'][:2048]),
+                               ('content_loc',film['content']),('duration',str(round(film['duration'])) if film['duration'] and film['duration'] <= 28800 else None),
+                               ('publication_date',film['uploaded'])]:
+                if value: ET.SubElement(item,'{'+video+'}'+key).text=value
     ET.ElementTree(sitemap).write(output/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     (output/'sitemap.txt').write_text('\n'.join(sitemap_urls) + '\n', encoding='utf-8')
+    write_llms(output, catalog, cases, base, strings)
     (output/'robots.txt').write_text('# Effective only when served at the origin root /robots.txt.\n# A GitHub Pages project subdirectory cannot set origin-wide crawler policy.\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
     (output/'404.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title>Page not found | Codex Film Studio</title></head><body><h1>Page not found / 页面未找到</h1><p><a href="{base}">Style library</a> · <a href="{base}zh/">风格片库</a></p></body></html>')
     if revision:

@@ -32,11 +32,17 @@ class Document(HTMLParser):
 
 
 class SearchTests(unittest.TestCase):
-    def make_site(self,output,origin,path):
+    def make_site(self,output,origin,path,films=False):
         catalog=json.loads((ROOT/'styles.json').read_text())
         shutil.copyfile(ROOT/'index.html',output/'index.html')
         (output/'catalog').mkdir()
         shutil.copyfile(ROOT/'catalog/studio.mjs',output/'catalog/studio.mjs')
+        shutil.copyfile(ROOT/'catalog/social-card.jpg',output/'catalog/social-card.jpg')
+        for s in catalog['styles']:
+            for key in ['preview','preview_zh','poster']:
+                if s.get(key):
+                    target=output/s[key]; target.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(ROOT/s[key],target)
         for s in catalog['styles']:
             pages={p['page'] for p in s.get('showcases',[]) if p['access']=='release'}
             if s.get('landing'): pages.add(s['landing']['page'])
@@ -44,6 +50,22 @@ class SearchTests(unittest.TestCase):
             for name in pages:
                 p=output/name; p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text('<html><head><title>A sample</title><meta name="description" content="A real sample."></head><body><h1>A sample</h1></body></html>')
+        if films:
+            media=output/'styles/newsreel/showcase/media'; media.mkdir(parents=True,exist_ok=True)
+            (media/'fixture.jpg').write_bytes(b'jpeg')
+            (media/'films.json').write_text(json.dumps({'films':[
+                {'id':'fixture','title':{'en':'Fixture Film','zh':'测试影片'},'description':{'en':'A fixture description.'},
+                 'file':'https://example.com/fixture.mp4','poster':'fixture.jpg','duration':125,'width':1280,'height':720,
+                 'captions':[{'file':'fixture.en.vtt','language':'en'}],
+                 'chapters':[{'time':0,'title':{'en':'Opening'}},{'time':60,'title':{'en':'Middle part'}}],
+                 'transcript':[{'en':'Hello world.'},{'en':'Second line.'}]},
+                {'id':'missing','title':'No poster','file':'https://example.com/missing.mp4','poster':'absent.jpg','duration':10}]}))
+            # A single-film manifest with captions but no transcript, as used by Caption News.
+            media=output/'styles/lidar-survey/showcase/media'; media.mkdir(parents=True,exist_ok=True)
+            (media/'poster.jpg').write_bytes(b'jpeg'); (media/'film.mp4').write_bytes(b'mp4')
+            (media/'captions.vtt').write_text('WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.000\n<i>First cue</i>\n\n2\n00:00:02.000 --> 00:00:04.000\nSecond cue\nwraps here\n')
+            (media/'manifest.json').write_text(json.dumps({'file':'media/film.mp4','poster':'media/poster.jpg',
+                'captionsVtt':'media/captions.vtt','durationSeconds':3725.4,'format':{'width':720,'height':1280}}))
         options = {'origin': origin} if origin is not None else {}
         build_search(output,catalog,base_path=path,revision='test-revision',**options)
         return catalog
@@ -152,6 +174,139 @@ class SearchTests(unittest.TestCase):
                 self.assertIn('noindex',(out/'404.html').read_text())
                 self.assertIn("strings.mjs?v=test-revision",(out/'catalog/studio.mjs').read_text())
 
+    def test_film_pages_expose_video_data_transcripts_and_breadcrumbs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory); base='https://films.example/studio/'
+            catalog=self.make_site(out,'https://films.example','/studio/',films=True)
+            style=next(s for s in catalog['styles'] if s['id']=='newsreel')
+            url=base+'styles/newsreel/showcase/'
+            source=(out/'styles/newsreel/showcase/index.html').read_text(); doc=Document(source)
+            graph=doc.json[0]['@graph']
+            videos=[n for n in graph if n['@type']=='VideoObject']
+            self.assertEqual(len(videos),1)  # the film without an available poster is omitted
+            video=videos[0]
+            self.assertEqual(video['name'],'Fixture Film')
+            self.assertEqual(video['thumbnailUrl'],[url+'media/fixture.jpg'])
+            self.assertEqual(video['contentUrl'],'https://example.com/fixture.mp4')
+            self.assertEqual(video['duration'],'PT2M5S')
+            self.assertEqual((video['width'],video['height'],video['inLanguage']),(1280,720,'en'))
+            self.assertRegex(video['uploadDate'],r'^\d{4}-\d{2}-\d{2}T')
+            self.assertIn('Hello world.',video['transcript'])
+            page=next(n for n in graph if n['@id']==url+'#page')
+            self.assertEqual(page['video'],[{'@id':video['@id']}])
+            crumbs=next(n for n in graph if n['@type']=='BreadcrumbList')['itemListElement']
+            self.assertEqual([c['item'] for c in crumbs],[base,base+'styles/newsreel/',url])
+            text=' '.join(doc.text)
+            for phrase in ['Second line.','Middle part','Fixture Film · 2:05']:
+                self.assertIn(phrase,text)
+            self.assertEqual(doc.attrs('meta',property='og:type')[0]['content'],'video.other')
+            self.assertEqual(doc.attrs('meta',property='og:video')[0]['content'],'https://example.com/fixture.mp4')
+            self.assertEqual(doc.attrs('meta',property='og:image')[0]['content'],url+'media/fixture.jpg')
+            self.assertIn(style['name']+' Animation Style: Sample Films',doc.attrs('title') and ''.join(doc.text))
+            ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','v':'http://www.google.com/schemas/sitemap-video/1.1'}
+            node=next(n for n in ET.parse(out/'sitemap.xml').findall('s:url',ns) if n.find('s:loc',ns).text==url)
+            entries=node.findall('v:video',ns)
+            self.assertEqual(len(entries),1)
+            self.assertEqual(entries[0].find('v:content_loc',ns).text,'https://example.com/fixture.mp4')
+            self.assertEqual(entries[0].find('v:thumbnail_loc',ns).text,url+'media/fixture.jpg')
+            self.assertEqual(entries[0].find('v:duration',ns).text,'125')
+            self.assertTrue(entries[0].find('v:description',ns).text)
+            private=(out/'styles/whiteboard/showcase/_assets/internal.html').read_text()
+            self.assertNotIn('VideoObject',private)
+            single=Document((out/'styles/lidar-survey/showcase/index.html').read_text())
+            video=next(n for n in single.json[0]['@graph'] if n['@type']=='VideoObject')
+            lidar=base+'styles/lidar-survey/showcase/'
+            self.assertEqual(video['name'],'LiDAR Survey sample film')
+            self.assertEqual((video['contentUrl'],video['thumbnailUrl']),(lidar+'media/film.mp4',[lidar+'media/poster.jpg']))
+            self.assertEqual((video['duration'],video['width'],video['height']),('PT1H2M5S',720,1280))
+            self.assertEqual(video['transcript'],'First cue Second cue wraps here')
+            # A page without a usable manifest keeps the original title and no video markup.
+            plain=Document((out/'styles/art-deco/showcase/index.html').read_text())
+            self.assertFalse(any(n['@type']=='VideoObject' for n in plain.json[0]['@graph']))
+            self.assertEqual(plain.attrs('meta',property='og:type')[0]['content'],'website')
+
+    def test_guides_use_style_images_and_answer_questions(self):
+        content=json.loads((ROOT/'catalog/search-content.json').read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory); base='https://films.example/'
+            catalog=self.make_site(out,'https://films.example','/')
+            for style in catalog['styles']:
+                for lang in ['en','zh']:
+                    with self.subTest(style=style['id'],lang=lang):
+                        copy=content[style['id']][lang]
+                        self.assertTrue(2<=len(copy['best_for'])<=3)
+                        self.assertTrue(2<=len(copy['faq'])<=3)
+                        prefix='zh/' if lang=='zh' else ''
+                        doc=Document((out/prefix/'styles'/style['id']/'index.html').read_text())
+                        text=' '.join(doc.text)
+                        for item in copy['best_for']: self.assertIn(item,text)
+                        for item in copy['faq']:
+                            self.assertIn(item['q'],text); self.assertIn(item['a'],text)
+                        preview=(style.get('preview_zh') if lang=='zh' else None) or style.get('preview') or style.get('poster')
+                        image=doc.attrs('meta',property='og:image')[0]['content']
+                        self.assertEqual(image,base+(preview if preview else 'catalog/social-card.jpg'))
+                        self.assertTrue((out/image[len(base):]).is_file(),image)
+                        self.assertEqual(doc.attrs('meta',name='twitter:image')[0]['content'],image)
+                        for img in doc.attrs('img'):
+                            self.assertNotEqual(img['src'],base)
+                        self.assertFalse(any(n['@type']=='FAQPage' for n in doc.json[0]['@graph']))
+
+    def test_project_entity_graph_names_repository_and_author(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory); base='https://films.example/'
+            self.make_site(out,'https://films.example','/')
+            for page in ['index.html','zh/index.html','styles/whiteboard/index.html','guides/make-a-film-with-codex/index.html']:
+                graph={n['@id']:n for n in Document((out/page).read_text()).json[0]['@graph'] if '@id' in n}
+                software=graph[base+'#software']
+                self.assertEqual(software['@type'],'SoftwareSourceCode')
+                self.assertEqual(software['codeRepository'],'https://github.com/leoguolabs/codex-film-studio')
+                self.assertEqual(software['license'],'https://opensource.org/licenses/MIT')
+                self.assertIn('https://github.com/leoguolabs',graph[base+'#author']['sameAs'])
+                self.assertEqual(graph[base+'#website']['about'],{'@id':base+'#software'})
+            self.assertIn('MIT',(ROOT/'LICENSE').read_text())
+
+    def test_llms_txt_lists_agent_entry_points_and_every_style(self):
+        for prefix in ['/','/codex-film-studio/']:
+            with self.subTest(prefix=prefix),tempfile.TemporaryDirectory() as directory:
+                out=Path(directory); base='https://films.example'+prefix
+                catalog=self.make_site(out,'https://films.example',prefix)
+                llms=(out/'llms.txt').read_text(encoding='utf-8')
+                self.assertTrue(llms.startswith('# Codex Film Studio\n\n> '))
+                ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+                urls={n.text for n in ET.parse(out/'sitemap.xml').findall('s:url/s:loc',ns)}
+                for style in catalog['styles']:
+                    self.assertIn(f"]({base}styles/{style['id']}/)",llms)
+                import re
+                for link in re.findall(r'\]\((https?://[^)\s]+)\)',llms):
+                    if link.startswith(base):
+                        self.assertTrue(link in urls or link==base+'sitemap.xml',link)
+                    else:
+                        repo='https://github.com/leoguolabs/codex-film-studio'
+                        self.assertTrue(link.startswith(repo),link)
+                        if '/blob/main/' in link:
+                            self.assertTrue((ROOT/link.split('/blob/main/',1)[1]).is_file(),link)
+                for showcase in re.findall(r'Showcase: (\S+)',llms):
+                    self.assertIn(showcase,urls)
+                self.assertNotIn('llms.txt',' '.join(urls))
+
+    def test_sitemap_language_alternates_are_reciprocal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out=Path(directory); base='https://films.example/'
+            self.make_site(out,'https://films.example','/')
+            ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
+            nodes={n.find('s:loc',ns).text:{l.get('hreflang'):l.get('href') for l in n.findall('x:link',ns)}
+                   for n in ET.parse(out/'sitemap.xml').findall('s:url',ns)}
+            self.assertEqual(nodes[base],{'en':base,'zh-CN':base+'zh/','x-default':base})
+            paired=[u for u,links in nodes.items() if links]
+            self.assertGreater(len(paired),50)
+            for url in paired:
+                links=nodes[url]
+                self.assertIn(url,[links['en'],links['zh-CN']])
+                for href in links.values():
+                    self.assertEqual(nodes[href],links)
+                doc=Document((out/(url[len(base):] or '')/'index.html').read_text())
+                self.assertEqual({a['hreflang']:a['href'] for a in doc.attrs('link',rel='alternate')},links)
+
     def test_renderer_heading_tracks_registered_capabilities(self):
         entries = [{'capabilities': {'scene_renderer': True}},
                    {'capabilities': {'scene_renderer': False}}]
@@ -230,6 +385,16 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(len(after.attrs('meta',name='description')),1)
                 self.assertLess(result.index('rel="canonical"'),result.index('</head>'))
                 self.assertLess(result.index('</head>'),result.index('<body>'))
+
+    def test_body_svg_titles_survive_and_do_not_become_the_page_title(self):
+        from build_search import Head
+        source=('<!doctype html><html><head><title>Page</title></head><body>'
+                '<svg aria-labelledby="t"><title id="t">Chart label</title></svg></body></html>')
+        self.assertEqual(Head(source).title,'Page')
+        result=metadata(source,'New title','A description','https://films.example/x/','https://films.example/i.jpg')
+        self.assertIn('<title id="t">Chart label</title>',result)
+        self.assertEqual(result.count('<title>New title</title>'),1)
+        self.assertNotIn('<title>Page</title>',result)
 
     def test_origin_rejects_ambiguous_canonical_configuration(self):
         for origin in ['example.com','https://films.example/other','https://films.example?x=y','ftp://films.example']:

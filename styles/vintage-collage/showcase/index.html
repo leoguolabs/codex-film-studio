@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ecdfc2" />
+    <meta
+      name="description"
+      content="Turn the photographic plates of a galloping horse and unfold Robert Hooke’s flea. Two vintage engraving collage films with instrumental scores generated in Google Gemini."
+    />
+    <title>The Moving Plate · Vintage Engraving Collage · Codex Film Studio</title>
+    <meta property="og:title" content="The Moving Plate · Vintage Engraving Collage" />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/horse-poster.webp"
+    />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="stylesheet" href="print.css" />
+    <script type="module" src="print.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body>
+    <nav class="topline" aria-label="Navigation">
+      <a class="brand library" href="../../../?lang=en#library"
+        ><i aria-hidden="true">✳</i> Codex Film Studio</a
+      >
+      <div>
+        <a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a
+        ><a href="#screening" data-zh="放映室">Screening room</a
+        ><a id="language" href="?lang=zh" lang="zh" hreflang="zh">中文</a>
+      </div>
+    </nav>
+    <main>
+      <section id="press" aria-labelledby="title">
+        <div class="pinned">
+          <div class="spread">
+            <header class="cover">
+              <p class="imprint">
+                <span class="floret" aria-hidden="true">❧</span
+                ><span data-zh="复古版画拼贴">Vintage Engraving Collage</span>
+              </p>
+              <h1 id="title">
+                <span data-zh="会动的">The Moving</span><em data-zh="版画">Plate</em
+                ><span class="title-stop" aria-hidden="true">.</span>
+              </h1>
+              <div class="copy-rule"></div>
+              <p
+                class="blurb"
+                id="blurb"
+                data-zh="一匹奔马，一只跳蚤。拨动滚轮，两张老图就从纸上动了起来。"
+              >
+                A galloping horse. A flea in a book. Turn the wheel and set two old prints in motion.
+              </p>
+              <div class="cover-actions">
+                <a class="watch" href="#screening"
+                  ><span aria-hidden="true">▶</span> <span data-zh="看两部短片">Watch the films</span></a
+                >
+              </div>
+            </header>
+            <div
+              class="scene"
+              role="img"
+              aria-label="A blue paper horse from Muybridge’s sequence gallops across a torn paper track, followed by Hooke’s engraved flea."
+              data-aria-zh="迈布里奇连拍中的蓝色剪纸马跑过纸上赛道，随后展开胡克的跳蚤版画。"
+            >
+              <img
+                class="sun"
+                src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/sun.webp"
+                alt=""
+              />
+              <img
+                class="field"
+                src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/field.webp"
+                alt=""
+              />
+              <div class="mount">
+                <div class="regmark a"></div>
+                <div class="regmark b"></div>
+                <div class="course-lines"></div>
+                <div class="ground"></div>
+                <div class="horse" id="horse">
+                  <img src="art/horse-01.webp" alt="" /><canvas
+                    hidden
+                    width="520"
+                    height="339"
+                    aria-hidden="true"
+                  ></canvas>
+                </div>
+                <div class="measure"><i></i><span data-zh="四蹄离地">All four clear</span></div>
+                <span class="plate-no">Fig. <b id="plate">01</b></span>
+              </div>
+              <div class="foldout" aria-hidden="true">
+                <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span>
+              </div>
+              <div class="rule-prop" aria-hidden="true">
+                <img
+                  src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/rule-g.webp"
+                  alt=""
+                /><i></i>
+              </div>
+              <div class="archive-tag">
+                <span id="art-label">Sallie Gardner</span><small id="art-date">Palo Alto · 1878</small>
+              </div>
+            </div>
+            <div class="press-foot">
+              <div class="wheel">
+                <span aria-hidden="true">↓</span>
+                <span data-zh="滚动翻动图版">Scroll to turn the plates</span>
+              </div>
+              <div class="stops" aria-label="Choose a print" data-aria-zh="选择图版">
+                <button type="button" data-stop="0" aria-pressed="true" data-zh="奔马">The horse</button
+                ><span aria-hidden="true">/</span
+                ><button type="button" data-stop="1" aria-pressed="false" data-zh="跳蚤">The flea</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="screening" aria-labelledby="screen-title" class="screening">
+        <div class="inner">
+          <div class="section-head">
+            <p class="kicker" data-zh="双片放映">A double bill</p>
+            <h2 id="screen-title" data-zh="纸上放映室">The screening room</h2>
+          </div>
+          <div class="screen-grid">
+            <div class="cinema">
+              <video
+                id="film"
+                controls
+                playsinline
+                preload="none"
+                poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/horse-poster.webp"
+                aria-label="Four Hooves in the Air"
+              >
+                <source
+                  src="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4"
+                  type="video/mp4"
+                />
+                <track kind="captions" src="media/horse.vtt" srclang="en" label="English" />
+              </video>
+              <div class="screen-label">
+                <span data-zh="英文对白 · 英文字幕">English narration · English captions</span
+                ><a
+                  id="download"
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4"
+                  data-zh="下载影片 ↓"
+                  >Download film ↓</a
+                >
+              </div>
+            </div>
+            <div class="programme">
+              <div class="film-tabs" role="group" aria-label="Choose a film" data-aria-zh="选择影片">
+                <button type="button" data-film="horse" aria-pressed="true" data-zh="奔马">The horse</button
+                ><button type="button" data-film="flea" aria-pressed="false" data-zh="跳蚤">
+                  The flea
+                </button>
+              </div>
+              <h3 id="film-title">Four Hooves in the Air</h3>
+              <p id="synopsis"></p>
+              <div id="chapters"></div>
+              <details>
+                <summary data-zh="英文旁白全文">Read the narration</summary>
+                <div id="transcript"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sound" id="sound" aria-labelledby="sound-title">
+        <div class="inner sound-grid">
+          <div class="sound-art" aria-hidden="true">
+            <img
+              class="sound-ochre"
+              src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/ochre.webp"
+              alt=""
+            /><img
+              class="sound-print"
+              loading="lazy"
+              src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/cabinet.webp"
+              alt=""
+            /><img
+              class="sound-track"
+              loading="lazy"
+              src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/racecourse.webp"
+              alt=""
+            />
+          </div>
+          <div>
+            <p class="kicker" data-zh="原声与拟音">Score &amp; paper sounds</p>
+            <h2 id="sound-title" data-zh="听，纸上有声">Listen to the paper</h2>
+            <p
+              data-zh="《四蹄腾空》的配乐叫 Daylight Under Every Hoof，《跳蚤与折尺》的配乐叫 The Little Hinges。两首都由 Google Gemini 生成。选一部片，单听配乐或纸张拟音。"
+            >
+              Google Gemini scored the horse with “Daylight Under Every Hoof” and the flea with “The Little Hinges.”
+              Choose a film to hear its instrumental or the skids and taps of the paper.
+            </p>
+            <div class="sound-select">
+              <label for="sound-film" data-zh="影片">Film</label>
+              <select id="sound-film">
+                <option value="horse" data-zh="四蹄腾空">Four Hooves in the Air</option>
+                <option value="flea" data-zh="跳蚤与折尺">The Flea and the Folding Rule</option>
+              </select>
+            </div>
+            <div class="stem-tabs" role="group" aria-label="Sound track" data-aria-zh="选择声轨">
+              <button type="button" data-stem="score" aria-pressed="true" data-zh="配乐">Score</button
+              ><button type="button" data-stem="effects" aria-pressed="false" data-zh="纸张拟音">
+                Paper effects
+              </button>
+            </div>
+            <audio id="audio" controls preload="none" aria-label="Selected sound track"></audio>
+          </div>
+        </div>
+      </section>
+      <footer class="inner">
+        <details>
+          <summary data-zh="原始图版与制作手记">The original plates &amp; production notes</summary>
+          <p
+            data-zh="奔马剪影来自迈布里奇 1878 年对萨莉·加德纳的连拍。跳蚤取自胡克 1665 年《显微图谱》第 XXXIV 图版，由科学史研究所收藏。两部短片把原图剪成纸偶，保留墨线和剪边，以英文打字纸条配上各自的音乐。"
+          >
+            The horse comes from Muybridge’s 1878 photographs of Sallie Gardner. The flea comes from Scheme
+            XXXIV of Robert Hooke’s Micrographia (1665), held by the Science History Institute. Both films
+            retain the original marks in the cut-outs and pair typewritten English slips with their own
+            scores.
+          </p>
+          <p class="links">
+            <a href="https://www.loc.gov/item/97502309/" data-zh="美国国会图书馆 · 奔马原图 ↗"
+              >Library of Congress · horse plates ↗</a
+            ><a
+              href="https://digital.sciencehistory.org/works/bk128c17q"
+              data-zh="科学史研究所 · 跳蚤原图 ↗"
+              >Science History Institute · flea plate ↗</a
+            ><a
+              href="https://lemomo-ai.github.io/lemo-opuscar/styles/vintage-collage/"
+              data-zh="风格参考 · LemoLab ↗"
+              >Style reference · LemoLab ↗</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary data-zh="用复古版画拼贴拍一部短片">Make a vintage engraving collage film</summary>
+          <film-agent-start style-id="vintage-collage"></film-agent-start>
+          <p>
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/vintage-collage"
+              data-zh="风格指南与空白工程 ↗"
+              >Style guide &amp; blank project ↗</a
+            >
+          </p>
+        </details>
+        <div class="return">
+          <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a
+          ><a href="#press" data-zh="回到图版 ↑">Return to the plates ↑</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

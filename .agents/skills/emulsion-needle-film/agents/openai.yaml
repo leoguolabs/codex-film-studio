@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emulsion Needle"
+  short_description: "Draw and score a short in scratched and dyed film stock"
+  default_prompt: "Make an English scratched-film short about a new subject."

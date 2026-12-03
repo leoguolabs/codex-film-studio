@@ -1,0 +1,1 @@
+The indexed framebuffer, bitmap lettering and window routines derive from JavaScript by Lemomo (LemoLab), copyright 2026. Their MIT terms accompany these files in LICENSE-MIT.txt. The upstream project is Lemo-Opuscar. This kit includes the generic drawing and interface code, with a reduced window module and renamed protected colours.

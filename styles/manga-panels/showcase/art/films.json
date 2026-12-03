@@ -1,0 +1,53 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "one-more-click.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click.mp4",
+      "bytes": 191794835,
+      "sha256": "e360f45de8141b64f909fa663512ca29a04ca805152ecee7fe542c1fac85c1fb"
+    },
+    {
+      "name": "the-last-good-frame.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4",
+      "bytes": 181830949,
+      "sha256": "532ab733fd8c65c4a8a8a9a4545355e6353a7b72d66fb0f5396e75bb98b0b971"
+    },
+    {
+      "name": "one-more-click-720p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click-720p.mp4",
+      "bytes": 38149838,
+      "sha256": "6a8f44dea8fb68d0f8c65f5b0d8c3189a10a2dd992df325c6f61687b866f891d"
+    },
+    {
+      "name": "reel-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/reel-effects.m4a",
+      "bytes": 647584,
+      "sha256": "b5b0f376703dec0a04329965a8bde90f14b7140755a0ef568f36bfe05235d998"
+    },
+    {
+      "name": "reel-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/reel-score.m4a",
+      "bytes": 965269,
+      "sha256": "f8582364cb5cf1fb2360f270721ef79e83e93527e0bc0f3fc5ce22019e22b235"
+    },
+    {
+      "name": "the-last-good-frame-720p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame-720p.mp4",
+      "bytes": 42371313,
+      "sha256": "270cdb87eeeb4cd902866689ea8a85d26efb21b4fc1fb12c4929a684e6a84cb0"
+    },
+    {
+      "name": "window-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/window-effects.m4a",
+      "bytes": 401568,
+      "sha256": "ba78b97fe27e1de21916bd440c5a7579260b004fb01481714de6069e496d3d30"
+    },
+    {
+      "name": "window-score.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/window-score.m4a",
+      "bytes": 1416040,
+      "sha256": "d8423cc23aee4ba91d766ff1c7819913abde6280e39149c34f1cebc9f519010f"
+    }
+  ]
+}

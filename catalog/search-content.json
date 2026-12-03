@@ -1,126 +1,1860 @@
 {
   "whiteboard": {
-    "en": {"use": "Choose Whiteboard Explainer when an argument needs to build step by step and revisit earlier ideas on one continuous surface.", "method": "Keep drawings fixed in board coordinates. Reveal contours with one chronological marker queue, then move the camera to explain relationships. Draw people, hands and tools when their actions carry the explanation.", "check": "Check pen contact, reading holds and subtitle space. Watch the final encoded film and listen to narration, marker sounds and music together."},
-    "zh": {"use": "当论证需要逐步展开，并在同一块画面中回看前面的想法时，可以选择白板讲解。", "method": "将绘画固定在白板坐标中，让马克笔按时间顺序显现轮廓，再用镜头解释图形之间的关系。人物、手和工具承担解释作用时，应把动作画出来。", "check": "检查笔尖接触、阅读停留和字幕空间，观看最终编码影片，并把旁白、笔触音效与音乐放在一起试听。"}
+    "en": {
+      "use": "Choose Whiteboard Explainer when an argument needs to build step by step and revisit earlier ideas on one continuous surface.",
+      "method": "Keep drawings fixed in board coordinates. Reveal contours with one chronological marker queue, then move the camera to explain relationships. Draw people, hands and tools when their actions carry the explanation.",
+      "check": "Check pen contact, reading holds and subtitle space. Watch the final encoded film and listen to narration, marker sounds and music together.",
+      "best_for": [
+        "Explainers that build an argument step by step on one surface",
+        "Lessons that revisit earlier ideas as later drawings connect them",
+        "Stories in which drawn people, hands and tools carry the explanation"
+      ],
+      "faq": [
+        {
+          "q": "What does a Whiteboard Explainer film look like?",
+          "a": "Whiteboard Explainer keeps one off-white board for the whole argument. A marker reveals single-line handwriting and drawings, with black for explanation, blue for supporting work and warm orange for emphasis, and the camera moves between drawings that stay fixed on the board instead of switching to slides."
+        },
+        {
+          "q": "What does the Whiteboard Explainer package include?",
+          "a": "Whiteboard Explainer is registered as a published sample: a released short edition and a long edition of the same story, with an editable renderer. Its public inputs and repository support a clip rebuild; a new subject still needs new narration, people, layout and pacing."
+        },
+        {
+          "q": "What should I check before delivering a whiteboard film?",
+          "a": "For Whiteboard Explainer, check that the nib stays on the mark while writing, that each idea has reading time and subtitle space, and that the eraser leaves a faint trace instead of removing a whole rectangle. Watch the final encoded film and listen to narration, marker sounds and music together."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当论证需要逐步展开，并在同一块画面中回看前面的想法时，可以选择白板讲解。",
+      "method": "将绘画固定在白板坐标中，让马克笔按时间顺序显现轮廓，再用镜头解释图形之间的关系。人物、手和工具承担解释作用时，应把动作画出来。",
+      "check": "检查笔尖接触、阅读停留和字幕空间，观看最终编码影片，并把旁白、笔触音效与音乐放在一起试听。",
+      "best_for": [
+        "在同一画面上逐步展开论证的讲解片",
+        "需要回看并串联前面想法的课程",
+        "靠人物、手和工具动作来讲清的故事"
+      ],
+      "faq": [
+        {
+          "q": "白板讲解风格的画面是什么样的？",
+          "a": "白板讲解整部片只用一块米白色白板。马克笔逐笔写出单线手写字和图画，黑色负责讲解，蓝色用于辅助推演，暖橙色用于强调；镜头在固定于白板上的图画之间移动，而不是切换幻灯片。"
+        },
+        {
+          "q": "白板讲解的制作包包含什么？",
+          "a": "白板讲解登记为已发布样片：同一故事的短版与长版成片，并附可编辑渲染工程。公开输入与仓库支持片段级重建；新主题仍需重新创作旁白、人物、布局和节奏。"
+        },
+        {
+          "q": "交付白板讲解影片前要检查什么？",
+          "a": "检查书写时笔尖是否贴住笔画，每个想法是否留有阅读停留和字幕空间，板擦是否留下淡淡痕迹而不是整块抹除。最后观看编码成片，把旁白、笔触音效和音乐放在一起试听。"
+        }
+      ]
+    }
   },
   "art-collage": {
-    "en": {"use": "Choose Art Collage for a story whose ideas can be connected through paper layers, cutout objects and expressive typography.", "method": "Give paper pieces a visible material, edge and layering order. Use entrances, occlusion and replacement to explain relationships. Define characters and required identity assets for each new production.", "check": "Check readable type, cutout edges and identity consistency in stills and motion. A specific real person requires a user-supplied portrait for that production."},
-    "zh": {"use": "当故事适合用纸张层次、剪贴物体和有表现力的字体建立联系时，可以选择艺术拼贴。", "method": "让纸片具有可见的材质、边缘和遮挡顺序，以进入、遮挡和替换解释关系。每个新制作项目分别确定角色与身份素材。", "check": "在静帧和运动中检查字体可读性、剪贴边缘和身份一致性。涉及具体真实人物时，需要用户为该制作项目提供肖像。"}
+    "en": {
+      "use": "Choose Art Collage for a story whose ideas can be connected through paper layers, cutout objects and expressive typography.",
+      "method": "Give paper pieces a visible material, edge and layering order. Use entrances, occlusion and replacement to explain relationships. Define characters and required identity assets for each new production.",
+      "check": "Check readable type, cutout edges and identity consistency in stills and motion. A specific real person requires a user-supplied portrait for that production.",
+      "best_for": [
+        "Stories whose ideas connect through layered paper and cutout objects",
+        "Explainers that rely on expressive, mixed-size typography",
+        "Films with recurring characters whose identity must stay consistent"
+      ],
+      "faq": [
+        {
+          "q": "What does the Art Collage style look like?",
+          "a": "Art Collage builds each shot from paper pieces with visible fibre, edges and thickness, photographic or illustrated cutouts, and layered typography with contrasting sizes and shifting baselines. Pieces enter, overlap, occlude and replace one another to show how ideas relate."
+        },
+        {
+          "q": "Do I need to supply portraits for an Art Collage film?",
+          "a": "Only when a specific real person appears. Art Collage asks the user to supply that person's portrait for the production and to identify who it represents; it never reuses a previous production's cast. Anonymous characters follow an agreed design that stays consistent across shots."
+        },
+        {
+          "q": "What does the Art Collage package include?",
+          "a": "Art Collage is an executable production kit with pinned dependencies, licensed fonts, a paper material renderer with deterministic torn-paper geometry and cutout compositing, a frame timeline, audio mix and delivery checks. Each new story still needs authored scenes, source assets and accepted narration."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当故事适合用纸张层次、剪贴物体和有表现力的字体建立联系时，可以选择艺术拼贴。",
+      "method": "让纸片具有可见的材质、边缘和遮挡顺序，以进入、遮挡和替换解释关系。每个新制作项目分别确定角色与身份素材。",
+      "check": "在静帧和运动中检查字体可读性、剪贴边缘和身份一致性。涉及具体真实人物时，需要用户为该制作项目提供肖像。",
+      "best_for": [
+        "用纸张层次和剪贴物体串联想法的故事",
+        "依靠大小错落的表现性字体的讲解片",
+        "需要角色身份跨镜头保持一致的影片"
+      ],
+      "faq": [
+        {
+          "q": "艺术拼贴风格的画面是什么样的？",
+          "a": "艺术拼贴用带有纤维、毛边和厚度的纸片，搭配摄影或插画剪贴，以及大小反差明显、基线错落的层叠字体构成画面。纸片通过进入、叠压、遮挡和替换来呈现想法之间的关系。"
+        },
+        {
+          "q": "制作艺术拼贴影片需要提供肖像吗？",
+          "a": "只有出现具体真实人物时才需要。艺术拼贴要求用户为该制作项目提供这位人物的肖像，并说明对应的是谁；不会沿用以往制作的角色。匿名角色则先确定设计，并在各镜头中保持一致。"
+        },
+        {
+          "q": "艺术拼贴的制作包包含什么？",
+          "a": "艺术拼贴是可执行制作包，包含锁定依赖、授权字体、可生成确定性撕纸几何与剪贴合成的纸张材质渲染器、帧时间轴、混音与交付检查。每个新故事仍需创作场景、准备素材并确认旁白。"
+        }
+      ]
+    }
   },
   "midcentury-cartoon": {
-    "en": {"use": "Choose Mid-century Cartoon for a warm instructional story in which visible character actions lead to understandable changes and results.", "method": "Use warm paper, soft complementary colours, slightly misregistered plates and broken ink. Stage meaningful hand actions and held poses, with flat shadows and clear object continuity.", "check": "Check line weight after camera moves, caption reading time and hand-to-object contact. Printed texture and decoration should leave room for the action."},
-    "zh": {"use": "当教学故事需要人物通过可见动作呈现状态变化和结果时，可以选择温暖的 50 年代平涂卡通。", "method": "使用暖纸、柔和互补色、轻微错位的套色与断续墨线。编排有意义的手部动作和停格姿态，用平面阴影保持物体的连续性。", "check": "检查镜头移动后的线宽、字幕阅读时间与手和物体的接触关系，让印刷纹理和装饰为动作留出空间。"}
+    "en": {
+      "use": "Choose Mid-century Cartoon for a warm instructional story in which visible character actions lead to understandable changes and results.",
+      "method": "Use warm paper, soft complementary colours, slightly misregistered plates and broken ink. Stage meaningful hand actions and held poses, with flat shadows and clear object continuity.",
+      "check": "Check line weight after camera moves, caption reading time and hand-to-object contact. Printed texture and decoration should leave room for the action.",
+      "best_for": [
+        "Warm instructional stories told through a character's hand actions",
+        "Demonstrations in which an action leads to a visible result",
+        "Short lessons or chaptered long-form teaching films"
+      ],
+      "faq": [
+        {
+          "q": "What does the Mid-century Cartoon style look like?",
+          "a": "Mid-century Cartoon looks like a colour print on warm paper: soft complementary coral, mustard, grey-blue and teal plates sit slightly offset from broken brown-black ink lines, with flat shadows and held poses. Script, slab-serif and geometric sans lettering support reading without replacing the action, and an original cool-jazz score can carry the rhythm."
+        },
+        {
+          "q": "How are characters animated in Mid-century Cartoon?",
+          "a": "Mid-century Cartoon writes each action as anticipation, contact, result and settle. Poses update on twos at 24 fps while the camera and masks are computed every frame, fingers land on the real button, pen or handle, and standing bodies mostly hold while hands, eyes and mouths move selectively."
+        },
+        {
+          "q": "Can Mid-century Cartoon be used for a long film?",
+          "a": "Yes. The Mid-century Cartoon package includes a workflow for short and chaptered films; a long edition links complete chapter arguments through demonstrations, close-ups, comparisons and recaps, with longer pauses and different orchestration. Looping a short segment to fill the running time is ruled out."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当教学故事需要人物通过可见动作呈现状态变化和结果时，可以选择温暖的 50 年代平涂卡通。",
+      "method": "使用暖纸、柔和互补色、轻微错位的套色与断续墨线。编排有意义的手部动作和停格姿态，用平面阴影保持物体的连续性。",
+      "check": "检查镜头移动后的线宽、字幕阅读时间与手和物体的接触关系，让印刷纹理和装饰为动作留出空间。",
+      "best_for": [
+        "通过人物手部动作讲解的温暖教学故事",
+        "一个动作带来可见结果的演示",
+        "短篇课程或分章节的长篇教学片"
+      ],
+      "faq": [
+        {
+          "q": "50 年代平涂卡通的画面是什么样的？",
+          "a": "50 年代平涂卡通像印在暖色纸上的彩图：珊瑚红、芥末黄、灰蓝、青绿等柔和套色与断续的棕黑墨线略微错位，配合平面阴影与停格姿态。草写体、厚衬线和几何无衬线字体辅助阅读，但不代替动作；原创冷爵士配乐可以带出节奏。"
+        },
+        {
+          "q": "50 年代平涂卡通里的人物怎么动？",
+          "a": "每个动作都按预备、接触、结果、收势来写。姿态在 24 fps 下一拍二更新，镜头和遮罩逐帧计算；手指要真正落在按钮、笔尖或把手上，站立的身体大多保持不动，只让手、眼和嘴有选择地运动。"
+        },
+        {
+          "q": "50 年代平涂卡通能做长片吗？",
+          "a": "可以。制作包包含短片与分章节长片的流程：长篇用完整的章节论点串起演示、近景、比较和回顾，并安排更长的观察停顿和不同配器。不能把一小段素材循环播放来凑够时长。"
+        }
+      ]
+    }
   },
   "satellite-briefing": {
-    "en": {"use": "Choose Satellite Briefing when the explanation depends on real places, geographic scale or spatial relationships.", "method": "Use documented georeferenced imagery and one geographic camera for terrain, pins and annotations. Distinguish observations, calculated measurements and proposed routes in the text.", "check": "Verify imagery date, projection and extent. Derive scale from ground geometry, and check camera continuity and label placement throughout each move."},
-    "zh": {"use": "当解释依赖真实地点、地理尺度或空间关系时，可以选择卫星影像／地理简报。", "method": "使用有来源记录的地理配准影像，用同一地理相机组织地形、标记和注释，并在文字中区分观察、计算测量与拟议路线。", "check": "核对影像日期、投影和范围，从地面几何关系计算比例尺，检查整个移动过程中的镜头连续性和标签位置。"}
+    "en": {
+      "use": "Choose Satellite Briefing when the explanation depends on real places, geographic scale or spatial relationships.",
+      "method": "Use documented georeferenced imagery and one geographic camera for terrain, pins and annotations. Distinguish observations, calculated measurements and proposed routes in the text.",
+      "check": "Verify imagery date, projection and extent. Derive scale from ground geometry, and check camera continuity and label placement throughout each move.",
+      "best_for": [
+        "Explanations that depend on real places and geographic scale",
+        "Briefings that show distances, routes or spatial relationships",
+        "Stories that combine satellite imagery with verified location footage"
+      ],
+      "faq": [
+        {
+          "q": "What inputs does a Satellite Briefing film need?",
+          "a": "Satellite Briefing needs real georeferenced imagery with documented projection, extent and date, and any optional footage must be verified and spatially linked to the identified place. Range lines need a documented distance model, and claims of change over time need registered, dated images."
+        },
+        {
+          "q": "How does Satellite Briefing handle measurements and scale?",
+          "a": "Satellite Briefing separates observations from the image, calculated measurements and proposed itineraries, and names proposals explicitly. The scale bar is derived by casting its endpoints onto the ground, and a direct surface distance is never presented as a driving or rail distance."
+        },
+        {
+          "q": "What does the Satellite Briefing package include?",
+          "a": "Satellite Briefing is an executable production kit with pinned dependencies, licensed fonts, projection, distance and geographic camera helpers, a frame timeline, audio mix and delivery checks. Its helper models a spherical Earth rather than survey-grade geodesy, and each new subject needs authored scenes and sourced imagery."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当解释依赖真实地点、地理尺度或空间关系时，可以选择卫星影像／地理简报。",
+      "method": "使用有来源记录的地理配准影像，用同一地理相机组织地形、标记和注释，并在文字中区分观察、计算测量与拟议路线。",
+      "check": "核对影像日期、投影和范围，从地面几何关系计算比例尺，检查整个移动过程中的镜头连续性和标签位置。",
+      "best_for": [
+        "依赖真实地点和地理尺度的解释",
+        "呈现距离、路线或空间关系的简报",
+        "结合卫星影像与核实过的实地素材的故事"
+      ],
+      "faq": [
+        {
+          "q": "卫星影像／地理简报需要哪些素材？",
+          "a": "需要投影、范围和日期都有记录的真实地理配准影像；可选的实拍素材必须经过核实，并与所指地点在空间上对应。距离线要有明确的距离模型，若要说明前后变化，则需要已配准且标明日期的影像。"
+        },
+        {
+          "q": "卫星影像／地理简报怎样处理测量和比例尺？",
+          "a": "这一风格把影像中的观察、计算得出的测量值和拟议行程分开，并明确标注拟议内容。比例尺由两端投射到地面后计算得出；直线地表距离不会被当作公路或铁路距离。"
+        },
+        {
+          "q": "卫星影像／地理简报的制作包包含什么？",
+          "a": "这是可执行制作包，包含锁定依赖、授权字体、投影与距离计算、地理镜头辅助工具、帧时间轴、混音与交付检查。辅助工具采用球体地球近似，并非测绘级大地测量；每个新主题都需要创作场景并取得有来源的影像。"
+        }
+      ]
+    }
   },
   "scifi-sitcom": {
-    "en": {"use": "Choose Sci-Fi Sitcom Toon for a character-driven comic sequence with contrasting reactions and visible consequences.", "method": "Start from an ordinary desire, then stage opposing reactions. Use irregular dark outlines, flat fills, readable eyes, held drawings and purposeful reaction shots.", "check": "Check silhouettes, gesture changes, spatial continuity and sound timing. Choose the cast, identities and factual inputs again for each new story."},
-    "zh": {"use": "当喜剧段落由人物推动，依靠反差反应和可见后果展开时，可以选择科幻情景喜剧卡通。", "method": "从一个日常愿望开始，编排相互对照的反应。使用不规则深色轮廓、平涂色块、清楚的眼神、停格绘画与有目的的反应镜头。", "check": "检查剪影、姿态变化、空间连续性和声音时机。每个新故事都应重新确定角色、身份和事实输入。"}
+    "en": {
+      "use": "Choose Sci-Fi Sitcom Toon for a character-driven comic sequence with contrasting reactions and visible consequences.",
+      "method": "Start from an ordinary desire, then stage opposing reactions. Use irregular dark outlines, flat fills, readable eyes, held drawings and purposeful reaction shots.",
+      "check": "Check silhouettes, gesture changes, spatial continuity and sound timing. Choose the cast, identities and factual inputs again for each new story.",
+      "best_for": [
+        "Character-driven comic sequences built on contrasting reactions",
+        "Small everyday desires that escalate into visible consequences",
+        "Stories that can travel between contrasting worlds"
+      ],
+      "faq": [
+        {
+          "q": "What does Sci-Fi Sitcom Toon look like?",
+          "a": "Sci-Fi Sitcom Toon uses dark irregular outlines, flat fills with contained hard shadows, large readable eyes and silhouette-driven acting. Contours stay stable across frames instead of boiling, and captions use rounded heavy lettering with an off-white fill and a dark outline."
+        },
+        {
+          "q": "Does Sci-Fi Sitcom Toon require a portal or sci-fi plot?",
+          "a": "No. Sci-Fi Sitcom Toon starts from a small ordinary desire and opposing reactions; a world-travel device is available when the subject benefits from it but is not a mandatory plot. Cast, countries, numbers and identities are chosen fresh for each story."
+        },
+        {
+          "q": "What does the Sci-Fi Sitcom Toon package include?",
+          "a": "Sci-Fi Sitcom Toon is an executable production kit with ink drawing helpers, a deterministic frame clock, licensed fonts, an audio mix and delivery checks. The catalog records a full rebuild of its registered sample from a local source bundle; a new story still needs its own cast, scenes, voices and sound."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当喜剧段落由人物推动，依靠反差反应和可见后果展开时，可以选择科幻情景喜剧卡通。",
+      "method": "从一个日常愿望开始，编排相互对照的反应。使用不规则深色轮廓、平涂色块、清楚的眼神、停格绘画与有目的的反应镜头。",
+      "check": "检查剪影、姿态变化、空间连续性和声音时机。每个新故事都应重新确定角色、身份和事实输入。",
+      "best_for": [
+        "由人物推动、依靠反差反应的喜剧段落",
+        "日常小愿望逐步升级为可见后果的故事",
+        "可以在反差鲜明的世界之间穿梭的故事"
+      ],
+      "faq": [
+        {
+          "q": "科幻情景喜剧卡通的画面是什么样的？",
+          "a": "科幻情景喜剧卡通使用不规则深色轮廓、平涂色块和收在形体内的硬阴影，眼睛大而清楚，表演依靠剪影。轮廓逐帧保持稳定，不做抖线；字幕采用圆润粗体、米白填色和深色描边。"
+        },
+        {
+          "q": "科幻情景喜剧卡通一定要有传送门或科幻情节吗？",
+          "a": "不需要。这一风格从一个日常的小愿望和相互对立的反应出发；题材需要时可以加入穿越世界的装置，但不是必备情节。角色、国家、数据和身份都按每个新故事重新确定。"
+        },
+        {
+          "q": "科幻情景喜剧卡通的制作包包含什么？",
+          "a": "这是可执行制作包，包含墨线绘制工具、确定性帧时钟、授权字体、混音与交付检查。目录记录其登记样片已用本地源工程包完成完整重建；新故事仍需自己的角色、场景、配音和声音。"
+        }
+      ]
+    }
   },
   "microgame": {
-    "en": {"use": "Choose Microgame Frenzy for a rapid sequence of commands, physical actions and outcomes connected by a recurring stage and life counter.", "method": "Construct each medium separately: crayon, ink, ASCII, printed plates or pixels. Change framing to suit the task and return to a recognisable show stage between rounds.", "check": "Check that the command, action and result remain readable as the pace increases. Material changes need their own construction, not just a texture overlay."},
-    "zh": {"use": "当故事适合由快速的命令、身体动作和结果组成，并通过固定舞台与生命计数连接时，可以选择极速微游戏。", "method": "分别构造蜡笔、水墨、ASCII、套色印刷或像素等媒介，根据任务改变景别，在关卡之间回到可辨认的节目舞台。", "check": "节奏加快时，仍需看清命令、动作和结果。不同媒介需要各自的绘制结构，不能只替换表面纹理。"}
+    "en": {
+      "use": "Choose Microgame Frenzy for a rapid sequence of commands, physical actions and outcomes connected by a recurring stage and life counter.",
+      "method": "Construct each medium separately: crayon, ink, ASCII, printed plates or pixels. Change framing to suit the task and return to a recognisable show stage between rounds.",
+      "check": "Check that the command, action and result remain readable as the pace increases. Material changes need their own construction, not just a texture overlay.",
+      "best_for": [
+        "Rapid command, action and result sequences with a life counter",
+        "Stories that switch physical media from one round to the next",
+        "Fast films that accelerate toward a combined final challenge"
+      ],
+      "faq": [
+        {
+          "q": "What is the Microgame Frenzy style?",
+          "a": "Microgame Frenzy strings together tiny games: a command slams onto the screen, the protagonist performs one physical action, an outcome follows, and the film returns to the same show stage with a limited life counter. Tempo, command holds and time on the home stage tighten together as the film accelerates."
+        },
+        {
+          "q": "Which visual media does Microgame Frenzy switch between?",
+          "a": "Microgame Frenzy constructs each medium separately, including crayon pigment and hatching, wet and dry ink with a vermilion accent, amber ASCII, misregistered colour plates, indexed pixel buffers, blueprint line systems and black, white and red Swiss geometry. A shared texture laid over the same vector scene does not count as a change of medium."
+        },
+        {
+          "q": "What does the Microgame Frenzy toolkit include?",
+          "a": "Microgame Frenzy provides Canvas 2D helpers for materials, characters, blueprints, terminal scenes, collage and brushwork, a 16:9 layout vocabulary, a complete encoded-frame audit and an FFmpeg serialization gate. Its guide describes the engine as a toolkit under development rather than an accepted film; story, stage layout and audio are authored for each production."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当故事适合由快速的命令、身体动作和结果组成，并通过固定舞台与生命计数连接时，可以选择极速微游戏。",
+      "method": "分别构造蜡笔、水墨、ASCII、套色印刷或像素等媒介，根据任务改变景别，在关卡之间回到可辨认的节目舞台。",
+      "check": "节奏加快时，仍需看清命令、动作和结果。不同媒介需要各自的绘制结构，不能只替换表面纹理。",
+      "best_for": [
+        "带生命计数的快速“命令—动作—结果”段落",
+        "每一关切换一种媒介的故事",
+        "逐步加速、最后合成终极挑战的快节奏影片"
+      ],
+      "faq": [
+        {
+          "q": "什么是极速微游戏风格？",
+          "a": "极速微游戏把一串小关卡连起来：命令重重砸上屏幕，主角完成一个身体动作，随后给出结果，再回到同一个节目舞台和有限的生命计数。随着影片加速，节奏、命令停留和回到舞台的时间一起压缩。"
+        },
+        {
+          "q": "极速微游戏会在哪些媒介之间切换？",
+          "a": "每种媒介都单独构造：带颗粒和排线的蜡笔、配一点朱红的干湿水墨、琥珀色 ASCII、错位套色印刷、索引色像素、蓝图线稿，以及黑白红瑞士风格几何。在同一个矢量场景上换一层纹理，不算媒介切换。"
+        },
+        {
+          "q": "极速微游戏的工具包包含什么？",
+          "a": "工具包提供 Canvas 2D 的材质、角色、蓝图、终端、拼贴和毛笔辅助工具，一套 16:9 版式词汇，完整的编码帧审计和 FFmpeg 串行执行工具。风格指南说明引擎仍在开发中，并非已验收的成片；故事、舞台布局和声音都要为每个制作项目单独创作。"
+        }
+      ]
+    }
   },
   "art-deco": {
-    "en": {"use": "Choose Art Deco for a film built around lacquer, brass, faceted figures, stepped architecture and causal mechanical action.", "method": "Build objects from directional planes, fine metallic edges and controlled gradients. Give figures changing poses and expressions, and stage depth for the intended aspect ratio.", "check": "Check hand contact, foot planting, gesture envelopes and camera movement. Review fine metallic lines and film grain at the final delivery resolution."},
-    "zh": {"use": "当影片以黑漆、黄铜、切面人物、阶梯建筑和具有因果关系的机械动作为核心时，可以选择装饰艺术风格。", "method": "用具有方向的明暗面、细金属边与克制的渐变构造物体。让人物的姿态和表情发生变化，并按目标画幅重新编排空间深度。", "check": "检查手部接触、落脚、完整手势范围和镜头运动，在最终交付分辨率下审阅细金属线与颗粒。"}
+    "en": {
+      "use": "Choose Art Deco for a film built around lacquer, brass, faceted figures, stepped architecture and causal mechanical action.",
+      "method": "Build objects from directional planes, fine metallic edges and controlled gradients. Give figures changing poses and expressions, and stage depth for the intended aspect ratio.",
+      "check": "Check hand contact, foot planting, gesture envelopes and camera movement. Review fine metallic lines and film grain at the final delivery resolution.",
+      "best_for": [
+        "Stories driven by causal mechanical action and physical comedy",
+        "Films staged in stepped architecture with spatial camera moves",
+        "Narratives performed by faceted figures with a jazz score"
+      ],
+      "faq": [
+        {
+          "q": "What does the Art Deco style look like?",
+          "a": "Art Deco works in black lacquer, graded brass and gold, ivory paper and burgundy or emerald accents. Objects are built from hard directional planes with thin lit metallic edges, and stepped arches, sunbursts, fans and chevrons belong to architecture and props rather than repeating as a border behind every shot."
+        },
+        {
+          "q": "What does the Art Deco toolkit include?",
+          "a": "The Art Deco starter contains deterministic Canvas 2D materials, a projective camera and an articulated figure with poses such as profile walking, together with pinned dependencies, licensed fonts and an audio mix. It has no story, narration or finished scene sequence; each film authors its own drawings, blocking, camera and score."
+        },
+        {
+          "q": "Can an Art Deco film be made in portrait format?",
+          "a": "Yes, but the Art Deco reference is landscape, so a vertical production must restage depth, scale and safe areas instead of cropping. The shared aspect-ratio workflow covers recomposition and edition-specific checks."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当影片以黑漆、黄铜、切面人物、阶梯建筑和具有因果关系的机械动作为核心时，可以选择装饰艺术风格。",
+      "method": "用具有方向的明暗面、细金属边与克制的渐变构造物体。让人物的姿态和表情发生变化，并按目标画幅重新编排空间深度。",
+      "check": "检查手部接触、落脚、完整手势范围和镜头运动，在最终交付分辨率下审阅细金属线与颗粒。",
+      "best_for": [
+        "由机械因果动作和肢体喜剧推动的故事",
+        "在阶梯建筑中以空间感镜头调度的影片",
+        "由切面人物表演、配以爵士乐的叙事"
+      ],
+      "faq": [
+        {
+          "q": "装饰艺术风格的画面是什么样的？",
+          "a": "装饰艺术以黑漆、渐变黄铜与金色、象牙色纸张为基调，点缀酒红或祖母绿。物体由硬朗的定向明暗面和细亮的金属边构成；阶梯拱、太阳芒、扇形和人字纹属于建筑与道具，不在每个镜头后面重复当边框。"
+        },
+        {
+          "q": "装饰艺术工具包包含什么？",
+          "a": "起步包含确定性 Canvas 2D 材质、透视投影镜头和可活动关节的人物（含侧面行走等姿态），以及锁定依赖、授权字体和混音。其中没有故事、旁白或现成的场景序列，每部影片都要自己创作绘画、走位、镜头和配乐。"
+        },
+        {
+          "q": "装饰艺术风格能做竖屏影片吗？",
+          "a": "可以，但参考片是横屏，竖屏制作需要重新安排纵深、比例和安全区，而不是直接裁切。共享的画幅版本流程说明了重新构图和各版本的检查方法。"
+        }
+      ]
+    }
   },
   "caption-news": {
-    "en": {"use": "Choose Caption News for an editorial explanation that pairs an identifiable subject with concise large captions and source-backed graphics.", "method": "Use short thought units, selective yellow emphasis and a stable source area. Give each entrance a readable hold and exit on the shared frame timeline; preserve the units and context of charts.", "check": "Verify claims against sources, measure caption reading time and protect faces and actions. Recompose layouts for the delivery aspect ratio."},
-    "zh": {"use": "当编辑型讲解需要把明确主体、简洁大字幕和有来源的图表结合起来时，可以选择字幕新闻。", "method": "按短意群组织文字，选择性使用黄色重点，并保留稳定的来源区域。在统一帧时间轴上安排入场、阅读停留和退场，保留图表单位与上下文。", "check": "依据来源核对主张，测量字幕阅读时间，避免遮挡面孔与动作，并按交付画幅重新构图。"}
+    "en": {
+      "use": "Choose Caption News for an editorial explanation that pairs an identifiable subject with concise large captions and source-backed graphics.",
+      "method": "Use short thought units, selective yellow emphasis and a stable source area. Give each entrance a readable hold and exit on the shared frame timeline; preserve the units and context of charts.",
+      "check": "Verify claims against sources, measure caption reading time and protect faces and actions. Recompose layouts for the delivery aspect ratio.",
+      "best_for": [
+        "Editorial explainers built on a clear subject and sourced claims",
+        "Stories that pair large captions with charts or documents",
+        "Films that need layouts recomposed for different aspect ratios"
+      ],
+      "faq": [
+        {
+          "q": "What does Caption News look like?",
+          "a": "Caption News sets large, heavy, tightly spaced captions in short thought units beside a clear picture of the subject, using near-black ink, warm off-white paper and selective saturated-yellow emphasis. Ruled dark ledgers carry quantitative comparisons and warm paper cards carry documents."
+        },
+        {
+          "q": "How does Caption News keep numbers and charts accurate?",
+          "a": "In Caption News, a numerical hook may roll or reveal into place, but it settles on the exact value and stays visible long enough to understand. Animated chart geometry uses the declared values and scale, keeps units and context, and decorative intermediate states never invent data."
+        },
+        {
+          "q": "What do I need to start a Caption News film?",
+          "a": "A Caption News film needs a subject, evidence for its claims, a chosen primary medium for the picture, and either supplied recordings or a configured voice service. The package provides an empty input contract, caption motion helpers, a renderer and an audio pipeline, and contains no prior story, footage or brand assets."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当编辑型讲解需要把明确主体、简洁大字幕和有来源的图表结合起来时，可以选择字幕新闻。",
+      "method": "按短意群组织文字，选择性使用黄色重点，并保留稳定的来源区域。在统一帧时间轴上安排入场、阅读停留和退场，保留图表单位与上下文。",
+      "check": "依据来源核对主张，测量字幕阅读时间，避免遮挡面孔与动作，并按交付画幅重新构图。",
+      "best_for": [
+        "围绕明确主体和有来源主张的编辑型讲解",
+        "把大字幕与图表或文件结合的故事",
+        "需要按不同画幅重新构图的影片"
+      ],
+      "faq": [
+        {
+          "q": "字幕新闻风格的画面是什么样的？",
+          "a": "字幕新闻把粗重、紧排的大字幕按短意群放在清晰的主体画面旁，以近黑墨色、暖米白纸色和有选择的饱和黄色强调为基调。深色带线账表承载数量比较，暖色纸卡承载文件内容。"
+        },
+        {
+          "q": "字幕新闻怎样保证数字和图表准确？",
+          "a": "数字可以滚动或逐步显现，但最终必须停在准确数值上，并停留到观众看懂为止。动态图表使用声明的数值和刻度，保留单位与上下文；装饰性的中间状态不能凭空制造数据。"
+        },
+        {
+          "q": "开始制作字幕新闻影片需要准备什么？",
+          "a": "需要一个主体、支撑主张的证据、选定的主要画面媒介，以及现成录音或已配置的语音服务。制作包提供空白输入合同、字幕动效工具、渲染器和音频流程，不含以往的故事、素材或品牌资产。"
+        }
+      ]
+    }
   },
   "line-chart-comedy": {
-    "en": {"use": "Choose Animated Line Chart Comedy when a data story benefits from growing lines, expressive endpoint characters and timed editorial events.", "method": "Keep a persistent chart card and a common transform for data, tokens and event anchors. Let motion annotate real observations while preserving units, source versions and interpolation policy.", "check": "Check chart values and scales before comic timing. Read event cards inside the actual camera frame, and distinguish interpolated animation from additional observations."},
-    "zh": {"use": "当数据故事适合通过生长折线、端点角色和定时事件卡片展开时，可以选择动态折线图喜剧。", "method": "保持持续存在的图表卡片，让数据、角色和事件锚点共用坐标变换。用动作注释真实观测，同时保留单位、来源版本与插值规则。", "check": "先核对数值与刻度，再检查喜剧节奏。事件卡片需要在实际镜头范围内完整可读，并区分插值动画与新增观测。"}
+    "en": {
+      "use": "Choose Animated Line Chart Comedy when a data story benefits from growing lines, expressive endpoint characters and timed editorial events.",
+      "method": "Keep a persistent chart card and a common transform for data, tokens and event anchors. Let motion annotate real observations while preserving units, source versions and interpolation policy.",
+      "check": "Check chart values and scales before comic timing. Read event cards inside the actual camera frame, and distinguish interpolated animation from additional observations.",
+      "best_for": [
+        "Data stories told with growing lines and expressive endpoint characters",
+        "Comparisons over time punctuated by timed event cards",
+        "Light comic treatments of real, sourced datasets"
+      ],
+      "faq": [
+        {
+          "q": "What does Animated Line Chart Comedy look like?",
+          "a": "Animated Line Chart Comedy uses one persistent rounded white chart card on a pale grey field, with thin coloured lines, small observation dots and compact character tokens that follow important endpoints. Large outlined headlines, elastic event cards and a few comic starbursts perform the story around the data."
+        },
+        {
+          "q": "Does the animation change the data in Animated Line Chart Comedy?",
+          "a": "No. Animated Line Chart Comedy treats motion between observations as interpolation rather than new data, keeps units, source versions and estimates explicit, and never invents values for a sharper joke. When tokens collide, only the labels move, with leaders back to the true endpoints."
+        },
+        {
+          "q": "What inputs does an Animated Line Chart Comedy film need?",
+          "a": "An Animated Line Chart Comedy film needs a sourced dataset with documented units and interpolation policy, plus narration, chart events, a camera plan and a score. The package supplies a blank chart contract, an executable renderer and review tools, and contains no subject data."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当数据故事适合通过生长折线、端点角色和定时事件卡片展开时，可以选择动态折线图喜剧。",
+      "method": "保持持续存在的图表卡片，让数据、角色和事件锚点共用坐标变换。用动作注释真实观测，同时保留单位、来源版本与插值规则。",
+      "check": "先核对数值与刻度，再检查喜剧节奏。事件卡片需要在实际镜头范围内完整可读，并区分插值动画与新增观测。",
+      "best_for": [
+        "用生长折线和端点角色讲述的数据故事",
+        "穿插定时事件卡片的长期趋势比较",
+        "以轻松喜剧方式呈现有来源的真实数据"
+      ],
+      "faq": [
+        {
+          "q": "动态折线图喜剧的画面是什么样的？",
+          "a": "动态折线图喜剧在浅灰底上放一张始终保留的白色圆角图表卡片，用细彩色折线、小观测点和跟随重要端点的角色小标记来表演。描边大标题、带弹性入场的事件卡片和少量喜剧爆炸星，在数据周围推动故事。"
+        },
+        {
+          "q": "动态折线图喜剧的动画会改变数据吗？",
+          "a": "不会。观测点之间的运动只是插值，不是新数据；单位、来源版本和估计值都要标明，也不能为了笑点编造数值。标记相互碰撞时只移动标签，并用引线连回真实端点。"
+        },
+        {
+          "q": "制作动态折线图喜剧需要哪些输入？",
+          "a": "需要单位和插值规则都有记录、来源清楚的数据集，以及旁白、图表事件、镜头计划和配乐。制作包提供空白图表合同、可执行渲染器和审阅工具，不含任何主题数据。"
+        }
+      ]
+    }
   },
   "lidar-survey": {
     "en": {
       "use": "Choose LiDAR Survey when a spatial explanation needs measured point clouds, classified layers, terrain or an anchored cross-section.",
       "method": "Preserve measured point positions. Move a continuous camera through the cloud, use one front to reveal the corresponding surface, and reserve amber hairlines for sections and readings. The page’s synthetic study illustrates this grammar without representing a real survey.",
-      "check": "Verify source permissions, acquisition dates, units, classification and coordinate systems. Measure on undistorted data, label interpretations and display exaggeration, then inspect the encoded points, labels and motion and listen to the mix."
+      "check": "Verify source permissions, acquisition dates, units, classification and coordinate systems. Measure on undistorted data, label interpretations and display exaggeration, then inspect the encoded points, labels and motion and listen to the mix.",
+      "best_for": [
+        "Films about real places explained through measured point clouds",
+        "Revealing terrain or features beneath vegetation layers",
+        "Explanations anchored to a cross-section and a measured reading"
+      ],
+      "faq": [
+        {
+          "q": "What data does a LiDAR Survey film need?",
+          "a": "LiDAR Survey needs real survey returns for a real place, with source URLs, dataset licences, acquisition dates, units, horizontal and vertical reference systems and provider classifications. The synthetic study on the style page only demonstrates the visual vocabulary and is not evidence for any location."
+        },
+        {
+          "q": "How does the LiDAR Survey style reveal a landscape?",
+          "a": "LiDAR Survey enters the point cloud from overhead to oblique, peels away an identified class or height layer, resolves the derived surface with one world-space front under low raking light, then attaches a fine amber section line with units and method. A continuous eased camera route carries the whole sequence."
+        },
+        {
+          "q": "What does the LiDAR Survey package include?",
+          "a": "LiDAR Survey includes a CSV importer, a point and surface renderer, licensed fonts, an empty film contract and an audio and export pipeline. New films need verified survey data, scenes, narration and soundtrack; the original films' WebGL renderer and measured data come from the external source bundle."
+        }
+      ]
     },
     "zh": {
       "use": "当空间解释需要测绘点云、分类图层、地形或贴合对象的剖面时，可以选择点云测绘。",
       "method": "保留点的实测位置，用连续镜头进入点云，让同一道前缘显现对应地表，并将琥珀色细线留给剖面与读数。本页合成示意用于展示这套语法，不对应真实测绘成果。",
-      "check": "核对来源许可、采集日期、单位、分类和坐标系统。在未经夸张的数据上测量，标明解释性描绘与显示比例变化，再检查编码后的点云、文字和运动，并试听混音。"
+      "check": "核对来源许可、采集日期、单位、分类和坐标系统。在未经夸张的数据上测量，标明解释性描绘与显示比例变化，再检查编码后的点云、文字和运动，并试听混音。",
+      "best_for": [
+        "用实测点云解释真实地点的影片",
+        "揭示植被层下的地形或地物",
+        "以剖面和实测读数为核心的讲解"
+      ],
+      "faq": [
+        {
+          "q": "点云测绘影片需要哪些数据？",
+          "a": "需要真实地点的实测点云，并附来源网址、数据许可、采集日期、单位、水平与垂直参考系统以及数据方提供的分类。风格页上的合成示意只用于展示视觉语法，不能作为任何地点的证据。"
+        },
+        {
+          "q": "点云测绘风格怎样展开一片地形？",
+          "a": "镜头从俯视转为斜视进入点云，剥离某个已识别的分类或高度层，再由同一道世界坐标前缘在低角度侧光下显现推导出的地表，最后贴上带单位和方法说明的琥珀色剖面细线。整段由一条连续、平滑的镜头路线串起。"
+        },
+        {
+          "q": "点云测绘的制作包包含什么？",
+          "a": "包含 CSV 导入工具、点云与地表渲染器、授权字体、空白影片合同以及音频与导出流程。新影片需要核实过的测绘数据、场景、旁白和声音；原片的 WebGL 渲染器和实测数据需要从外部源工程包恢复。"
+        }
+      ]
     }
   },
   "newsreel": {
     "en": {
       "use": "Choose Newsreel for archival stories, historical explainers or playful reports that benefit from printed headlines, period pacing and an energetic announcer.",
       "method": "Use a warm monochrome film gate, paper contact shadows, nine portrait cards in a 5 + 4 arrangement, continuous card-to-picture zooms and page turns around a spine. Keep source dates explicit and synchronize picture, voice, captions and foley.",
-      "check": "Review every encoded frame for continuity and enlarge typography, paper edges and page-turn hinges. Compare matching action phases. Check playback and listening separately; an automated score is not a style verdict."
+      "check": "Review every encoded frame for continuity and enlarge typography, paper edges and page-turn hinges. Compare matching action phases. Check playback and listening separately; an automated score is not a style verdict.",
+      "best_for": [
+        "Archival stories and historical explainers",
+        "Playful reports told in period newsreel form",
+        "Films that montage many photographs, headlines or documents"
+      ],
+      "faq": [
+        {
+          "q": "What does the Newsreel style look like?",
+          "a": "Newsreel places warm monochrome pictures inside a rounded, narrow film gate with a soft vignette and restrained flicker and weave. Printed headlines spin and settle, nine portrait cards are dealt in a 5 + 4 arrangement before the first enlarges into a flipbook, and documents turn around a left spine."
+        },
+        {
+          "q": "What sources and narration does a Newsreel film need?",
+          "a": "A Newsreel film needs relevant images with recorded provenance, explicit dates and a clear distinction between documentary and staged material; historical evidence must never be invented. The narration is newly written, and an energetic period voice may use narrow bandwidth and a short echo as long as clarity comes first."
+        },
+        {
+          "q": "What does the Newsreel package include?",
+          "a": "Newsreel includes pinned rendering tools, licensed fonts, warm print finishing, paper transitions, an empty timeline, audio mixing and delivery checks. Reproducing the original films' exact composition requires the external source bundle; a new subject needs new scenes, sources and sound cues."
+        }
+      ]
     },
     "zh": {
       "use": "当档案故事、历史讲解或轻松报道适合印刷头条、年代节奏与有活力的播音时，可以选择复古新闻片。",
       "method": "使用暖调黑白片门、纸张接触阴影、上五下四的九张竖卡、连续放大衔接和绕书脊翻页。明确资料日期，让画面、旁白、字幕与拟音保持同步。",
-      "check": "逐帧检查编码后画面的连续性，并放大查看字体、纸边和翻页轴线。按相同动作阶段对照，分别记录播放与听音；自动评分不能代替风格判断。"
+      "check": "逐帧检查编码后画面的连续性，并放大查看字体、纸边和翻页轴线。按相同动作阶段对照，分别记录播放与听音；自动评分不能代替风格判断。",
+      "best_for": [
+        "档案故事与历史讲解",
+        "以老式新闻片形式呈现的轻松报道",
+        "需要大量照片、头条或文件蒙太奇的影片"
+      ],
+      "faq": [
+        {
+          "q": "复古新闻片风格的画面是什么样的？",
+          "a": "复古新闻片把暖调黑白画面放进圆角窄片门，配柔和暗角和克制的闪烁与晃动。印刷头条旋转后落定，九张竖卡按上五下四依次发出，第一张再放大成翻页动画，文件则绕左侧书脊翻页。"
+        },
+        {
+          "q": "复古新闻片需要哪些资料和旁白？",
+          "a": "需要来源有记录的相关图片、明确的日期，并区分纪实与摆拍内容，不能编造历史证据。旁白需要重新撰写；有活力的年代感播音可以使用窄频、轻微饱和和短回声，但清晰度优先。"
+        },
+        {
+          "q": "复古新闻片的制作包包含什么？",
+          "a": "包含锁定版本的渲染工具、授权字体、暖调印刷质感、纸张转场、空白时间轴、混音和交付检查。要精确还原原片构图，需要外部源工程包；新主题则需要新的场景、资料和声音提示。"
+        }
+      ]
     }
   },
   "exploded-teardown": {
-    "en": {"use": "Use Exploded Teardown for product explainers, hardware stories and engineering concepts where the relationship between parts is the story. The page includes a satellite and a keyboard film; choose a new object with reliable construction sources.", "method": "Begin with an assembled object in a graphite studio. Separate functional layers with staggered timing, move into material and interface close-ups, then reassemble. Use physical materials, warm key and cool rim lighting, projected leaders, Inter text and small orange indices. Keep narration, captions, camera and mechanical cues on one frame-based timeline.", "check": "Inspect the full camera path for collisions and occlusion, check labels at their actual display size, and decode the final MP4. Record consecutive-frame review coverage and native-resolution spot checks. Review playback and sound separately; ASR agreement and pixel differences cannot certify artistic equivalence."},
-    "zh": {"use": "适用于产品讲解、硬件故事，以及需要通过零件关系解释原理的工程题材。页面收录卫星与键盘两部影片；新的对象应有可靠的结构依据。", "method": "从深色摄影棚中完整的物体开始，依功能层错时展开，进入材质与接口特写，最后重新组装。采用真实材质、暖调主光、冷调轮廓光、投影引线、Inter 文字与橙色序号。旁白、字幕、镜头和机械拟音使用同一条逐帧时间轴。", "check": "检查整条镜头路径是否碰撞或遮挡，以实际展示尺寸检查标注，并解码最终 MP4。记录连续帧检查范围与原尺寸抽查；播放与声音分别检查。ASR 一致或像素差异都不能证明艺术效果完全一致。"}
+    "en": {
+      "use": "Use Exploded Teardown for product explainers, hardware stories and engineering concepts where the relationship between parts is the story. The page includes a satellite and a keyboard film; choose a new object with reliable construction sources.",
+      "method": "Begin with an assembled object in a graphite studio. Separate functional layers with staggered timing, move into material and interface close-ups, then reassemble. Use physical materials, warm key and cool rim lighting, projected leaders, Inter text and small orange indices. Keep narration, captions, camera and mechanical cues on one frame-based timeline.",
+      "check": "Inspect the full camera path for collisions and occlusion, check labels at their actual display size, and decode the final MP4. Record consecutive-frame review coverage and native-resolution spot checks. Review playback and sound separately; ASR agreement and pixel differences cannot certify artistic equivalence.",
+      "best_for": [
+        "Product explainers and hardware stories",
+        "Engineering concepts in which parts and interfaces explain the function",
+        "Objects with reliable construction sources or dimensions"
+      ],
+      "faq": [
+        {
+          "q": "What does an Exploded Teardown film look like?",
+          "a": "Exploded Teardown starts with an assembled object in a graphite studio under warm key and cool rim light, separates its functional layers along an assembly axis with staggered timing, visits material and interface close-ups, then reassembles. Inter headings, JetBrains Mono annotations, small orange indices and thin projected leaders label actual components."
+        },
+        {
+          "q": "What do I need to make an Exploded Teardown film?",
+          "a": "Exploded Teardown needs an object with documented sources and dimensional assumptions, authored geometry from primitives or triangle meshes, narration and a score. Illustrative hardware should be marked as such, and the public sample MP4s are not CAD sources or editable productions."
+        },
+        {
+          "q": "What does the Exploded Teardown kit include?",
+          "a": "Exploded Teardown includes a Three.js PBR assembly renderer with staggered separation and return, an outside camera orbit, projected labels and the shared caption, audio and export pipeline. Both original projects have local source bundles from which 30–34 s clips were rebuilt; their full videos are not yet verified."
+        }
+      ]
+    },
+    "zh": {
+      "use": "适用于产品讲解、硬件故事，以及需要通过零件关系解释原理的工程题材。页面收录卫星与键盘两部影片；新的对象应有可靠的结构依据。",
+      "method": "从深色摄影棚中完整的物体开始，依功能层错时展开，进入材质与接口特写，最后重新组装。采用真实材质、暖调主光、冷调轮廓光、投影引线、Inter 文字与橙色序号。旁白、字幕、镜头和机械拟音使用同一条逐帧时间轴。",
+      "check": "检查整条镜头路径是否碰撞或遮挡，以实际展示尺寸检查标注，并解码最终 MP4。记录连续帧检查范围与原尺寸抽查；播放与声音分别检查。ASR 一致或像素差异都不能证明艺术效果完全一致。",
+      "best_for": [
+        "产品讲解与硬件故事",
+        "靠零件和接口关系解释原理的工程题材",
+        "有可靠结构资料或尺寸依据的对象"
+      ],
+      "faq": [
+        {
+          "q": "爆炸拆解影片是什么样的？",
+          "a": "爆炸拆解从深色摄影棚中完整的物体开始，在暖调主光和冷调轮廓光下，沿装配轴错时分离各功能层，进入材质与接口特写，最后重新组装。Inter 标题、JetBrains Mono 注释、橙色小序号和细投影引线指向真实零件。"
+        },
+        {
+          "q": "制作爆炸拆解影片需要准备什么？",
+          "a": "需要一个有资料来源和尺寸假设记录的对象，用基础几何体或三角网格创作的模型，以及旁白和配乐。示意性零件应明确标注；公开的样片 MP4 不是 CAD 源文件，也不是可编辑工程。"
+        },
+        {
+          "q": "爆炸拆解制作包包含什么？",
+          "a": "包含 Three.js PBR 装配渲染器、错时分离与复位、外部环绕镜头、投影标注，以及共享的字幕、音频和导出流程。两个原始项目都有本地源工程包，并已重建 30–34 秒片段；完整影片尚未验证。"
+        }
+      ]
+    }
   },
   "halftone-dossier": {
     "en": {
       "use": "Use Halftone Dossier for an investigation, a sequence of exhibits or a deadpan everyday story. Warm paper, screened spot inks and case-file devices connect the ideas.",
       "method": "Give each exhibit one action. Use visible halftone dots, offset heavy headlines, thick illustrated contours and a physical stamp. Share one clock between narration, captions, camera and sound.",
-      "check": "Check readable English or CJK lettering, stable dots, full coverage at dot wipes, stamp timing and the actual encoded sound. Automated frame statistics are not proof of exact style equivalence."
+      "check": "Check readable English or CJK lettering, stable dots, full coverage at dot wipes, stamp timing and the actual encoded sound. Automated frame statistics are not proof of exact style equivalence.",
+      "best_for": [
+        "Investigations told as a sequence of exhibits",
+        "Deadpan everyday comedies in a bureaucratic case-file frame",
+        "Complex sequences made easier to follow as numbered evidence"
+      ],
+      "faq": [
+        {
+          "q": "What does Halftone Dossier look like?",
+          "a": "Halftone Dossier is a moving case file on warm cream paper: two or three spot inks per shot from navy, cobalt, hot pink, yellow and stamp red, visible halftone dots instead of luminous gradients, offset heavy-serif headlines, thick illustrated contours and physical rubber stamps."
+        },
+        {
+          "q": "How are motion and sound timed in Halftone Dossier?",
+          "a": "In Halftone Dossier, elements enter with a short overshoot of roughly 0.3–0.45 seconds, a stamp approaches fast, lands, rebounds and settles with its sound and camera response on the same cue, and dot wipes cover the whole frame before the scene changes. A restrained synth groove, plucks, snaps and paper slides leave room for a dry report voice."
+        },
+        {
+          "q": "What does the Halftone Dossier package include?",
+          "a": "Halftone Dossier includes a scene renderer for screened spot-ink polygons and frame-timed stamp impressions, a blank timeline, licensed fonts and an audio mix. Each film authors its own drawings, layers, narration and soundtrack."
+        }
+      ]
     },
     "zh": {
       "use": "适合调查、证物串联与冷面日常喜剧。用暖纸、专色网点和档案装置把线索连接起来。",
       "method": "每件证物安排一个动作，以可见网点、错版大字、粗描边插画和实体印章组织画面。旁白、字幕、镜头与声音共享时间轴。",
-      "check": "检查中英文字体可读性、网点稳定、点阵擦除完整覆盖、印章落点与编码成片声音。自动逐帧统计不能证明风格完全一致。"
+      "check": "检查中英文字体可读性、网点稳定、点阵擦除完整覆盖、印章落点与编码成片声音。自动逐帧统计不能证明风格完全一致。",
+      "best_for": [
+        "以一件件证物推进的调查故事",
+        "套用公文档案框架的冷面日常喜剧",
+        "按编号证物梳理的复杂事件"
+      ],
+      "faq": [
+        {
+          "q": "复古半调案卷的画面是什么样的？",
+          "a": "复古半调案卷像一份会动的档案：暖米色纸上，每个镜头只用两三种专色（藏青、钴蓝、亮粉、黄和印章红），以可见网点代替发光渐变，配合错版粗衬线标题、粗描边插画和实体橡皮印章。"
+        },
+        {
+          "q": "复古半调案卷的动作和声音怎样对时？",
+          "a": "元素入场带约 0.3–0.45 秒的轻微过冲；印章快速落下、回弹、落稳，声音和镜头反应对准同一个提示点；点阵擦除要盖满整个画面后再换场。克制的合成器律动、拨弦、响指和纸张滑动声，为干练的报告式旁白留出空间。"
+        },
+        {
+          "q": "复古半调案卷的制作包包含什么？",
+          "a": "包含绘制网点专色多边形和逐帧定时印章的场景渲染器、空白时间轴、授权字体和混音。每部影片都要自己创作画面、图层、旁白和声音。"
+        }
+      ]
     }
   },
   "luminous-worlds": {
     "en": {
       "use": "Use Luminous Worlds for science stories that need both an inviting environment and a clear explanation of what happens inside. Layered illustrations, expressive subjects and luminous mechanisms connect the world to its hidden processes.",
       "method": "Separate the environment, acting subjects and explanatory light. Give actions anticipation, contact and a readable result. Keep camera, narration, captions, musical sections and sound cues on one timeline. Author new scenes for each new subject.",
-      "check": "Inspect subject contrast, depth order, attached props and complete transitions. Compare reference and new production by visual role. Keep every-frame diagnostics, viewed frames, continuous playback and subjective listening as separate evidence."
+      "check": "Inspect subject contrast, depth order, attached props and complete transitions. Compare reference and new production by visual role. Keep every-frame diagnostics, viewed frames, continuous playback and subjective listening as separate evidence.",
+      "best_for": [
+        "Science stories that pair an inviting world with a hidden process",
+        "Explainers that alternate bright environments and dark explanatory spaces",
+        "Films where expressive subjects act beside luminous mechanisms"
+      ],
+      "faq": [
+        {
+          "q": "What does Luminous Worlds look like?",
+          "a": "Luminous Worlds combines layered illustration plates with crisp procedural geometry, using deep indigo shadows, cyan or teal separation, warm focal shapes and pale highlights. Emission sits at an actual rim or active site, with a narrow crisp highlight and a wider low-opacity halo, and bright inhabited environments alternate with dark explanatory spaces."
+        },
+        {
+          "q": "Is Luminous Worlds an automatic scene generator?",
+          "a": "No. Luminous Worlds is an authoring toolkit: a scene renderer that composites illustration layers with luminous paths, timing, geometry and camera helpers, and an every-frame audit with role comparison. Each production authors its story, plates, performances, score and sound, and environment plates are made without the protagonist, who is animated separately."
+        }
+      ]
     },
     "zh": {
       "use": "适合既需要生动环境、又需要解释内部过程的科学故事。用分层插画、有表情的主体与明亮机制图，把外部世界与隐藏的过程联系起来。",
       "method": "分别组织环境、表演主体与解释性的光。动作要有预备、接触和可读的结果。镜头、旁白、字幕、音乐段落与音效使用同一条时间线，为每个新题材创作新的场景。",
-      "check": "检查主体对比、遮挡关系、道具附着和完整转场。参考片与新片按相同视觉功能比较，分别保留全帧诊断、实际看过的帧、连续播放和主观听音的依据。"
+      "check": "检查主体对比、遮挡关系、道具附着和完整转场。参考片与新片按相同视觉功能比较，分别保留全帧诊断、实际看过的帧、连续播放和主观听音的依据。",
+      "best_for": [
+        "既要生动环境又要讲清内部过程的科学故事",
+        "在明亮场景与深色解释空间之间切换的讲解",
+        "让有表情的主体在发光机制旁表演的影片"
+      ],
+      "faq": [
+        {
+          "q": "明彩世界的画面是什么样的？",
+          "a": "明彩世界把分层插画与清晰的程序几何结合起来，以深靛蓝阴影、青色或蓝绿分隔、温暖的焦点形状和浅色高光为色彩角色。发光只出现在真实的边缘或活跃部位，内层是窄而清晰的高光，外层是更宽的低透明光晕；明亮的生活场景与深色解释空间交替出现。"
+        },
+        {
+          "q": "明彩世界会自动生成场景吗？",
+          "a": "不会。明彩世界是创作工具包：包含合成插画图层与发光路径的场景渲染器、时间、几何与镜头辅助工具，以及按视觉角色比较的全帧审计。每个制作项目都要自己创作故事、背景、表演、配乐和音效；环境背景不画主角，主角单独制作动画。"
+        }
+      ]
     }
   },
   "prismatic-atlas": {
     "en": {
       "use": "Use Prismatic Atlas when a scientific idea becomes clearer by moving between an inhabited place, a mechanism and a detail. Saturated color, shallow isometric forms and recognizable subjects connect these scales.",
       "method": "Build crisp silhouettes from a few shaded facets. Give people and objects purposeful local actions, retain the same subject through camera moves, and introduce labels after the new relationship is visible. Keep voice, score, ambience and action cues on one frame timeline.",
-      "check": "Inspect contact, depth order, silhouette contrast and the middle of every scale transition. Compare equivalent visual roles across reference and new subject. Record all-frame measurements, viewed frames, continuous playback and subjective listening separately."
+      "check": "Inspect contact, depth order, silhouette contrast and the middle of every scale transition. Compare equivalent visual roles across reference and new subject. Record all-frame measurements, viewed frames, continuous playback and subjective listening separately.",
+      "best_for": [
+        "Science ideas that move between a place, a mechanism and a detail",
+        "Explaining location, containment and scale with isometric forms",
+        "Comparisons of objects introduced in a deliberate order"
+      ],
+      "faq": [
+        {
+          "q": "What does Prismatic Atlas look like?",
+          "a": "Prismatic Atlas uses saturated indigo and violet diagram space with cyan, teal, coral, pink and warm yellow subjects, drawn as crisp vector silhouettes with two or three shadow facets and usually no black outline. Isometric tiles and shallow extruded forms explain location, containment and scale, while texture, paper grain and photoreal shading are avoided."
+        },
+        {
+          "q": "How does Prismatic Atlas change scale?",
+          "a": "Prismatic Atlas keeps an identifiable part of the outgoing scene and reveals its surroundings through one camera transform, or draws a visible connection to the enlarged detail. The order is to establish the part, expose the relationship, settle the new scale and then label it."
+        },
+        {
+          "q": "What does the Prismatic Atlas package include?",
+          "a": "Prismatic Atlas includes a scene renderer for depth-ordered isometric tile arrays, animated heights and faceted prisms, generic geometry, motion and attachment helpers, an empty production contract and a full-frame scanning tool. It contains no production narration or subject-specific scene code."
+        }
+      ]
     },
     "zh": {
       "use": "当科学想法需要在生活场景、内部机制与局部细节之间切换才能看清时，可以选择棱彩图谱。用饱和色彩、浅等距体块与可辨认的主体把不同尺度连接起来。",
       "method": "以少量明暗切面构造清晰轮廓，为人物与物件安排有目的的局部动作。镜头移动时保留同一主体，关系看清后再出现标注。旁白、配乐、环境声与动作提示使用同一条逐帧时间轴。",
-      "check": "检查接触、遮挡顺序、主体对比度以及尺度变化的中间过程。参考片与新主题按相同视觉角色对照，分别记录全帧测量、实际看过的帧、连续播放和主观听音。"
+      "check": "检查接触、遮挡顺序、主体对比度以及尺度变化的中间过程。参考片与新主题按相同视觉角色对照，分别记录全帧测量、实际看过的帧、连续播放和主观听音。",
+      "best_for": [
+        "在场景、机制与细节之间切换的科学想法",
+        "用等距体块解释位置、包含关系与尺度",
+        "按讲解顺序依次登场的物体比较"
+      ],
+      "faq": [
+        {
+          "q": "棱彩图谱的画面是什么样的？",
+          "a": "棱彩图谱以饱和的靛蓝和紫色作为图解空间，主体使用青、蓝绿、珊瑚、粉和暖黄，以带两三个阴影切面的清晰矢量剪影绘制，通常不加黑色描边。等距地块和浅挤出体块用来说明位置、包含关系和尺度，避免纹理、纸纹和写实光影。"
+        },
+        {
+          "q": "棱彩图谱怎样切换尺度？",
+          "a": "保留上一场景中可辨认的部分，用同一个镜头变换展开它周围的结构，或画出通向放大细节的可见连接。顺序是：先交代这个部分，再揭示关系，让新尺度稳定下来，最后加标注。"
+        },
+        {
+          "q": "棱彩图谱的制作包包含什么？",
+          "a": "包含绘制有深度排序的等距地块阵列、动态高度和切面棱柱的场景渲染器，通用的几何、运动与附着辅助工具，空白制作合同和全帧扫描工具。其中没有任何制作旁白或特定主题的场景代码。"
+        }
+      ]
     }
   },
   "hologram-hud": {
     "en": {
       "use": "Choose Sci-fi Hologram HUD when a mechanism becomes clearer through scanning, targeted inspection and local exploded views. It suits instruments, vehicles and technical systems with recognizable parts.",
       "method": "Build connected wireframe geometry over a dark projector stage. Separate the distant grid, object and foreground labels. Use one cool hue, a warm accent for settled information, and deliberate camera moves. Align narration, target locks, captions and sound on one timeline.",
-      "check": "Check line separation at delivery size, callout anchors, assembly axes and subtitle clearance. Watch the encoded motion and listen to the complete mix. State frame-comparison coverage and source-replay limits separately from viewer acceptance."
+      "check": "Check line separation at delivery size, callout anchors, assembly axes and subtitle clearance. Watch the encoded motion and listen to the complete mix. State frame-comparison coverage and source-replay limits separately from viewer acceptance.",
+      "best_for": [
+        "Explaining instruments, vehicles or scientific devices one system at a time",
+        "Manufacturing assemblies shown through local exploded views",
+        "Technical walkthroughs paced by target locks and callouts"
+      ],
+      "faq": [
+        {
+          "q": "What does Sci-fi Hologram HUD look like?",
+          "a": "Sci-fi Hologram HUD shows a connected wireframe above a projected circular stage on near-black, in three depths: a quiet dotted background, the object and projector floor, and sharp foreground instruments. Cyan carries geometry and labels, amber marks a settled result, and callouts sit on dark plates with thin borders and corner ticks."
+        },
+        {
+          "q": "How does a Sci-fi Hologram HUD sequence explain a mechanism?",
+          "a": "Sci-fi Hologram HUD reveals the model with a moving scan plane, starts a camera move before a bracket locks onto the next target, opens only the relevant assembly along its physical axis, then resolves a label or value. The object reassembles before any change of scale."
+        },
+        {
+          "q": "What does the Sci-fi Hologram HUD package include?",
+          "a": "Sci-fi Hologram HUD includes a mesh renderer that projects authored edges with depth, orbit and a scan band, a visual guide, blank authoring inputs, licensed fonts and an audio mix. Each film authors its object geometry, explanation, timing and sound, and keeps sourced specifications distinct from fictional demonstrations."
+        }
+      ]
     },
     "zh": {
       "use": "当机制适合通过扫描、目标检查与局部拆解讲清时，可以选择科幻全息 HUD。适用于具有可辨认部件的仪器、车辆与技术系统。",
       "method": "在深色投影台上构建相互连接的线框几何，区分远处点阵、物体与前景标签。以冷色为主，以暖色强调落定信息，让镜头移动有明确目的。旁白、目标锁定、字幕和声音共用时间轴。",
-      "check": "检查交付尺寸下的线条分离度、引线锚点、装配轴与字幕空间。观看编码后的运动并试听完整混音，分别说明逐帧比较覆盖范围、源工程重建限制与用户验收。"
+      "check": "检查交付尺寸下的线条分离度、引线锚点、装配轴与字幕空间。观看编码后的运动并试听完整混音，分别说明逐帧比较覆盖范围、源工程重建限制与用户验收。",
+      "best_for": [
+        "逐个系统讲解仪器、车辆或科学装置",
+        "用局部拆解展示制造装配体",
+        "以目标锁定和标注推进的技术讲解"
+      ],
+      "faq": [
+        {
+          "q": "科幻全息 HUD 的画面是什么样的？",
+          "a": "科幻全息 HUD 在近黑背景上，把相互连接的线框悬在圆形投影台上方，分为三层纵深：安静的点阵背景、物体与投影台、清晰的前景仪表。青色承载几何与标签，琥珀色标记落定的结果，标注放在带细边框和角标的深色底板上。"
+        },
+        {
+          "q": "科幻全息 HUD 怎样一步步讲清一个机制？",
+          "a": "先用移动的扫描面显现模型，在括号锁定下一个目标之前就开始移动镜头，只沿物理轴打开相关的装配部分，再给出标签或数值。改变尺度之前，物体先重新组装。"
+        },
+        {
+          "q": "科幻全息 HUD 的制作包包含什么？",
+          "a": "包含可按深度、环绕和扫描带投射自制模型边线的网格渲染器、视觉指南、空白创作输入、授权字体和混音。每部影片都要自己创作对象几何、讲解、节奏和声音，并把有来源的规格与虚构演示区分开。"
+        }
+      ]
     }
   },
   "vivid-science": {
     "en": {
       "use": "Use Vivid Science to explain hidden processes, living systems and changes of scale through expressive vector characters. It suits science stories with a visible cause, an action and a consequence.",
       "method": "Stage crisp silhouettes in deep indigo and teal worlds, with warm coral focal subjects and broad cream highlights. Let gaze, anticipation, action and response follow the same narration-led timeline. Carry a recognizable object through each change of scale.",
-      "check": "Inspect complete silhouettes, attached parts, moving labels and every transition. Use consecutive-frame diagnostics to locate defects, then review real playback and the sound mix. Keep scientific claims grounded in sources. The toolkit provides generic primitives and empty inputs; every production needs original scenes and audio."
+      "check": "Inspect complete silhouettes, attached parts, moving labels and every transition. Use consecutive-frame diagnostics to locate defects, then review real playback and the sound mix. Keep scientific claims grounded in sources. The toolkit provides generic primitives and empty inputs; every production needs original scenes and audio.",
+      "best_for": [
+        "Explaining hidden processes and living systems",
+        "Science stories with a visible cause, action and consequence",
+        "Journeys across scales that follow one recognizable object"
+      ],
+      "faq": [
+        {
+          "q": "What does Vivid Science look like?",
+          "a": "Vivid Science uses saturated vector worlds of deep indigo or plum, cool cyan or teal fields, one warm coral or orange focal subject and pale cream highlights. Smooth Bézier silhouettes carry a base fill, a darker rim or shadow plane and a lighter facet, and dark lines are reserved mainly for faces and internal structure."
+        },
+        {
+          "q": "What does the Vivid Science starter include?",
+          "a": "The Vivid Science starter includes an executable renderer for shaded vector bodies and tapered, deforming ribbons with interpolated poses, an abstract material probe, empty input contracts and frame-analysis tools. It does not render a complete story automatically and contains no example-production assets."
+        }
+      ]
     },
     "zh": {
       "use": "鲜彩科学动画适合解释隐藏的过程、生命系统和尺度变化。用有表情的矢量角色，把原因、动作与结果连接成一个可以看懂的科学故事。",
       "method": "在深靛蓝与青绿的世界里建立清晰轮廓，以温暖的珊瑚色突出主体，用大块浅色高光交代形体。让眼神、准备、动作与反应跟随旁白的时间线；每次尺度变化，都保留可辨认的对象作为线索。",
-      "check": "检查完整轮廓、连接部位、移动标签与每个转场。用连续帧诊断定位问题，再通过实际播放和听审判断运动与混音。科学内容需要资料依据；工具包提供通用原语和空白输入，每部影片仍需独立创作场景与声音。"
+      "check": "检查完整轮廓、连接部位、移动标签与每个转场。用连续帧诊断定位问题，再通过实际播放和听审判断运动与混音。科学内容需要资料依据；工具包提供通用原语和空白输入，每部影片仍需独立创作场景与声音。",
+      "best_for": [
+        "解释隐藏过程与生命系统",
+        "有可见原因、动作与结果的科学故事",
+        "跟随一个可辨认对象穿越不同尺度"
+      ],
+      "faq": [
+        {
+          "q": "鲜彩科学动画的画面是什么样的？",
+          "a": "鲜彩科学动画使用饱和的矢量世界：深靛蓝或梅紫、冷调青色或蓝绿底色，一个温暖的珊瑚或橙色焦点主体，以及浅奶油色高光。光滑的贝塞尔剪影由底色、较深的边缘或阴影面和较亮的切面组成，深色线条主要留给面部和内部结构。"
+        },
+        {
+          "q": "鲜彩科学动画的起步包包含什么？",
+          "a": "包含可渲染带明暗的矢量形体和可变形渐细飘带（支持姿态插值）的渲染器、抽象材质样本、空白输入合同和帧分析工具。它不会自动渲染完整故事，也不含任何示例制作素材。"
+        }
+      ]
+    }
+  },
+  "ukiyoe": {
+    "en": {
+      "use": "Choose Ukiyo-e Woodblock for a story told through a working hand, a change in the weather or an object travelling through a landscape.",
+      "method": "Draw the sumi contours and pigment fields in code, lay the sheets on a moving scroll, and keep the face rigid while the joints articulate.",
+      "check": "Compare face crops through the complete gesture, check each planted sandal, and align voice, music and recorded contact sounds to the scene.",
+      "best_for": [
+        "Stories told through a working hand or a change in the weather",
+        "Following one object from a landscape into someone's hands and back",
+        "Journeys that end by revealing every sheet on a mounted scroll"
+      ],
+      "faq": [
+        {
+          "q": "What does Ukiyo-e Woodblock look like?",
+          "a": "Ukiyo-e Woodblock frames each 1920 × 1080 sheet with a narrow double sumi border and organizes it with overlapping planes, oblique parallels, cropped foreground forms and a pale horizon. Indigo, muted blue, earth and green dominate, a little vermilion tracks a key object, and a hand-wiped bokashi band shades the sky."
+        },
+        {
+          "q": "How is a Ukiyo-e Woodblock film drawn and animated?",
+          "a": "Every Ukiyo-e Woodblock illustration is drawn in code, including the cast, props, locations and textile motifs, using engine tools for washi, rubbed pigment, baren masks, bokashi and tapered key lines. Character action plays at eight drawings a second and weather at twelve, while the reading camera runs at 24 fps and slides through exposed mounting paper to the next sheet."
+        },
+        {
+          "q": "What sound suits a Ukiyo-e Woodblock film?",
+          "a": "Ukiyo-e Woodblock pairs short, concrete narration with sparse buzzing plucks, breathing flute, wooden clacks and skin drums timed to each physical event. Music stays well under the words, and the still point is left truly quiet."
+        }
+      ]
+    },
+    "zh": {
+      "use": "适合用双手做事、天气变化或物件穿过风景来讲述的故事。",
+      "method": "用代码画出墨线和色版，把画面装成手卷；五官采用同一套轮廓，肢体绕关节运动。",
+      "check": "检查一整个动作中脸型是否稳定、脚掌是否踩实，再把旁白、音乐和接触音效对到镜头。",
+      "best_for": [
+        "用双手劳作或天气变化讲述的故事",
+        "跟随一件物品从风景到人手再回到世界",
+        "最后展开装裱手卷、回看全部画页的旅程"
+      ],
+      "faq": [
+        {
+          "q": "浮世绘木版画风格的画面是什么样的？",
+          "a": "浮世绘木版画让每张 1920 × 1080 的画页带一圈细窄的双重墨框，用重叠的层次、斜向平行线、被裁切的前景和淡色地平线组织构图。以靛蓝、灰蓝、土色和绿色为主，少量朱红标记关键物件，天空用一道手工擦拭的晕染（bokashi）过渡。"
+        },
+        {
+          "q": "浮世绘木版画影片怎样绘制和动起来？",
+          "a": "所有插画都用代码绘制，包括人物、道具、场景和织物纹样，引擎提供和纸、擦拭颜料、马连压印、晕染和渐细墨线等工具。人物动作每秒八张、天气每秒十二张，阅读镜头以 24 fps 运行，并穿过裸露的裱纸滑向下一张画页。"
+        },
+        {
+          "q": "浮世绘木版画适合什么样的声音？",
+          "a": "旁白用简短具体的分句，配以疏落的嗡鸣拨弦、带气息的笛声、木梆和皮鼓，并对准画面中的物理事件。音乐始终压在人声之下，静止的一刻保持真正的安静。"
+        }
+      ]
+    }
+  },
+  "impasto": {
+    "en": {
+      "use": "Use Impasto Oil Painting for a story told through a touch, a footprint or a patch of colour. Watch two complete English-language harbour films.",
+      "method": "Give palette-knife marks a direction and thickness, light their ridges from the side and keep the paint attached to its moving surface. Cut from the contact to its consequence.",
+      "check": "In the final encode, watch the planted foot, the grip and the object after release. Compare the painted relief in close-ups and wide shots. Listen to the generated cue, edited score and foley separately.",
+      "best_for": [
+        "Stories driven by a touch, a footprint or a patch of colour",
+        "Physical actions that leave visible pigment behind",
+        "Films in which one accent colour marks a change the audience can point to"
+      ],
+      "faq": [
+        {
+          "q": "What does Impasto Oil Painting look like?",
+          "a": "Impasto Oil Painting lays every surface, including the set, actors, lettering and shadows, with palette-knife marks whose direction and thickness follow the form. The ridges are lit from high at camera left, and a cool near-monochrome world can carry one pure pigment that individual objects take on at contact."
+        },
+        {
+          "q": "What does the Impasto Oil Painting kit include?",
+          "a": "The Impasto Oil Painting kit is a WebGL2 knife-plate and material builder with a blank authored timeline, procedural stroke tools, a material proof, still and picture rendering and a serialized FFmpeg mux. Each production supplies its own drawings and a PCM stereo mix."
+        },
+        {
+          "q": "How should an Impasto Oil Painting film be reviewed?",
+          "a": "For Impasto Oil Painting, inspect close crops for blade ridges, tiny holes, displaced heads and clipped silhouettes, test the colour payoff at thumbnail and full size, and watch transitions into and out of moving action at native speed. Listen to any generated music, the edited score and the foley separately."
+        }
+      ]
+    },
+    "zh": {
+      "use": "适合用触碰、脚印或一小块颜色推进的故事。独立页面可观看两部完整英语港湾短片。",
+      "method": "为刀痕指定方向和厚度，用侧光勾出凸起，让笔触随着物体运动。先交代接触，再让观众看到动作带来的变化。",
+      "check": "在成片里复看脚掌、握点和松手后的道具。近景和远景都要看清颜料起伏，生成原曲、成片配乐与拟音分别试听。",
+      "best_for": [
+        "靠一次触碰、一个脚印或一小块颜色推进的故事",
+        "会留下可见颜料痕迹的身体动作",
+        "用一种强调色标出观众看得见的变化"
+      ],
+      "faq": [
+        {
+          "q": "厚涂油画风格的画面是什么样的？",
+          "a": "厚涂油画的每个表面——布景、人物、文字和阴影——都用调色刀笔触铺成，笔触方向和厚度顺着形体走。凸起的颜料由镜头左上方的光照亮；冷调近单色的世界里可以只出现一种纯色，物体被触碰后才染上颜色。"
+        },
+        {
+          "q": "厚涂油画制作包包含什么？",
+          "a": "这是一个 WebGL2 刀痕画层与材质构建工具，附空白时间线、程序化笔触工具、材质样本、静帧与整片渲染，以及串行执行的 FFmpeg 封装。每个制作项目需要自己提供画面和 PCM 立体声混音。"
+        },
+        {
+          "q": "厚涂油画影片要怎样检查？",
+          "a": "放大检查刀痕凸起、细小空洞、错位的头部和被裁掉的剪影；在缩略图和原尺寸下分别检查颜色变化是否成立，并以原速观看进入和离开运动的转场。生成的原曲、成片配乐和拟音要分别试听。"
+        }
+      ]
+    }
+  },
+  "colored-pencil": {
+    "en": {
+      "use": "Watch two short English natural history films in colored pencil. This style suits hidden mechanisms that can be drawn in cross-section.",
+      "method": "Build the landscape and cut face together. Anchor four layers of hatching to each surface and use a graphite magnifier to guide a change of scale.",
+      "check": "Inspect the shared turf and soil edge as the camera moves. Check that the seed releases from its cone and lands under gravity. Listen to each score and its location recordings.",
+      "best_for": [
+        "Natural history questions answered by a visible physical change",
+        "Hidden processes shown in perspective cutaway or cross-section",
+        "Stories that move from a landscape into a detail through a magnifier"
+      ],
+      "faq": [
+        {
+          "q": "What does Colored-Pencil Science Illustration look like?",
+          "a": "Colored-Pencil Science Illustration draws a perspective world on textured paper in four pencil layers: a broad side-of-lead field, short directional hatching, a cool crosshatch in shade and sepia accents in deep shade. Paper highlights and grain stay visible, and an expanding or closing graphite magnifier circle changes the scale."
+        },
+        {
+          "q": "How does the Colored-Pencil Science Illustration renderer work?",
+          "a": "The Colored-Pencil Science Illustration starter is a WebGL pencil compiler that runs offline in an isolated Chromium process. Authors build meshes with material IDs and kinds such as soil, bark, leaves, turf and mottled stone, choose a hatching direction, and use a lens function to place the same landmark under both scales."
+        },
+        {
+          "q": "What sound suits a Colored-Pencil Science Illustration film?",
+          "a": "Colored-Pencil Science Illustration pairs an intimate plucked score with quiet foley for drawing, the lens, the environment and decisive physical actions, plus field recordings suited to the location. English narration appears on a cream slip at lower left, with space left for speech."
+        }
+      ]
+    },
+    "zh": {
+      "use": "观看两部英语彩铅自然短片。适合用剖面说明肉眼看不到的过程。",
+      "method": "将地表与剖面一起绘制，让四层排线固定在物体表面，用石墨放大镜引导镜头进入细节。",
+      "check": "推镜时复查草皮和土层共用的边缘，观察种翼离枝与落地，再分别试听音乐和现场录音。",
+      "best_for": [
+        "通过可见物理变化回答的自然科学问题",
+        "用透视剖面展示肉眼看不到的过程",
+        "借放大镜从风景推进到细节的故事"
+      ],
+      "faq": [
+        {
+          "q": "彩铅科普插画的画面是什么样的？",
+          "a": "彩铅科普插画在有纹理的纸上画出透视世界，分四层用笔：铅芯侧锋铺底、短促的方向排线、阴影处的冷色交叉线和深暗处的棕褐色点缀。纸面高光和颗粒始终保留，尺度变化通过一个放大或收拢的石墨放大镜圆圈完成。"
+        },
+        {
+          "q": "彩铅科普插画的渲染器怎样工作？",
+          "a": "起步包是在独立 Chromium 进程中离线运行的 WebGL 彩铅绘制器。创作者为网格指定材质编号和类型（如土壤、树皮、树叶、草皮和斑驳岩石），选择排线方向，再用放大镜函数让同一个地标同时出现在两种尺度下。"
+        },
+        {
+          "q": "彩铅科普插画适合什么样的声音？",
+          "a": "配一段亲密的拨弦配乐，为绘制、放大镜、环境和关键动作加入轻柔拟音，再搭配与地点相符的现场录音。英文旁白写在左下角的米色纸条上，并为人声留出空间。"
+        }
+      ]
+    }
+  },
+  "workbench-clay": {
+    "en": {
+      "use": "Visit the night desk in Ring Quietly. Tabletop clay suits small comedies in which a familiar object gets in the way.",
+      "method": "Stage original articulated puppets at eye level on a wooden miniature. Hold quiet poses on twos and expose the fingertip and plunger on ones at contact.",
+      "check": "Follow the contact, shadow and settling pose. Listen for the change in decay when felt covers brass.",
+      "best_for": [
+        "Small tabletop comedies about an everyday object",
+        "Character pieces whose predicament reads with the sound off",
+        "Scenes built from an attempt, a consequence, a reaction and a new plan"
+      ],
+      "faq": [
+        {
+          "q": "What does Workbench Clay look like?",
+          "a": "Workbench Clay puts the lens at the height of small clay performers with slightly asymmetric pear-shaped bodies, broad planted feet, separate noses and carved mouths, on a real-looking wood surface under one large raking lamp. Longer lenses frame faces, unimportant scenery falls out of focus, and all action and shadows stay in the 3D scene."
+        },
+        {
+          "q": "What do I need to run the Workbench Clay renderer?",
+          "a": "The Workbench Clay starter requires macOS with Metal, Swift command-line tools, Python 3.11 or later, NumPy and FFmpeg. It provides an editable Metal miniature stage, articulated clay puppets and geometric props; each film supplies an original cast, props, action, spoken English and a timed sound mix."
+        },
+        {
+          "q": "How is performance timed in Workbench Clay?",
+          "a": "Workbench Clay animates quiet acting on twos on a 25 fps timeline, with an eye dart before a head turn, anticipation, overshoot and a readable settle, and different timing for each performer. Planted feet keep their world position, hands track held objects, and dialogue mouths follow the phoneme boundaries of the actual take."
+        }
+      ]
+    },
+    "zh": {
+      "use": "走进《请轻轻按铃》的夜班柜台。这个风格适合围绕一件日常小物拍一出喜剧。",
+      "method": "将镜头降到原创黏土偶的视线高度。静态动作一拍二，手指压住道具时改为一拍一。",
+      "check": "看清接触、阴影和最后落稳的姿势。对比铜铃盖上毛毡前后的余音。",
+      "best_for": [
+        "围绕一件日常小物的桌面小喜剧",
+        "关掉声音也能看懂困境的角色短片",
+        "由尝试、后果、反应和新计划组成的场景"
+      ],
+      "faq": [
+        {
+          "q": "工作台黏土定格的画面是什么样的？",
+          "a": "镜头放在小黏土偶的视线高度：略带不对称的梨形身体、稳稳踩地的宽脚、单独凸出的鼻子和刻出的嘴，站在质感逼真的木桌上，由一盏大侧光灯照亮。面部用较长焦距拍摄，无关布景虚化，所有动作和阴影都在 3D 场景内完成。"
+        },
+        {
+          "q": "运行工作台黏土定格渲染器需要什么？",
+          "a": "起步包需要带 Metal 的 macOS、Swift 命令行工具、Python 3.11 或更高版本、NumPy 和 FFmpeg。它提供可编辑的 Metal 微缩舞台、可活动的黏土偶和几何道具；每部影片都要自备原创角色、道具、动作、英文台词和定时混音。"
+        },
+        {
+          "q": "工作台黏土定格的表演节奏怎么安排？",
+          "a": "在 25 fps 时间轴上，安静的表演用一拍二；转头前先动眼神，再接预备、过冲和清楚的落定，每个角色的节奏各不相同。落地的脚保持世界坐标不动，手跟随所握物体，口型按实际录音的音素边界变化。"
+        }
+      ]
+    }
+  },
+  "ipad-sketch": {
+    "en": {
+      "use": "Watch a popcorn kernel jump and a maple seed spin. Tablet sketch suits a small question that opens into a whole illustrated page.",
+      "method": "Track the stylus over graphite outlines, let the flat pigment cross the line, then pull the camera back to show how the drawings fit together.",
+      "check": "Scrub the corn ear or maple twig and watch where the pen and colour meet. Listen to each Gemini score and the isolated pencil and foley.",
+      "best_for": [
+        "Small questions that open into a whole illustrated page",
+        "Explainers whose drawings stay in place and connect at the end",
+        "Match cuts between a small drawing and its magnified cutaway"
+      ],
+      "faq": [
+        {
+          "q": "What does Tablet Sketch Explainer look like?",
+          "a": "Tablet Sketch Explainer draws on one cream 1920 × 1080 sheet: a white stylus traces grainy, tapered graphite outlines, then flat colour arrives slightly off-register with an open paper highlight. Coral marks explanation, mustard marks an important title word, and the film ends on the whole page with a handwritten title."
+        },
+        {
+          "q": "What does the Tablet Sketch Explainer kit include?",
+          "a": "Tablet Sketch Explainer includes an offline pencil and flat-colour renderer, a gesture camera, English handwriting, a stylus that follows the marks, English voice timing and mark-driven sound. Narration can be recorded with a local Kokoro model or imported, and each film authors its own drawings and score."
+        },
+        {
+          "q": "How is music handled in a Tablet Sketch Explainer film?",
+          "a": "Tablet Sketch Explainer gives each film a separately performed instrumental shaped to its narrative and main gesture. When the score is made with Google Gemini, keep the downloaded performance, prompt and generation credit, edit it to the recorded narration and keep a clean music-only master."
+        }
+      ]
+    },
+    "zh": {
+      "use": "看一粒玉米弹起、一枚枫籽旋落。平板速写适合把一个小问题慢慢画成一整页。",
+      "method": "让笔尖沿着石墨轮廓移动，色块略微越过线条。最后拉远镜头，看几处速写怎样连成整张图。",
+      "check": "拖动玉米穗或枫枝的真实画格，观察落笔和铺色的先后，再单独听两首 Gemini 配乐及笔触拟音。",
+      "best_for": [
+        "从一个小问题慢慢画成一整页的讲解",
+        "画好的图留在原位、最后连成全页的讲解片",
+        "小图与放大剖面之间的匹配剪辑"
+      ],
+      "faq": [
+        {
+          "q": "平板速写讲解的画面是什么样的？",
+          "a": "平板速写讲解在一张 1920 × 1080 的米色画纸上作画：白色触控笔先描出带颗粒感、两端渐细的铅笔轮廓，再铺上略微错位、留出纸面高光的平涂色块。珊瑚色用于解释，芥末黄用于标题重点词，影片最后停在带手写标题的整页画面上。"
+        },
+        {
+          "q": "平板速写讲解的制作包包含什么？",
+          "a": "包含离线铅笔与平涂渲染器、手势镜头、英文手写字体、跟随笔画移动的触控笔、英文配音时间轴和逐笔拟音。旁白可以用本地 Kokoro 模型录制，也可以导入现成录音；每部影片都要自己创作画面和配乐。"
+        },
+        {
+          "q": "平板速写讲解的配乐怎么处理？",
+          "a": "每部影片配一段单独演奏、贴合叙事和主要手势的器乐。若用 Google Gemini 生成配乐，要保留下载的原始演奏、提示词和生成署名，按录好的旁白剪辑，并保留一份纯音乐母带。"
+        }
+      ]
+    }
+  },
+  "marker-paper": {
+    "en": {
+      "use": "Watch two English shorts about sharing pizza and unwinding tape. Try the roll on the screening page.",
+      "method": "Draw familiar objects on numbered sheets. Blue measures the radius. Red follows the unknown through the equation and back into the drawing.",
+      "check": "Turn the sheet at the change of question. Hear the original Gemini music, the edited score and the felt tip against the paper.",
+      "best_for": [
+        "Maths questions built from everyday objects",
+        "Measurement and comparison problems worked out on paper",
+        "Explanations in which colour tracks what is given and what is sought"
+      ],
+      "faq": [
+        {
+          "q": "What does Marker on Paper look like?",
+          "a": "Marker on Paper looks straight down at warm uncoated white paper drawn with a rounded felt tip whose ink pools at the start of a stroke and at sharp turns. Black draws contours, algebra and words, blue gives the measurements, and red follows the unknown through the calculation to the circled answer."
+        },
+        {
+          "q": "How does Marker on Paper move between ideas?",
+          "a": "Marker on Paper charges into one small detail of a drawing and begins the next sheet with the same mark at the same apparent size, then pulls out to reveal its new context. To change the question it turns the paper from the bottom-right corner in about 0.8 seconds, with a brief silence."
+        },
+        {
+          "q": "What does the Marker on Paper kit include?",
+          "a": "Marker on Paper includes an offline marker renderer, Kalam English lettering in two weights, speech timing from a local Kokoro model or imported recordings, paper effects, acoustic instrument samples and music editing. One timeline drives the drawing, English captions and sound."
+        }
+      ]
+    },
+    "zh": {
+      "use": "看两支关于披萨和胶带的英文短片，亲手把屏幕上的胶带从满卷拉到纸芯。",
+      "method": "在带页码的白纸上画日常小物。蓝笔量半径，红笔从待求量跟到公式，再回到图上的答案。",
+      "check": "看镜头如何钻入一笔，再从纸角翻页。可以单听 Gemini 原曲、片中配乐和笔尖擦过纸张的声音。",
+      "best_for": [
+        "从日常物品出发的数学问题",
+        "在纸上推演的测量与比较题",
+        "用颜色区分已知量与待求量的讲解"
+      ],
+      "faq": [
+        {
+          "q": "马克笔白纸速写的画面是什么样的？",
+          "a": "镜头垂直俯视温暖的无涂层白纸，圆头马克笔在起笔和急转处会积墨。黑笔画轮廓、算式和文字，蓝笔标出尺寸，红笔从待求量一路跟到算式，最后圈出答案。"
+        },
+        {
+          "q": "马克笔白纸速写怎样从一个想法过渡到下一个？",
+          "a": "镜头冲进画中的一个小细节，下一张纸以同样大小的同一笔开场，再拉远露出新的语境。换题时，纸张从右下角翻起，用时约 0.8 秒，并留一小段安静。"
+        },
+        {
+          "q": "马克笔白纸速写的制作包包含什么？",
+          "a": "包含离线马克笔渲染器、两种字重的 Kalam 英文手写字体、基于本地 Kokoro 模型或导入录音的配音对时、纸张效果、原声乐器采样和配乐剪辑工具。同一条时间轴驱动绘画、英文字幕和声音。"
+        }
+      ]
+    }
+  },
+  "city-symphony": {
+    "en": {
+      "use": "Three photographic portraits of Chongqing, San Francisco and New York Harbor.",
+      "method": "Cut trains, cable cars and ferries to an original score. Build two, four, nine and sixteen windows, then bring an archive into the present.",
+      "check": "Scroll real frames from any of the three films, open the full film at that frame, and listen across the final cut to the spoken line.",
+      "best_for": [
+        "Photographic portraits of a city or place",
+        "Montages of real footage cut to an original score",
+        "Films that set archival footage beside the present-day view"
+      ],
+      "faq": [
+        {
+          "q": "What footage does a City Symphony film need?",
+          "a": "City Symphony needs photographed or licensed real location footage: tripod time-lapse, on-board camera motion, street-height observation, close detail, an overhead and an archival counterpart, plus one fixed camera position to return to as the light changes. A new place needs a new selection, a new score and a new edit."
+        },
+        {
+          "q": "How is a City Symphony film edited?",
+          "a": "City Symphony cuts on the score's clock, moving from bars to beats to finer subdivisions, and splits the screen from two plates to four, nine and sixteen with thin black gutters. Archive and present face each other across a growing central seam, and the picture cuts to black on a musical accent."
+        },
+        {
+          "q": "What does the City Symphony kit include?",
+          "a": "City Symphony supplies a Python print look with a 1.85:1 matte, print grade, split and grid composition and a day ring, display fonts with their licences, serialized FFmpeg encoding and a role-based frame comparison script. Each production supplies its own footage, archive, score, numbers and closing line."
+        }
+      ]
+    },
+    "zh": {
+      "use": "重庆、旧金山和纽约港的三部实拍城市肖像。",
+      "method": "跟着音乐剪列车、缆车和渡轮；把画面展开为两格、四格、九格、十六格，再让档案与今天的街景并置。",
+      "check": "滚动实拍画格，看分屏、档案与书页，停在任意画格接着播放原片，再听音乐怎样延续到片尾朗读。",
+      "best_for": [
+        "城市或地方的实拍肖像",
+        "以原创配乐剪辑真实素材的蒙太奇",
+        "让档案画面与今日街景并置的影片"
+      ],
+      "faq": [
+        {
+          "q": "城市交响曲需要哪些素材？",
+          "a": "需要自己拍摄或获得授权的真实地点素材：三脚架延时、车载移动镜头、街道高度的观察、近景细节、俯拍和对应的档案影像，再加一个随光线变化反复回到的固定机位。换一个地方，就要重新选素材、重新作曲、重新剪辑。"
+        },
+        {
+          "q": "城市交响曲怎样剪辑？",
+          "a": "剪辑跟着配乐的时钟走，从小节到拍，再到更细的分拍；画面从两格分屏展开为四格、九格和十六格，中间用细黑缝隔开。档案与当下隔着一道逐渐展开的中缝对望，最后在音乐重音上切黑。"
+        },
+        {
+          "q": "城市交响曲的制作包包含什么？",
+          "a": "提供用 Python 实现的胶片印片质感：1.85:1 遮幅、印片调色、分屏与宫格合成和日晷环，附带许可证的展示字体、串行执行的 FFmpeg 编码，以及按镜头角色进行逐帧比较的脚本。每个制作项目自备素材、档案、配乐、数据和片尾句。"
+        }
+      ]
+    }
+  },
+  "ink-wash": {
+    "en": {
+      "use": "Unroll two ink fables about a heron and a fox. Scroll through the actual brushwork and screen both complete English films.",
+      "method": "Build an articulated creature from pressure strokes on fibrous xuan paper. Leave a pause before contact and let the ink run out after it.",
+      "check": "Reverse the wheel at impact to follow the beak and paw. Compare the Gemini original, the film score and isolated Foley.",
+      "best_for": [
+        "Stories carried by one decisive gesture that reads in silhouette",
+        "Landscape journeys that can close on a mounted handscroll",
+        "Unhurried narration paired with sparse plucked strings"
+      ],
+      "faq": [
+        {
+          "q": "What does Xuan Ink Wash look like?",
+          "a": "Xuan Ink Wash paints with wet and dry brush on fibrous xuan paper, letting bare paper carry sky, water or distance while the farthest ridge fades into dry paper. Heavy pigment is reserved for the moment that changes the story, with a small cinnabar seal and narrow italic English inscriptions placed in open paper."
+        },
+        {
+          "q": "What does the Xuan Ink Wash kit include?",
+          "a": "The Xuan Ink Wash starter ships a pressure brush with seeded wet and split strokes, a WebGL2 xuan-paper compositor, a landscape toolkit, captions, seal and handscroll mount, sound and mix scripts and an offscreen film compiler. Its content files are blank; the two published films on the style page are separate from this reusable kit."
+        },
+        {
+          "q": "How are narration and music made for Xuan Ink Wash?",
+          "a": "Xuan Ink Wash records an unhurried voice before the pictures, either generated with a local Kokoro model or supplied. The score is written as plucked-string, harmonic or flute notes with foley such as drops, brush and splash, composed around each on-screen gesture and mixed to stereo stems."
+        }
+      ]
+    },
+    "zh": {
+      "use": "展开苍鹭和狐狸的水墨寓言。滚轮可以倒看真实画格，两部短片均可完整放映。",
+      "method": "用有轻重的笔触在宣纸上画出生灵。落笔前蓄势，接触之后让墨迹收住。",
+      "check": "在喙尖破水、后爪蹬雪处来回滚动，单独试听原曲、片中配乐与拟音。",
+      "best_for": [
+        "由一个关键动作推动、以剪影读懂的故事",
+        "可以用装裱手卷收尾的山水行旅",
+        "节奏舒缓、配以疏朗拨弦的旁白片"
+      ],
+      "faq": [
+        {
+          "q": "宣纸写意水墨的画面是什么样的？",
+          "a": "宣纸写意水墨在纤维宣纸上以干湿笔作画，用留白表现天空、水面或远方，最远的山脊渐渐隐入干纸。浓墨只留给改变故事的那一刻，并配一方小小的朱砂印和放在留白处的窄体英文斜体题字。"
+        },
+        {
+          "q": "宣纸写意水墨的制作包包含什么？",
+          "a": "起步包提供可设定随机种子、支持湿笔与开叉笔的压感毛笔，WebGL2 宣纸合成器，山水工具，字幕、印章与手卷装裱，配音配乐与混音脚本，以及离线影片渲染器。内容文件均为空白；风格页上的两部已发布影片与这套可复用制作包相互独立。"
+        },
+        {
+          "q": "宣纸写意水墨的旁白和配乐怎么做？",
+          "a": "先录制节奏舒缓的旁白再画画面，可以用本地 Kokoro 模型生成，也可以提供现成录音。配乐以拨弦、泛音或笛声音符写成，配合滴墨、运笔、溅墨等拟音，围绕画面中的每个动作编排，最后混成立体声分轨。"
+        }
+      ]
+    }
+  },
+  "countdown": {
+    "en": {
+      "use": "Choose Live Countdown Split-screen for a documentary short about one measured live event, when several genuine views can share a clock and meet at the moment of change.",
+      "method": "Measure the event on licensed footage and record each source clock and event frame. Open evidence panels into a three-by-three rack at real speed, then close the gutters into one picture at zero. Label shots without exact sync as SAME WINDOW, ARCHIVE or FILE PHOTO.",
+      "check": "Inspect the source aperture at every broadcast switch and the middle of each wipe. Give each spoken phrase reading time, and measure the sound around zero as well as whole-film loudness.",
+      "best_for": [
+        "Documentary shorts built around one measured live event",
+        "Events covered by genuine footage from several cameras or sources",
+        "Recorded live calls explained with plain-language captions"
+      ],
+      "faq": [
+        {
+          "q": "What does a Live Countdown Split-screen film look like?",
+          "a": "Live Countdown Split-screen shows one event from several genuine views on a near-black blue-charcoal screen with hard square gutters, a condensed clock and a transcript on a lower rail. Near minus ten the views fill a three-by-three rack; at zero the gutters close into one edge-to-edge picture, a warm white flash fires and the clock inverts to orange."
+        },
+        {
+          "q": "What inputs does a Live Countdown Split-screen film need?",
+          "a": "Live Countdown Split-screen needs genuine, licensed motion footage with enough uninterrupted source on both sides of the event, each view's source clock and sync label, recorded or authorised speech with word timings, and a stereo 48 kHz programme mix. Reconstructions and diagrams must be identified, and crew calls are never impersonated."
+        },
+        {
+          "q": "What does the Live Countdown Split-screen kit include?",
+          "a": "The Live Countdown Split-screen kit is a Python compositor that renders real camera sources, document panels, a timed clock and a transcript from one edit, by default at 1920×1080 and 30 fps, with OFL fonts. No published film is registered for this style; each production supplies its own event, footage, speech and soundtrack."
+        }
+      ]
+    },
+    "zh": {
+      "use": "当纪录短片围绕一次可测量的现场事件，需要让多个真实视角共用时钟、在变化发生的一刻汇合时，可以选择实时倒计时分屏。",
+      "method": "在获得授权的实拍素材上测量事件，记录每段素材的时钟和事件帧。以真实速度把证据面板展开成三乘三阵列，在零点收拢分隔缝、合成一个画面；没有精确同步依据的镜头标注为 SAME WINDOW、ARCHIVE 或 FILE PHOTO。",
+      "check": "在每次转播切换处检查素材的实际画幅，并查看每次划像的中间帧。给每句话足够的阅读时间，除整片响度外，还要测量零点前后的声音。",
+      "best_for": [
+        "围绕一次可测量现场事件的纪录短片",
+        "有多机位或多来源真实素材的事件",
+        "用通俗字幕解释现场通话录音"
+      ],
+      "faq": [
+        {
+          "q": "实时倒计时分屏的画面是什么样的？",
+          "a": "实时倒计时分屏在近黑的蓝炭色屏幕上，用硬朗的方形分隔缝并列同一事件的多个真实视角，下方轨道放置窄体时钟和转写文字。临近倒数十秒时画面排满三乘三阵列；到零点，分隔缝收拢成一幅满屏画面，闪过一道暖白光，时钟反转为橙色。"
+        },
+        {
+          "q": "实时倒计时分屏需要哪些输入？",
+          "a": "需要获得授权的真实动态素材，且事件前后都有足够的连续片段；每个视角要有素材时钟和同步标注；需要带逐词时间的真实录音或已授权语音，以及 48 kHz 立体声节目混音。重建画面和示意图必须标明，也不能模仿现场人员的呼叫。"
+        },
+        {
+          "q": "实时倒计时分屏的制作包包含什么？",
+          "a": "制作包是一个 Python 合成器，能从同一份剪辑渲染真实机位、文件面板、计时时钟和转写文字，默认输出 1920×1080、30 fps，并附 OFL 字体。这一风格尚未登记已发布影片；每个制作项目需自备事件、素材、语音和声音。"
+        }
+      ]
+    }
+  },
+  "shadow-puppet": {
+    "en": {
+      "use": "Enter the lamplit theatre and work the puppet rods with your scroll wheel. Free a mill wheel, step backstage and lift a moth from a ferry bell before the two films begin.",
+      "method": "Carve each coloured region into translucent hide, work the limbs on their pins and light the cotton screen from behind. Make the same cast visible from behind the set.",
+      "check": "Read the title from the audience seat. Inspect the hand against the prop and the transition from bright cloth to rim-lit rods.",
+      "best_for": [
+        "Folktales with a decisive gesture",
+        "Small craft and heritage stories",
+        "Theatre shorts with practical sound cues"
+      ],
+      "faq": [
+        {
+          "q": "How does the colour work?",
+          "a": "A dye filters the light passing through each puppet. A cut hole passes the lamp colour. Two overlapping sections transmit less light."
+        },
+        {
+          "q": "What does the production kit include?",
+          "a": "The kit includes carving tools, a two-sided lit stage, English caption boards, speech and score tools, and a 24 fps renderer."
+        }
+      ]
+    },
+    "zh": {
+      "use": "滚动鼠标便能操纵影人：提杆解开水车，绕到灯幕后，再让渡口的飞蛾展翅。两部完整皮影戏在影窗下方放映。",
+      "method": "逐件刻出透光的彩色皮片，在铆点上转动四肢，用幕后油灯照亮棉布。转到幕后时沿用同一组人物和布景。",
+      "check": "从观众席检查片名字号，放大看指尖与道具接触的几帧，再看亮幕转入幕后时能否读出操杆的手。",
+      "best_for": [
+        "围绕关键动作的民间故事",
+        "手艺与民俗题材",
+        "带锣鼓和拟音的小剧场短片"
+      ],
+      "faq": [
+        {
+          "q": "皮影的颜色从哪里来？",
+          "a": "光从染色皮片背后透过来。镂空处透出灯色，两片皮重叠时颜色会变深。"
+        },
+        {
+          "q": "制作包包含什么？",
+          "a": "制作包包含雕刻工具、可从两面拍摄的灯幕、英文字幕牌、语音配乐工具和每秒 24 帧的渲染器。"
+        }
+      ]
+    }
+  },
+  "paper-lantern": {
+    "en": {
+      "use": "Explore two night-time stories through a working paper lightbox, then see the short films.",
+      "method": "Separate near and far silhouettes, hinge the moving parts, and shine a warm lamp through small cut openings.",
+      "check": "Reverse the scroll through the nets and bell. Compare the brass bird calls against the edited Gemini score.",
+      "best_for": [
+        "Small night-time fables",
+        "Stories told through moving shadows"
+      ],
+      "faq": [
+        {
+          "q": "What moves with the scroll?",
+          "a": "The same harbour window, nets, buoy and bird that appear in the two films. The scroll runs each action forward or backward."
+        },
+        {
+          "q": "Can I hear the music on its own?",
+          "a": "The listening room includes each original Gemini track, its film edit and the isolated effects."
+        }
+      ]
+    },
+    "zh": {
+      "use": "滚动操纵一座小灯箱，再观看雾港与机械鸟的两部夜间短片。",
+      "method": "前后纸景分层，钟锤和鸟嘴各有支点。暖灯从纸层的小窗透出。",
+      "check": "反向滚动观察近景渔网和浮标钟锤，再对照机械鸟的鸣声与 Gemini 配乐。",
+      "best_for": [
+        "夜间发生的微型故事",
+        "靠光影动作讲述的短片"
+      ],
+      "faq": [
+        {
+          "q": "滚动时看到的是什么？",
+          "a": "两部成片里的码头、渔网、浮标和机械鸟。滚动可让每个动作向前或向后播放。"
+        },
+        {
+          "q": "可以单独听配乐吗？",
+          "a": "原声区可以分别听两部片的 Gemini 原曲、片中剪辑和独立音效。"
+        }
+      ]
+    }
+  },
+  "sketchnote": {
+    "en": {
+      "use": "Explain a mechanism by following a single coloured detail across a page of illustrated notes.",
+      "method": "Draw the mechanism at two scales. Keep the dot grid in the same coordinates as the pen, labels and marker shadows while the camera crosses the sheet.",
+      "check": "Scrub the cut into the detail. The shared mark should keep its screen position and size. Pull back far enough to read the panel sequence.",
+      "best_for": [
+        "A physical process with a visible change",
+        "A lecture that can fit on one illustrated page"
+      ],
+      "faq": [
+        {
+          "q": "What appears in a close-up?",
+          "a": "A second drawing can live inside a small mark on the page. The camera magnifies it until the internal parts and their labels become readable."
+        },
+        {
+          "q": "How do I edit the narration?",
+          "a": "Edit the English cue text, regenerate its voice take and use the measured cue times to adjust the drawing and camera."
+        }
+      ]
+    },
+    "zh": {
+      "use": "跟着一个有颜色的细节跨过整张手绘笔记，讲清一个过程。",
+      "method": "在同一张点阵纸上画出物体的外形和内部结构。镜头移动时，墨线、文字和马克笔阴影留在纸面的原位。",
+      "check": "逐帧查看进入细节的那次切换，检查同一个标记在两侧画面中的大小和位置。拉远后应能读出整页的顺序。",
+      "best_for": [
+        "能画出物理变化的科普",
+        "能归纳为一张手绘笔记的讲解"
+      ],
+      "faq": [
+        {
+          "q": "放大后能看到什么？",
+          "a": "小标记内部可以另画一幅结构图。镜头移近以后，内部零件和手写标注才变得清楚。"
+        },
+        {
+          "q": "怎样修改英文配音？",
+          "a": "修改英文台词并重新生成这条录音，再用实测时长调整绘画动作和镜头。"
+        }
+      ]
+    }
+  },
+  "popup-storybook": {
+    "en": {
+      "use": "Follow a character or object through a small world printed on one sheet of paper.",
+      "method": "Print the ground of each round stage separately. Hinge painted cutouts at their feet, give them contact shadows and move the camera across the page into the next scene.",
+      "check": "Scrub a rise, a handoff and a fold. The feet should stay on their creases, and the carried object should remain visible between the front and back scenery.",
+      "best_for": [
+        "A journey with a recurring character",
+        "A short story with a visible delivery, rescue or return"
+      ]
+    },
+    "zh": {
+      "use": "让观众跟随一个角色或物件，穿过纸面上的几个小世界。",
+      "method": "为每座圆形舞台画出地面。让彩绘纸片沿脚下的折痕立起，给它们投下阴影，再让镜头沿着纸面滑向下一幕。",
+      "check": "逐帧查看纸片立起、物件交接和舞台收拢。脚应贴着折痕，交接的物件应能从前后景之间看清。",
+      "best_for": [
+        "同一角色沿途停留的旅程",
+        "有递送、救援或返家动作的短故事"
+      ]
+    }
+  },
+  "line-cutaway": {
+    "en": {
+      "use": "Follow a small movement through a familiar object, from the grille of a microphone to the wire that moves in its magnetic field.",
+      "method": "Orbit a millimetre-scale assembly, lift its parts in order and travel into the active clearance. Reserve copper for the moving path.",
+      "check": "Keep callouts attached through the orbit and show the two contact surfaces in the final section."
+    },
+    "zh": {
+      "use": "从熟悉的物件追入细小的运动，比如从麦克风网罩进入磁场中振动的铜线。",
+      "method": "环绕毫米尺度的模型，依次抬起零件，推入运动间隙。用铜色标出正在工作的路径。",
+      "check": "标注须跟紧旋转的零件，最后的剖面应让人看清相对运动的两个表面。"
+    }
+  },
+  "woodcut": {
+    "en": {
+      "use": "Tell a tactile story about a repair or the return of light and sound.",
+      "method": "Cut the silhouettes in reverse, rub a sheet against the ink, and carry a single spot colour through the grooves.",
+      "check": "Follow the knife direction around the hand and check that the letters read forwards when the impression lifts."
+    },
+    "zh": {
+      "use": "用黑白木刻表现一次修补，或一缕光和一声铃的归来。",
+      "method": "反刻剪影，在上墨的木版上覆纸擦印，让一种专色沿刻槽扩散。",
+      "check": "检查刻痕是否顺着手的体积转向，揭纸时反刻文字应当成为正字。"
+    }
+  },
+  "risograph": {
+    "en": {
+      "use": "Stage a small physical joke around one object and let each new ink colour change what the audience can see.",
+      "method": "Draw separate blue, yellow and fluorescent pink densities. Time a new impression to a gesture or a sound, then pull back to reveal the sheet.",
+      "check": "Watch the hand, the object and the sound cue together. The grain and misregistration should leave the catch or impact easy to read.",
+      "best_for": [
+        "A short physical comedy",
+        "A story built around a repeated gesture or sound"
+      ],
+      "faq": [
+        {
+          "q": "Where do green and purple come from?",
+          "a": "Transparent yellow over blue makes green. Blue and fluorescent pink overlap to make purple."
+        },
+        {
+          "q": "What does scrolling control?",
+          "a": "The finished print lifts away. As you keep scrolling, yellow and pink pass across the blue impression. Scroll back to separate the colours again."
+        }
+      ]
+    },
+    "zh": {
+      "use": "围绕一件小物件安排一段动作喜剧，让每一次上墨都给观众看见一点新东西。",
+      "method": "分别绘制蓝、黄、荧光粉三块色版。让新颜色踩着人物的动作或一声脆响进入，最后拉远，让观众看见整张纸。",
+      "check": "把手、道具和声音放在一起检查。即使网点跳动、色版略偏，观众也应看清抓住铜环或按铃的瞬间。",
+      "best_for": [
+        "有一个清楚动作的短喜剧",
+        "围绕重复动作或声响展开的故事"
+      ],
+      "faq": [
+        {
+          "q": "绿色和紫色从哪里来？",
+          "a": "黄墨透过蓝墨形成绿色。蓝色和荧光粉叠在一起，就有了紫色。"
+        },
+        {
+          "q": "滚轮控制什么？",
+          "a": "先揭开上面的成品印张，再滚动，让黄墨和粉墨先后印过蓝色底图。向回滚动可以分开色层。"
+        }
+      ]
+    }
+  },
+  "vintage-collage": {
+    "en": {
+      "use": "Bring evidence in an archival print into motion.",
+      "method": "Cut an actor from the original plate, retain its light edge and shadow, and hold the pose that answers the question.",
+      "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size."
+    },
+    "zh": {
+      "use": "让档案图版上的证据动起来。",
+      "method": "把主体从原图剪出，保留浅色剪边和落影，在能回答问题的姿势上停留。",
+      "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。"
+    }
+  },
+  "bauhaus-shapes": {
+    "en": {
+      "use": "Explain a length or an area with a moving construction.",
+      "method": "Let a point on the rim trace its cycloid, or split a square on its diagonal and move the pieces.",
+      "check": "The wheel must meet the ruler without sliding and the triangles must keep their area."
+    },
+    "zh": {
+      "use": "用运动的尺规作图说明长度或面积。",
+      "method": "让轮缘上的点画出摆线，或沿对角线切开正方形，再移动三角形。",
+      "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。"
+    }
+  },
+  "pictogram-motion": {
+    "en": {
+      "use": "Choose Pictogram Motion when a small object tells a story through a visible change. A folded card opens into a cake. A stuck zipper runs free.",
+      "method": "Draw the moving parts in a square grid. Put large English type behind a mask. Mark each physical contact in frames and place the recorded material against the part that moves. Give the score a clean musical ending.",
+      "check": "Read the silhouette at sign size, step across the point of contact and listen to the friction both alone and under the English voice."
+    },
+    "zh": {
+      "use": "一件小东西发生可见的变化时，就可以用象形运动图形讲故事。一张贺卡展开成蛋糕，卡住的拉链重新滑动。",
+      "method": "在方格上绘制可动部件，用遮罩推出英文大字。逐帧标出接触时刻，把相应的实录音效放到动作上。配乐保留完整的收尾。",
+      "check": "缩小后检查轮廓，逐帧检查接触点，再分别试听单独的摩擦声及它与英文旁白的混音。"
+    }
+  },
+  "silhouette-rhythm": {
+    "en": {
+      "use": "On the Surface opens on a kayak at sunset. Scroll to drop the mailbag, pause on the ripple and lift a dandelion seed with a water strider. The evening programme screens two English films and isolates their scores and recorded water.",
+      "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
+      "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice."
+    },
+    "zh": {
+      "use": "《水面之上》从夕阳中的皮划艇开场。滚动鼠标，让邮包落水，停在水纹上，再和水黾一起托起蒲公英种子。日落场放映两部英文短片，声音室可单听配乐和实录水声。",
+      "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
+      "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。"
+    }
+  },
+  "pop-art": {
+    "en": {
+      "use": "Pop a kernel, tip a domino and see 576 miniature prints form one giant tile in the Pop! In Print double bill.",
+      "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.",
+      "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending."
+    },
+    "zh": {
+      "use": "在《纸上有声》里转动滚轮，让玉米粒爆开、骨牌倒下，再看 576 张小印样拼成一块大骨牌。",
+      "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。",
+      "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。"
+    }
+  },
+  "visual-investigation": {
+    "en": {
+      "use": "Use a visual investigation when independent records can test one observable claim.",
+      "method": "Align moving evidence with its native clock. Enlarge a detail from the same frame and place the source document beside it.",
+      "check": "Follow the location of the ring when the crop changes. Identify what each timestamp and measurement can establish."
+    },
+    "zh": {
+      "use": "用视觉调查讲一个可以让多份独立记录共同检验的问题。",
+      "method": "给运动影像保留原始时钟，从同一次曝光取局部放大，再把相关文件放在旁边。",
+      "check": "裁切后核对红圈的位置，确认每个时标和测量值对应哪一份原始记录。"
+    }
+  },
+  "telestrator": {
+    "en": {
+      "use": "Break down a real sporting decision where the action, player and result are visible in the wide shot.",
+      "method": "Mark the source frame at contact, track the players, then carry the decision from a spotlight freeze into the overhead diagram.",
+      "check": "Verify the score change, the points under the players and the pitch projection against the native footage."
+    },
+    "zh": {
+      "use": "适合用真实比赛镜头解释球员的一次选择和它的结果。",
+      "method": "找出接触帧，跟踪球员脚下的位置，把定格画面的关键点投到俯视战术板。",
+      "check": "回到原始机位，核对比分变化、脚下标记和场线投影。"
+    }
+  },
+  "silkscreen-poster": {
+    "en": {
+      "use": "Print a journey with recognisable stops, from a marsh path at dawn to a boat climbing a lock.",
+      "method": "Build each landscape from opaque silhouettes. Pull the ink across the mesh, register the shapes and stamp the time or water level onto a perforated ticket.",
+      "check": "Follow the ink bead across the sheet, then look at the same object in long shot and close-up. Give the finished impression time to read."
+    },
+    "zh": {
+      "use": "适合沿一条路逐站讲述的短片，比如晨雾中的巡盐路，或窄船驶过的一道船闸。",
+      "method": "将沿途风景拆成不透明的色版，沿网面刮墨，逐层套准，最后把时刻或水位印在票根上。",
+      "check": "跟着刮板看墨珠与纸面的接触，再看同一个物件的远景和特写。最后一张海报要停得足够久，让人能读完。"
+    }
+  },
+  "spy-titles": {
+    "en": {
+      "use": "Stage a chase or a handoff in an English cut-paper spy title sequence.",
+      "method": "Cut credits into scenery. Separate the stepped silhouette from its travelling camera. Let the pursued object finish a letter in the title.",
+      "check": "Look for the instant when the hand meets the object and when each brass accent lands on a cut."
+    },
+    "zh": {
+      "use": "让追逐或暗中交接发生在英文剪纸谍影片头里。",
+      "method": "把署名刻成布景，人物隔帧换姿势，镜头连续横移。让被追逐的道具最后嵌进片名。",
+      "check": "在交接处逐帧看手与物是否相接，再核对铜管重音与剪辑点。"
+    }
+  },
+  "precise-mechanism": {
+    "en": {
+      "use": "Show where continuous motion becomes an intermittent advance, a pluck or a release. Try a film transport or a music box.",
+      "method": "Cut away the housing. Give the driver, follower and load distinct pigments. Keep the camera on the pin as it leaves its slot or tooth.",
+      "check": "Drive every part from the same clock. Check how far the load moves and whether the contact sound lands on the frame of release."
+    },
+    "zh": {
+      "use": "用剖面展现连续转动如何变成间歇送片、拨弦或脱离。可以从放映机或八音盒开始。",
+      "method": "剖开外壳，为主动轮、从动件和负载分色。镜头跟随拨销，直到它离开槽口或钢簧。",
+      "check": "让所有零件共享一个时钟，核对负载行程，并逐帧检查离槽声与脱离动作是否对齐。"
+    }
+  },
+  "pen-plotter": {
+    "en": {
+      "use": "Plot a ripple field, an optical path or another figure with a measurable result.",
+      "method": "Move the four pens through a real rack. Lift data lines above the sheet, follow the accent pen and pull back to the bench.",
+      "check": "Match each wet endpoint to the physical nib and give the viewer a clear view of the result once the carriage leaves."
+    },
+    "zh": {
+      "use": "绘制波场、光路或其他能从图纸上读出结果的题材。",
+      "method": "让四支笔通过实体笔架交换，把数据线从纸面升起，再跟随红笔标出结论。",
+      "check": "检查笔尖与墨线终点是否重合，并在笔架移开后留出看清读数的时间。"
+    }
+  },
+  "isometric-route": {
+    "en": {
+      "use": "Choose this style when a small object travels through a place or mechanism that can fit on one miniature map.",
+      "method": "Keep both map axes at 30 degrees. Follow a marked object, open the roof at a working station and pull back to reveal the route.",
+      "check": "Keep the stamp or stripe visible through each handoff. Match each count to the modeled objects."
+    },
+    "zh": {
+      "use": "适合讲一个小物件如何穿过一片地方或一套机关，整条路线可以画进同一幅微缩地图。",
+      "method": "两条等距轴线各保持三十度。跟随物件记号，在工作站掀开屋顶，最后拉远看清路线。",
+      "check": "交接前后要能认出相同的邮票或红纹，标注数量要与模型实物相符。"
+    }
+  },
+  "iso-infographic": {
+    "en": {
+      "use": "Follow one visible part through a working landscape, such as a porthole in a canal lock or a marked fibre in a papermill.",
+      "method": "Give the map three-tone faces. Track the same part between close-up, cutaway and the final whole model.",
+      "check": "Follow the contact as the gates close or a wet sheet leaves the mould. The water gauge and the object should move together."
+    },
+    "zh": {
+      "use": "适合跟随一个小物件讲清工作过程，例如一扇过闸的舷窗，或纸坊里一根可辨认的纤维。",
+      "method": "把地形画成三面分色的等距模型，让同一个物件经过特写、剖面和最后的全景。",
+      "check": "留意闸门合拢、湿纸离开纸帘的交接瞬间，水尺读数要和物件的升降对得上。"
+    }
+  },
+  "blueprint": {
+    "en": {
+      "use": "Make a blueprint or cyanotype drawing film about an instrument, its motion and the mark that motion leaves.",
+      "method": "Trace the mechanism on one folded sheet. Open the assembly along its mounting axes and follow a contact until the test produces a visible result.",
+      "check": "Follow the pencil and title block and check clearance, paper lift, shadow and the verdict stamp."
+    },
+    "zh": {
+      "use": "适合用蓝图、蓝晒纸和机械制图讲清仪器怎样运动，以及运动会留下什么痕迹。",
+      "method": "在一张折过的图纸上画出机构，沿装配轴拆开零件，再从接触点跟到试验结果。",
+      "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
+    }
+  },
+  "foldout-manual": {
+    "en": {
+      "use": "Draw the assembly and everyday use of a physical object on a numbered instruction sheet.",
+      "method": "Use fixed isometric axes, interlocking parts, a detailed hand and a camera that can travel between distant steps.",
+      "check": "Inspect the grip, the coloured active part and the final wide view at their encoded sizes.",
+      "best_for": [
+        "Assembly with a visible contact or latch",
+        "An everyday object that gains meaning in use"
+      ],
+      "faq": [
+        {
+          "q": "How does the viewer follow the moving part?",
+          "a": "A yellow face and a guide arrow identify it. The colour recedes as it seats."
+        },
+        {
+          "q": "Can a new story use its own operators?",
+          "a": "The starter accepts original figure proportions, clothing colours and hand targets."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用一张编号装配说明书讲述物品怎样装好，以及谁会使用它。",
+      "method": "保持等轴视角，画出关节和手，沿着整张纸移动到下一步。",
+      "check": "在成片里查看握持位置、活动件的颜色和拉远后的整张纸。",
+      "best_for": [
+        "有清晰接触或锁紧动作的装配过程",
+        "会在使用中获得意义的日常物件"
+      ],
+      "faq": [
+        {
+          "q": "观众怎样认出正在安装的零件？",
+          "a": "用黄色和箭头标出它，装到位后颜色退回白色。"
+        },
+        {
+          "q": "新故事怎样设定人物？",
+          "a": "在工程中设置人物比例、衣着颜色和两只手触碰的位置。"
+        }
+      ]
+    }
+  },
+  "rubber-hose": {
+    "en": {
+      "use": "Stage a physical comedy with elastic object actors and an English radio announcer.",
+      "method": "Draw the cast and room in warm silver greys. Time glove contacts, musical steps and a closing iris to the same 24 fps clock.",
+      "check": "Scrub the catch, the feet and the final pose in the encoded print. Check the swing accents beneath the English calls.",
+      "best_for": [
+        "A chase or rescue around one lively room",
+        "A performance which turns tools and furniture into a band"
+      ],
+      "faq": [
+        {
+          "q": "How does the elastic action work?",
+          "a": "The arm keeps its shoulder anchored while the hand follows a moving target along a drawn curve."
+        },
+        {
+          "q": "Can I change the performers and score?",
+          "a": "The independent kit includes drawing primitives, a projector, voice timing and MIDI tools. The new production supplies its own actors, setting and arrangement."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用有表情的物件角色和英文电台报幕，演一出动作喜剧。",
+      "method": "以暖灰色画出戏台和角色，把手套接触、脚步落点和片尾收圈放在同一条每秒 24 帧的时间线上。",
+      "check": "逐帧查看接住物件、鞋底着地和最后定格的动作，核对英文报幕下面的乐队重音。",
+      "best_for": [
+        "发生在同一间屋里的追逐和营救",
+        "工具和家具一起加入乐队的表演"
+      ],
+      "faq": [
+        {
+          "q": "手臂怎样拉长？",
+          "a": "肩膀留在身体上，手套追随目标，中间用连续的曲线连接。"
+        },
+        {
+          "q": "可以更换演员和乐曲吗？",
+          "a": "独立制作包提供画笔、片门、英文配音计时和 MIDI 工具。每部片另外设计角色、场景和编曲。"
+        }
+      ]
+    }
+  },
+  "manga-panels": {
+    "en": {
+      "use": "Tell a small mechanical or human story through the turning pages of a black-and-white manga.",
+      "method": "Draw the changing action in screened ink, carry one vermilion prop through the gutters and spot its recorded sound at contact.",
+      "check": "Step from the last open frame to the first closed frame, then listen for each strike in the mono mix.",
+      "best_for": [
+        "A small, decisive gesture",
+        "A story carried by a familiar sound"
+      ],
+      "faq": [
+        {
+          "q": "How do the panels convey movement?",
+          "a": "Successive cells show different phases of the same action. The grid then opens back into a spread."
+        },
+        {
+          "q": "Can I hear the physical effects separately?",
+          "a": "The screening page has a solo effects player for each film."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用翻动的黑白漫画书讲述一个动作，或讲一个靠声音相认的故事。",
+      "method": "用网点绘制动作的各个阶段，让朱红道具穿过分格，按接触时刻放置实物录音。",
+      "check": "逐帧找出工具刚好闭合的时刻，再用单声道试听每一次接触。",
+      "best_for": [
+        "一个决定结果的小动作",
+        "靠熟悉的声音推动的故事"
+      ],
+      "faq": [
+        {
+          "q": "怎样让分格看起来在动？",
+          "a": "在连续格子中画出同一动作的不同相位，再把整页收成一幅跨页画。"
+        },
+        {
+          "q": "能单独听动作音效吗？",
+          "a": "两部短片都可以在放映页切换到单独的音效轨。"
+        }
+      ]
+    }
+  },
+  "night-shift-cels": {
+    "en": {
+      "use": "Tell a late-night story with painted harbour light and hand-drawn actors.",
+      "method": "Hold character poses on twos while moving the camera and exposing a separate plate for lamps.",
+      "check": "Follow the hand into the hard stop and the wing into its glide.",
+      "best_for": [
+        "Coastal night scenes",
+        "Small gestures that change a landscape"
+      ],
+      "faq": [
+        {
+          "q": "Which films are showing?",
+          "a": "Borrowed Light and The Dark Mile are two English-language animated shorts."
+        },
+        {
+          "q": "Can I hear the Foley separately?",
+          "a": "Choose a film in the cinema and select Foley in the listening deck."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用夜港灯光与手绘人物，讲一段夜班故事。",
+      "method": "人物动作隔帧换画，摄影机和独立的灯光层逐帧移动。",
+      "check": "找准手柄落位的画格，再观察鹤翼怎样收进滑翔。",
+      "best_for": [
+        "滨海夜景",
+        "用一个动作改变风景的故事"
+      ],
+      "faq": [
+        {
+          "q": "放映哪两部片？",
+          "a": "《借来的光》和《暗河一程》，两片均为英语对白。"
+        },
+        {
+          "q": "能单独听拟音吗？",
+          "a": "在放映室选片后，到分轨试听区选择拟音。"
+        }
+      ]
+    }
+  },
+  "comic-history": {
+    "en": {
+      "use": "Show what a historical change meant to someone who lived through it.",
+      "method": "Pin paper actors to an engraved map. Let a hand lower the field, stamp the order or uncover the new road sign.",
+      "check": "Watch the changed coast or road carry into the next panel. Listen at the moment of contact.",
+      "best_for": [
+        "A landscape that changed shape",
+        "An everyday rule with a visible consequence"
+      ],
+      "faq": [
+        {
+          "q": "Can I move the map myself?",
+          "a": "Scroll down to lower the Schokland polder and cross into Stockholm. Scroll back to undo the actions."
+        },
+        {
+          "q": "Can I listen to the material sounds?",
+          "a": "The sound table plays each film’s recorded effects and score separately."
+        }
+      ]
+    },
+    "zh": {
+      "use": "借亲历者的一个小动作，讲清楚一次历史变迁。",
+      "method": "将纸偶钉在刻印地图上，让一只手放下田块、在公文上盖章，或揭开新路牌。",
+      "check": "看海岸或道路的变化能否延续到下一格，听音效是否落在接触的瞬间。",
+      "best_for": [
+        "轮廓发生变化的地方",
+        "影响日常生活的新规则"
+      ],
+      "faq": [
+        {
+          "q": "我能亲手翻动地图吗？",
+          "a": "向下滚动可铺下斯霍克兰的田块，越过格线进入斯德哥尔摩。反向滚动可以倒着看。"
+        },
+        {
+          "q": "可以单独听到哪些声音？",
+          "a": "声音工作台可以分别播放两部影片的实录拟音和配乐。"
+        }
+      ]
     }
   }
 }

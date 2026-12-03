@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Drawing office</title
+  ><style>
+    @font-face {
+      font-family: Architects;
+      src: url(fonts/Architects.ttf);
+    }
+    @font-face {
+      font-family: B612;
+      src: url(fonts/B612-Regular.ttf);
+    }
+    @font-face {
+      font-family: B612;
+      src: url(fonts/B612-Bold.ttf);
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: Allura;
+      src: url(fonts/Allura.ttf);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #10151d;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+    }</style
+  ><canvas width="1920" height="1080"></canvas>
+  <script type="module">
+    import { makePaper } from "./engine/paper.js";
+    import {
+      clear,
+      nibs,
+      NIBS,
+      setCam,
+      proj,
+      cam,
+      inkC,
+      fxC,
+      ovC,
+    } from "./engine/draw.js";
+    import {
+      cameraAt,
+      between,
+      smooth,
+      furniture,
+      noteCard,
+    } from "./engine/sheet.js";
+    import { drawSubject } from "./subject.js";
+    const read = async (p) => {
+      const r = await fetch(p);
+      if (!r.ok) throw Error(p);
+      return r.json();
+    };
+    const [drawing, cues] = await Promise.all([
+      read("content/drawing.json"),
+      read("content/cues.json"),
+      ...[
+        "400 40px Architects",
+        "400 40px B612",
+        "700 40px B612",
+        "400 40px Allura",
+      ].map((f) => document.fonts.load(f)),
+    ]);
+    const canvas = document.querySelector("canvas"),
+      paper = makePaper(canvas, canvas.width, canvas.height);
+    window.filmFrames = Math.round(drawing.duration * 24);
+    window.drawFrame = (n) => {
+      const t = n / 24,
+        [x, y, z] = cameraAt(t, drawing.camera);
+      const impact = (s, w) => {
+        const a = t - s;
+        return a >= 0 && a < 0.26 ? Math.sin(a * 89) * w * (1 - a / 0.26) : 0;
+      };
+      setCam({
+        x,
+        y: y + (impact(0.55, 3) + impact(drawing.stampAt, 4)) / z,
+        z,
+        r: 0,
+      });
+      clear();
+      NIBS.length = 0;
+      proj.k =
+        0.42 * smooth(between(t, drawing.obliqueAt, drawing.obliqueAt + 1.1));
+      furniture(t, drawing, cues);
+      drawSubject(t, drawing);
+      nibs(0.9);
+      cues.forEach((c, i) => noteCard(t, c, i, drawing.notePositions[i]));
+      const u = between(t, 0, 0.56),
+        front = 237 + 3020 * (1 - Math.pow(1 - u, 2.8));
+      paper(inkC, fxC, ovC, {
+        sheet: [3200, 2200],
+        cam,
+        seed: drawing.seed ?? 7,
+        roll: [front, 74],
+        fade: between(t, drawing.duration - 0.5, drawing.duration),
+      });
+    };
+    window.drawFrame(0);
+    window.ready = true;
+  </script>
+</html>

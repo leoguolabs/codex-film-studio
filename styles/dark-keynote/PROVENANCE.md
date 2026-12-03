@@ -1,0 +1,3 @@
+This independent implementation studies the visual grammar of Lemomo's Dark Tech Keynote. Its palette, grid, material and motion analysis informed the blank stage. All new UI artwork, rendering code, topics and music were authored separately. The Inter and JetBrains Mono distributions include their OFL notices. The voice and serialized frame export helpers come from Codex Film Studio.
+
+Reference film and upstream style documents are credited to Lemomo (LemoLab). See the [original style page](https://lemomo-ai.github.io/lemo-opuscar/zh/styles/dark-keynote/) and the [upstream licence](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE).
