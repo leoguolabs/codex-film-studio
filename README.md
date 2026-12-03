@@ -38,6 +38,7 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 > ### 🎬 Film Styles & Bundled Codex Plugin
 > Browse the [style categories](#the-styles) to find production kits for whiteboard explainers, print animation, cel cartoons, and more. The library also includes a one-step Codex plugin packager.
 
+- Roll the desk forward in [**Sunlit Card Relay**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en). A little book walks to the holds shelf, and two beetles run the ticket booth in the second film.
 - **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and [*Midnight Keynote*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) (`dark-keynote`) with frame-accurate Foley and online previews.
 - **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
 - **Clear capability & replay labels** · Every style clearly states whether it includes a scene renderer, a public sample film, and downloadable original source files ([see full table](styles/README.md#capabilities--能力与网页)).
@@ -101,7 +102,7 @@ Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2
 
 <!-- capability-summary:start -->
 
-**69 styles** · 65 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -523,6 +524,11 @@ Preview to come<br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en"><img src="docs/readme/frames/popup-storybook.jpg" alt="Pop-Up Storybook — film frame" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en"><strong>Pop-Up Storybook</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en">Watch sample</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en"><img src="docs/readme/frames/sunlit-relay.jpg" alt="Sunlit Card Relay — film frame" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en"><strong>Sunlit Card Relay</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 </tr>
 </table>

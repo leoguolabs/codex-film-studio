@@ -51,6 +51,8 @@ For `ukiyoe`, use the copied plate renderer, its STYLE.md and project README. Au
 
 For `blueprint`, draw a new instrument and test on one folded cyanotype. The [Cyanotype Drawing Office](https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html) exhibits the paper, mechanical contact and relief in two English films. Use the copied kit for drafting and review. For a sound pass, spot the drawn contacts against source recordings using [the cyanotype Foley method](../../../styles/blueprint/starter/FOLEY.md).
 
+For Sunlit Card Relay, use the standalone sunlit-relay-film kit. For a reference-free second subject, give only that skill and blank kit to a fresh author. Save the first full encode before measuring against reference media.
+
 For `colored-pencil`, use the bundled perspective world and graphite lens in the copied kit. Follow its README for geometry, surface anchors, pressure and the serialized final mux. For skill-only transfer, keep the new production context free of reference material until its first encoded film is saved. Give the film showcase a visible music section with the actual generator, track title, generation brief, timeline edit and separate score and effects players. Retain the accepted source audio and credit the field recordings.
 
 For `marker-paper`, draw a worked question across numbered sheets. Register the same ink stroke on both sides of a camera push. Group nearby glyphs into a soft felt-tip rub. Retain the requested Gemini performance, its cue edit and the separate page-turn stem. The style README links to the two-film screening. For a skill-only trial, seal the first encode before opening it.

@@ -3004,5 +3004,45 @@
         }
       ]
     }
+  },
+  "sunlit-relay": {
+    "en": {
+      "use": "Follow a small object from one paper interface to the next on a sunlit desk.",
+      "method": "Hinge the printed picture into a solid toy. Give each hop and mechanical handoff a contact shadow and a distinct sound.",
+      "check": "Watch the route in reverse. The toy, paper and shadow should stay together as the camera passes each station.",
+      "best_for": [
+        "A library or ticketing workflow",
+        "A small mechanical process"
+      ],
+      "faq": [
+        {
+          "q": "What does the scroll wheel control?",
+          "a": "The wheel moves the camera along a four-stop route, from the return slip to the pickup bay. Scrolling upward retraces the same poses."
+        },
+        {
+          "q": "Can I hear the mechanisms alone?",
+          "a": "Choose either film at the sound bench, then switch between its Gemini score and its material Foley at the same point in the edit."
+        }
+      ]
+    },
+    "zh": {
+      "use": "跟随一件小物体，穿过日光下的桌面纸卡，看清每次交接。",
+      "method": "让平面图案沿纸边翻成立体角色。每次跳跃、落地和机器交接，都配上贴地的影子和独立音效。",
+      "check": "逆向滚过整条路径，观察角色、纸张和影子在每个站点能否保持位置关系。",
+      "best_for": [
+        "预约取书或排队售票的过程",
+        "小型机械机构的工作过程"
+      ],
+      "faq": [
+        {
+          "q": "鼠标滚轮能控制什么？",
+          "a": "滚轮沿四个位置移动镜头，从还书单一直到取书格。向上滚会沿原路径倒放。"
+        },
+        {
+          "q": "可以只听机构的声音吗？",
+          "a": "在声音工作台选一部短片，就能在同一位置切换 Gemini 配乐和材料拟音。"
+        }
+      ]
+    }
   }
 }

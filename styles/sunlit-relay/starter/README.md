@@ -1,0 +1,9 @@
+# Render an authored desk
+
+Install packages with npm ci. Replace the two-second empty lighting check in src/film.js as an ES module exporting duration (seconds), mat ([width, depth]), keys and build(world, subjects, events). build returns a function of time in seconds. Camera keys are [second, Vector3 or subject name, distance, azimuthRadians, elevationRadians, FOVdegrees]. A stationary key may append null and {ease:1}. Register moving anchors as subjects[name] = t => Vector3. Register audio events as {t,type,pan}. World coordinates are in metres of virtual desk space, with +y upward, +z towards the reader. One card canvas pixel corresponds to .001 scene units.
+
+src/stage.js provides plate(world,width,depth,x,z,draw), actor(world,rows,palette,cell), block(parent,w,h,d,color,x,y,z), trail(world,[[x,z],...],color), impact(world,color) and print(canvasContext,text,x,y,pixelSize,options). All card painting happens in logical pixels passed to draw(c,w,h). The higher resolution backing canvas preserves fine type. Plate returns a group with repaint(draw). Actor.set({pos,hinge,e,sq,yaw}) takes both extrusion e and hinge from 0 (paper) to 1 (toy). Anchor routes, contact rings and moving props to the same coordinates.
+
+Export FILM_CHROMIUM to a standalone Chromium-for-Testing executable for the offline WebGL render, or install the matching Chromium with npx playwright-core install chromium. Run node scripts/render.mjs frames 1920 2. Additional arguments select start frame, exclusive stop and stride for calibration. Time is always frame/30. Render to a new folder after scene changes. Composite voice-timed captions when muxing if using the clean picture frames. Use python3 scripts/ffmpeg_serial.py -- ... for every FFmpeg process. Keep final voice, music, Foley, cue times and project sources. Test the finished encoded opening, transfers, working contact and closing wide.
+
+Use SOUND.md to edit the music and spot physical contacts.

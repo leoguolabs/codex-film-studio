@@ -5,7 +5,15 @@
     "heading_zh": "逐步推导一道题，用哪种手绘动画？",
     "advice": "For a geometry lesson, decide what counts as the proof. A marker can label the dimensions on a drawing of a pizza. A moving Bauhaus construction can show that the very same pieces fit inside a second shape. Use a whiteboard when the viewer will need to refer back to an earlier step.",
     "advice_zh": "先想清楚，观众凭什么能看懂这道题。要算一张披萨的面积，可以用马克笔直接标出尺寸。要证明两块图形等面积，可以用包豪斯几何把同一组拼块移到另一个轮廓里。推到后面还要回看第一步时，白板能保留前面的图。",
-    "styles": ["whiteboard", "foldout-manual", "stick-explainer", "marker-paper", "bauhaus-shapes", "ipad-sketch", "sketchnote"]
+    "styles": [
+      "whiteboard",
+      "foldout-manual",
+      "stick-explainer",
+      "marker-paper",
+      "bauhaus-shapes",
+      "ipad-sketch",
+      "sketchnote"
+    ]
   },
   {
     "id": "engineering",
@@ -13,7 +21,16 @@
     "heading_zh": "怎样让观众看见产品内部是怎么工作的？",
     "advice": "To explain a microphone, separate the grille, diaphragm and coil if the viewer needs to identify the parts. Cut through the assembly and follow the coil through the magnetic gap if the question is how sound becomes a signal. For an inspection sequence, a scan can isolate the part being examined.",
     "advice_zh": "讲动圈麦克风时，想让观众认清零件，可以用爆炸拆解依次移开网罩、振膜和音圈。想讲声音怎样变成电信号，可以用线稿剖面跟着音圈进入磁隙。要表现检测过程，则适合用全息扫描逐个定位部件。",
-    "styles": ["dark-keynote", "iso-infographic", "line-cutaway", "pictogram-motion", "exploded-teardown", "hologram-hud", "precise-mechanism", "assembly-line-diagram"]
+    "styles": [
+      "dark-keynote",
+      "iso-infographic",
+      "line-cutaway",
+      "pictogram-motion",
+      "exploded-teardown",
+      "hologram-hud",
+      "precise-mechanism",
+      "assembly-line-diagram"
+    ]
   },
   {
     "id": "science",
@@ -21,7 +38,17 @@
     "heading_zh": "看不见的科学过程，适合怎么画？",
     "advice": "For a creek disappearing underground, a colored-pencil cross-section keeps the surface and the rocks beneath it in the same drawing. For a journey from Saturn’s rings to one ice particle, use Scale Zoom and give the viewer a size reference at each stop. For a living system, an animated character can follow the process from one step to the next.",
     "advice_zh": "讲一条溪流为什么消失，彩铅剖面可以把地表和地下岩层画在同一张图上。讲土星环和一颗冰粒的关系，尺度漫游可以让每次推近都有大小参照。讲生命系统里的连续变化，则可以让一个动画角色带着观众走完整个过程。",
-    "styles": ["colored-pencil", "pen-plotter", "copperplate", "watercolor", "molecular-stage", "scale-zoom", "prismatic-atlas", "vivid-science", "luminous-worlds"]
+    "styles": [
+      "colored-pencil",
+      "pen-plotter",
+      "copperplate",
+      "watercolor",
+      "molecular-stage",
+      "scale-zoom",
+      "prismatic-atlas",
+      "vivid-science",
+      "luminous-worlds"
+    ]
   },
   {
     "id": "places",
@@ -29,7 +56,13 @@
     "heading_zh": "手上有地图、测绘数据或街头影像，该怎么拍？",
     "advice": "Start with the material you have. Satellite imagery can establish where two places sit relative to each other. A LiDAR point cloud lets you peel back the canopy and show the ground underneath. Street footage and location sound can carry a city portrait, with the score setting the pace of each cut. To draw a street encounter, follow a single gesture across a page of pen and wash.",
     "advice_zh": "从手里的素材出发。卫星影像适合交代两个地点的方位和距离。点云数据可以逐层移开树冠，露出下方地形。拍到的是街巷、人流和车声，就可以剪成城市交响曲，用音乐安排切镜的时机。若用钢笔淡彩画街头一幕，可以让镜头跟着一个动作穿过画页。",
-    "styles": ["satellite-briefing", "lidar-survey", "city-symphony", "urban-sketch", "isometric-route"]
+    "styles": [
+      "satellite-briefing",
+      "lidar-survey",
+      "city-symphony",
+      "urban-sketch",
+      "isometric-route"
+    ]
   },
   {
     "id": "paper-theatre",
@@ -37,7 +70,16 @@
     "heading_zh": "讲一个寓言，选立体书、剪纸还是皮影？",
     "advice": "Use a pop-up book when turning a page takes a character to the next place. A paper lightbox lets light pass between several layers of scenery. Choose vermilion paper cut for a reveal made by unfolding one sheet. Choose shadow puppetry when a hand, a rod and a jointed silhouette perform the decisive action. In an illuminated folktale, one small gesture can change the fate of a whole painted landscape.",
     "advice_zh": "旅途每到一站就换景，适合做成立体书。需要让灯光穿过层层布景，可以选纸雕灯影。谜底藏在对折的纸里，可以用窗花剪纸的展开动作揭晓。故事成败系在角色的一抬手、一转身上，就让皮影的操杆和关节来演。若一个小动作改变了整幅风景中其他人的命运，可以把它画成彩饰手抄本动画。",
-    "styles": ["popup-storybook", "paper-lantern", "papercut-red", "shadow-puppet", "illuminated-folktale", "gilded-miniature", "spy-titles"]
+    "styles": [
+      "popup-storybook",
+      "paper-lantern",
+      "papercut-red",
+      "shadow-puppet",
+      "illuminated-folktale",
+      "gilded-miniature",
+      "spy-titles",
+      "sunlit-relay"
+    ]
   },
   {
     "id": "print-paint",
@@ -45,7 +87,13 @@
     "heading_zh": "木刻、孔版印刷、水墨和油画，动起来有什么区别？",
     "advice": "Choose a woodcut for a bold mark that appears as the print lifts off the block. Use risograph when overlapping transparent inks should reveal a new colour. A moving reflection can take shape in a wash of ink, while side lighting makes a footprint legible in thick oil paint.",
     "advice_zh": "要让一道黑线随揭纸显出来，可以用木刻。要让两种透明墨色重叠出第三种颜色，可以用孔版套印。水中的倒影适合让墨色晕开，颜料上的脚印则适合用侧光照出厚涂的凹凸。",
-    "styles": ["woodcut", "ukiyoe", "risograph", "ink-wash", "impasto"]
+    "styles": [
+      "woodcut",
+      "ukiyoe",
+      "risograph",
+      "ink-wash",
+      "impasto"
+    ]
   },
   {
     "id": "editorial",
@@ -53,7 +101,15 @@
     "heading_zh": "档案、新闻和一组数据，各适合怎样剪成短片？",
     "advice": "If the evidence is in a single engraving, keep the print on screen and animate the detail the viewer should inspect. For several dated exhibits, build a dossier. For a fictional inquiry, walk past the witness and check their gesture against a printed record. For a change in a measured quantity, reveal the line against its axis and place each event at the point it affects.",
     "advice_zh": "证据在一张旧图版里时，可以保留图版原貌，只让需要细看的局部动起来。证据散落在多份材料里，可以编成案卷逐件呈现。拍虚构探案故事时，让镜头走近证人，再翻开印刷记录核对他的动作。要讲一个数值怎样变化，就保留坐标轴，让事件出现在曲线上对应的位置。",
-    "styles": ["vintage-collage", "halftone-dossier", "one-bit-inquiry", "newsreel", "caption-news", "line-chart-comedy", "art-collage"]
+    "styles": [
+      "vintage-collage",
+      "halftone-dossier",
+      "one-bit-inquiry",
+      "newsreel",
+      "caption-news",
+      "line-chart-comedy",
+      "art-collage"
+    ]
   },
   {
     "id": "performance",
@@ -61,6 +117,14 @@
     "heading_zh": "笑点靠角色的动作和停顿，选哪种风格？",
     "advice": "A clay puppet holding still after touching a prop gives a small joke time to land. For dialogue between two characters, a cartoon reaction shot can show the change of mind. Use microgames when the audience should recognize a command, see one attempt and immediately understand the result.",
     "advice_zh": "黏土偶碰到道具后停半拍，观众就有时间看懂一个小笑点。两个人物对话时，卡通的反应镜头更容易让人看清表情变化。要让观众读懂指令、看一次尝试就明白输赢，可以把故事拆成一连串微游戏。",
-    "styles": ["workbench-clay", "score-track", "scifi-sitcom", "midcentury-cartoon", "microgame", "art-deco", "rubber-hose"]
+    "styles": [
+      "workbench-clay",
+      "score-track",
+      "scifi-sitcom",
+      "midcentury-cartoon",
+      "microgame",
+      "art-deco",
+      "rubber-hose"
+    ]
   }
 ]
