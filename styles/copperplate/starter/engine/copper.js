@@ -110,9 +110,9 @@ export function drawSwarf(ctx, tip, dir, len, { s = 1, seed = 3 } = {}) {
   let a = 0;
   for (let i = 0; i <= N; i++) {
     const u = i / N;
-    a += (turns * Math.PI * 2 / N) * (0.75 + 0.5 * noise1(u * 6 + seed, seed));               // uneven winding
+    if(i>0) a += (turns * Math.PI * 2 / N) * (0.75 + 0.5 * noise1(u * 6 + seed, seed));               // uneven winding
     const r = s * (6 + 44 * Math.pow(u, 0.8) * (0.55 + 0.45 * L)) * (0.85 + 0.3 * noise1(u * 9, seed + 1));   // small at the point, opening out
-    const ax = s * (8 + 46 * u * L), rise = r * 0.55;                                          // the coil drifts ahead and lifts
+    const ax = s * (46 * u * L), rise = r * 0.55;                                          // the coil drifts ahead and lifts
     const cx = tip[0] + dx * (ax + r * Math.sin(a)) + nx * (-r * (1 - Math.cos(a)) * 0.9), cy = tip[1] + dy * (ax + r * Math.sin(a)) + ny * (-r * (1 - Math.cos(a)) * 0.9) - rise * (1 - Math.cos(a)) * 0.5;
     const tw = Math.cos(u * 7 + noise1(u * 3, seed + 2) * 4);                                 // twist: the ribbon turns edge-on now and then
     P.push({ x: cx, y: cy, a, depth: Math.cos(a), w: s * (10 - 6.5 * u) * (0.3 + 0.7 * Math.abs(tw)), flip: tw < 0 });
