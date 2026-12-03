@@ -505,6 +505,10 @@ class ReproductionTests(unittest.TestCase):
                             self.assertTrue((p / file).is_file(), file)
                         self.assertEqual(json.loads((p / 'content/score.json').read_text()), {'frames': 0, 'events': []})
                         self.assertEqual(json.loads((p / 'content/voice.json').read_text()), [])
+                        for font, licence in [('Inter.ttf', 'OFL-inter.txt'), ('JetBrainsMono.ttf', 'OFL-jetbrainsmono.txt')]:
+                            self.assertTrue((p / 'fonts' / font).is_file())
+                            self.assertTrue((p / 'fonts' / licence).is_file())
+                        continue
                     elif entry['id'] == 'comic-history':
                         for file in (entry['renderer_entry'], entry['render_script'], 'FOLEY.md', 'scripts/render_foley.py'):
                             self.assertTrue((p / file).is_file(), file)
