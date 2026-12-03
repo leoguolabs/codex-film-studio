@@ -1185,6 +1185,23 @@
       "image": "docs/readme/frames/sunlit-relay.jpg",
       "image_sha256": "10fe0b9cbf65e5b4f1f158e02dbc53c3986fc36b91c060f5c5e1c237b271e4b8",
       "treatment": "Full decoded frame of the library holds queue, resized for the gallery."
+    },
+    {
+      "style": "desktop-pixel",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/foldline.mp4",
+      "source_sha256": "4ec4d00c854443bedaa68a298e53b8f3bd2548fbcf58ec7e613b4e25fb985877",
+      "title": "Eight Pages, Two Sheets",
+      "title_zh": "八页，两张纸",
+      "seconds": 28.066666666666666,
+      "frame": 842,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/desktop-pixel.jpg",
+      "image_sha256": "76b0f2618c4d79acd4a46411b87f533e0ac1dc7ad38f22aa6129be938ccc5793",
+      "treatment": "Full decoded frame of the beetle arranging the outer sheet of Low Tide."
     }
   ]
 }

@@ -50,7 +50,7 @@ README_CATEGORIES = (
         'scratch-film', 'double-exposure',
     )),
     ('Screens and Interfaces', '屏幕与界面', (
-        'dark-keynote', 'hologram-hud',
+        'dark-keynote', 'desktop-pixel', 'hologram-hud',
     )),
     ('Miniatures and Paper Stages', '微缩模型与纸艺舞台', (
         'workbench-clay', 'popup-storybook', 'sunlit-relay',

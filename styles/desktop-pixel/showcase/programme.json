@@ -1,0 +1,121 @@
+{
+  "release": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/",
+  "films": [
+    {
+      "id": "slipnote",
+      "title": "Slipnote · The Missing Beat",
+      "file": "slipnote.mp4",
+      "stream": "slipnote.mp4",
+      "poster": "slipnote.jpg",
+      "seconds": 59.4,
+      "sha256": "a87bd2ea384c503e4f9cbef544af1bd1d46849cded5933c904dfa3a150fcb217",
+      "caption": "slipnote.vtt",
+      "music": "slipnote-score.m4a",
+      "foley": "slipnote-foley.m4a",
+      "transcript": [
+        {
+          "en": "There’s a beat missing between these two captions.",
+          "at": 1.22
+        },
+        {
+          "en": "This little moth can hear it.",
+          "at": 4.75
+        },
+        {
+          "en": "Drop a caption file onto Slipnote. Each line gets a place on the clock.",
+          "at": 8.55
+        },
+        {
+          "en": "Watch the second line. It starts before the first one ends.",
+          "at": 15.55
+        },
+        {
+          "en": "That red bar is half a second of overlap.",
+          "at": 21.55
+        },
+        {
+          "en": "Grab the left edge, and drag it to the end of the first cue.",
+          "at": 26.25
+        },
+        {
+          "en": "The words stay put. Only the time moves.",
+          "at": 32.02
+        },
+        {
+          "en": "Switch on the dark preview. Watch where the words change.",
+          "at": 37.05
+        },
+        {
+          "en": "The train pulls in. Then the doors open. One line at a time.",
+          "at": 42.55
+        },
+        {
+          "en": "Export the file. The new start time goes with it.",
+          "at": 50.2
+        },
+        {
+          "en": "Same words. Better timing.",
+          "at": 55.6
+        }
+      ]
+    },
+    {
+      "id": "foldline",
+      "title": "Eight Pages, Two Sheets",
+      "file": "foldline.mp4",
+      "stream": "foldline.mp4",
+      "poster": "foldline.jpg",
+      "seconds": 60,
+      "sha256": "4ec4d00c854443bedaa68a298e53b8f3bd2548fbcf58ec7e613b4e25fb985877",
+      "caption": "foldline.vtt",
+      "music": "foldline-score.m4a",
+      "foley": "foldline-foley.m4a",
+      "transcript": [
+        {
+          "en": "Eight pages. Two sheets. Which page goes beside the cover?",
+          "at": 0.65
+        },
+        {
+          "en": "This is Low Tide, a little book about a shore after dark.",
+          "at": 7.65
+        },
+        {
+          "en": "The cover is page one. A setting moon closes the book.",
+          "at": 12.45
+        },
+        {
+          "en": "Choose Booklet. Each sheet will print on both sides.",
+          "at": 17.35
+        },
+        {
+          "en": "Watch page eight. Our beetle puts it to the left of one.",
+          "at": 22.0
+        },
+        {
+          "en": "Turn that sheet over. Two is beside seven.",
+          "at": 29.05
+        },
+        {
+          "en": "Fold the outside sheet. Page one becomes the cover.",
+          "at": 35.1
+        },
+        {
+          "en": "Nest the second sheet inside. The middle opens at four and five.",
+          "at": 40.25
+        },
+        {
+          "en": "Flip to the back. There's our moon, on page eight.",
+          "at": 46.3
+        },
+        {
+          "en": "Save both sheets. They're ready to print and fold.",
+          "at": 51.7
+        },
+        {
+          "en": "Eight pages. Two sheets.",
+          "at": 56.55
+        }
+      ]
+    }
+  ]
+}
