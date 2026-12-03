@@ -3004,5 +3004,45 @@
         }
       ]
     }
+  },
+  "neon-tubes": {
+    "en": {
+      "use": "Tell a story in which one shop sign can answer another across a wet street.",
+      "method": "Mount separate bent-glass poses on a facade. Switch their circuits, carry the glow onto painted boards and mirror the action in rippled asphalt.",
+      "check": "Follow an electrode in close-up, the same action in the street reflection and the sound of the relay at the switch frame.",
+      "best_for": [
+        "A night-street fable",
+        "A character made from switched signs"
+      ],
+      "faq": [
+        {
+          "q": "How does the figure move?",
+          "a": "Each pose occupies a fixed set of glass tubes. A circuit lights one outline and lets the previous one cool."
+        },
+        {
+          "q": "What can I edit?",
+          "a": "The sign words, glass paths, housing, camera, weather and timing all live in the independent production."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用雨夜街道上隔街应答的两块招牌讲故事。",
+      "method": "在外墙上安装几组弯玻璃姿态，依次通电，让招牌受光，再将动作映入被雨滴打散的路面。",
+      "check": "近看电极与管芯，低机位核对倒影的动作方向，并核对继电器响声落在哪一帧。",
+      "best_for": [
+        "夜街寓言",
+        "用招牌换姿态的小角色"
+      ],
+      "faq": [
+        {
+          "q": "角色怎样移动？",
+          "a": "每种姿势各有一组固定的玻璃管。切换电路时，新姿势亮起，上一组熄灭。"
+        },
+        {
+          "q": "工程里能改哪些东西？",
+          "a": "每次制作都能重画灯管、招牌文字和柜体，并调整镜头、雨量和时序。"
+        }
+      ]
+    }
   }
 }

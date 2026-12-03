@@ -144,6 +144,16 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'neon-tubes':
+                        for asset in ('scene.js', 'glass.js', 'gl.js', 'lib.js', 'letters.json',
+                                      'render.mjs', 'ffmpeg_gate.py', 'THIRD-PARTY-MIT.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        from subprocess import run
+                        run(['node', '--input-type=module', '-e',
+                             "import {build,power} from './scene.js'; "
+                             "build(Object.freeze({})); if(power('probe',0,0)!==0) process.exit(1);"],
+                            cwd=p, check=True)
+                        continue
                     contracts = {
                         'countdown': ('scripts/render.py', 'content/film.json', 'views', {}),
                         'pixel-rpg': ('scripts/render.py', 'content/narration.json', 'lines', []),

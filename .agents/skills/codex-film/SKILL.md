@@ -67,6 +67,8 @@ For a copperplate sound revision, use the copied starter’s SOUND.md to edit a 
 
 For Double Exposure, follow the Silver Window style and its standalone silver-window-film kit. Spot recorded materials against the moving contour using the kit’s FOLEY.md. Preserve a reference-free first encode when performing an independent transfer.
 
+For Rainlit Glass (neon-tubes, 霓虹灯管), use the rainlit-glass-film kit. Give a fresh author only the standalone package for an independent second film. Seal its first encode before opening the comparison.
+
 ## Start from the user's brief
 
 A natural-language request is sufficient to start. The Agent

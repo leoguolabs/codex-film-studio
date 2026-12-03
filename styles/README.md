@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**69 styles** · 65 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -777,6 +777,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">Silver Window · Double bill</a> · <a href="../styles/double-exposure/STYLE.md">Style guide</a> · <a href="../styles/double-exposure/prompt.txt">Prompt</a> · <a href="../styles/double-exposure/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle">Preview to come</td>
+<td width="62%" valign="top">
+<sub>70 / <code>neon-tubes</code></sub>
+<h3>Rainlit Glass</h3>
+<sub>雨街霓虹</sub>
+<p>Switched glass figures and shop signs reflected on a rainy street.</p>
+<p><b>Material toolkit</b> · No sample yet</p>
+<sub><a href="../styles/neon-tubes/STYLE.md">Style guide</a> · <a href="../styles/neon-tubes/prompt.txt">Prompt</a> · <a href="../styles/neon-tubes/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -852,6 +863,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) · [Slatefold and Starfold](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) · [The Quiet Surface / One Wing Down](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening) | `public-source-bundle` | `clip` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
+| [雨街霓虹 / Rainlit Glass](neon-tubes/README.md) | `toolkit-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -924,6 +936,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **dark-keynote** — 含1080p舞台、界面绘制、配音和逐帧导出工具。 Includes a 1080p stage, interface primitives, voice and frame export.
 - **scratch-film** — 可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。 Editable needle, hatched dye, projected light and stereo sound with measured English takes.
 - **double-exposure** — 含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。 Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.
+- **neon-tubes** — 含灯管材质、雨地倒影与空白场景接口。 Physical glass stage and blank scene contract.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

@@ -101,7 +101,7 @@ Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2
 
 <!-- capability-summary:start -->
 
-**69 styles** · 65 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -803,6 +803,16 @@ Browse interactive previews in the [online Style Library](https://leoguolabs.git
 <sub>银盐双重曝光</sub>
 <p>Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Enter Silver Window · scroll to develop</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle">Preview to come</td>
+<td width="62%" valign="top">
+<sub>70 / <code>neon-tubes</code></sub>
+<h3>Rainlit Glass</h3>
+<sub>雨街霓虹</sub>
+<p>Switched glass figures and shop signs reflected on a rainy street.</p>
+<p><b>Material toolkit</b> · No sample yet</p>
 </td>
 </tr>
 </table>
