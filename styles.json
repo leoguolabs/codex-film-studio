@@ -4409,7 +4409,8 @@
           "title_zh": "Slatefold 与 Starfold",
           "page": "styles/dark-keynote/showcase/index.html",
           "access": "release",
-          "media_manifest": "styles/dark-keynote/showcase/films.json"
+          "media_manifest": "styles/dark-keynote/showcase/films.json",
+          "anchor": "screening"
         }
       ],
       "renderer_entry": "lib/stage.mjs",
@@ -4420,21 +4421,29 @@
       "landing": {
         "page": "styles/dark-keynote/showcase/index.html",
         "assets": [
+          "styles/dark-keynote/showcase/cinder-veil.webp",
           "styles/dark-keynote/showcase/credits.json",
           "styles/dark-keynote/showcase/films.json",
+          "styles/dark-keynote/showcase/harbour-rushes.webp",
           "styles/dark-keynote/showcase/screening.css",
           "styles/dark-keynote/showcase/screening.js",
           "styles/dark-keynote/showcase/slatefold.jpg",
           "styles/dark-keynote/showcase/slatefold.vtt",
+          "styles/dark-keynote/showcase/stage-mono.woff2",
+          "styles/dark-keynote/showcase/stage-sans.woff2",
           "styles/dark-keynote/showcase/starfold.jpg",
-          "styles/dark-keynote/showcase/starfold.vtt"
+          "styles/dark-keynote/showcase/starfold.vtt",
+          "styles/dark-keynote/showcase/waves.json",
+          "styles/dark-keynote/starter/fonts/OFL-inter.txt",
+          "styles/dark-keynote/starter/fonts/OFL-jetbrainsmono.txt"
         ],
-        "card_action": "Watch the two films",
-        "card_action_zh": "观看两部短片",
-        "readme_action": "Screen the sound edition",
-        "readme_action_zh": "观看声音修订版",
+        "card_action": "Scroll the night sky",
+        "card_action_zh": "滚动拼合星空",
+        "readme_action": "Enter the scrolling star field",
+        "readme_action_zh": "进入滚动星空展厅",
         "title": "Midnight Keynote",
-        "title_zh": "暗夜软件发布"
+        "title_zh": "暗夜软件发布",
+        "pinned_webp_revision": "088c900434943a19ff706f1ba0035eef75fdc1c5"
       }
     },
     {
