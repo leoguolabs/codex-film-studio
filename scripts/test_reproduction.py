@@ -155,6 +155,11 @@ class ReproductionTests(unittest.TestCase):
                         self.assertTrue((p / renderer).is_file())
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertEqual(json.loads((p / inputs).read_text())[field], empty)
+                        if entry['id'] == 'dark-keynote':
+                            for asset in ('FOLEY.md', 'scripts/recorded_contacts.py', 'fonts/Inter.ttf',
+                                          'fonts/JetBrainsMono.ttf', 'fonts/OFL-inter.txt', 'fonts/OFL-jetbrainsmono.txt'):
+                                self.assertTrue((p / asset).is_file(), asset)
+                            self.assertEqual(json.loads((p / 'content/voice.json').read_text()), [])
                         continue
                     if entry['id'] == 'double-exposure':
                         film = json.loads((p / 'film.json').read_text())
@@ -500,15 +505,6 @@ class ReproductionTests(unittest.TestCase):
                         self.assertTrue((p / 'SOUND.md').is_file())
                         timeline = json.loads((p / 'timeline.json').read_text())
                         self.assertEqual((timeline['duration'], timeline['voice']), (0, []))
-                    elif entry['id'] == 'dark-keynote':
-                        for file in (entry['renderer_entry'], 'scripts/render.mjs', 'scripts/recorded_contacts.py', 'FOLEY.md'):
-                            self.assertTrue((p / file).is_file(), file)
-                        self.assertEqual(json.loads((p / 'content/score.json').read_text()), {'frames': 0, 'events': []})
-                        self.assertEqual(json.loads((p / 'content/voice.json').read_text()), [])
-                        for font, licence in [('Inter.ttf', 'OFL-inter.txt'), ('JetBrainsMono.ttf', 'OFL-jetbrainsmono.txt')]:
-                            self.assertTrue((p / 'fonts' / font).is_file())
-                            self.assertTrue((p / 'fonts' / licence).is_file())
-                        continue
                     elif entry['id'] == 'comic-history':
                         for file in (entry['renderer_entry'], entry['render_script'], 'FOLEY.md', 'scripts/render_foley.py'):
                             self.assertTrue((p / file).is_file(), file)
