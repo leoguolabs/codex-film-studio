@@ -1,0 +1,13 @@
+# Drawing a new chart
+
+Use Python 3.11 and the packages in requirements.txt. Supply your own scene.py with FPS, FRAMES and picture(t), which returns a PIL RGB image. Place your authored or sourced terrain and velocity data in the production. For a flat map use a north-up uint8 RGB array and its (west,south,east,north) bounds in consistent planar units. A few thousand pixels across preserves shore detail. Use layered contours, hatching and fine double coastlines.
+
+Build a float32 grid of east/north vector pairs, with north at row zero, sampled from the source data or stated model. Use chart.camera(center, span, tilt, heading) and chart.engrave(plate, bounds, grid, grid_bounds, H, span, t, breaks). Five ascending speed breaks use six ink colours. The defaults produce 1920 × 1080. Keep tilt below 70 degrees. Breaks, wind units and the printed legend must agree. Use chart.project for ground anchors, chart.label, chart.cartouche and chart.caption for type. Draw land markings below the paths and important readings above. For close views, generate the field grid around the current viewport with generous margins.
+
+Render a proof with python render.py --still 0. Run python render.py --jobs 3 for the numbered high-quality frames. Supply a 48 kHz audio/mix.wav, then run python render.py --movie. The included gate waits for other FFmpeg processes before encoding. Keep accepted audio and source inputs available for offline rebuilds.
+
+Keep the accepted voice and score in the project with their actual source details. A retained PCM track is sufficient for offline replay. Correctly paired FFmpeg guards use /tmp/codex-film-ffmpeg.lock and also inspect the process list. If preparing full-frame stills for inspection, preserve the first accepted encode and give per-frame data a separate directory from rendered frames.
+
+For exhaustive comparison, run python compare.py scan reference.mp4 review/reference and python compare.py scan film.mp4 review/film. Supply matched shot intervals as a JSON array. Each object has a role, a ref interval and a new interval, in zero-based frames with the end excluded. Cover every frame of both films. Run python compare.py pair review/reference review/film review/paired roles.json. The two CSVs preserve all pairings and individual differences. The decoded optical flow includes camera movement. Check fixed details and moving ink in the same consecutive crop to distinguish the two.
+
+Use blend_camera_poses(departure, arrival, progress) in an overlap between survey moves. Pass poses as east, north, span, tilt and heading. Render the resulting pose with camera and engrave so the landmarks stay registered while changing scale.

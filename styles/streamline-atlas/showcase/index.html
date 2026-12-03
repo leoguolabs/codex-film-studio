@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><meta
+      name="theme-color"
+      content="#f2ead7" /><title>Wind &amp; Water · Streamline Atlas</title
+    ><meta
+      name="description"
+      content="Scroll through two engraved charts of wind and tidal flow, then watch The Still Eye and The Tidal Throat." /><link
+      rel="icon"
+      href="../../../catalog/mark.svg" /><script>
+      if (new URLSearchParams(location.search).get("lang") === "zh")
+        document.documentElement.lang = "zh-CN";</script
+    ><link rel="preload" as="image" href="wind.webp" /><link
+      rel="stylesheet"
+      href="atlas.css" /><script type="module" src="atlas.mjs"></script
+    ><script type="module" src="../../../catalog/agent-start.mjs"></script
+  ></head>
+  <body
+    ><header
+      ><a class="back" data-home href="../../../?lang=en#library"
+        >← <span lang="en">All styles</span><span lang="zh">全部风格</span></a
+      ><a class="identity" href="#atlas"
+        ><svg viewBox="0 0 50 56" fill="none" aria-hidden="true">
+          <circle cx="25" cy="30" r="17" />
+          <path d="M25 4v50M3 30h44M11 16l28 28m0-28L11 44" />
+          <path class="ink" d="M25 9l5 21-5-3-5 3z" />
+          <path d="M25 48l-5-18 5 4 5-4z" /></svg
+        ><span
+          ><span lang="en">Streamline Atlas</span
+          ><span lang="zh">流线图志</span></span
+        ></a
+      ><nav aria-label="Language"
+        ><a href="?lang=en" data-language="en" lang="en">EN</a><i>/</i
+        ><a href="?lang=zh" data-language="zh" lang="zh">中文</a></nav
+      ></header
+    >
+    <main
+      ><section id="atlas" class="scrollbook"
+        ><div class="spread"
+          ><div class="words"
+            ><div class="leaves"
+              ><article class="leaf" data-leaf="0"
+                ><p class="kicker"
+                  ><i></i
+                  ><span lang="en">Northern Bahamas · September 2019</span
+                  ><span lang="zh">北巴哈马 · 2019 年 9 月</span></p
+                ><h1
+                  ><span lang="en">Wind <i>&amp;</i><br /><em>Water</em></span
+                  ><span lang="zh">风眼<em>与</em><br />潮汐</span></h1
+                ><p class="intro"
+                  ><span lang="en"
+                    >In the Bahamas, a storm turns around an eye that barely
+                    moves. In an imaginary sound, a tide rushes between two
+                    headlands.</span
+                  ><span lang="zh"
+                    >在巴哈马，飓风绕着一个几乎不动的风眼旋转。在一条虚构的海峡里，潮水从两座岬角之间加速穿过。</span
+                  ></p
+                ></article
+              ><article class="leaf" data-leaf="1" hidden
+                ><p class="kicker"
+                  ><i></i><span lang="en">From one fix to the next</span
+                  ><span lang="zh">从一次定位到下一次</span></p
+                ><h2
+                  ><span lang="en">The still<br /><em>eye.</em></span
+                  ><span lang="zh">风眼<br /><em>近乎静止。</em></span></h2
+                ><p class="intro"
+                  ><span lang="en"
+                    >Twelve hours separate two fixes over Grand Bahama. They lie
+                    just 24 kilometres apart. At the second fix, the storm’s
+                    strongest sustained wind still reached 105 knots.</span
+                  ><span lang="zh"
+                    >在大巴哈马岛上空，两次风眼定位相隔十二小时，直线距离却只有
+                    24 公里。第二次定位时，风暴最强持续风速仍达 105 节。</span
+                  ></p
+                ></article
+              ><article class="leaf" data-leaf="2" hidden
+                ><p class="kicker"
+                  ><i></i
+                  ><span lang="en">Selkie Sound · An idealised channel</span
+                  ><span lang="zh">塞尔基海峡 · 理想化水道</span></p
+                ><h2
+                  ><span lang="en">Through the<br /><em>narrows.</em></span
+                  ><span lang="zh">潮水<br /><em>穿过狭口。</em></span></h2
+                ><p class="intro"
+                  ><span lang="en"
+                    >The banks draw together, from 240 metres across to 80. The
+                    same water must pass between them. At a fixed depth, the
+                    current triples in speed.</span
+                  ><span lang="zh"
+                    >两岸渐渐靠近，水道由 240 米收窄至 80
+                    米。水深不变，同样多的水要从这里通过，流速就升到了三倍。</span
+                  ></p
+                ></article
+              ></div
+            ><div class="turn"
+              ><span class="turn-mark" aria-hidden="true">↕</span
+              ><span
+                ><span lang="en">Scroll the chart</span
+                ><span lang="zh">滚动翻阅海图</span></span
+              ><span class="leafmarks"
+                ><button
+                  type="button"
+                  data-view="0"
+                  aria-label="Wide chart"
+                ></button
+                ><button
+                  type="button"
+                  data-view="1"
+                  aria-label="Eye fixes"
+                ></button
+                ><button
+                  type="button"
+                  data-view="2"
+                  aria-label="Tidal sound"
+                ></button></span></div
+            ><a class="skip" href="#screening"
+              ><span lang="en">Go to the films</span
+              ><span lang="zh">直接看影片</span> ↓</a
+            ></div
+          >
+          <figure class="chart"
+            ><div class="engraving"
+              ><img id="fallback" alt="" src="wind.webp" /><canvas
+                id="field"
+                role="img"
+                aria-label="Engraved wind and tidal charts"
+              ></canvas
+              ><div class="neatline" aria-hidden="true"></div
+              ><div class="north"
+                ><b>N</b
+                ><svg viewBox="0 0 50 56" fill="none" aria-hidden="true">
+                  <circle cx="25" cy="30" r="17" />
+                  <path d="M25 4v50M3 30h44M11 16l28 28m0-28L11 44" />
+                  <path class="ink" d="M25 9l5 21-5-3-5 3z" />
+                  <path d="M25 48l-5-18 5 4 5-4z" /></svg></div
+              ><span class="chart-stamp" id="plateTag"
+                >DORIAN · 02 SEP 2019 / 18 UTC</span
+              ></div
+            ><figcaption
+              ><span id="plateName"
+                ><span lang="en">Plate I · The wind field</span
+                ><span lang="zh">图版一 · 风场</span></span
+              ><span class="inks" role="img" aria-label="Wind speed thresholds in knots"
+                ><i></i><i></i><i></i><i></i><i></i><i></i></span
+              ><span id="units"
+                ><span lang="en">Wind / kt</span
+                ><span lang="zh">风速 / 节</span></span
+              ></figcaption
+            ></figure
+          ></div
+        ></section
+      >
+      <section id="screening" class="screening"
+        ><div class="inner"
+          ><div class="rule"
+            ><span lang="en">Screening room</span><span lang="zh">放映厅</span
+            ><i></i><span>48″ + 38″</span></div
+          ><h2
+            ><span lang="en">Two charts in <em>motion.</em></span
+            ><span lang="zh">当海图<em>动起来。</em></span></h2
+          ><div class="filmgrid"
+            ><article class="film"
+              ><div class="filmhead"
+                ><p class="kicker"
+                  ><span lang="en">Northern Bahamas, 2019</span
+                  ><span lang="zh">北巴哈马，2019 年</span></p
+                ><h3
+                  ><span lang="en">The Still Eye</span
+                  ><span lang="zh">几乎不动的风眼</span></h3
+                ></div
+              >
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="the-still-eye.webp"
+                aria-label="The Still Eye"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-screen.mp4"
+                ><track
+                  kind="captions"
+                  srclang="en"
+                  label="English"
+                  src="the-still-eye.vtt"
+              /></video>
+              <div class="filmfoot"
+                ><span
+                  >00:48 &nbsp;·&nbsp; <span lang="en">English</span
+                  ><span lang="zh">英语</span></span
+                ><a
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4"
+                  ><span lang="en">1080p original ↓</span
+                  ><span lang="zh">1080p 原片 ↓</span></a
+                ></div
+              ><p
+                ><span lang="en"
+                  >Follow the six-hour fixes of Hurricane Dorian. The ink colour
+                  gives the speed of the swirling wind, while the shrinking gaps
+                  between the dots tell you how slowly the centre
+                  travelled.</span
+                ><span lang="zh"
+                  >跟随多里安飓风每六小时一次的定位。环绕风眼的墨线用颜色表示风速，定位点之间越来越短的距离则记录风眼前行的速度。</span
+                ></p
+              ></article
+            ><article class="film"
+              ><div class="filmhead"
+                ><p class="kicker"
+                  ><span lang="en">Selkie Sound, an imagined coast</span
+                  ><span lang="zh">塞尔基海峡，一段虚构的海岸</span></p
+                ><h3
+                  ><span lang="en">The Tidal Throat</span
+                  ><span lang="zh">潮过狭口</span></h3
+                ></div
+              >
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="the-tidal-throat.webp"
+                aria-label="The Tidal Throat"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-screen.mp4"
+                ><track
+                  kind="captions"
+                  srclang="en"
+                  label="English"
+                  src="the-tidal-throat.vtt"
+              /></video>
+              <div class="filmfoot"
+                ><span
+                  >00:38 &nbsp;·&nbsp; <span lang="en">English</span
+                  ><span lang="zh">英语</span></span
+                ><a
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat.mp4"
+                  ><span lang="en">1080p original ↓</span
+                  ><span lang="zh">1080p 原片 ↓</span></a
+                ></div
+              ><p
+                ><span lang="en"
+                  >Move between two cross-sections of the same tide. Hold the
+                  water ten metres deep and see what changes when the banks
+                  close in.</span
+                ><span lang="zh"
+                  >沿同一股潮水穿过两个断面。将水深固定在十米，看看两岸靠近时，水会发生什么变化。</span
+                ></p
+              ></article
+            ></div
+          ></div
+        ></section
+      >
+      <section class="sound"
+        ><div class="inner"
+          ><div class="rule"
+            ><span lang="en">Sound room</span><span lang="zh">声音室</span
+            ><i></i><span>♫</span></div
+          ><div class="soundgrid"
+            ><div
+              ><h2
+                ><span lang="en">Listen to<br />the <em>paper.</em></span
+                ><span lang="zh">听见<em>纸张。</em></span></h2
+              ><p
+                ><span lang="en"
+                  >A pencil makes landfall. A tap sets a fix. Play the recorded
+                  marks on their own, or hear the two chamber scores generated
+                  in Google Gemini.</span
+                ><span lang="zh"
+                  >铅笔落在海岸，轻敲标出定位点。可以单听纸面上的拟音，也可以听
+                  Google Gemini 为两部影片分别生成的室内乐。</span
+                ></p
+              ></div
+            ><div class="sounddesk"
+              ><div class="tracks"
+                ><button
+                  type="button"
+                  data-stem="the-still-eye-score"
+                  aria-pressed="false"
+                  ><b
+                    ><span lang="en">The Still Eye</span
+                    ><span lang="zh">几乎不动的风眼</span></b
+                  ><span
+                    ><span lang="en">Score</span><span lang="zh">配乐</span>
+                    <i aria-hidden="true">▷</i></span
+                  ></button
+                ><button
+                  type="button"
+                  data-stem="the-still-eye-foley"
+                  aria-pressed="false"
+                  ><b
+                    ><span lang="en">The Still Eye</span
+                    ><span lang="zh">几乎不动的风眼</span></b
+                  ><span
+                    ><span lang="en">Foley</span><span lang="zh">拟音</span>
+                    <i aria-hidden="true">▷</i></span
+                  ></button
+                ><button
+                  type="button"
+                  data-stem="the-tidal-throat-score"
+                  aria-pressed="false"
+                  ><b
+                    ><span lang="en">The Tidal Throat</span
+                    ><span lang="zh">潮过狭口</span></b
+                  ><span
+                    ><span lang="en">Score</span><span lang="zh">配乐</span>
+                    <i aria-hidden="true">▷</i></span
+                  ></button
+                ><button
+                  type="button"
+                  data-stem="the-tidal-throat-foley"
+                  aria-pressed="false"
+                  ><b
+                    ><span lang="en">The Tidal Throat</span
+                    ><span lang="zh">潮过狭口</span></b
+                  ><span
+                    ><span lang="en">Foley</span><span lang="zh">拟音</span>
+                    <i aria-hidden="true">▷</i></span
+                  ></button
+                ></div
+              ><figure class="soundgraph"
+                ><canvas
+                  id="wave"
+                  width="800"
+                  height="78"
+                  aria-hidden="true"
+                ></canvas></figure
+              ><audio
+                id="audio"
+                controls
+                preload="none"
+                aria-label="Sound room"
+              ></audio
+              ><p id="now" aria-live="polite"></p></div></div></div
+      ></section>
+      <section class="colophon"
+        ><div class="inner"
+          ><div class="rule"
+            ><span lang="en">Chartmaker’s notes</span
+            ><span lang="zh">制图者手记</span><i></i></div
+          ><div class="notes"
+            ><div
+              ><h2
+                ><span lang="en">Reading the <em>ink.</em></span
+                ><span lang="zh">读懂<em>墨线。</em></span></h2
+              ></div
+            ><div
+              ><p
+                ><span lang="en"
+                  >Follow one stroke for direction. Read its ink colour against
+                  the speed key. Coastlines, fixes and moving marks all share
+                  the same map, so a turn of the chart keeps each trace in
+                  place.</span
+                ><span lang="zh"
+                  >顺着一笔墨线读方向，对照图例的墨色读速度。海岸、定位点和移动的笔迹共用一张底图，转动视角时也依然对齐。</span
+                ></p
+              ><p
+                ><span lang="en"
+                  >Dorian’s centre fixes and maximum winds come from the US
+                  National Hurricane Center. The surrounding lines are a model.
+                  Selkie Sound is an idealised experiment with constant depth
+                  and discharge.</span
+                ><span lang="zh"
+                  >多里安的风眼定位和最大风速来自美国国家飓风中心。周围的流线由模型推算。塞尔基海峡则是一场固定水深与流量的理想化实验。</span
+                ></p
+              >
+              <details
+                ><summary
+                  ><span lang="en">Sources &amp; recording credits</span
+                  ><span lang="zh">资料与录音署名</span></summary
+                ><p
+                  ><a
+                    href="https://www.nhc.noaa.gov/data/tcr/AL052019_Dorian.pdf"
+                    ><span lang="en">NHC · Hurricane Dorian</span
+                    ><span lang="zh">美国国家飓风中心 · 多里安报告</span></a
+                  >
+                  ·
+                  <a href="https://www.naturalearthdata.com/about/terms-of-use/"
+                    ><span lang="en">Natural Earth coastlines</span
+                    ><span lang="zh">Natural Earth 海岸线</span></a
+                  >
+                  ·
+                  <a
+                    href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+                    ><span lang="en">Mapzen terrain</span
+                    ><span lang="zh">Mapzen 地形</span></a
+                  ></p
+                ><p
+                  ><span lang="en">Field chart inspiration</span
+                  ><span lang="zh">图志风格参考</span> ·
+                  <a
+                    href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/flow-field/"
+                    ><span lang="en">Lemo-Opuscar / Flow Field</span
+                    ><span lang="zh">Lemo-Opuscar / 流场风线</span></a
+                  ></p
+                ><p
+                  >CC0 ·
+                  <a href="https://freesound.org/people/OwlStorm/sounds/320151/"
+                    ><span lang="en">OwlStorm / pencil</span
+                    ><span lang="zh">OwlStorm / 铅笔</span></a
+                  >
+                  ·
+                  <a
+                    href="https://opengameart.org/content/various-paper-sound-effects"
+                    ><span lang="en">Luckius / paper</span
+                    ><span lang="zh">Luckius / 纸张</span></a
+                  >
+                  ·
+                  <a href="https://opengameart.org/content/sound-effects-pack"
+                    ><span lang="en">OwlishMedia / taps</span
+                    ><span lang="zh">OwlishMedia / 轻敲</span></a
+                  ></p
+                ></details
+              >
+              <details
+                ><summary
+                  ><span lang="en">Make a Streamline Atlas film</span
+                  ><span lang="zh">用流线图志制作影片</span></summary
+                ><film-agent-start
+                  style-id="streamline-atlas"
+                ></film-agent-start
+                ><p
+                  ><a
+                    href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/streamline-atlas"
+                    ><span lang="en">Open the style guide ↗</span
+                    ><span lang="zh">查看风格手册 ↗</span></a
+                  ></p
+                ></details
+              ></div
+            ></div
+          ></div
+        ></section
+      ></main
+    ><footer class="inner"
+      ><a data-home href="../../../?lang=en#library"
+        >← <span lang="en">All styles</span><span lang="zh">全部风格</span></a
+      ><a href="#atlas"
+        ><span lang="en">Back to the chart</span
+        ><span lang="zh">回到海图</span> ↑</a
+      ></footer
+    ></body
+  ></html
+>

@@ -1,0 +1,34 @@
+{
+  "release": "firefly-nocturne-screenings-v1",
+  "archive": {
+    "name": "firefly-listening-room-v1.tar.gz",
+    "bytes": 688111,
+    "sha256": "b48fd629876493a86e53dd62bcf43e45458cf93d0e2f0925601ac3b8ae7b54d8",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/firefly-listening-room-v1.tar.gz"
+  },
+  "files": [
+    "media/catch-foley.mp3",
+    "media/catch-print.webp",
+    "media/catch-score.mp3",
+    "media/catch.vtt",
+    "media/films.json",
+    "media/gold-foley.mp3",
+    "media/gold-print.webp",
+    "media/gold-score.mp3",
+    "media/gold.vtt"
+  ],
+  "videos": [
+    {
+      "name": "a-passenger-of-gold.mp4",
+      "bytes": 33090032,
+      "sha256": "25655965994c0746268d7fc58a0402ec40652ab6c03d8a39b729ba10b53e057b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4"
+    },
+    {
+      "name": "the-night-catch.mp4",
+      "bytes": 13259251,
+      "sha256": "1c4c69105fd683fdbcb74abfdd0f55cbb317fc13c6cbada1d2ec39d252f731a4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/the-night-catch.mp4"
+    }
+  ]
+}

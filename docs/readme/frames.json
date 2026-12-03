@@ -1168,6 +1168,91 @@
       "image": "docs/readme/frames/scratch-film.jpg",
       "image_sha256": "649b222a7a8470e5aa153303588fddbc220fb6ae9429c8b689c9ea169f8c4c14",
       "treatment": "Decoded film frame, resized with its full composition."
+    },
+    {
+      "style": "sunlit-relay",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/sunlit-card-relay-screening-v1/first-in-line.mp4",
+      "source_sha256": "ab504c3eb62c760dac5a322cbf6a5f5efe4cd6cb7c68bdd3292b2c4d24cb23c5",
+      "title": "First in Line",
+      "title_zh": "轮到你了",
+      "seconds": 21.666666666666668,
+      "frame": 650,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/sunlit-relay.jpg",
+      "image_sha256": "10fe0b9cbf65e5b4f1f158e02dbc53c3986fc36b91c060f5c5e1c237b271e4b8",
+      "treatment": "Full decoded frame of the library holds queue, resized for the gallery."
+    },
+    {
+      "style": "desktop-pixel",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/foldline.mp4",
+      "source_sha256": "4ec4d00c854443bedaa68a298e53b8f3bd2548fbcf58ec7e613b4e25fb985877",
+      "title": "Eight Pages, Two Sheets",
+      "title_zh": "八页，两张纸",
+      "seconds": 28.066666666666666,
+      "frame": 842,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/desktop-pixel.jpg",
+      "image_sha256": "76b0f2618c4d79acd4a46411b87f533e0ac1dc7ad38f22aa6129be938ccc5793",
+      "treatment": "Full decoded frame of the beetle arranging the outer sheet of Low Tide."
+    },
+    {
+      "style": "phosphor-scope",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/the-circle-that-draws-a-line.mp4",
+      "source_sha256": "3f8d0078c78b2010f12e5a6adf39ddff3ee2e5219845e97975a77214244b6e2d",
+      "title": "The Circle That Draws a Line",
+      "title_zh": "画直线的圆",
+      "seconds": 6.083333333333333,
+      "frame": 146,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/phosphor-scope.jpg",
+      "image_sha256": "2a7a0e1c49c95a8d64902ff160ae9a85bd88f67216862d7cd47dba540c4112c5",
+      "treatment": "Complete decoded frame, resized."
+    },
+    {
+      "style": "streamline-atlas",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4",
+      "source_sha256": "5ee723b845d77c1822feaabc997725a26b7c4026edd6103a59111b0da6d0f05c",
+      "title": "The Still Eye",
+      "title_zh": "几乎不动的风眼",
+      "seconds": 25.9,
+      "frame": 777,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/streamline-atlas.jpg",
+      "image_sha256": "3e10378a2775764b3c3caa91b2c4db8615d1b358df6561efa95384e88f7b11f9",
+      "treatment": "A full decoded frame with the wind legend and six-hour fixes."
+    },
+    {
+      "style": "firefly-pointillism",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4",
+      "source_sha256": "25655965994c0746268d7fc58a0402ec40652ab6c03d8a39b729ba10b53e057b",
+      "title": "A Passenger of Gold",
+      "title_zh": "一粒金色的乘客",
+      "seconds": 16.35,
+      "frame": 981,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/firefly-pointillism.jpg",
+      "image_sha256": "6f56cb454bc1e3770db2eca6da08954f51eab935acd46b0f158c830efc872c59",
+      "treatment": "Full decoded film frame, resized for the gallery."
     }
   ]
 }

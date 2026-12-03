@@ -1,0 +1,51 @@
+WEBVTT
+
+1
+00:00:01.550 --> 00:00:03.993
+Can a circle draw
+a perfectly straight line?
+
+2
+00:00:05.583 --> 00:00:09.169
+Fix this outer ring.
+Roll a wheel inside it without slipping.
+
+3
+00:00:10.208 --> 00:00:14.636
+Make the wheel exactly half as wide as the ring.
+Put a bright mark on its rim.
+
+4
+00:00:15.667 --> 00:00:19.857
+Follow its centre. As the centre goes up,
+the wheel turns the other way.
+
+5
+00:00:20.708 --> 00:00:25.099
+The mark falls below the centre
+by exactly the distance the centre rises.
+
+6
+00:00:25.917 --> 00:00:29.584
+Look at their heights over time.
+One rises while the other falls.
+
+7
+00:00:31.000 --> 00:00:35.095
+Freeze the wheel at the top.
+Its centre is one unit above the axis.
+
+8
+00:00:35.917 --> 00:00:40.339
+The mark sits one unit below the centre.
+Add the two heights and you get zero.
+
+9
+00:00:41.500 --> 00:00:46.413
+At every angle, those vertical motions cancel.
+The mark stays on one straight line.
+
+10
+00:00:47.500 --> 00:00:51.540
+Across and back, the mark travels
+the full diameter of the outer ring.

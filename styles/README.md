@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**76 styles** · 72 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -778,9 +778,75 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en"><img src="../docs/readme/frames/desktop-pixel.jpg" alt="Desktop Pixel Theatre — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>70 / <code>desktop-pixel</code></sub>
+<h3>Desktop Pixel Theatre</h3>
+<sub>像素桌面剧场</sub>
+<p>An original pixel performer works inside a sharply drawn desktop application.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en">Scroll the desk and watch both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">The little night shift · two short films</a> · <a href="../styles/desktop-pixel/STYLE.md">Style guide</a> · <a href="../styles/desktop-pixel/prompt.txt">Prompt</a> · <a href="../styles/desktop-pixel/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en"><img src="../docs/readme/frames/sunlit-relay.jpg" alt="Sunlit Card Relay — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>71 / <code>sunlit-relay</code></sub>
+<h3>Sunlit Card Relay</h3>
+<sub>日光纸卡接力</sub>
+<p>A continuous perspective flight across printed interface cards on a sunlit desk, following an articulated pixel toy.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en">Explore the desk and watch both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening">Two films, one desk</a> · <a href="../styles/sunlit-relay/STYLE.md">Style guide</a> · <a href="../styles/sunlit-relay/prompt.txt">Prompt</a> · <a href="../styles/sunlit-relay/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
 <td width="38%" valign="middle">Preview to come</td>
 <td width="62%" valign="top">
-<sub>70 / <code>neon-tubes</code></sub>
+<sub>72 / <code>copper-signal</code></sub>
+<h3>Copper Signal</h3>
+<sub>铜迹信号</sub>
+<p>Follow a moving signal through nested green circuit boards, gold pads and etched component footprints.</p>
+<p><b>Executable production kit</b> · No sample yet</p>
+<sub><a href="../styles/copper-signal/STYLE.md">Style guide</a> · <a href="../styles/copper-signal/prompt.txt">Prompt</a> · <a href="../styles/copper-signal/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en"><img src="../docs/readme/frames/firefly-pointillism.jpg" alt="Firefly Nocturne — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>73 / <code>firefly-pointillism</code></sub>
+<h3>Firefly Nocturne</h3>
+<sub>萤光点彩</sub>
+<p>A grain of pollen crosses a pond. A mailbag catches a train. Follow the light through two pointillist nights.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">Two films after dark</a> · <a href="../styles/firefly-pointillism/STYLE.md">Style guide</a> · <a href="../styles/firefly-pointillism/prompt.txt">Prompt</a> · <a href="../styles/firefly-pointillism/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en"><img src="../docs/readme/frames/streamline-atlas.jpg" alt="Streamline Atlas — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>74 / <code>streamline-atlas</code></sub>
+<h3>Streamline Atlas</h3>
+<sub>流线图志</sub>
+<p>Follow a nearly stationary hurricane eye and a tide racing through a narrow sound on two engraved charts.</p>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en">Explore the charts and watch both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">Wind &amp; Water · Two chart films</a> · <a href="../styles/streamline-atlas/STYLE.md">Style guide</a> · <a href="../styles/streamline-atlas/prompt.txt">Prompt</a> · <a href="../styles/streamline-atlas/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en"><img src="../docs/readme/frames/phosphor-scope.jpg" alt="Phosphor Scope — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>75 / <code>phosphor-scope</code></sub>
+<h3>Phosphor Scope</h3>
+<sub>荧光示波器</sub>
+<p>An analogue vector beam draws a mathematical argument on dark green glass.</p>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en">Roll the wheel and screen both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening">Two studies on glass</a> · <a href="../styles/phosphor-scope/STYLE.md">Style guide</a> · <a href="../styles/phosphor-scope/prompt.txt">Prompt</a> · <a href="../styles/phosphor-scope/starter">Project files</a></sub>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle">Preview to come</td>
+<td width="62%" valign="top">
+<sub>76 / <code>neon-tubes</code></sub>
 <h3>Rainlit Glass</h3>
 <sub>雨街霓虹</sub>
 <p>Switched glass figures and shop signs reflected on a rainy street.</p>
@@ -863,6 +929,12 @@ Ask your Agent to open local showcases and check their retained project files.
 | [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) · [Slatefold and Starfold](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) · [The Quiet Surface / One Wing Down](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening) | `public-source-bundle` | `clip` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
+| [像素桌面剧场 / Desktop Pixel Theatre](desktop-pixel/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en) · [The little night shift · two short films](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [日光纸卡接力 / Sunlit Card Relay](sunlit-relay/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [Two films, one desk](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [铜迹信号 / Copper Signal](copper-signal/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `local-source-bundle` | `not-yet-revalidated` |
+| [萤光点彩 / Firefly Nocturne](firefly-pointillism/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en) · [Two films after dark](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [流线图志 / Streamline Atlas](streamline-atlas/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [Wind & Water · Two chart films](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [荧光示波器 / Phosphor Scope](phosphor-scope/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en) · [Two studies on glass](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
 | [雨街霓虹 / Rainlit Glass](neon-tubes/README.md) | `toolkit-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
@@ -936,6 +1008,12 @@ Ask your Agent to open local showcases and check their retained project files.
 - **dark-keynote** — 含1080p舞台、界面绘制、配音和逐帧导出工具。 Includes a 1080p stage, interface primitives, voice and frame export.
 - **scratch-film** — 可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。 Editable needle, hatched dye, projected light and stereo sound with measured English takes.
 - **double-exposure** — 含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。 Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.
+- **desktop-pixel** — 已含桌面渲染器、像素角色画笔、镜头、混音与串行编码。 Frame-addressed screen renderer, sprite primitives, camera, audio and a gated encoder.
+- **sunlit-relay** — 可编辑纸卡舞台、立体像素角色与离线渲染工具。 Editable WebGL paper stage, voxel rig and offline renderer.
+- **copper-signal** — 含电路板材质、镜头和渲染套件，每支影片重新创作电路和声音。 Editable PCB material engine, camera and rendering kit; author the circuit and sound for each production.
+- **firefly-pointillism** — 含五层焦面光点绘制器、空白工作包和两部公开英文短片。 Five-plane point renderer, blank starter and two public English films.
+- **streamline-atlas** — 提供空白流场绘制工具和两部原创英文影片。 Blank vector-field renderer and two original English films.
+- **phosphor-scope** — 提供空白矢量绘制工具，两部原创短片已公开展映。 Blank vector renderer and two published original films.
 - **neon-tubes** — 含灯管材质、雨地倒影与空白场景接口。 Physical glass stage and blank scene contract.
 
 Publication, executable rendering, source access and rebuild scope are independent.
