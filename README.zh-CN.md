@@ -38,7 +38,7 @@
 > ### 🎬 69 种视觉风格与 Codex 插件一键打包
 > 风格库现已收录 **69 种风格**——涵盖白板手绘、孔版印刷、宣纸水墨、80 年代赛璐璐、黑白漫画分格、暗夜发布会等，其中 **65 个风格自带可直接运行的制作包**，并支持一键打包安装为本地 Codex 插件。
 
-- **新增多款风格与在线展映厅**：上线 [*胶片直刻*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh)（`scratch-film`）、*银盐双重曝光*（`double-exposure`）、*暗夜软件发布*（`dark-keynote`）等风格，配套逐帧踩点拟音（Foley）与在线预览。
+- **新增多款风格与在线展映厅**：上线 [*胶片直刻*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh)（`scratch-film`）、[*银盐双重曝光*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh)（`double-exposure`）、*暗夜软件发布*（`dark-keynote`）等风格，配套逐帧踩点拟音（Foley）与在线预览。
 - **统一的工程操作命令**：生成的独立项目自带 `doctor`、`check`、`preview`、`build`、`verify` 和 `serve` 命令，环境自检、快速预览和成片验收一步到位。
 - **透明的能力与复刻标注**：每种风格有没有内置渲染器、有没有公开样片、能不能拿到原片工程，都在[能力一览表](styles/README.md#capabilities--能力与网页)里写得明明白白。
 
