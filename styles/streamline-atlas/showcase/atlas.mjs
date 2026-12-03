@@ -84,7 +84,9 @@ function changeLeaf() {
     zh = language === "zh";
   $("#plateTag").textContent = tide
     ? "SELKIE SOUND · Q = 1,200 m³/s"
-    : "DORIAN · 26.8° N";
+    : zh
+      ? "多里安 · 9月2日 18 UTC"
+      : "DORIAN · 02 SEP 2019 / 18 UTC";
   $("#plateName").textContent = tide
     ? zh
       ? "图版二 · 潮道"
@@ -92,6 +94,16 @@ function changeLeaf() {
     : zh
       ? "图版一 · 风场"
       : "Plate I · The wind field";
+  const stops = tide
+    ? ["0", ".56", ".70", ".87", "1.06", "1.30+"]
+    : ["0", "34", "64", "83", "96", "137+"];
+  all(".inks i").forEach(
+    (swatch, index) => (swatch.dataset.stop = stops[index]),
+  );
+  $(".inks").setAttribute(
+    "aria-label",
+    (zh ? "各档速度下限 " : "Speed thresholds ") + stops.join(", "),
+  );
   $("#units").textContent = tide
     ? zh
       ? "流速 / 米每秒"
