@@ -3044,5 +3044,45 @@
         }
       ]
     }
+  },
+  "desktop-pixel": {
+    "en": {
+      "use": "Give a small software operation a visible cause and effect.",
+      "method": "A newly drawn pixel actor grips the control in window coordinates. The camera follows it from input through export.",
+      "check": "The actor should land on the same control during the zoom. Open the exported result to check the change.",
+      "best_for": [
+        "A precise edit in a real tool",
+        "A software process with a printable result"
+      ],
+      "faq": [
+        {
+          "q": "What can I try on the night desk?",
+          "a": "Roll the wheel to shift a subtitle and fold a printed guide. Both films also have working desks you can open."
+        },
+        {
+          "q": "Where can I hear the characters without music?",
+          "a": "In the listening room, choose Wings & keys for the moth or Shell & paper for the beetle. Each uses the effects stem from its film."
+        }
+      ]
+    },
+    "zh": {
+      "use": "让观众看清软件里一个小动作改变了什么。",
+      "method": "新画的像素角色抓住窗口里的控件，镜头跟着它从打开文件走到导出。",
+      "check": "放大时，角色的脚仍应落在同一个控件上。打开导出的文件，检查实际变化。",
+      "best_for": [
+        "演示一个精细的软件编辑动作",
+        "从软件操作走到纸面作品"
+      ],
+      "faq": [
+        {
+          "q": "夜班桌面可以怎么玩？",
+          "a": "用滚轮推迟一行字幕，再折起海岸小志。两部片里的工作台也都能单独打开。"
+        },
+        {
+          "q": "在哪里可以单独听到角色的声音？",
+          "a": "在听音室里选择 Wings & keys 听飞蛾，或选 Shell & paper 听甲虫。两条都是从对应成片中分出的音效。"
+        }
+      ]
+    }
   }
 }

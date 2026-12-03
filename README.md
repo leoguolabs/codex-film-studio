@@ -38,6 +38,7 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 > ### 🎬 Film Styles & Bundled Codex Plugin
 > Browse the [style categories](#the-styles) to find production kits for whiteboard explainers, print animation, cel cartoons, and more. The library also includes a one-step Codex plugin packager.
 
+- Work the night shift in [**Desktop Pixel Theatre**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en). Scroll to repair a subtitle, fold a coastal guide, and watch the two films.
 - Roll the desk forward in [**Sunlit Card Relay**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en). A little book walks to the holds shelf, and two beetles run the ticket booth in the second film.
 - **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and [*Midnight Keynote*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) (`dark-keynote`) with frame-accurate Foley and online previews.
 - **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
@@ -102,7 +103,7 @@ Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2
 
 <!-- capability-summary:start -->
 
-**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**71 styles** · 67 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -502,6 +503,11 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening"><img src="docs/readme/motion/dark-keynote.gif" alt="Midnight Keynote — animated film preview" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><strong>Midnight Keynote</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening">Watch sample</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en"><img src="docs/readme/motion/desktop-pixel.gif" alt="Desktop Pixel Theatre — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en"><strong>Desktop Pixel Theatre</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=en#screening"><img src="docs/readme/motion/hologram-hud.gif" alt="Sci-fi Hologram HUD — animated film preview" width="240"></a><br>

@@ -986,6 +986,20 @@
       "sha256": "7a5c9c59dbebd897583ae62e2c2ef0cb605756195acf8caddf423d404ad41a3a",
       "frames": 19,
       "public_showcase": "styles/sunlit-relay/showcase/index.html"
+    },
+    {
+      "style": "desktop-pixel",
+      "title": "Eight Pages, Two Sheets",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/foldline.mp4",
+      "start_seconds": 25,
+      "duration_seconds": 2.5,
+      "fps": 10,
+      "width": 320,
+      "height": 180,
+      "bytes": 780857,
+      "sha256": "40e76f84b96a6dd369b1818a2d5a25631f4f38da2217261cf28d5d49e0f95b80",
+      "public_showcase": "styles/desktop-pixel/showcase/index.html",
+      "frames": 25
     }
   ]
 }

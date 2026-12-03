@@ -4688,6 +4688,87 @@
           "styles/sunlit-relay/starter/fonts/InstrumentSans.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b"
         }
       }
+    },
+    {
+      "id": "desktop-pixel",
+      "name": "Desktop Pixel Theatre",
+      "name_zh": "像素桌面剧场",
+      "description": "An original pixel performer works inside a sharply drawn desktop application.",
+      "description_zh": "像素角色在清晰绘制的软件窗口中操作控件，演示一个可验证的结果。",
+      "guide": "styles/desktop-pixel/STYLE.md",
+      "readme": "styles/desktop-pixel/README.md",
+      "prompt": "styles/desktop-pixel/prompt.txt",
+      "template": "styles/desktop-pixel/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "status": "renderer-ready",
+      "status_note": "Frame-addressed screen renderer, sprite primitives, camera, audio and a gated encoder.",
+      "status_note_zh": "已含桌面渲染器、像素角色画笔、镜头、混音与串行编码。",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "desktop-pixel-double-bill",
+          "title": "The little night shift · two short films",
+          "title_zh": "桌面上的小夜班 · 双片放映",
+          "page": "styles/desktop-pixel/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/desktop-pixel/showcase/programme.json"
+        }
+      ],
+      "renderer_entry": "scene.mjs",
+      "preview": "docs/readme/frames/desktop-pixel.jpg",
+      "preview_zh": "docs/readme/frames/desktop-pixel.jpg",
+      "preview_kind": "frame",
+      "landing": {
+        "page": "styles/desktop-pixel/showcase/index.html",
+        "assets": [
+          "styles/desktop-pixel/showcase/beetle-0.png",
+          "styles/desktop-pixel/showcase/beetle-1.png",
+          "styles/desktop-pixel/showcase/desk.css",
+          "styles/desktop-pixel/showcase/desk.mjs",
+          "styles/desktop-pixel/showcase/foldline-desk.html",
+          "styles/desktop-pixel/showcase/foldline.jpg",
+          "styles/desktop-pixel/showcase/foldline.vtt",
+          "styles/desktop-pixel/showcase/grain.png",
+          "styles/desktop-pixel/showcase/low-tide-print.html",
+          "styles/desktop-pixel/showcase/moth-0.png",
+          "styles/desktop-pixel/showcase/moth-1.png",
+          "styles/desktop-pixel/showcase/plate-1.svg",
+          "styles/desktop-pixel/showcase/plate-2.svg",
+          "styles/desktop-pixel/showcase/plate-3.svg",
+          "styles/desktop-pixel/showcase/plate-4.svg",
+          "styles/desktop-pixel/showcase/plate-5.svg",
+          "styles/desktop-pixel/showcase/plate-6.svg",
+          "styles/desktop-pixel/showcase/plate-7.svg",
+          "styles/desktop-pixel/showcase/plate-8.svg",
+          "styles/desktop-pixel/showcase/platform.png",
+          "styles/desktop-pixel/showcase/programme.json",
+          "styles/desktop-pixel/showcase/slipnote-desk.html",
+          "styles/desktop-pixel/showcase/slipnote.jpg",
+          "styles/desktop-pixel/showcase/slipnote.vtt"
+        ],
+        "title": "The little night shift",
+        "title_zh": "桌面上的小夜班",
+        "card_action": "Work the night desk",
+        "card_action_zh": "滚动夜班桌面",
+        "readme_action": "Scroll the desk and watch both films",
+        "readme_action_zh": "滚动桌面，观看两部正片",
+        "readme_cover_to_landing": true
+      },
+      "render_script": "scripts/render.mjs"
     }
   ],
   "capability_schema_version": 2

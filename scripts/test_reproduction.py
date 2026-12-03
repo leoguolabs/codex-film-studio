@@ -147,6 +147,7 @@ class ReproductionTests(unittest.TestCase):
                     contracts = {
                         'countdown': ('scripts/render.py', 'content/film.json', 'views', {}),
                         'pixel-rpg': ('scripts/render.py', 'content/narration.json', 'lines', []),
+                        'desktop-pixel': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'scratch-film': ('render.py', 'film.json', 'notes', []),
                     }

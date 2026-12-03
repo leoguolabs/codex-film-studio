@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**70 styles** · 66 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**71 styles** · 67 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -788,6 +788,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening">Two films, one desk</a> · <a href="../styles/sunlit-relay/STYLE.md">Style guide</a> · <a href="../styles/sunlit-relay/prompt.txt">Prompt</a> · <a href="../styles/sunlit-relay/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en"><img src="../docs/readme/frames/desktop-pixel.jpg" alt="Desktop Pixel Theatre — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>71 / <code>desktop-pixel</code></sub>
+<h3>Desktop Pixel Theatre</h3>
+<sub>像素桌面剧场</sub>
+<p>An original pixel performer works inside a sharply drawn desktop application.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en">Scroll the desk and watch both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">The little night shift · two short films</a> · <a href="../styles/desktop-pixel/STYLE.md">Style guide</a> · <a href="../styles/desktop-pixel/prompt.txt">Prompt</a> · <a href="../styles/desktop-pixel/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -864,6 +875,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) · [The Quiet Surface / One Wing Down](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening) | `public-source-bundle` | `clip` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [日光纸卡接力 / Sunlit Card Relay](sunlit-relay/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [Two films, one desk](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [像素桌面剧场 / Desktop Pixel Theatre](desktop-pixel/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en) · [The little night shift · two short films](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -937,6 +949,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **scratch-film** — 可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。 Editable needle, hatched dye, projected light and stereo sound with measured English takes.
 - **double-exposure** — 含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。 Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.
 - **sunlit-relay** — 可编辑纸卡舞台、立体像素角色与离线渲染工具。 Editable WebGL paper stage, voxel rig and offline renderer.
+- **desktop-pixel** — 已含桌面渲染器、像素角色画笔、镜头、混音与串行编码。 Frame-addressed screen renderer, sprite primitives, camera, audio and a gated encoder.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
