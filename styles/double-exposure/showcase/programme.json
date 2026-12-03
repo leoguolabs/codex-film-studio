@@ -1,0 +1,313 @@
+{
+  "release": "https://github.com/leoguolabs/codex-film-studio/releases/download/silver-window-sound-v1/",
+  "films": [
+    {
+      "id": "mail",
+      "title": "Leave the Light On",
+      "score": "Ink Under the Door",
+      "poster": "mail.jpg",
+      "file": "leave-the-light-on.mp4",
+      "sha256": "5f4fd156e90fc68009cefd0280abcf6b4561cc08857bd988204dbdd8fb3106c6",
+      "seconds": 46,
+      "story": {
+        "en": "A letter crosses a stone bridge by rail, rides the tide, and comes home to a light in an upstairs window.",
+        "zh": "一封信乘火车越过石桥，随潮水渡河，最后在楼上一扇亮着的窗前抵达。"
+      },
+      "sound": {
+        "en": "The rod turns, leather creaks, and a single match strikes. The score and effects below follow the same 46-second edit.",
+        "zh": "连杆换向、皮革受力，最后是一根火柴划亮。下方两条分轨与 46 秒成片同步。"
+      },
+      "credits": [
+        {
+          "text": {
+            "en": "Archival photographs were cropped and developed as moving double exposures.",
+            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。"
+          },
+          "links": [
+            {
+              "name": "[Ballochmyle Viaduct, Mauchline, Scotland] (LOC)",
+              "url": "https://www.flickr.com/photos/library_of_congress/3449511917/"
+            },
+            {
+              "name": "[Viaduct, II., Lydbrook (Lower), England]",
+              "url": "https://www.flickr.com/photos/library_of_congress/8802956105/"
+            },
+            {
+              "name": "[Greenaway Ferry, Dartmouth, England]",
+              "url": "https://www.flickr.com/photos/library_of_congress/8518754907/"
+            },
+            {
+              "name": "[High Street, Guildford, England]",
+              "url": "https://www.flickr.com/photos/library_of_congress/8621263447/"
+            },
+            {
+              "name": "[Old post office, Lee (Devon), England]",
+              "url": "https://www.flickr.com/photos/library_of_congress/8725408147/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Score generated with Google Gemini. Voice recorded with Kokoro. The original music file carries the title Ink Under the Door.",
+            "zh": "配乐由 Google Gemini 生成，英文旁白使用 Kokoro。原曲文件中的曲名为 Ink Under the Door。"
+          },
+          "links": []
+        },
+        {
+          "text": {
+            "en": "Lighting_Match.wav — ken788",
+            "zh": "Lighting_Match.wav — ken788"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/ken788/sounds/386775/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "boots_leather_bend_creaking_squeeze.wav — EricsSoundschmiede",
+            "zh": "boots_leather_bend_creaking_squeeze.wav — EricsSoundschmiede"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/EricsSoundschmiede/sounds/454624/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Paper/pageturn1.wav — OwlishMedia",
+            "zh": "Paper/pageturn1.wav — OwlishMedia"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/sound-effects-pack"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Gentle small waves lapping on shore.wav — Alex_hears_things",
+            "zh": "Gentle small waves lapping on shore.wav — Alex_hears_things"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/Alex_hears_things/sounds/352356/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "metal_hit_01.ogg, metal_hit_04.ogg, tools_02.ogg — rubberduck",
+            "zh": "metal_hit_01.ogg, metal_hit_04.ogg, tools_02.ogg — rubberduck"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "steam hisses - Marker #1.wav, steam hisses - Marker #3.wav — bart",
+            "zh": "steam hisses - Marker #1.wav, steam hisses - Marker #3.wav — bart"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/steam-release-sounds"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Mooring Rope.wav — Rmutt",
+            "zh": "Mooring Rope.wav — Rmutt"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "title": "The Shortest Sea",
+      "score": "Where the Current Ends",
+      "poster": "sea.jpg",
+      "file": "the-shortest-sea.mp4",
+      "sha256": "bac9f554789b20f9409ce47de6e6bc15a143e9158b11469bbc83328a8d44e6db",
+      "seconds": 54,
+      "story": {
+        "en": "On the last ferry out, a passenger watches a gull find the air behind the funnel. When the engine stops, the bird carries on.",
+        "zh": "末班渡轮驶出港湾。乘客望着海鸥借烟囱后的气流滑行。发动机停了，海鸥还在飞。"
+      },
+      "sound": {
+        "en": "A rail trembles over the engine. As the gull glides, its wings fall quiet. Water keeps moving after the motor winds down.",
+        "zh": "栏杆随发动机颤动，海鸥滑翔时翼声消失。船上的机械声停下后，还能听见水拍岸。"
+      },
+      "credits": [
+        {
+          "text": {
+            "en": "Archival photographs were cropped and developed as moving double exposures.",
+            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。"
+          },
+          "links": [
+            {
+              "name": "New York skyline from Jersey · NYPL",
+              "url": "https://images.nypl.org/index.php?id=69760&t=u"
+            },
+            {
+              "name": "New York & bridges from Brooklyn · Irving Underhill / LOC",
+              "url": "https://hdl.loc.gov/loc.pnp/pan.6a36553"
+            },
+            {
+              "name": "Sunset from the Battery · NYPL",
+              "url": "https://digitalcollections.nypl.org/items/2a120ae0-c62e-012f-1f77-58d385a7bc34"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Score generated with Google Gemini. Voice recorded with Kokoro. The original music file carries the title Where the Current Ends.",
+            "zh": "配乐由 Google Gemini 生成，英文旁白使用 Kokoro。原曲文件中的曲名为 Where the Current Ends。"
+          },
+          "links": []
+        },
+        {
+          "text": {
+            "en": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav — OwlishMedia",
+            "zh": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav — OwlishMedia"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/sound-effects-pack"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "metal_sheet_06.ogg — rubberduck",
+            "zh": "metal_sheet_06.ogg — rubberduck"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "steam hisses - Marker #2.wav — bart",
+            "zh": "steam hisses - Marker #2.wav — bart"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://opengameart.org/content/steam-release-sounds"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Gentle small waves lapping on shore.wav — Alex_hears_things",
+            "zh": "Gentle small waves lapping on shore.wav — Alex_hears_things"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/Alex_hears_things/sounds/352356/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Mooring Rope.wav — Rmutt",
+            "zh": "Mooring Rope.wav — Rmutt"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/Rmutt/sounds/145721/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "Diesel engine 1.WAV — Sandermotions",
+            "zh": "Diesel engine 1.WAV — Sandermotions"
+          },
+          "links": [
+            {
+              "name": "Recording",
+              "url": "https://freesound.org/people/Sandermotions/sounds/328615/"
+            },
+            {
+              "name": "CC0 1.0",
+              "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

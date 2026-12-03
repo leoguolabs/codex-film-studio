@@ -1117,6 +1117,23 @@
       "image": "docs/readme/frames/comic-history.jpg",
       "image_sha256": "952f3791b0b5d6543856cd8bfb639f95f647b54257d68a33ce9da7b30d335089",
       "treatment": "Complete Schokland film frame, resized for the gallery."
+    },
+    {
+      "style": "double-exposure",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/silver-window-sound-v1/the-shortest-sea.mp4",
+      "source_sha256": "bac9f554789b20f9409ce47de6e6bc15a143e9158b11469bbc83328a8d44e6db",
+      "title": "The Shortest Sea",
+      "title_zh": "最短的海",
+      "seconds": 26.7,
+      "frame": 801,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/double-exposure.jpg",
+      "image_sha256": "009175822126ef643d83f7b6ace41fbe2efb60e2334271d4bf94f3f6a37646e4",
+      "treatment": "Complete picture frame resized for the gallery."
     }
   ]
 }

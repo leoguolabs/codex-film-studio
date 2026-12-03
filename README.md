@@ -44,7 +44,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**64 styles** · 60 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**65 styles** · 61 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -691,6 +691,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>铜钉地图漫画剧场</sub>
 <p>Articulated paper actors change the printed map while the camera travels over a comic page.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en">Open the theatre</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening"><img src="docs/readme/frames/double-exposure.jpg" alt="Silver Window Double Exposure — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>65 / <code>double-exposure</code></sub>
+<h3>Silver Window Double Exposure</h3>
+<sub>银盐双重曝光</sub>
+<p>Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Screen both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
