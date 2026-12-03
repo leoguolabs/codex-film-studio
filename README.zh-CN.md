@@ -735,13 +735,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/double-exposure.jpg" alt="银盐双重曝光 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh"><img src="docs/readme/frames/double-exposure.jpg" alt="银盐双重曝光 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>69 / <code>double-exposure</code></sub>
 <h3>银盐双重曝光</h3>
 <sub>Silver Window Double Exposure</sub>
 <p>摄影底片在移动的剪影中显影。观看两部英文短片，试听配乐和实录音效。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">观看两部短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">进入银盐之窗 · 滚动显影</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
