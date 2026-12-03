@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171915">
+<meta name="description" content="Two photographic double exposures in motion. Screen Leave the Light On and The Shortest Sea, then hear their music and Foley.">
+<title>Silver Window · Codex Film Studio</title>
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="screen.css"><script type="module" src="screen.mjs"></script>
+</head>
+<body>
+<header><a class="home" href="../../../">Codex Film Studio</a><nav><a id="library" href="../../../#library" data-zh="全部风格">All styles</a><button type="button" id="language">中文</button></nav></header>
+<main>
+<div class="intro"><div><p class="type" data-zh="摄影双重曝光">Photographic double exposure</p><h1 data-zh="银盐之窗">Silver Window</h1></div><p class="lede" data-zh="一封信，一只海鸥。两个故事里，风景都藏在移动的轮廓中。">A letter on the night mail. A gull above the last ferry. Each carries a place inside its silhouette.</p></div>
+<section id="screening" aria-label="Screening">
+<div class="projection"><video id="movie" controls playsinline preload="none" poster="mail.jpg"></video><button class="start" id="start" aria-label="Play film"><span aria-hidden="true">▶</span></button></div>
+<div class="filmstrip" id="choices" aria-label="Films"><button type="button" data-film="mail" aria-pressed="true"><img src="mail-small.jpg" alt=""><span>Leave the Light On<small>00:46</small></span></button><button type="button" data-film="sea" aria-pressed="false"><img src="sea-small.jpg" alt=""><span>The Shortest Sea<small>00:54</small></span></button></div>
+<div class="notes"><div><h2 id="selected">Leave the Light On</h2><p id="story"></p><a id="download" data-zh="下载 1080p 成片">Download the 1080p film</a></div>
+<div class="mix"><h3 data-zh="分轨试听">Listen to the tracks</h3><p id="sound"></p>
+<label><span id="score-name"></span><audio id="score" controls preload="none"></audio></label>
+<label><span data-zh="现场录音与拟音">Field recordings &amp; Foley</span><audio id="effects" controls preload="none"></audio></label></div></div>
+</section>
+<details id="credits"><summary data-zh="摄影、音乐与音效署名">Photography, music and sound credits</summary><div id="sources"></div></details>
+</main><footer><a class="home" href="../../../">Codex Film Studio</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/.agents/skills/silver-window-film">Silver Window Skill ↗</a></footer>
+</body></html>

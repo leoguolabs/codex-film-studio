@@ -767,14 +767,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/double-exposure.jpg" alt="Silver Window Double Exposure — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>69 / <code>double-exposure</code></sub>
 <h3>Silver Window Double Exposure</h3>
 <sub>银盐双重曝光</sub>
-<p>Photographic places develop inside moving silhouettes and meet their outer landscapes.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
-<sub><a href="../styles/double-exposure/STYLE.md">Style guide</a> · <a href="../styles/double-exposure/prompt.txt">Prompt</a> · <a href="../styles/double-exposure/starter">Project files</a></sub>
+<p>Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Screen both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">Silver Window · Double bill</a> · <a href="../styles/double-exposure/STYLE.md">Style guide</a> · <a href="../styles/double-exposure/prompt.txt">Prompt</a> · <a href="../styles/double-exposure/starter">Project files</a></sub>
 </td>
 </tr>
 </table>
@@ -851,7 +851,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [像素卡带剧场 / Cartridge Theatre](pixel-rpg/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
 | [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
-| [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `local-source-bundle` | `not-yet-revalidated` |
+| [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 
 ## What is complete / 已完成什么
 
@@ -923,7 +923,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **pixel-rpg** — 支持原创角色、游戏界面与整数像素放大输出。 Authored sprites, cartridge UI and nearest-neighbour H.264 export.
 - **dark-keynote** — 含1080p舞台、界面绘制、配音和逐帧导出工具。 Includes a 1080p stage, interface primitives, voice and frame export.
 - **scratch-film** — 可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。 Editable needle, hatched dye, projected light and stereo sound with measured English takes.
-- **double-exposure** — 含空白摄影合成舞台、英文配音工具及串行编码。 Blank photographic stage, English voice kit and serialized encoder.
+- **double-exposure** — 含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。 Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
