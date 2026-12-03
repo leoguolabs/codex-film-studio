@@ -1000,5 +1000,45 @@
         }
       ]
     }
+  },
+  "double-exposure": {
+    "en": {
+      "use": "Put a place inside an object that carries part of the story.",
+      "method": "Develop a photograph through an articulated silhouette and align one inner landmark with the outside landscape.",
+      "check": "Watch the landmark as the camera crosses the outline. Listen for the change of distance and the moment the moving object comes to rest.",
+      "best_for": [
+        "Journeys told through an object",
+        "A memory returning to a real place"
+      ],
+      "faq": [
+        {
+          "q": "Where can I watch both films?",
+          "a": "The Silver Window screening page plays Leave the Light On and The Shortest Sea in English."
+        },
+        {
+          "q": "Can I hear the Foley on its own?",
+          "a": "Each film has separate controls for its picture-length music and recorded effects."
+        }
+      ]
+    },
+    "zh": {
+      "use": "用一个承载故事的物件，映出它途经的地方。",
+      "method": "让照片在活动的轮廓里显影，再把内部的地标和外面的实景对齐。",
+      "check": "看镜头穿过轮廓时地标能否衔接，听距离变化和运动停止后还留下哪些声音。",
+      "best_for": [
+        "跟随一个物件展开的旅行",
+        "在实景里重新出现的一段记忆"
+      ],
+      "faq": [
+        {
+          "q": "在哪里可以看到两部短片？",
+          "a": "银盐之窗放映页提供《Leave the Light On》和《The Shortest Sea》的英文成片。"
+        },
+        {
+          "q": "可否单独听拟音？",
+          "a": "两部片都有配乐和现场录音拟音的独立播放器。"
+        }
+      ]
+    }
   }
 }
