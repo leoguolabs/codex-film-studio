@@ -164,6 +164,20 @@ class PortalTests(unittest.TestCase):
             self.assertIn('showcase.mjs?v=portal-test', caption.read_text())
             self.assertFalse((output / '_projects').exists())
             self.assertFalse((output / 'productions').exists())
+            # Generated guides and cases must reference images that actually ship.
+            # Checking only registry previews missed the case page's legacy artwork.
+            for page in output.rglob('*.html'):
+                page_url = 'https://leoguolabs.github.io/codex-film-studio/' + page.relative_to(output).as_posix()
+                source = page.read_text()
+                base = re.search(r'<base href="([^"]+)"', source)
+                document_url = urljoin(page_url, base[1]) if base else page_url
+                for image in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', source):
+                    resolved = urlparse(urljoin(document_url, image))
+                    if resolved.netloc != 'leoguolabs.github.io':
+                        continue
+                    prefix = '/codex-film-studio/'
+                    self.assertTrue(resolved.path.startswith(prefix), (page, image))
+                    self.assertTrue((output / resolved.path[len(prefix):]).is_file(), (page, image))
             self.assertFalse(list(output.rglob('combined-delivery-manifest.json')))
             for language in ('en', 'zh'):
                 legacy_preview = f'docs/readme/previews/whiteboard.{language}.jpg'
