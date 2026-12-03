@@ -2,6 +2,7 @@
 """Build the style library and checksum-verified public sample previews."""
 import argparse
 import json
+import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
@@ -211,22 +212,26 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         if landing := style.get("landing"):
             pins = {suffix: pin for suffix in (".webp", ".avif", ".woff2")
                     if (pin := landing.get(f"pinned_{suffix[1:]}_revision"))}
-            if web_gallery and pins:
-                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in pins.values()):
+            selected = landing.get("pinned_files", {})
+            revisions = {name: selected.get(name) or pins.get(Path(name).suffix)
+                         for name in landing["assets"]}
+            if web_gallery and (pins or selected):
+                if selected.keys() - revisions.keys():
+                    raise ValueError("Pinned files must be registered showcase assets")
+                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in revisions.values() if pin):
                     raise ValueError("Showcase assets need a full commit hash")
                 gallery = Path(landing["page"]).parent
                 raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}"
                 links = {}
-                for name in landing["assets"]:
-                    pin = pins.get(Path(name).suffix)
+                for name, pin in revisions.items():
                     if pin is None:
                         continue
                     retained = subprocess.check_output(["git", "show", f"{pin}:{name}"], cwd=ROOT)
                     if (ROOT / name).read_bytes() != retained:
                         raise ValueError(f"Update the pinned showcase asset revision for {name}")
-                    relative_asset = Path(name).relative_to(gallery).as_posix()
+                    relative_asset = Path(os.path.relpath(name, gallery)).as_posix()
                     links[relative_asset] = f"{raw_root}/{pin}/{name}"
-                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix not in pins]
+                landing["assets"] = [name for name in landing["assets"] if not revisions[name]]
                 for name in [landing["page"], *landing["assets"]]:
                     if Path(name).suffix in {".html", ".css", ".mjs"}:
                         pinned_asset_links[name] = links
