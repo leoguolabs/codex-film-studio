@@ -3,7 +3,6 @@ import math
 import numpy as np
 import moderngl as gl
 from PIL import Image
-from .solid import unit
 
 VERT = """#version 330
 uniform mat4 camera, model; in vec3 pt, norm;
@@ -84,7 +83,10 @@ class Plate:
         """Vertical field in model units at target, angular dolly and a shifted principal point."""
         az,el=np.radians([az,el]); distance=span*3.15
         facing=np.array([np.sin(az)*np.cos(el),np.sin(el),np.cos(az)*np.cos(el)])
-        right=unit(np.cross([0,1,0],facing)); up=np.cross(facing,right)
+        # At either pole the world-up cross product vanishes. Azimuth still
+        # defines the horizontal direction of the drawing on the sheet.
+        right=np.array([np.cos(az),0.,-np.sin(az)])
+        up=np.cross(facing,right)
         view=np.eye(4); view[:3,:3]=[right,up,facing]
         view[:3,3]=-view[:3,:3]@(np.asarray(target)+facing*distance)
         near,far=distance*.18,distance+max(1200,span*5)
