@@ -227,7 +227,18 @@ export class Iso {
   // billboard: a 2D drawing in screen space anchored at a world point, scaled by zoom (unit = 1 world unit)
   bill(x, y, z, fn, o = {}) {
     const W = this.w(x, y, z); if (o.cull !== false && !this.vis(W[0], W[1], W[2], (o.r || 3) * this.scale())) return;
-    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => { const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale(); g.save(); g.translate(sx, sy); g.scale(k, k); fn(g, this, k); g.restore(); }, o.layer ?? 1);
+    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => {
+      const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale();
+      g.save();
+      g.translate(sx, sy);
+      g.scale(k, k);
+      if (this.desat > 0 && !this.keep) {
+        const base = g.filter && g.filter !== 'none' ? g.filter + ' ' : '';
+        g.filter = base + 'saturate(' + (1 - clamp(this.desat)) + ')';
+      }
+      fn(g, this, k);
+      g.restore();
+    }, o.layer ?? 1);
   }
   // ---- isometric text: glyphs on a world plane, optionally extruded ----
   // plane 'xy' (lying, reads up-right), 'xz' (standing, faces +y, reads down-right), 'yz' (standing, faces +x, reads up-right)
