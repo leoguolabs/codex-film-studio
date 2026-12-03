@@ -1,16 +1,91 @@
 """Check the portal's deployment boundary and local availability reporting."""
 import json
+import hashlib
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
 from build_pages import ROOT, build_site, fetch_showcase_bundle, rewrite_public_routes
 from fetch_demo import sha
-from serve_styles import catalog_availability, resolve_resource
+from serve_styles import (catalog_availability, local_video_overrides,
+                          resolve_resource, shared_repository_root)
 
 
 class PortalTests(unittest.TestCase):
+    def test_worktree_finds_the_main_checkout_without_machine_specific_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            original = Path(temporary) / 'original'
+            checkout = Path(temporary) / 'worktree'
+            subprocess.run(['git', 'init', '-q', str(original)], check=True)
+            (original / 'styles.json').write_text('{"styles": []}')
+            subprocess.run(['git', '-C', str(original), '-c', 'user.name=Fixture',
+                            '-c', 'user.email=fixture@example.invalid', 'commit', '-qm',
+                            'Fixture', '--allow-empty'], check=True)
+            subprocess.run(['git', '-C', str(original), 'worktree', 'add', '--quiet',
+                            '--detach', str(checkout)], check=True)
+            self.assertEqual(shared_repository_root(checkout), original.resolve())
+
+    def test_worktree_reuses_media_and_projects_but_keeps_its_own_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / 'worktree'; root.mkdir()
+            original = Path(temporary) / 'original'; original.mkdir()
+            for checkout, text in [(root, 'current source'), (original, 'old source')]:
+                (checkout / 'catalog').mkdir()
+                (checkout / 'catalog/studio.mjs').write_text(text)
+            (original / 'catalog/old.mjs').write_text('not a shared asset')
+            film = original / 'productions/example/watch.html'
+            film.parent.mkdir(parents=True); film.write_text('retained player')
+            whiteboard = original / 'styles/whiteboard/studio'
+            for relative in ['media/does-ai-help-you-learn-3min.mp4',
+                             'editions/long/media/does-ai-help-you-learn-long.mp4']:
+                path = whiteboard / relative
+                path.parent.mkdir(parents=True); path.write_bytes(b'film')
+            media = original.parent / 'codex-film-studio-projects/style-page-media/example/media'
+            media.mkdir(parents=True); (media / 'films.json').write_text('{}')
+            (root / 'bundle.json').write_text('{"files": ["media/films.json"]}')
+            catalog = {'styles': [{'id': 'whiteboard', 'showcases': [{'id': 'whiteboard'}]},
+                {'id': 'example', 'public_assets': 'bundle.json',
+                 'landing': {'page': 'styles/example/showcase/index.html'},
+                 'showcases': [{'id': 'example-film', 'project': 'productions/example',
+                                'source_page': 'watch.html'},
+                               {'id': 'example-media',
+                                'media_manifest': 'styles/example/showcase/media/films.json'}]}]}
+            self.assertEqual(resolve_resource('/_projects/example-film/watch.html', root,
+                             catalog, retained_root=original), film.resolve())
+            self.assertTrue(all(catalog_availability(root, catalog, retained_root=original)['pages'].values()))
+            self.assertEqual(resolve_resource('/catalog/studio.mjs', root, catalog,
+                             retained_root=original).read_text(), 'current source')
+            for route in ['/catalog/old.mjs', '/_projects/example-film/../../catalog/old.mjs']:
+                self.assertIsNone(resolve_resource(route, root, catalog, retained_root=original))
+            self.assertIsNone(resolve_resource('/styles/example/showcase/media/films.json',
+                root, catalog, media_root=Path(temporary) / 'explicit', retained_root=original))
+
+    def test_local_release_videos_require_the_pinned_bytes_and_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / 'library'; root.mkdir()
+            media_root = Path(temporary) / 'media'
+            media = media_root / 'example/media'; media.mkdir(parents=True)
+            remote = 'https://github.com/example/releases/download/v1/published.mp4'
+            video = media / 'film-01.mp4'; video.write_bytes(b'film')
+            (media / 'films.json').write_text(json.dumps({'films': [
+                {'id': 'film-01', 'file': remote}]}))
+            (root / 'bundle.json').write_text(json.dumps({'files': ['media/films.json'],
+                'videos': [{'url': remote, 'name': 'published.mp4', 'bytes': 4,
+                            'sha256': hashlib.sha256(b'film').hexdigest()}]}))
+            catalog = {'styles': [{'id': 'example', 'public_assets': 'bundle.json',
+                                  'landing': {'page': 'styles/example/showcase/index.html'}}]}
+            route = '/styles/example/showcase/media/published.mp4'
+            files, replacements = local_video_overrides(root, catalog, media_root)
+            self.assertEqual(files, {route: video.resolve()})
+            self.assertEqual(replacements, {remote: route})
+            video.write_bytes(b'edit')
+            self.assertEqual(local_video_overrides(root, catalog, media_root)[0], {})
+            outside = Path(temporary) / 'outside.mp4'; outside.write_bytes(b'film')
+            video.unlink(); video.symlink_to(outside)
+            self.assertEqual(local_video_overrides(root, catalog, media_root)[0], {})
+
     def test_external_showcase_media_uses_allowlist_and_contains_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / 'library'; root.mkdir()

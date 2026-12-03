@@ -1,7 +1,7 @@
 import copy from './strings.mjs';
 const REPO = 'https://github.com/visiontrail/codex-film-studio';
-const SITE = 'https://visiontrail.github.io/codex-film-studio/';
 const LOCAL_SITE = 'http://127.0.0.1:8249/';
+const LOOPBACK = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const SITE_ROOT = new URL(document.documentElement.dataset.siteRoot ?? './', location.href);
 const PAGE_LANGUAGE = document.documentElement.dataset.pageLanguage;
 const assetRevision = new URL(import.meta.url).searchParams.get('v');
@@ -33,9 +33,8 @@ const isAvailable = page => page.access === 'release' || state.availability.page
 const stylePage = entry => entry.landing ?? entry.showcases?.find(page => page.access === 'release') ?? entry.showcases?.[0];
 const stylePageLabel = page => t(page.access === 'local' ? 'localStylePage' : 'stylePage');
 function pageURL(page, edition) {
-  const usePublicSample = page.access === 'release' && state.availability.mode === 'local' && state.availability.pages[page.id] === false;
-  const base = page.access === 'local' && state.availability.mode !== 'local' ? LOCAL_SITE
-    : usePublicSample ? SITE : SITE_ROOT;
+  const local = LOOPBACK || state.availability.mode === 'local';
+  const base = page.access === 'local' && !local ? LOCAL_SITE : SITE_ROOT;
   const url = new URL(page.page,base);
   url.searchParams.set('lang', state.language);
   if (assetRevision) url.searchParams.set('v', assetRevision);
