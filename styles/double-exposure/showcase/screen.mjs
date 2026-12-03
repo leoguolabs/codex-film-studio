@@ -30,7 +30,7 @@ function loadFilm(next) {
   film=next;
   const stream=name=>manifest.release+name;
   movie.replaceChildren();
-  movie.src=stream(film.file);movie.poster=film.poster;
+  movie.src=stream(film.stream);movie.poster=film.poster;
   const cc=document.createElement("track");cc.kind="captions";cc.srclang="en";cc.label="English";cc.src=film.id+".vtt";movie.append(cc);movie.load();
   score.src=stream(film.id+"-score.m4a");effects.src=stream(film.id+"-effects.m4a");
   select("download").href=stream(film.file);select("start").hidden=false;
