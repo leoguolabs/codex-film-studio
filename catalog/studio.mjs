@@ -32,6 +32,7 @@ const categories = {
   'exploded-teardown':['animation','material'],
   'halftone-dossier':['animation','material'],
   'prismatic-atlas':['animation'],
+  'firefly-pointillism':['drawn','material','animation'],
   'luminous-worlds':['animation'],
   'vivid-science':['animation','drawn'],
   impasto:['material','drawn','animation'],
