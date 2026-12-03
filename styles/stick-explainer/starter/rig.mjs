@@ -157,6 +157,25 @@ const engaged = (L, T) => T >= L.c - .3 && (L.rel == null || T < L.rel + .32);
 function lwOf(e, J) { return Math.max(1.2, FIGS.A.w * (e.lws ?? clamp(Math.sqrt(J.S / 380), .6, 1.05)) * clamp(J.sc * 1.6)); }
 function pathOf(G) { return quadPts(G.Si, G.Qi, G.hi).concat(quadPts(G.hj, G.Qj, G.Sj).slice(1)); }
 
+// Bend an evenly spaced row without letting the bodies cross as the ends meet.
+function bendRow(index,count,spacing,sweep) {
+  if(!Number.isInteger(count)||count<1||!Number.isFinite(spacing)||spacing<=0||!Number.isFinite(sweep))
+    throw new RangeError('Supply a positive count and spacing and a finite sweep in radians.');
+  const offset=(index-(count-1)/2)*spacing;
+  const curvature=sweep/(count*spacing), angle=offset*curvature;
+  if(curvature===0)return {x:offset,y:0,rot:0};
+  return {x:Math.sin(angle)/curvature,y:2*Math.sin(angle/2)**2/curvature,rot:angle};
+}
+function drawSignal(points,windows,t,width) {
+  const length=polyLen(points);
+  for(const window of windows) {
+    const progress=seg(t,window.t0,window.t1); if(progress<=0)continue;
+    const opacity=1-seg(t,window.f0??1e9,window.f1??1e9+1); if(opacity<=0)continue;
+    g.strokeStyle=mix(C.ink,C.sig,opacity); g.lineWidth=width+.6;
+    strokePoly(window.rev?points.slice().reverse():points,progress*length);
+  }
+}
+
 // Hold a point on any moving prop with the same curved arm used for a clasp.
 function gripGeo(grip,joint,t) {
   const neutral = grip.side === 'left' ? joint.aL[1] : joint.aR[1];
@@ -189,13 +208,7 @@ function drawGroup(P, Ls, T, o = {}) {
   }
   for (const [L, geo] of G) {
     if (!geo.joined || !L.over) continue;
-    const pts = pathOf(geo), len = polyLen(pts);
-    for (const ov of L.over) {
-      const f = seg(T, ov.t0, ov.t1); if (f <= 0) continue;
-      const vis = 1 - seg(T, ov.f0 ?? 1e9, ov.f1 ?? 1e9 + 1); if (vis <= 0) continue;
-      g.strokeStyle = mix(C.ink, C.sig, vis); g.lineWidth = lwOf(P[L.a], J[L.a]) + .6;
-      strokePoly(ov.rev ? pts.slice().reverse() : pts, f * len);
-    }
+    drawSignal(pathOf(geo), L.over, T, lwOf(P[L.a], J[L.a]));
   }
   const grips = [], hidden = new Map();
   for (const grip of o.grips ?? []) {
@@ -208,6 +221,7 @@ function drawGroup(P, Ls, T, o = {}) {
     g.lineCap='round'; g.lineJoin='round';
     g.strokeStyle=P[grip.person].col(T); g.lineWidth=lwOf(P[grip.person],joint);
     g.beginPath(); g.moveTo(...geo.shoulder); g.quadraticCurveTo(...geo.control,...geo.hand); g.stroke();
+    if(grip.over)drawSignal(quadPts(geo.shoulder,geo.control,geo.hand),grip.over,T,lwOf(P[grip.person],joint));
   }
   P.forEach((e, i) => {
     const j = J[i]; if (!j) return;
@@ -250,4 +264,4 @@ function caption(t,cues){
   label(cue.lead,147,994,{size:36,weight:500});label(cue.say,147,1032,{size:25,color:C.mute});
   g.restore();
 }
-export {cv,g,C,clamp,seg,ss,lerp,eio,eo,lerpZ,idle,rest,person,drawGroup,wJ,rule,paper,caption,label,camera,popS};
+export {cv,g,C,clamp,seg,ss,lerp,eio,eo,lerpZ,idle,rest,person,drawGroup,wJ,rule,paper,caption,label,camera,popS,bendRow};
