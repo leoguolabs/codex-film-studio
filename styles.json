@@ -4308,6 +4308,71 @@
         "readme_action": "Open the theatre",
         "readme_action_zh": "进入漫画剧场"
       }
+    },
+    {
+      "id": "double-exposure",
+      "name": "Silver Window Double Exposure",
+      "name_zh": "银盐双重曝光",
+      "description": "Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.",
+      "description_zh": "摄影底片在移动的剪影中显影。观看两部英文短片，试听配乐和实录音效。",
+      "status": "renderer-ready",
+      "status_note": "Editable photographic printer with articulated mattes, English voice tools and a material Foley guide.",
+      "status_note_zh": "含可编辑的摄影合成工具、关节遮罩、英文配音工具与拟音指南。",
+      "guide": "styles/double-exposure/STYLE.md",
+      "readme": "styles/double-exposure/README.md",
+      "prompt": "styles/double-exposure/prompt.txt",
+      "template": "styles/double-exposure/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "scripts/render.py",
+      "renderer_entry": "lib/develop.py",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "material_proof": true,
+        "locked_dependencies": true,
+        "bundled_fonts": true,
+        "audio_mix": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "full",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "showcases": [
+        {
+          "id": "silver-window-sound",
+          "title": "Silver Window · Double bill",
+          "title_zh": "银盐之窗 · 两部短片",
+          "page": "styles/double-exposure/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/double-exposure/showcase/programme.json"
+        }
+      ],
+      "preview": "docs/readme/frames/double-exposure.jpg",
+      "preview_zh": "docs/readme/frames/double-exposure.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "silver-window-sound",
+      "landing": {
+        "page": "styles/double-exposure/showcase/index.html",
+        "assets": [
+          "styles/double-exposure/showcase/mail-small.jpg",
+          "styles/double-exposure/showcase/mail.jpg",
+          "styles/double-exposure/showcase/mail.vtt",
+          "styles/double-exposure/showcase/programme.json",
+          "styles/double-exposure/showcase/screen.css",
+          "styles/double-exposure/showcase/screen.mjs",
+          "styles/double-exposure/showcase/sea-small.jpg",
+          "styles/double-exposure/showcase/sea.jpg",
+          "styles/double-exposure/showcase/sea.vtt",
+          "styles/double-exposure/starter/fonts/InstrumentSerif.ttf"
+        ],
+        "card_action": "Watch the double bill",
+        "card_action_zh": "观看双片",
+        "readme_action": "Screen both films",
+        "readme_action_zh": "观看两部短片"
+      }
     }
   ],
   "capability_schema_version": 2

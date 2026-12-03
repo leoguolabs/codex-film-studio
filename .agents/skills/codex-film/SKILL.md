@@ -64,6 +64,8 @@ For `copperplate`, adapt the blank intaglio stage to a new specimen. Track the b
 
 For a copperplate sound revision, use the copied starter’s SOUND.md to edit a retained Gemini performance, record Foley contacts by frame and verify the muxed picture.
 
+For Double Exposure, follow the Silver Window style and its standalone silver-window-film kit. Spot recorded materials against the moving contour using the kit’s FOLEY.md. Preserve a reference-free first encode when performing an independent transfer.
+
 ## Start from the user's brief
 
 A natural-language request is sufficient to start. The Agent
