@@ -90,7 +90,7 @@ export function plotState(G, P) {
     st.x = o.x0 + (o.x1 - o.x0) * f; st.y = o.y0 + (o.y1 - o.y0) * f; st.z = o.z0 + (o.z1 - o.z0) * ss(Math.min(1, tau / o.dur));
     const s2 = sTrap(o.L, o.v, o.a, tau + .01); st.v = (s2 - s) / .01;
   } else if (o.type === 'z' || o.type === 'drop' || o.type === 'lift') {
-    st.x = o.x0; st.y = o.y0; st.z = o.z0 + (o.z1 - o.z0) * ss(tau / o.dur); st.down = o.type === 'drop' && tau > o.dur * .8;
+    st.x = o.x0; st.y = o.y0; st.z = o.z0 + (o.z1 - o.z0) * ss(tau / o.dur);
   } else if (o.type === 'grip') {
     st.x = o.x0; st.y = o.y0; st.z = o.z0; const f = ss(tau / o.dur);
     st.held = o.pen; st.grip = o.close ? f : 1 - f;
