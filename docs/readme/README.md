@@ -21,12 +21,27 @@ These project READMEs were reviewed for information architecture:
 | [D2](https://github.com/d2lang/d2) | Put concrete examples near the introduction and layer detailed documentation |
 | [Manim](https://github.com/3b1b/manim) | Connect a minimal working command to examples and deeper usage |
 
-The cover layout and copy are original. Film thumbnails come from this project's
-generated films; no reference-film frames are used. All collection cards,
-including their static HTML and Chinese editions, use decoded film frames.
+The cover layout and copy are original. Preview clips and stills come from this
+project's own films. The online library and detailed style index use decoded film frames.
 Caption News and Art Deco each use three complete portrait frames arranged side
 by side; the remaining cards use a single complete frame. The type study on the
 Caption News style page remains separately labelled as an original study.
+
+## Animated previews
+
+Both root READMEs share the looping GIFs in `motion/`. Each GIF shows a short
+excerpt from a style's sample, retaining the full picture area. The
+[motion manifest](motion.json) records the source film, the cut time and the GIF
+checksum. Caption News and Art Deco each combine three portrait excerpts.
+Excerpts retain their films' credits and third-party notices. The countdown
+preview uses NASA TV footage of Discovery's STS-133 landing, edited in
+*One Last Runway*. [NASA archive](https://images.nasa.gov/details/ksc_030911_sts133_landing) ·
+[NASA TV recording](https://archive.org/details/nasa_tv-Discovery_s_Final_Flight_Ends_Safely_at_Kennedy).
+
+To add a GIF, save it as `motion/<style-id>.gif`, record its source and timing
+in `motion.json`, then run `python3 scripts/update_style_index.py` from the
+repository root. The generated cards use the registered still or poster for
+styles without a GIF.
 
 ## Frame sources
 

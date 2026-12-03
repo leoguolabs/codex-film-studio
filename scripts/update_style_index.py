@@ -124,21 +124,26 @@ def render_summary(catalog, language):
     return f'**{count} {label}** · {production_kit_summary(catalog, language)}'
 
 
-def gallery_preview(entry, language, prefix='', width=320, published_only=False):
+def gallery_preview(entry, language, prefix='', width=320, readme_card=False):
     zh = language == 'zh'
     primary = style_page(entry)
     preview_page = next((page for page in entry.get('showcases', [])
                          if page['id'] == entry.get('preview_showcase')), None)
     target = primary if entry.get('landing', {}).get('readme_cover_to_landing') else preview_page or primary
-    if published_only and (not target or target.get('access') == 'local'):
+    if readme_card and (not target or target.get('access') == 'local'):
         target = primary if primary and primary.get('access') != 'local' else None
     href = page_url(target, language) if target else prefix + entry['guide']
-    preview = entry.get('preview_zh' if zh else 'preview') or entry.get('preview', entry.get('poster'))
+    motion = Path('docs/readme/motion') / f'{entry["id"]}.gif'
+    if readme_card and (ROOT / motion).is_file():
+        preview = motion.as_posix()
+        label = '样片动图' if zh else 'animated film preview'
+    else:
+        preview = entry.get('preview_zh' if zh else 'preview') or entry.get('preview', entry.get('poster'))
+        frame = entry.get('preview_kind') == 'frame'
+        label = ('影片截图' if frame else '风格示意') if zh else ('film frame' if frame else 'style sketch')
     if not preview:
         return '预览待补充' if zh else 'Preview to come'
     name = entry['name_zh' if zh else 'name']
-    frame = entry.get('preview_kind') == 'frame'
-    label = ('影片截图' if frame else '风格示意') if zh else ('film frame' if frame else 'style sketch')
     return (f'<a href="{escape(href, quote=True)}"><img src="{escape(prefix + preview, quote=True)}" '
             f'alt="{escape(name)} — {label}" width="{width}"></a>')
 
@@ -171,7 +176,7 @@ def render_readme_gallery(catalog, language):
                 title = entry['name_zh' if zh else 'name']
                 primary = style_page(entry)
                 href = page_url(primary, language) if primary and primary.get('access') != 'local' else entry['guide']
-                visual = gallery_preview(entry, language, width=240, published_only=True)
+                visual = gallery_preview(entry, language, width=240, readme_card=True)
                 lines += [
                     '<td width="33%" valign="top">',
                     f'{visual}<br>',
