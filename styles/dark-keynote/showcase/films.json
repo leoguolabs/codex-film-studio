@@ -36,6 +36,18 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Starfold.mp4",
       "bytes": 20776010,
       "sha256": "0df0b358fef379d794868a1eb497ef077bf4d885cc66f8acbd34d33c47d0e632"
+    },
+    {
+      "name": "Slatefold-web.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold-web.mp4",
+      "bytes": 4210513,
+      "sha256": "8d1e945751ce7b2b88a1e0d909d41ae9e1da7cfb1805932a27bb5d32469ceefe"
+    },
+    {
+      "name": "Starfold-web.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Starfold-web.mp4",
+      "bytes": 4359901,
+      "sha256": "1eef81864c0740ce10911504e96bed0c85a8fa7eb88efdff92a93229d9989566"
     }
   ]
 }
