@@ -1000,6 +1000,20 @@
       "sha256": "f8881af40030e0cd25f5f3f40cc980d3a03ea1e9628ec05f27e8c84d03883244",
       "frames": 19,
       "public_showcase": "styles/desktop-pixel/showcase/index.html"
+    },
+    {
+      "style": "firefly-pointillism",
+      "title": "A Passenger of Gold",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4",
+      "start_seconds": 15.35,
+      "duration_seconds": 2.5,
+      "fps": 8,
+      "width": 288,
+      "height": 162,
+      "bytes": 842257,
+      "sha256": "dc8ca686bfc587a915be258aec46c71fd6225b0185b66150e334aedefc4ba8b4",
+      "frames": 20,
+      "public_showcase": "styles/firefly-pointillism/showcase/index.html"
     }
   ]
 }
