@@ -1151,6 +1151,23 @@
       "image": "docs/readme/frames/dark-keynote.jpg",
       "image_sha256": "d2bbd9873b50ceb7b23a1437f8a28013ac0b3d4fe1e30b8ca870e5c2950fcf95",
       "treatment": "Complete frame of the synchronized harbor sequence, resized for the gallery."
+    },
+    {
+      "style": "scratch-film",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet.mp4",
+      "source_sha256": "b6da54e9b6680b9fe121a83c0eada2661c1e2109b00e1cc631294bf2a3e3aa85",
+      "title": "The Quiet Surface",
+      "title_zh": "静水之上",
+      "seconds": 32.8,
+      "frame": 984,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/scratch-film.jpg",
+      "image_sha256": "649b222a7a8470e5aa153303588fddbc220fb6ae9429c8b689c9ea169f8c4c14",
+      "treatment": "Decoded film frame, resized with its full composition."
     }
   ]
 }

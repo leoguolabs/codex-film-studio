@@ -155,6 +155,10 @@ class ReproductionTests(unittest.TestCase):
                         self.assertTrue((p / renderer).is_file())
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertEqual(json.loads((p / inputs).read_text())[field], empty)
+                        if entry['id'] == 'scratch-film':
+                            for asset in ('foley.py', 'FOLEY.md'):
+                                self.assertTrue((p / asset).is_file(), asset)
+                            self.assertEqual(json.loads((p / 'foley-template.json').read_text())['cues'], [])
                         if entry['id'] == 'dark-keynote':
                             for asset in ('FOLEY.md', 'scripts/recorded_contacts.py', 'fonts/Inter.ttf',
                                           'fonts/JetBrainsMono.ttf', 'fonts/OFL-inter.txt', 'fonts/OFL-jetbrainsmono.txt'):
