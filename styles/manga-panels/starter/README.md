@@ -9,3 +9,5 @@ Print new art with `python scripts/print.py input.png img/plate.png --width 1600
 Optional English voice tool uses Python 3.11, kokoro-onnx, espeakng-loader, soundfile and numpy. Create `content/voice.json` as an array of records with id, at (seconds), text and optional voice, speed, lang. Run `python scripts/voice.py MODEL_DIR` containing public Kokoro ONNX v1.0 and voices-v1.0.bin. It retains clean takes and measured durations. Edit cue placement after recording. Any recorded English voice can be mixed into the final WAV. Keep score, Foley and voice editable.
 
 Spot and verify practical contact sounds with [FOLEY.md](FOLEY.md).
+
+For a pivoting drawn prop, use `hingedPlate(pivot, angle, width, height, depth)` in world coordinates. Its returned tip and face points also place the close-up hand. The extrusion stays aligned to the page. Use `hingeContactAngle(pivot, length, pointOnSurface, surfaceAngle)` for the first contact during a forward swing, and check that the intersection falls on the receiving face.
