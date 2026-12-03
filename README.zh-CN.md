@@ -44,7 +44,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**65 种风格** · 61 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**66 种风格** · 62 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -701,6 +701,16 @@ codex plugin add codex-film-studio@visiontrail
 <sub>Silver Window Double Exposure</sub>
 <p>摄影底片在移动的剪影中显影。观看两部英文短片，试听配乐和实录音效。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">观看两部短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh"><img src="docs/readme/frames/dark-keynote.jpg" alt="暗夜软件发布 — 影片截图" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>66 / <code>dark-keynote</code></sub>
+<h3>暗夜软件发布</h3>
+<sub>Midnight Keynote</sub>
+<p>在近黑舞台上用游光、网格吸附和数字特写讲述软件发布。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh">观看声音修订版</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>

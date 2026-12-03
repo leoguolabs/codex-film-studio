@@ -1,0 +1,129 @@
+{
+  "Slatefold": [
+    {
+      "file": "click.flac",
+      "source_file": "Human/click-finger-snap.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "06ba959349cec5304e17aab0e1c30fbe07863b7fc94536803350c6e92dba9461"
+    },
+    {
+      "file": "cloth1.flac",
+      "source_file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "e80a33306122920e828c79187fef618c14af1aab1040c2f4b209d0daddddef8e"
+    },
+    {
+      "file": "paper1.mp3",
+      "artist": "Luckius",
+      "url": "https://opengameart.org/content/various-paper-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/paper_sound_-_1.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "f62e6cab41a9c0a8c67b5752c95e80e6adc681110d579ada982627909be1773d"
+    },
+    {
+      "file": "paper2.mp3",
+      "artist": "Luckius",
+      "url": "https://opengameart.org/content/various-paper-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/paper_sound_-_2.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "6e81a68cfe8283f7e0ebfae637f15c1a2de4b9e4a306d0da2338663c6d5d7196"
+    },
+    {
+      "file": "tap.flac",
+      "source_file": "Impacts/tap.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "16f3e3e994f422488009d0d56b0d1b8c30d0179fea6cc73b5d7c54b922a514f0"
+    },
+    {
+      "file": "tools_02.ogg",
+      "title": "tools_02.ogg",
+      "artist": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "download": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "f38aa1f822bd1d4ba2fbf7df2a8c12ea27dbca537b81cf9032b8729fe7223822"
+    },
+    {
+      "file": "wood_close_01.ogg",
+      "title": "wood_close_01.ogg",
+      "artist": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "download": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "e4cbbaa6331b42a32cc3a63d643f4849c65c39a45e7c57d568eb1790619af06d"
+    },
+    {
+      "file": "wood_hammer_01.ogg",
+      "title": "wood_hammer_01.ogg",
+      "artist": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "download": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "7af2b82ed659153da6c3dd69024e15bdb3c3c5b101c4086ee2181c1f846fe28a"
+    }
+  ],
+  "Starfold": [
+    {
+      "file": "cloth1.flac",
+      "source_file": "Cloth, Rustle/320137__owlstorm__blanket-movement-1.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "e80a33306122920e828c79187fef618c14af1aab1040c2f4b209d0daddddef8e"
+    },
+    {
+      "file": "cloth2.flac",
+      "source_file": "Cloth, Rustle/320138__owlstorm__blanket-movement-2.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "9ae05b02aa8da86fd5ec2c086fa336ea57691a6c92769c1fdf978df1a7b16a16"
+    },
+    {
+      "file": "metal_hit_04.ogg",
+      "title": "metal_hit_04.ogg",
+      "artist": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "download": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "dfc5ebc2cafcf2670f3937882c5040abe5c8855885c886023592d9a0779dde48"
+    },
+    {
+      "file": "paper2.mp3",
+      "artist": "Luckius",
+      "url": "https://opengameart.org/content/various-paper-sound-effects",
+      "download": "https://opengameart.org/sites/default/files/paper_sound_-_2.mp3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "6e81a68cfe8283f7e0ebfae637f15c1a2de4b9e4a306d0da2338663c6d5d7196"
+    },
+    {
+      "file": "tap.flac",
+      "source_file": "Impacts/tap.wav",
+      "source_offset_seconds": 0,
+      "credit": "OwlishMedia",
+      "url": "https://opengameart.org/content/sound-effects-pack",
+      "license": "CC0 1.0",
+      "sha256": "16f3e3e994f422488009d0d56b0d1b8c30d0179fea6cc73b5d7c54b922a514f0"
+    },
+    {
+      "file": "tools_02.ogg",
+      "title": "tools_02.ogg",
+      "artist": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "download": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "f38aa1f822bd1d4ba2fbf7df2a8c12ea27dbca537b81cf9032b8729fe7223822"
+    }
+  ]
+}

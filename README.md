@@ -44,7 +44,7 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:start -->
 
-**65 styles** · 61 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**66 styles** · 62 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -701,6 +701,16 @@ Package readiness, public films, source access and rebuild scope are separate. A
 <sub>银盐双重曝光</sub>
 <p>Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Screen both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><img src="docs/readme/frames/dark-keynote.jpg" alt="Midnight Keynote — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>66 / <code>dark-keynote</code></sub>
+<h3>Midnight Keynote</h3>
+<sub>暗夜软件发布</sub>
+<p>A software launch on a blue-black stage with timed interface motion and a travelling light.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Screen the sound edition</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">▶ Watch online</a></p>
 </td>
 </tr>
 </table>
