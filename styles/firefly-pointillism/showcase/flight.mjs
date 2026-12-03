@@ -111,7 +111,7 @@ export async function paintNight(canvas,stage,progress,reduced){
   }
   function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(draw);}
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){last=0;schedule();}},{threshold:0}).observe(stage);
-  new ResizeObserver(schedule).observe(stage);reduced.addEventListener('change',schedule);
+  stage.addEventListener('change-pose',schedule);new ResizeObserver(schedule).observe(stage);reduced.addEventListener('change',schedule);
   document.addEventListener('visibilitychange',()=>{last=0;schedule();});
   canvas.addEventListener('webglcontextlost',()=>{visible=false;stage.classList.remove('art-ready');});
   schedule();
