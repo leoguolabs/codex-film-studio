@@ -4773,6 +4773,74 @@
         }
       },
       "render_script": "scripts/render.mjs"
+    },
+    {
+      "id": "phosphor-scope",
+      "name": "Phosphor Scope",
+      "name_zh": "荧光示波器",
+      "description": "An analogue vector beam draws a mathematical argument on dark green glass.",
+      "description_zh": "让电子束在深绿玻璃上绘出一个可测量的数学问题。",
+      "status": "toolkit-ready",
+      "status_note": "Blank vector renderer and two published original films.",
+      "status_note_zh": "提供空白矢量绘制工具，两部原创短片已公开展映。",
+      "guide": "styles/phosphor-scope/STYLE.md",
+      "readme": "styles/phosphor-scope/README.md",
+      "prompt": "styles/phosphor-scope/prompt.txt",
+      "template": "styles/phosphor-scope/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "scope.py",
+      "capabilities": {
+        "editable_template": true,
+        "scene_renderer": true,
+        "captions": true,
+        "bundled_fonts": true,
+        "audio_mix": false,
+        "published_film": true,
+        "published_demo": false,
+        "original_source": "not-audited",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes",
+        "project_creation": true
+      },
+      "preview": "docs/readme/frames/phosphor-scope.jpg",
+      "preview_zh": "docs/readme/frames/phosphor-scope.jpg",
+      "preview_kind": "frame",
+      "landing": {
+        "page": "styles/phosphor-scope/showcase/index.html",
+        "assets": [
+          "styles/phosphor-scope/showcase/beats-print.webp",
+          "styles/phosphor-scope/showcase/beats.vtt",
+          "styles/phosphor-scope/showcase/envelopes.json",
+          "styles/phosphor-scope/showcase/glass.css",
+          "styles/phosphor-scope/showcase/glass.mjs",
+          "styles/phosphor-scope/showcase/italic.woff2",
+          "styles/phosphor-scope/showcase/media/films.json",
+          "styles/phosphor-scope/showcase/mono.woff2",
+          "styles/phosphor-scope/showcase/roman.woff2",
+          "styles/phosphor-scope/showcase/wheel-print.webp",
+          "styles/phosphor-scope/showcase/wheel.vtt"
+        ],
+        "card_action": "Turn the wheel",
+        "card_action_zh": "转动荧光小轮",
+        "readme_action": "Roll the wheel and screen both films",
+        "readme_action_zh": "转动小轮，观看两部短片",
+        "readme_cover_to_landing": true,
+        "pinned_webp_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7",
+        "pinned_woff2_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7"
+      },
+      "showcases": [
+        {
+          "id": "phosphor-studies",
+          "title": "Two studies on glass",
+          "title_zh": "玻璃上的两则习作",
+          "page": "styles/phosphor-scope/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/phosphor-scope/showcase/media/films.json"
+        }
+      ]
     }
   ],
   "capability_schema_version": 2

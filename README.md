@@ -40,6 +40,7 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 
 - Work the night shift in [**Desktop Pixel Theatre**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en). Scroll to repair a subtitle, fold a coastal guide, and watch the two films.
 - Roll the desk forward in [**Sunlit Card Relay**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en). A little book walks to the holds shelf, and two beetles run the ticket booth in the second film.
+- Roll a point along a diameter in [**Phosphor Scope**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en), then watch two English films about rolling circles and beating tones.
 - **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and [*Midnight Keynote*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) (`dark-keynote`) with frame-accurate Foley and online previews.
 - **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
 - **Clear capability & replay labels** · Every style clearly states whether it includes a scene renderer, a public sample film, and downloadable original source files ([see full table](styles/README.md#capabilities--能力与网页)).
@@ -103,7 +104,7 @@ Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2
 
 <!-- capability-summary:start -->
 
-**71 styles** · 67 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**72 styles** · 68 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -557,6 +558,13 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening"><img src="docs/readme/motion/molecular-stage.gif" alt="Molecular Stage — animated film preview" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en"><strong>Molecular Stage</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">Watch sample</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en"><img src="docs/readme/frames/phosphor-scope.jpg" alt="Phosphor Scope — film frame" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en"><strong>Phosphor Scope</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 </tr>
 </table>

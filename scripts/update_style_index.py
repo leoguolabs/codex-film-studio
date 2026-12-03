@@ -56,7 +56,7 @@ README_CATEGORIES = (
         'workbench-clay', 'popup-storybook', 'sunlit-relay',
     )),
     ('Scientific Imaging and Survey', '科学成像与测绘', (
-        'satellite-briefing', 'lidar-survey', 'molecular-stage',
+        'satellite-briefing', 'lidar-survey', 'molecular-stage', 'phosphor-scope',
     )),
     ('Data and Maps', '数据与地图', (
         'line-chart-comedy', 'isometric-route', 'iso-infographic', 'prismatic-atlas',

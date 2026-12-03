@@ -55,6 +55,8 @@ For Sunlit Card Relay, use the standalone sunlit-relay-film kit. For a reference
 
 For Desktop Pixel Theatre (desktop-pixel), Living Screencast or 像素小人录屏, use the pixel actor and camera kit. For an independent production, give a fresh author only desktop-pixel-film, then compare the sealed first encode.
 
+For Oscilloscope Math (示波器数学), use Phosphor Scope and the standalone phosphor-scope-film kit. Give a fresh author the skill alone for a reference-free second film and retain its first encode before comparison.
+
 For `colored-pencil`, use the bundled perspective world and graphite lens in the copied kit. Follow its README for geometry, surface anchors, pressure and the serialized final mux. For skill-only transfer, keep the new production context free of reference material until its first encoded film is saved. Give the film showcase a visible music section with the actual generator, track title, generation brief, timeline edit and separate score and effects players. Retain the accepted source audio and credit the field recordings.
 
 For `marker-paper`, draw a worked question across numbered sheets. Register the same ink stroke on both sides of a camera push. Group nearby glyphs into a soft felt-tip rub. Retain the requested Gemini performance, its cue edit and the separate page-turn stem. The style README links to the two-film screening. For a skill-only trial, seal the first encode before opening it.
