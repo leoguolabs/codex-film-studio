@@ -146,11 +146,11 @@ document.addEventListener('play', e => {
 }, true);
 language();
 measure();
-programme = await fetch('programme.json').then(r => r.json());
+programme = await fetch('programme.json' + new URL(import.meta.url).search).then(r => r.json());
 for (const film of programme.films) {
   const box = document.getElementById(film.id);
   const player = box.querySelector('video');
-  player.src = programme.release + film.file;
+  player.src = programme.release + film.stream;
   const captions = document.createElement('track');
   Object.assign(captions, {kind:'captions', src:film.caption, srclang:'en', label:'English'});
   player.append(captions);
