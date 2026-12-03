@@ -15,3 +15,4 @@ After encoding, the optional scripts/frame_audit tools can audit an independentl
 For recorded pencil, paper and machine contacts, follow [Spotting the drawing by ear](FOLEY.md). The blank contact sheet can be auditioned separately with `python scripts/sound.py --foley-only`.
 
 For an instrument turning out of the paper, pass each three-dimensional vertex to `onSheet(x,y,depth)` before stroking the contour. Keep the instrument feet and the mark in the same sheet units. To inspect a moving contact, use `detailView([sheetX,sheetY], radius, [partX,partY,depth], magnification, draw)`. The callback redraws the same parts at their current pose inside a clipped optical detail. Add the leader, rim and reticle after the callback.
+For a changing inspection status, set `pendingStatus` and `status` in the drawing. The field changes on `statusAt`, which defaults to `stampAt`. The opening registration line stays on the sheet when the straightedge lifts.
