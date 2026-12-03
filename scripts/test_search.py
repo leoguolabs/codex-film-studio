@@ -447,6 +447,8 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(strings[lang]['sourceDownload'],' '.join(guide.text))
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
+                self.assertIn(base+'styles/whiteboard/studio/index.html?edition=short&lang='+lang,
+                              [a['href'] for a in case.attrs('a')])
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')
                 self.assertEqual(case.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/cases/whiteboard-rebuild/')
                 manifest=json.loads((ROOT/'styles/whiteboard/demo-assets.json').read_text())['editions']['short']

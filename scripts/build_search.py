@@ -389,7 +389,7 @@ def render_case(case, base, prefix, lang, date, revision):
         if section.get('code'): body += '<pre><code>' + escape(section['code']) + '</code></pre>'
         sections.append(f'<section id="{section["id"]}"><h2>{escape(section["heading"])}</h2>{body}</section>')
     manifest = json.loads((ROOT / case['media']['manifest']).read_text())['editions'][case['media']['edition']]
-    resources = [(base + 'styles/whiteboard/studio/index.html?edition=short', '观看三分钟样片' if zh else 'Watch the three-minute sample'),
+    resources = [(base + 'styles/whiteboard/studio/index.html?edition=short&lang=' + lang, '观看三分钟样片' if zh else 'Watch the three-minute sample'),
                  (manifest['video']['url'], '下载公开 MP4' if zh else 'Download the public MP4'),
                  (manifest['inputs']['url'], '下载原始输入（含 ASR 记录）' if zh else 'Download original inputs (including ASR record)'),
                  (home + 'styles/whiteboard/', '白板风格指南' if zh else 'Whiteboard style guide')]

@@ -106,6 +106,13 @@ const repoLink = path => `${REPO}/blob/main/${path.split('/').map(encodeURICompo
 const isAvailable = page => page.access === 'release' || state.availability.pages[page.id] === true;
 const stylePage = entry => entry.landing ?? entry.showcases?.find(page => page.access === 'release') ?? entry.showcases?.[0];
 const stylePageLabel = page => t(page.access === 'local' ? 'localStylePage' : 'stylePage');
+function readCollectionLocation() {
+  const params = new URLSearchParams(location.search);
+  const filter = params.get('category');
+  state.filter = document.querySelector(`[data-filter="${CSS.escape(filter ?? '')}"]`) ? filter : 'all';
+  state.query = params.get('q') ?? '';
+  $('#style-search').value = state.query;
+}
 function pageURL(page) {
   const usePublicSample = page.access === 'release' && state.availability.mode === 'local' && state.availability.pages[page.id] === false;
   const base = page.access === 'local' && state.availability.mode !== 'local' ? LOCAL_SITE
@@ -169,7 +176,11 @@ async function setLanguage(language) {
       PAGE_LANGUAGE = language;
       document.documentElement.dataset.pageLanguage = language;
     } catch {
-      if (request === languageRequest) location.assign(url.href);
+      if (request === languageRequest) {
+        $('#toast').textContent = t('languageFailed');
+        $('#toast').classList.add('visible');
+        setTimeout(() => $('#toast').classList.remove('visible'), 6000);
+      }
       return;
     }
   }
@@ -196,7 +207,7 @@ async function setLanguage(language) {
   $('#style-dialog .dialog-close').setAttribute('aria-label',t('close'));
   $('#compare-dialog .dialog-close').setAttribute('aria-label', t('compareClose'));
   try { localStorage.setItem('film-studio-language',language); } catch { /* Private browsing can disable storage. */ }
-  if (!PAGE_LANGUAGE) { const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url); }
+  if (!PAGE_LANGUAGE) { const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(history.state,'',url); }
   if (state.catalog) {
     renderStyles();
     deskController?.localize();
@@ -342,14 +353,32 @@ function renderDetail() {
       <h3>${t('startStyle')}</h3><film-agent-start style-id="${escape(entry.id)}" compact></film-agent-start>
     </div>`;
 }
-function openStyle(id) {
+function showStyle(id) {
+  if (!state.catalog?.styles.some(entry => entry.id === id)) return;
   state.detail = id; renderDetail();
   $('#create film-agent-start').setAttribute('style-id',id);
-  const url = new URL(location.href); url.searchParams.set('style',id); history.replaceState(null,'',url);
   if (!$('#style-dialog').open) $('#style-dialog').showModal();
+  $('#style-dialog').scrollTop = 0;
 }
-function closeStyle() { $('#style-dialog').close(); }
-
+function openStyle(id) {
+  const url = new URL(location.href); url.searchParams.set('style',id);
+  history.pushState({...history.state, catalogDialog: true}, '', url);
+  showStyle(id);
+}
+function hideStyle() {
+  const previous = state.detail;
+  state.detail = null;
+  $('#style-dialog').close();
+  document.querySelector(`[data-style="${CSS.escape(previous ?? '')}"]`)?.focus({preventScroll:true});
+}
+function closeStyle() {
+  if (history.state?.catalogDialog) history.back();
+  else {
+    const url = new URL(location.href); url.searchParams.delete('style');
+    history.replaceState(history.state, '', url);
+    hideStyle();
+  }
+}
 function updateURL(parameters) {
   const url = new URL(location.href);
   for (const [key, value] of Object.entries(parameters)) {
@@ -481,14 +510,26 @@ compareDialog.addEventListener('click', event => {
 compareDialog.addEventListener('close', () => {
   if (compareButton.disabled) searchInput.focus({preventScroll:true});
 });
+$('#style-dialog').addEventListener('cancel', event => { event.preventDefault(); closeStyle(); });
 $('#style-dialog .dialog-close').addEventListener('click',closeStyle);
 $('#style-dialog').addEventListener('click',event => {
   if (event.target !== $('#style-dialog')) return;
   const bounds = event.target.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeStyle();
 });
-$('#style-dialog').addEventListener('close',() => {
-  state.detail = null; const url = new URL(location.href); url.searchParams.delete('style'); history.replaceState(null,'',url);
+window.addEventListener('popstate', () => {
+  const previousFilter = state.filter, previousQuery = state.query;
+  readCollectionLocation();
+  const collectionChanged = previousFilter !== state.filter || previousQuery !== state.query;
+  const language = PAGE_LANGUAGE && (location.pathname === new URL('zh/', SITE_ROOT).pathname ? 'zh' : 'en');
+  if (language && language !== state.language) {
+    // Translation renders the collection itself. Only render here if it fails
+    // and this history entry also changed the search or category.
+    setLanguage(language).then(() => { if (collectionChanged && state.language !== language) renderStyles(); });
+  } else if (collectionChanged) renderStyles();
+  // A dialog-only history entry leaves the card nodes and their focus intact.
+  const id = new URLSearchParams(location.search).get('style');
+  if (id) showStyle(id); else if ($('#style-dialog').open) hideStyle();
 });
 const navObserver = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) document.querySelectorAll('.main-nav a').forEach(a => a.classList.toggle('active',a.hash === `#${entry.target.id}`));
@@ -502,29 +543,43 @@ if (PAGE_LANGUAGE && ['en','zh'].includes(legacyLanguage)) {
   location.replace(target.href);
 }
 setLanguage(readPreference());
-try {
-  const [catalog,availability,frames] = await Promise.all([
-    fetch(assetURL('styles.json')).then(response => { if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`); return response.json(); }),
-    fetch(assetURL('catalog-availability.json')).then(response => response.ok ? response.json() : null).catch(() => null),
-    fetch(assetURL('docs/readme/frames.json')).then(response => response.ok ? response.json() : null).catch(() => null),
-  ]);
-  state.catalog = catalog; if (availability) state.availability = availability;
-  for (const frame of frames?.frames ?? []) state.frames[frame.style] = frame;
-  const styleIds = new Set(catalog.styles.map(entry => entry.id));
-  const params = new URLSearchParams(location.search);
-  state.comparison = [...new Set(params.get('compare')?.split(',') ?? [])].filter(id => styleIds.has(id)).slice(0, 2);
-  for (const button of filterButtons) button.disabled = false;
-  searchInput.disabled = false;
-  applySearch();
-  startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
-  // Keep old root links to a specific edition or chapter working after the homepage moves.
-  if (params.has('edition') || location.hash === '#film') {
-    const target = new URL('styles/whiteboard/studio/index.html',SITE_ROOT);
-    target.search = location.search; target.hash = location.hash; location.replace(target.href);
-  } else if (styleIds.has(params.get('style'))) openStyle(params.get('style'));
-} catch (error) {
-  console.error(error);
-  if (!styleGrid.querySelector('article')) styleGrid.innerHTML = `<p class="empty-state">${t('loadFailed')} <a href="${REPO}/blob/main/styles/README.md">↗</a></p>`;
-  for (const button of filterButtons) button.disabled = true;
-  searchInput.disabled = true;
+async function loadCollection() {
+  styleGrid.querySelector('[data-retry-collection]')?.remove();
+  $('#style-grid').setAttribute('aria-busy', 'true');
+  if (!$('#style-grid').querySelector('article')) $('#style-grid').innerHTML = `<p class="loading">${t('loading')}</p>`;
+  else $('#style-grid .empty-state')?.remove();
+  try {
+    const [catalog,availability,frames] = await Promise.all([
+      fetch(assetURL('styles.json')).then(response => { if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`); return response.json(); }),
+      fetch(assetURL('catalog-availability.json')).then(response => response.ok ? response.json() : null).catch(() => null),
+      fetch(assetURL('docs/readme/frames.json')).then(response => response.ok ? response.json() : null).catch(() => null),
+    ]);
+    state.catalog = catalog; if (availability) state.availability = availability;
+    for (const frame of frames?.frames ?? []) state.frames[frame.style] = frame;
+    const styleIds = new Set(catalog.styles.map(entry => entry.id));
+    const params = new URLSearchParams(location.search);
+    state.comparison = [...new Set(params.get('compare')?.split(',') ?? [])].filter(id => styleIds.has(id)).slice(0, 2);
+    for (const button of filterButtons) button.disabled = false;
+    searchInput.disabled = false;
+    applySearch();
+    startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
+    // Keep old root links to a specific edition or chapter working after the homepage moves.
+    if (params.has('edition') || location.hash === '#film') {
+      const target = new URL('styles/whiteboard/studio/index.html',SITE_ROOT);
+      target.search = location.search; target.hash = location.hash; location.replace(target.href);
+    } else if (styleIds.has(params.get('style'))) showStyle(params.get('style'));
+  } catch (error) {
+    console.error(error);
+    if (!styleGrid.querySelector('article')) styleGrid.innerHTML = `<p class="empty-state">${t('loadFailed')} <a href="${REPO}/blob/main/styles/README.md">↗</a></p>`;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = t('retryCollection');
+    retry.addEventListener('click', loadCollection, {once: true});
+    retry.dataset.retryCollection = '';
+    styleGrid.append(retry);
+    for (const button of filterButtons) button.disabled = true;
+    searchInput.disabled = true;
+  }
+  styleGrid.removeAttribute('aria-busy');
 }
+loadCollection();

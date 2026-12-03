@@ -175,3 +175,29 @@ dialog{padding:0;border:1px solid #ffffff26;background:var(--bg);color:var(--ink
 .footer-sitemap { white-space: nowrap; }
 @media (max-width: 780px) { .footer-links { max-width: none; } }
 @media (max-width: 540px) { .footer-meta { justify-content: flex-start; gap: 8px 16px; font-size: 11px; } }
+
+/* Browsing should preserve context and make the way back visible. */
+.collection-results{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-16px 0 24px;color:var(--muted);font-size:14px}
+.collection-results[hidden]{display:none}.collection-results p{margin:0;overflow-wrap:anywhere;min-width:0}
+.collection-results button{flex:none;min-height:44px;padding:8px 12px;background:none;border:1px solid var(--line);border-radius:5px;font-size:13px;color:var(--ink)}
+.collection-results button:hover{border-color:var(--accent)}
+.library .card-heading{align-items:flex-start;flex-wrap:wrap}
+.library .card-heading h3{flex:1 1 180px}
+.library .card-heading>.card-detail-label{font-size:12px;line-height:1.8;white-space:nowrap;padding-top:3px;color:var(--green)}
+.card-capabilities{width:100%;margin-top:12px;font-size:13px;color:var(--muted)}
+.card-capabilities summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--ink)}
+.card-capabilities summary:hover{color:var(--accent)}
+.card-capabilities summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card-capabilities .capability-facts{margin:4px 0 12px}
+.library .empty-state{padding:36px;max-width:none;border:1px solid var(--line);border-radius:8px;background:#19231f}
+.empty-state h3{color:var(--ink);font-size:22px;line-height:1.4;margin:0 0 10px;font-weight:500}
+.empty-state p{margin:0 0 22px}.empty-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.empty-actions button,.empty-actions a{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #b5c7a066;background:#26352c;border-radius:5px;color:var(--ink);font-size:14px}
+.empty-actions button:first-child{background:#d2ddc5;color:#1a2920;border-color:#d2ddc5}
+.empty-actions button:hover,.empty-actions a:hover{border-color:var(--accent)}
+.dialog-toolbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;height:0;overflow:visible;pointer-events:none}
+.dialog-toolbar .dialog-close{position:relative;top:12px;right:12px;width:44px;height:44px;flex:none;pointer-events:auto;background:#101816f5;box-shadow:0 3px 18px #0005}
+.detail-copy .capability-facts{max-width:620px;font-size:14px;line-height:1.7}
+.detail-copy .detail-pages a,.detail-copy .detail-links a,.detail-copy>.card-page{min-height:44px;font-size:14px;align-items:center}
+.detail-copy .detail-links a{display:inline-flex}.detail-copy h3{font-size:15px}.detail-copy .local-help{font-size:13px}
+@media(max-width:600px){.collection-results{align-items:flex-start;flex-direction:column}.library .empty-state{padding:24px}.library .card-heading h3{flex-basis:150px}.detail-copy .capability-facts div{grid-template-columns:1fr;gap:0}}
