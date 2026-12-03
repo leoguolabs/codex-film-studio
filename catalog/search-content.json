@@ -3164,5 +3164,45 @@
         }
       ]
     }
+  },
+  "firefly-pointillism": {
+    "en": {
+      "use": "Follow a small exchange through a dark landscape.",
+      "method": "Bind stable points to the contours of the cast and split their light across five focal planes.",
+      "check": "Watch the foreground silhouette, the light handoff and the darkest pause at projected size.",
+      "best_for": [
+        "Stories told through a physical exchange",
+        "Nocturnal landscapes and transformations"
+      ],
+      "faq": [
+        {
+          "q": "How do the figures stay readable?",
+          "a": "Keep most points on the silhouette and attach each moving limb to its body."
+        },
+        {
+          "q": "How do scenes change?",
+          "a": "Give each light a continuous path from one role to the next."
+        }
+      ]
+    },
+    "zh": {
+      "use": "在夜色中跟随一次看得见的交接。",
+      "method": "让固定的光点随角色轮廓运动，用五层虚实表现距离。",
+      "check": "按播放尺寸观察剪影、交接动作和最暗的停顿。",
+      "best_for": [
+        "由交接动作推进的故事",
+        "夜景与光点变形"
+      ],
+      "faq": [
+        {
+          "q": "怎样看清角色？",
+          "a": "把多数光点留在轮廓上，让肢体随躯干一起运动。"
+        },
+        {
+          "q": "怎样转场？",
+          "a": "让同一批光点沿连续路径变成下一个景物。"
+        }
+      ]
+    }
   }
 }

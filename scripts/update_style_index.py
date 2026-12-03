@@ -18,7 +18,7 @@ README_CATEGORIES = (
     )),
     ('Painting and Illustration', '绘画与插画', (
         'watercolor', 'impasto', 'urban-sketch', 'colored-pencil',
-        'luminous-worlds', 'vivid-science',
+        'firefly-pointillism', 'luminous-worlds', 'vivid-science',
     )),
     ('Sketches and Boards', '速写与板书', (
         'whiteboard', 'marker-paper', 'ipad-sketch', 'sketchnote', 'stick-explainer',

@@ -104,7 +104,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:start -->
 
-**73 种风格** · 69 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**74 种风格** · 70 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -179,10 +179,17 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=zh"><img src="docs/readme/motion/firefly-pointillism.gif" alt="萤光点彩 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=zh"><strong>萤光点彩</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=zh#screening">播放样片</a></sub>
+</td>
+<td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/luminous-worlds.gif" alt="明彩世界 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh"><strong>明彩世界</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/vivid-science.gif" alt="鲜彩科学动画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh"><strong>鲜彩科学动画</strong></a>
