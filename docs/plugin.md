@@ -1,6 +1,6 @@
 # Codex Film Studio plugin
 
-From this source checkout, build and install the default plugin with all 64 homepage styles.
+From this source checkout, build and install the default plugin with all homepage styles.
 
 ```sh
 python3 scripts/package_plugin.py --output ../film-studio-distribution
