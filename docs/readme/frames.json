@@ -1219,6 +1219,23 @@
       "image": "docs/readme/frames/phosphor-scope.jpg",
       "image_sha256": "2a7a0e1c49c95a8d64902ff160ae9a85bd88f67216862d7cd47dba540c4112c5",
       "treatment": "Complete decoded frame, resized."
+    },
+    {
+      "style": "streamline-atlas",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4",
+      "source_sha256": "5ee723b845d77c1822feaabc997725a26b7c4026edd6103a59111b0da6d0f05c",
+      "title": "The Still Eye",
+      "title_zh": "几乎不动的风眼",
+      "seconds": 25.9,
+      "frame": 777,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/streamline-atlas.jpg",
+      "image_sha256": "3e10378a2775764b3c3caa91b2c4db8615d1b358df6561efa95384e88f7b11f9",
+      "treatment": "A full decoded frame with the wind legend and six-hour fixes."
     }
   ]
 }

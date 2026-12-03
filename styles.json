@@ -4841,6 +4841,85 @@
           "media_manifest": "styles/phosphor-scope/showcase/media/films.json"
         }
       ]
+    },
+    {
+      "id": "streamline-atlas",
+      "name": "Streamline Atlas",
+      "name_zh": "流线图志",
+      "description": "Follow a nearly stationary hurricane eye and a tide racing through a narrow sound on two engraved charts.",
+      "description_zh": "在两张铜版海图上，跟随一个几乎不动的风眼，再看潮水如何穿过狭口。",
+      "status": "toolkit-ready",
+      "status_note": "Blank vector-field renderer and two original English films.",
+      "status_note_zh": "提供空白流场绘制工具和两部原创英文影片。",
+      "guide": "styles/streamline-atlas/STYLE.md",
+      "readme": "styles/streamline-atlas/README.md",
+      "prompt": "styles/streamline-atlas/prompt.txt",
+      "template": "styles/streamline-atlas/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "chart.py",
+      "capabilities": {
+        "editable_template": true,
+        "scene_renderer": true,
+        "captions": true,
+        "bundled_fonts": true,
+        "audio_mix": false,
+        "published_film": true,
+        "published_demo": false,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes",
+        "project_creation": true
+      },
+      "preview": "docs/readme/frames/streamline-atlas.jpg",
+      "preview_zh": "docs/readme/frames/streamline-atlas.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "streamline-double-bill",
+      "landing": {
+        "page": "styles/streamline-atlas/showcase/index.html",
+        "title": "Wind & Water",
+        "title_zh": "风眼与潮汐",
+        "card_action": "Scroll the charts",
+        "card_action_zh": "滚动翻阅海图",
+        "readme_action": "Explore the charts and watch both films",
+        "readme_action_zh": "翻阅海图，观看两部短片",
+        "readme_cover_to_landing": true,
+        "assets": [
+          "styles/streamline-atlas/showcase/atlas.css",
+          "styles/streamline-atlas/showcase/atlas.mjs",
+          "styles/streamline-atlas/showcase/italic.woff2",
+          "styles/streamline-atlas/showcase/media/films.json",
+          "styles/streamline-atlas/showcase/mono.woff2",
+          "styles/streamline-atlas/showcase/roman.woff2",
+          "styles/streamline-atlas/showcase/sound.json",
+          "styles/streamline-atlas/showcase/the-still-eye.vtt",
+          "styles/streamline-atlas/showcase/the-still-eye.webp",
+          "styles/streamline-atlas/showcase/the-tidal-throat.vtt",
+          "styles/streamline-atlas/showcase/the-tidal-throat.webp",
+          "styles/streamline-atlas/showcase/tide.json",
+          "styles/streamline-atlas/showcase/tide.webp",
+          "styles/streamline-atlas/showcase/wind.json",
+          "styles/streamline-atlas/showcase/wind.webp"
+        ],
+        "pinned_webp_revision": "d74cf9f743219cd78b5203b70f7249a5712251f6",
+        "pinned_woff2_revision": "d74cf9f743219cd78b5203b70f7249a5712251f6",
+        "pinned_files": {
+          "styles/streamline-atlas/showcase/wind.json": "d74cf9f743219cd78b5203b70f7249a5712251f6",
+          "styles/streamline-atlas/showcase/tide.json": "d74cf9f743219cd78b5203b70f7249a5712251f6"
+        }
+      },
+      "showcases": [
+        {
+          "id": "streamline-double-bill",
+          "title": "Wind & Water · Two chart films",
+          "title_zh": "风眼与潮汐 · 双片放映",
+          "page": "styles/streamline-atlas/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/streamline-atlas/showcase/media/films.json"
+        }
+      ]
     }
   ],
   "capability_schema_version": 2

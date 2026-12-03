@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**72 styles** · 68 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**73 styles** · 69 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -810,6 +810,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening">Two studies on glass</a> · <a href="../styles/phosphor-scope/STYLE.md">Style guide</a> · <a href="../styles/phosphor-scope/prompt.txt">Prompt</a> · <a href="../styles/phosphor-scope/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en"><img src="../docs/readme/frames/streamline-atlas.jpg" alt="Streamline Atlas — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>73 / <code>streamline-atlas</code></sub>
+<h3>Streamline Atlas</h3>
+<sub>流线图志</sub>
+<p>Follow a nearly stationary hurricane eye and a tide racing through a narrow sound on two engraved charts.</p>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en">Explore the charts and watch both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">Wind &amp; Water · Two chart films</a> · <a href="../styles/streamline-atlas/STYLE.md">Style guide</a> · <a href="../styles/streamline-atlas/prompt.txt">Prompt</a> · <a href="../styles/streamline-atlas/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -888,6 +899,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [日光纸卡接力 / Sunlit Card Relay](sunlit-relay/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [Two films, one desk](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [像素桌面剧场 / Desktop Pixel Theatre](desktop-pixel/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en) · [The little night shift · two short films](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [荧光示波器 / Phosphor Scope](phosphor-scope/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en) · [Two studies on glass](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
+| [流线图志 / Streamline Atlas](streamline-atlas/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [Wind & Water · Two chart films](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -963,6 +975,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **sunlit-relay** — 可编辑纸卡舞台、立体像素角色与离线渲染工具。 Editable WebGL paper stage, voxel rig and offline renderer.
 - **desktop-pixel** — 已含桌面渲染器、像素角色画笔、镜头、混音与串行编码。 Frame-addressed screen renderer, sprite primitives, camera, audio and a gated encoder.
 - **phosphor-scope** — 提供空白矢量绘制工具，两部原创短片已公开展映。 Blank vector renderer and two published original films.
+- **streamline-atlas** — 提供空白流场绘制工具和两部原创英文影片。 Blank vector-field renderer and two original English films.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.

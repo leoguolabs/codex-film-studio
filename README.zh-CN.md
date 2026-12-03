@@ -104,7 +104,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:start -->
 
-**72 种风格** · 68 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**73 种风格** · 69 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -594,6 +594,11 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/prismatic-atlas.gif" alt="棱彩图谱 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh"><strong>棱彩图谱</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh#screening">播放样片</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=zh"><img src="docs/readme/motion/streamline-atlas.gif" alt="流线图志 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=zh"><strong>流线图志</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 </table>

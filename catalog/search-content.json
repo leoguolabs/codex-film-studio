@@ -3124,5 +3124,45 @@
         }
       ]
     }
+  },
+  "streamline-atlas": {
+    "en": {
+      "use": "Show how wind or water changes speed and direction across a landscape.",
+      "method": "Integrate paths through a measured or modelled vector field and move darker strokes along the engraved lines.",
+      "check": "Follow a world-anchored mark through the camera turn and match the displayed units to the field and the printed key.",
+      "best_for": [
+        "Wind, currents and other spatial flows",
+        "A chart built around a measurable encounter"
+      ],
+      "faq": [
+        {
+          "q": "What makes the ink move?",
+          "a": "A fine line follows the field. Short strokes travel along that line at a speed derived from its local magnitude."
+        },
+        {
+          "q": "What do I need to author?",
+          "a": "Supply a source or model for the field, a ground plate, a measurement, scene timing and the soundtrack."
+        }
+      ]
+    },
+    "zh": {
+      "use": "表现风或水经过一片地形时，速度和方向如何改变。",
+      "method": "沿实测或模型速度场积分出流线，再让深色短笔画沿着纸上的刻线移动。",
+      "check": "转动镜头时确认标记仍钉在地图上，速度读数、单位和图例阈值一致。",
+      "best_for": [
+        "风场、潮流等空间流动现象",
+        "围绕一次测量展开的地图短片"
+      ],
+      "faq": [
+        {
+          "q": "墨线怎样表示速度？",
+          "a": "底线给出方向，深色短笔画的移动快慢取决于该处速度。"
+        },
+        {
+          "q": "创作新片需要哪些素材？",
+          "a": "准备流场的数据或模型、地形底图、要展示的读数、镜头时间和声音。"
+        }
+      ]
+    }
   }
 }
