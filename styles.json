@@ -4583,6 +4583,37 @@
         "readme_action_zh": "进入银盐之窗 · 滚动显影",
         "pinned_webp_revision": "954ae0f5153952e569abbbd2cdccc30cd14824a8"
       }
+    },
+    {
+      "id": "neon-tubes",
+      "name": "Rainlit Glass",
+      "name_zh": "雨街霓虹",
+      "description": "Switched glass figures and shop signs reflected on a rainy street.",
+      "description_zh": "雨夜街面映出分路点亮的玻璃灯管与招牌角色。",
+      "status": "toolkit-ready",
+      "status_note": "Physical glass stage and blank scene contract.",
+      "status_note_zh": "含灯管材质、雨地倒影与空白场景接口。",
+      "guide": "styles/neon-tubes/STYLE.md",
+      "readme": "styles/neon-tubes/README.md",
+      "prompt": "styles/neon-tubes/prompt.txt",
+      "template": "styles/neon-tubes/starter",
+      "template_kind": "blank",
+      "uses_shared_runtime": false,
+      "render_script": "render.mjs",
+      "renderer_entry": "glass.js",
+      "capabilities": {
+        "editable_template": true,
+        "scene_renderer": true,
+        "captions": false,
+        "bundled_fonts": false,
+        "audio_mix": false,
+        "published_film": false,
+        "published_demo": false,
+        "original_source": "not-audited",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes",
+        "project_creation": true
+      }
     }
   ],
   "capability_schema_version": 2

@@ -101,7 +101,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:start -->
 
-**69 种风格** · 65 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**70 种风格** · 66 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -803,6 +803,16 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <sub>Silver Window Double Exposure</sub>
 <p>摄影底片在移动的剪影中显影。观看两部英文短片，试听配乐和实录音效。</p>
 <p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">进入银盐之窗 · 滚动显影</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+</td>
+</tr>
+<tr>
+<td width="38%" valign="middle">预览待补充</td>
+<td width="62%" valign="top">
+<sub>70 / <code>neon-tubes</code></sub>
+<h3>雨街霓虹</h3>
+<sub>Rainlit Glass</sub>
+<p>雨夜街面映出分路点亮的玻璃灯管与招牌角色。</p>
+<p><b>材质工具包</b> · 尚无样片</p>
 </td>
 </tr>
 </table>
