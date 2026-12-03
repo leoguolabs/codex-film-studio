@@ -14,3 +14,5 @@ Work in the project root. The stage is an A2 landscape sheet, 594 × 420 mm, ori
 For sampled chamber scoring, give score.json a soundfont path to a licensed local General MIDI bank and install FluidSynth. The score follows the film’s own chord chart and moves between marimba, bowed strings, bell, harp and a piano cadence with the plotted shots. The MIDI performance and mix stems are retained.
 
 Use [Record the plotting bench](SOUND.md) to prepare a recorded carriage, nib and clamp bank. The normal sound build writes the mechanical stem and contact frames.
+
+For a final near-overhead inspection, set `anchors.finalField` to the sheet coordinates of the finished figure. Frame the entire figure and check the parked rail clears its measured details.
