@@ -5,8 +5,8 @@
       "id": "slipnote",
       "title": "Slipnote · The Missing Beat",
       "file": "slipnote.mp4",
-      "stream": "slipnote.mp4",
-      "poster": "slipnote.jpg",
+      "stream": "slipnote-web.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/617b24150aad99d1a4622b0f6f37e8d79b5fe04b/styles/desktop-pixel/showcase/slipnote.jpg",
       "seconds": 59.4,
       "sha256": "a87bd2ea384c503e4f9cbef544af1bd1d46849cded5933c904dfa3a150fcb217",
       "caption": "slipnote.vtt",
@@ -57,14 +57,17 @@
           "en": "Same words. Better timing.",
           "at": 55.6
         }
-      ]
+      ],
+      "stream_sha256": "70e1d21c97da6569382596679938bf778dcdaa5e10213a04677195d37b8d234d",
+      "stream_width": 1280,
+      "stream_height": 720
     },
     {
       "id": "foldline",
       "title": "Eight Pages, Two Sheets",
       "file": "foldline.mp4",
-      "stream": "foldline.mp4",
-      "poster": "foldline.jpg",
+      "stream": "foldline-web.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/617b24150aad99d1a4622b0f6f37e8d79b5fe04b/styles/desktop-pixel/showcase/foldline.jpg",
       "seconds": 60,
       "sha256": "4ec4d00c854443bedaa68a298e53b8f3bd2548fbcf58ec7e613b4e25fb985877",
       "caption": "foldline.vtt",
@@ -115,7 +118,10 @@
           "en": "Eight pages. Two sheets.",
           "at": 56.55
         }
-      ]
+      ],
+      "stream_sha256": "5c3597108ea3c3de4e82bda3a2eb47f0c60b2ae1c3f52e050787577db10cd2e0",
+      "stream_width": 1280,
+      "stream_height": 720
     }
   ]
 }
