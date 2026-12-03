@@ -4965,6 +4965,8 @@
       ],
       "landing": {
         "page": "styles/firefly-pointillism/showcase/index.html",
+        "card_action": "Follow the pollen",
+        "card_action_zh": "滚动，跟随花粉",
         "readme_cover_to_landing": true,
         "assets": [
           "styles/firefly-pointillism/showcase/bank.webp",

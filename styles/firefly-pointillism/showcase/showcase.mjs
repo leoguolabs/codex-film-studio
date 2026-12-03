@@ -2,12 +2,13 @@ import {paintNight} from './flight.mjs';
 const $=s=>document.querySelector(s);
 const stage=$('.night'),flight=$('#flight'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const languageButton=$('#language'), query=new URL(location.href);
-let zh=query.searchParams.get('lang')==='zh', progress=0, lastPhase=-1;
+let zh=query.searchParams.get('lang')==='zh', progress=0, manualProgress=0, lastPhase=-1;
 const phrases=[
   ['Approach','靠近','The approach','抵达花前','At the far edge of the flower, an anther holds a single grain.','花朵边缘的花药上，停着一粒花粉。'],
   ['Contact','相触','A touch of gold','沾上一点金','The anther brushes the moth. For an instant, the two lights meet.','花药擦过蛾肩。有一瞬间，两处微光合在一起。'],
   ['Departure','离开','Across the water','越过水面','The wing rises. The moth lifts the grain over the water.','翅膀抬起，花粉跟着飞蛾离开了花。']
 ];
+const scrub=$('#scrub');
 const translations=[...document.querySelectorAll('[data-zh]')].map(n=>[n,n.textContent]);
 const video=$('#film'), audio=$('#audio');
 const base='https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/';
@@ -29,13 +30,15 @@ function language(){
   languageButton.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
   $('.library').href='../../../?lang='+(zh?'zh':'en')+'#library';$('.studio').href='../../../?lang='+(zh?'zh':'en');
   $('.study-image').setAttribute('aria-label',zh?'飞蛾与花瓣的局部。翅脉由聚在一起的金色光点组成。':'Enlarged moth wing and flower. Clusters of gold points form the veins.');
+  scrub.setAttribute('aria-label',zh?'拖动或用方向键跟随花粉':'Drag or use the arrow keys to follow the pollen');
   phaseCopy(); soundLabels();if(mediaFailure)failed(mediaFailure);
 }
 languageButton.addEventListener('click',()=>{zh=!zh;const url=new URL(location.href);url.searchParams.set('lang',zh?'zh':'en');history.replaceState(null,'',url);language();});
 let scheduled=false;
 function compose(){
   scheduled=false;const rect=flight.getBoundingClientRect();
-  progress=reduced.matches?0:Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-stage.offsetHeight)));
+  progress=reduced.matches?manualProgress:Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height-stage.offsetHeight)));
+  scrub.value=String(Math.round(progress*100));
   const outgoing=Math.min(1,Math.max(0,(progress-.13)/.13));
   const incoming=Math.min(1,Math.max(0,(progress-.26)/.10));
   stage.style.setProperty('--p',progress.toFixed(4));
@@ -47,6 +50,14 @@ function compose(){
   note.style.opacity=String(incoming);note.setAttribute('aria-hidden',String(incoming<.8));
   if((progress<.25?0:progress<.52?1:2)!==lastPhase)phaseCopy();
 }
+scrub.addEventListener('input',()=>{
+  const value=Number(scrub.value)/100;
+  if(reduced.matches){
+    manualProgress=value;compose();stage.dispatchEvent(new Event('change-pose'));return;
+  }
+  const top=scrollY+flight.getBoundingClientRect().top;
+  window.scrollTo({top:top+value*(flight.offsetHeight-stage.offsetHeight),behavior:'instant'});
+});
 function requestCompose(){if(!scheduled){scheduled=true;requestAnimationFrame(compose);}}
 addEventListener('scroll',requestCompose,{passive:true});addEventListener('resize',requestCompose);reduced.addEventListener('change',requestCompose);
 function selectFilm(index){
