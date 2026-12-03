@@ -2630,7 +2630,8 @@
         "card_action": "Turn the specimen",
         "card_action_zh": "滚动观察分子",
         "readme_action": "Open the molecular stage",
-        "readme_action_zh": "滚动进入分子剧场"
+        "readme_action_zh": "滚动进入分子剧场",
+        "pinned_webp_revision": "c4fcc52484624d869a2dab6c0bfd0268e0e24398"
       }
     },
     {

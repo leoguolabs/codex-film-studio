@@ -2898,6 +2898,10 @@
         {
           "q": "What is in the screening?",
           "a": "Two English-language shorts, their editable projects and separate music and effects players."
+        },
+        {
+          "q": "How are the effects timed?",
+          "a": "Each recording has a source contact mark. The mixer places that mark on the pictured press or landing and keeps the approach and decay around it."
         }
       ]
     },
@@ -2913,6 +2917,10 @@
         {
           "q": "放映页上有什么？",
           "a": "两部英语短片、可编辑工程，以及单独的配乐和音效播放器。"
+        },
+        {
+          "q": "音效怎样与画面对齐？",
+          "a": "先在录音里标出接触的瞬间，再将这个标记放到按钮压下或面板归位的那一帧。前面的移动声和后面的余音可以分别剪辑。"
         }
       ]
     }
