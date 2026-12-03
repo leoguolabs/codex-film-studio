@@ -4979,7 +4979,14 @@
           "styles/firefly-pointillism/showcase/wing-cover.webp",
           "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf",
           "styles/firefly-pointillism/starter/fonts/OFL.txt"
-        ]
+        ],
+        "pinned_files": {
+          "styles/firefly-pointillism/showcase/bank.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
+          "styles/firefly-pointillism/showcase/nocturne-points.bin": "6c5424356b259727f6ec89c70907bd0a15e1239f",
+          "styles/firefly-pointillism/showcase/water-crossing.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
+          "styles/firefly-pointillism/showcase/wing-cover.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
+          "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf": "6c5424356b259727f6ec89c70907bd0a15e1239f"
+        }
       }
     }
   ],
