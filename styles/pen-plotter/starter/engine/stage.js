@@ -279,7 +279,7 @@ function cameraRig(r,u,xy) {
       fov=29;aperture=.42;break;
     }
     case 'swap':
-      target=[...RACK(3),26];offset=[75-u*9,32,51];fov=31;aperture=1.45;break;
+      target=[...xy,26];offset=[75-u*9,32,51];fov=31;aperture=1.45;break;
     case 'accent': {
       const f=ss((u-.30)/.42);
       target=[...pan(xy,detail,f),1];offset=pan([24,194,152],[14,282,100],f);
