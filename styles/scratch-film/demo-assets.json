@@ -1,10 +1,10 @@
 {
   "release": "emulsion-needle-sound-v1",
   "archive": {
-    "name": "screening.tar.gz",
-    "bytes": 54147,
-    "sha256": "1f7e90f73ba15b74f4b378ae25688ef2b56bb7a399dd1c189e1e2e9923354723",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/screening.tar.gz"
+    "name": "screening-web.tar.gz",
+    "bytes": 54293,
+    "sha256": "81febdb84f0ed9136fc725af77c8ced2a47cb48b3e68986b668617e7d7b69479",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/screening-web.tar.gz"
   },
   "files": [
     "media/films.json",
@@ -61,6 +61,18 @@
       "bytes": 141987140,
       "sha256": "2883efd9dc4a63f52f78171d9d5cca5e6597e78a84d6f1673ec5376c86a6d7d0",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing.mp4"
+    },
+    {
+      "name": "quiet-screen.mp4",
+      "bytes": 10740546,
+      "sha256": "830cefca919ec6523c7d31fc5276722380fa41c3dcb652512bd9f8e415c2c892",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet-screen.mp4"
+    },
+    {
+      "name": "wing-screen.mp4",
+      "bytes": 10097522,
+      "sha256": "f5895280eba84ea33557f74b88cac3f36c852bab38847213f4a415f6e1b9a5f8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing-screen.mp4"
     }
   ]
 }

@@ -35,7 +35,7 @@ try {
     select("h2").textContent = film.title;
     select(".duration").textContent = tr(film.seconds + " sec", film.seconds + " 秒");
     const player = select("video");
-    player.src = film.file;
+    player.src = film.stream || film.file;
     player.poster = film.poster;
     player.setAttribute("aria-label", film.title);
     select(".synopsis").textContent = copy.synopsis;
@@ -56,6 +56,8 @@ try {
     select(".foley").setAttribute("aria-label", film.title + " Foley");
     select("summary").textContent = tr("English transcript", "英文旁白原文");
     select(".transcript").textContent = film.lines.join(" ");
+    select(".master").href = film.file;
+    select(".master").textContent = tr("1080p master (.mp4)", "1080p 母版（MP4）");
     select(".source").href = film.source;
     select(".source").textContent = tr("Editable project (.zip)", "可编辑工程（ZIP）");
     select(".credits").href = film.credits;
