@@ -1,0 +1,1 @@
+{"name":"hose-matinee","private":true,"version":"1.0.0","type":"module","dependencies":{"@napi-rs/canvas":"1.0.1"},"scripts":{"render":"node scripts/render.mjs","proof":"node scripts/render.mjs still 12 media/proof.png"}}

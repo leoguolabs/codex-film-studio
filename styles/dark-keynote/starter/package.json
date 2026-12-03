@@ -1,0 +1,13 @@
+{
+  "name": "dark-keynote",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.1"
+  },
+  "scripts": {
+    "build": "node scripts/render.mjs",
+    "proof": "node scripts/render.mjs still 0 media/proof.png"
+  }
+}

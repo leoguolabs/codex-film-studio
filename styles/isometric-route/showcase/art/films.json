@@ -1,0 +1,41 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "red-stamp-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp-effects.m4a",
+      "bytes": 830370,
+      "sha256": "b5622883d588271fa9128ddbecff66b2d8c7cc50d6a48b7a74c315cc42a5a429"
+    },
+    {
+      "name": "red-stamp-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp-music.m4a",
+      "bytes": 986072,
+      "sha256": "8c7a3b3f7db305d55fbee9becd8f014fef6c7639ef65dc7dc05de05485c27f7a"
+    },
+    {
+      "name": "red-stamp.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp.mp4",
+      "bytes": 26043283,
+      "sha256": "8444777cda411647d8ba74b81872338f618d2ceba892f88560cb9bc97db3e315"
+    },
+    {
+      "name": "round-trip-effects.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/round-trip-effects.m4a",
+      "bytes": 557677,
+      "sha256": "ff61fff8ec629c23c1a9a6e29b74b404571ee58355b2558a488be18fdfad257c"
+    },
+    {
+      "name": "round-trip-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/round-trip-music.m4a",
+      "bytes": 997624,
+      "sha256": "5534e3180c3d931a3b6f79f438a3181625408cc59530f6016d15e8e59022bbbf"
+    },
+    {
+      "name": "round-trip.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/round-trip.mp4",
+      "bytes": 31747299,
+      "sha256": "70cf26fe08751e74da7611b4ed98cf839db12c14f69073aaec3eb8f044707931"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import tarfile
 import subprocess
 import shutil
 import struct
+import sys
 from new_film import ROOT, create
 
 spec = importlib.util.spec_from_file_location('runtime_build', ROOT/'runtime/build.py')
@@ -140,12 +141,150 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    if entry['id'] == 'spy-titles':
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        for asset in ('paper.js', 'puppet.js', 'scripts/voice.py', 'scripts/sound.py', 'fonts/LeagueGothic.ttf', 'fonts/LeagueSpartan.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run(['node', '-e', "if(typeof require('./scene').draw !== 'function') process.exit(1)"], cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'woodcut':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/press.js',
+                                      'scripts/compare_frames.py', 'fonts/Fell.ttf', 'fonts/OFL-IMFell.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertEqual(json.loads((p / 'content/cues.json').read_text()), [])
+                        self.assertEqual(json.loads((p / 'content/score.json').read_text())['notes'], [])
+                        continue
+                    if entry['id'] == 'city-symphony':
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        cut = json.loads((p / 'content/cut.json').read_text())
+                        self.assertEqual(cut['shots'], [])
+                        self.assertEqual(cut['assets'], {})
+                        self.assertTrue((p / 'methods/music-continuity.md').is_file())
+                        continue
+                    if entry['id'] == 'bauhaus-shapes':
+                        for name in (entry['renderer_entry'], entry['render_script'], 'sound.py',
+                                     'ffmpeg_serial.py', 'fonts/Jost.ttf', 'fonts/OFL.txt'):
+                            self.assertTrue((p / name).is_file(), name)
+                        film = runpy.run_path(str(p / 'film.py'))
+                        self.assertEqual(film['SECONDS'], 0)
+                        self.assertTrue(callable(film['draw']))
+                        self.assertEqual(json.loads((p / 'cues.json').read_text()), [])
+                        score = json.loads((p / 'score.json').read_text())
+                        self.assertEqual((score['chords'], score['events']), ([], []))
+                        continue
+                    if entry['id'] == 'silhouette-rhythm':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/sky.js',
+                                      'engine/caption_track.py', 'ffmpeg_serial.py', 'SOUND.md',
+                                      'recorded_sound.py', 'fonts/Anton.ttf', 'fonts/BarlowCondensed.ttf'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual((film['duration'], film['bars'], film['hits']), (0, [], []))
+                        self.assertIn('drawFrame', (p / 'film.js').read_text())
+                        self.assertFalse((p / 'audio/edit.json').exists())
+                        continue
+                    if entry['id'] == 'visual-investigation':
+                        self.assertIn('Pillow==', (p / 'requirements.txt').read_text())
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        probe = ('from scripts.desk import Desk; '
+                                 'desk = Desk(); desk.tag((10, 10), "TEST"); '
+                                 'desk.ring((200, 200), 30); '
+                                 'assert desk.image.size == (1920, 1080)')
+                        subprocess.run([sys.executable, '-c', probe], cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'vintage-collage':
+                        for asset in ('stage.py', 'printmaking.py', 'render.py', 'sound.py', 'scripts/ffmpeg_serial.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run([sys.executable, '-c', 'import film; assert not film.DATA["lines"] and callable(film.draw)'],
+                                       cwd=p, check=True)
+                        continue
+                    if entry.get('render_script', '').endswith('.py'):
+                        self.assertTrue((p / entry['render_script']).is_file())
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertIn('numpy==', (p / 'requirements.txt').read_text())
+                        subprocess.run([sys.executable, '-c', 'import film; assert film.DURATION == 0 and callable(film.frame)'],
+                                       cwd=p, check=True)
+                        continue
                     package=json.loads((p/'package.json').read_text())
                     lock=json.loads((p/'package-lock.json').read_text())
                     self.assertEqual(package['dependencies'],lock['packages']['']['dependencies'])
-                    self.assertTrue((p/'tools/runtime/build.py').is_file())
-                    self.assertTrue((p/'lib/scene.mjs').is_file())
-                    self.assertFalse(json.loads((p/'content/production.json').read_text())['shots'])
+                    if entry['id'] == 'risograph':
+                        for file in (entry['renderer_entry'], 'engine/riso.js', 'engine/draw.js', 'scripts/sound.py'):
+                            self.assertTrue((p / file).is_file(), file)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/score.json').read_text())['chords'], [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {film,drawScene,vignette} from './film.js'; "
+                                        "if (film.duration !== 0 || [drawScene,vignette].some(f=>typeof f!=='function')) process.exit(1)"],
+                                       cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'impasto':
+                        self.assertTrue((p/'tools/runtime/build.py').is_file())
+                        self.assertIn('export const duration = 0;', (p/'src/film.js').read_text())
+                        for dependency in ['engine/impasto.js', 'engine/plate.js', 'engine/LICENSE-MIT.txt',
+                                           'src/stage.js', 'src/kinematics.js', 'scripts/check_contacts.mjs']:
+                            self.assertTrue((p/dependency).is_file(), dependency)
+                        self.assertEqual(package['scripts']['proof'], 'node scripts/render.mjs proof')
+                        continue
+                    if entry['id'] == 'ink-wash':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/sound.json').read_text())['notes'], [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {setup,draw} from './film.js'; if (typeof setup !== 'function' || typeof draw !== 'function') process.exit(1)"],
+                                       cwd=p, check=True)
+                    elif entry['id'] == 'blueprint':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/paper.js', 'scripts/frame_audit/pair.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertEqual(json.loads((p / 'content/cues.json').read_text()), [])
+                        self.assertEqual(json.loads((p / 'content/drawing.json').read_text())['duration'], 0)
+                    elif entry['id'] == 'colored-pencil':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertTrue((p / 'fonts/glyphs.json').is_file())
+                        self.assertTrue((p / 'scripts/compare_pencil.py').is_file())
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {duration,setup} from './src/film.js'; if (duration !== 0 || typeof setup !== 'function') process.exit(1)"],
+                                       cwd=p, check=True)
+                    elif entry['id'] == 'ipad-sketch':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertTrue((p / 'scripts/recorded_score.py').is_file())
+                        self.assertEqual(json.loads((p / 'content/cues.json').read_text()), [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import film from './src/film.mjs'; if (film.duration !== 0 || typeof film.build !== 'function') process.exit(1)"],
+                                       cwd=p, check=True)
+                    elif entry['id'] == 'rubber-hose':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'lib/ink.mjs', 'scripts/sound.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertEqual(json.loads((p / 'content/drawing.json').read_text())['strap'], 'MATERIAL TEST')
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                    elif entry['id'] == 'shadow-puppet':
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertTrue((p / 'scripts/material_mix.py').is_file())
+                        self.assertTrue((p / 'SOUND.md').is_file())
+                        timeline = json.loads((p / 'timeline.json').read_text())
+                        self.assertEqual((timeline['duration'], timeline['voice']), (0, []))
+                    elif entry['id'] == 'comic-history':
+                        for file in (entry['renderer_entry'], entry['render_script'], 'FOLEY.md', 'scripts/render_foley.py'):
+                            self.assertTrue((p / file).is_file(), file)
+                        self.assertEqual(json.loads((p / 'content/narration.json').read_text())['lines'], [])
+                        self.assertEqual(json.loads((p / 'content/foley.json').read_text())['cues'], [])
+                    elif entry['id'] == 'manga-panels':
+                        for file in (entry['renderer_entry'], entry['render_script'], 'lib/ink.mjs', 'FOLEY.md'):
+                            self.assertTrue((p / file).is_file(), file)
+                        self.assertEqual(json.loads((p / 'content/voice.json').read_text()), [])
+                        self.assertIn('export const frames=1;', (p / 'scene.mjs').read_text())
+                    elif entry.get('uses_shared_runtime', True):
+                        self.assertTrue((p/'tools/runtime/build.py').is_file())
+                        self.assertTrue((p/'lib/scene.mjs').is_file())
+                        self.assertFalse(json.loads((p/'content/production.json').read_text())['shots'])
+                    else:
+                        self.assertTrue((p/'engine/render.js').is_file())
+                        self.assertEqual(package['scripts']['build'], 'node scripts/render.mjs')
+                        self.assertEqual(json.loads((p/'content/cues.json').read_text()), [])
+                        subprocess.run(['node', '--input-type=module', '-e',
+                                        "import {film} from './film.js'; if (film.sheets.length) process.exit(1)"],
+                                       cwd=p, check=True)
                     fonts=json.loads((p/'fonts/manifest.json').read_text())
                     self.assertTrue(fonts)
                     for font in fonts:

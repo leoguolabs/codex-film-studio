@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Copperplate study</title><style>
+@font-face{font-family:'Bodoni Moda';src:url('fonts/BodoniModa-VF.ttf');font-weight:400 900}
+@font-face{font-family:'Bodoni Moda';src:url('fonts/BodoniModa-Italic-VF.ttf');font-weight:400 900;font-style:italic}
+@font-face{font-family:'Pinyon Script';src:url('fonts/PinyonScript-Regular.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#221914}canvas{width:100vw;display:block}
+</style><canvas width="1920" height="1080"></canvas><script type="module">
+import {makeFilm} from './staging.js';
+const read=async p=>(await fetch(p)).json();
+const [plate,cues]=await Promise.all([read('content/plate.json'),read('content/cues.json'),document.fonts.load('600 50px "Bodoni Moda"'),document.fonts.load('italic 22px "Bodoni Moda"'),document.fonts.load('38px "Pinyon Script"')]);
+const film=makeFilm(plate,cues),ctx=document.querySelector('canvas').getContext('2d',{alpha:false});
+window.filmFrames=Math.round(film.DUR*24);
+window.timeline={duration:window.filmFrames/24,events:film.EV,times:film.T};
+window.drawFrame=n=>film.render(ctx,n/24);
+window.drawFrame(0);window.ready=true;
+</script></html>

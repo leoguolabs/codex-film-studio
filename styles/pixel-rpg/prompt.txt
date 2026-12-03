@@ -1,0 +1,1 @@
+Tell an English story as a playable 16-bit quest. Draw the cast, architecture and interface on a coarse indexed grid. Make a choice, a sound and a change in the world share one frame.

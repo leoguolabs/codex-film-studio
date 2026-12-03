@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#281526" />
+    <title>On the Surface · Silhouette Rhythm · Codex Film Studio</title>
+    <meta
+      name="description"
+      content="Scroll an evening river from a kayak stroke to a water strider’s foot. Watch two English silhouette films and listen to their original music and water recordings."
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="stylesheet" href="water.css" />
+    <script defer src="../starter/engine/sky.js"></script>
+    <script type="module" src="water.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <noscript
+      ><style>
+        .ledger {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#screening" data-zh="跳到放映区">Skip to the films</a>
+    <header class="mast">
+      <a class="brand" id="home" href="../../../?lang=en"
+        ><i class="sunmark" aria-hidden="true"></i>Codex Film Studio</a
+      >
+      <nav aria-label="Site">
+        <a id="library" href="../../../?lang=en#library" data-zh="全部风格"
+          >All styles</a
+        ><a href="#screening" data-zh="放映">Films</a
+        ><a id="language" href="?lang=zh">中文</a>
+      </nav>
+    </header>
+    <main>
+      <section class="journey" id="journey" aria-labelledby="river-title">
+        <div class="pinned">
+          <div class="scenery" aria-hidden="true">
+            <picture
+              ><source
+                media="(max-width:720px) and (orientation:portrait)"
+                srcset="river-portrait.webp" />
+              <img
+                class="still"
+                src="river-cover.webp"
+                alt=""
+                fetchpriority="high" /></picture
+            ><img class="still last" src="lift.webp" alt="" /><canvas
+              id="river"
+            ></canvas>
+          </div>
+          <div class="shade" aria-hidden="true"></div>
+          <div class="overprint">
+            <div class="opening-copy">
+              <p class="kicker">
+                <span class="hairline"></span
+                ><span data-zh="剪影律动">Silhouette Rhythm</span>
+              </p>
+              <h1 id="river-title">
+                <em data-zh="水面">On the</em
+                ><strong data-zh="之上">Surface</strong>
+              </h1>
+              <p class="deck" data-zh="两部短片，一条水线。">
+                Two films at the waterline.
+              </p>
+              <a class="screen-link" href="#screening"
+                ><span aria-hidden="true">▶</span
+                ><span data-zh="观看双片">Watch the double bill</span></a
+              >
+            </div>
+            <div class="passage" aria-hidden="true">
+              <p class="kicker" id="part"></p>
+              <h2 id="phrase"></h2>
+              <p id="verse"></p>
+            </div>
+          </div>
+          <div class="ledger">
+            <a class="scroll-cue" href="#fall"
+              ><span class="arrow" aria-hidden="true">↓</span
+              ><span data-zh="滚动，划开水面">Scroll the water</span></a
+            >
+            <nav class="stops" aria-label="River movements">
+              <a href="#journey" data-stop="0" aria-current="step"
+                ><i></i><span data-zh="划桨">The stroke</span></a
+              ><a href="#fall" data-stop="1"
+                ><i></i><span data-zh="落水">The fall</span></a
+              ><a href="#hold" data-stop="2"
+                ><i></i><span data-zh="静候">The hush</span></a
+              ><a href="#flight" data-stop="3"
+                ><i></i><span data-zh="托起">The lift</span></a
+              >
+            </nav>
+          </div>
+        </div>
+        <div class="markers" aria-hidden="true">
+          <i id="fall"></i><i id="hold"></i><i id="flight"></i>
+        </div>
+      </section>
+      <section id="screening" class="programme">
+        <div class="section-intro">
+          <p class="kicker">
+            <span class="hairline"></span
+            ><span data-zh="双片联映">Double feature</span>
+          </p>
+          <h2 data-zh="日落场">The evening programme</h2>
+        </div>
+        <nav class="film-menu" aria-label="Choose a film">
+          <a href="#delivery" data-film="delivery"
+            ><span class="play-arrow">▶</span
+            ><span data-zh="水上投递">Special Delivery</span
+            ><small>40s</small></a
+          ><a href="#lift" data-film="lift"
+            ><span class="play-arrow">▶</span
+            ><span data-zh="轻轻一托">A Little Lift</span><small>30s</small></a
+          >
+        </nav>
+        <article class="film" id="delivery">
+          <div class="projection">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="../../../docs/readme/frames/silhouette-rhythm.jpg"
+              aria-label="Special Delivery"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-web.mp4"
+            >
+              <track
+                kind="captions"
+                src="media/delivery.vtt"
+                srclang="en"
+                label="English"
+              />
+            </video>
+          </div>
+          <div class="programme-note">
+            <p class="kicker" data-zh="英文短片 · 40 秒">
+              English short · 40 seconds
+            </p>
+            <h3 data-zh="水上投递">Special Delivery</h3>
+            <p
+              data-zh="两条船交接时，邮包落了水。水流正要把它带走，信使用桨叶钩住了提手。"
+            >
+              A mailbag misses the handoff between two boats. Before the current
+              takes it, a courier turns his paddle into a hook.
+            </p>
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery.mp4"
+              data-zh="下载 1080p 原片 ↗"
+              >Download in 1080p ↗</a
+            ><a href="#listening" data-zh="单听配乐与拟音 ↓"
+              >Hear the score & Foley ↓</a
+            >
+          </div>
+        </article>
+        <article class="film" id="lift">
+          <div class="projection">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="lift.webp"
+              aria-label="A Little Lift"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-web.mp4"
+            >
+              <track
+                kind="captions"
+                src="media/lift.vtt"
+                srclang="en"
+                label="English"
+              />
+            </video>
+          </div>
+          <div class="programme-note">
+            <p class="kicker" data-zh="英文短片 · 30 秒">
+              English short · 30 seconds
+            </p>
+            <h3 data-zh="轻轻一托">A Little Lift</h3>
+            <p
+              data-zh="蒲公英种子的小降落伞沾湿了。三只水黾用脚接力，直到风又能把种子带走。"
+            >
+              A dandelion seed lands with a wet parachute. Three water striders
+              pass it from foot to foot until the wind can take it again.
+            </p>
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift.mp4"
+              data-zh="下载 1080p 原片 ↗"
+              >Download in 1080p ↗</a
+            ><a href="#listening" data-zh="单听配乐与拟音 ↓"
+              >Hear the score & Foley ↓</a
+            >
+          </div>
+        </article>
+      </section>
+      <section id="listening" class="sound">
+        <div class="section-intro">
+          <p class="kicker">
+            <span class="hairline"></span
+            ><span data-zh="声音室">Listening room</span>
+          </p>
+          <h2 data-zh="水面之下">Under the surface</h2>
+        </div>
+        <div class="sound-film" data-sound-film="delivery">
+          <div class="sound-story">
+            <h3 data-zh="水上投递">Special Delivery</h3>
+            <p
+              data-zh="桨叶入水、推水、出水，余水沿着桨身流下。更沉的那声水花属于邮包。"
+            >
+              A kayak blade enters, pushes, then drains. The heavier splash
+              belongs to the mailbag.
+            </p>
+          </div>
+          <div class="records">
+            <div class="record">
+              <div class="record-name">
+                <span>The River Post</span
+                ><small data-zh="Google Gemini">Google Gemini</small>
+              </div>
+              <canvas
+                class="wave"
+                data-wave="delivery-score"
+                width="560"
+                height="44"
+                aria-hidden="true"
+              ></canvas
+              ><audio
+                controls
+                preload="none"
+                aria-label="Special Delivery · The River Post"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-score.m4a"
+              ></audio>
+            </div>
+            <div class="record">
+              <div class="record-name">
+                <span data-zh="水声与拟音">Water & Foley</span
+                ><small data-zh="现场录音">Field recordings</small>
+              </div>
+              <canvas
+                class="wave"
+                data-wave="delivery-foley"
+                width="560"
+                height="44"
+                aria-hidden="true"
+              ></canvas
+              ><audio
+                controls
+                preload="none"
+                aria-label="Special Delivery · Water & Foley"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-foley.m4a"
+              ></audio>
+            </div>
+          </div>
+        </div>
+        <div class="sound-film" data-sound-film="lift">
+          <div class="sound-story">
+            <h3 data-zh="轻轻一托">A Little Lift</h3>
+            <p
+              data-zh="用几粒水珠的声音表现水黾点水，种子离开水面时，响起一声极轻的纸纤维摩擦。"
+            >
+              A few drops stand in for feet touching the pond. Dry paper gives
+              the seed its last, light rustle.
+            </p>
+          </div>
+          <div class="records">
+            <div class="record">
+              <div class="record-name">
+                <span>The Weight of a Seed</span
+                ><small data-zh="Google Gemini">Google Gemini</small>
+              </div>
+              <canvas
+                class="wave"
+                data-wave="lift-score"
+                width="560"
+                height="44"
+                aria-hidden="true"
+              ></canvas
+              ><audio
+                controls
+                preload="none"
+                aria-label="A Little Lift · The Weight of a Seed"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-score.m4a"
+              ></audio>
+            </div>
+            <div class="record">
+              <div class="record-name">
+                <span data-zh="水声与拟音">Water & Foley</span
+                ><small data-zh="现场录音">Field recordings</small>
+              </div>
+              <canvas
+                class="wave"
+                data-wave="lift-foley"
+                width="560"
+                height="44"
+                aria-hidden="true"
+              ></canvas
+              ><audio
+                controls
+                preload="none"
+                aria-label="A Little Lift · Water & Foley"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-foley.m4a"
+              ></audio>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <p class="kicker" data-zh="出处">Credits</p>
+        <p>
+          <a
+            href="https://lemomo-ai.github.io/lemo-opuscar/styles/silhouette-rhythm/"
+            >LemoLab · Silhouette Rhythm</a
+          ><span> / </span
+          ><a href="media/films.json" data-zh="现场录音与署名"
+            >Recording credits</a
+          >
+        </p>
+      </div>
+      <film-agent-start style-id="silhouette-rhythm"></film-agent-start
+      ><a class="back" href="#journey" data-zh="回到水面 ↑"
+        >Back to the water ↑</a
+      >
+    </footer>
+  </body>
+</html>

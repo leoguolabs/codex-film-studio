@@ -1,0 +1,52 @@
+{
+  "release": "vintage-engraving-gemini-v2",
+  "archive": {
+    "name": "engraving-gemini-programme-v2.tar.gz",
+    "bytes": 1831,
+    "sha256": "c0cde654e7215b183c8561a1c89fbbc95f3be6da02e8f88d4ce7c878d4a91da1",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/engraving-gemini-programme-v2.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/flea.vtt",
+    "media/horse.vtt"
+  ],
+  "streams": [
+    {
+      "name": "flea-effects.m4a",
+      "bytes": 250045,
+      "sha256": "427b75537a5bda359fa92d3b40ffb99231359d87872df4655a85bab18ce91933",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea-effects.m4a"
+    },
+    {
+      "name": "flea-score.m4a",
+      "bytes": 1314910,
+      "sha256": "ade6b350cf3e76f5eac78b5d3318b2dca976d666548e30438f630cc427147cd0",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea-score.m4a"
+    },
+    {
+      "name": "flea.mp4",
+      "bytes": 30487628,
+      "sha256": "0db3401c4d2167ce87720a2b6647bb2603c9c1b2d5f764142db7149a1c71b1c6",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea.mp4"
+    },
+    {
+      "name": "horse-effects.m4a",
+      "bytes": 228425,
+      "sha256": "d6b9e4cb0a863a6535be895a5d1e7d44d164184a0f86c4a8a1c7a36b980a72d5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse-effects.m4a"
+    },
+    {
+      "name": "horse-score.m4a",
+      "bytes": 1177951,
+      "sha256": "d0f1bca107119b8480d338ac656b0bf27d476a42a7da609de360ad601d71b758",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse-score.m4a"
+    },
+    {
+      "name": "horse.mp4",
+      "bytes": 16116145,
+      "sha256": "99bb1d3ef8cf764b1ca4417926ff9a8bfbff026a7a4e78dab509423b96d5d5f2",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The generic brush and paper code is adapted from LemoLab’s MIT-licensed watercolor implementation. The full notice is in starter/engine/LICENSE-MIT.txt. The scene stage, score engine and production artwork are separate. The OFL font notices accompany the font files. [Upstream code](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/watercolor/demo).

@@ -1,0 +1,53 @@
+{
+  "release": "spy-titles-gemini-v2",
+  "archive": {
+    "name": "spy-programme.tar.gz",
+    "bytes": 2158,
+    "sha256": "fb3adafaf257a13b23377b2d82fdbf852a527ef94945b18ad04064e24b544482",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/spy-programme.tar.gz"
+  },
+  "files": [
+    "media/downbeat.vtt",
+    "media/effects-credits.json",
+    "media/films.json",
+    "media/witness.vtt"
+  ],
+  "streams": [
+    {
+      "name": "downbeat-effects.m4a",
+      "bytes": 193643,
+      "sha256": "2b065621d9ce25f2c8aab74641b58aada50c6dbe0145e42afa682b387f977332",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/downbeat-effects.m4a"
+    },
+    {
+      "name": "downbeat-score.m4a",
+      "bytes": 1064738,
+      "sha256": "7e8664cd121d2c28ab662c15c0b04084e7d7a7651208f89b388f73189a8d3516",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/downbeat-score.m4a"
+    },
+    {
+      "name": "lost-downbeat.mp4",
+      "bytes": 17277865,
+      "sha256": "b9c6e8602a985232a81e806af27d6dae5750642d976aa56cdf45bcf0368ff033",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4"
+    },
+    {
+      "name": "mute-witness.mp4",
+      "bytes": 15431537,
+      "sha256": "eec6395a5563891bb0ab110f3b721e387da91adfcd4dadc0cc8f096caf4e0165",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/mute-witness.mp4"
+    },
+    {
+      "name": "witness-effects.m4a",
+      "bytes": 167528,
+      "sha256": "6da025aab21b69b1974db63b0bf64433a73640d443dd81c70b7ed2c482cfa925",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/witness-effects.m4a"
+    },
+    {
+      "name": "witness-score.m4a",
+      "bytes": 906669,
+      "sha256": "6500d4d10b5bd7a7194831a71213acdce7ab2ee60336493049d89bfbea45d837",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/witness-score.m4a"
+    }
+  ]
+}

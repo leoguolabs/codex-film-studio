@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<title>The Last Piece · Foldout Manual · Codex Film Studio</title>
+<meta name="description" content="Assemble a little street library with your scroll wheel. Unfold two English short films, The First Book and Lunchbox Sparrows, on one illustrated instruction sheet.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="showcase.css">
+<script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#screening" data-zh="跳至放映">Skip to the films</a>
+<main>
+<section class="journey" id="journey" aria-labelledby="edition-title">
+ <div class="leaf">
+  <header class="mast">
+   <a class="imprint" data-home href="../../../?lang=en#library"><span class="foldmark" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex Film Studio</b></a>
+   <nav><a data-home href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="双片放映">Screening</a><a href="#sound" data-zh="听原声">Sound</a></nav>
+   <button id="language" type="button" lang="zh-CN">中文</button>
+  </header>
+  <div class="spread">
+   <div class="lead">
+    <p class="overline"><i></i><span data-zh="折页装配说明书">Foldout Manual</span></p>
+    <h1 id="edition-title"><span data-zh="最后">The last</span><em data-zh="一件。">piece.</em></h1>
+    <p class="deck" data-zh="一座书柜等来了第一本书，十二张午餐便条飞出了一只麻雀。">A street library waits for its first book. Twelve lunchbox notes give a sparrow its wings.</p>
+    <a class="ticket" href="#screening"><span aria-hidden="true">▶</span><strong data-zh="看两部短片">Watch the films</strong></a>
+   </div>
+   <figure class="plate">
+    <div class="plate-head"><span data-zh="图 1　街角书柜">Fig. 1　The street library</span><span aria-hidden="true">A—A</span></div>
+    <div class="drawing"><img class="base-plate" src="opening.webp" alt="" fetchpriority="high"><canvas id="assembly" role="img" data-alt-zh="黄色屋顶落位，层板滑入，一个孩子把第一本书送到书柜。" aria-label="An exploded street library. The yellow roof settles, the shelf slides home, and a child delivers a book."></canvas></div>
+    <figcaption><span class="fig-no" id="fig-no">01</span><span id="plate-caption">Lower the roof.</span><span class="crosshair" aria-hidden="true"></span></figcaption>
+   </figure>
+  </div>
+  <div class="fold-edge"><div class="gesture"><b aria-hidden="true">↓</b><span data-zh="滚动装配，回滚拆开">Scroll to assemble · reverse to unfold</span></div>
+   <div class="positions" role="group" aria-label="Assembly positions" data-alt-zh="装配步骤">
+    <button type="button" data-step="0" aria-pressed="true"><span>01</span><i data-zh="屋顶">Roof</i></button><button type="button" data-step="1" aria-pressed="false"><span>02</span><i data-zh="层板">Shelf</i></button><button type="button" data-step="2" aria-pressed="false"><span>03</span><i data-zh="书">Book</i></button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="cinema" id="screening" aria-labelledby="screen-title">
+ <div class="section-inner">
+  <div class="section-head"><div><p class="overline"><i></i><span data-zh="双片放映">The double bill</span></p><h2 id="screen-title" data-zh="纸上放映。">On the sheet.</h2></div><span class="tech" data-zh="英文配音 ／ 英文字幕">English audio / captions</span></div>
+  <div class="bill" role="group" aria-label="Films" data-alt-zh="选择影片"><button type="button" data-film="book" aria-pressed="true"><small>A</small><span data-zh="第一本书">The First Book</span></button><button type="button" data-film="sparrows" aria-pressed="false"><small>B</small><span data-zh="午餐盒里的麻雀">Lunchbox Sparrows</span></button></div>
+  <div class="screen-grid"><div class="screen-art"><video id="film" controls playsinline preload="none" poster="book-still.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4"><track kind="subtitles" label="English" srclang="en" src="media/book.vtt"></video></div>
+   <div class="programme"><p class="film-meta" id="film-meta">A　/　00:54.4</p><h3 id="film-name">The First Book</h3><p id="synopsis">A street library arrives flat. Its keeper fits the shelf, turns the roof and waits for someone to bring the last piece.</p>
+    <div class="chapters" id="chapters" aria-label="Chapters" data-alt-zh="影片章节"></div><a class="direct" id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4" data-zh="打开 MP4 ↗">Open MP4 ↗</a>
+   </div></div>
+  <details class="transcript"><summary data-zh="英文旁白">English narration</summary><ol id="cues" lang="en"></ol></details>
+ </div>
+</section>
+<section class="sound" id="sound" aria-labelledby="sound-title"><div class="section-inner sound-grid">
+ <div><p class="overline"><i></i><span data-zh="片中原声">Sound on paper</span></p><h2 id="sound-title" data-zh="听，装好了。">Hear it click.</h2>
+ <p class="sound-note" data-zh="层板滑进凹槽，纸舌穿过狭缝。选一部片，可以单听 Gemini 配乐，也可以只听手里的木头、纸和转轴。">A wooden shelf slides home. A paper tab catches. Hear the Gemini score on its own, or listen just to the wood, paper and spindle.</p></div>
+ <div class="sound-slip"><div class="slip-head"><img src="sparrow.webp" width="77" height="54" alt=""><label for="sound-film" data-zh="选片试听">Listen to</label><select id="sound-film"><option value="book" data-zh="第一本书">The First Book</option><option value="sparrows" data-zh="午餐盒里的麻雀">Lunchbox Sparrows</option></select></div>
+ <div class="sound-choices"><button type="button" data-track="score" aria-pressed="true" data-zh="Gemini 配乐">Gemini score</button><button type="button" data-track="foley" aria-pressed="false" data-zh="动作拟音">Foley</button></div><p id="track-title" class="track-title" aria-live="polite"></p><audio id="audio" controls preload="none" aria-label="Soundtrack"></audio></div>
+ </div></section>
+<footer class="section-inner"><details id="make"><summary data-zh="用这个风格拍一部片">Make a foldout film</summary><film-agent-start style-id="foldout-manual"></film-agent-start></details>
+ <p class="credit"><span data-zh="等轴投影、人物与手部画法改编自 LemoLab 的 Instruction Manual。两片配乐由 Google Gemini 生成，拟音使用木头、纸张、金属和水的录音。">The isometric projection, figures and hands adapt LemoLab’s Instruction Manual. Google Gemini generated both scores. The Foley uses recordings of wood, paper, metal and water.</span> <a href="https://lemomo-ai.github.io/lemo-opuscar/styles/instruction-manual/" data-zh="风格原作 ↗">Style reference ↗</a> · <a href="media/sound-credits.html" data-zh="拟音录音署名 ↗">Foley recording credits ↗</a></p>
+ <div class="colophon"><a data-home href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a><a href="#journey" data-zh="回到折页 ↑">Back to the fold ↑</a></div>
+</footer>
+</main>
+</body></html>

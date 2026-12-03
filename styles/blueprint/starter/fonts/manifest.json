@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Architects Daughter",
+    "file": "fonts/Architects.ttf",
+    "sha256": "6159718a08898e34bc1cb7354086141a5f9a70b73e54dbec27ead0d59a697359",
+    "license": "fonts/OFL-ArchitectsDaughter.txt"
+  },
+  {
+    "name": "Allura",
+    "file": "fonts/Allura.ttf",
+    "sha256": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6",
+    "license": "fonts/OFL-Allura.txt"
+  },
+  {
+    "name": "B612 Regular",
+    "file": "fonts/B612-Regular.ttf",
+    "sha256": "139dce659100a83bf95b48474696e448bee95631ef84fd3d0437ced2bf33cf73",
+    "license": "fonts/OFL-B612.txt"
+  },
+  {
+    "name": "B612 Bold",
+    "file": "fonts/B612-Bold.ttf",
+    "sha256": "91749541ac7b2c328b58832b7e2c4df809d7e2ba38d62a3a5aa3f8e38b271814",
+    "license": "fonts/OFL-B612.txt"
+  }
+]

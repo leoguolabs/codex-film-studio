@@ -63,6 +63,8 @@ templates. Codex must adapt scene IDs, geometry, timing and narration together.
 The default lettering supports English; a new script needs appropriate font
 paths and subtitle typography before non-Latin text can render correctly.
 
+For a scene transition, choose whether the score carries or stops on its own musical grounds. For a continuous bed, a repeated phrase or dialogue ducking, follow [music continuity](methods/music-continuity.md).
+
 ## Voice
 
 New projects include the optional [Edge TTS client](methods/narration.md) in

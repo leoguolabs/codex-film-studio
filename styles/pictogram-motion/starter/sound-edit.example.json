@@ -1,0 +1,24 @@
+{
+  "music": {
+    "file": "performance.flac",
+    "segments": [
+      [
+        0,
+        8,
+        0
+      ]
+    ],
+    "rms_db": -22,
+    "level_ride_db": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ]
+  },
+  "contacts": []
+}

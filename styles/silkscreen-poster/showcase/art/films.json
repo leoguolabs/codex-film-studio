@@ -1,0 +1,137 @@
+[
+  {
+    "id": "salt",
+    "title": "Before the Flats Turn White",
+    "zh": "盐田泛白之前",
+    "summary": "A worker leaves before dawn. The lamp on the wind pump is still lit when the salt crust gives under his rake.",
+    "summaryZh": "天还没亮，巡盐人就出了门。耙齿划开盐壳，回头看，风泵上的那盏灯还亮着。",
+    "seconds": 48,
+    "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/c7a7494ab6f1f60a252c74594c526a885461b748/styles/silkscreen-poster/showcase/art/salt-screen.webp",
+    "captions": "art/salt.vtt",
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/salt-road.mp4",
+      "sha256": "0d6c006bd78c3165a61c8e9830e54ecc735ec9564da07f20a6c3b7608095f451",
+      "bytes": 37464154
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/salt-score.mp3",
+      "sha256": "1075a71f3db53c18f74e09e94412974393c20cd8f8444b554f08224c9860879a",
+      "bytes": 963696,
+      "title": "First Light on the Marsh"
+    },
+    "chapters": [
+      {
+        "at": 0,
+        "en": "Wind pump",
+        "zh": "风泵"
+      },
+      {
+        "at": 9.1,
+        "en": "Intake gate",
+        "zh": "进水闸"
+      },
+      {
+        "at": 16.0,
+        "en": "Salt pans",
+        "zh": "盐池"
+      },
+      {
+        "at": 22.0,
+        "en": "First raking",
+        "zh": "第一耙"
+      },
+      {
+        "at": 29.0,
+        "en": "Salt house",
+        "zh": "盐仓"
+      },
+      {
+        "at": 37.4,
+        "en": "Return walk",
+        "zh": "归途"
+      },
+      {
+        "at": 42.5,
+        "en": "First light",
+        "zh": "晨光"
+      }
+    ],
+    "narration": [
+      "At four in the morning, I can still see the lamp.",
+      "It hangs from the old wind pump.",
+      "I lift the gate. The sea slips in without a sound.",
+      "Further down, yesterday's water has left a crust.",
+      "My rake finds it before my eyes do.",
+      "One barrow for the salt house. Then another.",
+      "On the walk back, the lamp is still burning.",
+      "But now the whole field shines."
+    ],
+    "effects": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/salt-effects.mp3",
+      "sha256": "0656afbfcb0dd7370bc5a23db9c5d72fa13c41dc609ef68b63bf533a4f79151c",
+      "bytes": 450888
+    }
+  },
+  {
+    "id": "canal",
+    "title": "A Stair in the Water",
+    "zh": "水中的一级台阶",
+    "summary": "A map shows a flat blue line. Aboard a narrowboat, a passenger watches a brick wall slide down past the window as the lock fills.",
+    "summaryZh": "地图上的运河是一条平直的蓝线。闸室蓄水时，船上的乘客看见舷窗外的砖墙一寸寸往下走。",
+    "seconds": 44,
+    "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/c7a7494ab6f1f60a252c74594c526a885461b748/styles/silkscreen-poster/showcase/art/canal-screen.webp",
+    "captions": "art/canal.vtt",
+    "film": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/alder-canal.mp4",
+      "sha256": "5a2d99d07bf03611c5b30b27edd0f391af192e3a6c5316e46224d9c98ed99480",
+      "bytes": 37032245
+    },
+    "music": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/canal-score.mp3",
+      "sha256": "f4ecf3b7a78f79be75935a316e8d624c4804551ebad08a4379a48318259a923c",
+      "bytes": 970896,
+      "title": "Dusk Across the Lock"
+    },
+    "chapters": [
+      {
+        "at": 0,
+        "en": "Lower reach",
+        "zh": "下游"
+      },
+      {
+        "at": 10,
+        "en": "Oak gates",
+        "zh": "橡木闸门"
+      },
+      {
+        "at": 17,
+        "en": "Mill lock",
+        "zh": "磨坊船闸"
+      },
+      {
+        "at": 30,
+        "en": "Upper pound",
+        "zh": "上游水道"
+      },
+      {
+        "at": 37,
+        "en": "Night reach",
+        "zh": "入夜"
+      }
+    ],
+    "narration": [
+      "On my map, the canal was one flat blue line.",
+      "Then our boat came to a step.",
+      "Two oak doors swung shut behind us.",
+      "The keeper raised a paddle. Water rushed in from above.",
+      "I watched the bricks slip down past my elbow.",
+      "At the top, the gates opened. We floated out.",
+      "I pencilled one small stair into the blue line."
+    ],
+    "effects": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/canal-effects.mp3",
+      "sha256": "619eb91ef759d7eec6033324c25adc1da4ae0d73261b665c757feeb1398b129f",
+      "bytes": 613008
+    }
+  }
+]

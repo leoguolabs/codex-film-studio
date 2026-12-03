@@ -1,0 +1,64 @@
+{
+  "release": "silhouette-rhythm-gemini-v1",
+  "archive": {
+    "name": "silhouette-programme.tar.gz",
+    "bytes": 1540,
+    "sha256": "bcb1304d13849d98c2d8bd806aecc1bc86c49c263bcf59ffde5bfc1e7c226262",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/silhouette-programme.tar.gz"
+  },
+  "files": [
+    "media/delivery.vtt",
+    "media/films.json",
+    "media/lift.vtt"
+  ],
+  "streams": [
+    {
+      "name": "delivery-foley.m4a",
+      "bytes": 1136080,
+      "sha256": "37310051ad960996d8f603046c0168d9392f3df4b49038aa573273209222e77a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-foley.m4a"
+    },
+    {
+      "name": "delivery-score.m4a",
+      "bytes": 1114832,
+      "sha256": "f26a81dad3e9af4cda75333e401e07b7d8b374bfaf6e59d4b2526d5b327106eb",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-score.m4a"
+    },
+    {
+      "name": "delivery.mp4",
+      "bytes": 46669894,
+      "sha256": "c42fd1e811ab9e84b4db99cc481300c6438f0ee832c6dedc6176a16d089d29c9",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery.mp4"
+    },
+    {
+      "name": "lift-foley.m4a",
+      "bytes": 848791,
+      "sha256": "c904f1a22c3e49fbaa01b46e384baf8eb1df0902685240cdf2cc6e6e4505f0e4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-foley.m4a"
+    },
+    {
+      "name": "lift-score.m4a",
+      "bytes": 846046,
+      "sha256": "9e29e365a0ff550bb2f500975a3217a915909d930947acb802af865175639b4f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-score.m4a"
+    },
+    {
+      "name": "lift.mp4",
+      "bytes": 35216411,
+      "sha256": "cb2ea75eb55897b9c7ad58e5dd1e27bb9cb094650f4233da00922e7c2564c73e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift.mp4"
+    },
+    {
+      "name": "delivery-web.mp4",
+      "bytes": 3792635,
+      "sha256": "f9f189c288facad8cfe743b0a301195577b13944b6ed295ddef2f4dbabc1af8e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-web.mp4"
+    },
+    {
+      "name": "lift-web.mp4",
+      "bytes": 2817903,
+      "sha256": "97168246724dfd7fc6b336f247077f69e2a737d58bab5d68fc32c482ead5f59d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/lift-web.mp4"
+    }
+  ]
+}

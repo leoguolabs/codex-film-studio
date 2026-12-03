@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#efe4c8"><meta name="description" content="Chase a missing beat through a cut-paper orchestra. A reversible paper theatre and two original English spy title films.">
+<title>Catch the Downbeat · Cut-Paper Spy Titles</title>
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="showcase.css">
+<script type="module" src="showcase.mjs"></script><script type="module" src="../../../catalog/agent-start.mjs"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="../../../" data-home><i aria-hidden="true"></i>Codex Film Studio</a><nav aria-label="Main"><a href="../../../#library" data-all data-zh="全部风格">All styles</a><a href="#screening" data-zh="放映厅">Screening</a><button id="language" type="button" lang="zh">中文</button></nav></header>
+<main>
+<div id="roll">
+<section id="theatre" aria-labelledby="cover-title" data-act="0">
+  <canvas id="rostrum" aria-hidden="true"></canvas>
+  <div class="lead"><p class="over" data-zh="剪纸谍影片头">Cut-Paper Spy Titles</p>
+  <h1 id="cover-title"><span data-zh="追回">Catch the</span><em data-zh="第一拍">downbeat.</em></h1>
+  <p class="dek" data-zh="开幕前，节拍器丢了第一拍。">Just before curtain, the first beat slips out of the metronome.</p>
+  <a class="ticket" href="#screening"><span class="triangle" aria-hidden="true"></span><span data-zh="看双片放映">Watch the double bill</span></a></div>
+  <button class="scene-cut" id="scene-cut" type="button" aria-controls="film"><span aria-hidden="true" class="triangle"></span><span id="cue-label"></span></button>
+  <div class="transport"><span class="wheel"><i aria-hidden="true"></i><span data-zh="滚动翻动纸景">Scroll to work the paper</span></span><div class="stops" aria-label="Scenes">
+  <button type="button" data-stop="0" aria-label="Overture" data-label-zh="序曲"></button><button type="button" data-stop=".36" aria-label="Across the credits" data-label-zh="穿过字幕"></button><button type="button" data-stop=".65" aria-label="The handoff" data-label-zh="暗中交接"></button><button type="button" data-stop="1" aria-label="The last letter" data-label-zh="最后一个字母"></button></div><span class="where" id="where">Overture</span></div>
+</section></div>
+<section class="screen room" id="screening" aria-labelledby="screen-title">
+<div class="wrap"><div class="section-line"><h2 id="screen-title" data-zh="双片放映">The double bill</h2><span class="times" data-zh="英语原声 · 82 秒">In English · 82 seconds</span></div>
+<div class="programme">
+  <div class="projector"><video id="film" controls playsinline preload="none" poster="credit.webp" aria-label="The Lost Downbeat"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4" type="video/mp4"><track kind="captions" src="media/downbeat.vtt" srclang="en" label="English"></video></div>
+  <div class="program-side"><div class="choose" role="group" aria-label="Choose a film"><button type="button" data-film="0" aria-pressed="true">The Lost Downbeat <small>0:44</small></button><button type="button" data-film="1" aria-pressed="false">Mute Witness <small>0:38</small></button></div><div class="billing"><span class="paper-star" aria-hidden="true">✦</span><p id="story"></p><a id="download" href="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4" data-zh="打开原片 MP4">Open the original MP4</a></div></div>
+</div>
+<div class="stills-head"><h3 data-zh="从这一剪开始看">Start on a cut</h3><span data-zh="点剧照，从这一刻播放">Select a still to play from that moment</span></div>
+<div class="stills" id="stills"></div></div></section>
+<section class="listening" id="music"><div class="wrap sound-grid"><div class="record" aria-hidden="true"><div class="wax"><b></b></div><span></span></div><div class="tracks"><p class="over" data-zh="原声乐队">The house band</p><h2 data-zh="听见剪口">Hear the cut</h2><p class="sound-copy" data-zh="两部短片，两段由 Google Gemini 生成的原创器乐。第一场追逐藏在铜管的空拍里。第二场等乐队收声，才听见音叉回答。">Two original instrumentals generated in Google Gemini. In the first chase the fugitive beat slips between the brass accents. In the empty opera house the players fall quiet so the tuning fork can answer.</p>
+<h3>The Lost Downbeat</h3>
+<label for="score-a"><span data-zh="配乐">Score</span> · Off by One</label><audio id="score-a" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/downbeat-score.m4a"></audio>
+<label for="effects-a" data-zh="单听音效">Effects alone</label><audio id="effects-a" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/downbeat-effects.m4a"></audio>
+<p data-zh="节拍器的木击、跑过字母的鞋底和卡纸的落点。">Wooden metronome strikes, shoes crossing the credits, and letters settling on card.</p>
+<h3>Mute Witness</h3>
+<label for="score-b"><span data-zh="配乐">Score</span> · The Empty Pit</label><audio id="score-b" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/witness-score.m4a"></audio>
+<label for="effects-b" data-zh="单听音效">Effects alone</label><audio id="effects-b" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/witness-effects.m4a"></audio>
+<p data-zh="交接时衣袖擦过。音叉敲在木边上，只响一次。">Sleeves brush at the handoff. The fork touches a wooden edge and rings once.</p>
+<details><summary data-zh="声音来源">Sound credits</summary><p data-zh="纸张、脚步、木器、布料和金属的 CC0 录音来自 Luckius、OwlishMedia 和 rubberduck。音叉的 440 Hz 振动另行合成。">CC0 paper, shoe, wood, cloth and metal recordings by Luckius, OwlishMedia and rubberduck. The 440 Hz fork resonance was synthesized for the film.</p><a href="media/effects-credits.json" data-zh="查看录音、许可和来源">Recording sources and licences</a></details>
+</div></div></section>
+<section class="method"><div class="wrap method-grid"><div><p class="over" data-zh="剪纸手记">The cutting table</p><h2 data-zh="让字母上场">Put type on stage</h2></div><div><p data-zh="先把署名刻成演员能踩、能穿过的布景。人物每两帧换一个姿势，镜头每帧移动。最后把一直追着的道具，嵌进片名里。">Cut a credit into scenery the cast can cross. Change the puppet’s pose every two frames while the camera travels on every frame. Save a space in the title for the object everyone is chasing.</p><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/spy-titles/STYLE.md" data-zh="读风格手册">Read the style guide</a><p class="credit-line"><span data-zh="风格研究参考了 LemoLab 的作品。">The style study began with a film by LemoLab.</span> <a href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/spy-titles/" data-zh="看《六十年代谍影片头》">Watch 60s Spy Title Sequence</a></p><details><summary data-zh="用这个风格拍一部">Make a film in this style</summary><film-agent-start style-id="spy-titles"></film-agent-start></details></div></div></section>
+</main><footer><a data-all href="../../../#library" data-zh="回到全部风格">Back to all styles</a><span>Codex Film Studio</span></footer>
+</body></html>

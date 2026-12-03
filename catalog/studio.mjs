@@ -15,18 +15,46 @@ function assetURL(path) {
 
 // Categories are presentation metadata; paths, readiness and showcases come from styles.json.
 const categories = {
+  'rubber-hose':['animation','drawn'],
+  'iso-infographic':['drawn','animation'],
+  'isometric-route':['geography','drawn','animation'],
+  'spy-titles':['animation','material','drawn'],
+  'silkscreen-poster':['material','drawn','animation'],
+  'visual-investigation':['geography','material'],
+  impasto:['material','drawn','animation'],
   whiteboard:['drawn'], 'art-collage':['material'],
   'midcentury-cartoon':['animation','drawn'], 'satellite-briefing':['geography'], 'scifi-sitcom':['animation'],
   'caption-news':['animation','material'],
   'microgame':['animation','material'],
   'line-chart-comedy':['animation'], 'art-deco':['animation','material'],
   'lidar-survey':['geography'], 'newsreel':['material'],
+  'line-cutaway':['drawn','animation'],
+  'precise-mechanism':['animation'],
   'exploded-teardown':['animation','material'],
   'halftone-dossier':['animation','material'],
   'prismatic-atlas':['animation'],
   'luminous-worlds':['animation'],
   'vivid-science':['animation','drawn'],
   'hologram-hud':['animation'],
+  'workbench-clay':['material','animation'],
+  'risograph':['material','drawn','animation'],
+  'sketchnote':['drawn','material','animation'],
+  'vintage-collage':['material','drawn','animation'],
+  'pictogram-motion':['drawn','animation'],
+  'bauhaus-shapes':['drawn','animation'],
+  'comic-history':['drawn','material','geography','animation'],
+  'night-shift-cels':['drawn','animation'],
+  'colored-pencil':['drawn','material','animation'],
+  'foldout-manual':['drawn','material','animation'],
+  'blueprint':['drawn','material','animation'],
+  'popup-storybook':['material','drawn','animation'],
+  'paper-lantern':['material','animation','drawn'],
+  'ink-wash':['drawn','material','animation'],
+  'marker-paper':['drawn','material','animation'],
+  'ipad-sketch':['drawn','animation','material'],
+  'city-symphony':['geography','material'],
+  'woodcut':['material','drawn','animation'],
+  'ukiyoe':['drawn','material','animation'],
 };
 const state = { catalog:null, frames:{}, availability:{mode:'public', pages:{}}, language:'en', filter:'all', query:'', detail:null };
 const $ = selector => document.querySelector(selector);
@@ -156,7 +184,7 @@ function renderStyles() {
     const pages = entry.showcases ?? [], hasLocal = pages.some(p => p.access === 'local');
     const primary = stylePage(entry);
     const filmLabel = pages.some(p => p.access === 'release') ? 'publicSample' : hasLocal ? 'localPages' : 'noFilm';
-    return `<article class="style-card" style="--delay:${i*.035}s">${previewAction(entry,`<div class="card-art">${preview(entry)}<span class="card-index">${String(state.catalog.styles.indexOf(entry)+1).padStart(2,'0')}</span><span class="preview-kind">${t(entry.preview_kind === 'frame' ? 'frame' : 'sketch')}</span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-heading"><h3>${escape(localized(entry,'name'))}</h3><span aria-hidden="true">↗</span></div><p class="card-description">${escape(localized(entry,'description'))}</p>`,'card-open',true)}<div class="card-meta"><span>${escape(localized(state.catalog.statuses[entry.status],'name'))}</span><span class="${(entry.capabilities.published_film ?? entry.capabilities.published_demo) ? 'published' : ''}">${t(filmLabel)}</span></div>${capabilitySummary(entry)}<div class="card-actions">${primary ? `<a class="card-page" href="${escape(pageURL(primary))}">${stylePageLabel(primary)}<span aria-hidden="true">↗</span></a>` : ''}${guideLink(entry)}</div></article>`;
+    return `<article class="style-card" style="--delay:${i*.035}s">${previewAction(entry,`<div class="card-art">${preview(entry)}<span class="card-index">${String(state.catalog.styles.indexOf(entry)+1).padStart(2,'0')}</span><span class="preview-kind">${t(entry.preview_kind === 'frame' ? 'frame' : 'sketch')}</span><span class="card-arrow" aria-hidden="true">↗</span></div><div class="card-heading"><h3>${escape(localized(entry,'name'))}</h3><span aria-hidden="true">↗</span></div><p class="card-description">${escape(localized(entry,'description'))}</p>`,'card-open',true)}<div class="card-meta"><span>${escape(localized(state.catalog.statuses[entry.status],'name'))}</span><span class="${(entry.capabilities.published_film ?? entry.capabilities.published_demo) ? 'published' : ''}">${t(filmLabel)}</span></div>${capabilitySummary(entry)}<div class="card-actions">${primary ? `<a class="card-page" href="${escape(pageURL(primary))}">${escape(localized(primary, 'card_action') || stylePageLabel(primary))}<span aria-hidden="true">↗</span></a>` : ''}${guideLink(entry)}</div></article>`;
   }).join('') || `<p class="empty-state">${t('noResults')}</p>`;
 }
 function renderDetail() {

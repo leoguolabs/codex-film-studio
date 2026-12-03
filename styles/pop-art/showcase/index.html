@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4eedc">
+<title>Pop! In Print · Codex Film Studio</title><meta name="description" content="Work a screen-print poster with the scroll wheel. Pop a kernel, tip a line of dominoes, then watch both English shorts and listen to their scores.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="preload" href="press.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="print.css"><script type="module" src="print.mjs"></script><script type="module" src="../../../catalog/agent-start.mjs"></script>
+</head><body>
+<header class="mast">
+ <a class="brand" href="../../../?lang=en#library"><i class="inkmark" aria-hidden="true"></i>Codex Film Studio</a>
+ <nav><a class="library" href="../../../?lang=en#library" data-en="All styles" data-zh="全部风格">All styles</a><a href="#screening" data-en="Films" data-zh="放映">Films</a><a href="#listening" data-en="Sound" data-zh="听音">Sound</a></nav>
+ <button id="lang" type="button">中文</button>
+</header>
+<main>
+<section id="cover" aria-labelledby="cover-title">
+ <div class="pin">
+  <div class="cover-layout">
+   <div class="cover-type">
+    <p class="imprint"><span aria-hidden="true"></span><b data-en="Screen-print cinema" data-zh="波普丝网印刷">Screen-print cinema</b></p>
+    <h1 id="cover-title"><span class="popword">POP!</span><span class="subword" data-en="In Print" data-zh="纸上有声">In Print</span></h1>
+    <p class="deck" data-en="One kernel kicks. One domino tips. Two little films in four colours of ink." data-zh="一粒玉米翻个跟头，一块骨牌推倒下一块。两部短片，印在四种颜色里。">One kernel kicks. One domino tips. Two little films in four colours of ink.</p>
+    <a class="watch" href="#screening"><i aria-hidden="true"></i><span data-en="Watch the films" data-zh="看两部短片">Watch the films</span></a>
+   </div>
+   <figure class="hero-print"><canvas id="poster" width="810" height="610" role="img" aria-label="A striped popcorn carton and tipping dominoes, in four printed inks"></canvas><noscript><img src="kernel.webp" alt="The Kernel That Kicks"></noscript></figure>
+  </div>
+  <div class="press-rail">
+   <p class="wheel-hint"><i aria-hidden="true"></i><span data-en="Scroll to work the press" data-zh="转动滚轮，翻动印样">Scroll to work the press</span></p>
+   <div class="stops" aria-label="Poster scenes">
+    <button data-stop="0" aria-pressed="true" data-en="The pop" data-zh="爆开">The pop</button>
+    <button data-stop="1" aria-pressed="false" data-en="The fall" data-zh="倾倒">The fall</button>
+    <button data-stop="2" aria-pressed="false" data-en="The wall" data-zh="拼版">The wall</button>
+   </div>
+   <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+ </div>
+</section>
+<section id="screening" class="theater">
+ <div class="section-inner">
+  <div class="theater-head"><h2 data-en="Double bill" data-zh="双片连映">Double bill</h2>
+   <div class="film-tabs" aria-label="Films"><button data-film="kernel" type="button" aria-pressed="true">The Kernel That Kicks <small>0:48</small></button><button data-film="domino" type="button" aria-pressed="false">A Little Push <small>0:40.5</small></button></div>
+  </div>
+  <div class="screen-grid">
+   <div class="screen-copy"><h3 id="film-title">The Kernel That Kicks</h3><p id="synopsis">A kernel springs off the pan on a tiny leg of starch.</p><a id="master" data-en="Download 720p master" data-zh="下载 720p 母版">Download 720p master</a></div>
+   <video id="film" controls playsinline preload="none" poster="kernel.webp" aria-label="The Kernel That Kicks"></video>
+  </div>
+  <div class="chapters" aria-label="Film chapters"></div>
+ </div>
+</section>
+<section id="listening"><div class="section-inner sound-layout">
+ <div class="sound-heading"><h2 data-en="On the record" data-zh="听纸上的声音">On the record</h2>
+ <div class="record" aria-hidden="true"><i></i><em></em></div></div>
+ <div class="sound-panel"><label for="sound-select" class="sound-label" data-en="Film soundtrack" data-zh="选择影片声轨">Film soundtrack</label><select id="sound-select"><option value="kernel">The Kernel That Kicks</option><option value="domino">A Little Push</option></select><span id="sound-film" hidden></span><h3 id="cue">Kernel Caper</h3><p id="credit">Google Gemini · Create music</p>
+ <div class="tracks"><button type="button" data-stem="score" aria-pressed="true" data-en="Music" data-zh="配乐">Music</button><button type="button" data-stem="effects" aria-pressed="false" data-en="Recorded Foley" data-zh="实物拟音">Recorded Foley</button></div>
+ <audio id="audio" controls preload="none"></audio><p id="note"></p><button id="jump" class="text-link" type="button"></button>
+ </div></div>
+</section></main>
+<footer><div><a class="library" href="../../../?lang=en#library" data-en="All styles" data-zh="全部风格">All styles</a><a href="#cover" data-en="Back to the print" data-zh="回到海报">Back to the print</a><film-agent-start style-id="pop-art"></film-agent-start></div>
+<details><summary data-en="Print and sound credits" data-zh="印刷与录音署名">Print and sound credits</summary><div><a href="https://lemomo-ai.github.io/lemo-opuscar/styles/pop-art/">Lemomo · Pop Art</a><a href="https://freesound.org/people/michaelperfect/sounds/792666/">Michael Perfect · popcorn</a><a href="https://freesound.org/people/Macif/sounds/329099/">Macif · dominoes</a><a href="https://opengameart.org/content/sound-effects-pack">OwlishMedia · paper &amp; impacts</a></div></details></footer>
+</body></html>

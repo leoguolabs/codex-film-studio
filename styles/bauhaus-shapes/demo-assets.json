@@ -1,0 +1,52 @@
+{
+  "release": "bauhaus-geometry-films-v1",
+  "archive": {
+    "name": "geometry-programme-v1.tar.gz",
+    "bytes": 4518,
+    "sha256": "25e407de42878ebf93db66c1f3317f16939ee11de66d6045d1c394ac3a4e9397",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/geometry-programme-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/rolling.vtt",
+    "media/square.vtt"
+  ],
+  "streams": [
+    {
+      "name": "rolling-effects.m4a",
+      "bytes": 199924,
+      "sha256": "48747ea3300a25124dd5467fd8f6262c843b09b1eb89ef598e9113b35a2a4b1d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/rolling-effects.m4a"
+    },
+    {
+      "name": "rolling-score.m4a",
+      "bytes": 950037,
+      "sha256": "54b262b4c93738ad44700861619a5a312b1b5effad376fc02b2937d5ef635e2d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/rolling-score.m4a"
+    },
+    {
+      "name": "rolling.mp4",
+      "bytes": 13024313,
+      "sha256": "8bccb16b377fd464cfdc28ba094755a525990874a84b24db79d8673fea930dab",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/rolling.mp4"
+    },
+    {
+      "name": "square-effects.m4a",
+      "bytes": 319333,
+      "sha256": "0e57b13f28b566f9b2e4f0055044509a0dd921f6cfb6d39e4ed20eed810bb1a9",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/square-effects.m4a"
+    },
+    {
+      "name": "square-score.m4a",
+      "bytes": 986502,
+      "sha256": "a0b72b0e9a5297965dc86a6795c7701d50ce0f46525bb636f0dad68befd06f93",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/square-score.m4a"
+    },
+    {
+      "name": "square.mp4",
+      "bytes": 10369018,
+      "sha256": "42a74b2e77213d7f62830a1b83f664fb8b54c2011004e5d928c85a96ddd70046",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/square.mp4"
+    }
+  ]
+}
