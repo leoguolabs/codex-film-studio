@@ -38,7 +38,7 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 > ### 🎬 69 Film Styles & Bundled Codex Plugin
 > The library now ships **69 distinct visual styles**—from Whiteboard Explainer, Risograph Print, and Xuan Ink Wash to 80s Cel Anime, Moving Manga Panels, and Midnight Keynote—with **65 ready-to-run production kits** and a one-step Codex plugin packager.
 
-- **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and *Midnight Keynote* (`dark-keynote`) with frame-accurate Foley and online previews.
+- **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and [*Midnight Keynote*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) (`dark-keynote`) with frame-accurate Foley and online previews.
 - **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
 - **Clear capability & replay labels** · Every style clearly states whether it includes a scene renderer, a public sample film, and downloadable original source files ([see full table](styles/README.md#capabilities--能力与网页)).
 
