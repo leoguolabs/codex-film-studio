@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a100e"><title>Firefly Nocturne · Codex Film Studio</title>
+<meta name="description" content="Carry a grain of pollen through a pointillist night. An interactive exhibition of two original films, their light and their sound.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="preload" as="image" href="bank.webp">
+<link rel="stylesheet" href="showcase.css"><script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
+<noscript><style>.flight{height:auto}.night{position:relative}.journey-meter{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#screening" data-zh="跳到放映室">Skip to the films</a>
+<main>
+<section id="flight" class="flight" aria-labelledby="title">
+<div class="night">
+<div class="sky" aria-hidden="true"></div><div class="fallback" aria-hidden="true"></div><canvas id="swarm" aria-hidden="true"></canvas>
+<header class="mast"><a class="library" href="../../../?lang=en#library"><span aria-hidden="true">←</span> <span data-zh="全部风格">All styles</span></a>
+<a class="studio" href="../../../"><span class="brand-star" aria-hidden="true">✳</span> Codex Film Studio</a>
+<nav><a href="#screening" data-zh="放映">Films</a><a href="#listening" data-zh="声音">Sound</a><button id="language" type="button" lang="zh-CN">中文</button></nav></header>
+<div class="hero-copy"><div class="opening"><p class="overline"><i></i><span data-zh="夜行双片展">A nocturnal double bill</span></p>
+<h1 id="title"><span data-zh="萤光">Firefly</span><em data-zh="点彩">Nocturne</em></h1>
+<p class="lede" data-zh="一只飞蛾，一粒花粉。池塘的另一边，还有一朵花。">One moth. One grain of pollen. Across the pond, another flower.</p>
+<a class="watch" href="#screening"><span aria-hidden="true">▷</span><span data-zh="看两部短片">Watch the two films</span></a></div>
+<div class="story-note" aria-hidden="true"><p class="overline"><i></i><span id="phase-kicker"></span></p><h2 id="phase-title"></h2><p id="phase-note"></p></div></div>
+<div class="hem"><a href="#flight-end" class="scroll-cue"><span class="needle" aria-hidden="true"></span><span data-zh="滚动，跟随花粉">Scroll with the pollen</span></a>
+<div class="journey-meter"><span class="tiny" id="phase-name"></span><div class="ruler"><i aria-hidden="true"></i><input type="range" id="scrub" min="0" max="100" value="0" aria-label="Flight progress"></div><span id="phase-count" aria-hidden="true">I / III</span></div></div>
+</div></section><span id="flight-end"></span>
+<section id="screening" class="gallery wrap" aria-labelledby="screen-title">
+<div class="chapter-head"><p class="overline"><i></i><span data-zh="夜场放映">The night screenings</span></p><div class="heading-line"><h2 id="screen-title" data-zh="两次交接">Two handoffs</h2><p data-zh="一粒花粉离开花药，一只邮袋脱离挂钩。盯住那一点金色。">A pollen grain leaves an anther. A mailbag leaves a hook. Keep an eye on the gold.</p></div></div>
+<div class="theatre"><div class="projector"><video id="film" controls playsinline preload="none" poster="media/gold-print.webp" aria-label="A Passenger of Gold" src="https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4"><track kind="subtitles" label="English" srclang="en" src="media/gold.vtt"></video></div>
+<div class="program">
+<button class="program-item" type="button" data-film="0" aria-pressed="true"><span class="program-line"><span class="number">I.</span><span>00:48</span></span><strong lang="en">A Passenger of Gold</strong><span class="program-desc" data-zh="飞蛾在池水上滑翔，肩上沾着花粉。">A moth glides over water with pollen on its shoulder.</span></button>
+<button class="program-item" type="button" data-film="1" aria-pressed="false"><span class="program-line"><span class="number">II.</span><span>00:30</span></span><strong lang="en">The Night Catch</strong><span class="program-desc" data-zh="月台边没有人。邮车伸出了接邮臂。">The trackside crane stands unattended. The mail car reaches out.</span></button>
+</div></div>
+<div class="screen-foot"><span data-zh="英文原声与字幕 · 1080p / 60 fps">English voice &amp; captions · 1080p / 60 fps</span><a id="download" href="https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4"><span data-zh="下载当前影片">Download selected film</span> ↗</a></div>
+<noscript><p><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/the-night-catch.mp4">Watch The Night Catch · 观看《夜间接邮》</a></p></noscript>
+</section>
+<section class="study wrap" aria-labelledby="study-title"><div class="study-image" role="img" aria-label="Detail of the golden moth’s wing and pale flower, built from points of light"></div>
+<div class="study-copy"><p class="overline"><i></i><span data-zh="光的笔触">The mark of light</span></p>
+<h2 id="study-title" data-zh="夜色里的笔触">Drawing in the dark</h2>
+<p data-zh="飞蛾没有实线勾边。光点密集的地方长成翅脉，往翅面深处走，亮度便一点点弱下去。">The moth has no drawn outline. Closely spaced lights form the veins. Farther inside the wing, the points grow dimmer.</p>
+<p data-zh="同一束光经过五层焦面。近处的花粉锋利明亮，远岸的草尖融成柔软的绿光。翅膀收拢，每一点仍留在原来那片翅上。">Five planes of focus keep the pollen sharp and turn the far bank into soft green discs. When the wing folds, each point keeps its place on the wing.</p>
+<a class="text-link" href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/firefly-pointillism/STYLE.md"><span data-zh="阅读风格手记">Read the style notes</span> ↗</a></div></section>
+<section id="listening" class="listening wrap" aria-labelledby="sound-title"><div class="chapter-head"><p class="overline"><i></i><span data-zh="声音近听">The listening room</span></p>
+<div class="heading-line"><h2 id="sound-title" data-zh="听见那一瞬">The sound of contact</h2><p data-zh="把配乐和拟音分开听。翅膀离开花时，纸张的摩擦声轻了下去；邮钩空了以后，铁响才折回来。">Hear the layers separately. Paper falls quiet as the moth glides. The empty hook rings back after the bag has gone.</p></div></div>
+<div class="sound-grid"><div><h3 lang="en">A Passenger of Gold</h3><button class="track" data-track="gold-score" type="button"><span class="play"></span><span><b lang="en">Where the Water Sleeps</b><small data-zh="Gemini 原创配乐节选">Original Gemini score excerpt</small></span><span class="wave"></span><time>0:11</time></button>
+<button class="track" data-track="gold-foley" type="button"><span class="play"></span><span><b data-zh="纸翼与花药">Wing &amp; anther</b><small data-zh="翅振、布料与岸边的水">Wingbeats, cloth and shore water</small></span><span class="wave"></span><time>0:08</time></button></div>
+<div><h3 lang="en">The Night Catch</h3><button class="track" data-track="catch-score" type="button"><span class="play"></span><span><b lang="en">Passing the Crane</b><small data-zh="Gemini 原创配乐节选">Original Gemini score excerpt</small></span><span class="wave"></span><time>0:11</time></button>
+<button class="track" data-track="catch-foley" type="button"><span class="play"></span><span><b data-zh="接邮与回弹">Catch &amp; recoil</b><small data-zh="皮革、弹簧与空挂钩">Leather, spring and the empty hook</small></span><span class="wave"></span><time>0:07</time></button></div></div><p id="audio-state" role="status"></p><audio id="audio" preload="none"></audio>
+</section>
+<footer class="wrap"><div class="credits"><a class="text-link" href="https://github.com/leoguolabs/codex-film-studio/tree/main/.agents/skills/firefly-nocturne-film"><span data-zh="用这个 Skill 拍一部片">Make a film with the skill</span> ↗</a><a class="text-link" href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/firefly-pointillism/"><span data-zh="风格灵感 · Lemomo">Style inspiration · Lemomo</span> ↗</a></div><p class="credit-note"><span data-zh="纸张与布料录音">Paper and cloth recordings</span> · <a href="https://opengameart.org/content/sound-effects-pack">OwlishMedia</a>. <span data-zh="岸边水声">Shore water</span> · <a href="https://freesound.org/people/Alex_hears_things/sounds/352356/">Alex_hears_things</a> · CC0.</p><a class="colophon" href="#flight"><span class="brand-star">✳</span> Firefly Nocturne <span aria-hidden="true">↑</span></a></footer>
+</main></body></html>

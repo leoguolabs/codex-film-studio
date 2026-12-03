@@ -312,7 +312,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             page.write_text(html, encoding='utf-8')
     build_search(output, catalog, site_origin, base_path, revision)
     (output / ".nojekyll").touch()
-    (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
+    (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
     (output / "docs/readme/frames.json").write_text(json.dumps({
         "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh") if key in frame}

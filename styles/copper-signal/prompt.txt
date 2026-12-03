@@ -1,0 +1,1 @@
+Follow a physical signal across a top-down etched green circuit board, then enter the component which transforms it.

@@ -3005,6 +3005,246 @@
       ]
     }
   },
+  "sunlit-relay": {
+    "en": {
+      "use": "Follow a small object from one paper interface to the next on a sunlit desk.",
+      "method": "Hinge the printed picture into a solid toy. Give each hop and mechanical handoff a contact shadow and a distinct sound.",
+      "check": "Watch the route in reverse. The toy, paper and shadow should stay together as the camera passes each station.",
+      "best_for": [
+        "A library or ticketing workflow",
+        "A small mechanical process"
+      ],
+      "faq": [
+        {
+          "q": "What does the scroll wheel control?",
+          "a": "The wheel moves the camera along a four-stop route, from the return slip to the pickup bay. Scrolling upward retraces the same poses."
+        },
+        {
+          "q": "Can I hear the mechanisms alone?",
+          "a": "Choose either film at the sound bench, then switch between its Gemini score and its material Foley at the same point in the edit."
+        }
+      ]
+    },
+    "zh": {
+      "use": "跟随一件小物体，穿过日光下的桌面纸卡，看清每次交接。",
+      "method": "让平面图案沿纸边翻成立体角色。每次跳跃、落地和机器交接，都配上贴地的影子和独立音效。",
+      "check": "逆向滚过整条路径，观察角色、纸张和影子在每个站点能否保持位置关系。",
+      "best_for": [
+        "预约取书或排队售票的过程",
+        "小型机械机构的工作过程"
+      ],
+      "faq": [
+        {
+          "q": "鼠标滚轮能控制什么？",
+          "a": "滚轮沿四个位置移动镜头，从还书单一直到取书格。向上滚会沿原路径倒放。"
+        },
+        {
+          "q": "可以只听机构的声音吗？",
+          "a": "在声音工作台选一部短片，就能在同一位置切换 Gemini 配乐和材料拟音。"
+        }
+      ]
+    }
+  },
+  "copper-signal": {
+    "en": {
+      "use": "Follow energy or information through a working device.",
+      "method": "Route the signal across etched copper and reveal the component interior when its behaviour changes.",
+      "check": "Keep the signal registered to its trace through the camera move. Check the pulse against its receiving pad and its sound.",
+      "best_for": [
+        "Electrical or acoustic signal paths",
+        "A mechanism with two scales of detail"
+      ],
+      "faq": [
+        {
+          "q": "How is a second subject drawn?",
+          "a": "Start with an empty board and define each route, footprint and active element for the new story."
+        },
+        {
+          "q": "How does the camera show scale?",
+          "a": "Centre a plated contact and enter its matching detail board, then pull back to reveal the assembly."
+        }
+      ]
+    },
+    "zh": {
+      "use": "沿线路跟踪能量或信息在器件中的传递。",
+      "method": "将信号画在蚀刻铜线上，在信号发生变化的位置展示器件内部。",
+      "check": "移动镜头时检查发光脉冲是否始终贴着走线，以及到达焊盘的那一帧能否对上声音。",
+      "best_for": [
+        "电信号或声信号的路径",
+        "需要从两个尺度观察的机构"
+      ],
+      "faq": [
+        {
+          "q": "怎样画第二个题材？",
+          "a": "从空板开始，为新故事重新安排走线、器件封装和活动部件。"
+        },
+        {
+          "q": "镜头怎样表现尺度变化？",
+          "a": "把焊盘移到画面中央，进入对应的器件内部，再拉远看到整板。"
+        }
+      ]
+    }
+  },
+  "desktop-pixel": {
+    "en": {
+      "use": "Give a small software operation a visible cause and effect.",
+      "method": "A newly drawn pixel actor grips the control in window coordinates. The camera follows it from input through export.",
+      "check": "The actor should land on the same control during the zoom. Open the exported result to check the change.",
+      "best_for": [
+        "A precise edit in a real tool",
+        "A software process with a printable result"
+      ],
+      "faq": [
+        {
+          "q": "What can I try on the night desk?",
+          "a": "Roll the wheel to shift a subtitle and fold a printed guide. Both films also have working desks you can open."
+        },
+        {
+          "q": "Where can I hear the characters without music?",
+          "a": "In the listening room, choose Wings & keys for the moth or Shell & paper for the beetle. Each uses the effects stem from its film."
+        }
+      ]
+    },
+    "zh": {
+      "use": "让观众看清软件里一个小动作改变了什么。",
+      "method": "新画的像素角色抓住窗口里的控件，镜头跟着它从打开文件走到导出。",
+      "check": "放大时，角色的脚仍应落在同一个控件上。打开导出的文件，检查实际变化。",
+      "best_for": [
+        "演示一个精细的软件编辑动作",
+        "从软件操作走到纸面作品"
+      ],
+      "faq": [
+        {
+          "q": "夜班桌面可以怎么玩？",
+          "a": "用滚轮推迟一行字幕，再折起海岸小志。两部片里的工作台也都能单独打开。"
+        },
+        {
+          "q": "在哪里可以单独听到角色的声音？",
+          "a": "在听音室里选择 Wings & keys 听飞蛾，或选 Shell & paper 听甲虫。两条都是从对应成片中分出的音效。"
+        }
+      ]
+    }
+  },
+  "streamline-atlas": {
+    "en": {
+      "use": "Show how wind or water changes speed and direction across a landscape.",
+      "method": "Integrate paths through a measured or modelled vector field and move darker strokes along the engraved lines.",
+      "check": "Follow a world-anchored mark through the camera turn and match the displayed units to the field and the printed key.",
+      "best_for": [
+        "Wind, currents and other spatial flows",
+        "A chart built around a measurable encounter"
+      ],
+      "faq": [
+        {
+          "q": "What makes the ink move?",
+          "a": "A fine line follows the field. Short strokes travel along that line at a speed derived from its local magnitude."
+        },
+        {
+          "q": "What do I need to author?",
+          "a": "Supply a source or model for the field, a ground plate, a measurement, scene timing and the soundtrack."
+        }
+      ]
+    },
+    "zh": {
+      "use": "表现风或水经过一片地形时，速度和方向如何改变。",
+      "method": "沿实测或模型速度场积分出流线，再让深色短笔画沿着纸上的刻线移动。",
+      "check": "转动镜头时确认标记仍钉在地图上，速度读数、单位和图例阈值一致。",
+      "best_for": [
+        "风场、潮流等空间流动现象",
+        "围绕一次测量展开的地图短片"
+      ],
+      "faq": [
+        {
+          "q": "墨线怎样表示速度？",
+          "a": "底线给出方向，深色短笔画的移动快慢取决于该处速度。"
+        },
+        {
+          "q": "创作新片需要哪些素材？",
+          "a": "准备流场的数据或模型、地形底图、要展示的读数、镜头时间和声音。"
+        }
+      ]
+    }
+  },
+  "firefly-pointillism": {
+    "en": {
+      "use": "Follow a small exchange through a dark landscape.",
+      "method": "Bind stable points to the contours of the cast and split their light across five focal planes.",
+      "check": "Watch the foreground silhouette, the light handoff and the darkest pause at projected size.",
+      "best_for": [
+        "Stories told through a physical exchange",
+        "Nocturnal landscapes and transformations"
+      ],
+      "faq": [
+        {
+          "q": "How do the figures stay readable?",
+          "a": "Keep most points on the silhouette and attach each moving limb to its body."
+        },
+        {
+          "q": "How do scenes change?",
+          "a": "Give each light a continuous path from one role to the next."
+        }
+      ]
+    },
+    "zh": {
+      "use": "在夜色中跟随一次看得见的交接。",
+      "method": "让固定的光点随角色轮廓运动，用五层虚实表现距离。",
+      "check": "按播放尺寸观察剪影、交接动作和最暗的停顿。",
+      "best_for": [
+        "由交接动作推进的故事",
+        "夜景与光点变形"
+      ],
+      "faq": [
+        {
+          "q": "怎样看清角色？",
+          "a": "把多数光点留在轮廓上，让肢体随躯干一起运动。"
+        },
+        {
+          "q": "怎样转场？",
+          "a": "让同一批光点沿连续路径变成下一个景物。"
+        }
+      ]
+    }
+  },
+  "phosphor-scope": {
+    "en": {
+      "use": "Explain a mathematical measurement on a vector display.",
+      "method": "Project a computed signal onto a green phosphor screen. Freeze the signal and move the lens or cursors to take the reading.",
+      "check": "Read a frozen frame against the model, verify the division spacing and inspect Greek glyphs at playback size.",
+      "best_for": [
+        "Signals and periodic motion",
+        "Geometry with a measurable outcome"
+      ],
+      "faq": [
+        {
+          "q": "How does the glow stay in focus?",
+          "a": "Keep the centre stroke sharp and draw its halo at two blur radii. The glass lettering has its own low-glow channel."
+        },
+        {
+          "q": "What does a new film need?",
+          "a": "A new model, scene geometry, lens moves, English voice and an instrument soundtrack."
+        }
+      ]
+    },
+    "zh": {
+      "use": "在矢量示波器上解释一个可以实测的数学问题。",
+      "method": "用数学模型驱动绿色荧光线，冻结信号后移动镜头或游标读数。",
+      "check": "把定格帧上的读数与模型核对，检查分度和公式字形。",
+      "best_for": [
+        "信号和周期运动",
+        "可以测量结果的几何构造"
+      ],
+      "faq": [
+        {
+          "q": "怎样让亮线清楚？",
+          "a": "保留细亮的线芯，再叠加两种半径的辉光。玻璃上的字单独绘制，减少溢光。"
+        },
+        {
+          "q": "新片需要准备什么？",
+          "a": "需要新的数学模型、场景图形、镜头、英文配音和仪器声。"
+        }
+      ]
+    }
+  },
   "neon-tubes": {
     "en": {
       "use": "Tell a story in which one shop sign can answer another across a wet street.",

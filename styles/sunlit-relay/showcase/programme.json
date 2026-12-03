@@ -1,0 +1,152 @@
+{
+  "release": "https://github.com/leoguolabs/codex-film-studio/releases/download/sunlit-card-relay-screening-v1/",
+  "films": [
+    {
+      "id": "library",
+      "title": "First in Line",
+      "file": "first-in-line.mp4",
+      "stream": "first-in-line-web.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d367f38d5ee39bc267906e86b56d1989730a1d08/styles/sunlit-relay/showcase/library-print.webp",
+      "seconds": 42,
+      "sha256": "ab504c3eb62c760dac5a322cbf6a5f5efe4cd6cb7c68bdd3292b2c4d24cb23c5",
+      "story": {
+        "en": "A reader wants Low Tide. Follow one returned copy from the scanner to the shelf marked Bay 04.",
+        "zh": "读者预约了《Low Tide》。跟着这本刚归还的小书，从扫码枪一路走到 04 号取书格。"
+      },
+      "chapters": [
+        {
+          "time": 0,
+          "title": {
+            "en": "Place a hold",
+            "zh": "预约"
+          }
+        },
+        {
+          "time": 12,
+          "title": {
+            "en": "Read the barcode",
+            "zh": "扫码"
+          }
+        },
+        {
+          "time": 22.5,
+          "title": {
+            "en": "Print the slip",
+            "zh": "打印取书条"
+          }
+        },
+        {
+          "time": 32.75,
+          "title": {
+            "en": "Bay four",
+            "zh": "04 号格"
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "en": "The book you want is out. You tap Hold."
+        },
+        {
+          "en": "Your request takes a place in line."
+        },
+        {
+          "en": "Later, someone brings the book back."
+        },
+        {
+          "en": "At the desk, a scanner reads the copy's barcode."
+        },
+        {
+          "en": "The library matches that copy to the first waiting reader."
+        },
+        {
+          "en": "A slip comes out with a pickup code."
+        },
+        {
+          "en": "Book and slip go onto the holds shelf together."
+        },
+        {
+          "en": "A message arrives. Bay four. It's ready."
+        },
+        {
+          "en": "All that waiting, and now it's your turn."
+        }
+      ],
+      "caption": "library.vtt",
+      "music": "library-score.mp3",
+      "foley": "library-foley.mp3"
+    },
+    {
+      "id": "ticket",
+      "title": "One Ticket, Please",
+      "file": "one-ticket-please.mp4",
+      "stream": "one-ticket-please-web.mp4",
+      "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d367f38d5ee39bc267906e86b56d1989730a1d08/styles/sunlit-relay/showcase/ticket-print.webp",
+      "seconds": 34,
+      "sha256": "c21a6ae4abe952a11f8406ea864401aa2f355f7218175d3e37e244cc401eb31e",
+      "story": {
+        "en": "Two beetles mind a ticket roll. A brass lever holds the wheel just long enough for ticket forty-two to tear free.",
+        "zh": "两只甲虫守着一卷票。黄铜棘爪卡住转轮的一瞬，四十二号票沿齿口撕开。"
+      },
+      "chapters": [
+        {
+          "time": 0,
+          "title": {
+            "en": "Meet the beetles",
+            "zh": "甲虫登场"
+          }
+        },
+        {
+          "time": 7,
+          "title": {
+            "en": "Feed the roll",
+            "zh": "送纸"
+          }
+        },
+        {
+          "time": 16.45,
+          "title": {
+            "en": "Catch a tooth",
+            "zh": "棘爪落位"
+          }
+        },
+        {
+          "time": 25.55,
+          "title": {
+            "en": "Tear away",
+            "zh": "撕票"
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "en": "One ticket, please."
+        },
+        {
+          "en": "This beetle has a whole roll."
+        },
+        {
+          "en": "Each stroke feeds out one ticket length."
+        },
+        {
+          "en": "Watch the brass lever ride over a tooth."
+        },
+        {
+          "en": "It drops into the gap and holds the wheel."
+        },
+        {
+          "en": "Bend the paper across the teeth."
+        },
+        {
+          "en": "Forty-two tears away."
+        },
+        {
+          "en": "Forty-three waits its turn."
+        }
+      ],
+      "caption": "ticket.vtt",
+      "music": "ticket-score.mp3",
+      "foley": "ticket-foley.mp3"
+    }
+  ]
+}

@@ -67,6 +67,16 @@ For a copperplate sound revision, use the copied starter’s SOUND.md to edit a 
 
 For Double Exposure, follow the Silver Window style and its standalone silver-window-film kit. Spot recorded materials against the moving contour using the kit’s FOLEY.md. Preserve a reference-free first encode when performing an independent transfer.
 
+For Desktop Pixel Theatre (desktop-pixel), Living Screencast or 像素小人录屏, use the pixel actor and camera kit. For an independent production, give a fresh author only desktop-pixel-film, then compare the sealed first encode.
+
+For Sunlit Card Relay, use the standalone sunlit-relay-film kit. For a reference-free second subject, give only that skill and blank kit to a fresh author. Save the first full encode before measuring against reference media.
+
+For Copper Signal (copper-signal), Circuit Board or 电路板, use the independent copper-signal-film kit to build plated footprints, travelling current, nested close-ups and frame-spotted sound. For a requested blind transfer, give only that kit to a fresh author and retain the first complete encode before comparison.
+
+For Firefly Pointillism (萤火光点), use the Firefly Nocturne kit and its five-plane point lens. For a reference-free transfer, give the new author only firefly-nocturne-film and seal the first complete encode before comparison.
+
+For Streamline Atlas (flow-field, 流场风线), use the standalone streamline-atlas-film kit to integrate measured vectors on an engraved map. For an independent second film, give a fresh author the skill alone and retain its first encode.
+
 For Rainlit Glass (neon-tubes, 霓虹灯管), use the rainlit-glass-film kit. Give a fresh author only the standalone package for an independent second film. Seal its first encode before opening the comparison.
 
 ## Start from the user's brief
@@ -193,3 +203,5 @@ For Lamplit Plotter (`pen-plotter`), use the [plotting-bench Foley guide](../../
 For Night Shift Cels (80s Cel Anime, 赛璐璐动画), use the two-plate stage in the copied starter. Design the actor, set and score around the working action. Follow FOLEY.md in the new project to spot material recordings on held drawings and check the contacts against the full mix. For the independent second subject delegate only the standalone night-shift-cels-film skill to a fresh author. Preserve its first encode before opening comparison material.
 
 For Midnight Keynote, use the midnight-keynote-film kit. Read its FOLEY.md and spot the press, motion and landing on the picture clock.
+
+For Oscilloscope Math (示波器数学), use Phosphor Scope and the standalone phosphor-scope-film kit. Give a fresh author the skill alone for a reference-free second film and retain its first encode before comparison.

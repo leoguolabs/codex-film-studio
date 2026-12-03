@@ -157,9 +157,33 @@ class ReproductionTests(unittest.TestCase):
                     contracts = {
                         'countdown': ('scripts/render.py', 'content/film.json', 'views', {}),
                         'pixel-rpg': ('scripts/render.py', 'content/narration.json', 'lines', []),
+                        'desktop-pixel': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'scratch-film': ('render.py', 'film.json', 'notes', []),
                     }
+                    if entry['id'] == 'phosphor-scope':
+                        for name in ('scope.py', 'render.py', 'ffmpeg_gate.py', 'requirements.txt',
+                                     'fonts/STIXTwoText.ttf', 'fonts/OFL-STIXTwoText.txt'):
+                            self.assertTrue((p / name).is_file(), name)
+                        contract = runpy.run_path(str(p / 'scene.py'))
+                        self.assertEqual(contract['FRAMES'], 0)
+                        self.assertGreater(contract['FPS'], 0)
+                        self.assertTrue(callable(contract['frame']))
+                        continue
+                    if entry['id'] == 'copper-signal':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'engine/render.js',
+                                      'engine/stage.js', 'scripts/ffmpeg_gate.py', 'ENGINE-LICENSE.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertIn('frames:1', (p / entry['renderer_entry']).read_text())
+                        self.assertEqual(set(json.loads((p / 'package.json').read_text())['dependencies']), {'playwright-core'})
+                        continue
+                    if entry['id'] == 'sunlit-relay':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'src/stage.js',
+                                      'src/film.js', 'ENGINE-LICENSE.txt'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        self.assertIn('three', json.loads((p / 'package.json').read_text())['dependencies'])
+                        self.assertIn('export function build(){return ()=>{};}', (p / 'src/film.js').read_text())
+                        continue
                     if entry['id'] in contracts:
                         renderer, inputs, field, empty = contracts[entry['id']]
                         self.assertTrue((p / renderer).is_file())
@@ -366,6 +390,14 @@ class ReproductionTests(unittest.TestCase):
                                  "process.exit(1)")
                         subprocess.run(['node', '--input-type=module'], input=source + '\n' + probe,
                                        text=True, cwd=p, check=True)
+                        continue
+                    if entry['id'] == 'firefly-pointillism':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'scene.py',
+                                      'ffmpeg_serial.py', 'fonts/OFL.txt', 'frame_review/pair.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run([sys.executable, '-c',
+                                        'import scene; assert scene.DURATION == 0 and callable(scene.state) and scene.caption(0) == ""'],
+                                       cwd=p, check=True)
                         continue
                     if entry['id'] == 'precise-mechanism':
                         import ast
