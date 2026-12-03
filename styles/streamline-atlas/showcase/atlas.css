@@ -343,6 +343,41 @@ figcaption > span:first-child {
   width: clamp(8px, 1.4vw, 27px);
   background: #303941;
 }
+.inks {
+  align-self: stretch;
+  align-items: flex-end;
+  gap: 3px;
+}
+.inks i {
+  position: relative;
+  width: clamp(21px, 2vw, 37px);
+  flex: none;
+}
+.inks i::before {
+  content: attr(data-stop);
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  font: normal 9px var(--type);
+  letter-spacing: 0;
+}
+figcaption {
+  min-height: 40px;
+}
+@media (max-width: 480px) {
+  figcaption {
+    gap: 5px;
+  }
+  .inks {
+    gap: 2px;
+  }
+  .inks i {
+    width: 16px;
+  }
+  .inks i::before {
+    font-size: 7px;
+  }
+}
 .inks i:nth-child(2) {
   background: #454e50;
 }
