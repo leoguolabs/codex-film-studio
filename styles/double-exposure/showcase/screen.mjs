@@ -15,8 +15,9 @@ function showCopy() {
   for (const node of document.querySelectorAll('[data-label-en]')) node.setAttribute('aria-label',local(node.dataset.labelEn,node.dataset.labelZh));
   select("language").setAttribute("aria-label",local("Switch to Chinese","切换至英文"));
   select("language").textContent=local("中文","EN");
-  select("library").href="../../../?lang="+lang+"#library";
-  for (const home of document.querySelectorAll(".home")) home.href="../../../?lang="+lang;
+  const libraryHome=local("../../../","../../../zh/");
+  select("library").href=libraryHome+"#library";
+  for (const home of document.querySelectorAll(".home")) home.href=libraryHome;
   select("selected").textContent=film.title;
   select("story").textContent=film.story[lang];
   select("sound").textContent=film.sound[lang];
