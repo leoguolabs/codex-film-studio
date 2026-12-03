@@ -6,8 +6,35 @@ import {silhouette, fistHand, pinchHand, lampBody, flame} from './backstage.js';
 import {drawSub} from './hud.js';
 
 export const W = 1920, H = 1080;
-export function place(g, piece, x, y, rotation = 0, scale = 1) {
-  g.save(); g.translate(x,y); g.rotate(rotation); g.scale(scale,scale); drawPiece(g,piece); g.restore();
+export {pinPoint, bendJoint} from './lib.js';
+export function place(g, piece, x, y, rotation=0, scale=1, pin=[0,0]) {
+  g.save();
+  try {
+    g.translate(x,y); g.rotate(rotation); g.scale(scale,scale);
+    g.translate(-pin[0],-pin[1]); drawPiece(g,piece);
+  } finally { g.restore(); }
+}
+let shadowLayer;
+export function castAtGap(g, {lamp, distance, gap, lampRadius=25}, draw) {
+  // Project the complete articulated figure and its rods from the same light.
+  if (!(distance>0 && gap>=0 && gap<distance && lampRadius>=0)) {
+    throw Error('Invalid lamp-to-cloth distance or puppet gap');
+  }
+  if (!gap) return draw(g) ?? [];
+  if (!shadowLayer) shadowLayer=canvas(W,H);
+  const [layer, paint]=shadowLayer;
+  paint.clearRect(0,0,W,H);
+  paint.save();
+  let points;
+  try { paint.globalCompositeOperation='multiply'; points=draw(paint) ?? []; }
+  finally { paint.restore(); }
+  const magnification=distance/(distance-gap);
+  g.save();
+  try {
+    g.translate(...lamp); g.scale(magnification,magnification); g.translate(-lamp[0],-lamp[1]);
+    g.filter='blur('+lampRadius*gap/distance+'px)'; g.drawImage(layer,0,0);
+  } finally { g.restore(); }
+  return points.map(([x,y])=>[lamp[0]+magnification*(x-lamp[0]),lamp[1]+magnification*(y-lamp[1])]);
 }
 export function rod(g, from, to, width=2.2) {
   g.save(); g.lineWidth=width; g.strokeStyle='rgba(67,48,42,.58)'; g.filter='blur(1.25px)';
@@ -33,7 +60,10 @@ export async function start(scene) {
     g.save(); g.setTransform(...matrix); g.beginPath(); g.rect(0,0,W,H); g.clip();
     g.globalCompositeOperation='multiply';
     const anchors=state.draw(g,t,shot)||[];
-    if(!shot.back) for(const [i,p] of anchors.entries()) rod(g,p,[p[0]-115+i*34,p[1]+740]);
+    if(!shot.back) for(const [i,p] of anchors.entries()) {
+      const floor = shot.rodFloor ?? Math.max(H, p[1]+740);
+      rod(g,p,[p[0]-115+i*34,floor]);
+    }
     g.restore();
     fg.clearRect(0,0,W,H);
     if (!shot.back) drawFrame(fg,matrix,shot.spill??1);
@@ -65,7 +95,7 @@ export async function start(scene) {
     } else if(shot.audience) drawAudience(fg,shot.audience,t);
     if(Number.isFinite(shot.pillar)) drawPillar(fg,shot.pillar);
     const cue=timeline.voice.find(c=>t>=c.at && t<(c.end??c.at+2));
-    if(cue) {
+    if(cue && !timeline.stageCaptions) {
       const a=clamp(Math.min((t-cue.at)/.14,(cue.end-t)/.16));
       drawSub(fg,cue.caption||cue.text,a,1-a);
     }

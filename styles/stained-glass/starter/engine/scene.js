@@ -1,6 +1,7 @@
 // Scene renderer: one state object -> one frame. Camera is an affine view of the wall plane; the floor is
 // rendered by the compositor with a perspective consistent at the wall base; light shafts are drawn in 2D.
 import { mulberry, hash } from './lib.js';
+import { drawReceivers } from './receivers.js';
 import { Pass } from './glass.js';
 import { FLOOR, LW, LX, BOT, APEX, ROSE, drawStone, drawTracery, drawLancet, drawRose, lancetPath, LTINT } from './window.js';
 
@@ -87,11 +88,27 @@ export function renderScene(Lc, L, comp, st) {
     }
     R.globalCompositeOperation = 'source-over';
   }
+  if (st.receivers && !L.Q) {
+    L.Q = document.createElement('canvas');
+    L.Q.width = 1920;
+    L.Q.height = 1080;
+    Lc.Q = L.Q.getContext('2d');
+  }
+  if (L.Q) Lc.Q.clearRect(0, 0, 1920, 1080);
+  if (st.receivers) {
+    const project = top
+      ? (x, h, z) => [960 - (x - st.topCam[0]) * st.topCam[2], 540 - (z - st.topCam[1]) * st.topCam[2]]
+      : (x, h, z) => proj3(cam, fl, x, h, z);
+    S.save();
+    S.setTransform(1, 0, 0, 1, 0, 0);
+    drawReceivers(S, Lc.Q, project, st.receivers, top);
+    S.restore();
+  }
   if (st.overlay) st.overlay(O, M);
   const lancets = LX.map((cx, i) => ({ rect: [cx - LW / 2, APEX, cx + LW / 2, BOT], I: lit[i] * st.sunI }));
   lancets.push({ rect: [ROSE.x - ROSE.r, ROSE.y - ROSE.r, ROSE.x + ROSE.r, ROSE.y + ROSE.r], I: st.roseI || 0 });
   comp.render(L, {
-    cam, sunU: st.sunU, bandW: st.bandW ?? 310, bandSoft: st.bandSoft ?? 24, skew: st.skew ?? .06, sunI: st.sunI, sunCol: st.sunCol,
+    cam, slope: [st.sx, st.sz], sunU: st.sunU, bandW: st.bandW ?? 310, bandSoft: st.bandSoft ?? 24, skew: st.skew ?? .06, sunI: st.sunI, sunCol: st.sunCol,
     skyI: st.skyI ?? .16, skyCol: st.skyCol, roseI: st.roseI || 0, roseCol: st.roseCol || st.sunCol, roseC: [ROSE.x, ROSE.y], roseR: ROSE.r,
     amb: st.amb ?? .18, ambCol: st.ambCol, haze: st.haze ?? .55, raysK: 1, lancets, pts: st.pts || [],
     sweep: st.sweep, floorMode: st.floorMode || 0, floorY: FLOOR, camD: fl.camD, eyeH: fl.eyeH, patchK: st.patchK ?? 1.1, pmRect: pmRect || [0, 0, 1, 1], topCam: st.topCam,

@@ -12,3 +12,7 @@ Use Node 20+, Python 3.11+, FluidSynth, FFmpeg and espeak-ng. Run npm ci. Instal
 Rig code is adapted from MIT-licensed generic geometry by Lemomo (LemoLab), copyright 2026 SecondFirst Pty Ltd. See LICENSE-rig.txt. The bundled static Jost instances are derived from the variable font under fonts/OFL.txt. The audio export oversamples the final limiter before encoding AAC.
 
 For a recorded score and Foley, see [SOUND.md](SOUND.md) and sound-edit.example.json. A completed sound-edit.json selects this mix when you run python sound.py mix.
+
+A carried prop can use `drawGroup(people,links,t,{grips})`. Each grip has person (array index), side (left or right), c (contact time), optional rel (release time), and point(t,joint) returning the world-space point on the prop. The arm reaches and releases on the same timeline as a clasp. The returned grips include the actual hand endpoint, holding and reachable; stage the body within reach. Assign each arm to one contact at a time. World joints also expose both feet.
+
+Prop grips accept the same timed red `over` traces as links. For a line that curls into a ring use `bendRow(index,count,spacing,sweepRadians)` for the position and body rotation relative to the middle of the row. At a full turn the closing gap equals the other gaps.

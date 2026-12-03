@@ -19,3 +19,13 @@ export function decisiveEase(u){
 }
 export function motionPhase(time,start,end){if(![time,start,end].every(Number.isFinite)||end<=start)throw new RangeError('Increasing finite phase range required');return decisiveEase((time-start)/(end-start));}
 export function poseBoundary(frame,hold=2){if(!Number.isFinite(frame)||!Number.isInteger(hold)||hold<1)throw new RangeError('Invalid pose clock');return Math.ceil(frame/hold)*hold;}
+
+// Return the same physical contact in room coordinates on both sides of a cut.
+export function rotatingContact(pivot, offset, radians) {
+  if (!point(pivot) || !point(offset) || !Number.isFinite(radians)) {
+    throw new TypeError('A rotating contact needs a finite pivot, local offset and angle')
+  }
+  const [x, y] = offset
+  const cosine = Math.cos(radians), sine = Math.sin(radians)
+  return [pivot[0] + x * cosine - y * sine, pivot[1] + x * sine + y * cosine]
+}

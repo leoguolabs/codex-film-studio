@@ -57,16 +57,17 @@ def route(style, lang):
 
 class Head(HTMLParser):
     def __init__(self, source):
-        super().__init__(); self.title = ''; self.description = ''; self.in_title = False
+        super().__init__(); self.title = ''; self.description = ''; self.in_title = False; self.titled = False
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == 'title': self.in_title = True
+        # Inline SVG <title> elements in the body label graphics, not the document.
+        if tag == 'title' and not self.titled: self.in_title = True
         if tag == 'meta' and attrs.get('name') == 'description': self.description = attrs.get('content', '')
 
     def handle_endtag(self, tag):
-        if tag == 'title': self.in_title = False
+        if tag == 'title' and self.in_title: self.in_title = False; self.titled = True
 
     def handle_data(self, data):
         if self.in_title: self.title += data
@@ -370,7 +371,7 @@ def render_guide(style, content, group, base, prefix, lang, date, revision, stri
         {'@type':'ListItem','position':1,'name':'风格片库' if zh else 'Style library','item':home},
         {'@type':'ListItem','position':2,'name':name,'item':url}]})
     image = base + preview if preview and preview.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) else base + 'catalog/social-card.jpg'
-    image_alt = name if image == base + preview else None
+    image_alt = name if image == base + preview else SITE_IMAGE_ALT
     return metadata(page,title,summary,url,image,lang,alternatives,graph,image_alt=image_alt)
 
 
@@ -511,7 +512,7 @@ def field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, b
     graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': library, 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': heading, 'item': url}]})
-    return metadata(page,title,desc,url,image,lang,alts,graph,image_alt=caption)
+    return metadata(page,title,desc,url,image,lang,alts,graph,image_alt=caption or SITE_IMAGE_ALT)
 
 
 def git_time(path):
@@ -880,4 +881,4 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     if revision:
         script=output/'catalog/studio.mjs'
         script.write_text(script.read_text().replace("'./strings.mjs'", f"'./strings.mjs?v={revision}'"))
-    print(f'Generated {len(entries)} canonical search destinations')
+    print(f'Generated {len(public_urls)} canonical search destinations')

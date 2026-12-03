@@ -1,4 +1,5 @@
 """Perspective stage with hinged alpha cutouts, projected shadows and a macro lens."""
+from graphlib import TopologicalSorter
 import math
 import random
 import numpy as np
@@ -11,6 +12,7 @@ in vec2 corner;
 uniform mat4 vp;
 uniform vec3 pivot;
 uniform vec2 extent;
+uniform vec2 pin;
 uniform vec4 angle; // elevation, yaw, roll and horizontal mode
 uniform int mode;
 uniform float offset;
@@ -19,7 +21,7 @@ out vec2 uv;
 out vec3 world;
 void main(){
     uv=vec2(mix(corner.x,1.-corner.x,mirror),1.-corner.y);
-    float x=(corner.x-.5)*extent.x, h=corner.y*extent.y;
+    float x=(corner.x-pin.x)*extent.x, h=(corner.y-pin.y)*extent.y;
     float r=angle.z;
     vec2 wing=mat2(cos(r),sin(r),-sin(r),cos(r))*vec2(x,h);
     float elev=angle.x, yaw=angle.y;
@@ -124,6 +126,31 @@ def offsets(keys, t):
             return [x+(y-x)*s for x,y in zip(a[1:],b[1:])]
     return keys[-1][1:]
 
+def card_point(pose, ratio, point):
+    """Place a point on a hinged printed face using the same axes as the vertex shader."""
+    u,v=point
+    px,py=pose['pin']
+    x=(u-px)*pose['w']*(-1 if pose['flip'] else 1)
+    y=(v-py)*pose['w']*ratio
+    roll,elev,yaw=map(math.radians,(pose['roll'],pose['angle'],pose['yaw']))
+    across=x*math.cos(roll)-y*math.sin(roll)
+    up=x*math.sin(roll)+y*math.cos(roll)
+    depth=-up*math.cos(elev)
+    return (pose['x']+across*math.cos(yaw)+depth*math.sin(yaw),
+            pose['y']+up*math.sin(elev),
+            pose['z']-across*math.sin(yaw)+depth*math.cos(yaw))
+
+
+def linked_cards(cards):
+    if not any('attach' in card for card in cards):
+        return cards
+    names={card['id']:i for i,card in enumerate(cards) if 'id' in card}
+    if len(names)!=sum('id' in card for card in cards):
+        raise ValueError('Card IDs must be unique within the stage.')
+    dependencies={i:(names[card['attach']['to']],) if 'attach' in card else () for i,card in enumerate(cards)}
+    return [cards[i] for i in TopologicalSorter(dependencies).static_order()]
+
+
 class Book:
     def __init__(self,root,book,width,height):
         self.root=root; self.b=book;self.size=(width,height)
@@ -149,6 +176,7 @@ class Book:
         p['face']=0;p['fiber']=1;p['pigmentStrength']=book.get('pigment',1.0)
         self.post['picture']=0;self.post['texel']=(1/width,1/height)
         self.stops=[(s['at'],-i*20.) for i,s in enumerate(book['stages'])]
+        self.stage_cards=[linked_cards(s['cards']) for s in book['stages']]
         self.last=book.get('end_at',book['duration']-4.8)
         self.sky=[]
         r=random.Random(435)
@@ -168,9 +196,10 @@ class Book:
         tex.repeat_x=tex.repeat_y=(name=='fiber')
         self.tex[name]=(tex,im.height/im.width)
 
-    def draw(self,name,x,y,z,w,h=None,angle=90,yaw=0,roll=0,mode=0,shade=1.,flat=False,flip=False,offset=0):
+    def draw(self,name,x,y,z,w,h=None,angle=90,yaw=0,roll=0,mode=0,shade=1.,flat=False,flip=False,offset=0,pin=(.5,0)):
         p=self.prog
         tex,ratio=self.tex[name];tex.use(0)
+        p['pin']=(1-pin[0] if flip else pin[0],pin[1])
         p['pivot']=(x,y,z);p['extent']=(w,w*ratio if h is None else h)
         p['angle']=(math.radians(angle),math.radians(yaw),math.radians(roll),float(flat))
         p['mode']=mode;p['shade']=shade;p['offset']=offset;p['mirror']=float(flip)
@@ -225,19 +254,38 @@ class Book:
             stage=self.b['stages'][i]
             self.draw(f'disk{i}',0,0,z,10.5,10.5,flat=True)
             if t<at-.68:continue
-            for c in stage['cards']:
+            poses={}
+            for c in self.stage_cards[i]:
                 visible = c.get('visible')
                 if visible and not (visible[0] <= t-at < visible[1]):continue
                 u=t-at-self.b.get('rise_lag',.48)-c.get('delay',0)
-                if u<0:continue
-                # A short lift past the vertical followed by a damped return.
-                lift=smooth(u/.38)*90+12*math.exp(-5*max(0,u-.38))*math.sin(15*max(0,u-.38))
+                hinge=c.get('hinge')
+                if hinge:
+                    rotation=offsets(hinge,t-at)
+                    lift=rotation[0]
+                else:
+                    if u<0:continue
+                    # A short lift past the vertical followed by a damped return.
+                    lift=smooth(u/.38)*90+12*math.exp(-5*max(0,u-.38))*math.sin(15*max(0,u-.38))
+                    rotation=()
                 exit_at = self.stops[i+1][0] if i+1<len(self.stops) else self.last+1.65
                 remaining = exit_at-t-1.11-.30*max(-1,min(1,c['z']/3.5))
                 if remaining<=0:continue
                 lift *= smooth(remaining/.73)
                 dx,dy,dz,roll=offsets(c.get('keys',[]),t-at)
-                active.append(dict(name=c['art'],x=c['x']+dx,y=.048+c.get('y',0)+dy,z=z+c['z']+dz,w=c['w'],angle=lift+math.sin(t*2.+c['x'])*c.get('wind',0),yaw=c.get('yaw',0),roll=roll,flip=c.get('flip',False)))
+                yaw=c.get('yaw',0)+(rotation[1] if len(rotation)>1 else 0)
+                x,y,depth=0,.048,z
+                if 'attach' in c:
+                    link=c['attach']
+                    parent=poses.get(link['to'])
+                    if parent is None:continue
+                    x,y,depth=card_point(parent,self.tex[parent['name']][1],link['point'])
+                pose=dict(name=c['art'],x=x+c.get('x',0)+dx,y=y+c.get('y',0)+dy,
+                          z=depth+c.get('z',0)+dz,w=c['w'],
+                          angle=lift+math.sin(t*2.+c.get('x',0))*c.get('wind',0),
+                          yaw=yaw,roll=roll,flip=c.get('flip',False),pin=c.get('pin',(.5,0)))
+                if 'id' in c:poses[c['id']]=pose
+                active.append(pose)
         if zcam>2:active.append(dict(name='title',x=0,y=.05,z=19.25,w=self.b.get('title_width',8.3)))
         if zcam>5:
             for x,z,w in [(-4.5,18.4,.48),(4.4,17.9,.51),(-2.7,13.0,.38),(2.1,12.0,.35)]:

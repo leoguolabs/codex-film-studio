@@ -30,3 +30,5 @@ DIRECTOR/TECHNIQUE 的通用导演和音频约定；其中白板演示专用的�
 
 凭据只放环境变量或私有配置。提供者响应、参考片、图集、WAV 和影片保留
 在本外部生产目录；向方法库回馈时只提交通用改进。
+
+For a rotating prop, keep the grip in its local coordinates. Use `rotatingContact(pivot, offset, angle)` from `lib/performance.mjs` as the target for `solveLimb`. Draw the same grip and moving edge in the detail shot, with screen-space ink widths. Place a recorded material contact on the arrival and release frames.

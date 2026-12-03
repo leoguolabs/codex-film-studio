@@ -1,5 +1,6 @@
 """A camera over paper, with cached presswork and raised printed pieces."""
 from functools import lru_cache
+from contextlib import contextmanager
 from pathlib import Path
 import math
 import zlib
@@ -85,22 +86,42 @@ def halftone(pil,ink=INK,step=6):
     screen=(np.cos(2*np.pi*u)+np.cos(2*np.pi*v))*.25+.5
     coverage=np.clip((k-screen)*6+.5,0,1)
     return Image.fromarray(np.uint8(np.array(rgb(IVORY))*(1-coverage[:,:,None])+np.array(rgb(ink))*coverage[:,:,None]))
+def print_point(img,point,x,y,w=None,rot=0,flip=1,pin=None):
+    """Map a source pixel to the desk so a separate hand and its print share a grip."""
+    scale=1 if w is None else w/img.width()
+    px,py=pin if pin is not None else (img.width()/2,img.height()/2)
+    dx=(point[0]-px)*scale*flip
+    dy=(point[1]-py)*scale
+    angle=math.radians(rot)
+    return x+dx*math.cos(angle)-dy*math.sin(angle), y+dx*math.sin(angle)+dy*math.cos(angle)
+
 class Desk:
     def __init__(self,c):self.c=c
-    def put(self,img,x,y,w=None,rot=0,lift=0,flip=1,shadow=True):
-        """Center anchor, printed width in 1280-wide world units; flip flattens x."""
-        c=self.c;w=img.width() if w is None else w;h=w*img.height()/img.width()
+    def put(self,img,x,y,w=None,rot=0,lift=0,flip=1,shadow=True,*,pin=None,back=None):
+        """Place a source-space pin on the desk. The centre is the default pivot."""
+        w=img.width() if w is None else w
         if w<=.01 or abs(flip)<.002:return
-        c.save();c.translate(x,y);c.rotate(rot);c.scale(flip,1)
-        rect=skia.Rect.MakeXYWH(-w/2,-h/2,w,h)
+        scale=w/img.width()
+        px,py=pin if pin is not None else (img.width()/2,img.height()/2)
+        reverse=back is not None and flip<0
+        face=back if reverse else img
+        face_pin_x=img.width()-px if reverse else px
+        width_scale=-flip if reverse else flip
+        rect=skia.Rect.MakeXYWH(-face_pin_x*scale,-py*scale,w,img.height()*scale)
+        def impression(dx,dy,paint):
+            self.c.save()
+            try:
+                self.c.translate(x+dx,y+dy);self.c.rotate(rot);self.c.scale(width_scale,1)
+                self.c.drawImageRect(face,rect,SAMPLING,paint)
+            finally:self.c.restore()
         if shadow:
-            # Silhouette shadow, then contact edge. Both follow the physical cut.
+            # Light remains on the desk while the cut-out rotates or turns over.
             for dx,dy,blur,opacity in [(1.7+lift*.7,2.4+lift,1.5+lift*.4,77),(.5,1,0,92)]:
-                p=skia.Paint(AntiAlias=True)
-                p.setColorFilter(skia.ColorFilters.Blend(skia.ColorSetARGB(opacity,58,44,30),skia.BlendMode.kSrcIn))
-                if blur:p.setImageFilter(skia.ImageFilters.Blur(blur,blur))
-                c.drawImageRect(img,rect.makeOffset(dx,dy),SAMPLING,p)
-        c.drawImageRect(img,rect,SAMPLING);c.restore()
+                paint=skia.Paint(AntiAlias=True)
+                paint.setColorFilter(skia.ColorFilters.Blend(skia.ColorSetARGB(opacity,58,44,30),skia.BlendMode.kSrcIn))
+                if blur:paint.setImageFilter(skia.ImageFilters.Blur(blur,blur))
+                impression(dx,dy,paint)
+        impression(0,0,skia.Paint(AntiAlias=True))
     def base(self):
         self.put(table(),640,360,1430,shadow=False)
     def field(self,x,y,w,h,color,shape='rect',rot=0,seed=1):
@@ -124,6 +145,19 @@ class Desk:
         path=skia.Path();path.moveTo(*pts[0])
         for xy in pts[1:]:path.lineTo(*xy)
         self.c.drawPath(path,skia.Paint(Color=skia.Color(*rgb(color)),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=width))
+    @contextmanager
+    def aperture(self,center,radius,focus=(640,360),scale=1,rotation=0):
+        """Draw the incoming desk inside a hole registered to its focal point."""
+        if radius<0 or scale<=0:raise ValueError('Invalid print aperture')
+        self.c.save()
+        try:
+            hole=skia.Path();hole.addCircle(*center,radius)
+            self.c.clipPath(hole,doAntiAlias=True)
+            self.c.translate(*center);self.c.rotate(rotation);self.c.scale(scale,scale)
+            self.c.translate(-focus[0],-focus[1])
+            yield
+        finally:self.c.restore()
+
     def camera(self,x=640,y=360,zoom=1,rotation=0):
         self.c.translate(640,360);self.c.scale(zoom,zoom);self.c.rotate(rotation);self.c.translate(-x,-y)
 def captions(d,t,cues):
@@ -133,7 +167,8 @@ def captions(d,t,cues):
             lines=q.get('caption',q['text']).split('|')
             remaining=int((t-q['at'])*44)+2
             for i,line in enumerate(lines):
-                chip=slip(line,23,'type',IVORY if i==1 else INK,INK if i==1 else IVORY)
+                light_paper = q.get('paper', False) or i == 1
+                chip=slip(line,23,'type',IVORY if light_paper else INK,INK if light_paper else IVORY)
                 n=min(len(line),max(0,remaining));remaining-=len(line)
                 if not n:continue
                 y=672-(len(lines)-1-i)*36

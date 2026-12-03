@@ -1,6 +1,6 @@
 """Place recorded gestures on the picture clock using their audible contact."""
 from pathlib import Path
-from math import gcd
+from fractions import Fraction
 import json
 
 import numpy as np
@@ -29,10 +29,8 @@ def render_foley(sheet, duration, sample_rate=48000):
             raise ValueError(f"Invalid source range or anchor in {cue['label']}")
         window = recording[round(start * rate):round(end * rate)]
         playback_rate = round(rate * speed)
-        common = gcd(playback_rate, sample_rate)
         # Limit the rational ratio for arbitrary speed choices.
-        from fractions import Fraction
-        ratio = Fraction(sample_rate // common, playback_rate // common).limit_denominator(1000)
+        ratio = Fraction(sample_rate, playback_rate).limit_denominator(1000)
         cut = resample_poly(window, ratio.numerator, ratio.denominator)
         low, high = cue["band_hz"]
         cut = sosfilt(butter(2, [low, high], btype="bandpass", fs=sample_rate, output="sos"), cut)

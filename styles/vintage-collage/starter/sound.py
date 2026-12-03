@@ -15,7 +15,10 @@ def make_voice(cfg,models):
         txt=line.get('speak',line['text']);v=cfg.get('voice','af_heart');rate=line.get('speed',cfg.get('speed',.93))
         key=hashlib.sha256(json.dumps([txt,v,rate]).encode()).hexdigest()[:12]
         p=folder/f'{i+1:02}-{key}.wav'
-        if not p.exists():
+        if 'wav' in line:
+            p=ROOT/line['wav']
+            if not p.is_file():raise FileNotFoundError(f'Missing recorded line: {p}')
+        elif not p.exists():
             if engine is None:
                 import espeakng_loader
                 os.environ.setdefault('ESPEAK_DATA_PATH',espeakng_loader.get_data_path())
@@ -28,7 +31,7 @@ def make_voice(cfg,models):
             ix=np.flatnonzero(np.abs(samples)>.002)
             sf.write(p,samples[max(0,ix[0]-600):ix[-1]+1600],sr)
         end=line['at']+sf.info(p).duration
-        result.append(dict(**line,end=end,wav=str(p.relative_to(ROOT))))
+        result.append({**line,'end':end,'wav':str(p.relative_to(ROOT))})
     for j,v in enumerate(result):
         limit=result[j+1]['at']-.05 if j+1<len(result) else cfg['duration']
         if v['end']>limit:raise ValueError(f"Speech overlaps the following cue by {v['end']-limit:.2f}s: {v['text']}")
@@ -76,7 +79,7 @@ def soundtrack(cfg,cues):
         else:env=np.sin(np.pi*t/length)**1.4*(.48+.52*np.sin(2*np.pi*(17 if kind=='flutter' else 5)*t)**2)
         insert(fx,at,noise*env*(.24 if kind=='thump' else .125),.12*math.sin(at))
     for v in cues:
-        a,r=sf.read(ROOT/v['wav']);a=signal.resample_poly(a,SR//math.gcd(r,SR),r//math.gcd(r,SR))
+        a,r=sf.read(ROOT/v['wav'],always_2d=True);a=signal.resample_poly(a.mean(axis=1),SR//math.gcd(r,SR),r//math.gcd(r,SR))
         insert(speech,v['at'],a*.77)
         beg=max(0,round((v['at']-.14)*SR));stop=min(n,round((v['end']+.25)*SR))
         ts=np.arange(beg,stop)/SR

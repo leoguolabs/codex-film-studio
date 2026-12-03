@@ -15,3 +15,7 @@ For a large metal prop, the optional fourth argument to metal(p,path,inkWidth,le
 To match a measured screening level, preserve audio/mix.wav as audio/premaster.wav, then run python master.py --lufs LEVEL. It measures the retained PCM, adjusts gain through a look-ahead limiter, writes the playback mix, and records the result. Check integrated loudness and true peak again on the encoded AAC.
 
 For a new Gemini score or a Foley revision, follow [Sound on the painted page](SOUND.md). The three-stem mixer takes the film-length voice, score and effects tracks before the existing mastering step.
+
+For a raised tool or ornament, `shadowOnPlane([x,y,z], [lightX,lightY,lightZ], planeZ)` projects a point from the moving light onto its receiving plane. Use the same light position for the foil pass and the cast shadow. A point on the plane stays fixed as the light travels.
+
+Use `anchoredPull([markX,markY], startView, endView, progress)` for a long pull out of punched metal. It interpolates the mark’s screen position and returns the corresponding camera centre and scale. Frame the pivot in both end views.

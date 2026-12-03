@@ -10,14 +10,14 @@ export function box({sky=['#060b22','#23386a'],stars=180,light='#b8c8f0',lampX=0
   return S;
 }
 // Canvas paths use millimetres and y grows upwards. The sheet origin is its centre.
-export function plate(S,{w=760,h=340,x=0,y=0,z=-90,ink='#495b8b',trans=.45,ppm=4400,draw,windows,glow=2.5,glowColor='#ffc672',shadow=true,recv=true,finish}){
+export function plate(S,{w=760,h=340,x=0,y=0,z=-90,ax=0,ay=0,ink='#495b8b',trans=.45,ppm=4400,draw,windows,glow=2.5,glowColor='#ffc672',shadow=true,recv=true,finish}){
   const paint=(fn,isGlow)=>(c)=>{
     c.scale(.001,.001);
     c.fillStyle=isGlow?'black':stock;
     if(isGlow){c.fillRect(-w/2,-h/2,w,h);c.fillStyle='white';}
     c.strokeStyle=c.fillStyle;fn(c);
   };
-  const mesh=sheet({U:S.U,w:w/1000,h:h/1000,x:x/1000,y:y/1000,z:z/1000,ppm,trans,draw:paint(draw,false),glowDraw:windows?paint(windows,true):undefined,glow,glowCol:glowColor,glowRes:1,shadow,recv,finish});
+  const mesh=sheet({U:S.U,w:w/1000,h:h/1000,x:x/1000,y:y/1000,z:z/1000,ax:ax/1000,ay:ay/1000,ppm,trans,draw:paint(draw,false),glowDraw:windows?paint(windows,true):undefined,glow,glowCol:glowColor,glowRes:1,shadow,recv,finish});
   mesh.material.color.set(ink).multiplyScalar(1/neutral);return S.add(mesh);
 }
 export function power(mesh,amount){mesh.material.userData.u.uGlowLit.value=amount;}

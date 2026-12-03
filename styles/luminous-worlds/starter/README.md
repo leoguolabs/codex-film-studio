@@ -13,3 +13,11 @@ In the independent project, run `npm ci` and `npm run doctor`. Fill
 array. Use `npm run preview` for a timed excerpt and `npm run build` for
 `media/film.mp4`. PRODUCTION.md documents the timeline, text, image and
 group layers. Extend `src/scene.mjs` for subject-specific drawings.
+
+Use `plantedStep(distance, {stride, lift, offset})` from `lib/worlds.mjs`
+to place a foot in ground coordinates along the direction of travel. Offsets
+of 0 and 0.5 alternate the feet. Subtract the body displacement when drawing
+in body coordinates. For a still pool, use `waterReflection` with a waterline,
+vertical compression, opacity and a path callback enclosing the receiving
+water. Draw the same world-space light or subject in its callback, inside
+the same camera transform as the subject. Place ripples above the reflection.

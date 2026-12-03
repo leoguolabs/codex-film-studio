@@ -44,3 +44,20 @@ export function face(g,x,y,s=1,{look=0,up=0,mood='smile',blink=false}={}){
   else if(mood==='worry'){path(g,'M -12 37 Q 1 24 12 34',null,2.4)}
   else {path(g,'M -15 30 Q -1 45 16 28 M -18 31 Q -16 27 -12 28',null,2.5)}
   })}
+
+// Rotate a prop about its visible grip. At zero deflection the outermost tip
+// lands on the supplied point of the receiving object's inked silhouette.
+export function swingTo(pivot,contact,deflection=0){
+ const dx=contact[0]-pivot[0],dy=contact[1]-pivot[1];
+ const length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)+deflection;
+ return {length,angle,tip:[pivot[0]+length*Math.cos(angle),pivot[1]+length*Math.sin(angle)]};
+}
+
+// Draw fingers over the rod after painting it, leaving its far end exposed.
+export function gripGlove(g,x,y,scale=1,angle=0){
+ group(g,x,y,scale,angle,()=>{
+  path(g,'M-14 4Q-16 -6 -9 -9Q-8 -17 -2 -15Q2 -19 7 -14Q15 -15 15 -7L14 3Q7 13 -6 12Z',white,2.8);
+  path(g,'M-8 -8L-6 0M-1 -12L1 -3M7 -11L8 -4',null,1.8);
+  path(g,'M-11 5Q-4 2 1 6Q1 10 -6 12',null,2.1);
+ });
+}

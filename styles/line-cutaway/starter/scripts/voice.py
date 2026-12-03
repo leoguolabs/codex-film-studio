@@ -14,7 +14,11 @@ def main():
         txt=line.get('speak',line['text']); speaker=cfg.get('voice','bm_george'); speed=cfg.get('speed',.90)
         digest=hashlib.sha256(json.dumps([txt,speaker,speed]).encode()).hexdigest()[:12]
         take=dest/f'{i+1:02}-{digest}.wav'
-        if not take.exists():
+        if 'wav' in line:
+            take = ROOT / line['wav']
+            if not take.is_file():
+                raise FileNotFoundError(f'Missing recording for line {i+1}: {take}')
+        elif not take.exists():
             if not args.models:raise ValueError('Pass --models PATH to generate changed speech.')
             if voice is None:
                 import espeakng_loader
@@ -28,7 +32,8 @@ def main():
             nz=np.flatnonzero(np.abs(samples)>.003)
             sf.write(take,samples[max(0,nz[0]-1000):nz[-1]+2000],sr)
         dur=sf.info(take).duration; end=t+dur+line.get('hold',.65)
-        cues.append(dict(**line,start=round(t,5),speech_end=round(t+dur,5),end=round(end,5),wav=str(take.relative_to(ROOT))))
+        cues.append({**line, 'start': round(t,5), 'speech_end': round(t+dur,5),
+                     'end': round(end,5), 'wav': str(take.relative_to(ROOT))})
         t=end
     length=int(np.ceil((t+cfg.get('tail',.85))*24))
     (ROOT/'content/cues.json').write_text(json.dumps(dict(frames=length,cues=cues),indent=2)+'\n')

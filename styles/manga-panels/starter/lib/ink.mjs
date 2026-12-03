@@ -321,3 +321,20 @@ export function flash(t, at, inv) {
   focus(W / 2, H / 2, 260, 170, 300, Math.floor(at * 10), inv ? INK : PAPER, 10, 1500);
   return true;
 }
+
+// Project a rigid inked plate. The extrusion follows page depth even while the
+// plate rotates about its lower leading corner in the picture plane.
+export function hingedPlate([x,y],angle,width,height,[dx,dy]=[0,0]){
+ const c=Math.cos(angle),s=Math.sin(angle);
+ const point=(u,v)=>[x+c*u-s*v,y+s*u+c*v];
+ const face=[point(-width,-height),point(0,-height),point(0,0),point(-width,0)];
+ const far=face.map(([u,v])=>[u+dx,v+dy]);
+ return {point,face,far,tip:face[1]};
+}
+
+// On the forward swing, stop the tip where it reaches another inked surface.
+// The normal faces along +x when the receiving surface is vertical.
+export function hingeContactAngle([x,y],length,[sx,sy],surfaceAngle){
+ const projected=(Math.cos(surfaceAngle)*(sx-x)+Math.sin(surfaceAngle)*(sy-y))/length;
+ return Math.abs(projected)<=1 ? surfaceAngle+Math.asin(projected) : null;
+}

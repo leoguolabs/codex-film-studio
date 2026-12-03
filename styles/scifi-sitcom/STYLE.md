@@ -93,6 +93,13 @@ portal into the wipe instead of introducing a second, newly positioned portal.
 Inspect frames immediately before and after cuts. Keep actors visible until
 the intended occlusion; avoid a glow or rim accidentally covering the speaker.
 
+In prop-holding shots, use the jacket shoulder, bent elbow and grip as three
+explicit joints. The starter’s `drawSleeve(ink, {shoulder, elbow, cuff, radii,
+fill, width})` builds the sleeve contour from those joints. Place the hand
+over the cuff, layer the prop handle between the palm and fingers, and retain
+the same grip in the wide view, insert and reaction. A sleeve extending to
+the edge of the shot is appropriate only when its shoulder is offscreen.
+
 ## Typography and real identities
 
 Use rounded heavy caption lettering, an off-white fill and a dark outline.
@@ -110,6 +117,12 @@ geometry within the flat style. Follow the repository's supplied-portrait
 requirement for specific people. A label does not compensate for a generic face
 when recognizable likeness is required. Keep factual statements and their
 qualifications together. None of these identities belongs in the method's defaults.
+
+For a recorded line, run `python3 scripts/speech_envelope.py take.wav --fps 24
+--start 48` with the production’s actual rate and cue start. The JSON contains
+one opening level per frame. Apply it only to the speaker’s jaw on those frames,
+and use the closed pose outside the take. Add authored lip shapes for consonants
+or sustained vowels when the recorded envelope alone loses a syllable.
 
 ## Sound
 

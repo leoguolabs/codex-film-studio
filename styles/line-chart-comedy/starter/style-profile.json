@@ -6,5 +6,15 @@
   "ink": "#202b3c",
   "accent": "#3a86bf",
   "secondary": "#d65564",
-  "font": "Jost"
+  "font": "Jost",
+  "captionStyle": {
+    "backing": "outlined",
+    "font": "Anton",
+    "sizeFraction": 0.066,
+    "topFraction": 0,
+    "fill": "#fffdf7",
+    "outline": "#26282a",
+    "outlineWidthFraction": 0.006,
+    "emphasisFill": "#f8dc58"
+  }
 }

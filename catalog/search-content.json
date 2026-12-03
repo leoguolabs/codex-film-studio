@@ -1237,12 +1237,40 @@
     "en": {
       "use": "Use Chinese paper-cut animation for a story about opening, hiding or revealing something. A folded red sheet can become a kite, and light passing through a cut can reveal its pattern.",
       "method": "Cut apertures into textured, opaque paper shapes. Move joined limbs on twos, and use a fold, a cut or light for the action.",
-      "check": "Reverse the actual scissor and unfold frames, then compare the Gemini original recording, edited score and paper Foley."
+      "check": "Reverse the actual scissor and unfold frames, then compare the Gemini original recording, edited score and paper Foley.",
+      "best_for": [
+        "Festival procession",
+        "A hinged animal fable"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Rotate the limbs around their paper pins."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep the cut openings visible when figures overlap."
+        }
+      ]
     },
     "zh": {
       "use": "故事里有藏起、展开或揭晓的动作时，可以用窗花剪纸动画。对折的红纸展开后可以变成纸鸢，灯光透过镂空才显出花纹。",
       "method": "在带纤维的不透明纸片上挖出剪孔。关节逐两帧移动，让折痕、剪口或透光改变故事。",
-      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听 Gemini 原曲、片中配乐和纸张拟音。"
+      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听 Gemini 原曲、片中配乐和纸张拟音。",
+      "best_for": [
+        "节庆巡游",
+        "关节动物寓言"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让四肢绕纸钉转动。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "人物重叠时仍能看清镂空。"
+        }
+      ]
     }
   },
   "paper-lantern": {
@@ -1293,6 +1321,16 @@
       "best_for": [
         "A journey with a recurring character",
         "A short story with a visible delivery, rescue or return"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Let the page lift the scenery on its folds."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the feet stay attached throughout the turn."
+        }
       ]
     },
     "zh": {
@@ -1302,6 +1340,16 @@
       "best_for": [
         "同一角色沿途停留的旅程",
         "有递送、救援或返家动作的短故事"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让书页沿折痕带起布景。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "翻页时检查人物双脚是否始终连着纸面。"
+        }
       ]
     }
   },
@@ -1309,12 +1357,40 @@
     "en": {
       "use": "Use an animated engineering cutaway to show a moving part inside its housing. A section through a microphone can keep the coil and magnet in view while the coil moves in the gap.",
       "method": "Orbit a millimetre-scale assembly, lift its parts in order and travel into the active clearance. Reserve copper for the moving path.",
-      "check": "Keep callouts attached through the orbit and show the two contact surfaces in the final section."
+      "check": "Keep callouts attached through the orbit and show the two contact surfaces in the final section.",
+      "best_for": [
+        "Explaining a pump",
+        "Following a hidden belt"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Separate the housing along the assembly axis."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Track the same belt or shaft across the cut."
+        }
+      ]
     },
     "zh": {
       "use": "要看清零件在外壳里怎么运动，可以用工程线稿剖面动画。比如剖开动圈麦克风，让音圈和磁体同时留在画面里，观众就能看清音圈在磁隙中的往复。",
       "method": "环绕毫米尺度的模型，依次抬起零件，推入运动间隙。用铜色标出正在工作的路径。",
-      "check": "标注须跟紧旋转的零件，最后的剖面应让人看清相对运动的两个表面。"
+      "check": "标注须跟紧旋转的零件，最后的剖面应让人看清相对运动的两个表面。",
+      "best_for": [
+        "讲解水泵",
+        "跟踪隐藏的皮带"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "沿装配轴移开外壳。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "跨镜头跟踪同一条皮带或同一根轴。"
+        }
+      ]
     }
   },
   "sketchnote": {
@@ -1361,12 +1437,40 @@
     "en": {
       "use": "Choose woodcut animation for a story told through a few strong silhouettes. Keep a single spot colour for the detail that changes, such as a lamp coming back on after a repair.",
       "method": "Cut the silhouettes in reverse, rub a sheet against the ink, and carry a single spot colour through the grooves.",
-      "check": "Follow the knife direction around the hand and check that the letters read forwards when the impression lifts."
+      "check": "Follow the knife direction around the hand and check that the letters read forwards when the impression lifts.",
+      "best_for": [
+        "A craftsman's hands",
+        "A print coming off the block"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Reveal the marks in the order a knife can cut them."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Preserve a readable light gap between adjacent cuts."
+        }
+      ]
     },
     "zh": {
       "use": "几个鲜明剪影就能讲清楚的故事，可以做成木刻动画。把唯一的专色留给发生变化的细节，比如修好以后重新亮起的灯。",
       "method": "反刻剪影，在上墨的木版上覆纸擦印，让一种专色沿刻槽扩散。",
-      "check": "检查刻痕是否顺着手的体积转向，揭纸时反刻文字应当成为正字。"
+      "check": "检查刻痕是否顺着手的体积转向，揭纸时反刻文字应当成为正字。",
+      "best_for": [
+        "匠人的手",
+        "揭起木版印样"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "按刀具能实际刻出的顺序显露刀痕。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "相邻刀痕之间留出可辨的亮隙。"
+        }
+      ]
     }
   },
   "risograph": {
@@ -1413,36 +1517,120 @@
     "en": {
       "use": "Use a continuous scale zoom when the question connects things of very different sizes. Follow a visible target from a planetary ring to one grain of ice and keep a size reference at each stop.",
       "method": "Keep the flying lens, its target and the incoming world aligned. Use a log ruler to relate the stops.",
-      "check": "On either side of a dive, check that the new view opens on the marked part of the old one."
+      "check": "On either side of a dive, check that the new view opens on the marked part of the old one.",
+      "best_for": [
+        "From a planet to a grain",
+        "Comparing nested structures"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Aim each zoom at an object already in view."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep a familiar reference as the scale changes."
+        }
+      ]
     },
     "zh": {
       "use": "讲的对象大小相差悬殊时，可以用连续尺度漫游。沿着一个可见的目标从行星环推近到一颗冰粒，每次停下都给出大小参照。",
       "method": "让飞行镜头对准上一幕的一个细节，在这个位置打开下一幕。最后用对数标尺排出沿途各站。",
-      "check": "逐帧查看镜片转场的两侧，确认新画面从前一幕标记的位置展开。"
+      "check": "逐帧查看镜片转场的两侧，确认新画面从前一幕标记的位置展开。",
+      "best_for": [
+        "从行星到砂粒",
+        "比较层层嵌套的结构"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "每次推近都对准画面中已有的物体。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "尺度变化时保留一个熟悉的参照物。"
+        }
+      ]
     }
   },
   "vintage-collage": {
     "en": {
       "use": "Animate a vintage engraving when the evidence is already in the original plate. Isolate one moving figure or unfold a detail while the printed marks remain visible for inspection.",
       "method": "Lift the shell off its printed impression and turn it to reveal the cutaway. In the dress-pin patent, rotate the wire around its coil and let the cloth hide the point until it emerges.",
-      "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size."
+      "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size.",
+      "best_for": [
+        "Tracing a historical route",
+        "A mechanical scrapbook"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Slide the engraved cutouts past the torn paper edges."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check that a lifted cutout casts its own shadow."
+        }
+      ]
     },
     "zh": {
       "use": "证据就在原始图版里时，适合用复古版画拼贴。让其中一个人物动起来，或展开一个局部，同时保留原来的刻线，让观众能自己细看。",
       "method": "从书页的淡印上揭起贝壳，翻到剖面。别针专利图里，让金属丝绕弹簧转动，针尖经过布料时先藏住，再从另一面露出。",
-      "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。"
+      "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。",
+      "best_for": [
+        "追溯旧路线",
+        "机械剪贴簿"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让版画剪片沿撕纸边移动。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查抬起的剪片是否投下独立阴影。"
+        }
+      ]
     }
   },
   "bauhaus-shapes": {
     "en": {
       "use": "Use Bauhaus geometric animation for a proof the viewer can watch. Roll a circle to trace a curve or rearrange the same triangles to show that two shapes have equal area.",
       "method": "Let a point on the rim trace its cycloid, or split a square on its diagonal and move the pieces.",
-      "check": "The wheel must meet the ruler without sliding and the triangles must keep their area."
+      "check": "The wheel must meet the ruler without sliding and the triangles must keep their area.",
+      "best_for": [
+        "How a circle is constructed",
+        "Balancing a geometric mobile"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Move the mark along the construction line."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the shapes meet at the drawn intersections."
+        }
+      ]
     },
     "zh": {
       "use": "想让观众亲眼看见一道几何证明，可以用包豪斯几何动画。让圆滚动描出曲线，或移动同一组三角形，证明两块图形面积相等。",
       "method": "让轮缘上的点画出摆线，或沿对角线切开正方形，再移动三角形。",
-      "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。"
+      "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。",
+      "best_for": [
+        "圆的构造过程",
+        "平衡几何吊饰"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让笔迹沿作图线推进。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查形状是否在画出的交点相接。"
+        }
+      ]
     }
   },
   "shadow-puppet": {
@@ -1491,276 +1679,920 @@
     "en": {
       "use": "Choose stained glass for a fable carried by a small gesture. The Moon in the Tide follows a shorebird trying to lift a reflection. The River’s Penny follows a kingfisher into the shadow beneath a bridge.",
       "method": "Draw each figure as pieces of coloured glass with opaque lead joints. Move the light from lancet to lancet and cast the same shapes onto the stone floor. Give each contact its own sound under the English storyteller.",
-      "check": "Check the reflected action in the floor, the night inscription and the space left in the music when the beak touches the silver or copper."
+      "check": "Check the reflected action in the floor, the night inscription and the space left in the music when the beak touches the silver or copper.",
+      "best_for": [
+        "A procession of windows",
+        "Following a moving patch of light"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Let projected colour travel as the light shifts."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep the lead outlines stable when the panes brighten."
+        }
+      ]
     },
     "zh": {
       "use": "一个小动作就能讲出转折的寓言，很适合画在彩窗上。《蛎鹬拾月》讲一只试图把倒影捞起来的鸟。《翠鸟拾币》跟着翠鸟潜入桥影。",
       "method": "把鸟的翅膀和羽毛画成透光玻璃，用不透光的铅条分隔。让光照依次穿过几扇尖拱窗，同一组图案落在石板地上。英文旁白下面，给每次接触留出独立的声音。",
-      "check": "检查石板上的倒影和夜色中的刻字能否看清，并试听鸟喙碰到月影或铜币时的拟音。"
+      "check": "检查石板上的倒影和夜色中的刻字能否看清，并试听鸟喙碰到月影或铜币时的拟音。",
+      "best_for": [
+        "连续的彩窗",
+        "追踪移动的彩光"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "随光源变化移动投影色块。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "玻璃变亮时保持铅条轮廓稳定。"
+        }
+      ]
     }
   },
   "pop-art": {
     "en": {
       "use": "Pop a kernel, tip a domino and see 576 miniature prints form one giant tile in the Pop! In Print double bill.",
       "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.",
-      "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending."
+      "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending.",
+      "best_for": [
+        "An everyday object in bold colour",
+        "A printing-press gag"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Bring each colour plate in on its own beat."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep the halftone dots fixed to their printed area."
+        }
+      ]
     },
     "zh": {
       "use": "在《纸上有声》里转动滚轮，让玉米粒爆开、骨牌倒下，再看 576 张小印样拼成一块大骨牌。",
       "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。",
-      "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。"
+      "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。",
+      "best_for": [
+        "日常物品的强色表现",
+        "印刷机笑料"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让各色版按各自节拍进场。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "网点应固定在各自的印区内。"
+        }
+      ]
     }
   },
   "pictogram-motion": {
     "en": {
       "use": "Choose Pictogram Motion when a small object tells a story through a visible change. A folded card opens into a cake. A stuck zipper runs free.",
       "method": "Draw the moving parts in a square grid. Put large English type behind a mask. Mark each physical contact in frames and place the recorded material against the part that moves. Give the score a clean musical ending.",
-      "check": "Read the silhouette at sign size, step across the point of contact and listen to the friction both alone and under the English voice."
+      "check": "Read the silhouette at sign size, step across the point of contact and listen to the friction both alone and under the English voice.",
+      "best_for": [
+        "A sequence of sporting gestures",
+        "Counting a repeating cycle"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Pose the figures on the beat within their grid cells."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the silhouette at the smallest display size."
+        }
+      ]
     },
     "zh": {
       "use": "一件小东西发生可见的变化时，就可以用象形运动图形讲故事。一张贺卡展开成蛋糕，卡住的拉链重新滑动。",
       "method": "在方格上绘制可动部件，用遮罩推出英文大字。逐帧标出接触时刻，把相应的实录音效放到动作上。配乐保留完整的收尾。",
-      "check": "缩小后检查轮廓，逐帧检查接触点，再分别试听单独的摩擦声及它与英文旁白的混音。"
+      "check": "缩小后检查轮廓，逐帧检查接触点，再分别试听单独的摩擦声及它与英文旁白的混音。",
+      "best_for": [
+        "连续体育动作",
+        "为重复循环计数"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让格内人物按节拍变换姿态。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "用最小展示尺寸检查剪影。"
+        }
+      ]
     }
   },
   "silhouette-rhythm": {
     "en": {
       "use": "On the Surface opens on a kayak at sunset. Scroll to drop the mailbag, pause on the ripple and lift a dandelion seed with a water strider. The evening programme screens two English films and isolates their scores and recorded water.",
       "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
-      "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice."
+      "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice.",
+      "best_for": [
+        "A sunset dance",
+        "A musician in profile"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Build the pose around a visible musical accent."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the profile stays separate from its reflection."
+        }
+      ]
     },
     "zh": {
       "use": "《水面之上》从夕阳中的皮划艇开场。滚动鼠标，让邮包落水，停在水纹上，再和水黾一起托起蒲公英种子。日落场放映两部英文短片，声音室可单听配乐和实录水声。",
       "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
-      "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。"
+      "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。",
+      "best_for": [
+        "落日群舞",
+        "侧面的乐手"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "按照能看清的音乐重拍设计姿势。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查侧影与倒影是否清楚分开。"
+        }
+      ]
     }
   },
   "visual-investigation": {
     "en": {
       "use": "Use a visual investigation when independent records can test one observable claim.",
       "method": "Align moving evidence with its native clock. Enlarge a detail from the same frame and place the source document beside it.",
-      "check": "Follow the location of the ring when the crop changes. Identify what each timestamp and measurement can establish."
+      "check": "Follow the location of the ring when the crop changes. Identify what each timestamp and measurement can establish.",
+      "best_for": [
+        "Reconstructing a public event",
+        "Comparing a document with footage"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Stop on the recorded detail before annotating it."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check each annotation against its source frame."
+        }
+      ]
     },
     "zh": {
       "use": "用视觉调查讲一个可以让多份独立记录共同检验的问题。",
       "method": "给运动影像保留原始时钟，从同一次曝光取局部放大，再把相关文件放在旁边。",
-      "check": "裁切后核对红圈的位置，确认每个时标和测量值对应哪一份原始记录。"
+      "check": "裁切后核对红圈的位置，确认每个时标和测量值对应哪一份原始记录。",
+      "best_for": [
+        "还原公开事件",
+        "比对文件与影像"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "先停在实拍细节上，再加标注。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "将每条标注与对应的原始帧核对。"
+        }
+      ]
     }
   },
   "molecular-stage": {
     "en": {
       "use": "Molecular Stage follows a change in a molecular assembly whose open and closed structures can be compared.",
       "method": "Align the structures, preserve chain colours while the camera turns and cut through the near wall to reveal the client.",
-      "check": "Trace the moving part through the section and identify which coordinates come from experiment and which paths are illustrative."
+      "check": "Trace the moving part through the section and identify which coordinates come from experiment and which paths are illustrative.",
+      "best_for": [
+        "Exploring a protein fold",
+        "Following a small molecule"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Orbit the model built from structural coordinates."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the highlighted atoms stay attached to their model."
+        }
+      ]
     },
     "zh": {
       "use": "分子剧场适合表现一组分子从打开到闭合的变化，让观众对照两种结构。",
       "method": "对齐结构，使每条链在镜头转动时保留同样的颜色，再剖开近侧的腔壁，露出里面的蛋白质。",
-      "check": "从外部到剖面追踪同一个部件，标明哪些坐标来自实验、哪些路径为插值示意。"
+      "check": "从外部到剖面追踪同一个部件，标明哪些坐标来自实验、哪些路径为插值示意。",
+      "best_for": [
+        "观察蛋白质折叠",
+        "跟踪小分子"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "围绕结构坐标生成的模型运镜。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "确认标出的原子始终跟随结构模型。"
+        }
+      ]
     }
   },
   "telestrator": {
     "en": {
       "use": "Break down a real sporting decision where the action, player and result are visible in the wide shot.",
       "method": "Mark the source frame at contact, track the players, then carry the decision from a spotlight freeze into the overhead diagram.",
-      "check": "Verify the score change, the points under the players and the pitch projection against the native footage."
+      "check": "Verify the score change, the points under the players and the pitch projection against the native footage.",
+      "best_for": [
+        "Examining a forehand",
+        "Explaining a player's choice"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Freeze the decisive frame before drawing the analysis."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the marks follow the player when playback resumes."
+        }
+      ]
     },
     "zh": {
       "use": "适合用真实比赛镜头解释球员的一次选择和它的结果。",
       "method": "找出接触帧，跟踪球员脚下的位置，把定格画面的关键点投到俯视战术板。",
-      "check": "回到原始机位，核对比分变化、脚下标记和场线投影。"
+      "check": "回到原始机位，核对比分变化、脚下标记和场线投影。",
+      "best_for": [
+        "分析正手击球",
+        "解释球员的选择"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "先定格关键帧，再画分析标记。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "播放恢复后检查标记是否继续跟随球员。"
+        }
+      ]
     }
   },
   "one-bit-inquiry": {
     "en": {
       "use": "Stage a fictional mystery around one visible gesture. A moving viewpoint can reveal who held a lever even when every witness stays still.",
       "method": "Place the observer, mechanism and witness in one two-ink room. Reuse the same prop on a printed casebook page so the viewer can connect the gesture to the record.",
-      "check": "Look at the witness from both ends of the camera move. Can you see which fingers hold the object? Play the contact with its sound and leave time to read the deciding entry."
+      "check": "Look at the witness from both ends of the camera move. Can you see which fingers hold the object? Play the contact with its sound and leave time to read the deciding entry.",
+      "best_for": [
+        "A witness tableau",
+        "A first-person mystery"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Move between viewpoints in the two-ink scene."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the evidence reads in the two available values."
+        }
+      ]
     },
     "zh": {
       "use": "让虚构谜案围绕一个能看见的动作展开。即使所有证人都静止，镜头走到另一侧，也能揭开是谁握住了手柄。",
       "method": "把观察者、机械和证人放在同一个双色空间里。让同一件证物出现在印刷案卷上，把眼前的动作和文字记录连起来。",
-      "check": "分别站在镜头移动的起点与终点，看清哪几根手指握住了物件。带声音播放接触瞬间，并给观众时间读完决定性的记录。"
+      "check": "分别站在镜头移动的起点与终点，看清哪几根手指握住了物件。带声音播放接触瞬间，并给观众时间读完决定性的记录。",
+      "best_for": [
+        "证人定格场景",
+        "第一人称谜案"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "在双色场景的各个观察位置之间移动。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "确认线索在仅有的两个明度下仍能辨认。"
+        }
+      ]
     }
   },
   "urban-sketch": {
     "en": {
       "use": "Draw a small street encounter that can be followed by hand, such as a line thrown between boats or a basket lifted from a pavement.",
       "method": "Draw sepia contours on one continuous sheet. Register the moving object to a hand, then follow its path with the camera and a spreading transparent wash.",
-      "check": "Watch the hand close on the object. Check the overlap at contact and the space between the figure and the handwritten note."
+      "check": "Watch the hand close on the object. Check the overlap at contact and the space between the figure and the handwritten note.",
+      "best_for": [
+        "A street-corner observation",
+        "A shop opening in the morning"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Lay the wash over the established pen drawing."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep moving pedestrians legible against the buildings."
+        }
+      ]
     },
     "zh": {
       "use": "适合画街头一件能用眼睛追随的小事，比如抛出一圈缆绳，或从人行道上吊起一篮面包。",
       "method": "在一张纸上画出褐色线稿，让物件贴着手掌。跟着它移动镜头，把淡彩沿途晕开。",
-      "check": "看清手接住物件的那一刻，核对遮挡关系，再看题字和人物之间有没有留白。"
+      "check": "看清手接住物件的那一刻，核对遮挡关系，再看题字和人物之间有没有留白。",
+      "best_for": [
+        "街角观察",
+        "清晨开门的店铺"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "在线稿成形后铺上水彩。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "确认行人在建筑背景前仍可辨认。"
+        }
+      ]
     }
   },
   "score-track": {
     "en": {
       "use": "Turn a familiar musical phrase into a physical journey across a sparse drawn track.",
       "method": "Measure the attack, integrate the downhill speed and put the next rail where gravity brings the blade.",
-      "check": "Step between the last visible gap and the first contact in the encoded film, then compare the recorded attack."
+      "check": "Step between the last visible gap and the first contact in the encoded film, then compare the recorded attack.",
+      "best_for": [
+        "A melody mapped to a descent",
+        "A rider crossing a rest"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Place rail contacts on the musical accents."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the wheels meet the rail at the sounding note."
+        }
+      ]
     },
     "zh": {
       "use": "让熟悉的旋律变成一条可以滑行的线。",
       "method": "从波形里找出起音，计算离轨速度，用重力推出下一次落轨的位置。",
-      "check": "在成片里找到刃下的最后一道空隙，再把首次接触帧与音频起音对照。"
+      "check": "在成片里找到刃下的最后一道空隙，再把首次接触帧与音频起音对照。",
+      "best_for": [
+        "沿坡道展开的旋律",
+        "骑手穿过休止处"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "将轨道接触点安排在音乐重拍上。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查音符响起时车轮是否碰到轨道。"
+        }
+      ]
     }
   },
   "watercolor": {
     "en": {
       "use": "Follow a natural process across a continuous field of view, then look closer at one specimen.",
       "method": "Paint the habitat in translucent strokes and align one physical action with the narration. Finish with a painted section.",
-      "check": "Follow the subject through the camera move and check that the final plate shows the same action at a readable scale."
+      "check": "Follow the subject through the camera move and check that the final plate shows the same action at a readable scale.",
+      "best_for": [
+        "Tracing a hillside path",
+        "A landscape field observation"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Build the wash in the direction of the brush stroke."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Leave dry paper visible where the bristles separate."
+        }
+      ]
     },
     "zh": {
       "use": "沿着连续的景观观察一种自然变化，再靠近其中一个标本。",
       "method": "用半透明干笔铺开生境，让一个具体动作与旁白对齐，最后画出剖面。",
-      "check": "沿镜头追踪主体，核对图解有没有把同一个动作画清楚。"
+      "check": "沿镜头追踪主体，核对图解有没有把同一个动作画清楚。",
+      "best_for": [
+        "追踪山间小径",
+        "风景野外观察"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "沿运笔方向展开色层。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "笔毫分开处应露出干纸。"
+        }
+      ]
     }
   },
   "illuminated-folktale": {
     "en": {
       "use": "Choose an illuminated folktale when a small act of courage has a visible consequence. A single painted spread can hold the path a character must travel and the detail that makes them stop.",
       "method": "Tilt the painted ground to reveal the journey. Keep faces and hands flat and legible, with a tapered ink line on the upper lid or the underside of a wrist. Draw foreground stems on a separate plane so the camera can look past them.",
-      "check": "Step through the instant a hand takes or releases a load. Look for the response in the fingers, the object and the planted foot. Play the passage at normal speed and listen for the contact and its decay."
+      "check": "Step through the instant a hand takes or releases a load. Look for the response in the fingers, the object and the planted foot. Play the passage at normal speed and listen for the contact and its decay.",
+      "best_for": [
+        "A short animal fable",
+        "An encounter in a painted garden"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Turn flat limbs at their painted joints."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep poses clear inside the manuscript border."
+        }
+      ]
     },
     "zh": {
       "use": "当一次小小的善举改变了另一处的命运，可以把故事画成彩饰手抄本。让观众在同一幅风景里既能找到人物要走的路，也能看见让她停下来的那个细节。",
       "method": "让地面向观众倾斜，摊开旅程。脸和手用平面色块来画，上眼睑和手腕下方的墨线有轻重。把近处枝叶单独画一层，让镜头从它们之间望过去。",
-      "check": "逐帧看手握紧或松开的一刻，手指、受力的物件和踩实的脚是否一起作出反应。再按原速播放，听碰触声怎样在画面里响起，又怎样延续到下个镜头。"
+      "check": "逐帧看手握紧或松开的一刻，手指、受力的物件和踩实的脚是否一起作出反应。再按原速播放，听碰触声怎样在画面里响起，又怎样延续到下个镜头。",
+      "best_for": [
+        "动物小寓言",
+        "彩绘花园中的相遇"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让平面肢体绕彩绘关节转动。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "确保姿势在手抄本装饰边框内清楚可读。"
+        }
+      ]
     }
   },
   "silkscreen-poster": {
     "en": {
       "use": "Print a journey with recognisable stops, from a marsh path at dawn to a boat climbing a lock.",
       "method": "Build each landscape from opaque silhouettes. Pull the ink across the mesh, register the shapes and stamp the time or water level onto a perforated ticket.",
-      "check": "Follow the ink bead across the sheet, then look at the same object in long shot and close-up. Give the finished impression time to read."
+      "check": "Follow the ink bead across the sheet, then look at the same object in long shot and close-up. Give the finished impression time to read.",
+      "best_for": [
+        "Introducing a town",
+        "Printing a travel landmark"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Pull the ink across each opaque plate."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the ink bead follows the squeegee edge."
+        }
+      ]
     },
     "zh": {
       "use": "适合沿一条路逐站讲述的短片，比如晨雾中的巡盐路，或窄船驶过的一道船闸。",
       "method": "将沿途风景拆成不透明的色版，沿网面刮墨，逐层套准，最后把时刻或水位印在票根上。",
-      "check": "跟着刮板看墨珠与纸面的接触，再看同一个物件的远景和特写。最后一张海报要停得足够久，让人能读完。"
+      "check": "跟着刮板看墨珠与纸面的接触，再看同一个物件的远景和特写。最后一张海报要停得足够久，让人能读完。",
+      "best_for": [
+        "介绍一座小镇",
+        "印制旅行地标"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "将油墨刮过每块不透明色版。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查墨珠是否沿刮板边缘推进。"
+        }
+      ]
     }
   },
   "gilded-miniature": {
     "en": {
       "use": "Tell a fable in mineral paint and gold leaf. A moving glint can lead the eye to a gift or a lost object passing between hands.",
       "method": "Paint the animal, hands and landscape in flat pigment. Register one metal mask with the punched sheet and carry a narrow light across its seams.",
-      "check": "Reverse the passage through a contact frame. The light should break at the leaf seams, while the surrounding pigment stays matte."
+      "check": "Reverse the passage through a contact frame. The light should break at the leaf seams, while the surrounding pigment stays matte.",
+      "best_for": [
+        "A small ceremonial scene",
+        "Light travelling over gold leaf"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Sweep the light across the punched metal."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Preserve the mineral colours outside the gold highlight."
+        }
+      ]
     },
     "zh": {
       "use": "用矿物颜料与金箔画一则寓言。让一缕反光把观众的目光带到一件转手的信物上。",
       "method": "用平涂颜料画鸟兽、手和山水。给錾纹金箔单独留一层，让窄光束沿着箔片接缝移动。",
-      "check": "倒回物件交接的一帧。光在箔片接缝处断开，相邻的颜料仍然哑光。"
+      "check": "倒回物件交接的一帧。光在箔片接缝处断开，相邻的颜料仍然哑光。",
+      "best_for": [
+        "小幅仪式场景",
+        "掠过金箔的光"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让光线扫过錾刻金属。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "保留金色高光以外的矿物颜料色彩。"
+        }
+      ]
     }
   },
   "spy-titles": {
     "en": {
       "use": "Stage a chase or a handoff in an English cut-paper spy title sequence.",
       "method": "Cut credits into scenery. Separate the stepped silhouette from its travelling camera. Let the pursued object finish a letter in the title.",
-      "check": "Look for the instant when the hand meets the object and when each brass accent lands on a cut."
+      "check": "Look for the instant when the hand meets the object and when each brass accent lands on a cut.",
+      "best_for": [
+        "A chase across a facade",
+        "An architectural title sequence"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Cut on the silhouettes crossing the architecture."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the gaps around figures at every crossing."
+        }
+      ]
     },
     "zh": {
       "use": "让追逐或暗中交接发生在英文剪纸谍影片头里。",
       "method": "把署名刻成布景，人物隔帧换姿势，镜头连续横移。让被追逐的道具最后嵌进片名。",
-      "check": "在交接处逐帧看手与物是否相接，再核对铜管重音与剪辑点。"
+      "check": "在交接处逐帧看手与物是否相接，再核对铜管重音与剪辑点。",
+      "best_for": [
+        "穿越建筑立面的追逐",
+        "建筑剪影片头"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "在剪影越过建筑轮廓时切镜头。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查人物交错时轮廓之间的空隙。"
+        }
+      ]
     }
   },
   "stick-explainer": {
     "en": {
       "use": "Use a row of people when a rule becomes visible through hands meeting, a gap opening or one signal passing to the next person.",
       "method": "Place the feet first. Draw each joined pair of arms around a common clasp, carry a red pulse along those curves, then move the camera into the contact.",
-      "check": "Follow one clasp through the camera move. Check that feet land on the beat and that the red accent names the same thing from shot to shot."
+      "check": "Follow one clasp through the camera move. Check that feet land on the beat and that the red accent names the same thing from shot to shot.",
+      "best_for": [
+        "Explaining a handoff",
+        "Following a travelling token"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Keep both hands on the object until the receiver takes it."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the curved limbs stay connected to the hands."
+        }
+      ]
     },
     "zh": {
       "use": "当一个规律能通过牵手、腾出空位或逐人传递信号看懂时，可以用一排火柴人把它演出来。",
       "method": "先定双脚，再让相邻的两条手臂共用一个握点。让红色沿手臂传递，然后把镜头推向那次接触。",
-      "check": "在推镜过程中盯住同一对手，核对落脚的节拍，检查镜头切换前后红色是否指向同一件事。"
+      "check": "在推镜过程中盯住同一对手，核对落脚的节拍，检查镜头切换前后红色是否指向同一件事。",
+      "best_for": [
+        "讲解交接过程",
+        "跟踪传递的标记物"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "在接收方握稳之前保持双方接触。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查曲线肢体与手掌是否连续。"
+        }
+      ]
     }
   },
   "copperplate": {
     "en": {
       "use": "Choose copperplate for a natural-history subject with a contour, texture and detail worth magnifying.",
       "method": "Cut the contour into copper. Lift a paper proof, build the ribs with curved hatching, enlarge a detail and lay a thin wash over the ink.",
-      "check": "Watch the tip and shaving meet, match the groove across the paper lift and leave the printed labels legible after the wash."
+      "check": "Watch the tip and shaving meet, match the groove across the paper lift and leave the printed labels legible after the wash.",
+      "best_for": [
+        "Following a burin",
+        "Pulling a proof impression"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Let the burin reveal hatching along the form."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the proof carries the marks already cut."
+        }
+      ]
     },
     "zh": {
       "use": "适合有鲜明轮廓、表面纹理和可供放大观察细节的自然史题材。",
       "method": "先在铜面刻出轮廓，揭纸印样，再用排线塑造明暗。把局部送入放大圆图，最后薄薄敷上一层颜色。",
-      "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。"
+      "check": "检查刀尖与铜屑的接触、揭纸前后的刻痕，以及敷色后图注的可读性。",
+      "best_for": [
+        "跟随刻刀",
+        "揭取试印样"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让刻刀顺着物体表面刻出排线。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查试印样是否带有刚刚刻出的线纹。"
+        }
+      ]
     }
   },
   "isometric-route": {
     "en": {
       "use": "Choose this style when a small object travels through a place or mechanism that can fit on one miniature map.",
       "method": "Keep both map axes at 30 degrees. Follow a marked object, open the roof at a working station and pull back to reveal the route.",
-      "check": "Keep the stamp or stripe visible through each handoff. Match each count to the modeled objects."
+      "check": "Keep the stamp or stripe visible through each handoff. Match each count to the modeled objects.",
+      "best_for": [
+        "Delivering a parcel",
+        "Following a marked vehicle"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Follow one marked object through successive junctions."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the route remains continuous at each transfer."
+        }
+      ]
     },
     "zh": {
       "use": "适合讲一个小物件如何穿过一片地方或一套机关，整条路线可以画进同一幅微缩地图。",
       "method": "两条等距轴线各保持三十度。跟随物件记号，在工作站掀开屋顶，最后拉远看清路线。",
-      "check": "交接前后要能认出相同的邮票或红纹，标注数量要与模型实物相符。"
+      "check": "交接前后要能认出相同的邮票或红纹，标注数量要与模型实物相符。",
+      "best_for": [
+        "运送包裹",
+        "跟踪标记车辆"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "追踪同一标记物穿过连续路口。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查各个换乘点上的路线是否连通。"
+        }
+      ]
     }
   },
   "precise-mechanism": {
     "en": {
       "use": "Show where continuous motion becomes an intermittent advance, a pluck or a release. Try a film transport or a music box.",
       "method": "Cut away the housing. Give the driver, follower and load distinct pigments. Keep the camera on the pin as it leaves its slot or tooth.",
-      "check": "Drive every part from the same clock. Check how far the load moves and whether the contact sound lands on the frame of release."
+      "check": "Drive every part from the same clock. Check how far the load moves and whether the contact sound lands on the frame of release.",
+      "best_for": [
+        "Tracing power through a gearbox",
+        "Explaining a working valve"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Advance the subsystem highlight with the moving parts."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the highlighted path reaches the operating component."
+        }
+      ]
     },
     "zh": {
       "use": "用剖面展现连续转动如何变成间歇送片、拨弦或脱离。可以从放映机或八音盒开始。",
       "method": "剖开外壳，为主动轮、从动件和负载分色。镜头跟随拨销，直到它离开槽口或钢簧。",
-      "check": "让所有零件共享一个时钟，核对负载行程，并逐帧检查离槽声与脱离动作是否对齐。"
+      "check": "让所有零件共享一个时钟，核对负载行程，并逐帧检查离槽声与脱离动作是否对齐。",
+      "best_for": [
+        "跟踪齿轮箱中的动力",
+        "解释阀门工作过程"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让子系统高亮跟随运动零件推进。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查高亮路径是否抵达正在工作的零件。"
+        }
+      ]
     }
   },
   "iso-infographic": {
     "en": {
       "use": "Follow one visible part through a working landscape, such as a porthole in a canal lock or a marked fibre in a papermill.",
       "method": "Give the map three-tone faces. Track the same part between close-up, cutaway and the final whole model.",
-      "check": "Follow the contact as the gates close or a wet sheet leaves the mould. The water gauge and the object should move together."
+      "check": "Follow the contact as the gates close or a wet sheet leaves the mould. The water gauge and the object should move together.",
+      "best_for": [
+        "A busy sorting yard",
+        "A miniature working town"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Follow a working object between stations in the diorama."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check that small figures remain readable against the floor."
+        }
+      ]
     },
     "zh": {
       "use": "适合跟随一个小物件讲清工作过程，例如一扇过闸的舷窗，或纸坊里一根可辨认的纤维。",
       "method": "把地形画成三面分色的等距模型，让同一个物件经过特写、剖面和最后的全景。",
-      "check": "留意闸门合拢、湿纸离开纸帘的交接瞬间，水尺读数要和物件的升降对得上。"
+      "check": "留意闸门合拢、湿纸离开纸帘的交接瞬间，水尺读数要和物件的升降对得上。",
+      "best_for": [
+        "繁忙的分拣场",
+        "运转中的微缩小镇"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "跟随工作物体穿过立体模型的各个工位。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查微缩人物在地面背景上是否清楚。"
+        }
+      ]
     }
   },
   "blueprint": {
     "en": {
       "use": "Make a blueprint or cyanotype drawing film about an instrument, its motion and the mark that motion leaves.",
       "method": "Trace the mechanism on one folded sheet. Open the assembly along its mounting axes and follow a contact until the test produces a visible result.",
-      "check": "Follow the pencil and title block and check clearance, paper lift, shadow and the verdict stamp."
+      "check": "Follow the pencil and title block and check clearance, paper lift, shadow and the verdict stamp.",
+      "best_for": [
+        "Assembling a drawing apparatus",
+        "Operating a plotted mechanism"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Assemble the apparatus in register on the folded print."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep the working pen aligned with its trace."
+        }
+      ]
     },
     "zh": {
       "use": "适合用蓝图、蓝晒纸和机械制图讲清仪器怎样运动，以及运动会留下什么痕迹。",
       "method": "在一张折过的图纸上画出机构，沿装配轴拆开零件，再从接触点跟到试验结果。",
-      "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。"
+      "check": "检查笔尖、折痕、投影、归档红章，在镜头拉近时能看清测试结果。",
+      "best_for": [
+        "组装制图仪",
+        "运行图上的机构"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "在折叠蓝图上对准位置装配机构。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "保持笔尖与正在推进的笔迹对齐。"
+        }
+      ]
     }
   },
   "pen-plotter": {
     "en": {
       "use": "Plot a pattern whose answer lives on a single sheet, such as a line of still water between two ripple fields.",
       "method": "Draw the field in sepia. Lower the camera until the ink rises into relief, then follow the red nib to the measured result.",
-      "check": "Watch where the nib meets the paper and where it parks. Keep the scale and final reading legible when the camera pulls away."
+      "check": "Watch where the nib meets the paper and where it parks. Keep the scale and final reading legible when the camera pulls away.",
+      "best_for": [
+        "Drawing a navigation curve",
+        "A mechanical pen change"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Start the ink trace only once the nib touches down."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the new pen makes the next coloured stroke."
+        }
+      ]
     },
     "zh": {
       "use": "适合把一个问题画在一张图纸上，例如两组水波之间为什么会出现一线静水。",
       "method": "先用棕墨绘出纹路。贴着纸面看墨线升起来，再跟着红笔找出量到的结果。",
-      "check": "观察笔尖落在何处，又停在何处。镜头拉远时，比例尺和最后的读数都要能辨认。"
+      "check": "观察笔尖落在何处，又停在何处。镜头拉远时，比例尺和最后的读数都要能辨认。",
+      "best_for": [
+        "绘制导航曲线",
+        "机械换笔"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "笔尖落下后才开始出现墨迹。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查下一条彩色笔迹是否来自新换上的笔。"
+        }
+      ]
     }
   },
   "assembly-line-diagram": {
     "en": {
       "use": "Look inside a familiar object. The Clockwork Orchestra follows a music-box key. The Point Works follows a blunt pencil.",
       "method": "Put the real mechanism on cutaway floors. A tiny operator works beside each physical contact.",
-      "check": "Watch the gear teeth meet, the pin release the steel comb and the cutter touch the wood before the shavings drop."
+      "check": "Watch the gear teeth meet, the pin release the steel comb and the cutter touch the wood before the shavings drop.",
+      "best_for": [
+        "Sorting objects by size",
+        "Following a factory inspection"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Move the item through the actual gate or inspection pocket."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the object fits through the opening shown."
+        }
+      ]
     },
     "zh": {
       "use": "适合剖开熟悉的小物件。《发条乐团》跟着八音盒钥匙走，《铅笔工厂》跟着一支钝铅笔走。",
       "method": "把真实机构放进分层厂房，给每个接触点安排一个能做事的小工人。",
-      "check": "看齿轮如何咬合，销钉如何放开钢齿，滚刀接触木头后木屑才落下。"
+      "check": "看齿轮如何咬合，销钉如何放开钢齿，滚刀接触木头后木屑才落下。",
+      "best_for": [
+        "按尺寸分拣",
+        "跟随工厂检测流程"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让物品穿过实际的闸门或检查槽。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查物品能否穿过图上所示的开口。"
+        }
+      ]
     }
   },
   "rubber-hose": {
@@ -2017,48 +2849,160 @@
     "en": {
       "use": "An indexed 16-bit RPG with portrait dialogue, palette eras and an original chip score.",
       "method": "Authored sprites, cartridge UI and nearest-neighbour H.264 export.",
-      "check": "Check the action, camera and sound against the production timeline."
+      "check": "Check the action, camera and sound against the production timeline.",
+      "best_for": [
+        "A shopkeeper exchange",
+        "Exploring a new game room"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Time menu changes to the character's decision."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check text and sprites on the native pixel grid."
+        }
+      ]
     },
     "zh": {
       "use": "用像素角色、对话框、色阶变化和芯片音乐讲述可玩的故事。",
       "method": "支持原创角色、游戏界面与整数像素放大输出。",
-      "check": "核对动作、镜头与声音是否对齐。"
+      "check": "核对动作、镜头与声音是否对齐。",
+      "best_for": [
+        "与商店老板交易",
+        "探索新游戏房间"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让菜单随角色作出的选择而变化。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "按原始像素网格检查文字与精灵。"
+        }
+      ]
     }
   },
   "dark-keynote": {
     "en": {
       "use": "A software launch on a blue-black stage with timed interface motion and a travelling light.",
       "method": "Includes a 1080p stage, interface primitives, voice and frame export.",
-      "check": "Check the action, camera and sound against the production timeline."
+      "check": "Check the action, camera and sound against the production timeline.",
+      "best_for": [
+        "A staged reveal",
+        "One key figure on a dark slide"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Reveal one visual element at each speaking beat."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check projected text is legible against the dark stage."
+        }
+      ]
     },
     "zh": {
       "use": "在近黑舞台上用游光、网格吸附和数字特写讲述软件发布。",
       "method": "含1080p舞台、界面绘制、配音和逐帧导出工具。",
-      "check": "核对动作、镜头与声音是否对齐。"
+      "check": "核对动作、镜头与声音是否对齐。",
+      "best_for": [
+        "分步揭示",
+        "深色画面上的关键数字"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "按讲话节奏逐个揭示视觉元素。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查投影文字在深色舞台上是否清楚。"
+        }
+      ]
     }
   },
   "scratch-film": {
     "en": {
       "use": "Cream needle cuts and transparent dyes on moving dark stock, drawn on twos and scored to the contact.",
       "method": "Editable needle, hatched dye, projected light and stereo sound with measured English takes.",
-      "check": "Check the action, camera and sound against the production timeline."
+      "check": "Check the action, camera and sound against the production timeline.",
+      "best_for": [
+        "A direct-on-film gesture",
+        "Following a scratched spiral"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Carry the needle trace forward on the film stock."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the contact sound starts when the needle meets the stock."
+        }
+      ]
     },
     "zh": {
       "use": "用奶白针痕和透明染料在暗色胶片上作画，每两帧重绘一次，声音跟随落针。",
       "method": "可编辑针刻、染色排线、投影光晕和带英文旁白的立体声混音。",
-      "check": "核对动作、镜头与声音是否对齐。"
+      "check": "核对动作、镜头与声音是否对齐。",
+      "best_for": [
+        "胶片上的直接刻画",
+        "追踪刻出的螺旋"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "让针痕在胶片上连续推进。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查针尖触片时是否响起接触声。"
+        }
+      ]
     }
   },
   "double-exposure": {
     "en": {
       "use": "Photographic places develop inside moving silhouettes and meet their outer landscapes.",
       "method": "Blank photographic stage, English voice kit and serialized encoder.",
-      "check": "Check the action, camera and sound against the production timeline."
+      "check": "Check the action, camera and sound against the production timeline.",
+      "best_for": [
+        "A portrait containing a landscape",
+        "Two moving images sharing a silhouette"
+      ],
+      "faq": [
+        {
+          "q": "How should the action move?",
+          "a": "Register the second exposure to the moving silhouette."
+        },
+        {
+          "q": "What should I check in the rendered shot?",
+          "a": "Check the two exposures stay distinguishable in the highlights."
+        }
+      ]
     },
     "zh": {
       "use": "照片在移动的剪影里显影，最后与外面的景物重合。",
       "method": "含空白摄影合成舞台、英文配音工具及串行编码。",
-      "check": "核对动作、镜头与声音是否对齐。"
+      "check": "核对动作、镜头与声音是否对齐。",
+      "best_for": [
+        "容纳风景的肖像",
+        "两幅动影共用的剪影"
+      ],
+      "faq": [
+        {
+          "q": "怎样安排这个动作？",
+          "a": "将第二次曝光对准运动的剪影。"
+        },
+        {
+          "q": "成片里应该重点检查什么？",
+          "a": "检查高光处是否还能区分两次曝光。"
+        }
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@ const opentype = require('opentype.js');
 const path = require('node:path');
 const file = name => path.join(__dirname,'fonts',name+'.ttf');
 const gothic=opentype.loadSync(file('LeagueGothic'));
-const spartan=opentype.loadSync(file('LeagueSpartan'));
+const spartan=opentype.loadSync(file('StudioCutDisplay-Black'));
 GlobalFonts.registerFromPath(file('LeagueSpartan'),'Spartan');
 const C={ink:'#191612',paper:'#e7dbc0',red:'#cb3821',gold:'#db9e27',umber:'#a97522',brick:'#a43224',slate:'#37312b',buff:'#d9cdb1'};
 const tau=Math.PI*2;
@@ -55,23 +55,51 @@ function glyph(ch,heavy=false){
   }
   if(c.type==='Z'&&ring.length){contours.push(ring);ring=[];}
  }
- const p=new Path2D();for(const r of contours)p.addPath(shape(r,ch.charCodeAt(0)+contours.indexOf(r)*31,heavy?1.3:.9));
- const item={p,advance:letter.advanceWidth/font.unitsPerEm*150};glyphs.set(key,item);return item;
+ const p=new Path2D();
+ const rings=contours.map((points,i)=>{
+  const cut=shape(points,ch.charCodeAt(0)+i*31,heavy?1.3:.9);
+  p.addPath(cut);
+  const area=points.reduce((sum,[x,y],j)=>{
+   const [nx,ny]=points[(j+1)%points.length];return sum+x*ny-nx*y;
+  },0);
+  return {cut,area};
+ });
+ const outside=rings.reduce((a,b)=>Math.abs(a.area)>=Math.abs(b.area)?a:b,{area:0});
+ const counters=rings.filter(r=>r.area*outside.area<0).map(r=>r.cut);
+ const item={p,counters,advance:letter.advanceWidth/font.unitsPerEm*150};glyphs.set(key,item);return item;
 }
-// Draw a cut-out credit or title to an exact width and cap height, left/baseline anchored.
-function word(g,str,x,y,width,height,col,opts={}){
+// Both drawing and mounting props use the same cuts, baseline jitter and letter rotation.
+function wordLayout(str,x,y,width,height,opts){
  const chars=[...str],heavy=opts.heavy||false,spacing=opts.tracking??(heavy?0:4);
  const letters=chars.map(c=>glyph(c,heavy)),span=letters.reduce((a,l)=>a+l.advance+spacing,0)-spacing;
- if(span<=0)return;
- g.save();g.translate(x,y);const bbox=(heavy?spartan:gothic).charToGlyph('H').getPath(0,0,150).getBoundingBox();
- g.scale(width/span,height/-bbox.y1);let dx=0;
- letters.forEach((letter,i)=>{
-  if(chars[i]!==' '){
-   g.save();g.translate(dx,(hash(i+23)-.5)*(heavy?3:1.5));g.rotate((hash(i+8)-.5)*(heavy?.074:.024));
-   paper(g,letter.p,col,opts.outline);if(heavy){g.lineWidth=8;g.strokeStyle=col;g.stroke(letter.p)}
-   g.restore();
-  }dx+=letter.advance+spacing;
- });g.restore();
+ if(span<=0)return [];
+ const bbox=(heavy?spartan:gothic).charToGlyph('H').getPath(0,0,150).getBoundingBox();
+ const sx=width/span,sy=height/-bbox.y1;let dx=0;
+ return letters.map((letter,i)=>{
+  const pose=opts.piecePose?.(i,chars[i])||{};
+  const dy=(hash(i+23)-.5)*(heavy?3:1.5),angle=(hash(i+8)-.5)*(heavy?.074:.024)+(pose.angle??0);
+  const ox=x+dx*sx+(pose.x??0),oy=y+dy*sy+(pose.y??0);
+  const c=Math.cos(angle),s=Math.sin(angle);
+  dx+=letter.advance+spacing;
+  return {letter,char:chars[i],a:sx*c,b:sy*s,c:-sx*s,d:sy*c,e:ox,f:oy};
+ });
+}
+// Return the actual cut opening in rostrum coordinates, before optional heavy edge ink.
+function letterCounter(str,x,y,width,height,index,hole=0,opts={}){
+ const placement=wordLayout(str,x,y,width,height,opts)[index];
+ const local=placement?.letter.counters[hole];
+ if(!local)return null;
+ const {a,b,c,d,e,f}=placement,cut=new Path2D();
+ cut.addPath(local,{a,b,c,d,e,f});return cut;
+}
+function word(g,str,x,y,width,height,col,opts={}){
+ for(const part of wordLayout(str,x,y,width,height,opts)){
+  if(part.char===' ')continue;
+  g.save();g.transform(part.a,part.b,part.c,part.d,part.e,part.f);
+  paper(g,part.letter.p,col,opts.outline);
+  if(opts.heavy){g.lineWidth=8;g.strokeStyle=col;g.stroke(part.letter.p);}
+  g.restore();
+ }
 }
 let texture;
 function stock(g){
@@ -99,4 +127,4 @@ function caption(g,cues,f,dark,mark){
  if(mark)mark(g,14,16);else poly(g,[[10,24],[15,7],[19,9],[15,25]],C.red);
  g.fillStyle=fg;g.fillText(line,29,22);g.restore();
 }
-module.exports={C,tau,clamp,ease,hash,shape,paper,poly,rect,oval,word,stock,caption};
+module.exports={C,tau,clamp,ease,hash,shape,paper,poly,rect,oval,word,letterCounter,stock,caption};

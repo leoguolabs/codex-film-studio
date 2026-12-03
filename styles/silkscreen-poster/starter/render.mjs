@@ -13,7 +13,14 @@ const canvas = createCanvas(W,H), ctx = canvas.getContext('2d');
 const tex = makeTextures(paper, film.seed);
 const stencil = new Map();
 for (const [key, scene] of Object.entries(scenes)) {
-  stencil.set(key, scene.layers.map(layer => ({...layer, shape: new Path2D(layer.path)})));
+  const groups = new Map();
+  stencil.set(key, scene.layers.map((layer, index) => {
+    if (layer.registration != null && !groups.has(layer.registration)) {
+      groups.set(layer.registration, index);
+    }
+    const register = groups.get(layer.registration) ?? index;
+    return {...layer, shape: new Path2D(layer.path), register};
+  }));
 }
 const eased = t => {t=clamp(t);return t*t*(3-2*t);};
 const interval = (t,a,b) => clamp((t-a)/(b-a));
@@ -52,8 +59,22 @@ function masked(p,draw,slope=-.12,seed=3) {
   if(p<=0)return;
   ctx.save();if(p<1)front(p,slope,seed);draw();ctx.restore();
 }
+const ticketStock = {x:1470, y:228, w:360, h:556};
+const tearLine = ticketStock.y + 111;
+const punchCenters = [];
+for (let x=ticketStock.x+29; x<ticketStock.x+ticketStock.w-18; x+=20) {
+  punchCenters.push([x, tearLine]);
+}
+function macroTarget(stop) {
+  if (stop.macroPunch == null) return [1648,492];
+  const punch = punchCenters[stop.macroPunch];
+  if (!Number.isInteger(stop.macroPunch) || !punch) {
+    throw new RangeError('macroPunch must index a hole on the ticket tear line.');
+  }
+  return punch;
+}
 function stub(stop,pal,age,opening) {
-  const x=1470,y=228,w=360,h=556;
+  const {x,y,w,h}=ticketStock;
   const dark=pal.near, light=readable(dark)?'#1b2331':paper;
   const val=readable(pal.accent)||!readable(dark)?pal.accent:light;
   const stamp=opening?4.8:.18, panel=interval(age,stamp,stamp+.47);
@@ -61,7 +82,7 @@ function stub(stop,pal,age,opening) {
   ctx.save();ctx.beginPath();ctx.rect(x-25,y-10,w+50,(h+25)*panel);ctx.clip();
   const ticket=new Path2D();ticket.rect(x,y,w,h);
   for(let px=x;px<=x+w;px+=w) {ticket.moveTo(px+15,y+111);ticket.arc(px,y+111,15,0,Math.PI*2);}
-  for(let px=x+29;px<x+w-18;px+=20){ticket.moveTo(px+3.5,y+111);ticket.arc(px,y+111,3.5,0,Math.PI*2);}
+  for(const [px,py] of punchCenters){ticket.moveTo(px+3.5,py);ticket.arc(px,py,3.5,0,Math.PI*2);}
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle=dark;ctx.fill(ticket,'evenodd');ctx.restore();
   const row=(delay,fn)=>{const q=interval(age,stamp+delay,stamp+delay+.30);if(!q)return;ctx.save();ctx.beginPath();ctx.rect(x,y,w*q,h);ctx.clip();fn();ctx.restore();};
   row(.18,()=>{type(stop.topLabel||'STOP',x+32,y+73,28,'LabelPlate',light,5,142);type(stop.number,x+157,y+80,69,'DisplayPlate',light,1,160);});
@@ -81,8 +102,15 @@ function poster(i,t) {
     z=stop.travel?1.18:1.055;cx=960+travel*(eased(u)-.5);
   }
   const macro=move==='macro'?eased(interval(u,stop.macroStart??.23,stop.macroEnd??.79)):0;
-  ctx.save();ctx.translate(960,540);const mz=Math.exp(Math.log(4.9)*macro);
-  ctx.scale(mz,mz);ctx.translate(-lerp(960,1648,macro),-lerp(540,492,macro));
+  const [punchX,punchY]=macroTarget(stop);
+  // After holding on an actual perforation, a second move may reveal the printed figure.
+  if (stop.readValueAt != null && (!Number.isFinite(stop.readValueAt) || stop.readValueAt<0 || stop.readValueAt>=1)) throw new RangeError('readValueAt must be in [0,1).');
+  const reading = stop.readValueAt == null ? 0 : eased(interval(u,stop.readValueAt,1));
+  const focusX=lerp(punchX,1648,reading), focusY=lerp(punchY,492,reading);
+  const magnification=stop.macroZoom ?? 4.9;
+  if (!Number.isFinite(magnification) || magnification<=0) throw new RangeError('macroZoom must be positive.');
+  ctx.save();ctx.translate(960,540);const mz=Math.exp(Math.log(magnification)*macro);
+  ctx.scale(mz,mz);ctx.translate(-lerp(960,focusX,macro),-lerp(540,focusY,macro));
   ctx.save();ctx.translate(960,540);ctx.scale(z,z);ctx.translate(-cx,-cy);
   paperSheet(ctx,tex,-2000,-1600,6000,4400,.7);
   const skyP=open?interval(age,.9,1.6):1,bands=open?interval(age,1.4,2.05):1;
@@ -101,7 +129,7 @@ function poster(i,t) {
     const dx=slide*52*d+loose*Math.sin(d*8+u)*29*d;
     const dy=(move==='crane'?slide*34*d:0)+loose*Math.cos(d*7+u)*19*d;
     masked(p,()=>{
-      ctx.save();ctx.translate(dx+2*hash(j+12)-1,dy+2*hash(j+29)-1);
+      ctx.save();ctx.translate(dx+2*hash(l.register+12)-1,dy+2*hash(l.register+29)-1);
       if(l.pose){
         const pose=l.pose({t,age,u,stop});
         const [px,py]=pose.pivot??[0,0];

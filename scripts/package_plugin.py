@@ -58,7 +58,15 @@ def build(out):
                   or (len(parts) >= 3 and parts[0] == "styles" and parts[1] in style_ids
                       and parts[2] not in {"showcase", "tests"})):
                 copy(ROOT / path, studio / path)
-        for required in [skill / "SKILL.md", skill / "studio.py", studio / "scripts/new_film.py",
+        # The skill lives beside studio/ after installation, rather than three levels below the source root.
+        guide = skill / "SKILL.md"
+        guide.write_text(guide.read_text(encoding="utf-8").replace("](../../../", "](studio/"), encoding="utf-8")
+        for entry in catalog["styles"]:
+            template = studio / entry["template"]
+            for field in ("renderer_entry", "render_script"):
+                if entry.get(field) and not (template / entry[field]).is_file():
+                    raise ValueError(f"Missing {entry['id']} {field}: {entry[field]}")
+        for required in [skill / "SKILL.md", skill / "studio.py", skill / "personal_styles.py", skill / "personal-styles.md", studio / "scripts/new_film.py",
                          *(studio / asset for asset in sorted(player_assets)),
                          *(studio / s["guide"] for s in catalog["styles"]),
                          *(studio / s["template"] for s in catalog["styles"])]:

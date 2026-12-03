@@ -12,6 +12,24 @@ export const KNIFE = 0, BRUSH = 1, DAB = 2, LINE = 3;
 
 const SEGS = 10;   // triangle-strip segments along a stroke (lets strokes bend)
 
+// Both the flat lay-in and its ridges must stop at the same moving tool edge.
+const wipeMask = `
+uniform vec4 uWipe; // local unit normal, projected edge, softness
+float wipeCoverage(vec2 local) {
+  if (uWipe.w <= 0.) return 1.;
+  float distance = dot(local, uWipe.xy) - uWipe.z;
+  return 1. - smoothstep(-uWipe.w, 0., distance);
+}`;
+
+function setWipe(gl, uniform, wipe) {
+  if (!wipe) { gl.uniform4f(uniform, 0, 0, 0, 0); return; }
+  const {normal, edge, softness = 1} = wipe;
+  const length = Math.hypot(...normal);
+  if (!(Number.isFinite(length) && length > 0 && Number.isFinite(edge) &&
+        Number.isFinite(softness) && softness > 0)) throw new RangeError('Invalid local wipe plane');
+  gl.uniform4f(uniform, normal[0]/length, normal[1]/length, edge, softness);
+}
+
 const VS = `#version 300 es
 layout(location=0) in vec2 aC;
 layout(location=1) in vec4 a0; // x y ang len
@@ -23,7 +41,7 @@ uniform mat3 uM;      // plate local -> scene
 uniform vec4 uCam;    // cx cy zoom rot
 uniform vec2 uView;   // output W H
 uniform float uWidMul;
-out vec2 vUV; out vec2 vPx;
+out vec2 vUV; out vec2 vPx; out vec2 vLocal;
 flat out vec3 vC1; flat out vec3 vC2; flat out vec4 vP; flat out vec4 vQ;
 void main(){
   float u = aC.x, v = aC.y;
@@ -38,6 +56,7 @@ void main(){
   vec2 nn = vec2(-tn.y, tn.x);
   float margin = 1.3;
   vec2 p = a0.xy + d * s + n * off + nn * v * wid * .5 * margin;
+  vLocal = p;
   vec2 sp = (uM * vec3(p, 1.)).xy;
   float sc = uCam.z, cr = cos(uCam.w), sr = sin(uCam.w);
   vec2 q = sp - uCam.xy; q = vec2(cr * q.x - sr * q.y, sr * q.x + cr * q.y) * sc + uView * .5;
@@ -53,7 +72,8 @@ void main(){
 
 const FS = `#version 300 es
 precision highp float;
-in vec2 vUV; in vec2 vPx;
+in vec2 vUV; in vec2 vPx; in vec2 vLocal;
+${wipeMask}
 flat in vec3 vC1; flat in vec3 vC2; flat in vec4 vP; flat in vec4 vQ;
 uniform float uT, uReveal, uAppear, uAppDur, uRevDur, uAlpha, uHgt, uGrey, uWet, uRun;
 uniform vec3 uTint;
@@ -124,7 +144,7 @@ void main(){
     mixT = us;
     h = .25;
   }
-  cov *= smoothstep(lay, lay - .08, u);                     // not yet laid
+  cov *= (1. - smoothstep(lay - .08, lay, u)) * wipeCoverage(vLocal);                     // not yet laid
   if (cov * alpha < .004) discard;
   col = mix(vC1, vC2, mixT);
   // grey world -> colour: each stroke is re-laid in colour by a knife sweep along its length
@@ -195,10 +215,11 @@ void main(){ vUV = p; vec2 lp = p * uSize; vS = lp; vec2 sp = (uM * vec3(lp, 1.)
   gl_Position = vec4(q / uView * 2. - 1., 0., 1.); gl_Position.y = -gl_Position.y; }`;
 const UFS = `#version 300 es
 precision highp float;
+${wipeMask}
 in vec2 vUV; in vec2 vS; uniform sampler2D uImg; uniform float uT, uReveal, uGrey, uAlpha; uniform vec3 uTint; uniform vec3 uRevC;
 layout(location=0) out vec4 oC; layout(location=1) out vec4 oH;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-void main(){ vec4 c = texture(uImg, vUV); if (c.a < .02) discard;
+void main(){ vec4 c = texture(uImg, vUV); c.a *= wipeCoverage(vS); if (c.a < .02) discard;
   float rt = uReveal + (uRevC.z > 0. ? length((vS - uRevC.xy) * vec2(1., 1.6)) / uRevC.z : 0.);
   float g = uGrey * (1. - step(rt + .1, uT));
   float l = dot(c.rgb, vec3(.3, .59, .11)); l = mix(.5, l, .92);
@@ -263,6 +284,7 @@ export class Impasto {
     gl.uniform1f(u.uAppear, o.appear ?? -1e6); gl.uniform1f(u.uAppDur, o.appDur ?? .15);
     gl.uniform1f(u.uAlpha, o.alpha ?? 1); gl.uniform1f(u.uHgt, o.hgt ?? 1); gl.uniform1f(u.uGrey, o.grey ?? 1); gl.uniform1f(u.uWet, o.wet ?? .3);
     gl.uniform1f(u.uWidMul, o.widMul ?? 1); gl.uniform1f(u.uRun, o.run ?? 1);
+    setWipe(gl, u.uWipe, o.wipe);
     gl.uniform3fv(u.uTint, o.tint || [.96, .99, 1.04]);
     gl.bindVertexArray(b.vao);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGS + 1) * 2, o.n ?? b.count);
@@ -285,6 +307,7 @@ export class Impasto {
     gl.uniformMatrix3fv(u.uM, false, [M[0], M[1], 0, M[2], M[3], 0, M[4], M[5], 1]);
     gl.uniform4f(u.uCam, cam.x, cam.y, cam.zoom, cam.rot || 0); gl.uniform2f(u.uView, this.W, this.H); gl.uniform2f(u.uSize, w, h);
     gl.uniform1f(u.uT, o.t ?? 0); gl.uniform1f(u.uReveal, o.reveal ?? -1e6); gl.uniform1f(u.uGrey, o.grey ?? 1); gl.uniform1f(u.uAlpha, o.alpha ?? 1);
+    setWipe(gl, u.uWipe, o.wipe);
     gl.uniform3fv(u.uTint, o.tint || [.96, .99, 1.04]); gl.uniform3fv(u.uRevC, o.revC || [0, 0, 0]);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.uImg, 0);
     gl.bindVertexArray(null);

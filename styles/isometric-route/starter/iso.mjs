@@ -85,7 +85,19 @@ export class Iso {
     this.T = T0; this.keep = K0; this.alpha = A0;
   }
   // run fn with its own sorted sub-queue (for interiors drawn between back and front walls)
-  sub(fn) { const saved = this.items; this.items = []; fn(); const mine = this.items; this.items = saved; const T0 = this.T; mine.sort((a, b) => a.l - b.l || a.d - b.d || a.s - b.s); for (const i of mine) { this.T = i.st.T; this.keep = i.st.keep; this.alpha = i.st.alpha; i.fn(); } this.T = T0; }
+  sub(fn) {
+    const previous = this.items, transform = this.T, keep = this.keep, alpha = this.alpha;
+    this.items = [];
+    try {
+      fn();
+      this.flush();
+    } finally {
+      this.items = previous;
+      this.T = transform;
+      this.keep = keep;
+      this.alpha = alpha;
+    }
+  }
   // ---- raw drawing ----
   poly(pts, fill, a = 1) { const g = this.g; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = typeof fill === 'string' && fill.startsWith('rgb') ? fill : this.col(fill, a); g.fill(); }
   face3(pts3, t3, opt = {}) { // local 3D polygon, shaded by its normal; skips back faces unless opt.both
@@ -215,7 +227,18 @@ export class Iso {
   // billboard: a 2D drawing in screen space anchored at a world point, scaled by zoom (unit = 1 world unit)
   bill(x, y, z, fn, o = {}) {
     const W = this.w(x, y, z); if (o.cull !== false && !this.vis(W[0], W[1], W[2], (o.r || 3) * this.scale())) return;
-    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => { const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale(); g.save(); g.translate(sx, sy); g.scale(k, k); fn(g, this, k); g.restore(); }, o.layer ?? 1);
+    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => {
+      const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale();
+      g.save();
+      g.translate(sx, sy);
+      g.scale(k, k);
+      if (this.desat > 0 && !this.keep) {
+        const base = g.filter && g.filter !== 'none' ? g.filter + ' ' : '';
+        g.filter = base + 'saturate(' + (1 - clamp(this.desat)) + ')';
+      }
+      fn(g, this, k);
+      g.restore();
+    }, o.layer ?? 1);
   }
   // ---- isometric text: glyphs on a world plane, optionally extruded ----
   // plane 'xy' (lying, reads up-right), 'xz' (standing, faces +y, reads down-right), 'yz' (standing, faces +x, reads up-right)
@@ -225,19 +248,25 @@ export class Iso {
   text3Now(str, x, y, z, o = {}) {
     const g = this.g, k = this.cam.k * this.scale(), size = o.size || 2, plane = o.plane || 'xy', ex = o.extrude || 0;
     const t3 = typeof o.tri === 'string' ? tri(o.tri) : (o.tri || PAL.cream);
-    let u, v, e;
-    if (plane === 'xy') { u = [C30, -S30]; v = [C30, S30]; e = [0, -1]; }       // u = −y, v = +x, extrude +z
-    else if (plane === 'xz') { u = [C30, S30]; v = [0, 1]; e = [-C30, S30]; }  // u = +x, v = −z, extrude +y
-    else { u = [C30, -S30]; v = [0, 1]; e = [C30, S30]; }                       // 'yz': u = −y, v = −z, extrude +x
     const [sx, sy] = this.L(x, y, z);
+    const projected = (dx, dy, dz) => {
+      const [px, py] = this.L(x + dx, y + dy, z + dz);
+      return [px - sx, py - sy];
+    };
+    const u = plane === 'xz' ? projected(1, 0, 0) : projected(0, -1, 0);
+    const v = plane === 'xy' ? projected(1, 0, 0) : projected(0, 0, -1);
+    const e = plane === 'xy' ? projected(0, 0, 1)
+      : plane === 'xz' ? projected(0, 1, 0) : projected(1, 0, 0);
     g.save(); g.font = `${o.weight || 700} 100px ${o.font || 'Jost'}`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
     if (o.track) g.letterSpacing = o.track + 'px';
-    const sc = size * k / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
+    const sc = size / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
     for (let i = 0; i <= steps; i++) {
-      const f = i / steps * ex * k;
-      g.setTransform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, sx + e[0] * f, sy + e[1] * f);
+      const f = i / steps * ex;
+      g.save();
+      g.transform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, sx + e[0] * f, sy + e[1] * f);
       g.fillStyle = this.col(i === steps ? (o.face || t3[0]) : (i < steps * .5 ? t3[2] : t3[1]), o.a ?? 1);
       g.fillText(str, 0, 0);
+      g.restore();
     }
     g.restore();
   }
@@ -375,10 +404,18 @@ export function shape(iso, pts, at, o = {}) {
   const P3 = (p, off) => plane === 'xy' ? [x + p[1] * s, y - p[0] * s, z + off] : plane === 'xz' ? [x + p[0] * s, y + off, z - p[1] * s] : [x + off, y - p[0] * s, z - p[1] * s];
   const front = pts.map(p => P3(p, d)), backp = pts.map(p => P3(p, 0));
   let cx = 0, cy = 0, cz = 0; front.forEach(p => { cx += p[0]; cy += p[1]; cz += p[2]; }); const n = front.length;
-  iso.add(cx / n + cy / n + cz / n + (o.bias || 0), () => {
+  const center = iso.w(cx / n, cy / n, cz / n);
+  iso.add(center[0] + center[1] + center[2] + (o.bias || 0), () => {
     const sides = [];
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]]; const m = [(f[0][0] + f[2][0]) / 2, (f[0][1] + f[2][1]) / 2, (f[0][2] + f[2][2]) / 2]; sides.push([m[0] + m[1] + m[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]); }
-    sides.sort((a, b) => a[0] - b[0]); for (const [, f, out] of sides) iso.face3(f, t3, { out }); iso.face3(front, t3, { both: true, color: o.face });
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]];
+      const m = f[0].map((v, axis) => (v + f[2][axis]) / 2);
+      const world = iso.w(...m);
+      sides.push([world[0] + world[1] + world[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]);
+    }
+    sides.sort((a, b) => a[0] - b[0]);
+    for (const [, f, out] of sides) iso.face3(f, t3, { out });
+    iso.face3(front, t3, { both: true, color: o.face });
   }, o.layer ?? 1);
 }
 export function sparkPath(n = 4, r = 1, inner = .28) { // n-point spark (concave star, curved-in sides approximated)

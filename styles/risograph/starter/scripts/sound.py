@@ -27,20 +27,26 @@ def noise(length,low,high,k):
     t=np.arange(round(length*sr))/sr
     a=sosfilt(butter(3,[low,high],btype='bandpass',fs=sr,output='sos'),rng.normal(size=len(t)))
     return a*np.exp(-t*k)*np.minimum(1,t/.004)*np.minimum(1,(length-t)/.02)
-beat=60/cfg.get('bpm',120);start=cfg.get('start',2);yellow,pink=cfg['arrivals'];progression=cfg['chords']
-bar=0
-while start+bar*4*beat<duration-.3:
-    a=start+bar*4*beat;ch=progression[bar%len(progression)]
-    for j in [0,1.5,2.5,3.5]:
-        for k,key in enumerate(ch[1:]):place(score,a+j*beat+.012*k,tone(key,.83,'guitar'),.058,-.18+k*.11)
-    if a>=yellow and a<duration-3:
-        for h in range(8):place(score,a+h*beat/2,noise(.11,4300,11200,31),.14*(.6 if h%2==0 else 1),-.27)
-        for h in [1,2.5]:place(score,a+h*beat,tone(83,.09,'metal'),.07,.37)
-    if a>=pink and a<duration-4:
-        for h,key in [(0,ch[0]),(2,ch[0]+7)]:place(score,a+h*beat,tone(key,.8,'bass'),.22,-.04)
-        for h,key in enumerate(cfg['melody'][bar%len(cfg['melody'])]):
-            if key:place(score,a+h*beat,tone(key,.41 if h%2 else .7,'flute' if bar%3==0 else 'metal'),.075,.28)
-    bar+=1
+recorded_score=base/'audio/music-edit.wav'
+if recorded_score.is_file():
+    score,rate=sf.read(recorded_score,always_2d=True)
+    if rate != sr or score.shape != vo.shape:
+        raise ValueError('music-edit.wav must match the picture duration in 48 kHz stereo')
+else:
+    beat=60/cfg.get('bpm',120);start=cfg.get('start',2);yellow,pink=cfg['arrivals'];progression=cfg['chords']
+    bar=0
+    while start+bar*4*beat<duration-.3:
+        a=start+bar*4*beat;ch=progression[bar%len(progression)]
+        for j in [0,1.5,2.5,3.5]:
+            for k,key in enumerate(ch[1:]):place(score,a+j*beat+.012*k,tone(key,.83,'guitar'),.058,-.18+k*.11)
+        if a>=yellow and a<duration-3:
+            for h in range(8):place(score,a+h*beat/2,noise(.11,4300,11200,31),.14*(.6 if h%2==0 else 1),-.27)
+            for h in [1,2.5]:place(score,a+h*beat,tone(83,.09,'metal'),.07,.37)
+        if a>=pink and a<duration-4:
+            for h,key in [(0,ch[0]),(2,ch[0]+7)]:place(score,a+h*beat,tone(key,.8,'bass'),.22,-.04)
+            for h,key in enumerate(cfg['melody'][bar%len(cfg['melody'])]):
+                if key:place(score,a+h*beat,tone(key,.41 if h%2 else .7,'flute' if bar%3==0 else 'metal'),.075,.28)
+        bar+=1
 for at,kind in cfg.get('effects',[]):
     if kind=='drum':
         place(fx,at,noise(.29,350,7200,6),.45,-.18)
@@ -50,6 +56,10 @@ for at,kind in cfg.get('effects',[]):
     elif kind=='clack':
         place(fx,at,noise(.09,700,4000,63),.66);place(fx,at+.012,tone(60,.09,'guitar'),.27)
     else: raise ValueError(kind)
+sheet=base/'content/foley.json'
+if sheet.is_file():
+    from material_foley import recorded_effects
+    fx+=recorded_effects(base,json.loads(sheet.read_text()),duration,sr)
 t=np.arange(n)/sr
 duck=np.ones(n)
 for c in cues:
@@ -61,8 +71,9 @@ for c in cues:
 for a,b in cfg.get('rests',[]):
     gate=1-np.minimum(np.clip((t-a)/.06,0,1),np.clip((b-t)/.04,0,1));score*=gate[:,None]
 score*=np.minimum(1,np.maximum(0,(duration-t)/.65))[:,None]
-master=score*duck[:,None]+fx+vo
+score*=duck[:,None]
+master=score+fx+vo
 factor=min(.93/max(.001,np.max(np.abs(master))),1.55)
 folder=base/'audio';folder.mkdir(exist_ok=True)
-for name,s in [('score',score),('effects',fx),('voice',vo),('mix',master*factor)]:
-    sf.write(folder/(name+'.wav'),s,sr,subtype='PCM_24')
+for name,s in [('score',score),('effects',fx),('voice',vo),('mix',master)]:
+    sf.write(folder/(name+'.wav'),s*factor,sr,subtype='PCM_24')

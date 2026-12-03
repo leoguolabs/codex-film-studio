@@ -4,5 +4,17 @@
     "family": "Share Tech Mono",
     "license": "fonts/OFL-sharetechmono.txt",
     "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"
+  },
+  {
+    "file": "fonts/Rajdhani-Medium.ttf",
+    "family": "Rajdhani",
+    "license": "fonts/OFL-rajdhani.txt",
+    "sha256": "12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2"
+  },
+  {
+    "file": "fonts/Rajdhani-Light.ttf",
+    "family": "Rajdhani Light",
+    "license": "fonts/OFL-rajdhani.txt",
+    "sha256": "140e9f13af69538161c5780fcf7f81594c069aea887e7bffd417ae1c641213c3"
   }
 ]

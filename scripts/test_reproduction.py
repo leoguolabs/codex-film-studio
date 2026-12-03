@@ -144,6 +144,19 @@ class ReproductionTests(unittest.TestCase):
                 if entry['template_kind']!='blank' or not entry['capabilities']['scene_renderer']:continue
                 with self.subTest(style=entry['id']):
                     p=create('kit',entry['id'],output=Path(tmp)/entry['id'])
+                    contracts = {
+                        'countdown': ('scripts/render.py', 'content/film.json', 'views', {}),
+                        'pixel-rpg': ('scripts/render.py', 'content/narration.json', 'lines', []),
+                        'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
+                        'scratch-film': ('render.py', 'film.json', 'notes', []),
+                        'double-exposure': ('scripts/render.py', 'film.json', 'shots', []),
+                    }
+                    if entry['id'] in contracts:
+                        renderer, inputs, field, empty = contracts[entry['id']]
+                        self.assertTrue((p / renderer).is_file())
+                        self.assertTrue((p / entry['renderer_entry']).is_file())
+                        self.assertEqual(json.loads((p / inputs).read_text())[field], empty)
+                        continue
                     if entry['id'] == 'isometric-route':
                         for name in (entry['renderer_entry'], entry['render_script'], 'scene.mjs', 'stage.mjs', 'iso.mjs'):
                             self.assertTrue((p / name).is_file(), name)

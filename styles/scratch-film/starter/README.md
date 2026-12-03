@@ -7,3 +7,5 @@ Set film.json duration in seconds on the 1/15 s clock. Put [startSeconds, spoken
 Write an original instrumental phrase and contact cues in notes and effects, each [startSeconds, instrument, midiPitch, durationSeconds, relativeGain, panMinusOneToOne]. Available instruments include bar, glass, bow, bass, wood, needle, brush, air, tap, pulse and water. Pitched material and room tails are ducked under speech. The rests field takes [startSeconds,endSeconds] pairs for silence in the score.
 
 Render a proof of the actual scene with python render.py --still 4 --out study.jpg. Tune the shot scale, contact, hatched density and motion in consecutive studies. Run python render.py --first to preserve the first complete encode. Run python render.py for a revision, which writes media/film.mp4. The JPEG drawing cache can be regenerated from source. Check all presentation frames, review actual pictures around shot boundaries, and audition the final mix.
+
+For recorded effects, follow [the Foley guide](FOLEY.md). Set `foley_sheet` in film.json to the path of your cue sheet and run the usual sound build. The effects stem then uses that sheet.

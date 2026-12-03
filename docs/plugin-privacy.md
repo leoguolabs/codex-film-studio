@@ -1,6 +1,6 @@
 # Codex Film Studio plugin privacy
 
-Publisher: LeoGuoLabs. Applies to the locally executed Film Studio plugin v0.1.0.
+Publisher: LeoGuoLabs. Applies to the locally executed Film Studio plugin v0.3.0.
 
 The plugin processes your brief, selected reference images, recordings, source materials, filenames and output preferences to create and review your film. Project sources, captions, generated audio, rendered frames, verification reports and the final MP4 are written to the project directory on your computer. LeoGuoLabs operates no backend for these files and the plugin includes no publisher telemetry.
 
@@ -9,3 +9,5 @@ Codex processes prompts and any files it reads under the terms and settings of y
 The plugin keeps local project files until you remove them. Download and model caches are managed by the corresponding package or model tools. Removing the plugin does not delete your independent projects. You can delete a project and its backups or clear the relevant tool caches yourself. Codex and any external providers apply their own retention policies to requests they receive. Public sharing is a separate action.
 
 For plugin privacy questions, contact LeoGuoLabs through the [project support page](https://github.com/leoguolabs/codex-film-studio/issues). Reports on that page are public. Please describe the issue without including private scripts, recordings or credentials.
+
+Personal style registrations keep the selected kit's local path, name, version and aliases in the Film Studio configuration directory. Project creation runs the initializer from the kit you registered. The launcher can remove the registration while keeping the kit and its projects on disk.

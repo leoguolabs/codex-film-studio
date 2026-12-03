@@ -25,3 +25,5 @@ A detail can have a world-space waypoint [x,y] for its leader. Route the line ab
 The mixer uses retained CC0 Versilian harp, bowed strings and pizzicato samples. Each file and its origin are listed in audio/instruments/sources.json. Supply an original motif and progression per film. Optional `score.cello` entries are [seconds, MIDI pitch, duration]. Keep the low instrument out of the pause before the wash.
 
 For a Gemini score or a sound-only revision, follow [the recorded-score and Foley workflow](SOUND.md). Use the returned recording, align audible material contacts to picture frames and retain the final musical decay.
+
+The first ol0 incision advances by measured distance along the supplied polyline. The tool, lip and shaving use the same position, and the finished incision stays still as the sheet lifts. Preserve the points that describe bends; a denser set of points on one section will keep the same cutting speed.

@@ -72,12 +72,13 @@ export function limb(a, b, w, c, stripes) {
 }
 // 2-bone IK: root a, target t, segment lengths l1 l2, bend=+1/-1 bend direction
 export function ik(a, t, l1, l2, bend = 1) {
-  const dx = t[0] - a[0], dy = t[1] - a[1]; let d = Math.hypot(dx, dy);
-  const dmax = l1 + l2 - 0.01; if (d > dmax) d = dmax;
+  if (!(l1 > 0 && l2 > 0)) throw new RangeError('Joint lengths must be positive');
+  const dx = t[0] - a[0], dy = t[1] - a[1];
   const base = Math.atan2(dy, dx);
-  const cosA = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d);
-  const A = Math.acos(Math.max(-1, Math.min(1, cosA))) * bend;
-  const j = [a[0] + Math.cos(base + A) * l1, a[1] + Math.sin(base + A) * l1];
+  const d = Math.min(l1 + l2, Math.max(Math.abs(l1 - l2), Math.hypot(dx, dy)));
+  const cosA = d === 0 ? 0 : (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d);
+  const angle = base + Math.acos(Math.max(-1, Math.min(1, cosA))) * bend;
+  const j = [a[0] + Math.cos(angle) * l1, a[1] + Math.sin(angle) * l1];
   const e = [a[0] + Math.cos(base) * d, a[1] + Math.sin(base) * d];
   return [j, e];
 }
@@ -89,4 +90,40 @@ export function text(s, x, y, font, c, align = 'left', base = 'alphabetic', trac
   if (track) { g.letterSpacing = track + 'px'; }
   g.fillText(s, x, y);
   g.letterSpacing = '0px';
+}
+
+// Convert a flat illustration into the same three ink-density channels as ink().
+export async function loadPlateArt(url, swatches) {
+  if (!swatches.length) throw new Error('Supply the source colours and their three ink densities');
+  const colors = swatches.map(({rgb, inks}) => {
+    if (rgb.length !== 3 || inks.length !== 3 ||
+        !rgb.every(n => Number.isInteger(n) && n >= 0 && n <= 255) ||
+        !inks.every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
+      throw new Error('Use RGB bytes and blue, yellow and pink densities between zero and one');
+    }
+    return {rgb, plates: inks.map(c255)};
+  });
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const art = document.createElement('canvas');
+  art.width = image.naturalWidth;
+  art.height = image.naturalHeight;
+  const ctx = art.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  const pixels = ctx.getImageData(0, 0, art.width, art.height);
+  const data = pixels.data;
+  for (let p = 0; p < data.length; p += 4) {
+    let nearest = colors[0], best = Infinity;
+    for (const color of colors) {
+      const dr = data[p] - color.rgb[0], dg = data[p+1] - color.rgb[1], db = data[p+2] - color.rgb[2];
+      const distance = dr*dr + dg*dg + db*db;
+      if (distance < best) { best = distance; nearest = color; }
+    }
+    data[p] = nearest.plates[0];
+    data[p+1] = nearest.plates[1];
+    data[p+2] = nearest.plates[2];
+  }
+  ctx.putImageData(pixels, 0, 0);
+  return art;
 }

@@ -80,10 +80,16 @@ def split(left,right,age,gutter=4):
     return image
 
 
-def grid(plates,cols,rows,width,height,gutter=4):
-    canvas=np.zeros((height,width,3),np.uint8)
+def grid(plates,cols,rows,width,height,gutter=4,background=None):
+    # A cell and its gutter cover the preceding composition on their own entry frame.
+    canvas = np.zeros((height,width,3),np.uint8) if background is None else background.copy()
     for n,plate in enumerate(plates[:cols*rows]):
+        if plate is None:
+            continue
         c,r=n%cols,n//cols
+        if background is not None:
+            canvas[round(r*height/rows):round((r+1)*height/rows),
+                   round(c*width/cols):round((c+1)*width/cols)] = 0
         x0,x1=round(c*width/cols)+(gutter//2 if c else 0),round((c+1)*width/cols)-(gutter//2 if c+1<cols else 0)
         y0,y1=round(r*height/rows)+(gutter//2 if r else 0),round((r+1)*height/rows)-(gutter//2 if r+1<rows else 0)
         canvas[y0:y1,x0:x1]=cover(plate,x1-x0,y1-y0)

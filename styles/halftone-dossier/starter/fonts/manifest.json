@@ -10,5 +10,11 @@
     "family": "Alfa Slab One",
     "license": "fonts/OFL-alfaslabone.txt",
     "sha256": "28664afa698a3393bd5a29eec750230a0645c5301d62200e5f2d3a027fb2299d"
+  },
+  {
+    "file": "fonts/BodoniModa-VF.ttf",
+    "family": "Bodoni Moda",
+    "license": "fonts/bodonimoda-OFL.txt",
+    "sha256": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf"
   }
 ]

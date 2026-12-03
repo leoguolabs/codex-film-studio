@@ -9,3 +9,18 @@ Import helpers from `engine/stage.js`. page.line(points,{at,dur,w,smooth,alpha,o
 For the supplied music and voice tool install requirements.txt, FluidSynth and FFmpeg. Put a licensed General MIDI bank in instruments/GeneralUser-GS.sf2 with its license, or pass --bank. Supply English speech through Kokoro ONNX 1.0 with matching voices-v1.0.bin. Pass --models to select the model directory. Retain accepted takes. Write sound.json with duration, bpm, lines ([{at,text}]), voice (Kokoro ID), key-independent chords (one per 3/4 bar, an empty list for rests, otherwise [bass MIDI note, upper notes...]), lead ([absolute beat,length in beats,MIDI note,velocity]), instruments (three zero-based GM programs), and foley ([kind,seconds,duration,gain,pan]). Kinds are pen, brush, rub, step, water, tap, air. Music and Foley can also be authored separately. Run `python3 scripts/audio.py`; it exports WAV stems, mix and English SRT. Leave time for the measured speech. Supply the accepted audio/mix.wav before the final encode.
 
 For commissioned music and recorded object sounds, follow [Score the street action](SOUND.md).
+
+For the opening portrait, pass the array returned by `figure` directly to
+`drawFigureInInk(ctx, actor, progress, colour)` from `engine/performance.js`.
+Its return value is the visible nib position in page coordinates, or null once
+the stroke sequence ends. Apply the paper camera once to both nib and figure.
+When two hands hold a circular object, `circleBetweenGrips(actor.hand.R,
+actor.hand.L, radius, side)` locates its centre from the actual projected
+hands. Choose a reachable pose, register the support to the final rim, then
+keep the object on that support as the performer withdraws. Inspect the frame
+before contact and the first frame on the support.
+
+Check the full bounds of the final inscription against the painted edge with
+`isClearPaper(edge, [left,top,right,bottom], clearance)`. Include the ink height,
+descenders and the second line in those bounds. Inspect the encoded final hold
+at playback size and move any lettering that crosses the spatter.

@@ -31,5 +31,35 @@ def master(source,destination,report):
         result.update(output_i=check['input_i'],output_tp=check['input_tp'],output_lra=check['input_lra'])
     Path(report).write_text(json.dumps(result,indent=2)+'\n')
 
+def master_stems(folder, stems, rate, settings):
+    """Apply the same rides and peak envelope to the whole mix and each editable stem."""
+    import numpy as np
+    import pyloudnorm
+    import soundfile as sf
+    from scipy.ndimage import maximum_filter1d
+    meter = pyloudnorm.Meter(rate)
+    mix = sum(stems.values())
+    if not np.any(mix):
+        raise ValueError('A silent mix cannot be normalized to a loudness target')
+    clock = np.arange(len(mix)) / rate
+    rides = np.asarray(settings.get('ride_db', [[0, 0]]), dtype=float)
+    ride = 10**(np.interp(clock, rides[:, 0], rides[:, 1])/20)
+    target = float(settings.get('integrated_lufs', -14))
+    ceiling = 10**(float(settings.get('peak_dbfs', -3.5))/20)
+    ridden = mix * ride[:, None]
+    gain = 10**((target-meter.integrated_loudness(ridden))/20)
+    peaks = maximum_filter1d(np.max(np.abs(ridden), axis=1), size=round(.02*rate)+1)
+    for _ in range(3):
+        envelope = ride * np.minimum(gain, ceiling/np.maximum(peaks, 1e-12))
+        measured = meter.integrated_loudness(mix * envelope[:, None])
+        if abs(target-measured) < .08:
+            break
+        gain *= 10**((target-measured)/20)
+    for name, signal in {**stems, 'mix': mix}.items():
+        sf.write(folder/(name+'.wav'), signal * envelope[:, None], rate, subtype='PCM_24')
+    (folder/'master.json').write_text(json.dumps({'integrated_lufs': measured,
+        'peak_dbfs': float(20*np.log10(np.max(np.abs(mix*envelope[:, None]))))}, indent=2))
+
+
 if __name__=='__main__':
     master(*sys.argv[1:])

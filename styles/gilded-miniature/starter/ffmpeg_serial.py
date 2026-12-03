@@ -10,7 +10,11 @@ import time
 
 
 def active_ffmpeg():
-    rows = subprocess.check_output(['ps', '-axo', 'pid=,comm='], text=True)
+    try:
+        rows = subprocess.check_output(['ps', '-axo', 'pid=,comm='], text=True)
+    except (PermissionError, FileNotFoundError, subprocess.CalledProcessError):
+        print('Process list unavailable; using the FFmpeg lock.', file=sys.stderr)
+        return []
     return [int(row.split(None, 1)[0]) for row in rows.splitlines()
             if len(row.split(None, 1)) == 2 and
             Path(row.split(None, 1)[1].strip()).name == 'ffmpeg']

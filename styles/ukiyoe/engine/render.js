@@ -141,7 +141,7 @@ for (const [index, s] of film.sheets.entries()) {
     keys.set(index, await raster(key));
   }
   const rep =
-    s.representAt ?? (index === film.sheets.length - 1 ? s.seconds - 7.2 : s.seconds * 0.58);
+    Math.max(0, Math.min(s.seconds, s.representAt ?? (index === film.sheets.length - 1 ? s.seconds - 7.2 : s.seconds * 0.58)));
   const proof = mk(),
     p = proof.getContext('2d');
   p.drawImage(base, 0, 0);
@@ -153,7 +153,20 @@ for (const [index, s] of film.sheets.entries()) {
   slip(p, s, index);
   s.escape?.(p, poseTime(rep, s.weatherFps ?? film.weatherFps ?? 12), s.seconds);
   const thumb = mk(640, 360);
-  thumb.getContext('2d').drawImage(proof, 0, 0, 640, 360);
+  const miniature = thumb.getContext('2d');
+  miniature.drawImage(proof, 0, 0, 640, 360);
+  const view = s.camera?.(rep, s.seconds);
+  if (view && ((view.zoom ?? 1) !== 1 || view.x || view.y)) {
+    miniature.save();
+    miniature.scale(640 / W, 360 / H);
+    clip(miniature);
+    miniature.drawImage(TX.paper, 0, 0);
+    miniature.translate(W / 2, H / 2);
+    miniature.scale(view.zoom ?? 1, view.zoom ?? 1);
+    miniature.translate(-W / 2 - (view.x ?? 0), -H / 2 - (view.y ?? 0));
+    miniature.drawImage(proof, 0, 0);
+    miniature.restore();
+  }
   plates.push({ base, thumb: await raster(thumb) });
 }
 const paper = await raster(TX.paper);
@@ -188,7 +201,7 @@ function backdrop(x) {
 }
 function drawSheet(x, i, t) {
   const s = film.sheets[i],
-    local = Math.max(0, t - times[i]),
+    local = Math.max(0, Math.min(s.seconds, t - times[i])),
     beg = s.reprint ? 1.38 : 0.35;
   x.save();
   x.translate(slot(i), 0);
@@ -220,9 +233,9 @@ function drawSheet(x, i, t) {
     s.weather?.(x, poseTime(local, s.weatherFps ?? film.weatherFps ?? 12), s.seconds);
     x.restore();
     x.save();
-    x.globalAlpha = ss((local - (introLayers.has(i) ? beg + 2.0 : 0.55)) / 0.3);
+    const revealed = ss((local - (introLayers.has(i) ? beg + 2.0 : 0.55)) / 0.3);
     const closing = s.cartoucheAt ?? s.seconds - (i === film.sheets.length - 1 ? 8.7 : 2.55);
-    x.globalAlpha = ss((local - closing) / 0.28);
+    x.globalAlpha = revealed * ss((local - closing) / 0.28);
     if (x.globalAlpha > 0) {
       x.translate(0, 8 * (1 - x.globalAlpha));
       slip(x, s, i);
@@ -287,7 +300,8 @@ function frame(n) {
     cx = track + W / 2 + (view.x ?? 0) * (1 - slide) - stride * slide,
     cy = H / 2 + (view.y ?? 0) * (1 - slide);
   if (pull) {
-    const fit = W / (stride * plates.length - gap + 600);
+    // Fit between the title and footer even when only one or two prints are mounted.
+    const fit = Math.min(W / (stride * plates.length - gap + 600), (H - 2 * 378) / H);
     z = lerp(z, fit, pull);
     cx = lerp(cx, (stride * plates.length - gap) / 2, pull);
     cy = lerp(cy, H / 2, pull);
@@ -304,25 +318,34 @@ function frame(n) {
   backdrop(ctx);
   for (let k = 0; k < plates.length; k++) {
     if (slot(k) + W < cx - W / (2 * z) - 100 || slot(k) > cx + W / (2 * z) + 100) continue;
-    if (pull > 0 && (k !== i || z < 0.45)) {
+    const miniature = pull === 0 ? 0 : k === i ? ss((pull - 0.65) / 0.3) : 1;
+    if (miniature < 1) drawSheet(ctx, k, pull > 0 ? elapsed - 7.2 : t);
+    if (miniature > 0) {
+      ctx.save();
+      ctx.globalAlpha = miniature;
       ctx.drawImage(plates[k].thumb, slot(k), 0, W, H);
-    } else drawSheet(ctx, k, pull > 0 ? elapsed - 7.2 : t);
+      ctx.restore();
+    }
   }
   ctx.restore();
   const c = cues.find((v) => v.start <= t && t < v.end);
   if (c) caption(ctx, c, t);
   if (pull > 0.82) {
-    ctx.globalAlpha = ss((pull - 0.82) / 0.18);
+    const mountTop = H / 2 + (-550 - cy) * z;
+    const mountBottom = H / 2 + (H + 550 - cy) * z;
+    const titleBaseline = Math.min(274, mountTop - 90);
+    const footerBaseline = Math.max(795, mountBottom + 56);
+    ctx.globalAlpha = ss((pull - 0.82) / 0.18) * ss((titleBaseline - 60) / 42);
     ctx.fillStyle = PAL.paper;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '67px Shippori';
-    ctx.fillText(film.title, W / 2, 274);
+    ctx.fillText(film.title, W / 2, titleBaseline);
     ctx.font = '32px Shippori';
-    ctx.fillText(film.subtitle || '', W / 2, 346);
+    ctx.fillText(film.subtitle || '', W / 2, titleBaseline + 72);
     ctx.font = '35px Shippori';
-    ctx.fillText('U K I Y O - E', W / 2, 795);
-    ctx.drawImage(sealCanvas(film.seal || 'S', 58), W / 2 - 35, 848);
+    ctx.fillText('U K I Y O - E', W / 2, footerBaseline);
+    ctx.drawImage(sealCanvas(film.seal || 'S', 58), W / 2 - 35, footerBaseline + 53);
     ctx.globalAlpha = 1;
   }
 }

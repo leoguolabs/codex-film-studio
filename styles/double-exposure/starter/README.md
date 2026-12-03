@@ -35,3 +35,5 @@ Render a single frame or the entire movie inside the copied project.
     python scripts/render.py --out media/film.mp4
 
 The encoder waits for prior FFmpeg jobs through scripts/ffmpeg_serial.py. For a picture-only QA excerpt with the matching segment of the final mix use --start and --end in seconds. Keep first independent renders sealed before checking outside references.
+
+Use [the material sound method](FOLEY.md) for recording selection, sound perspective, dialogue clearance and final audio checks.

@@ -12,7 +12,12 @@ def make_voice(cfg,models):
         txt=line.get('speak',line['text']);v=cfg.get('voice','af_heart');rate=line.get('speed',cfg.get('speed',.93))
         key=hashlib.sha256(json.dumps([txt,v,rate]).encode()).hexdigest()[:12]
         p=folder/f'{i+1:02}-{key}.wav'
-        if not p.exists():
+        supplied=line.get('recording')
+        if supplied:
+            p=ROOT/supplied
+            if not p.is_file():
+                raise FileNotFoundError(p)
+        elif not p.exists():
             if engine is None:
                 import espeakng_loader
                 os.environ.setdefault('ESPEAK_DATA_PATH',espeakng_loader.get_data_path())
