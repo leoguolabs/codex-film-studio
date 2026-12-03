@@ -40,6 +40,7 @@
 
 - 进入[**像素桌面剧场**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=zh)，用滚轮帮飞蛾推齐字幕、跟甲虫折一本海岸小志，再看两部正片。
 - 进入[**日光纸卡接力**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)，用滚轮送小书去取书格，再看两只甲虫接手售票台。
+- 在[**荧光示波器**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh)里用滚轮画出一条直径，再看两部关于小轮与拍频的英文短片。
 - **新增多款风格与在线展映厅**：上线 [*胶片直刻*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh)（`scratch-film`）、[*银盐双重曝光*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh)（`double-exposure`）、[*暗夜软件发布*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh)（`dark-keynote`）等风格，配套逐帧踩点拟音（Foley）与在线预览。
 - **统一的工程操作命令**：生成的独立项目自带 `doctor`、`check`、`preview`、`build`、`verify` 和 `serve` 命令，环境自检、快速预览和成片验收一步到位。
 - **透明的能力与复刻标注**：每种风格有没有内置渲染器、有没有公开样片、能不能拿到原片工程，都在[能力一览表](styles/README.md#capabilities--能力与网页)里写得明明白白。
@@ -103,7 +104,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:start -->
 
-**71 种风格** · 67 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
+**72 种风格** · 68 个可执行制作包，其中 1 个附完整可编辑样片工程（白板讲解）
 
 <!-- capability-summary:end -->
 
@@ -557,6 +558,13 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/molecular-stage.gif" alt="分子剧场 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh"><strong>分子剧场</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening">播放样片</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh"><img src="docs/readme/frames/phosphor-scope.jpg" alt="荧光示波器 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh"><strong>荧光示波器</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 </table>

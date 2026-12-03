@@ -3084,5 +3084,45 @@
         }
       ]
     }
+  },
+  "phosphor-scope": {
+    "en": {
+      "use": "Explain a mathematical measurement on a vector display.",
+      "method": "Project a computed signal onto a green phosphor screen. Freeze the signal and move the lens or cursors to take the reading.",
+      "check": "Read a frozen frame against the model, verify the division spacing and inspect Greek glyphs at playback size.",
+      "best_for": [
+        "Signals and periodic motion",
+        "Geometry with a measurable outcome"
+      ],
+      "faq": [
+        {
+          "q": "How does the glow stay in focus?",
+          "a": "Keep the centre stroke sharp and draw its halo at two blur radii. The glass lettering has its own low-glow channel."
+        },
+        {
+          "q": "What does a new film need?",
+          "a": "A new model, scene geometry, lens moves, English voice and an instrument soundtrack."
+        }
+      ]
+    },
+    "zh": {
+      "use": "在矢量示波器上解释一个可以实测的数学问题。",
+      "method": "用数学模型驱动绿色荧光线，冻结信号后移动镜头或游标读数。",
+      "check": "把定格帧上的读数与模型核对，检查分度和公式字形。",
+      "best_for": [
+        "信号和周期运动",
+        "可以测量结果的几何构造"
+      ],
+      "faq": [
+        {
+          "q": "怎样让亮线清楚？",
+          "a": "保留细亮的线芯，再叠加两种半径的辉光。玻璃上的字单独绘制，减少溢光。"
+        },
+        {
+          "q": "新片需要准备什么？",
+          "a": "需要新的数学模型、场景图形、镜头、英文配音和仪器声。"
+        }
+      ]
+    }
   }
 }
