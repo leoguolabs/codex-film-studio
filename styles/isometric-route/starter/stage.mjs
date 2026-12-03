@@ -28,6 +28,12 @@ export function plinth(iso,side,bands,top) {
   for(const [h,col] of bands){iso.box(lo,lo,bottom,side,side,h,col,{layer:-3,bias:bottom});bottom+=h;}
   iso.flat([[lo,lo],[-lo,lo],[-lo,-lo],[lo,-lo]],.02,top,{layer:-2});
 }
+// Sample a moving support in world coordinates. Its three corners can follow
+// a carrier, tilt with a ramp or rise with a platform on the current frame.
+export function surfacePoint(origin, uCorner, vCorner, u, v) {
+  return origin.map((value, axis) =>
+    value + (uCorner[axis] - value) * u + (vCorner[axis] - value) * v);
+}
 export function pathAt(points,u) {
   const ds=points.slice(1).map((p,i)=>Math.hypot(...p.map((v,j)=>v-points[i][j])));
   let d=clamp(u)*ds.reduce((a,b)=>a+b,0);
