@@ -274,7 +274,7 @@ function paper(c) {
 }
 
 function subtitles(t) {
-  
+
   const L = captions.find(l => t >= l.c0 && t < l.c1); if (!L) return;
   const a = clamp(Math.min((t - L.c0) / 0.2, (L.c1 - t) / 0.2)), rise = (1 - eo(clamp((t - L.c0) / 0.3))) * 6;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a;

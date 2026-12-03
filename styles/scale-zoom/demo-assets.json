@@ -1,0 +1,64 @@
+{
+  "release": "scale-zoom-orbit-v1",
+  "archive": {
+    "name": "orbit-captions-v1.tar.gz",
+    "bytes": 1990,
+    "sha256": "65d9c4cd56ae08134a2e0a6576dfc8d58ed063c09041c533a676d1cde620074c",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/orbit-captions-v1.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/cat.vtt",
+    "media/ring.vtt"
+  ],
+  "streams": [
+    {
+      "name": "ring-gemini.mp4",
+      "bytes": 12835791,
+      "sha256": "2c68260676d531f8511ae7c258fcf3a05c1703db47b8a27bd083d32ab6533e8a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4"
+    },
+    {
+      "name": "cat-gemini.mp4",
+      "bytes": 7613758,
+      "sha256": "269f139323ea0a2486e9d8b5cccda5975a717bf1fd32696c4fdd3a5d0080f86e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-gemini.mp4"
+    },
+    {
+      "name": "cat-effects.m4a",
+      "bytes": 302048,
+      "sha256": "d052868e626972e044ab915af155f356c126eb376c1d4022379da24fbed3ffac",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-effects.m4a"
+    },
+    {
+      "name": "cat-glimpse.mp4",
+      "bytes": 141149,
+      "sha256": "c165bed0d932ae260578e7e7645e2adcf88a33b6ee9fe9b27e51fbcc80f74762",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-glimpse.mp4"
+    },
+    {
+      "name": "cat-gemini-score.m4a",
+      "bytes": 1290397,
+      "sha256": "1fc3ed8cc676241b3a82cbb04fd59275ac16d9b81351b9f29031bcb45c3993be",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-gemini-score.m4a"
+    },
+    {
+      "name": "ring-effects.m4a",
+      "bytes": 343137,
+      "sha256": "db4fa08a4235e9eea18bf0adfef7ceccb512ddf4a04719c32a1708bdd7b2445b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-effects.m4a"
+    },
+    {
+      "name": "ring-glimpse.mp4",
+      "bytes": 88357,
+      "sha256": "bf8859c30127bd482bfc68455d2de4b7f51075b9593ddc0e018b40165fd07ca0",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-glimpse.mp4"
+    },
+    {
+      "name": "ring-gemini-score.m4a",
+      "bytes": 1440997,
+      "sha256": "8e53778358578beb08ab112da25f20570bc4aa8925130a2b4ac505d92003c14f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini-score.m4a"
+    }
+  ]
+}

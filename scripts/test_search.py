@@ -8,7 +8,7 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from build_search import ROOT, build_search, site_base, metadata, renderer_summary
+from build_search import ROOT, build_search, site_base, metadata, renderer_summary, selection_sections, SELECTION_PATH
 
 
 class Document(HTMLParser):
@@ -90,6 +90,87 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(base+prefix+'cases/whiteboard-rebuild/',[a['href'] for a in page.attrs('a')])
                 self.assertTrue(page.json)
 
+    def test_selection_guide_and_style_answers_are_crawlable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            base = 'https://films.example/studio/'
+            catalog = self.make_site(out, 'https://films.example', '/studio/')
+            content = json.loads((ROOT / 'catalog/search-content.json').read_text())
+            urls = set((out / 'sitemap.txt').read_text().splitlines())
+            groups = selection_sections(catalog)
+            for lang, prefix in [('en', ''), ('zh', 'zh/')]:
+                root = base + prefix
+                url = root + SELECTION_PATH
+                chooser = Document((out / prefix / SELECTION_PATH / 'index.html').read_text())
+                self.assertIn(url, urls)
+                self.assertEqual([link['href'] for link in chooser.attrs('link', rel='canonical')], [url])
+                for code, expected in [('en', base), ('zh-CN', base + 'zh/'), ('x-default', base)]:
+                    self.assertEqual(chooser.attrs('link', rel='alternate', hreflang=code)[0]['href'], expected + SELECTION_PATH)
+                for entry in ['index.html', 'guides/make-a-film-with-codex/index.html']:
+                    parent = Document((out / prefix / entry).read_text())
+                    self.assertIn(url, [a['href'] for a in parent.attrs('a')])
+                style_links = [a['href'] for a in chooser.attrs('a') if a['href'].startswith(root + 'styles/')]
+                listing = next(n for n in chooser.json[0]['@graph'] if n['@type'] == 'CollectionPage')
+                self.assertEqual([i['url'] for i in listing['mainEntity']['itemListElement']], style_links)
+                self.assertCountEqual(style_links, [root + 'styles/' + s['id'] + '/' for s in catalog['styles']])
+                for group in groups:
+                    self.assertTrue(chooser.attrs('section', id=group['id']))
+                    for style in group['styles']:
+                        style_id = style['id']
+                        doc = Document((out / prefix / 'styles' / style_id / 'index.html').read_text())
+                        self.assertIn(url + '#' + group['id'], [a['href'] for a in doc.attrs('a')])
+                        copy = content[style_id][lang]
+                        self.assertEqual(doc.attrs('meta', name='description')[0]['content'], copy['use'])
+                        for sample in style.get('showcases', []):
+                            if sample['access'] == 'release':
+                                label = sample.get('title_zh', sample['title']) if lang == 'zh' else sample['title']
+                                self.assertIn(label + ' ↗', doc.text)
+                        for item in copy.get('best_for', []):
+                            self.assertIn(item, doc.text)
+                        for qa in copy.get('faq', []):
+                            self.assertIn(qa['q'], doc.text)
+                            self.assertIn(qa['a'], doc.text)
+
+    def test_editing_guide_links_resolve_in_both_languages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            base = 'https://films.example/studio/'
+            self.make_site(out, 'https://films.example', '/studio/')
+            sitemap = set((out / 'sitemap.txt').read_text().splitlines())
+            media = base + 'styles/caption-news/showcase/media/'
+            for prefix in ['', 'zh/']:
+                home = base + prefix
+                home_links = {a['href'] for a in Document((out / prefix / 'index.html').read_text()).attrs('a')}
+                for path in ['guides/choose-video-editing-software/', 'guides/how-to-edit-a-video-with-codex/']:
+                    url = home + path
+                    self.assertIn(url, sitemap & home_links)
+                    doc = Document((out / prefix / path / 'index.html').read_text())
+                    self.assertEqual({a['hreflang']: a['href'] for a in doc.attrs('link', rel='alternate')},
+                                     {'en': base + path, 'zh-CN': base + 'zh/' + path, 'x-default': base + path})
+                    self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], url)
+                    for a in doc.attrs('a'):
+                        if a['href'].startswith(home + 'guides/') or a['href'].startswith(home + 'cases/'):
+                            self.assertIn(a['href'].split('#')[0], sitemap)
+                guide = Document((out / prefix / 'guides/how-to-edit-a-video-with-codex/index.html').read_text())
+                self.assertTrue(guide.attrs('section', id='subtitles'))
+                self.assertTrue(guide.attrs('a', href=media + 'captions.vtt'))
+                self.assertTrue(guide.attrs('a', href=media + 'manifest.json'))
+                style = Document((out / prefix / 'styles/caption-news/index.html').read_text())
+                self.assertTrue(style.attrs('a', href=media + 'manifest.json'))
+                self.assertTrue(style.attrs('a', href=home + 'guides/how-to-edit-a-video-with-codex/#subtitles'))
+
+    def test_new_styles_are_discoverable_before_editorial_grouping(self):
+        catalog = json.loads((ROOT / 'styles.json').read_text())
+        groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())
+        group_ids = [g['id'] for g in groups]
+        self.assertEqual(len(group_ids), len(set(group_ids)))
+        assignments = [style_id for group in groups for style_id in group['styles']]
+        self.assertEqual(len(assignments), len(set(assignments)))
+        self.assertTrue(set(assignments) <= {s['id'] for s in catalog['styles']})
+        new_style = {'id': 'future-style'}
+        catalog['styles'].append(new_style)
+        self.assertIn(new_style, selection_sections(catalog)[-1]['styles'])
+
     def test_default_deployment_targets_current_pages_host(self):
         # A successful Pages deployment can otherwise publish canonical URLs
         # for a retired account. Exercise the actual default, not a test origin.
@@ -142,7 +223,12 @@ class SearchTests(unittest.TestCase):
                     self.assertEqual(len(doc.attrs('h1')),1)
                     self.assertEqual(doc.attrs('html')[0]['data-site-root'],prefix)
                     self.assertEqual(doc.attrs('html')[0]['lang'],'zh-CN' if lang=='zh' else 'en')
+                    browse = [a for a in doc.attrs('a') if a.get('class') == 'desk-library']
+                    self.assertEqual([a['href'] for a in browse], ['#library'])
                     text=' '.join(doc.text)
+                    self.assertIn('播放序列' if lang=='zh' else 'Play sequence', text)
+                    self.assertIn('时间线播放头' if lang=='zh' else 'Sequence playhead',
+                                  [a.get('aria-label') for a in doc.attrs('input')])
                     self.assertNotIn('Opening the collection',text)
                     self.assertNotIn('正在打开风格片库',text)
                     self.assertIn('如何用 Codex' if lang=='zh' else 'How do you make a video',text)
@@ -357,6 +443,8 @@ class SearchTests(unittest.TestCase):
                     self.assertIn(strings[lang][key],' '.join(guide.text))
                     if style['capabilities']['original_source']=='local-source-bundle':
                         self.assertIn(strings[lang]['sourceLocal'],' '.join(guide.text))
+                    if style['capabilities']['original_source']=='public-source-bundle':
+                        self.assertIn(strings[lang]['sourceDownload'],' '.join(guide.text))
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')

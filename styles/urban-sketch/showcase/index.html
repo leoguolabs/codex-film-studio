@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#233d39" />
+    <title>Quayside Sketchbook · Urban Sketch</title>
+    <meta
+      name="description"
+      content="Scroll from a mooring line at North Quay to a breakfast basket rising to a blue window. Open the watercolour study and watch both English shorts."
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="preload" as="image" href="art/quay.webp" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="showcase.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#screening" data-zh="跳到放映">Skip to the films</a>
+    <header class="mast">
+      <a class="library" href="../../../?lang=en#library"
+        ><span class="book-icon" aria-hidden="true"></span>
+        <span>Codex Film Studio</span></a
+      >
+      <nav aria-label="Page">
+        <a href="#screening" data-zh="看短片">Films</a
+        ><a href="#wash-study" data-zh="调水色">Pigment</a
+        ><a href="#sound" data-zh="听原声">Sound</a
+        ><button id="lang" type="button" lang="zh">中文</button>
+      </nav>
+    </header>
+    <main>
+      <section class="journey" id="quay" aria-labelledby="book-title">
+        <div class="pin">
+          <div class="binding">
+            <div class="leaf">
+              <div class="running">
+                <span data-zh="城市速写">Urban Sketch</span><i></i><span id="location-note">North Quay</span>
+              </div>
+              <nav class="bookmarks" aria-label="Sketchbook leaves">
+                <button type="button" data-leaf="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="码头">The quay</span></button>
+                <button type="button" data-leaf="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="蓝门">The blue door</span></button>
+              </nav>
+              <div class="opening">
+                <p class="medium" data-zh="钢笔 · 透明水彩">
+                  PEN &amp; WATERCOLOUR
+                </p>
+                <h1 id="book-title">
+                  <span>Quayside</span><em>Sketchbook</em>
+                </h1>
+                <p
+                  class="lede"
+                  data-zh="早上七点零八分。船员留住缆绳的一头，另一头飞过了码头。"
+                >
+                  At eight past seven, the deckhand keeps one end of the line.
+                  The other goes flying.
+                </p>
+                <div class="palette" aria-hidden="true">
+                  <img src="art/pigments.webp" alt="" /><span id="palette-note"
+                    >viridian · olive · raw sienna</span
+                  >
+                </div>
+              </div>
+              <figure class="plate">
+                <div class="drawing">
+                  <img
+                    class="cover"
+                    src="art/quay.webp"
+                    width="1600"
+                    height="900"
+                    alt="A launch and two workers share a line across pale green water beneath the North Quay clock."
+                    data-alt-zh="北岸钟楼下，一条缆绳越过淡绿色的水面，连接小艇和岸上的工人。"
+                    fetchpriority="high"
+                  /><canvas
+                    id="motion"
+                    width="640"
+                    height="360"
+                    aria-hidden="true"
+                  ></canvas>
+                </div>
+                <figcaption>
+                  <i></i><span id="observation">North Quay, 7:08 a.m.</span>
+                </figcaption>
+              </figure>
+              <div class="turning-paper" aria-hidden="true"><div></div><div></div></div>
+              <div class="footline">
+                <button class="scroll-cue" type="button">
+                  <span class="wheel" aria-hidden="true"></span><span id="scroll-label">Scroll to follow the line</span>
+                </button>
+                <div class="trace" aria-hidden="true"><span></span><i></i></div>
+                <a class="screen-link" href="#screening" data-zh="直接看短片"
+                  >Skip to the films</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="screening" id="screening" aria-labelledby="films-heading">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-zh="速写簿放映">Sketchbook cinema</p>
+              <h2 id="films-heading" data-zh="两则街头小事">
+                Two street stories
+              </h2>
+            </div>
+            <div
+              class="film-tabs"
+              role="group"
+              aria-label="Choose a film"
+              data-label-zh="选择影片"
+            >
+              <button
+                id="morning"
+                data-film="morning"
+                type="button"
+                aria-pressed="true"
+                data-zh="清晨的缆绳"
+              >
+                The Morning Line</button
+              ><button
+                id="bread"
+                data-film="bread"
+                type="button"
+                aria-pressed="false"
+                data-zh="升上楼的面包"
+              >
+                The Bread Lift
+              </button>
+            </div>
+          </div>
+          <div class="screen-grid">
+            <figure class="projection">
+              <video
+                id="film"
+                controls
+                playsinline
+                preload="none"
+                width="1280"
+                height="720"
+                poster="art/morning.webp"
+                aria-label="The Morning Line"
+                src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4"
+              >
+                <track
+                  kind="subtitles"
+                  label="English"
+                  srclang="en"
+                  src="art/morning.vtt"
+                />
+              </video>
+            </figure>
+            <aside class="film-note">
+              <p class="runtime" id="runtime">00:31.5 · English</p>
+              <h3 id="film-title">The Morning Line</h3>
+              <p id="synopsis">
+                A deckhand throws a loop past the harbour clock. Across the
+                water, a second pair of hands is waiting.
+              </p>
+              <a
+                class="quiet"
+                id="master"
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-1080p.mp4"
+                data-zh="下载 1080p 成片"
+                >Download the 1080p film</a
+              >
+              <p id="media-error" hidden>
+                <a
+                  id="direct"
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4"
+                  data-zh="直接打开影片"
+                  >Open the film directly</a
+                >
+              </p>
+            </aside>
+          </div>
+          <details class="lines">
+            <summary data-zh="读英文旁白，点一句看那一幕">
+              Read the narration &amp; jump to a scene
+            </summary>
+            <ol id="transcript" lang="en"></ol>
+          </details>
+        </div>
+      </section>
+      <section class="studies" aria-labelledby="study-heading">
+        <div class="section-wrap">
+          <p class="eyebrow" data-zh="画在纸上的动作">Drawing the gesture</p>
+          <h2 id="study-heading" data-zh="看一笔怎样落下">
+            Marks in the margin
+          </h2>
+          <div class="pigment-study" id="wash-study">
+            <div class="pigment-copy">
+              <h3 data-zh="给蓝门铺一层水色">A wash for the blue door</h3>
+              <p data-zh="这条街原先只有褐色钢笔线。拖动笔杆，看蓝绿渗进窗板，赭石落在灰泥上；玻璃上的反光仍是纸白。">The street begins in sepia ink. Slide the brush to wash the shutters blue-green and the plaster ochre. The glints in the glass stay paper-white.</p>
+            </div>
+            <figure class="wash-plate">
+              <div class="wash-window">
+                <img src="art/bakery-ink.webp" width="1440" height="720" alt="" loading="lazy">
+                <img class="pigment-layer" src="art/bakery-colour.webp" width="1440" height="720" alt="" loading="lazy">
+              </div>
+              <figcaption>
+                <label for="wash-amount" data-zh="钢笔线">Pen line</label>
+                <input id="wash-amount" type="range" min="0" max="100" value="50" aria-label="Watercolour coverage">
+                <span data-zh="透明水彩">Watercolour</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="studies-grid">
+            <figure>
+              <img
+                src="art/line.webp"
+                alt=""
+                loading="lazy"
+                width="680"
+                height="383"
+              />
+              <figcaption>
+                <h3 data-zh="起笔">The first line</h3>
+                <p
+                  data-zh="船员脚下的甲板还留着纸白，线已先勾出了她手里的绳圈。"
+                >
+                  The deck is still bare paper when the loop takes shape in the
+                  deckhand’s hands.
+                </p>
+                <a class="study-link" href="#screening" data-scene="morning" data-at="4.19" data-zh="看她手中的绳圈 ↗">See the coil in her hand ↗</a>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="art/wash.webp"
+                alt=""
+                loading="lazy"
+                width="680"
+                height="383"
+              />
+              <figcaption>
+                <h3 data-zh="水色">The wet edge</h3>
+                <p
+                  data-zh="面包师走过橱窗时，蓝绿色漫过窗框，玻璃上留着几笔白光。"
+                >
+                  Blue-green pools around the bakery window. A few flecks of
+                  bare paper catch the light on the glass.
+                </p>
+                <a class="study-link" href="#screening" data-scene="bread" data-at="7.45" data-zh="走过面包店的橱窗 ↗">Walk past the shop window ↗</a>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="art/contact.webp"
+                alt=""
+                loading="lazy"
+                width="680"
+                height="383"
+              />
+              <figcaption>
+                <h3 data-zh="落点">Where it lands</h3>
+                <p
+                  data-zh="留意铁桩和绳圈交叠的地方。工人弯腰接住绳子，小艇才慢慢停下。"
+                >
+                  Watch where the rope crosses the iron. The quay worker bends
+                  to catch the loop before the launch eases to a stop.
+                </p>
+                <a class="study-link" href="#screening" data-scene="morning" data-at="16.83" data-zh="看缆绳套住铁桩 ↗">See the line meet the post ↗</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="sound" id="sound" aria-labelledby="sound-heading">
+        <div class="section-wrap listening">
+          <div>
+            <p class="eyebrow" data-zh="原声分轨">From the soundtrack</p>
+            <h2 id="sound-heading" data-zh="闭上眼，听街声">
+              With your eyes closed
+            </h2>
+            <p
+              data-zh="在码头，听绳圈离手、擦过铁桩，再慢慢绷紧。蓝门前，琼轻敲两下篮沿，藤条随之作响。这里可以单听动作声，也可以比较片中的配乐与 Gemini 原曲。"
+            >
+              At the quay, listen for the line leaving the hand, slipping over
+              the post and taking the boat’s weight. At the blue door, two knocks
+              set the wicker trembling. Play the Foley on its own, or compare the
+              film score with the full Gemini take.
+            </p>
+          </div>
+          <div class="sound-sheet">
+            <label for="sound-film" class="eyebrow" data-zh="选择影片原声"
+              >Listen to a film</label
+            ><select id="sound-film">
+              <option value="morning" data-zh="清晨的缆绳">
+                The Morning Line
+              </option>
+              <option value="bread" data-zh="升上楼的面包">
+                The Bread Lift
+              </option>
+            </select>
+            <div class="track-tabs">
+              <button
+                data-stem="score"
+                type="button"
+                aria-pressed="true"
+                data-zh="片中配乐"
+              >
+                Film score</button
+              ><button
+                data-stem="foley"
+                type="button"
+                aria-pressed="false"
+                data-zh="片中拟音"
+              >
+                Foley
+              </button><button data-stem="original" type="button" aria-pressed="false" data-zh="Gemini 完整原曲">Full Gemini take</button>
+            </div>
+            <p id="track-name" aria-live="polite">Slack Water</p>
+            <audio
+              id="audio"
+              controls
+              preload="none"
+              aria-label="The Morning Line, original score"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-score.m4a"
+            ></audio>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="section-wrap">
+        <div class="endlinks">
+          <a class="library" href="../../../?lang=en#library" data-zh="全部风格"
+            >All styles</a
+          ><a href="#quay" data-zh="回到速写簿">Back to the sketchbook</a>
+        </div>
+        <details>
+          <summary data-zh="制作手记、工程与署名">
+            Studio notes, projects &amp; credits
+          </summary>
+          <p data-zh="Google Gemini 为两片分别创作了《Slack Water》和《Up to the Blue Window》。Kokoro 提供英文旁白。两页滚动序幕取自成片。蓝门水彩习作由面包店的原始建筑图层分别输出线稿和彩稿。">
+            Google Gemini composed “Slack Water” and “Up to the Blue Window” for these films.
+            Kokoro voices the English narration. The two scrolling leaves use frames from the finished pictures. The blue-door study uses matching ink and colour passes from the bakery drawing.
+          </p>
+          <p>
+            <span data-zh="拟音剪取并混合了以下实录">The Foley edits and layers these recordings</span> ·
+            <a href="https://freesound.org/people/pfranzen/sounds/326351/">pfranzen · Bundle falling to ground</a> ·
+            <a href="https://freesound.org/people/matucha/sounds/439442/">matucha · basket_wicker_creak_01</a>
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+            <span data-zh="完整录音署名随可编辑工程提供。">The editable projects include the full recording credits.</span>
+          </p>
+          <p>
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-projects.zip"
+              data-zh="下载两部可编辑工程"
+              >Download both editable projects</a
+            >
+            ·
+            <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-skill.zip" data-zh="下载城市速写 Skill">Download the Urban Sketch skill</a>
+            ·
+            <a
+              href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/urban-sketch/"
+              data-zh="LemoLab 城市速写风格原作"
+              >Urban Sketch reference by LemoLab</a
+            >
+            ·
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/urban-sketch"
+              data-zh="绘制方法与授权"
+              >Drawing method &amp; licences</a
+            >
+          </p>
+          <film-agent-start style-id="urban-sketch"></film-agent-start>
+        </details>
+      </div>
+    </footer>
+  </body>
+</html>

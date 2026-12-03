@@ -11,12 +11,18 @@ changing local source alone does not publish it.
 
 ## Design and source
 
-`index.html` and `catalog/` contain the homepage. Its streaming-library layout uses
-forest black, warm white and coral, an original material-study hero, a searchable
-style collection and an authoring path. English and Chinese
-copy share the same layout; `?lang=en` / `?lang=zh` overrides the saved language.
-Motion respects `prefers-reduced-motion`. No framework, CDN, remote font or
-third-party script is needed.
+`index.html` and `catalog/` contain the homepage. The editing desk opens on a
+silent nine-second sequence of published frames from Paper Lightbox, Vermilion
+Paper Cut and Xuan Ink Wash. Native scrolling moves the playhead in either
+direction. The timeline supports dragging and frame stepping with the arrow
+keys, and the transport supports playback and jumps between cuts. The inspector
+opens the current film’s screening. The screen starts on a still and uses each
+style’s existing frame sheets as they load. Reduced motion disables scroll
+scrubbing and keeps manual controls available.
+
+The first-screen style link and `#library` both jump directly to the complete
+collection. English and Chinese copy share the layout, with separate public
+URLs. The desk uses Canvas 2D and native controls.
 
 Public builds add the commit revision to homepage asset URLs, catalog requests
 and frame previews. This avoids reusing assets from the previous deployment
@@ -27,14 +33,16 @@ showcase paths, as it does for the READMEs. Filters add only presentation metada
 in `catalog/studio.mjs`; an unfamiliar style still appears under All styles and
 in search. `docs/readme/frames.json` supplies undecorated film frames when present,
 with the registry preview as a fallback. [Preview credits](readme/README.md)
-remain with those images. The hero is an original, subject-independent SVG.
+remain with those images.
 
-Every Collection card opens the same style-detail layout, including Caption News.
-Cards with an existing page also have a separate, direct page link. The primary
-page is the registered `landing`, otherwise the first released showcase, otherwise
-the first local showcase. Style details show only that primary entrance under Films & showcase pages,
-followed by guides, prompts and the project creation command. Comparison and
-review pages remain reachable from the individual style pages.
+Every collection card opens the same style-details dialog. The sample action
+prefers the registered published preview. Style details link to the registered
+`landing`, the first released showcase, or the first local showcase in that
+order, then show guides, production facts and the creation prompt. The sticky
+toolbar keeps search, category filters and the two-style comparison available
+while browsing. Query, category and comparison selections carry across a reload
+or language change. Comparison shows real frames and the registered production
+facts side by side and can pass either style to the creation prompt.
 The bilingual READMEs and style index use the same page-selection rules.
 Readiness describes the reusable package. A displayed frame,
 a retained local film and a published sample remain separate states.
@@ -191,6 +199,7 @@ python3 scripts/fetch_demo.py --edition all
 With Python 3.11 or later:
 
 ```sh
+# Install jpegtran from jpeg-turbo (macOS) or libjpeg-turbo-progs (Ubuntu).
 python3 -m pip install -r scripts/pages-requirements.txt
 python3 scripts/build_pages.py
 python3 styles/whiteboard/studio/scripts/serve.py --port 8248 --directory .site
@@ -251,45 +260,22 @@ real text and links. The interactive catalog then enhances that same content.
   are present in initial HTML. `catalog/social-card.html` is the editable source
   for that card; render at 1200×630 and export the screenshot as JPEG.
 - Homepages use WebSite, CollectionPage and ItemList structured data. Guides use
-  WebPage and BreadcrumbList. Every page shares a SoftwareSourceCode entity
-  (repository, MIT licence, author with GitHub and X profiles) so search and AI
-  answers can identify the project. Markup describes visible content; it does not
+  WebPage and BreadcrumbList. Markup describes visible content; it does not
   promise rich results, AI recommendations or video eligibility.
-- Guide pages use the style's registered preview frame for Open Graph and Twitter
-  cards when that file is in the artifact; otherwise the shared social card.
-- Public showcase pages get WebPage and BreadcrumbList data (library → guide →
-  page). When the page's verified bundle has `media/films.json` or
-  `media/manifest.json` (Whiteboard: `demo-assets.json` editions and
-  `timeline.json`), each film with a title, an available poster and an MP4 also gets
-  a VideoObject, `og:video`, a `video:video` sitemap entry, and a collapsed,
-  crawlable list of chapters and transcript text. `uploadDate` is the Git commit time of the
-  style's pinned `demo-assets.json`; films without a poster or a commit
-  date are omitted rather than given invented values. Chapters are visible text,
-  not Clip markup, because the players do not accept a time URL parameter.
-- Bare showcase titles shorter than 45 characters are expanded to say whether the
-  page offers sample films or an interactive study.
 - The guide copy in `catalog/search-content.json` summarizes the owning
-  `STYLE.md` files: `use`, `method`, `check`, two or three `best_for` items and two
-  or three `faq` question/answer pairs shown as visible text (no FAQPage markup).
-  Add both languages when registering a style; the tests require every field. Keep methods
+  `STYLE.md` files. Add both languages when registering a style. Keep methods
   generic, source-linked and honest about reusable package capabilities.
 - `catalog/strings.mjs` is a JSON object exported as an ES module, shared by the
   build and the interactive catalog. Keep the object valid JSON.
 - Displayed documentation dates come from the relevant Git content history,
   not the current build time. Actions checks out full history for this reason.
-  Unknown legacy media modification dates are omitted from the sitemap.
+  The sitemap omits optional modification dates because a shared catalog or
+  template commit can touch the recorded date for many unrelated URLs.
 - `sitemap.xml` lists canonical public destinations only. Internal HTML inside
   release asset bundles gets `noindex, follow` and stays out of the sitemap.
   A missing page returns the Pages 404 status with a `noindex` error document.
-- `sitemap.xml` also carries `xhtml:link` language alternates matching each page's
-  hreflang links, and video entries for the films above.
 - `sitemap.txt` exposes the same canonical URLs as plain text for submission
   when the Search Console sitemap report cannot process the XML.
-- `llms.txt` at the site prefix is generated from `styles.json`, the shared strings
-  and the case list. It gives coding agents the tutorial, the agent instructions
-  (`AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, the `codex-film` skill, methods) and
-  one line per style with readiness and showcase URL. Google does not need it;
-  agents that read the convention do. It is not listed in the sitemap.
 
 Run `python3 -m unittest discover -s scripts -p 'test_*.py'` before publishing.
 The search tests inspect raw HTML, language pairs, canonical URLs, schema JSON,
@@ -466,8 +452,8 @@ JSON. `index.html` has matching English fallbacks. `styles.json` supplies all
 counts, readiness and capability facts; both README summaries and the detailed
 catalog are generated by `scripts/update_style_index.py`.
 
-`build_search.py` emits capability facts in the initial homepage cards and style
-guides, plus linked bilingual FAQ answers. `catalog/case-studies.json` describes
+`build_search.py` emits expandable capability facts in the static homepage cards
+and the style guides, plus linked bilingual FAQ answers. `catalog/case-studies.json` describes
 an existing public whiteboard sample; the builder adds `/cases/whiteboard-rebuild/`
 and `/zh/cases/whiteboard-rebuild/` to navigation and the sitemap. Its links pin
 code and released inputs, and its media measurements identify the actual playback
@@ -483,8 +469,7 @@ Search Console ownership, sitemap submission, indexing and AI referrals must be
 checked independently. A verification file or HTTP 200 does not establish them.
 The effective robots policy is at the origin root; a project robots.txt cannot
 set it. Follow [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): useful source-backed content and crawlable
-pages are the baseline, with no special AI schema or llms.txt requirement. The
-generated `llms.txt` serves coding agents, not Google ranking.
+pages are the baseline, with no special AI schema or llms.txt requirement.
 FAQ copy serves visitors; [FAQ rich results were retired](https://developers.google.com/search/updates#may-2026).
 
 ## Impasto Oil Painting
@@ -493,7 +478,9 @@ The [bilingual screening room](https://leoguolabs.github.io/codex-film-studio/st
 
 ## Colored-pencil field notes
 
-The [English](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en) and [Chinese](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh) editions share two full films, timed chapters, English transcripts, a movable pencil loupe and three listening choices per score. The screening MP4s stream from GitHub Releases. The checked Pages bundle supplies captions, posters, music and field recordings.
+The [English](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en) and [Chinese](https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh) editions follow a winged pine seed from the canopy to the forest floor as the visitor scrolls. In the clearing, each film has a silent looping preview, timed chapters and an English transcript. Visitors can listen to the original Gemini score, its film edit and the field recordings. The full films stream from GitHub Releases. The verified Pages bundle supplies both preview clips, captions, posters and audio.
+
+Vermilion Paper Cut has a bilingual [Paper Holds Light](../styles/papercut-red/showcase/index.html) screening page. Native scrolling moves through four actual film excerpts in either direction. The study buttons also work with reduced motion, and the complete English films feature chapter jumps, subtitles and narration text. Both Gemini scores can be heard as the original recording or as cut for the film, alongside the isolated paper Foley. The Pages bundle contains poster frames and film metadata. Indexed WebP strips, video and audio load from pinned Release assets, keeping the Pages site under its size limit. All Styles, both root README galleries and the style index open the page at its paper cover.
 
 ## Paper Lightbox
 
@@ -501,8 +488,27 @@ The [English](https://leoguolabs.github.io/codex-film-studio/styles/colored-penc
 
 ## Pop-Up Storybook
 
-Scroll through Lighthouse Point, the button crossing and the delivery in an illustrated book. The three page stops also work by keyboard. Reduced motion selects a still composition at each stop. Both English films have captions, a transcript, chapter seeks and separate music and paper Foley. The Pages archive contains the painted cutouts and chapter materials. The pinned GitHub Release streams the 720p web films and supplies the original 1080p downloads. [The Paper Coast](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en) · [纸上海岸](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh)
+Scroll through Lighthouse Point, the button crossing and the delivery in an illustrated book. The three page stops also work by keyboard. Reduced motion selects a still composition at each stop. Both English films have captions, a transcript, chapter seeks and separate music and paper Foley. Google Gemini generated *A Waltz for Paper Sails* for Nell’s journey and *Buttons and the Beetle* for Pip’s crossing. The Pages archive contains the painted cutouts and chapter materials. The pinned GitHub Release streams the 720p web films and supplies the original 1080p downloads. [The Paper Coast](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en) · [纸上海岸](https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh)
+
+[Into the Rings](https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en) follows the original flying lens from Saturn to a single water molecule. The wheel drives reversible optical transitions and the scale stops can be selected directly. The screening room presents both English shorts, chapter selections, transcripts, captions and separate score and effects tracks. Film masters stream from the Scale Zoom Release.
 
 ## Visual Investigation
 
 The wheel moves through Ingenuity’s shadow photograph and a measured HMI solar exposure. The screening includes both full English films, timed chapters, captions and the two isolated Gemini scores. [English](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh)
+
+## Island Post · Isometric Route Atlas
+
+Carry a postcard from North Quay to East Light with the wheel, then watch The Red Stamp and The Round Trip. The page includes scene selections, English transcripts, isolated scores and effects. [English](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh)
+
+- Public showcase pages get WebPage and BreadcrumbList data (library → guide →
+  page). When the page's verified bundle has `media/films.json` or
+  `media/manifest.json` (Whiteboard: `demo-assets.json` editions and
+  `timeline.json`), each film with a title, an available poster and an MP4 also gets
+  a VideoObject, `og:video`, a `video:video` sitemap entry, and a collapsed,
+  crawlable list of chapters and transcript text. `uploadDate` is the Git commit time of the
+  style's pinned `demo-assets.json`; films without a poster or a commit
+  date are omitted rather than given invented values. Chapters are visible text,
+  not Clip markup, because the players do not accept a time URL parameter.
+
+- Bare showcase titles shorter than 45 characters are expanded to say whether the
+  page offers sample films or an interactive study.

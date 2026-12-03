@@ -14,4 +14,4 @@ Give the register tool a visible edge and cast shadow as it aligns the opening r
 
 When choosing a medium view, project the mechanism, its numbered leaders and at least part of the parts table into the frame together. Give sheet titling enough time to be read before the large casting arrives. For a machine that closes on something, show the first gap and the final contact at the same scale or provide an identifiable fixed surface. Use raking light to reveal the material result. Return to a wide drawing for the inspector's impact, then move in to read the filing block. Align the Foley strike and one musical accent with the visible stamp.
 
-Match each recorded stroke, paper gesture and mechanical contact to the locked picture. Follow [Spotting the drawing by ear](starter/FOLEY.md).
+Spot the pencil, paper and bearing at the scale of the current view. Preserve the silence of a missed contact. Use the [recorded Foley workflow](starter/FOLEY.md) to place the attack on the touching frame and test it under the voice.

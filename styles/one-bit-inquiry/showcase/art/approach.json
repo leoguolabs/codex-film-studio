@@ -1,0 +1,17 @@
+{
+  "width": 800,
+  "height": 450,
+  "columns": 4,
+  "rows": 3,
+  "count": 72,
+  "startSeconds": 2.5,
+  "endSeconds": 29.9,
+  "sheets": [
+    "approach-00.webp",
+    "approach-01.webp",
+    "approach-02.webp",
+    "approach-03.webp",
+    "approach-04.webp",
+    "approach-05.webp"
+  ]
+}

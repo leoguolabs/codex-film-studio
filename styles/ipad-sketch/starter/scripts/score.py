@@ -64,4 +64,3 @@ env=np.minimum(1,np.clip((duration-sec)/2.4,0,1))
 for left,right in chart.get("rests",[]):
     env*=np.clip(np.maximum((left-sec)/.2,(sec-right)/.13),0,1)
 sf.write(midiwav,track*env[:,None],sr,subtype="PCM_24")
-

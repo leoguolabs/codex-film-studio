@@ -13,4 +13,3 @@ export function mulberry(seed) { return function () { seed |= 0; seed = seed + 0
 export const hash = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
 export const vnoise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u); };
 export const TAU = Math.PI * 2;
-

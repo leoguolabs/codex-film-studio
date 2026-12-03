@@ -39,4 +39,3 @@ try{
    const enc=spawnSync(process.env.PYTHON||'python3',['scripts/ffmpeg_serial.py','--','-loglevel','error','-y','-framerate','30','-i',folder+'/%05d.jpg','-i','audio/mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart',out],{stdio:'inherit'});if(enc.status!==0)throw Error('Encode failed. Frames retained in '+folder);fs.rmSync(folder,{recursive:true,force:true});console.log(out);
  }
 }finally{await browser?.close();server.closeAllConnections();server.close();}
-

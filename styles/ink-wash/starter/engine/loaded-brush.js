@@ -36,4 +36,3 @@ export function splinters(count,seed,particle){
     }
   };
 }
-

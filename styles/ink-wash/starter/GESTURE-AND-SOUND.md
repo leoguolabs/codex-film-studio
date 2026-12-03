@@ -22,4 +22,3 @@ Use `loadBrush(points, width, seed)` from `engine/loaded-brush.js` in setup or m
 ## Compare the release
 
 Keep the delivered predecessor. Find the first release frame in the reference, the predecessor and the candidate by looking at the drawings. Anchor a second comparison on those frame numbers in addition to the exhaustive whole-film comparison. With frame audits already available, run `python scripts/compare_release.py OUT --track Reference REF_AUDIT REF_FRAME --track Before OLD_AUDIT OLD_FRAME --track After NEW_AUDIT NEW_FRAME`. The output contains a per-frame CSV, a short-window measurement summary and chronological comparison sheets. Review the sheets and play the actual cuts at normal speed. Pixel displacement includes moving figures, camera and paper. Use it to find weak or excessive passages, and judge the painted pressure, silhouette and cause-and-effect separately.
-

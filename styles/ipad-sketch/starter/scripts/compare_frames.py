@@ -177,4 +177,3 @@ if __name__=="__main__":
             while active_ffmpeg():time.sleep(2)
             scan(a.video,a.out)
     else:compare(a.reference,a.film,a.roles,a.out)
-

@@ -71,4 +71,3 @@ for start in range(0, len(offsets), 8):
                 sheet.paste(picture.resize((240, 135), Image.Resampling.LANCZOS), (x, y))
             captions.text((x + 3, y + 136), f"{label}  {index}  ({offset:+d})", fill="white")
     sheet.save(args.output / f"strip-{start:04d}.jpg", quality=92)
-

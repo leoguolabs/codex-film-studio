@@ -27,4 +27,3 @@ export function projector(){const c=createCanvas(1280,720),g=c.getContext('2d');
  path(g,`M ${x} ${y} l ${hash(f+j)*2-1} ${270+hash(tick+90)*410}`,null,.6+hash(tick)*.6,hash(tick+1)>.47?'#e6e2d588':'#17161165')}
  for(let j=0;j<6;j++){let n=f*91+j*23;oval(g,hash(n+3)*960,hash(n+6)*720,.7+hash(n+1)*1.8,.55+hash(n+8),hash(n)>.58?'#f5f2e8a0':'#171712ad',0,hash(n+7)*3)}
  g.drawImage(veil,0,0);g.strokeStyle='#19181366';g.lineWidth=6;g.stroke();g.restore();return c}}
-

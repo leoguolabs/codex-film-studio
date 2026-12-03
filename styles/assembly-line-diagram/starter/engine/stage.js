@@ -45,4 +45,3 @@ function svgAt(frame) {
   out('<g transform="translate(960 540) scale('+cam.z+') translate('+(-cam.x)+' '+(-cam.y)+')">');
   world(t);out('</g>');ZL=1;KS=1;overlay(t);captionTicket(t);out('</svg>');return S.join('');
 }
-

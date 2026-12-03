@@ -13,3 +13,5 @@ Short English speech lines can sit in quiet areas with a translucent bottom-cent
 When the subject has few source objects, make their metadata do some acting. A single crop or transient can momentarily fill the screen, then become one identifiable item in a much larger field of matches. Increase apparent density through depth and score-timed arrivals. Hold the camera still at the moment of decision. Check the largest numeral against the source window at phone size. Track its actual point of origin through magnification and the return. Preserve each shot's underlying UI when removing layers.
 
 At a decisive contact, inspect the last still frame, the first two attack frames and the settling exposure side by side. When many small sources travel at once, let a short bloom identify the emitting control and draw tapered trails from their actual paths. The brightest point of the attack should have the same position as the operation in the preceding shot.
+
+For the interface soundtrack, distinguish the frame of the press, the motion and the landing. Follow the production kit’s FOLEY.md to mark a recording, vary repeated contacts and check the final mix against picture.

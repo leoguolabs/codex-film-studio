@@ -116,4 +116,3 @@ for name,stem in [('voice',voice),('score',score),('foley',effects),('mix',mix)]
     sf.write(folder/(name+'.wav'),stem,rate,subtype='PCM_24')
 timeline_file.write_text(json.dumps(film,indent=2)+'\n')
 (root/'captions.srt').write_text('\n'.join(srt)+'\n')
-

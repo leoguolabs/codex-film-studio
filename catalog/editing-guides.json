@@ -1,0 +1,314 @@
+[
+  {
+    "path": "guides/choose-video-editing-software/",
+    "frame": "city-symphony",
+    "en": {
+      "heading": "How to Choose Video Editing Software for Your Footage",
+      "description": "Compare a free timeline editor, an online video trimmer and a Codex workflow for captioned or animated films. Choose by your source material and the edit you need.",
+      "intro": "What do you want to change? To shorten one clip, use an online video trimmer. To pick exact frames across several takes, use a timeline editor. If you need to revise the same narrated film in several formats, an editable Codex project can keep the script, captions and shots together.",
+      "caption": "City Symphony, a film cut from location footage",
+      "sections": [
+        {
+          "id": "trim",
+          "heading": "I just need to trim one video. What should I use?",
+          "paragraphs": [
+            "For a screen recording with three seconds of setup at the start, an online video editor such as Clipchamp is enough. Import the clip, drag the left trim handle past the setup, then play from the new first frame. To remove a mistake in the middle, split on both sides and listen across the join before exporting."
+          ],
+          "links": [
+            {
+              "label": "Clipchamp’s illustrated trimming steps",
+              "href": "https://clipchamp.com/en/video-trimmer/"
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "heading": "Which free video editor gives me frame-by-frame control?",
+          "paragraphs": [
+            "Shotcut is free, open-source video editing software with a multitrack timeline. Put two takes on the timeline, choose where to cut from the wide shot to the close-up, then play through with the dialogue audible. If the speaker repeats a word or a hand jumps position, move the cut. Choose this route when seeing each frame determines your next edit."
+          ],
+          "links": [
+            {
+              "label": "Shotcut’s supported editing features",
+              "href": "https://www.shotcut.org/features/"
+            }
+          ]
+        },
+        {
+          "id": "ai-editor",
+          "heading": "When would I use Codex for AI video editing?",
+          "paragraphs": [
+            "Use Codex Film Studio when an edit changes several parts of a film at once. Suppose your 90-second horizontal explainer needs a 30-second vertical version. Give Codex the source project, the sentence that must survive and the target frame. It can revise the shot order, caption timing and layout in a separate project and render an MP4. You can inspect and change the project again.",
+            "The studio runs through a local coding agent. Bring the footage or an editable project, any required fonts and usable audio. With only a flattened MP4, burned-in text and mixed audio are already part of that export. Recover the original tracks if you need to change an individual voice or title."
+          ],
+          "links": [
+            {
+              "label": "Edit a captioned video with Codex",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            },
+            {
+              "label": "How alternate aspect ratios are composed",
+              "href": "{repo}/blob/main/methods/aspect-ratio-editions.md"
+            }
+          ]
+        },
+        {
+          "id": "from-scratch",
+          "heading": "What if I have a script and no footage?",
+          "paragraphs": [
+            "For a diagram that appears as the narrator explains it, begin with a whiteboard scene. For recorded street scenes cut to music, begin with footage. The whiteboard walkthrough lists exactly which recordings, timing files and editable scenes are available for the published three-minute film."
+          ],
+          "links": [
+            {
+              "label": "Inspect the published whiteboard project",
+              "href": "{home}cases/whiteboard-rebuild/"
+            },
+            {
+              "label": "Choose an animation style for your subject",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "视频剪辑软件怎么选？从手上的素材开始",
+      "description": "按素材和任务选择免费时间线剪辑软件、在线裁剪工具或 Codex 工作流，了解已有素材、旁白和字幕分别怎么改。",
+      "intro": "先看你要改什么。只想去掉录像开头几秒，用在线剪辑工具就够了。需要在两条素材之间逐帧找切点，选时间线剪辑软件。同一段解说要改成横竖两版，还要同步改字幕和画面，可以交给 Codex 在可编辑工程里一起处理。",
+      "caption": "城市交响曲样片中的实拍镜头",
+      "sections": [
+        {
+          "id": "trim",
+          "heading": "只剪掉开头、结尾或中间一段，用什么工具？",
+          "paragraphs": [
+            "比如录屏开头有三秒钟在找窗口。用 Clipchamp 这样的在线剪辑工具导入录像，把左侧裁剪手柄拖到窗口出现的第一帧，再从头播放。若要删掉中间说错的一句，在这句前后各切一次，删除后听听两句话能否自然接上。"
+          ],
+          "links": [
+            {
+              "label": "Clipchamp 官方裁剪图解",
+              "href": "https://clipchamp.com/en/video-trimmer/"
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "heading": "哪种免费剪辑软件适合逐帧选切点？",
+          "paragraphs": [
+            "Shotcut 是免费的开源桌面剪辑软件，有多轨时间线。把全景和特写排在时间线上，找出手碰到物体的那一帧，再决定何时切到特写。连着对白播放一遍，如果动作跳了一下，或有半个词重复了，就挪动切点。需要反复盯着画面做这种判断时，时间线最顺手。"
+          ],
+          "links": [
+            {
+              "label": "Shotcut 官方功能说明",
+              "href": "https://www.shotcut.org/features/"
+            }
+          ]
+        },
+        {
+          "id": "ai-editor",
+          "heading": "什么剪辑任务适合用 Codex？",
+          "paragraphs": [
+            "比如把 90 秒横屏讲解改成 30 秒竖屏。把原工程、必须保留的一句话和目标画幅交给 Codex。它可以在一个独立工程里改镜头顺序、重排字幕和构图，导出 MP4。后续若要换一句旁白，还可以继续改工程。",
+            "Codex Film Studio 通过本地编程助手工作。准备好有权使用的素材、字体和音频。如果手上只有压制好的 MP4，烧录字幕已经嵌进画面，声音也可能混成了一轨。只想改一个标题或一条人声时，先找原始工程和分轨。"
+          ],
+          "links": [
+            {
+              "label": "用 Codex 剪一条带字幕的视频",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            },
+            {
+              "label": "横竖屏版本的构图方法",
+              "href": "{repo}/blob/main/methods/aspect-ratio-editions.md"
+            }
+          ]
+        },
+        {
+          "id": "from-scratch",
+          "heading": "只有文案，还没有拍摄素材，怎么开始？",
+          "paragraphs": [
+            "如果想让图解跟着旁白逐步出现，可以从白板风格开始。想让街头景象随音乐切换，就先准备实拍片段。三分钟白板样片的制作案例列出了公开的录音、时间轴和可编辑场景，可以先看清楚做一版需要哪些输入。"
+          ],
+          "links": [
+            {
+              "label": "查看白板样片的公开工程与素材",
+              "href": "{home}cases/whiteboard-rebuild/"
+            },
+            {
+              "label": "按题材挑选动画风格",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "guides/how-to-edit-a-video-with-codex/",
+    "frame": "caption-news",
+    "en": {
+      "heading": "How to Edit a Video with Codex, Subtitles and Music",
+      "description": "Turn existing footage into a captioned cut with Codex Film Studio. Follow a worked timing example, add music under speech and check a vertical MP4 export.",
+      "intro": "Start with the spoken line you want the audience to remember. Cut the footage around that line, time the subtitles to the edited speech, then mix the music. You can check the timing against the downloadable subtitles and chapter markers from our published Caption News film.",
+      "caption": "A vertical frame from the Caption News film",
+      "sections": [
+        {
+          "id": "rough-cut",
+          "heading": "How do I turn existing footage into a rough cut?",
+          "paragraphs": [
+            "Open Codex Film Studio in your local agent and give it the source clips, their usable sound and your target length. Identify the action or sentence that must survive. For a ten-second demonstration, keep the hand reaching for the control, the press and the visible result. Trim the wait before the reach. If a step is still unclear, show it longer before adding a caption.",
+            "You can ask Codex, “Edit my clips into a 30-second vertical explainer. Keep the full demonstration and my final spoken sentence. Show me the rough cut before adding music. Deliver an MP4, editable project and a separate subtitle file.”"
+          ],
+          "links": [
+            {
+              "label": "Set up the film project",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "How to revise a cut and keep its source",
+              "href": "{repo}/blob/main/methods/revision-delivery.md"
+            }
+          ]
+        },
+        {
+          "id": "subtitles",
+          "heading": "How do I add subtitles to a video and keep them in sync?",
+          "paragraphs": [
+            "Time each subtitle against the final spoken take. Split at a phrase boundary, keep names and numbers together, and play the first and last cue after every trim. Save SRT if another editor needs the text and timing. WebVTT can supply selectable captions to a web player.",
+            "In the released Caption News WebVTT, cue 1 starts at 00:00:00.467 and ends at 00:00:03.533. Cue 2 starts at 00:00:03.733. There is a 0.200-second gap. If you remove 0.400 seconds from the very start, and both cues survive the edit, the first cue now starts at 00:00:00.067. Check it against the voice before applying the same offset to the rest."
+          ],
+          "links": [
+            {
+              "label": "Read the actual WebVTT cues",
+              "href": "{base}styles/caption-news/showcase/media/captions.vtt"
+            },
+            {
+              "label": "Open the matching SRT subtitle file",
+              "href": "{base}styles/caption-news/showcase/media/captions.srt"
+            },
+            {
+              "label": "Watch the captioned film",
+              "href": "{base}styles/caption-news/showcase/#screening"
+            }
+          ]
+        },
+        {
+          "id": "music",
+          "heading": "How do I add music without covering the voice?",
+          "paragraphs": [
+            "Place a music track you have permission to use under the rough cut. Start lowering the music just before the first spoken word, then raise it over a musical phrase after the sentence. Let one passage continue across camera cuts. Play the export from several seconds before the join and listen for a doubled beat or a swallowed last word."
+          ],
+          "links": [
+            {
+              "label": "Music levels, fades and joins in the studio workflow",
+              "href": "{repo}/blob/main/methods/music-continuity.md"
+            }
+          ]
+        },
+        {
+          "id": "export",
+          "heading": "What should I check in the vertical MP4?",
+          "paragraphs": [
+            "Reframe around the action and leave space for the longest caption. Watch the export at phone size. Can you read the line while still seeing what the hand does? Play through the first cut, seek into the middle, then watch the ending. Keep the accepted source project, the MP4 and subtitle file together.",
+            "For a concrete comparison, the published Caption News preview is 720 × 1280 at 30 fps. Its first chapter ends at 28.8 seconds. Open the clip around that boundary and compare the transition with the chapter times in the release manifest."
+          ],
+          "links": [
+            {
+              "label": "Play the cut around 28.8 seconds",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=27,31"
+            },
+            {
+              "label": "Check the release dimensions and chapter times",
+              "href": "{base}styles/caption-news/showcase/media/manifest.json"
+            },
+            {
+              "label": "Compare editing software for other jobs",
+              "href": "{home}guides/choose-video-editing-software/"
+            }
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "怎么用 Codex 剪视频、加字幕和配乐",
+      "description": "用已有素材剪出粗剪版，对照真实字幕文件学习时间码，为旁白配乐，并检查竖屏 MP4 和可编辑工程。",
+      "intro": "先选一句观众看完要记住的话。围绕它剪素材，按剪好的原声排字幕，最后给人声配乐。下面用字幕新闻样片的公开字幕文件和章节时间，说明删掉片头后应该怎样移动字幕。",
+      "caption": "字幕新闻样片中的竖屏画面",
+      "sections": [
+        {
+          "id": "rough-cut",
+          "heading": "怎么把已有素材剪成粗剪版？",
+          "paragraphs": [
+            "在本地助手中打开 Codex Film Studio，提供源片、可用声音和目标时长，指明必须保留的动作或原话。比如做十秒钟的操作演示，保留伸手、按键、结果出现这三个动作，先剪掉伸手之前的等待。如果按键过程看不清，就给它多留几帧。",
+            "可以这样提要求，“用我的素材剪一条 30 秒竖屏讲解，保留完整演示和我最后说的那句话。配乐前先给我看粗剪。交付 MP4、可编辑工程和独立字幕文件。”"
+          ],
+          "links": [
+            {
+              "label": "建立 Codex 影片工程",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "剪辑修订与原始工程保留方法",
+              "href": "{repo}/blob/main/methods/revision-delivery.md"
+            }
+          ]
+        },
+        {
+          "id": "subtitles",
+          "heading": "视频怎么加字幕，剪掉片头后还能对得上？",
+          "paragraphs": [
+            "用最终采用的录音定时间，在一句话自然停顿的地方断开，姓名和数字尽量放在一起。每次剪短后都播放第一条和最后一条字幕。还要交给其他剪辑软件修改时，可以保留 SRT。网页播放器的可切换字幕可以用 WebVTT。",
+            "打开字幕新闻样片的 WebVTT，第一条从 00:00:00.467 到 00:00:03.533，第二条从 00:00:03.733 开始，两条相隔 0.200 秒。如果只删掉开头 0.400 秒，两条字幕都完整保留，第一条就该从 00:00:00.067 开始。先试听这一句，再决定后面的字幕是否都能按相同偏移量调整。"
+          ],
+          "links": [
+            {
+              "label": "对照样片的 WebVTT 时间码",
+              "href": "{base}styles/caption-news/showcase/media/captions.vtt"
+            },
+            {
+              "label": "打开同一版的 SRT 字幕",
+              "href": "{base}styles/caption-news/showcase/media/captions.srt"
+            },
+            {
+              "label": "观看带字幕的样片",
+              "href": "{base}styles/caption-news/showcase/#screening"
+            }
+          ]
+        },
+        {
+          "id": "music",
+          "heading": "怎么给视频加音乐，又能听清旁白？",
+          "paragraphs": [
+            "把有权使用的音乐放在粗剪版下面。人声出来前一点开始压低音乐，说完后沿着乐句慢慢推回。两个镜头可以共用一段连续音乐。在导出的成片里，从切点前几秒开始听，留意有没有重复的鼓点，或句尾被音乐盖住。"
+          ],
+          "links": [
+            {
+              "label": "工作室的配乐衔接与音量处理方法",
+              "href": "{repo}/blob/main/methods/music-continuity.md"
+            }
+          ]
+        },
+        {
+          "id": "export",
+          "heading": "竖屏导出后要检查什么？",
+          "paragraphs": [
+            "按主体动作重新构图，给最长的一条字幕留足位置。用手机大小播放，看看读字时还能不能看清手上的动作。播放第一处剪切，拖到中段，再看结尾。将这版使用的可编辑工程、MP4 和字幕放在一起。",
+            "公开的字幕新闻预览是 720 × 1280、每秒 30 帧。第一章在 28.8 秒结束。可以直接播放切点前后几秒，再对照发布清单里的章节时间。"
+          ],
+          "links": [
+            {
+              "label": "播放 28.8 秒切点前后",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=27,31"
+            },
+            {
+              "label": "核对样片的尺寸和章节时间",
+              "href": "{base}styles/caption-news/showcase/media/manifest.json"
+            },
+            {
+              "label": "按任务比较剪辑软件",
+              "href": "{home}guides/choose-video-editing-software/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -45,7 +45,7 @@ def lightbox_python():
                                 capture_output=True, text=True)
         if result.returncode == 0:
             return result.stdout.strip()
-    raise SystemExit("Voice preparation requires Python 3.11, 3.12 or 3.13.")
+    raise SystemExit("Paper Lightbox voice preparation requires Python 3.11, 3.12 or 3.13.")
 
 
 def doctor(style):
@@ -57,20 +57,22 @@ def doctor(style):
         problems.append("Install Python 3.11+ with venv and run this launcher with it.")
     media = [("ffmpeg", "install FFmpeg with libx264 and AAC"),
              ("ffprobe", "install the FFmpeg tools including ffprobe")]
-    if style in {"scratch-film", "visual-investigation", "city-symphony", "countdown", "line-cutaway", "scale-zoom", "vintage-collage", "popup-storybook"}:
+    if style in {"popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage", "visual-investigation"}:
         build_tools = []
-    elif style == "silhouette-rhythm":
-        if sys.platform != "darwin":
-            problems.append("The silhouette renderer requires macOS WebKit and the Swift toolchain.")
-        build_tools = [("swiftc", "install the Xcode command-line tools"),
-                       ("fluidsynth", "install FluidSynth for the MIDI score")]
     elif style == "bauhaus-shapes":
         build_tools = [("fluidsynth", "install FluidSynth for the MIDI score")]
     elif style == "pop-art":
         if sys.platform != "darwin":
-            problems.append("The screen-print exposure worker requires macOS WebKit.")
-        build_tools = [("swift", "install the Xcode command-line tools"),
-                       ("fluidsynth", "install FluidSynth for the MIDI score")]
+            problems.append("The print renderer uses WebKit on macOS.")
+        build_tools = [("swift", "install the Xcode command-line tools"), ("fluidsynth", "install FluidSynth for MIDI sketches")]
+    elif style == "silhouette-rhythm":
+        if sys.platform != "darwin":
+            problems.append("The silhouette renderer uses WebKit on macOS.")
+        build_tools = [("swiftc", "install the Xcode command-line tools")]
+    elif style == "stained-glass":
+        if sys.platform != "darwin":
+            problems.append("The stained-glass renderer uses WebKit on macOS.")
+        build_tools = [("swift", "install the Xcode command-line tools")]
     elif style == "workbench-clay":
         if sys.platform != "darwin":
             problems.append("The miniature renderer requires a macOS Metal device.")
@@ -78,17 +80,26 @@ def doctor(style):
     else:
         build_tools = [("node", f"install Node.js {minimum}+ with npm (Node 24 is used in CI)"),
                        ("npm", "install npm with Node.js")]
+    if style == "stick-explainer":
+        build_tools.extend([("fluidsynth", "install FluidSynth for the score"),
+                            ("espeak-ng", "install eSpeak NG for English narration")])
     for name, hint in build_tools + media:
         exe = shutil.which(name)
         if not exe:
             problems.append(f"{name} missing: {hint}.")
             continue
         command = [exe]
-        if style in {"dark-keynote", "assembly-line-diagram", "city-symphony", "countdown", "ink-wash", "papercut-red", "paper-lantern", "shadow-puppet", "sketchnote", "line-cutaway", "scale-zoom", "vintage-collage", "risograph"} and name == "ffmpeg":
+        if style in {"silhouette-rhythm", "stick-explainer"} and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles" / style / "starter/ffmpeg_serial.py"), "--"]
+        if style in {"assembly-line-diagram", "ink-wash", "papercut-red", "paper-lantern", "shadow-puppet", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} and name == "ffmpeg":
             gate = ROOT / "styles" / style / "starter/scripts/ffmpeg_serial.py"
             command = [sys.executable, str(gate), "--"]
-        if style in {"scratch-film", "bauhaus-shapes", "silhouette-rhythm", "pop-art"} and name == "ffmpeg":
-            command = [sys.executable, str(ROOT / f"styles/{style}/starter/ffmpeg_serial.py"), "--"]
+        if style == "stained-glass" and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles/stained-glass/starter/ffmpeg_gate.py")]
+        if style == "pop-art" and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles/pop-art/starter/ffmpeg_serial.py"), "--"]
+        if style == "bauhaus-shapes" and name == "ffmpeg":
+            command = [sys.executable, str(ROOT / "styles/bauhaus-shapes/starter/ffmpeg_serial.py"), "--"]
         if style == "popup-storybook" and name == "ffmpeg":
             command = [sys.executable, str(ROOT / "styles/popup-storybook/starter/engine/ffmpeg_serial.py"), "--"]
         proc = subprocess.run([*command, "-version" if name.startswith("ff") else "--version"],
@@ -116,55 +127,48 @@ def prepare(project):
     project = project.resolve()
     if project == PACKAGE or PACKAGE in project.parents or not (project / "STYLE.md").is_file():
         raise SystemExit("Select a generated production project outside the plugin.")
-    style = None
-    if (project / "lib/expose.js").is_file() and (project / "lib/post.js").is_file() and (project / "content/film.json").is_file():
-        style = "night-shift-cels"
-    elif (project / "engine/pop.js").is_file() and (project / "stage.js").is_file():
-        style = "pop-art"
-    elif (project / "engine/glyphs.json").is_file() and (project / "engine/ink.js").is_file() and (project / "engine/stage.js").is_file():
+    whiteboard = (project / "scripts/import_audio.py").is_file()
+    native_clay = (project / "engine/stage.metal").is_file()
+    ink_wash = (project / "engine/ink.js").is_file() and (project / "engine/comp.js").is_file()
+    paper_cut = (project / "engine/paper.mjs").is_file() and (project / "scripts/replace_score.py").is_file()
+    style = ("papercut-red" if paper_cut else "ink-wash" if ink_wash else
+             "workbench-clay" if native_clay else "whiteboard" if whiteboard else None)
+    if all((project / "engine" / file).is_file() for file in ("glyphs.json", "ink.js", "stage.js")):
         style = "assembly-line-diagram"
-    elif (project / "engine/riso.js").is_file() and (project / "engine/studio.js").is_file():
-        style = "risograph"
-    elif (project / "engine/sheet.js").is_file() and (project / "engine/paper.js").is_file():
-        style = "blueprint"
-    elif (project / "engine/sky.js").is_file() and (project / "engine/stage.js").is_file():
-        style = "silhouette-rhythm"
-    elif (project / "emulsion.py").is_file() and (project / "sound.py").is_file():
-        style = "scratch-film"
-    elif (project / "plate.py").is_file() and (project / "sound.py").is_file():
-        style = "bauhaus-shapes"
-    elif (project / "engine/stage.metal").is_file():
-        style = "workbench-clay"
-    elif (project / "engine/comp.js").is_file() and (project / "engine/ink.js").is_file():
-        style = "ink-wash"
-    elif (project / "lib/stage.mjs").is_file() and (project / "content/score.json").is_file() and (project / "package.json").is_file() and json.loads((project / "package.json").read_text()).get("name") == "dark-keynote":
-        style = "dark-keynote"
-    elif (project / "scripts/desk.py").is_file() and (project / "scripts/render.py").is_file():
-        style = "visual-investigation"
-    elif (project / "stage.py").is_file() and (project / "printmaking.py").is_file():
-        style = "vintage-collage"
-    elif (project / "stage.py").is_file() and (project / "guide.py").is_file():
-        style = "scale-zoom"
-    elif (project / "engine/book.py").is_file() and (project / "content/book.json").is_file():
-        style = "popup-storybook"
-    elif (project / "engine/plate.py").is_file() and (project / "engine/solid.py").is_file():
-        style = "line-cutaway"
-    elif (project / "engine/note.mjs").is_file():
-        style = "sketchnote"
-    elif (project / "engine/theatre.js").is_file():
+    if (project / "engine/theatre.js").is_file() and (project / "engine/carve.js").is_file():
         style = "shadow-puppet"
-    elif (project / "engine/box.js").is_file():
+    if (project / "engine/box.js").is_file() and (project / "engine/post.js").is_file():
         style = "paper-lantern"
-    elif (project / "engine/paper.mjs").is_file() and (project / "scripts/mix.py").is_file():
-        style = "papercut-red"
-    elif (project / "scripts/countdown.py").is_file():
-        style = "countdown"
-    elif (project / "scripts/print_look.py").is_file():
-        style = "city-symphony"
-    elif (project / "scripts/import_audio.py").is_file():
-        style = "whiteboard"
+    if (project / "engine/book.py").is_file() and (project / "content/book.json").is_file():
+        style = "popup-storybook"
+    if (project / "engine/plate.py").is_file() and (project / "engine/lettering.py").is_file():
+        style = "line-cutaway"
+    if (project / "guide.py").is_file() and (project / "stage.py").is_file():
+        style = "scale-zoom"
+    if (project / "scripts/desk.py").is_file() and (project / "scripts/render.py").is_file():
+        style = "visual-investigation"
+    if (project / "printmaking.py").is_file() and (project / "stage.py").is_file():
+        style = "vintage-collage"
+    if (project / "engine/note.mjs").is_file():
+        style = "sketchnote"
+    if (project / "engine/riso.js").is_file():
+        style = "risograph"
+    if (project / "plate.py").is_file() and (project / "sound.py").is_file():
+        style = "bauhaus-shapes"
+    if (project / "engine/glass.js").is_file() and (project / "worker.swift").is_file():
+        style = "stained-glass"
+    if (project / "engine/pop.js").is_file() and (project / "stage.js").is_file():
+        style = "pop-art"
+    if (project / "engine/sky.js").is_file() and (project / "engine/stage.js").is_file():
+        style = "silhouette-rhythm"
+    if (project / "engine/sheet.js").is_file() and (project / "engine/paper.js").is_file():
+        style = "blueprint"
     if (project / "puppet.js").is_file() and (project / "paper.js").is_file():
         style = "spy-titles"
+    if (project / "rig.mjs").is_file() and (project / "LICENSE-rig.txt").is_file():
+        style = "stick-explainer"
+    if (project / "lib/expose.js").is_file() and (project / "lib/post.js").is_file():
+        style = "night-shift-cels"
     doctor(style)
 
     def run(cmd):
@@ -172,26 +176,19 @@ def prepare(project):
 
     if (project / "package-lock.json").is_file():
         run(["npm", "ci"])
-        if ((style == "risograph" and not os.environ.get("RISO_CHROMIUM")) or
-                (style == "night-shift-cels" and not os.environ.get("CEL_RENDER_BROWSER"))):
+        if style == "risograph" and not os.environ.get("RISO_CHROMIUM"):
+            run(["npx", "playwright-core", "install", "chromium"])
+        if style == "night-shift-cels" and not os.environ.get("CEL_RENDER_BROWSER"):
             run(["npx", "playwright-core", "install", "chromium"])
         scripts = json.loads((project / "package.json").read_text()).get("scripts", {})
         if "setup-renderer" in scripts:
             run(["npm", "run", "setup-renderer"])
         if "doctor" in scripts:
             run(["npm", "run", "doctor"])
-    if style is not None:
-        python = lightbox_python() if style in {"scratch-film", "dark-keynote", "assembly-line-diagram", "blueprint", "spy-titles", "pop-art", "silhouette-rhythm", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "sketchnote", "line-cutaway", "scale-zoom", "vintage-collage", "popup-storybook", "risograph"} else sys.executable
-        if style == "night-shift-cels" and shutil.which("uv"):
-            preferred = subprocess.run(["uv", "python", "find", "3.11"], capture_output=True, text=True)
-            if preferred.returncode == 0:
-                python = preferred.stdout.strip()
+    if style or (project / "scripts/paper_sound.py").is_file():
+        python = lightbox_python() if style in {"night-shift-cels", "assembly-line-diagram", "blueprint", "spy-titles", "silhouette-rhythm", "pop-art", "stained-glass", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "popup-storybook", "line-cutaway", "sketchnote", "risograph", "scale-zoom", "vintage-collage"} else sys.executable
         run([python, "-m", "venv", ".venv"])
-        env_python = str(project / ".venv/bin/python")
-        if style in {"scratch-film", "dark-keynote", "night-shift-cels", "assembly-line-diagram", "pop-art", "silhouette-rhythm", "bauhaus-shapes", "paper-lantern", "shadow-puppet", "sketchnote", "line-cutaway", "scale-zoom", "vintage-collage", "popup-storybook"} and shutil.which("uv"):
-            run(["uv", "pip", "install", "--python", env_python, "-r", "requirements.txt"])
-        else:
-            run([env_python, "-m", "pip", "install", "-r", "requirements.txt"])
+        run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
         print("Read STYLE.md and the project README for authoring and renderer requirements.")
 

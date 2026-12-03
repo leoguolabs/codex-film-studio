@@ -21,4 +21,3 @@ else {
  for(let i=0;i<frames;i++){if(!proc.stdin.write(frame(i).data()))await once(proc.stdin,'drain')}
  proc.stdin.end();const [code]=await done;if(code)throw Error('FFmpeg failed: '+code)
 }
-

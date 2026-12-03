@@ -7,3 +7,5 @@ For local English Kokoro recordings, install kokoro-onnx, soundfile and numpy. S
 Run `node scripts/render.mjs still FRAME media/still.png` to check the composition and `npm run build -- media/film.mp4` for the full film. The encoder waits for other running FFmpeg processes. Retain the pictured actions, take timings, final AAC and native-size frames for review.
 
 For a frame-addressed score, fill content/score.json with the total picture frames and your events. Each event has a frame, kind, linear gain and optional stereo pan from −1 to 1. A mallet or tick uses a MIDI note number and optional decay length in seconds. A recording uses its relative WAV path and a stem of music or contacts. Run `python scripts/mix.py` with NumPy, SciPy and SoundFile to mix these events and the measured narration into four stereo WAV files. Author the rhythm and pitches to the picture.
+
+For material-based sound effects, follow FOLEY.md in the starter kit. The marked-contact event aligns the attack inside a recording to its picture frame.

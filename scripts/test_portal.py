@@ -63,8 +63,19 @@ class PortalTests(unittest.TestCase):
                                 'sha256': 'unchanged-media-digest'}]}))
                         preview_movies += name.endswith('.mp4')
                     published_roots[style['id']] = source
-            build_site(demo, output, 'portal-test', published_roots)
+            build_site(demo, output, 'portal-test', published_roots, web_gallery=True)
             for style in catalog['styles']:
+                landing = style.get('landing', {})
+                for suffix in ('.webp', '.avif'):
+                    pin = landing.get(f'pinned_{suffix[1:]}_revision')
+                    if not pin:
+                        continue
+                    sources = [landing['page'], *landing['assets']]
+                    pages = [name for name in sources if Path(name).suffix in {'.html', '.mjs', '.css'}]
+                    public_text = '\n'.join((output / name).read_text() for name in pages)
+                    for image in (name for name in sources if name.endswith(suffix)):
+                        self.assertIn(f'/{pin}/{image}', public_text)
+                        self.assertFalse((output / image).exists())
                 if source := published_roots.get(style['id']):
                     for manifest_file in source.rglob('films.json'):
                         relative=Path(style['landing']['page']).parent / manifest_file.relative_to(source)
@@ -73,14 +84,30 @@ class PortalTests(unittest.TestCase):
                         self.assertEqual(film['sha256'], 'unchanged-media-digest')
                         self.assertIn('github.com/visiontrail/',manifest_file.read_text())
             homepage = (output / 'index.html').read_text()
-            for asset in ['catalog/studio.mjs', 'catalog/studio.css', 'catalog/hero.svg',
+            for asset in ['catalog/studio.mjs', 'catalog/studio.css',
                           'catalog/brand.css', 'catalog/brand/studio-logo.svg']:
                 self.assertIn(f'{asset}?v=portal-test', homepage)
-            for asset in ['catalog/home-theme.css', 'catalog/home-theme.js']:
+            reel = json.loads((output / 'catalog/desk-reel.json').read_text())
+            cut_ids = [cut['id'] for cut in reel['cuts']]
+            self.assertEqual(len(cut_ids), len(set(cut_ids)))
+            registered_ids = [entry['id'] for entry in catalog['styles']]
+            premieres = {cut['id']: cut for cut in reel['cuts'] if cut['id'] not in registered_ids}
+            desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
+                           'catalog/edit-desk.css', 'catalog/edit-desk.mjs']
+            for asset in desk_assets:
                 self.assertTrue((output / asset).is_file())
-                for relative in ['index.html', 'zh/index.html']:
-                    self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"',
-                                  (output / relative).read_text())
+            for relative in ['index.html', 'zh/index.html']:
+                html = (output / relative).read_text()
+                self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
+                extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
+                self.assertCountEqual(cut_ids + extras, [*registered_ids, *premieres])
+                for cut in premieres.values():
+                    preview = cut['stylePreview']
+                    name = preview['name_zh' if relative.startswith('zh/') else 'name']
+                    self.assertIn(f'title="{name}"', html)
+                    self.assertIn(f'src="{preview["preview"]}"', html)
+                for asset in desk_assets:
+                    self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"', html)
             self.assertTrue((output / 'catalog/agent-start.mjs').is_file())
             # A <base> from a retained film must not redirect the shared entry
             # module into that production's media directory on GitHub Pages.
@@ -132,9 +159,12 @@ class PortalTests(unittest.TestCase):
             self.assertFalse((output / '_projects').exists())
             self.assertFalse((output / 'productions').exists())
             self.assertFalse(list(output.rglob('combined-delivery-manifest.json')))
+            for language in ('en', 'zh'):
+                legacy_preview = f'docs/readme/previews/whiteboard.{language}.jpg'
+                self.assertEqual((output / legacy_preview).read_bytes(), (ROOT / legacy_preview).read_bytes())
             for frame in json.loads((output / 'docs/readme/frames.json').read_text())['frames']:
                 self.assertTrue((output / frame['image']).is_file())
-                self.assertEqual(set(frame), {'style', 'image'})
+                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh'})
             with self.assertRaises(FileExistsError):
                 build_site(demo, output)
 

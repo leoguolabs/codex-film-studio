@@ -44,4 +44,3 @@ export function face(g,x,y,s=1,{look=0,up=0,mood='smile',blink=false}={}){
   else if(mood==='worry'){path(g,'M -12 37 Q 1 24 12 34',null,2.4)}
   else {path(g,'M -15 30 Q -1 45 16 28 M -18 31 Q -16 27 -12 28',null,2.5)}
   })}
-
