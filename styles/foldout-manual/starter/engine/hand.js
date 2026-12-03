@@ -95,11 +95,13 @@ export function hand(v, o) {
   const mv = (p) => add3(p, W);
   // sleeve and forearm: from the wrist back along the arm until well past the frame's edge; both sorted at the cuff,
   // the sleeve just over the forearm, so the cuff is one clean line across the arm
-  const back = mul3(F, -1), cuff = (o.cuff ?? 4) * S, far = exitLen(v, W, back, o.frame, 6 * S * v.s);
-  const cuffP = add3(W, mul3(back, cuff)), farP = add3(W, mul3(back, far)), dc = v.depth(cuffP) + bias;
-  blob(v, [[W, 2.4 * S], [cuffP, 2.9 * S]], skin, { lw, depth: dc - .01 });
-  if (o.sleeve) blob(v, [[cuffP, 4.0 * S], [farP, 4.6 * S]], o.sleeve, { lw, depth: dc });
-  else blob(v, [[cuffP, 2.9 * S], [farP, 3.6 * S]], skin, { lw, depth: dc - .02 });
+  if(o.forearm!==false){
+    const back = mul3(F, -1), cuff = (o.cuff ?? 4) * S, far = exitLen(v, W, back, o.frame, 6 * S * v.s);
+    const cuffP = add3(W, mul3(back, cuff)), farP = add3(W, mul3(back, far)), dc = v.depth(cuffP) + bias;
+    blob(v, [[W, 2.4 * S], [cuffP, 2.9 * S]], skin, { lw, depth: dc - .01 });
+    if (o.sleeve) blob(v, [[cuffP, 4.0 * S], [farP, 4.6 * S]], o.sleeve, { lw, depth: dc });
+    else blob(v, [[cuffP, 2.9 * S], [farP, 3.6 * S]], skin, { lw, depth: dc - .02 });
+  }
   for (const [sph, fill, dp, nudge] of parts) blob(v, sph.map(([p, r]) => [mv(p), r]), fill, { lw, depth: v.depth(mv(dp)) + bias + nudge });
   return { wrist: W, palm: mv(palmC), tips: tips.map(mv), contact: normal ? sub3(mv(tips[1]), mul3(normal, padRadius)) : null, F, N, T };
 }

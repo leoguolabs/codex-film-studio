@@ -33,3 +33,5 @@ Author map.json beside the scan folders. Set scan to the production folder name 
 For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](SOUND.md).
 
 An optional cell `unfold: {edge, start, end}` opens the printed page around its left, right, top or bottom edge in global film time. Use `hand(view, {contact: {point, normal}, ...})` to bring the visible index pad to a surface, with the normal directed out of the part.
+
+To use the same fingers in the full figure and a close detail, set a per-arm `person` callback in `drawHand`. It receives the view, solved arm and skeleton. Draw the detailed hand at `arm.W` with `forearm: false` so the figure supplies its sleeve.
