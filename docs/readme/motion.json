@@ -989,17 +989,17 @@
     },
     {
       "style": "desktop-pixel",
-      "title": "Eight Pages, Two Sheets",
-      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/foldline.mp4",
-      "start_seconds": 25,
-      "duration_seconds": 2.5,
-      "fps": 10,
-      "width": 320,
-      "height": 180,
-      "bytes": 780857,
-      "sha256": "40e76f84b96a6dd369b1818a2d5a25631f4f38da2217261cf28d5d49e0f95b80",
-      "public_showcase": "styles/desktop-pixel/showcase/index.html",
-      "frames": 25
+      "title": "Slipnote · The Missing Beat",
+      "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/slipnote.mp4",
+      "start_seconds": 15.8,
+      "duration_seconds": 2.38,
+      "fps": 8,
+      "width": 288,
+      "height": 162,
+      "bytes": 164021,
+      "sha256": "f8881af40030e0cd25f5f3f40cc980d3a03ea1e9628ec05f27e8c84d03883244",
+      "frames": 19,
+      "public_showcase": "styles/desktop-pixel/showcase/index.html"
     }
   ]
 }
