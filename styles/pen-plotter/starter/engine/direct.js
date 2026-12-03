@@ -6,7 +6,7 @@ export function direct(D,G) {
   const starts=D.cuts;
   const roleAt=t=>names[Math.max(0,starts.findLastIndex(s=>s<=t))];
   const clock=[];
-  function expose(t,p){clock.push([t,Math.max(0,p)])}
+  function expose(t,p){clock.push([t,Math.max(clock.at(-1)?.[1] ?? 0,p)])}
   function inkRange(group){
     const rows=G.PROG.map((i,k)=>G.S[i].seg===group?k:-1).filter(k=>k>=0);
     if(!rows.length)throw Error('Missing programmable stroke group '+group);
@@ -24,11 +24,27 @@ export function direct(D,G) {
   }
   expose(0,.22);
   plotWindows(starts[1],starts[2],'field',.54);
-  const grey=G.swaps.find(s=>s.to===2), accent=G.swaps.find(s=>s.to===3);
-  if(!grey||!accent)throw Error('Include grey detail and red accent after the sepia field.');
-  expose(starts[2],grey.t0);
+  // The sheet chooses its tools. A new drawing pass can continue with the
+  // mounted pen or fetch a different one, including a previously used pen.
+  function enterGroup(previous,group){
+    const after=G.marks['end:'+previous], before=inkRange(group)[0];
+    return G.swaps.find(s=>s.t0>=after && s.t1<=before);
+  }
+  const toneChange=enterGroup('field','tone');
+  expose(starts[2],toneChange?.t0 ?? G.marks.tone);
   plotWindows(starts[2]+(starts[3]-starts[2])*.63,starts[3],'tone',.56);
-  expose(starts[3],accent.tAt-.18);
+  const toolChange=enterGroup('tone','accent');
+  if(toolChange){
+    // Preserve both jaw operations when travel from the sheet is lengthy.
+    const available=starts[4]-starts[3];
+    const dockApproach=Math.max(toolChange.t0,toolChange.tDrop-.8);
+    expose(starts[3],Math.max(toolChange.t0,Math.min(dockApproach,toolChange.t1-available)));
+    if(available<toolChange.t1-dockApproach){
+      expose(starts[3]+available*.5,Math.max(toolChange.tDrop,toolChange.tAt-.1));
+    }
+  }else{
+    expose(starts[3],G.marks.accent);
+  }
   plotWindows(starts[4],starts[5],'accent',2.4);
   plotWindows(starts[5],starts[6],'profile',1.9);
   const readEnd=starts[6]+(starts[7]-starts[6])*.56;

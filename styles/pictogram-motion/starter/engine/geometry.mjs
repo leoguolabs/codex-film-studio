@@ -162,3 +162,32 @@ export const G={W,H};
     ctx.fillText(text.slice(0, n), x, y);
     ctx.restore();
   };
+
+// Use the same pose for drawing the prop and locating sockets in its local coordinates.
+G.socket = function (pose, x, y) {
+  const {angle = 0, scale = 1} = pose;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return [pose.x + scale*(x*c-y*s), pose.y + scale*(x*s+y*c)];
+};
+G.withPose = function (ctx, pose, draw) {
+  ctx.save();
+  try {
+    ctx.translate(pose.x, pose.y);
+    ctx.rotate(pose.angle ?? 0);
+    ctx.scale(pose.scale ?? 1, pose.scale ?? 1);
+    draw();
+  } finally {
+    ctx.restore();
+  }
+};
+// Return a fixed-length two-link chain. Clamp unreachable targets along their own ray.
+G.limb = function (origin, target, upper, lower, bend = 1) {
+  if (!(upper > 0 && lower > 0)) throw new RangeError('Limb lengths must be positive');
+  const dx = target[0]-origin[0], dy = target[1]-origin[1];
+  const span = Math.hypot(dx, dy), nx = span ? dx/span : 1, ny = span ? dy/span : 0;
+  const length = Math.min(upper+lower, Math.max(Math.abs(upper-lower), span));
+  const along = length ? (upper**2-lower**2+length**2)/(2*length) : 0;
+  const side = Math.sqrt(Math.max(0, upper**2-along**2)) * Math.sign(bend || 1);
+  return {joint:[origin[0]+along*nx-side*ny,origin[1]+along*ny+side*nx],
+          end:[origin[0]+length*nx,origin[1]+length*ny]};
+};

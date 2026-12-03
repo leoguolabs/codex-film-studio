@@ -2,7 +2,7 @@
 import math,random
 import skia
 from ink import *
-from guide import guide
+from guide import eye_position,guide
 
 def field(v):
     for unit,base in [('km',1000),('m',1),('cm',.01),('mm',.001),('µm',1e-6),('nm',1e-9)]:
@@ -97,21 +97,24 @@ def caption(d,lines,t,light):
     d.box(60,y-24,3,29*len(parts),SUN,1)
     for j,s in enumerate(parts):d.text(72,y+29*j,s,size,CREAM if j==0 else MIST,520)
 
-def render(d,film,t,lines):
+def render(d,film,t,lines,*,overlay=True):
     cfg=film.DATA;stops=cfg['stops'];final_at=cfg['final_at'];final=t-final_at
     i=max(j for j,s in enumerate(stops) if s['at']<=t)
     st=stops[i];end=stops[i+1]['at'] if i+1<len(stops) else final_at
     age=t-st['at'];span=end-st['at'];u=clamp(age/span);bg=st.get('ground',NIGHT)
     A=st.get('guide',[285,490,1.18]);B=st['target']
     if hasattr(film,'pose'): A,B=film.pose(i,t,u,A,B)
-    if st.get('dive_from')=='lens':
-        shift=ramp(u,.72,.86);B=(mix(B[0],A[0]+3*A[2],shift),mix(B[1],A[1]-3*A[2],shift))
     gx,gy,gs=A;gx+=3*math.sin(2*t);gy+=4*math.sin(t*2.8)
     blink=1-ramp(abs((t+.45)%3.95-1.7),.035,.115)
     if t<2.0:blink=1-ramp(abs(t-.64),.035,.12)
     pulse=math.sin(2*math.pi*clamp((u-.40)/.13))*ramp(u,.39,.41)*(1-ramp(u,.51,.54))
     gaze=(B[0]-gx)/max(120,abs(B[0]-gx))
     if t<1.1:gaze=mix(-1,1,ramp(t,.12,.44))-ramp(t,.77,1.1)*.65
+    tilt=-5+4*math.sin(t*1.7)
+    eye=eye_position(gx,gy,gs,gaze,pulse,tilt)
+    if st.get('dive_from')=='lens':
+        shift=ramp(u,.72,.86)
+        B=(mix(B[0],eye[0],shift),mix(B[1],eye[1],shift))
     entry_zoom=st.get('entry_zoom',1)
     entry=math.exp(math.log(entry_zoom)*(1-ramp(age,.35,2.55))) if i else 1
     openz=math.exp(math.log(st.get('open_zoom',7.1))*(1-ramp(t,1.05,2.55))) if i==0 else 1
@@ -119,21 +122,21 @@ def render(d,film,t,lines):
     dive=ramp(t,end-st.get('dive',1.0),end) if final<0 else 1
     view=st['width_m']/(creep*entry)
     if i+1<len(stops):
-        view=math.exp(mix(math.log(view),math.log(stops[i+1]['width_m']),dive))
+        view=math.exp(mix(math.log(view),math.log(stops[i+1]['width_m']/stops[i+1].get('entry_zoom',1)),dive))
     if final<0:
         # Camera first moves toward the glass, then the next world grows inside it.
         dive_zoom=math.exp(math.log(12)*dive) if st.get('dive_from')=='lens' else 1+1.05*dive
         magnification=creep*dive_zoom*openz
         if st.get('finish')=='gather':
             magnification=creep*math.exp(-5.0*dive)
-        pivot=(gx+3*gs,gy-3*gs) if openz>1.0001 else B
+        pivot=eye if openz>1.0001 else B
         # Pin the opening eye to frame centre until the pull-back reveals its staging.
         spread=(1-1/openz)/(1-1/max(1.001,st.get('open_zoom',7.1)))
         tx=(640-pivot[0])*spread;ty=(360-pivot[1])*spread
         tx+=(640-B[0])*dive;ty+=(360-B[1])*dive
         if st.get('finish')=='gather':
             tx=(1188-B[0])*dive;ty=(665-B[1])*dive
-        if entry>1:
+        if entry!=1:
             ex,ey=st.get('entry_focus',B)
             # Apply an initial close-up about the physical contact before the camera settles.
             tx+=(pivot[0]-ex)*(entry-1)+(640-ex)*(entry-1)/(entry_zoom-1)
@@ -143,8 +146,8 @@ def render(d,film,t,lines):
         with d.layer(pivot[0]+tx,pivot[1]+ty,magnification):
             with d.layer(-pivot[0],-pivot[1]):
                 film.world(d,i,t,u)
-                if u>.47:target_line(d,(gx+gs*4,gy-gs*4),B,u,t)
-                guide(d,gx,gy,gs,t,gaze,pulse,blink,-5+4*math.sin(t*1.7))
+                if u>.47:target_line(d,eye,B,u,t)
+                guide(d,gx,gy,gs,t,gaze,pulse,blink,tilt)
         if i==0 and t<end-st.get('dive',1):
             x,y=cfg.get('title_xy',[70,175])
             heading(d,cfg['title_lines'],x,y,t-2.1,cfg.get('title_size',78))
@@ -167,21 +170,20 @@ def render(d,film,t,lines):
             d.dot(bx,by,r+4,SUN)
             with d.clipped(circle_path(bx,by,r)):
                 if i+1<len(stops):
-                    dst=stops[i+1];backdrop(d,dst.get('ground',NIGHT),t)
-                    s=.12+.88*dive
-                    next_z=dst.get('entry_zoom',1)
-                    ex,ey=dst.get('entry_focus',[640,360])
-                    with d.layer(bx-ex*s*next_z,by-ey*s*next_z,s*next_z):
-                        film.world(d,i+1,end,0)
-                        ax,ay,az=dst.get('guide',[285,490,1.18])
-                        if hasattr(film,'pose'):
-                            (ax,ay,az),_=film.pose(i+1,end,0,(ax,ay,az),dst['target'])
-                        guide(d,ax+3*math.sin(2*end),ay+4*math.sin(2.8*end),az,end,.5,0,0,-5+4*math.sin(end*1.7))
+                    # Print the actual incoming camera, pose and ground inside the lens.
+                    # A full-size aperture then agrees with the first frame at the cut.
+                    dst=stops[i+1]
+                    focus=dst.get('entry_focus',(640,360)) if dst.get('entry_zoom',1)==1 else (640,360)
+                    scale=.12+.88*dive
+                    ex=mix(focus[0],640,dive);ey=mix(focus[1],360,dive)
+                    with d.layer(bx-ex*scale,by-ey*scale,scale):
+                        render(d,film,end,lines,overlay=False)
                 else:backdrop(d,NIGHT,t)
     else:
         backdrop(d,NIGHT,t)
         heading(d,cfg['end_lines'],120,248,final-.45,cfg.get('end_size',71))
         if final>1.05:d.text(124,248+cfg.get('end_size',71)*(len(cfg['end_lines'])-1)+47,cfg['end_deck'],23,SUN,550)
         if final>3.2:d.text(1178,633,cfg['credit'],16,MIST,600,'right')
+    if not overlay:return
     instrument(d,film,stops,view,t,max(0,final),(bg!=NIGHT or (dive>.28 and i+1<len(stops) and stops[i+1].get('ground',NIGHT)!=NIGHT)) and final<0)
     caption(d,lines,t,bg!=NIGHT and final<0)

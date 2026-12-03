@@ -69,13 +69,26 @@ def mix(models):
     rng = np.random.default_rng(174)
     for event in book.get('events',[]):
         n = round(event.get('duration',.38)*RATE)
-        t = np.arange(n)/n
-        noise = rng.normal(0,1,n)
-        brush = np.convolve(noise, np.ones(7)/7, 'same') * np.sin(t*np.pi)**1.5
+        if 'wav' in event:
+            with sf.SoundFile(ROOT/event['wav']) as source:
+                first=round(event.get('source_start',0)*source.samplerate)
+                width=round(event.get('duration',.38)*source.samplerate)
+                if source.channels not in (1,2) or first<0 or width<=0 or first+width>len(source):
+                    raise ValueError(f'Invalid recorded paper excerpt: {event}')
+                source.seek(first)
+                data=source.read(width,dtype='float32',always_2d=True)
+                divisor=gcd(RATE,source.samplerate)
+                brush=resample_poly(data,RATE//divisor,source.samplerate//divisor,axis=0)
+        else:
+            t = np.arange(n)/n
+            noise = rng.normal(0,1,n)
+            brush = (np.convolve(noise,np.ones(7)/7,'same') * np.sin(t*np.pi)**1.5)[:,None]
         start = round(event['at']*RATE)
-        count = min(n, length-start)
+        if start < 0:
+            raise ValueError(f'Negative paper contact time: {event}')
+        count = min(len(brush), length-start)
         if count > 0:
-            foley[start:start+count] += (brush[:count]*event.get('gain',.04))[:,None]
+            foley[start:start+count] += brush[:count]*event.get('gain',.04)
     music *= duck[:,None]*book.get('music_gain',.43)
     total = music + voice + foley
     gain = min(1.35,.88/max(.001,np.max(np.abs(total))))

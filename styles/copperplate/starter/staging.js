@@ -36,7 +36,7 @@ export function makeFilm(C, cues = []) {
 
   // ------------------------------------------------------------------ ink schedules
   const ink = specimen.ink;
-  ink.schedule('ol0', -2.6, 4.2, { conc: 1 });
+  ink.schedule('ol0', -2.6, T.lift, { conc: 1 });
   ink.schedule('ol', ...T.build.ol, { conc: 16 });
   ink.schedule('h1', ...T.build.h1, { conc: 70 });
   ink.schedule('h2', ...T.build.h2, { conc: 70 });
@@ -110,10 +110,9 @@ export function makeFilm(C, cues = []) {
 
   // ------------------------------------------------------------------ camera
   const first = ink.S.find(x => x.g === 'ol0');
-  const tipAt = t => { const f = (first.n - 1) * clamp((t - first.s0) / (first.s1 - first.s0)), j = Math.min(first.n - 2, Math.floor(f)), u = f - j, xy = first.xy;
-    const x = xy[2 * j] + (xy[2 * j + 2] - xy[2 * j]) * u, y = xy[2 * j + 1] + (xy[2 * j + 3] - xy[2 * j + 1]) * u;
-    const k0 = Math.max(0, j - 3), k1 = Math.min(first.n - 1, j + 4), dx = xy[2 * k1] - xy[2 * k0], dy = xy[2 * k1 + 1] - xy[2 * k0 + 1], L = Math.hypot(dx, dy) || 1;
-    return { x, y, dx: dx / L, dy: dy / L }; };
+  if (!first) throw new Error('Add the first burin cutting path to the ol0 ink group.');
+  B.paceStroke(first);
+  const tipAt = t => B.cuttingTip(first,t);
   const HOOKZ = 4.2;
   const followCam = t => { const tp = tipAt(Math.min(t, T.lift)); return { cx: tp.x + 20, cy: tp.y + 30, z: HOOKZ * (1 - 0.03 * Math.min(t, 3)), rot: -0.05 + 0.012 * Math.min(t, 3) }; };
   const WIDE = { cx: 960, cy: 540, z: 1, rot: 0 };
@@ -253,7 +252,7 @@ export function makeFilm(C, cues = []) {
     Cu.drawGrooves(ctx, ink, Math.min(t, T.lift + 0.001), { zoom: cam.z });
     const tp = tipAt(Math.min(t, T.lift)), sp = screenOf(cam, tp.x, tp.y), dv = [tp.dx * Math.cos(cam.rot) - tp.dy * Math.sin(cam.rot), tp.dx * Math.sin(cam.rot) + tp.dy * Math.cos(cam.rot)];
     const lift = ss(seg(t, T.lift, T.lift + 0.35));
-    const cut = (Math.min(t, T.lift) + 1.6) * 150;
+    const cut = tp.distance * cam.z;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     Cu.drawSwarf(ctx, sp, dv, cut, { s: 1.25 });
     Cu.drawBurin(ctx, sp, dv, { s: 1.1, lift });

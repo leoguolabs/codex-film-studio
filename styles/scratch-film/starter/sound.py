@@ -2,6 +2,7 @@
 import argparse, json, os
 from math import gcd
 from pathlib import Path
+from foley import render_foley
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
@@ -67,6 +68,13 @@ def mix(cfg):
     (ROOT/'captions.json').write_text(json.dumps(caps,indent=2))
     stems=[]
     for key in ['notes','effects']:
+        if key == 'effects' and cfg.get('foley_sheet'):
+            recorded = render_foley(ROOT / cfg['foley_sheet'], cfg['duration'], SR)
+            if np.max(np.abs(recorded)) >= 1:
+                raise ValueError('Lower the levels of overlapping Foley cues before export')
+            stems.append(recorded)
+            sf.write(ROOT/'audio/effects.wav', recorded, SR, subtype='PCM_24')
+            continue
         bus=np.zeros_like(voice)
         for i,(at,kind,pitch,dur,level,*pan) in enumerate(cfg[key]):
             wave=instrument(kind,pitch,dur,3100+i);p=pan[0] if pan else 0

@@ -38,6 +38,7 @@ const vec2 PD[12] = vec2[](vec2(-.326,-.406), vec2(-.840,-.074), vec2(-.696,.457
   vec2(.519,.767), vec2(.185,-.893), vec2(.507,.064), vec2(.896,.412), vec2(-.322,-.933), vec2(-.792,-.598));
 float revealM(vec2 fc){
   if (rev.w < .5) return 1.;
+  if (rev.z <= 0.) return 0.;
   float d = length(fc - rev.xy); float n = fbm(fc*.004 + 5.)*.55 + fbm(fc*.02)*.25;
   float dn = d * (.7 + n) ;
   return 1. - smoothstep(rev.z*.92, rev.z, dn);
@@ -67,8 +68,12 @@ float inkD(sampler2D W, sampler2D D, vec2 fc, float R, float rimK, vec3 X, bool 
   float tooth = smoothstep(.62, .9, vn(p*.55 + 3.)) * .45;
   dry *= 1. - tooth * (1. - dry*.5);
   // Pooled-ink water-line at the reveal front
-  float front = 0.;
-  if (isA && rev.w > .5) { float m = revealM(fc); front = m * (1. - smoothstep(.0, .6, m)) ; }
+  if (isA && rev.w > .5) {
+    float m = revealM(fc);
+    float front = 4. * m * (1. - m);
+    // Concentrate existing wet pigment along the drying edge, leaving bare paper clear.
+    wet += front * max(rimK, 0.) * .60 * a;
+  }
   return clamp(1. - (1. - clamp(wet,0.,1.)) * (1. - clamp(dry,0.,1.)), 0., 1.);
 }
 vec3 inkCol(float D){ return mix(vec3(.52,.55,.58), vec3(.075,.068,.062), smoothstep(.0, .85, D)); }
@@ -99,7 +104,7 @@ void main(){
     float d = length(fc - trans.xy);
     float n = fbm(fc*.0028 + 2.)*.7 + fbm(fc*.009 + 9.)*.2;
     float dn = d * (.72 + n);
-    float m = 1. - smoothstep(trans.z*.9, trans.z, dn);
+    float m = trans.z <= 0. ? 0. : 1. - smoothstep(trans.z*.9, trans.z, dn);
     float band = exp(-pow((dn - trans.z*.95)/(trans.z*.05 + 14.), 2.)) * .6;
     c = mix(c, cb, m);
     c *= 1. - band * .38 * smoothstep(0., 40., trans.z) * (1. - smoothstep(res.x*1.1, res.x*1.5, trans.z));

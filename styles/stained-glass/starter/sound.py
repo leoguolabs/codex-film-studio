@@ -43,6 +43,18 @@ def timbre(kind,note,duration,seed):
         return sosfilt(butter(2,[700,2200],fs=SR,btype='bandpass',output='sos'),noise)*np.sin(np.pi*t/duration)**2*.32
     raise ValueError('Unknown instrument '+kind)
 
+def recording(path, stereo=False):
+    clip, rate = sf.read(ROOT / path, always_2d=True)
+    factor = gcd(rate, SR)
+    clip = resample_poly(clip, SR // factor, rate // factor, axis=0)
+    if stereo:
+        if clip.shape[1] == 1:
+            return np.repeat(clip, 2, axis=1)
+        if clip.shape[1] != 2:
+            raise ValueError('Provide mono or stereo recordings')
+        return clip
+    return clip.mean(axis=1)
+
 def room(bus):
     rng=np.random.default_rng(75)
     t=np.arange(int(SR*2.1))/SR
@@ -63,16 +75,22 @@ def main():
     n=round(cfg['duration']*SR)
     voice=np.zeros((n,2)); duck=np.ones(n)
     captions=[];model=None;previous_end=0
+    supplied = cfg.get('voice_files', [])
+    if supplied and len(supplied) != len(cfg['lines']):
+        raise ValueError('Provide one voice_files entry per spoken line')
     for i,(at,text) in enumerate(cfg['lines']):
         take=audio/f'line-{i+1:02d}.wav'; receipt=take.with_suffix('.json')
         settings=[text,args.voice,args.speed]
-        if not take.exists() or not receipt.exists() or json.loads(receipt.read_text())!=settings:
+        if supplied and supplied[i]:
+            clip = recording(supplied[i])
+        elif not take.exists() or not receipt.exists() or json.loads(receipt.read_text())!=settings:
             if model is None:
                 from kokoro_onnx import Kokoro
                 model=Kokoro(os.environ['KOKORO_MODEL'],os.environ['KOKORO_VOICES'])
             clip,sr=model.create(text,voice=args.voice,speed=args.speed,lang='en-gb' if args.voice.startswith('b') else 'en-us')
             sf.write(take,clip,sr,subtype='PCM_24');receipt.write_text(json.dumps(settings))
-        clip,sr=sf.read(take);g=gcd(sr,SR);clip=resample_poly(clip,SR//g,sr//g)
+        if not supplied or not supplied[i]:
+            clip = recording(take)
         end=at+len(clip)/SR
         if at<previous_end or end>cfg['duration']:raise ValueError(f'Speech overlaps next cue or exceeds film: line {i+1}, ends {end:.2f}')
         previous_end=end
@@ -89,6 +107,13 @@ def main():
             at,kind,pitch,d,vol,*p=event
             add(bus,timbre(kind,pitch,d,500+i)*vol,at,p[0] if p else 0)
         room(bus)
+        for event in cfg.get('recorded_' + key, []):
+            at, path, gain = event
+            first = round(at * SR)
+            if not 0 <= first < n:
+                raise ValueError(f'Recorded cue starts outside film: {path}')
+            clip = recording(path, stereo=True)[:n-first]
+            bus[first:first+len(clip)] += clip * gain
         if key=='notes':
             for a,b in cfg.get('silences',[]):
                 on=int(a*SR);off=int(b*SR);r=int(.014*SR)

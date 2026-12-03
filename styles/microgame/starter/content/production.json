@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "width": 540,
-  "height": 960,
+  "width": 960,
+  "height": 540,
   "fps": 30,
   "duration_frames": 0,
   "silent": false,

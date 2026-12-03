@@ -54,9 +54,13 @@ export function splitLines(str, limit, measure) {
 }
 // A straightedge registers the first line on the coating. Occlusion follows its real footprint.
 function ruleTool(t) {
-  if (t < 0.68 || t > 2.08) return;
+  const mark = between(t, 1.22, 1.70);
+  if (mark > 0) {
+    line([[155, 101], [3017, 101]], {w: 2.3, v: 0.85, u: mark});
+  }
+  if (t < 0.68 || t > 2.12) return;
   const enter = smooth(between(t, 0.68, 1.22)),
-    exit = smooth(between(t, 1.45, 2.08));
+    exit = smooth(between(t, 1.70, 2.12));
   const y = mix(2000, 101, enter) - exit * 340,
     x = 95 - exit * 1320;
   const body = rect(x, y, x + 2940, y + 86),
@@ -80,13 +84,7 @@ function ruleTool(t) {
       { w: 1.0, v: 0.49, nib: false },
     );
   }
-  line(
-    [
-      [x + 60, y + 4],
-      [x + 2922, y + 4],
-    ],
-    { w: 2.3, v: 0.85, u: between(t, 1.19, 1.74), nib: true },
-  );
+
 }
 export function furniture(t, d, cues) {
   const border = between(t, 0.7, 2.15),
@@ -205,7 +203,9 @@ export function furniture(t, d, cues) {
   item("DRAWING NO.", d.number, bx, by + 165);
   item("SCALE", d.scale || "AS SHOWN", bx + 350, by + 165, FONT.tech, 23);
   item("SHEET", "1 OF 1", bx + 575, by + 165, FONT.tech, 24);
-  item("STATUS", d.status || "UNDER TEST", bx, by + 239, FONT.tech, 42);
+  const status = d.pendingStatus && t < (d.statusAt ?? d.stampAt)
+    ? d.pendingStatus : d.status || "UNDER TEST";
+  item("STATUS", status, bx, by + 239, FONT.tech, 42);
   item(
     "PROCESS",
     d.process || "CYANOTYPE",

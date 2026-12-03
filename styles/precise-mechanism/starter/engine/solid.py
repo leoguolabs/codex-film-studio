@@ -99,3 +99,40 @@ def track(keys,t):
             f=ease(a,b,t)
             return np.asarray(x)*(1-f)+np.asarray(y)*f
     return np.asarray(keys[-1][1])
+
+
+def twisted_profile(section, low, high, twist_degrees, steps):
+    """Sweep a star-shaped x,z outline around Y, including both end faces.
+
+    List the perimeter counterclockwise in the x,z plane, around the origin.
+    Place points on both sides of each cutting lip to model the actual relief.
+    The two ends retain the same section with the upper one rotated by twist_degrees.
+    """
+    outline = np.asarray(section, dtype=float)
+    if outline.ndim != 2 or outline.shape[1] != 2 or len(outline) < 3:
+        raise ValueError('A section needs at least three x,z vertices')
+    if high <= low or not isinstance(steps, (int, np.integer)) or steps < 1:
+        raise ValueError('Supply increasing axial limits and at least one step')
+    if np.allclose(outline[0], outline[-1]):
+        outline = outline[:-1]
+    x, z = outline.T
+    if np.any(x * np.roll(z, -1) - z * np.roll(x, -1) <= 0):
+        raise ValueError('The perimeter must wind counterclockwise around the origin')
+    t = np.linspace(0, 1, steps + 1)[:, None]
+    theta = t * np.radians(twist_degrees)
+    xx = x * np.cos(theta) + z * np.sin(theta)
+    zz = z * np.cos(theta) - x * np.sin(theta)
+    yy = np.broadcast_to(low + (high-low) * t, xx.shape)
+    rings = np.stack([xx, yy, zz], axis=-1)
+    after = np.roll(rings, -1, axis=1)
+    a, b, c, d = rings[:-1], rings[1:], after[1:], after[:-1]
+    tri = lambda p, q, r: np.stack((p, q, r), axis=-2).reshape(-1, 3, 3)
+    lower_center = np.broadcast_to([0, low, 0], rings[0].shape)
+    upper_center = np.broadcast_to([0, high, 0], rings[-1].shape)
+    triangles = np.concatenate([tri(a,b,c), tri(a,c,d),
+                                tri(lower_center,rings[0],after[0]),
+                                tri(upper_center,after[-1],rings[-1])])
+    normals = np.cross(triangles[:,1]-triangles[:,0], triangles[:,2]-triangles[:,0])
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    attributes = np.concatenate((triangles, np.broadcast_to(normals[:,None], triangles.shape)), axis=2)
+    return np.ascontiguousarray(attributes.reshape(-1, 6), dtype='f4')

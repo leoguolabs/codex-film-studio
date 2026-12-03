@@ -113,6 +113,10 @@ def build(film, voice):
         envelope = np.interp(t, [a - .14, a, b, b + .32], [1, .52, .52, 1])
         duck = np.minimum(duck, envelope)
     mix = voice + score * duck[:, None] + fx
+    ride = edit.get('mix_ride_db', [])
+    if ride:
+        times, gains = np.asarray(ride, dtype=float).T
+        mix *= amplitude(np.interp(t, times, gains))[:, None]
     for name, stem in (("score", score), ("effects", fx), ("premaster", mix)):
         sf.write(AUDIO / (name + ".wav"), stem, RATE, subtype="FLOAT")
     master(AUDIO / "premaster.wav", AUDIO / "mix.wav", AUDIO / "master.json")

@@ -98,7 +98,7 @@ export async function main() {
       seconds:frame/plan.fps,shot,plan,profile,assets,faceModels,canvas,createCanvas});
     ctx.resetTransform();
     const caption=(plan.captions||[]).find(c=>frame>=c.start&&frame<c.end);
-    if (caption) drawCaption(ctx,caption.text,plan,profile);
+    if (caption) drawCaption(ctx,caption.text,plan,profile,caption.emphasis === true);
     if (shot.proof) {
       ctx.fillStyle='#101018dd';ctx.fillRect(0,plan.height-52,plan.width,52);
       ctx.fillStyle='#ffffff';ctx.font=`20px "${profile.font}"`;ctx.textAlign='left';
@@ -111,9 +111,10 @@ export async function main() {
   } } finally {await dispose?.();}
   console.log(JSON.stringify({output,start,end,frames:end-start}));
 }
-export function drawCaption(c,text,plan,profile) {
-  const size=Math.round(plan.height*.04),max=plan.width*.86;
-  c.font=`${size}px "${profile.font}"`;c.textAlign='center';c.textBaseline='middle';
+export function drawCaption(c,text,plan,profile,emphasis=false) {
+  const style=profile.captionStyle ?? {};
+  const size=Math.round(plan.height*(style.sizeFraction ?? .04)),max=plan.width*.86;
+  c.font=`${size}px "${style.font ?? profile.font}"`;c.textAlign='center';c.textBaseline='middle';
   const lines=[];let line='';
   // Word wrapping for spaced languages; character fallback for unspaced scripts.
   const words=/\s/.test(text)?text.split(/\s+/):Array.from(text),separator=/\s/.test(text)?' ':'';
@@ -121,7 +122,54 @@ export function drawCaption(c,text,plan,profile) {
     if(c.measureText(next).width>max&&line){lines.push(line);line=word;}else line=next;}
   if(line)lines.push(line);
   if(lines.length>3||lines.some(l=>c.measureText(l).width>max))throw Error('Caption does not fit; split the cue');
-  const h=lines.length*size*1.3+size,y=plan.height*.94-h;
-  c.fillStyle='#11121bea';c.fillRect(plan.width*.05,y,plan.width*.9,h);c.fillStyle='#fff8e8';
+  const h=lines.length*size*1.3+size;
+  const y=style.topFraction === undefined ? plan.height*(style.bottomFraction ?? .94)-h : plan.height*style.topFraction;
+  if(style.backing==='outlined'){
+    c.fillStyle=emphasis ? style.emphasisFill ?? style.fill : style.fill;
+    c.strokeStyle=style.outline;
+    c.lineWidth=plan.height*style.outlineWidthFraction;
+    c.lineJoin='round';
+    lines.forEach((line,index)=>{
+      const baseline=y+size*(1.1+1.3*index);
+      c.strokeText(line,plan.width/2,baseline);
+      c.fillText(line,plan.width/2,baseline);
+    });
+    return;
+  }
+  if(style.backing==='briefing'){
+    const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.2;
+    const left=plan.width*.035;
+    const gradient=c.createLinearGradient(left,y,left+width+size*2,y);
+    gradient.addColorStop(0,'rgba(3,10,15,.92)');
+    gradient.addColorStop(width/(width+size*2),'rgba(3,10,15,.78)');
+    gradient.addColorStop(1,'rgba(3,10,15,0)');
+    c.fillStyle=gradient; c.fillRect(left,y,width+size*2,h);
+    c.fillStyle='#ecf0eb'; c.fillRect(left,y,Math.max(1,plan.height/540),h);
+    c.fillStyle='#f5f5ef'; c.textAlign='left';
+    lines.forEach((l,i)=>c.fillText(l,left+size*.5,y+size*(1.1+1.3*i)));
+    return;
+  }else if(style.backing==='slip'){
+    const width=Math.max(...lines.map(l=>c.measureText(l).width))+size*1.3;
+    c.fillStyle=style.paper;
+    const left=(plan.width-width)/2;
+    c.fillRect(left,y,width,h);
+    if(style.outline){
+      c.strokeStyle=style.outline;
+      c.lineWidth=Math.max(1,plan.height/720);
+      c.strokeRect(left,y,width,h);
+      if(style.steppedBorder){
+        const step=Math.max(2,size*.23),right=left+width,bottom=y+h;
+        const points=[[left+step,y-step],[right-step,y-step],[right-step,y],[right+step,y],
+          [right+step,bottom],[right-step,bottom],[right-step,bottom+step],
+          [left+step,bottom+step],[left+step,bottom],[left-step,bottom],[left-step,y],[left+step,y]];
+        c.beginPath();
+        points.forEach(([x,py],i)=>i?c.lineTo(x,py):c.moveTo(x,py));
+        c.closePath();c.stroke();
+      }
+    }
+    c.fillStyle=style.ink;
+  }else{
+    c.fillStyle='#11121bea';c.fillRect(plan.width*.05,y,plan.width*.9,h);c.fillStyle='#fff8e8';
+  }
   lines.forEach((l,i)=>c.fillText(l,plan.width/2,y+size*(1.1+1.3*i)));
 }

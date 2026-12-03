@@ -279,7 +279,7 @@ function cameraRig(r,u,xy) {
       fov=29;aperture=.42;break;
     }
     case 'swap':
-      target=[...RACK(3),26];offset=[75-u*9,32,51];fov=31;aperture=1.45;break;
+      target=[...xy,26];offset=[75-u*9,32,51];fov=31;aperture=1.45;break;
     case 'accent': {
       const f=ss((u-.30)/.42);
       target=[...pan(xy,detail,f),1];offset=pan([24,194,152],[14,282,100],f);
@@ -291,9 +291,12 @@ function cameraRig(r,u,xy) {
       target=[measure[0]+1.5*u,measure[1],0];offset=[8,275-5*u,98];fov=D.readFov||32;aperture=.34;break;
     case 'verdict': {
       const f=ss((u-.32)/.23),wide=s5((u-.51)/.39);
-      target=[...pan(pan(xy,hero,f),[256,176],wide),0];
-      offset=pan(pan([-15,143,106],[4,238,162],f),[312,524,637],wide);
-      fov=lerp(25,42,wide);aperture=lerp(1.15,.34,wide);break;
+      // A close, near-overhead inspection clears the rods and their shadow
+      // after parking. The bench-wide ending remains available for other sheets.
+      const inspection=D.anchors.finalField;
+      target=[...pan(pan(xy,hero,f),inspection || [256,176],wide),0];
+      offset=pan(pan([-15,143,106],[4,238,162],f),inspection ? [0,435,12] : [312,524,637],wide);
+      fov=lerp(25,inspection ? 34 : 42,wide);aperture=lerp(1.15,.34,wide);break;
     }
   }
   const at=wp(target[0],target[1],target[2]);

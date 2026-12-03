@@ -100,3 +100,20 @@ export function vgrad(g, x, y, w, h, stops) {
   const gr = g.createLinearGradient(0, y, 0, y + h); for (const [o, c] of stops) gr.addColorStop(o, c);
   g.fillStyle = gr; g.fillRect(x, y, w, h);
 }
+
+// Keep the colour plate and its lamp/matte plate on the same peg positions.
+export function registeredPose(g,e,x,y,scale,rotation,draw){
+  for(const c of [g,e]){c.save();c.translate(x,y);c.rotate(rotation);c.scale(scale,scale);}
+  try{return draw();}finally{e.restore();g.restore();}
+}
+const opaqueMattes=new WeakMap();
+export function opaqueCel(g,e,image,...destination){
+  let matte=opaqueMattes.get(image);
+  if(!matte){
+    const [surface,ctx]=canvas(image.width,image.height);
+    ctx.drawImage(image,0,0);ctx.globalCompositeOperation='source-in';
+    ctx.fillStyle='#000';ctx.fillRect(0,0,image.width,image.height);
+    matte=surface;opaqueMattes.set(image,matte);
+  }
+  g.drawImage(image,...destination);e.drawImage(matte,...destination);
+}

@@ -301,3 +301,11 @@ export function bandSteps(x, w, y0, y1, n = 5, curve = 0) {
   }
   return p;
 }
+
+// The source icon and its printed axle turn about the same local centre as the vehicle moves.
+export function rollingPose(center, radius, travel, x=travel) {
+  if (!(radius > 0) || ![...center, travel, x, radius].every(Number.isFinite)) {
+    throw new RangeError('A rolling stencil needs a centre, a positive radius and finite travel.');
+  }
+  return {pivot:center, angle:travel/radius, x, y:0};
+}

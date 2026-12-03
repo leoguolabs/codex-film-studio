@@ -106,3 +106,69 @@ export function drawCutout(context, character, x, y, height, rotation = 0) {
   context.drawImage(image, ...crop, 0, 0, height * crop[2] / crop[3], height)
   context.restore()
 }
+
+
+// Lay out individual printed letters on paper scraps. A fixed seed keeps the
+// cut edges and baselines attached to the title when its parent moves.
+export function drawClippingTitle(context, texture, text, x, baseline, size, seed = 1) {
+  const random = seededRandom(seed)
+  const faces = ['Alfa Slab One', 'Jost', 'Oleo Script']
+  const swatches = [['#e5d6ad', '#292520'], ['#a33e31', '#fcf4da'], ['#345b55', '#fff7df']]
+  context.save()
+  try {
+    let cursor = x
+    for (const letter of text) {
+      if (letter === ' ') { cursor += size * .36; continue }
+      const [paper, ink] = swatches[Math.floor(random() * swatches.length)]
+      const face = faces[Math.floor(random() * faces.length)]
+      context.font = `${size}px "${face}"`
+      const pad = size * .10
+      const width = Math.ceil(context.measureText(letter).width + 2 * pad)
+      const height = Math.ceil(size * 1.23)
+      context.save()
+      context.translate(cursor, baseline + (random() - .5) * size * .13)
+      context.rotate((random() - .5) * .12)
+      drawPaper(context, texture, 0, -size, width, height, {
+        fill: paper, seed: Math.floor(random() * 65535), roughness: 1, shadow: 2
+      })
+      context.textAlign = 'left'
+      context.textBaseline = 'alphabetic'
+      context.fillStyle = ink
+      context.fillText(letter, pad, 0)
+      context.restore()
+      cursor += width - pad * .22
+    }
+  } finally { context.restore() }
+}
+
+// Draw a printed flap in narrow strips, projecting both faces about the same
+// top hinge. The caller supplies local front/back plates and an angle in radians.
+export function drawPaperFlap(context, front, back, x, y, width, height, angle) {
+  const cosine = Math.cos(angle), sine = Math.sin(angle)
+  const face = cosine >= 0 ? front : back
+  const lens = 4 * height
+  function edge(row) {
+    const scale = lens / (lens - sine * row)
+    return { x: x + width * (1 - scale) / 2, y: y + row * cosine * scale, width: width * scale }
+  }
+  context.save()
+  const far = edge(height)
+  context.fillStyle = `rgba(40,32,22,${.16 * Math.abs(sine)})`
+  context.beginPath()
+  context.moveTo(x, y)
+  context.lineTo(x + width, y)
+  context.lineTo(far.x + far.width + 10 * sine, far.y + 12 * sine)
+  context.lineTo(far.x + 10 * sine, far.y + 12 * sine)
+  context.fill()
+  if (Math.abs(cosine) > .002) {
+    for (let row = 0; row < height; row += 2) {
+      const end = Math.min(row + 2, height)
+      const a = edge(row), b = edge(end)
+      const sourceY = cosine >= 0 ? row : height - end
+      context.drawImage(face, 0, face.height * sourceY / height, face.width,
+        face.height * (end - row) / height, a.x, Math.min(a.y, b.y),
+        a.width, Math.abs(b.y - a.y) + .4)
+    }
+  }
+  context.restore()
+}

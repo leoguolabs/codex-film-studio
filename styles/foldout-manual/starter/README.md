@@ -31,3 +31,7 @@ After sealing an independent first encode, install requirements-review.txt. From
 Author map.json beside the scan folders. Set scan to the production folder name and out to the comparison folder name. Set segments to an array of [action name, reference start frame, reference end frame, production start frame, production end frame]. Use exclusive end frames and cover both films exactly once. Match the function of the picture, allowing actions to occur in a different order. Inspect the numbered pairs and their role boundaries. Each direction has its own CSV. The sheets place the reference above the new frame and show every new frame. Ink, paper, signal colour and motion measurements help locate differences for inspection.
 
 For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](SOUND.md).
+
+An optional cell `unfold: {edge, start, end}` opens the printed page around its left, right, top or bottom edge in global film time. Use `hand(view, {contact: {point, normal}, ...})` to bring the visible index pad to a surface, with the normal directed out of the part.
+
+To use the same fingers in the full figure and a close detail, set a per-arm `person` callback in `drawHand`. It receives the view, solved arm and skeleton. Draw the detailed hand at `arm.W` with `forearm: false` so the figure supplies its sleeve.

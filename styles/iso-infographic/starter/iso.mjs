@@ -48,13 +48,41 @@ export class Iso {
     const p = this.T, c = Math.cos(rot), sn = Math.sin(rot);
     this.T = { ox, oy, oz, c, s: sn, k: s, parent: p };
   }
+  // Rotate about local Y inside the current frame, for hinged and tilted parts.
+  tilt(angle) {
+    this.stack.push(this.T);
+    this.T = { parent: this.T, pitch: true, c: Math.cos(angle), s: Math.sin(angle), k: 1 };
+  }
   pop() { this.T = this.stack.pop(); }
-  w(x, y, z) { // local → world
-    let T = this.T;
-    while (T) { const X = (x * T.c - y * T.s) * T.k + T.ox, Y = (x * T.s + y * T.c) * T.k + T.oy; z = z * T.k + T.oz; x = X; y = Y; T = T.parent; }
+  w(x, y, z) {
+    for (let t = this.T; t; t = t.parent) {
+      if (t.pitch) {
+        const X = x * t.c + z * t.s;
+        z = z * t.c - x * t.s;
+        x = X;
+      } else {
+        const X = (x * t.c - y * t.s) * t.k + t.ox;
+        y = (x * t.s + y * t.c) * t.k + t.oy;
+        z = z * t.k + t.oz;
+        x = X;
+      }
+    }
     return [x, y, z];
   }
-  wn(nx, ny, nz) { let T = this.T; while (T) { const X = nx * T.c - ny * T.s, Y = nx * T.s + ny * T.c; nx = X; ny = Y; T = T.parent; } return [nx, ny, nz]; }
+  wn(x, y, z) {
+    for (let t = this.T; t; t = t.parent) {
+      if (t.pitch) {
+        const X = x * t.c + z * t.s;
+        z = z * t.c - x * t.s;
+        x = X;
+      } else {
+        const X = x * t.c - y * t.s;
+        y = x * t.s + y * t.c;
+        x = X;
+      }
+    }
+    return [x, y, z];
+  }
   // world → screen
   P(x, y, z) { const c = this.cam, k = c.k, X = x - c.x, Y = y - c.y; return [this.W / 2 + (X - Y) * C30 * k, this.H / 2 + ((X + Y) * S30 - (z - c.z)) * k]; }
   L(x, y, z) { const [a, b, c] = this.w(x, y, z); return this.P(a, b, c); } // local → screen
@@ -83,7 +111,19 @@ export class Iso {
     this.T = T0; this.keep = K0; this.alpha = A0;
   }
   // run fn with its own sorted sub-queue (for interiors drawn between back and front walls)
-  sub(fn) { const saved = this.items; this.items = []; fn(); const mine = this.items; this.items = saved; const T0 = this.T; mine.sort((a, b) => a.l - b.l || a.d - b.d || a.s - b.s); for (const i of mine) { this.T = i.st.T; this.keep = i.st.keep; this.alpha = i.st.alpha; i.fn(); } this.T = T0; }
+  sub(fn) {
+    const previous = this.items, transform = this.T, keep = this.keep, alpha = this.alpha;
+    this.items = [];
+    try {
+      fn();
+      this.flush();
+    } finally {
+      this.items = previous;
+      this.T = transform;
+      this.keep = keep;
+      this.alpha = alpha;
+    }
+  }
   // ---- raw drawing ----
   poly(pts, fill, a = 1) { const g = this.g; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = typeof fill === 'string' && fill.startsWith('rgb') ? fill : this.col(fill, a); g.fill(); }
   face3(pts3, t3, opt = {}) { // local 3D polygon, shaded by its normal; skips back faces unless opt.both
@@ -92,7 +132,15 @@ export class Iso {
     if (opt.out) { const o = this.wn(opt.out[0], opt.out[1], opt.out[2]); if (n[0] * o[0] + n[1] * o[1] + n[2] * o[2] < 0) n = [-n[0], -n[1], -n[2]]; }
     if (!opt.both && n[0] + n[1] + n[2] <= 1e-6) return false;
     const c = opt.color ? opt.color : this.shadeN(t3, n[0] + n[1] + n[2] < 0 ? [-n[0], -n[1], -n[2]] : n);
-    this.poly(W.map(p => this.P(p[0], p[1], p[2])), c, opt.a ?? 1); return true;
+    this.poly(W.map(p => this.P(p[0], p[1], p[2])), c, opt.a ?? 1);
+    if (opt.seal) {
+      this.g.save();
+      this.g.lineWidth = .65;
+      this.g.strokeStyle = this.g.fillStyle;
+      this.g.stroke();
+      this.g.restore();
+    }
+    return true;
   }
   // ---- primitives (queued, auto depth) ----
   box(x, y, z, w, d, h, t3, o = {}) {
@@ -156,6 +204,53 @@ export class Iso {
     this.face3(B, t3, { color: o.capColor, out: ax });
     if (o.decal) o.decal(this);
   }
+  // Revolve a section about local Z. A return along the inner wall leaves a cavity.
+  lathe(profile, color, o = {}) {
+    const segments = o.n ?? 32;
+    if (!Number.isInteger(segments) || segments < 3 || profile.length < 2) {
+      throw new RangeError('A revolved section needs two profile points and at least three segments');
+    }
+    const start = o.start ?? 0, sweep = o.sweep ?? TAU;
+    if (!(sweep > 0 && sweep <= TAU)) throw new RangeError('Sweep must lie in (0, 2π]');
+    const rings = profile.map(([radius, height]) =>
+      Array.from({length: segments + 1}, (_, i) => {
+        const angle = start + sweep * i / segments;
+        return [radius * Math.cos(angle), radius * Math.sin(angle), height];
+      }));
+    for (let band = 0; band + 1 < rings.length; band++) {
+      const lower = rings[band], upper = rings[band + 1];
+      const paint = o.bands?.[band] ?? color;
+      const tones = typeof paint === 'string' ? tri(paint) : paint;
+      const fromAxis = profile[band][0] === 0, toAxis = profile[band + 1][0] === 0;
+      if ((fromAxis || toAxis) && profile[band][1] === profile[band + 1][1]) {
+        const ring = fromAxis ? [...upper].reverse() : [...lower];
+        if (sweep < TAU) ring.push([0, 0, profile[band][1]]);
+        const world = this.w(0, 0, profile[band][1]);
+        this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
+          () => this.face3(ring, tones), o.layer ?? 1);
+        continue;
+      }
+      for (let i = 0; i < segments; i++) {
+        const j = i + 1;
+        const quad = [lower[i], lower[j], upper[j], upper[i]];
+        const center = quad[0].map((_, axis) => quad.reduce((sum, p) => sum + p[axis], 0) / 4);
+        const world = this.w(...center);
+        const polygon = profile[band][0] === 0 ? [lower[i], upper[j], upper[i]]
+          : profile[band + 1][0] === 0 ? [lower[i], lower[j], upper[i]] : quad;
+        this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
+          () => this.face3(polygon, tones, {seal: true}), o.layer ?? 1);
+      }
+    }
+    if (sweep < TAU && o.section) {
+      for (const index of [0, segments]) {
+        const edge = rings.map(ring => ring[index]);
+        const middle = edge[0].map((_, axis) => edge.reduce((sum, p) => sum + p[axis], 0) / edge.length);
+        const center = this.w(...middle);
+        this.add(center[0] + center[1] + center[2] + (o.bias ?? 0),
+          () => this.face3(edge, color, {both: true, color: o.section}), o.layer ?? 1);
+      }
+    }
+  }
   cone(x, y, z, r, h, t3, o = {}) { // vertical cone / pyramid (n sides)
     const n = o.n || 20;
     const W = this.w(x, y, z + h / 3); if (o.cull !== false && !this.vis(W[0], W[1], W[2], Math.max(r, h) * this.scale())) return;
@@ -213,7 +308,18 @@ export class Iso {
   // billboard: a 2D drawing in screen space anchored at a world point, scaled by zoom (unit = 1 world unit)
   bill(x, y, z, fn, o = {}) {
     const W = this.w(x, y, z); if (o.cull !== false && !this.vis(W[0], W[1], W[2], (o.r || 3) * this.scale())) return;
-    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => { const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale(); g.save(); g.translate(sx, sy); g.scale(k, k); fn(g, this, k); g.restore(); }, o.layer ?? 1);
+    this.add(W[0] + W[1] + W[2] + (o.bias || 0), () => {
+      const g = this.g, [sx, sy] = this.L(x, y, z), k = this.cam.k * this.scale();
+      g.save();
+      g.translate(sx, sy);
+      g.scale(k, k);
+      if (this.desat > 0 && !this.keep) {
+        const base = g.filter && g.filter !== 'none' ? g.filter + ' ' : '';
+        g.filter = base + 'saturate(' + (1 - clamp(this.desat)) + ')';
+      }
+      fn(g, this, k);
+      g.restore();
+    }, o.layer ?? 1);
   }
   // ---- isometric text: glyphs on a world plane, optionally extruded ----
   // plane 'xy' (lying, reads up-right), 'xz' (standing, faces +y, reads down-right), 'yz' (standing, faces +x, reads up-right)
@@ -223,21 +329,25 @@ export class Iso {
   text3Now(str, x, y, z, o = {}) {
     const g = this.g, k = this.cam.k * this.scale(), size = o.size || 2, plane = o.plane || 'xy', ex = o.extrude || 0;
     const t3 = typeof o.tri === 'string' ? tri(o.tri) : (o.tri || PAL.cream);
-    let u, v, e;
-    if (plane === 'xy') { u = [C30, -S30]; v = [C30, S30]; e = [0, -1]; }       // u = −y, v = +x, extrude +z
-    else if (plane === 'xz') { u = [C30, S30]; v = [0, 1]; e = [-C30, S30]; }  // u = +x, v = −z, extrude +y
-    else { u = [C30, -S30]; v = [0, 1]; e = [C30, S30]; }                       // 'yz': u = −y, v = −z, extrude +x
     const [sx, sy] = this.L(x, y, z);
+    const projected = (dx, dy, dz) => {
+      const [px, py] = this.L(x + dx, y + dy, z + dz);
+      return [px - sx, py - sy];
+    };
+    const u = plane === 'xz' ? projected(1, 0, 0) : projected(0, -1, 0);
+    const v = plane === 'xy' ? projected(1, 0, 0) : projected(0, 0, -1);
+    const e = plane === 'xy' ? projected(0, 0, 1)
+      : plane === 'xz' ? projected(0, 1, 0) : projected(1, 0, 0);
     g.save(); g.font = `${o.weight || 700} 100px ${o.font || 'Jost'}`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
     if (o.track) g.letterSpacing = o.track + 'px';
-    const matrix = g.getTransform();
-    const sc = size * k / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
+    const sc = size / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
     for (let i = 0; i <= steps; i++) {
-      const f = i / steps * ex * k;
-      g.setTransform(matrix);
+      const f = i / steps * ex;
+      g.save();
       g.transform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, sx + e[0] * f, sy + e[1] * f);
       g.fillStyle = this.col(i === steps ? (o.face || t3[0]) : (i < steps * .5 ? t3[2] : t3[1]), o.a ?? 1);
       g.fillText(str, 0, 0);
+      g.restore();
     }
     g.restore();
   }
@@ -358,9 +468,17 @@ export function shape(iso, pts, at, o = {}) {
   const P3 = (p, off) => plane === 'xy' ? [x + p[1] * s, y - p[0] * s, z + off] : plane === 'xz' ? [x + p[0] * s, y + off, z - p[1] * s] : [x + off, y - p[0] * s, z - p[1] * s];
   const front = pts.map(p => P3(p, d)), backp = pts.map(p => P3(p, 0));
   let cx = 0, cy = 0, cz = 0; front.forEach(p => { cx += p[0]; cy += p[1]; cz += p[2]; }); const n = front.length;
-  iso.add(cx / n + cy / n + cz / n + (o.bias || 0), () => {
+  const center = iso.w(cx / n, cy / n, cz / n);
+  iso.add(center[0] + center[1] + center[2] + (o.bias || 0), () => {
     const sides = [];
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]]; const m = [(f[0][0] + f[2][0]) / 2, (f[0][1] + f[2][1]) / 2, (f[0][2] + f[2][2]) / 2]; sides.push([m[0] + m[1] + m[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]); }
-    sides.sort((a, b) => a[0] - b[0]); for (const [, f, out] of sides) iso.face3(f, t3, { out }); iso.face3(front, t3, { both: true, color: o.face });
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]];
+      const m = f[0].map((v, axis) => (v + f[2][axis]) / 2);
+      const world = iso.w(...m);
+      sides.push([world[0] + world[1] + world[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]);
+    }
+    sides.sort((a, b) => a[0] - b[0]);
+    for (const [, f, out] of sides) iso.face3(f, t3, { out });
+    iso.face3(front, t3, { both: true, color: o.face });
   }, o.layer ?? 1);
 }

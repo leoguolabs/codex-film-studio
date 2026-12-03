@@ -53,7 +53,11 @@ window.drawFrame=frame=>{
   const kick=film.kicks.reduce((sum,[at,px])=>{const s=t-at;return sum+(s>=0&&s<.52?px*Math.exp(-11*s)*Math.cos(34*s):0)},0);
   const drift=film.drift&&t>=film.drift[0]&&t<film.drift[1]?clamp((t-film.drift[0])/(film.drift[1]-film.drift[0])):0;
   const off=[[0,0],[3,-2],[-3,2.5]].map(([x,y],i)=>[x+(noise(shot*4+i)-.5)*2+(i-1)*kick+(i===1?10:i===2?-8:0)*drift,y+(noise(shot*8+i)-.5)*2+i*kick*.26]);
-  print(plate,{grain:.55,sheet:shot*3.7,seed:Math.floor(frame/2),off,rot:[0,.00036,-.00044],
+  // At a registration cue all three stencils coincide, including their angles.
+  const register=(film.register||[]).reduce((factor,[start,end])=>
+    Math.min(factor,clamp(Math.max(start-t,t-end)/.125)),1);
+  const offsets=off.map(([x,y])=>[x*register,y*register]);
+  print(plate,{grain:.55,sheet:shot*3.7,seed:Math.floor(frame/2),off:offsets,rot:[0,.00036*register,-.00044*register],
     gate:film.plates.map(at=>+(t>=at)),sweep:film.plates.map((at,i)=>{const u=clamp((t-at-(i===0?.02:0))/.55);return -60+(W+260)*(u<.5?2*u*u:1-2*(1-u)**2)})});
 };
 window.filmFrames=Math.round(film.duration*24);window.ready=true;

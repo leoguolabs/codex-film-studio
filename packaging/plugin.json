@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-film-studio",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Produce editable animated films from a brief using the Codex Film Studio style library.",
   "author": {"name": "LeoGuoLabs", "url": "https://github.com/leoguolabs"},
   "homepage": "https://leoguolabs.github.io/codex-film-studio/",
@@ -26,7 +26,7 @@
         "composerIcon": "./assets/studio-logo.svg"
       },
       "publication": {
-        "release_notes": "First packaged release of the complete Film Studio style catalog, production tools and review workflow.",
+        "release_notes": "Includes all 64 homepage styles, their authoring resources and support for registered personal styles.",
         "translations": {"zh-CN": {"subtitle": "用自然语言制作可编辑的动画短片", "description": "描述主题、风格和时长，在本机制作影片并交付 MP4 与可编辑工程。各风格保留原有成熟度，部分风格需要另外编写场景和渲染程序。"}}
       }
     }

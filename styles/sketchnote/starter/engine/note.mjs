@@ -182,8 +182,22 @@ function textDraw(T, prog) {
 // Each element = one pen/marker action with a start time and a duration; drawn in registration order (z).
 const EL = [];
 let BSEED = 1000;
-function addEl(t0, d, kind, draw, wx) { EL.push({ t0, d: Math.max(d, 1 / FPS), kind, draw, seed: (BSEED += 7919), wx }); return t0 + d; }
-const cen = pts => { const b = bbox(pts); return (b[0] + b[2]) / 2; };
+function addEl(t0, d, kind, draw, position) { EL.push({ t0, d: Math.max(d, 1 / FPS), kind, draw, seed: (BSEED += 7919), position }); return t0 + d; }
+// Keep an illustrated part and its marker fill together while the mechanism moves.
+function moving(poseAt, register) {
+  const first = EL.length;
+  register();
+  for (const element of EL.slice(first)) element.poses = [poseAt, ...(element.poses || [])];
+}
+
+function applyPose(pose) {
+  const { x = 0, y = 0, angle = 0, scale = 1, pivot = [0, 0] } = pose;
+  ctx.translate(x + pivot[0], y + pivot[1]);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+  ctx.translate(-pivot[0], -pivot[1]);
+}
+const cen = pts => { const b = bbox(pts); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
 const INK_ = (pts, o, t0, d) => addEl(t0, d, 'pen', p => inkDraw(pts, o, p), cen(pts));
 const MRK = (clips, o, t0, d) => addEl(t0, d, 'marker', p => markerDraw(clips, o, p), cen(clips[0]));
 const MST = (pts, o, t0, d) => addEl(t0, d, 'marker', p => mstrokeDraw(pts, o, p), cen(pts));
@@ -191,7 +205,7 @@ const FILL = (pts, t0) => addEl(t0, 0, 'fill', () => { ctx.save(); ctx.fillStyle
 const PAGE_TEXTS = [];   // every written text, for window.TEXTS (reading-time check)
 function TXT(s, x, y, size, o, t0, d) {
   const T = textLayout(s, x, y, size, o);
-  const end = addEl(t0, d == null ? T.L / (o.cps || 2200) : d, 'write', p => textDraw(T, p), x + (o.align === 'center' ? 0 : T.tot / 2));
+  const end = addEl(t0, d == null ? T.L / (o.cps || 2200) : d, 'write', p => textDraw(T, p), [x + (o.align === 'center' ? 0 : o.align === 'right' ? -T.tot / 2 : T.tot / 2), y]);
   PAGE_TEXTS.push({ T, t0: EL[EL.length - 1].t0 });
   return end;
 }
@@ -290,7 +304,7 @@ function subtitles(t) {
   ctx.restore();
 }
 
-const api = {INK_, MRK, MST, FILL, TXT, box, ribbon, fatArrow, inkArrow, arrowHead, sparks, bullet, dropShadow,
+const api = {INK_, MRK, MST, FILL, TXT, moving, box, ribbon, fatArrow, inkArrow, arrowHead, sparks, bullet, dropShadow,
   line, bez, ell, rrect, shift, resample, plen, INK, INK2, YEL, YELD, GRY, GRY2, GRYD, INKM, PAPER, TAU};
 const {camera, follow} = film.build(api, captions);
 if (!camera || camera.length < 2) throw Error('Provide at least two camera keys.');
@@ -309,8 +323,18 @@ function cameraAt(t) {
 makeGrain();
 return {
   camera, sounds: EL.filter(e => e.kind !== 'fill').map(e => {
-    const c = cameraAt(e.t0 + e.d / 2);
-    return {t:e.t0,d:e.d,type:e.kind,pan:clamp((e.wx-c.x)*c.z/(W/2),-1,1)};
+    const t = e.t0 + e.d / 2;
+    const c = cameraAt(t);
+    let [x, y] = e.position;
+    if (e.poses) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (const poseAt of e.poses) applyPose(poseAt(t));
+      const pose = ctx.getTransform();
+      x = pose.a * x + pose.c * y + pose.e;
+      ctx.restore();
+    }
+    return {t:e.t0,d:e.d,type:e.kind,pan:clamp((x-c.x)*c.z/(W/2),-1,1)};
   }), texts: PAGE_TEXTS.map(({T,t0})=>({text:T.s,x:T.x,y:T.y,size:T.size,width:T.tot,t0})),
   render(t) {
     BOIL = Math.floor(Math.round(t * FPS) / 2) % 3;
@@ -320,7 +344,12 @@ return {
       SEED = e.seed;
       const phase = BOIL;
       if (e.kind !== 'pen') BOIL = 0;
+      if (e.poses) {
+        ctx.save();
+        for (const poseAt of e.poses) applyPose(poseAt(t));
+      }
       e.draw(clamp((t-e.t0)/e.d));
+      if (e.poses) ctx.restore();
       BOIL = phase;
     }
     subtitles(t);

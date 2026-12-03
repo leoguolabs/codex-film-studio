@@ -12,6 +12,9 @@ aspect ratio and the primary medium are inputs of each production.
   captions in short thought units, with a smaller supporting line only when useful.
 - Highlight the meaningful phrase. The emphasis should follow the argument;
   do not turn every word into a competing accent.
+- In a headline layer, set `emphasis` to the exact displayed phrase for a
+  partial yellow wipe, or `highlight: false` for an unbacked line. The base
+  lettering stays legible throughout the entrance.
 - Keep a small, stable publication/source area. Measure the label's background
   from its actual contents and protect faces and actions throughout the shot.
 - Use ruled dark ledgers for quantitative comparisons and warm paper cards for

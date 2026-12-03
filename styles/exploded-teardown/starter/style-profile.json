@@ -6,5 +6,13 @@
   "ink": "#f5efdf",
   "accent": "#ee8b49",
   "secondary": "#5c727d",
-  "font": "Inter"
+  "font": "Inter",
+  "captionStyle": {
+    "backing": "outlined",
+    "fill": "#dbddd4",
+    "outline": "rgba(0,0,0,.6)",
+    "outlineWidthFraction": 0.002,
+    "sizeFraction": 0.026,
+    "bottomFraction": 0.96
+  }
 }

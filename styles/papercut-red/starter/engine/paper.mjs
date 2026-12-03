@@ -122,6 +122,21 @@ export function cutPath(d) {
   return pathCache.get(d)
 }
 
+// The two rigid paper links meet at the elbow. An unreachable grip stops at full reach.
+export function pinnedLinkage([x,y], [targetX,targetY], firstLength, secondLength, bend=1) {
+  if (!(firstLength > 0 && secondLength > 0)) throw new RangeError('Link lengths must be positive.')
+  const dx = targetX-x, dy = targetY-y
+  const distance = Math.hypot(dx,dy)
+  const ux = distance ? dx/distance : 1, uy = distance ? dy/distance : 0
+  const reach = Math.max(Math.abs(firstLength-secondLength), Math.min(firstLength+secondLength,distance))
+  const along = reach ? (firstLength**2-secondLength**2+reach**2)/(2*reach) : 0
+  const across = (bend < 0 ? -1 : 1) * Math.sqrt(Math.max(0, firstLength**2-along**2))
+  return {
+    elbow: [x+ux*along-uy*across, y+uy*along+ux*across],
+    tip: [x+ux*reach, y+uy*reach],
+  }
+}
+
 export function makeStage(ctx) {
   const coats = new Map()
   const grounds = new Map()
@@ -183,8 +198,16 @@ export function makeStage(ctx) {
     ctx.fillStyle=gradient
     ctx.fillRect(x-r,y-r,r*2,r*2)
   }
-  function through(d, color='red', warm='#ffdb87', strength=.55) {
+  function through(d, color='red', warm='#ffdb87', strength=.55, apertures) {
     const path = cutPath(d)
+    if (apertures) {
+      ctx.save()
+      ctx.globalAlpha *= clamp(strength)
+      fill(apertures,warm)
+      ctx.restore()
+      piece(path,color,{depth:.35,edge:.7})
+      return
+    }
     ctx.save()
     ctx.shadowColor=warm
     ctx.shadowBlur=14*strength

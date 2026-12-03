@@ -32,7 +32,7 @@ function erase(p,d){p.m.save();p.m.globalCompositeOperation='destination-out';p.
 function paint(p,d,color,rim=null,w=3){
  d=path(d);p.g.fillStyle=color;p.g.fill(d);erase(p,d);
  if(rim){p.g.save();p.g.clip(d);stroke(p.g,d,rim,w*3.4);p.g.restore();}
- if(w)stroke(p.g,d,C.ink,w);
+ if(w)line(p,d,C.ink,w);
 }
 function line(p,d,color=C.white,w=2){d=path(d);stroke(p.g,d,color,w);p.m.save();p.m.globalCompositeOperation='destination-out';stroke(p.m,d,'black',w);p.m.restore();}
 const cellResponse=createCanvas(512,512),cellG=cellResponse.getContext('2d'),cellRandom=rng(1731);
@@ -49,6 +49,22 @@ function metal(p,d,w=2,scale=1){
  d=path(d);p.g.fillStyle=materialPattern(p.g,leaf,scale);p.g.fill(d);
  p.m.fillStyle=scale===1?'white':materialPattern(p.m,cellResponse,scale);p.m.fill(d);
  if(w)line(p,d,C.ink,w);
+}
+// Move an ornament along a predictable screen path while magnification changes.
+function anchoredPull(anchor,from,to,progress){
+ const [x,y]=anchor;
+ if(!(from.z>0&&to.z>0))throw new RangeError('Camera scales must be positive.');
+ const u=clamp(progress),z=from.z*(to.z/from.z)**u;
+ const screenOffset=(point,a,b)=>(1-u)*(point-a)*from.z+u*(point-b)*to.z;
+ return {x:x-screenOffset(x,from.x,to.x)/z,y:y-screenOffset(y,from.y,to.y)/z,z};
+}
+// Cast a raised painted detail onto its backing plane from a finite point light.
+function shadowOnPlane(point, light, planeZ=0){
+ const [x,y,z]=point,[lx,ly,lz]=light;
+ if(![x,y,z,lx,ly,lz,planeZ].every(Number.isFinite)||z<planeZ||lz<=z)
+  throw new RangeError('The light must be above the detail and its receiving plane.');
+ const depth=(z-planeZ)/(lz-z);
+ return [x+(x-lx)*depth,y+(y-ly)*depth];
 }
 function group(p,x,y,k,a,draw){for(let g of [p.g,p.m]){g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);}draw();p.g.restore();p.m.restore();}
 function pearls(p,x,y,r,n,size=2){for(let i=0;i<n;i++){let a=i*tau/n;paint(p,circle(x+r*Math.cos(a),y+r*Math.sin(a),size),C.white,null,0);}}
@@ -79,3 +95,6 @@ function aperture(p,r,cx=960,cy=514,phase=0){
 }
 function punch(p,x,y,r,count=24){for(let i=0;i<count;i++){let a=tau*i/count,s=Math.max(.38,r*.035),xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;paint(p,circle(xx,yy,s),'#866331',null,0);paint(p,circle(xx+s*.3,yy+s*.42,s*.42),'#dcc48b',null,0);}}
 module.exports.aperture=aperture;module.exports.punch=punch;
+
+module.exports.shadowOnPlane=shadowOnPlane;
+module.exports.anchoredPull=anchoredPull;

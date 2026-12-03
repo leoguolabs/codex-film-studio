@@ -28,7 +28,7 @@ def add(stem, at, wave, gain, pan=0):
         raise ValueError('Negative sound start')
     n = min(len(wave), length - pos)
     if n > 0:
-        stem[pos:pos+n] += wave[:n, None] * gain * np.array([np.sqrt(1-pan), np.sqrt(1+pan)])
+        stem[pos:pos+n] += wave[:n].reshape(n,-1) * gain * np.array([np.sqrt(1-pan), np.sqrt(1+pan)])
 
 
 def note(kind, key, dur):
@@ -67,14 +67,17 @@ for i,cue in enumerate(film['voice']):
     speed=cue.get('speed',film.get('speed',.97))
     identity=hashlib.sha256(json.dumps([cue['text'],speaker,speed]).encode()).hexdigest()[:12]
     wav=takes/f'{i+1:02}-{identity}.wav'
-    if not wav.exists():
+    if cue.get('recording'):
+        wav=root/cue['recording']
+    elif not wav.exists():
         if engine is None:
             from kokoro_onnx import Kokoro
             models=Path(os.environ.get('KOKORO_MODELS',Path.home()/'.cache/lightbox-voice'))
             engine=Kokoro(str(models/'kokoro-v1.0.onnx'),str(models/'voices-v1.0.bin'))
         data,sr0=engine.create(cue['text'],voice=speaker,speed=speed,lang='en-gb' if speaker.startswith('b') else 'en-us')
         sf.write(wav,data,sr0,subtype='PCM_24')
-    data,sr0=sf.read(wav)
+    data,sr0=sf.read(wav,always_2d=True)
+    data=data.mean(axis=1)
     data=signal.resample_poly(data,rate//np.gcd(sr0,rate),sr0//np.gcd(sr0,rate))
     stop=cue['at']+len(data)/rate
     next_at=film['voice'][i+1]['at'] if i+1<len(film['voice']) else film['duration']
@@ -83,6 +86,8 @@ for i,cue in enumerate(film['voice']):
     cue['end']=round(min(next_at,stop+cue.get('hold',.36)),3)
     srt.extend([str(i+1),sr(cue['at'])+' --> '+sr(cue['end']),cue.get('caption',cue['text']).replace('|','\n'),''])
     active=data[np.abs(data)>.014]
+    if not active.size:
+        raise ValueError(f'Silent narration recording: {wav}')
     gain=.117/max(.001,np.sqrt(np.mean(active**2)))
     add(voice,cue['at'],data,gain)
 for at,kind,key,dur,amp,*pan in film.get('notes',[]):
@@ -104,6 +109,17 @@ for e in film.get('effects',[]):
         elif kind=='paper':wave*=(.7+.3*np.cos(81*t))*np.sin(np.pi*t/dur)**2
         else:wave*=(.55+.3*np.sin(1.3*t)+.1*np.sin(2.4*t))*np.minimum(1,t/.45)*np.minimum(1,(dur-t)/.7)
     add(effects,at,wave,amp)
+for cue in film.get('recorded_effects',[]):
+    with sf.SoundFile(root/cue['file']) as source:
+        first=round(cue.get('source_start',0)*source.samplerate)
+        count=round(cue['duration']*source.samplerate)
+        if source.channels not in (1,2) or first<0 or count<=0 or first+count>len(source):
+            raise ValueError(f'Invalid recorded effect excerpt: {cue}')
+        source.seek(first)
+        data=source.read(count,dtype='float32',always_2d=True)
+        divisor=np.gcd(source.samplerate,rate)
+        wave=signal.resample_poly(data,rate//divisor,source.samplerate//divisor,axis=0)
+    add(effects,cue['at'],wave,cue.get('gain',1),cue.get('pan',0))
 duck=np.minimum(1,maximum_filter1d(abs(voice[::480,0]),size=25)*19)
 duck=np.interp(np.arange(length),np.arange(len(duck))*480,gaussian_filter1d(duck,8))
 mix=voice+score*(1-.45*duck[:,None])+effects*(1-.12*duck[:,None])

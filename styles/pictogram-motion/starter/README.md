@@ -13,3 +13,10 @@ Run python build.py --audio-only, inspect audio/timed.json, then node render.mjs
 Measure the encoded AAC, particularly the first percussive transient. If the codec raises its true peak above the intended ceiling, set score.headFade to a short fade duration in seconds and recheck. Keep a quiet interval around an important short spoken instruction; reduce the material accents at the source if they cover its consonants.
 
 For the release mix, follow [Scoring a moving sign](SOUND.md). Keep draft percussion separate from the retained performance and the recorded contacts.
+
+For shared props, define a pose with x, y, angle (radians) and scale. Draw
+under `kit.withPose(ctx, pose, draw)` and locate wrist contact points with
+`kit.socket(pose, localX, localY)`. `kit.limb(shoulder, target, upper, lower,
+bend)` resolves a joint and the reachable end without stretching the segments.
+An imported narration cue can set `recording` to a project-relative WAV.
+The sound edit accepts optional `mix_ride_db` time/gain pairs before the loudness master.

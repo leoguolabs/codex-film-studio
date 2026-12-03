@@ -59,13 +59,18 @@ class InstalledPluginTests(unittest.TestCase):
             studio = Path(subprocess.check_output([*launcher, "root"], cwd=work, text=True).strip())
             self.assertTrue(studio.is_relative_to(install.resolve()))
             self.assertEqual(json.loads((studio / "styles.json").read_text()), catalog)
+            homepage_frames = json.loads((ROOT / "docs/readme/frames.json").read_text())["frames"]
+            self.assertLessEqual({frame["style"] for frame in homepage_frames},
+                                 {style["id"] for style in catalog["styles"]})
             for style in catalog["styles"]:
-                with self.subTest(style=style["id"]):
+                with self.subTest(style=style["id"]), tempfile.TemporaryDirectory(dir=work) as isolated:
+                    workspace = Path(isolated)
+                    env = {**os.environ, "CODEX_FILM_STYLES_DIR": str(workspace / "registry")}
                     name = style["id"]
                     self.assertIn(name, listed)
-                    subprocess.run([*launcher, "new", name, "--style", name], cwd=work,
+                    subprocess.run([*launcher, "new", name, "--style", name], cwd=workspace, env=env,
                                    stdout=subprocess.DEVNULL, check=True)
-                    project = work / name
+                    project = workspace / name
                     self.assertTrue((project / "STYLE.md").is_file())
                     self.assertTrue((project / "tools/tts/edge_voice.py").is_file())
                     template = ROOT / style["template"]
@@ -81,3 +86,32 @@ class InstalledPluginTests(unittest.TestCase):
                                   "--output", str(install / "bad")], cwd=work, capture_output=True)
             self.assertNotEqual(bad.returncode, 0)
             self.assertFalse((install / "bad").exists())
+
+            # A registered external kit resolves by alias from the relocated package.
+            kit = Path(temp) / "personal style"
+            (kit / "scripts").mkdir(parents=True)
+            (kit / "SKILL.md").write_text("# Personal kit\n")
+            (kit / "style.json").write_text(json.dumps({
+                "id": "private-style", "name": "Private Style", "version": "1.2.3"}))
+            (kit / "scripts/new_project.py").write_text(
+                "from pathlib import Path\nimport sys\n"
+                "destination = Path(sys.argv[1])\ndestination.mkdir()\n"
+                "(destination / 'language.txt').write_text(sys.argv[3])\n")
+            env = {**os.environ, "CODEX_FILM_STYLES_DIR": str(Path(temp) / "registry")}
+
+            def invoke(*args, check=True):
+                return subprocess.run([*launcher, *args], cwd=work, env=env,
+                                      capture_output=True, text=True, check=check)
+
+            conflict = invoke("register", str(kit), "--alias", "Caption News", check=False)
+            self.assertNotEqual(conflict.returncode, 0)
+            invoke("register", str(kit), "--alias", "我的风格")
+            style = json.loads(invoke("resolve", "我的风格").stdout)
+            self.assertEqual(style["version"], "1.2.3")
+            self.assertEqual(Path(style["skill"]), (kit / "SKILL.md").resolve())
+            self.assertTrue(invoke("list").stdout.startswith("private-style"))
+            invoke("new", "personal-film", "--style", "我的风格", "--language", "zh")
+            self.assertEqual((work / "personal-film/language.txt").read_text(), "zh")
+            invoke("unregister", "private-style")
+            self.assertNotEqual(invoke("resolve", "我的风格", check=False).returncode, 0)
+            self.assertTrue(kit.is_dir())
