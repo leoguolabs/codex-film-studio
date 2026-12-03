@@ -4920,6 +4920,67 @@
           "media_manifest": "styles/streamline-atlas/showcase/media/films.json"
         }
       ]
+    },
+    {
+      "id": "firefly-pointillism",
+      "name": "Firefly Nocturne",
+      "name_zh": "萤光点彩",
+      "description": "A grain of pollen crosses a pond. A mailbag catches a train. Follow the light through two pointillist nights.",
+      "description_zh": "一粒花粉飞过池塘，一只邮袋搭上夜车。跟着金色光点看两次交接。",
+      "status": "renderer-ready",
+      "status_note": "Five-plane point renderer, blank starter and two public English films.",
+      "status_note_zh": "含五层焦面光点绘制器、空白工作包和两部公开英文短片。",
+      "guide": "styles/firefly-pointillism/STYLE.md",
+      "readme": "styles/firefly-pointillism/README.md",
+      "prompt": "styles/firefly-pointillism/prompt.txt",
+      "template": "styles/firefly-pointillism/starter",
+      "template_kind": "blank",
+      "capabilities": {
+        "project_creation": true,
+        "scene_renderer": true,
+        "published_demo": false,
+        "published_film": true,
+        "original_source": "local-source-bundle",
+        "sample_rebuild": "not-yet-revalidated",
+        "new_film_scope": "style-tools-and-authored-scenes"
+      },
+      "uses_shared_runtime": false,
+      "render_script": "render.py",
+      "renderer_entry": "nocturne.py",
+      "preview": "docs/readme/frames/firefly-pointillism.jpg",
+      "preview_zh": "docs/readme/frames/firefly-pointillism.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "firefly-nocturne-films",
+      "public_assets": "styles/firefly-pointillism/demo-assets.json",
+      "showcases": [
+        {
+          "id": "firefly-nocturne-films",
+          "title": "Two films after dark",
+          "title_zh": "夜场双片放映",
+          "page": "styles/firefly-pointillism/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/firefly-pointillism/showcase/media/films.json"
+        }
+      ],
+      "landing": {
+        "page": "styles/firefly-pointillism/showcase/index.html",
+        "card_action": "Follow the pollen",
+        "card_action_zh": "滚动，跟随花粉",
+        "readme_cover_to_landing": true,
+        "assets": [
+          "styles/firefly-pointillism/showcase/bank.webp",
+          "styles/firefly-pointillism/showcase/flight.mjs",
+          "styles/firefly-pointillism/showcase/nocturne-points.bin",
+          "styles/firefly-pointillism/showcase/showcase.css",
+          "styles/firefly-pointillism/showcase/showcase.mjs",
+          "styles/firefly-pointillism/showcase/water-crossing.webp",
+          "styles/firefly-pointillism/showcase/waves.json",
+          "styles/firefly-pointillism/showcase/wing-cover.webp",
+          "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf",
+          "styles/firefly-pointillism/starter/fonts/OFL.txt"
+        ]
+      }
     }
   ],
   "capability_schema_version": 2

@@ -382,6 +382,14 @@ class ReproductionTests(unittest.TestCase):
                         subprocess.run(['node', '--input-type=module'], input=source + '\n' + probe,
                                        text=True, cwd=p, check=True)
                         continue
+                    if entry['id'] == 'firefly-pointillism':
+                        for asset in (entry['renderer_entry'], entry['render_script'], 'scene.py',
+                                      'ffmpeg_serial.py', 'fonts/OFL.txt', 'frame_review/pair.py'):
+                            self.assertTrue((p / asset).is_file(), asset)
+                        subprocess.run([sys.executable, '-c',
+                                        'import scene; assert scene.DURATION == 0 and callable(scene.state) and scene.caption(0) == ""'],
+                                       cwd=p, check=True)
+                        continue
                     if entry['id'] == 'precise-mechanism':
                         import ast
                         source = (p / entry['renderer_entry']).read_text()

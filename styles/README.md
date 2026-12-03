@@ -6,7 +6,7 @@ package completion and showcase availability. Shared workflows live in `methods/
 所有风格统一放在 `styles/<id>/`。完成状态描述仓库中的可复用内容；
 已有本地影片网页、公开样片与新影片验收分别记录。
 
-**73 styles** · 69 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**74 styles** · 70 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 ## Visual index / 风格一览
 
@@ -821,6 +821,17 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">Wind &amp; Water · Two chart films</a> · <a href="../styles/streamline-atlas/STYLE.md">Style guide</a> · <a href="../styles/streamline-atlas/prompt.txt">Prompt</a> · <a href="../styles/streamline-atlas/starter">Project files</a></sub>
 </td>
 </tr>
+<tr>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en"><img src="../docs/readme/frames/firefly-pointillism.jpg" alt="Firefly Nocturne — film frame" width="320"></a></td>
+<td width="62%" valign="top">
+<sub>74 / <code>firefly-pointillism</code></sub>
+<h3>Firefly Nocturne</h3>
+<sub>萤光点彩</sub>
+<p>A grain of pollen crosses a pond. A mailbag catches a train. Follow the light through two pointillist nights.</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">Two films after dark</a> · <a href="../styles/firefly-pointillism/STYLE.md">Style guide</a> · <a href="../styles/firefly-pointillism/prompt.txt">Prompt</a> · <a href="../styles/firefly-pointillism/starter">Project files</a></sub>
+</td>
+</tr>
 </table>
 
 ## Capabilities / 能力与网页
@@ -900,6 +911,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [像素桌面剧场 / Desktop Pixel Theatre](desktop-pixel/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en) · [The little night shift · two short films](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [荧光示波器 / Phosphor Scope](phosphor-scope/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en) · [Two studies on glass](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
 | [流线图志 / Streamline Atlas](streamline-atlas/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [Wind & Water · Two chart films](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [萤光点彩 / Firefly Nocturne](firefly-pointillism/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en) · [Two films after dark](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
@@ -976,6 +988,7 @@ Ask your Agent to open local showcases and check their retained project files.
 - **desktop-pixel** — 已含桌面渲染器、像素角色画笔、镜头、混音与串行编码。 Frame-addressed screen renderer, sprite primitives, camera, audio and a gated encoder.
 - **phosphor-scope** — 提供空白矢量绘制工具，两部原创短片已公开展映。 Blank vector renderer and two published original films.
 - **streamline-atlas** — 提供空白流场绘制工具和两部原创英文影片。 Blank vector-field renderer and two original English films.
+- **firefly-pointillism** — 含五层焦面光点绘制器、空白工作包和两部公开英文短片。 Five-plane point renderer, blank starter and two public English films.
 
 Publication, executable rendering, source access and rebuild scope are independent.
 `full` means a complete rebuild; `clip` covers only the documented excerpt.
