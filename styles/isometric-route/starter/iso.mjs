@@ -85,7 +85,19 @@ export class Iso {
     this.T = T0; this.keep = K0; this.alpha = A0;
   }
   // run fn with its own sorted sub-queue (for interiors drawn between back and front walls)
-  sub(fn) { const saved = this.items; this.items = []; fn(); const mine = this.items; this.items = saved; const T0 = this.T; mine.sort((a, b) => a.l - b.l || a.d - b.d || a.s - b.s); for (const i of mine) { this.T = i.st.T; this.keep = i.st.keep; this.alpha = i.st.alpha; i.fn(); } this.T = T0; }
+  sub(fn) {
+    const previous = this.items, transform = this.T, keep = this.keep, alpha = this.alpha;
+    this.items = [];
+    try {
+      fn();
+      this.flush();
+    } finally {
+      this.items = previous;
+      this.T = transform;
+      this.keep = keep;
+      this.alpha = alpha;
+    }
+  }
   // ---- raw drawing ----
   poly(pts, fill, a = 1) { const g = this.g; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = typeof fill === 'string' && fill.startsWith('rgb') ? fill : this.col(fill, a); g.fill(); }
   face3(pts3, t3, opt = {}) { // local 3D polygon, shaded by its normal; skips back faces unless opt.both
@@ -375,10 +387,18 @@ export function shape(iso, pts, at, o = {}) {
   const P3 = (p, off) => plane === 'xy' ? [x + p[1] * s, y - p[0] * s, z + off] : plane === 'xz' ? [x + p[0] * s, y + off, z - p[1] * s] : [x + off, y - p[0] * s, z - p[1] * s];
   const front = pts.map(p => P3(p, d)), backp = pts.map(p => P3(p, 0));
   let cx = 0, cy = 0, cz = 0; front.forEach(p => { cx += p[0]; cy += p[1]; cz += p[2]; }); const n = front.length;
-  iso.add(cx / n + cy / n + cz / n + (o.bias || 0), () => {
+  const center = iso.w(cx / n, cy / n, cz / n);
+  iso.add(center[0] + center[1] + center[2] + (o.bias || 0), () => {
     const sides = [];
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]]; const m = [(f[0][0] + f[2][0]) / 2, (f[0][1] + f[2][1]) / 2, (f[0][2] + f[2][2]) / 2]; sides.push([m[0] + m[1] + m[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]); }
-    sides.sort((a, b) => a[0] - b[0]); for (const [, f, out] of sides) iso.face3(f, t3, { out }); iso.face3(front, t3, { both: true, color: o.face });
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, f = [backp[i], backp[j], front[j], front[i]];
+      const m = f[0].map((v, axis) => (v + f[2][axis]) / 2);
+      const world = iso.w(...m);
+      sides.push([world[0] + world[1] + world[2], f, [m[0] - cx / n, m[1] - cy / n, m[2] - cz / n]]);
+    }
+    sides.sort((a, b) => a[0] - b[0]);
+    for (const [, f, out] of sides) iso.face3(f, t3, { out });
+    iso.face3(front, t3, { both: true, color: o.face });
   }, o.layer ?? 1);
 }
 export function sparkPath(n = 4, r = 1, inner = .28) { // n-point spark (concave star, curved-in sides approximated)
