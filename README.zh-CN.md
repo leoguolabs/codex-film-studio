@@ -106,7 +106,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 
 <!-- capability-summary:end -->
 
-从下方导航跳到对应类别，点击卡片可打开风格页或风格说明。已有公开影片的卡片可以直接播放样片。渲染器和原工程的可用情况见[逐风格能力表](styles/README.md#capabilities--能力与网页)。
+从下方导航跳到对应类别，浏览各风格的循环动图。点击动图可打开风格页或风格说明，点击**播放样片**可观看已公开的完整影片。渲染器和原工程的可用情况见[逐风格能力表](styles/README.md#capabilities--能力与网页)。
 
 <!-- style-atlas:start -->
 
@@ -117,33 +117,33 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/caption-news.jpg" alt="字幕新闻 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/caption-news.gif" alt="字幕新闻 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh"><strong>字幕新闻</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh#screening"><img src="styles/newsreel/showcase/preview.jpg" alt="复古新闻片 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/newsreel.gif" alt="复古新闻片 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh"><strong>复古新闻片</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-预览待补充<br>
+<a href="styles/countdown/STYLE.md"><img src="docs/readme/motion/countdown.gif" alt="实时倒计时分屏 — 样片动图" width="240"></a><br>
 <a href="styles/countdown/STYLE.md"><strong>实时倒计时分屏</strong></a>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/city-symphony.jpg" alt="城市交响曲 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/city-symphony.gif" alt="城市交响曲 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=zh"><strong>城市交响曲</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/visual-investigation.jpg" alt="视觉调查 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/visual-investigation.gif" alt="视觉调查 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh"><strong>视觉调查</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/telestrator.jpg" alt="体育战术板 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/telestrator.gif" alt="体育战术板 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh"><strong>体育战术板</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -155,34 +155,34 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/watercolor.jpg" alt="水彩田野手记 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/watercolor.gif" alt="水彩田野手记 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh"><strong>水彩田野手记</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/impasto.jpg" alt="厚涂油画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/impasto.gif" alt="厚涂油画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=zh"><strong>厚涂油画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/urban-sketch.jpg" alt="城市速写 · 钢笔淡彩 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/urban-sketch.gif" alt="城市速写 · 钢笔淡彩 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh"><strong>城市速写 · 钢笔淡彩</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/colored-pencil.jpg" alt="彩铅科普插画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/colored-pencil.gif" alt="彩铅科普插画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh"><strong>彩铅科普插画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/luminous-worlds.jpg" alt="明彩世界 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/luminous-worlds.gif" alt="明彩世界 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh"><strong>明彩世界</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/vivid-science.jpg" alt="鲜彩科学动画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/vivid-science.gif" alt="鲜彩科学动画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh"><strong>鲜彩科学动画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -194,29 +194,29 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=zh"><img src="docs/readme/frames/whiteboard.jpg" alt="白板讲解 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=zh"><img src="docs/readme/motion/whiteboard.gif" alt="白板讲解 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=zh"><strong>白板讲解</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh"><img src="docs/readme/frames/marker-paper.jpg" alt="马克笔白纸速写 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh"><img src="docs/readme/motion/marker-paper.gif" alt="马克笔白纸速写 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh"><strong>马克笔白纸速写</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/ipad-sketch.jpg" alt="平板速写讲解 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/ipad-sketch.gif" alt="平板速写讲解 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh"><strong>平板速写讲解</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/sketchnote.jpg" alt="视觉笔记 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/sketchnote.gif" alt="视觉笔记 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh"><strong>视觉笔记</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/stick-explainer.jpg" alt="火柴人讲解 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/stick-explainer.gif" alt="火柴人讲解 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh"><strong>火柴人讲解</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -228,41 +228,41 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/ink-wash.jpg" alt="宣纸写意水墨 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/ink-wash.gif" alt="宣纸写意水墨 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh"><strong>宣纸写意水墨</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh"><img src="docs/readme/frames/shadow-puppet.jpg" alt="灯下皮影 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh"><img src="docs/readme/motion/shadow-puppet.gif" alt="灯下皮影 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh"><strong>灯下皮影</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=zh"><img src="docs/readme/frames/papercut-red.jpg" alt="朱红窗花剪纸 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=zh"><img src="docs/readme/motion/papercut-red.gif" alt="朱红窗花剪纸 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=zh"><strong>朱红窗花剪纸</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh"><img src="docs/readme/frames/paper-lantern.jpg" alt="纸雕灯影 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh"><img src="docs/readme/motion/paper-lantern.gif" alt="纸雕灯影 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh"><strong>纸雕灯影</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light"><img src="docs/readme/frames/stained-glass.jpg" alt="彩色玻璃窗 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light"><img src="docs/readme/motion/stained-glass.gif" alt="彩色玻璃窗 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#light"><strong>彩色玻璃窗</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/gilded-miniature.jpg" alt="金箔彩绘 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/gilded-miniature.gif" alt="金箔彩绘 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh"><strong>金箔彩绘</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/illuminated-folktale.jpg" alt="彩饰手抄本动画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/illuminated-folktale.gif" alt="彩饰手抄本动画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh"><strong>彩饰手抄本动画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -274,51 +274,51 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/woodcut.jpg" alt="木刻版画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/woodcut.gif" alt="木刻版画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh"><strong>木刻版画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/ukiyoe.jpg" alt="浮世绘木版画 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/ukiyoe.gif" alt="浮世绘木版画 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=zh"><strong>浮世绘木版画</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/copperplate.jpg" alt="铜版博物图谱 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/copperplate.gif" alt="铜版博物图谱 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh"><strong>铜版博物图谱</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/risograph.jpg" alt="孔版套色印刷 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/risograph.gif" alt="孔版套色印刷 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh"><strong>孔版套色印刷</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/silkscreen-poster.jpg" alt="丝印旅行海报 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/silkscreen-poster.gif" alt="丝印旅行海报 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh"><strong>丝印旅行海报</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover"><img src="docs/readme/frames/pop-art.jpg" alt="波普丝网印刷 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover"><img src="docs/readme/motion/pop-art.gif" alt="波普丝网印刷 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh"><strong>波普丝网印刷</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh#cover">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/halftone-dossier.jpg" alt="复古半调案卷 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/halftone-dossier.gif" alt="复古半调案卷 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh"><strong>复古半调案卷</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh#film"><img src="docs/readme/frames/art-collage.jpg" alt="艺术拼贴 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh#film"><img src="docs/readme/motion/art-collage.gif" alt="艺术拼贴 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh"><strong>艺术拼贴</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh#film">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh"><img src="docs/readme/frames/vintage-collage.jpg" alt="复古版画拼贴 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh"><img src="docs/readme/motion/vintage-collage.gif" alt="复古版画拼贴 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh"><strong>复古版画拼贴</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -330,34 +330,34 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh#films"><img src="docs/readme/frames/art-deco.jpg" alt="装饰艺术 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/art-deco.gif" alt="装饰艺术 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh"><strong>装饰艺术</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh#films">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/spy-titles.jpg" alt="剪纸谍影片头 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/spy-titles.gif" alt="剪纸谍影片头 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh"><strong>剪纸谍影片头</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#journey"><img src="docs/readme/frames/pictogram-motion.jpg" alt="象形运动图形 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#journey"><img src="docs/readme/motion/pictogram-motion.gif" alt="象形运动图形 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#journey"><strong>象形运动图形</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=zh"><img src="docs/readme/frames/bauhaus-shapes.jpg" alt="包豪斯几何 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=zh"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="包豪斯几何 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=zh"><strong>包豪斯几何</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh"><img src="docs/readme/frames/silhouette-rhythm.jpg" alt="剪影律动 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="剪影律动 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh"><strong>剪影律动</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh"><img src="docs/readme/frames/scale-zoom.jpg" alt="扁平尺度漫游 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh"><img src="docs/readme/motion/scale-zoom.gif" alt="扁平尺度漫游 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh"><strong>扁平尺度漫游</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -369,41 +369,41 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/blueprint.jpg" alt="蓝晒制图室 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/blueprint.gif" alt="蓝晒制图室 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh"><strong>蓝晒制图室</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh"><img src="docs/readme/frames/line-cutaway.jpg" alt="线稿剖面 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh"><img src="docs/readme/motion/line-cutaway.gif" alt="线稿剖面 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh"><strong>线稿剖面</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=zh#screening"><img src="styles/exploded-teardown/showcase/preview.jpg" alt="爆炸拆解 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/exploded-teardown.gif" alt="爆炸拆解 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=zh"><strong>爆炸拆解</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/precise-mechanism.jpg" alt="分色机械图谱 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/precise-mechanism.gif" alt="分色机械图谱 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=zh"><strong>分色机械图谱</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/foldout-manual.jpg" alt="折页装配说明书 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/foldout-manual.gif" alt="折页装配说明书 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh"><strong>折页装配说明书</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/pen-plotter.jpg" alt="灯下绘图仪 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/pen-plotter.gif" alt="灯下绘图仪 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh"><strong>灯下绘图仪</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/assembly-line-diagram.jpg" alt="剖面工厂剧场 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="剖面工厂剧场 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh"><strong>剖面工厂剧场</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -415,34 +415,34 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh"><img src="docs/readme/frames/midcentury-cartoon.jpg" alt="50 年代平涂卡通 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="50 年代平涂卡通 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh"><strong>50 年代平涂卡通</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/rubber-hose.jpg" alt="橡皮管动画小剧场 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/rubber-hose.gif" alt="橡皮管动画小剧场 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh"><strong>橡皮管动画小剧场</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/night-shift-cels.jpg" alt="夜班赛璐璐 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/night-shift-cels.gif" alt="夜班赛璐璐 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh"><strong>夜班赛璐璐</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh"><img src="docs/readme/frames/scifi-sitcom.jpg" alt="科幻情景喜剧卡通 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh"><img src="docs/readme/motion/scifi-sitcom.gif" alt="科幻情景喜剧卡通 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh"><strong>科幻情景喜剧卡通</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel"><img src="docs/readme/frames/manga-panels.jpg" alt="黑白漫画分格 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel"><img src="docs/readme/motion/manga-panels.gif" alt="黑白漫画分格 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh"><strong>黑白漫画分格</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=zh#reel">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/comic-history.jpg" alt="铜钉地图漫画剧场 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/comic-history.gif" alt="铜钉地图漫画剧场 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh"><strong>铜钉地图漫画剧场</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -454,23 +454,23 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-预览待补充<br>
+<a href="styles/pixel-rpg/STYLE.md"><img src="docs/readme/motion/pixel-rpg.gif" alt="像素卡带剧场 — 样片动图" width="240"></a><br>
 <a href="styles/pixel-rpg/STYLE.md"><strong>像素卡带剧场</strong></a>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films"><img src="docs/readme/frames/microgame.jpg" alt="极速微游戏 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/microgame.gif" alt="极速微游戏 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh"><strong>极速微游戏</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/score-track.jpg" alt="乐谱轨道 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/score-track.gif" alt="乐谱轨道 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh"><strong>乐谱轨道</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/one-bit-inquiry.jpg" alt="双色探案 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="双色探案 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh"><strong>双色探案</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -482,12 +482,12 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh"><img src="docs/readme/frames/scratch-film.jpg" alt="胶片直刻 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh"><img src="docs/readme/motion/scratch-film.gif" alt="胶片直刻 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh"><strong>胶片直刻</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh"><img src="docs/readme/frames/double-exposure.jpg" alt="银盐双重曝光 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh"><img src="docs/readme/motion/double-exposure.gif" alt="银盐双重曝光 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh"><strong>银盐双重曝光</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -499,12 +499,12 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/dark-keynote.jpg" alt="暗夜软件发布 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/dark-keynote.gif" alt="暗夜软件发布 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh"><strong>暗夜软件发布</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=zh#screening"><img src="styles/hologram-hud/showcase/preview.jpg" alt="科幻全息 HUD — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/hologram-hud.gif" alt="科幻全息 HUD — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=zh"><strong>科幻全息 HUD</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -516,17 +516,17 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=zh"><img src="docs/readme/frames/workbench-clay.jpg" alt="工作台黏土定格 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=zh"><img src="docs/readme/motion/workbench-clay.gif" alt="工作台黏土定格 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=zh"><strong>工作台黏土定格</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh"><img src="docs/readme/frames/popup-storybook.jpg" alt="纸艺立体书 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh"><img src="docs/readme/motion/popup-storybook.gif" alt="纸艺立体书 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh"><strong>纸艺立体书</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh"><img src="docs/readme/frames/sunlit-relay.jpg" alt="日光纸卡接力 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh"><img src="docs/readme/motion/sunlit-relay.gif" alt="日光纸卡接力 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh"><strong>日光纸卡接力</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -538,17 +538,17 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=zh"><img src="docs/readme/frames/satellite-briefing.jpg" alt="卫星影像／地理简报 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=zh"><img src="docs/readme/motion/satellite-briefing.gif" alt="卫星影像／地理简报 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=zh"><strong>卫星影像／地理简报</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=zh">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh#films"><img src="docs/readme/frames/lidar-survey.jpg" alt="点云测绘 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/lidar-survey.gif" alt="点云测绘 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh"><strong>点云测绘</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh#films">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/molecular-stage.jpg" alt="分子剧场 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/molecular-stage.gif" alt="分子剧场 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh"><strong>分子剧场</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
@@ -560,24 +560,24 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh#films"><img src="docs/readme/frames/line-chart-comedy.jpg" alt="动态折线图喜剧 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/line-chart-comedy.gif" alt="动态折线图喜剧 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh"><strong>动态折线图喜剧</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh#films">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/isometric-route.jpg" alt="等距路线图 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/isometric-route.gif" alt="等距路线图 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh"><strong>等距路线图</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/iso-infographic.jpg" alt="等距信息图 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/iso-infographic.gif" alt="等距信息图 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh"><strong>等距信息图</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/prismatic-atlas.jpg" alt="棱彩图谱 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh#screening"><img src="docs/readme/motion/prismatic-atlas.gif" alt="棱彩图谱 — 样片动图" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh"><strong>棱彩图谱</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
