@@ -1,47 +1,103 @@
-<p align="center">
-  <a href="https://leoguolabs.github.io/codex-film-studio/zh/">
-    <img src="docs/readme/cover-zh.png" alt="Codex Film Studio — 让故事成为画面。从白板、纸张拼贴到卡通表演的影片风格集。" width="100%">
-  </a>
-</p>
+<div align="center">
 
-<h1 align="center">Codex Film Studio — 让故事成为画面</h1>
+<img alt="Codex Film Studio 标志" src="catalog/brand/studio-logo.svg" width="88" height="88">
 
-<p align="center">
-  <strong>为下一个故事，找到它的画面语言。</strong><br>
-  选一种风格，带上你的故事，用 Codex 做成影片。<br>
-  让画面、叙事、镜头与声音，共用一条时间轴。
-</p>
+# Codex Film Studio
 
-<p align="center">
-  <a href="https://leoguolabs.github.io/codex-film-studio/zh/"><strong>打开风格片库 ↗</strong></a> ·
-  <a href="#制作你的影片">开始创作</a> ·
-  <a href="CONTRIBUTING.md">参与贡献</a> ·
-  <a href="README.md">English</a>
-</p>
+[English](README.md) | **简体中文**
 
-<p align="center">
+[![风格片库](https://img.shields.io/badge/风格片库-在线预览-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/zh/)
+[![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)
+[![代码许可](https://img.shields.io/badge/代码-MIT-blue)](LICENSE)
+[![媒体许可](https://img.shields.io/badge/样片与剧照-CC%20BY%204.0-green)](MEDIA-LICENSE.md)
+[![Codex Skill](https://img.shields.io/badge/Codex-插件与技能-10a37f)](.agents/skills/codex-film/SKILL.md)
+
+<p>
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="在 X 关注 @LeoGuoLabs" width="176" height="28"></a>
 </p>
 
-<br>
+<a href="https://leoguolabs.github.io/codex-film-studio/zh/">
+  <img src="docs/readme/cover-zh.png" alt="Codex Film Studio — 69 种代码渲染视频风格库" width="100%">
+</a>
 
-Codex Film Studio 是面向 OpenAI Codex 的开源视频风格与制作流程库，提供风格指南、项目脚手架、渲染工具和影音质检流程，支持制作 MP4 与可编辑工程。各风格的可执行能力、原工程获取方式和复现范围分别标注。
+[**▶ 在线浏览全部 69 种风格**](https://leoguolabs.github.io/codex-film-studio/zh/) · [**🎬 查看白板样片拆解**](https://leoguolabs.github.io/codex-film-studio/zh/cases/whiteboard-rebuild/) · [**🤝 贡献新风格**](CONTRIBUTING.md)
 
-手上已经有素材？可以先[按任务选择视频剪辑软件](https://leoguolabs.github.io/codex-film-studio/zh/guides/choose-video-editing-software/)，或直接[用 Codex 剪视频、加字幕和配乐](https://leoguolabs.github.io/codex-film-studio/zh/guides/how-to-edit-a-video-with-codex/)。
+</div>
 
-## 安装 Codex 插件
+## 它是做什么的
 
-从源码仓库根目录构建并安装含首页全部风格的插件，再打开一个本地 Codex 新对话。例如：“用字幕新闻风格做一支十秒的闰日短片，交付 MP4 和可编辑工程。”
+直接对 Codex（或其他编程 Agent）说一句：「帮我用白板风格做一支 3 分钟短片，讲清楚滑轮为什么省力。」Agent 会自动挑好视觉风格，在仓库外新建一个干净的独立工程，写口播稿、用代码画画面做动画、配好人声与音乐音效、逐帧检查成片，最后把 **1080p MP4 成片**和**全套可编辑源码工程**一起交给你。
 
-```sh
+它**不是**黑盒文生视频大模型。短片里的每一帧画面、每一次运镜、每一句字幕和每一个音效点位，全都由代码在同一条时间轴上精确生成——文字清晰不糊、音画严格对齐，哪句台词或哪个镜头不满意，随时让 Agent 定点重改。
+
+如果你手里已经有现成的实拍视频素材，也可以看看这两篇指南：[怎么按需求选剪辑软件](https://leoguolabs.github.io/codex-film-studio/zh/guides/choose-video-editing-software/)，或者[直接用 Codex 剪视频、加字幕和配乐](https://leoguolabs.github.io/codex-film-studio/zh/guides/how-to-edit-a-video-with-codex/)。
+
+## 最近更新
+
+> [!IMPORTANT]
+> ### 🎬 69 种视觉风格与 Codex 插件一键打包
+> 风格库现已收录 **69 种风格**——涵盖白板手绘、孔版印刷、宣纸水墨、80 年代赛璐璐、黑白漫画分格、暗夜发布会等，其中 **65 个风格自带可直接运行的制作包**，并支持一键打包安装为本地 Codex 插件。
+
+- **新增多款风格与在线展映厅**：上线 [*胶片直刻*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh)（`scratch-film`）、[*银盐双重曝光*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh)（`double-exposure`）、*暗夜软件发布*（`dark-keynote`）等风格，配套逐帧踩点拟音（Foley）与在线预览。
+- **统一的工程操作命令**：生成的独立项目自带 `doctor`、`check`、`preview`、`build`、`verify` 和 `serve` 命令，环境自检、快速预览和成片验收一步到位。
+- **透明的能力与复刻标注**：每种风格有没有内置渲染器、有没有公开样片、能不能拿到原片工程，都在[能力一览表](styles/README.md#capabilities--能力与网页)里写得明明白白。
+
+## 安装
+
+专为 **OpenAI Codex** 打磨，同样适用于支持本地文件与终端操作的编程 Agent（如 Claude Code、Factory Droid、Cursor 等）。
+
+### 方式一：直接把链接发给 Agent（最省事）
+
+不用自己敲命令，把下面这段话发给你的 Agent 就行：
+
+```text
+请把 https://github.com/leoguolabs/codex-film-studio.git 克隆到新文件夹，阅读 AGENTS.md 和 .agents/skills/codex-film/SKILL.md，然后根据我的需求制作短片。创建项目、配环境和跑命令都由你自动完成。
+```
+
+### 方式二：打包安装为 Codex 插件
+
+在源码仓库根目录打包并安装插件，之后在任意工作区打开新的 Codex 对话都能直接调用：
+
+```bash
+git clone https://github.com/leoguolabs/codex-film-studio.git
+cd codex-film-studio
 python3 scripts/package_plugin.py --output ../film-studio-distribution
 codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
 codex plugin add codex-film-studio@visiontrail
 ```
 
-[安装、环境要求与发布说明](docs/plugin.md)
+依赖说明、插件升级与打包细节见 [docs/plugin.md](docs/plugin.md)。
 
-## 风格手册
+### 方式三：手动克隆并软链 Skill
+
+```bash
+git clone https://github.com/leoguolabs/codex-film-studio.git
+cd codex-film-studio
+ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
+```
+
+## 怎么用
+
+不需要记任何脚本参数，直接用大白话告诉 Agent 你想拍什么，创建工程、装依赖、渲染合成和抽帧检查全由它搞定。
+
+| 你怎么说 | Agent 会做什么 |
+|---|---|
+| `用字幕新闻风格做一支 60 秒的闰日科普短片，配中文旁白和字幕。` | 在仓库外新建独立工程，写稿、生成画面、混音压制、逐帧检查，最后交付 MP4 和可修改源码 |
+| `我想做一支讲明白疫苗原理的短片，帮我挑个合适的风格直接做出来。` | 从 69 种风格里挑选最契合选题的一种，说明理由，然后走完整个制作流程 |
+| `用 50 年代平涂卡通（midcentury-cartoon）做一支 2 分钟的咖啡入门短片。` | 按该风格的色彩与表演规范绘制全新角色和场景，输出 1080p 成片和工程源码 |
+| `开头节奏慢一点，旁白语气再自然点，顺便导出一版 9:16 竖屏。` | 在同一个项目里联动修改画面构图、配音时长、字幕位置和音效卡点 |
+| `帮我原样复刻白板讲解（whiteboard）的官方样片。` | 自动拉取校验过的官方样片素材并重新渲染成片（如果某个风格的原始工程未公开，Agent 会实话实说，绝不拿新编内容糊弄） |
+
+<details>
+<summary><b>新片开拍通用提示词（点击展开复制）</b></summary>
+
+```text
+请用 [风格名称，例如 Mid-century Cartoon] 风格，面向 [目标观众] 制作一支关于 [主题] 的 [时长，例如 2 分钟] 短片，使用 [中文/英文] 配音和字幕。请你自动创建独立项目并配置环境，完成脚本、画面绘制、动画与混音；检查最终画面与音轨，修复穿帮或错位问题后，交付 1080p MP4 和可编辑工程目录。
+```
+
+</details>
+
+## 风格库一览
 
 <!-- capability-summary:start -->
 
@@ -49,7 +105,12 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:end -->
 
-制作包状态、公开影片、原工程获取和重建范围分别记录。已有渲染器仍需编写新故事场景，本地原工程包不代表公开下载。[能力速查](styles/README.md#capabilities--能力与网页) · [白板样片制作案例](https://leoguolabs.github.io/codex-film-studio/zh/cases/whiteboard-rebuild/)。
+你可以去[在线风格片库](https://leoguolabs.github.io/codex-film-studio/zh/)直接点播样片、按关键词检索风格，也可以查看[逐风格能力表](styles/README.md#capabilities--能力与网页)，了解每个风格包是否自带渲染器、公开样片及原工程文件。
+
+<details>
+<summary><b>展开查看全部 69 种风格图文目录</b></summary>
+
+<br>
 
 <!-- style-atlas:start -->
 
@@ -725,156 +786,117 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/scratch-film.jpg" alt="胶片直刻 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh"><img src="docs/readme/frames/scratch-film.jpg" alt="胶片直刻 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>68 / <code>scratch-film</code></sub>
 <h3>胶片直刻</h3>
 <sub>Emulsion Needle</sub>
-<p>用奶白针痕和透明染料在暗色胶片上作画，每两帧重绘一次，声音跟随落针。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>滚动一段直刻胶片，看水蝙蝠的蓝色回声掠过池面，再跟着琥珀色的枫树翅果旋转落下。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh">进入胶片直刻体验</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/double-exposure.jpg" alt="银盐双重曝光 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh"><img src="docs/readme/frames/double-exposure.jpg" alt="银盐双重曝光 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>69 / <code>double-exposure</code></sub>
 <h3>银盐双重曝光</h3>
 <sub>Silver Window Double Exposure</sub>
 <p>摄影底片在移动的剪影中显影。观看两部英文短片，试听配乐和实录音效。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">观看两部短片</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh">进入银盐之窗 · 滚动显影</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 </table>
 
 <!-- style-atlas:end -->
 
-## 制作你的影片
-
-### 1 / 直接告诉 Agent，你想拍什么
-
-克隆后，在 Codex 或你使用的编程 Agent 中打开 **codex-film-studio** 文件夹。
-直接发送创作要求即可。工具选择、独立项目创建、环境准备和制作，都由 Agent 完成，
-不需要你手动执行命令。
-
-> 请用 Mid-century Cartoon 风格，为[目标观众]制作一部关于[主题]的三分钟视频，
-> 使用英文配音和字幕。请你读取工作室的制作指南，自动创建独立项目并准备环境，
-> 完成脚本、绘画、动画和声音。检查最终画面、运动和音轨，修复发现的问题，
-> 交付 1080p MP4 和可编辑工程，并说明实际检查范围。
-
-把风格、主题、观众、语言和时长换成你的要求。也可以直接提供某个 Style 页的链接，
-或让 Agent 根据故事选择合适的风格。
-
-<details>
-<summary><b>还没有克隆？把这段话发给 Agent。</b></summary>
-
-> 请将 https://github.com/leoguolabs/codex-film-studio.git 克隆到新的文件夹，
-> 不覆盖已有文件。读取 AGENTS.md 和 codex-film 技能，然后根据我的创作要求
-> 制作影片。环境准备和命令执行请你完成。
-
 </details>
 
-### 2 / 想复刻原样片，也直接说
+## 你会拿到什么
 
-> 请原样复刻[风格]中的[样片标题或链接]。请你查找可用的原始工程、素材和配音，
-> 自动完成独立项目创建、环境准备、渲染与检查，交付 MP4 和可编辑工程。
-> 如果缺少原始工程或素材，请明确告诉我缺什么，不要用新编内容代替原片。
+每次做片，Agent 都会在仓库外部新建一个互不干扰的工程目录（默认放在 `../codex-film-studio-projects/<项目名>`），既不会弄脏风格库，也方便你随时单独备份或二改。
 
-原样复刻需要原始构图与输入素材。Agent 可使用已发布的白板样片输入；其他样片需要
-可用的外部源工程包。展示页的成片下载包可能不包含这些源文件。
-[复现方法](methods/reproduction.md)说明了 Agent 应检查的内容。
+| 交付内容 | 说明 |
+|---|---|
+| **高清成片** | `MP4`（1080p H.264），配好人声旁白、内嵌字幕、背景音乐与动作音效 |
+| **独立字幕文件** | 与画面帧率严格同步的 `VTT` / `SRT` 字幕文件 |
+| **可编辑源码工程** | 包含时间轴配置 `content/production.json`、场景绘制代码 `src/scene.mjs`、字体与分轨音频 |
+| **开箱即用的工程命令** | 内置 `npm run doctor`（查环境）、`check`、`preview`（快速渲小样）、`build`、`verify`、`serve` |
+| **质检与审片工具** | 抽帧脚本、缩略图联系表、角色脸部一致性比对，以及成片完整解码校验 |
 
-### 3 / 看成片，再提出修改
+## 环境要求
 
-Agent 会读取 [`codex-film` 技能](.agents/skills/codex-film/SKILL.md)、
-[导演指南](DIRECTOR.md)、[技术指南](TECHNIQUE.md)和所选风格规范，完成制作流程。
-每部新片都放在风格库之外的独立工程中，已有项目会被保留。交付包含成片、可编辑工程
-和实际检查范围。
+| 工具 | 用途 |
+|---|---|
+| **macOS 或 Linux**（Windows 请用 WSL2） | 运行构建脚本、浏览器/Canvas 渲染及语音工具 |
+| **Python 3.11+**（含 `venv` 与 `pip`） | 创建工程、调度构建流水线、语音合成辅助与成片校验 |
+| **Node.js 22+**（推荐 24）与 `npm` | 运行各风格的 Canvas / Three.js 画面渲染器 |
+| **FFmpeg 与 FFprobe** | 音轨混音、BT.709 色彩准确压制、抽帧质检与解码验证 |
 
-在同一个对话里继续提出要求，例如“开头慢一点”“旁白更亲切一些”或“改成竖屏构图”。
-Agent 会一起调整画面、旁白、字幕和声音。
-
-Agent 会检查制作环境与可用的配音工具。确实需要你提供图片、录音或配音服务访问权限时，
-会说明具体缺少什么。本地浏览也可以直接让 Agent 打开工作室；技术细节见
-[本地网页说明](docs/pages.md#local-style-catalog)。
+配音方面，既可以直接导入你录好的 WAV 人声，也可以连接本地/自建的 Chatterbox 语音服务，或者使用内置的可选联网 Edge TTS 工具。
 
 <details>
-<summary><b>Agent 技术参考：白板样片重建命令</b></summary>
+<summary><b>手动运行参考：在本地重现白板讲解样片</b></summary>
 
-以下命令由 Agent 在仓库根目录执行：
+平时这些命令都由 Agent 自动代劳；如果你想自己动手体验，也可以在仓库根目录跑一遍官方白板样片：
 
-```sh
+```bash
 python3 scripts/fetch_demo.py --edition short
 cd styles/whiteboard/studio
 npm ci
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# 先生成画面预览，再完整合成配音、音乐和笔触音效。
+# 先渲一段 8 秒画面小样，再完整合成含配音、配乐和马克笔音效的 3 分钟成片
 node scripts/render.mjs --start 0 --end 8 --width 960 --out media/preview.mp4
 .venv/bin/python scripts/build.py --skip-atlases
 python3 scripts/serve.py
 ```
 
-打开 **http://127.0.0.1:8246/**。完整输出位于
-`styles/whiteboard/studio/media/does-ai-help-you-learn-3min.mp4`。
-
-在仓库根目录执行 `python3 scripts/fetch_demo.py --edition all` 下载两版样片及配音。
-长版构建命令添加 `--edition long`，输出在
-`editions/long/media/does-ai-help-you-learn-long.mp4`。
-
-Git 包含源码、字体和乐器采样；影片、配音 WAV 与时间数据从固定版本的 Release
-下载并校验 SHA-256。克隆本身不会下载影片。复现保留原构图与输入音频；不同的
-渲染器和编码器版本可能生成不同的文件字节。
-
-已在 Apple Silicon macOS、Node 24 和 FFmpeg 8 上验证。Linux CI 会渲染一段
-画面预览；Windows 的语音客户端使用 WSL。
+浏览器打开 `http://127.0.0.1:8246/` 即可预览，完整成片输出在 `styles/whiteboard/studio/media/does-ai-help-you-learn-3min.mp4`。（如果想连长版样片一起跑，给 `fetch_demo.py` 传 `--edition all`，构建时加 `--edition long` 即可。）
 
 </details>
 
 <details>
-<summary><b>部署公开展示页</b></summary>
+<summary><b>仓库目录结构与贡献指南</b></summary>
 
-部署自己的 fork：在 **Settings → Pages → Source** 选择 **GitHub Actions**，
-然后在 Actions 中运行 **Deploy film showcase**。推送到 `main` 也会触发部署。
-构建会下载并校验固定版本的 Release 资源，发布明确列出的首页、目录、预览图和播放器文件。
-详见[部署与本地预览说明](docs/pages.md)。
+```text
+codex-film-studio/
+├── AGENTS.md                # 给编程 Agent 看的核心工作守则
+├── DIRECTOR.md              # 叙事节奏、镜头设计与导演方法论
+├── TECHNIQUE.md             # 渲染管线、时间轴同步与技术规范
+├── styles.json              # 全部 69 种风格的注册表与能力清单
+├── styles/<id>/             # 各风格的独立目录（含 STYLE.md、空白模板 starter/、展示页 showcase/）
+├── methods/                 # 跨风格通用方法（配音、拟音、连续性检查、多画幅、样片复现等）
+├── runtime/                 # 通用构建器、混音压制、字幕生成与校验运行时
+├── scripts/                 # 创建新片（new_film.py）、插件打包、目录同步与自动化测试
+├── catalog/                 # 在线片库门户与风格检索前端资源
+└── .agents/skills/          # Agent 技能入口（codex-film 主技能及单风格独立技能）
+```
 
-公开展示页通过校验过的 Release 资源包播放网络预览，本地页面继续使用保留工程的原片。
-发布其他影片需要明确请求。
-
-</details>
-
-## 扩展这个风格库
-
-所有视觉风格位于 `styles/<id>/`，由 [styles.json](styles.json)记录完成状态与能力；
-跨风格通用流程放在 `methods/`。
-
-向库内贡献可复用的视觉规则、通用工具和空白输入。每部影片的故事、肖像、媒体与
-审阅记录放在外部项目。指定真实人物时，使用为新影片提供的肖像。
-目录规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-登记风格后，运行 `python3 scripts/update_style_index.py`，同步中英文首页和详细目录。
-使用 `--check` 检查是否遗漏更新。
-
-<details>
-<summary>继续使用旧项目</summary>
-
-原 `methods/<style>/` 已迁入 `styles/<style>/`，`--method <id>` 保留为
-`--style <id>` 的兼容别名。已创建的项目是独立副本，可以原地继续。
-已发布样片和保留的展示入口维持原有构图。
+欢迎往库里贡献新风格！请把可复用的视觉规则、空白工程模板和通用工具放进 `styles/<id>/`，在 `styles.json` 注册后运行 `python3 scripts/update_style_index.py` 同步中英文目录。具体某支片子的文案、人物肖像和成片文件请留在外部工程，不要提交进风格库。详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [展示页部署说明](docs/pages.md)。
 
 </details>
 
-## 来源与许可
+## 音频、素材与样片复刻说明
 
-由 **[LeoGuoLabs](https://x.com/LeoGuoLabs)** 使用 Codex 制作。风格库的组织方式受到
-[LemoLab / lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) 启发，
-作者为 [@lemomo_ai](https://x.com/lemomo_ai)。
+- **轻量级 Git 仓库**：Git 里只放源码、开源字体和轻量乐器采样；体积较大的样片视频、配音 WAV 和时间轴数据放在带 SHA-256 校验的 GitHub Release 中，克隆仓库不会拉取大体积视频。
+- **实事求是的样片复刻**：一模一样地复刻某支样片，前提是有它的原始分镜代码和输入素材。白板讲解样片可直接通过 `scripts/fetch_demo.py` 拉取公开素材重建；其他风格则需要对应的外部源工程包（`--replay-bundle`）。详见[复现说明](methods/reproduction.md#portable-archives-and-acquisition)。
+- **真实人物肖像**：风格库不内置任何真人的脸部资产。如果新片里要画特定真实人物，请在你的外部工程里单独提供人物参考图。
 
-代码、文档与版式采用 [MIT](LICENSE)；原创样片和影片剧照采用
-[CC BY 4.0](MEDIA-LICENSE.md)。截图中的素材保留各自的
-[来源与署名](docs/readme/README.md#frame-sources)，字体与乐器采样保留各自许可。
-白板样片的[素材出处](styles/whiteboard/studio/CREDITS.md)。
-[README 设计参考与插图说明](docs/readme/README.md)。
+## 开源许可与致谢
 
-可执行工程现在提供 `doctor`、`check`、`preview`、`build`、`verify` 和 `serve` 入口。[逐风格能力表](styles/README.md#capabilities--能力与网页) 分别记录公开影片、原工程取得方式和重建范围。源码包的获取、校验与恢复见[复现说明](methods/reproduction.md#portable-archives-and-acquisition)。
+- **代码、文档与网页版式**：[MIT 许可证](LICENSE)
+- **原创样片与影片剧照**：[CC BY 4.0 许可证](MEDIA-LICENSE.md)
+- **第三方素材**：随附字体、乐器采样、历史档案影像及卫星底图保留各自原有的许可证与署名要求，详见[剧照素材来源](docs/readme/README.md#frame-sources)、[白板样片署名](styles/whiteboard/studio/CREDITS.md)与 [README 插图说明](docs/readme/README.md)。
+
+本项目由 **[LeoGuoLabs](https://x.com/LeoGuoLabs)** 使用 OpenAI Codex 构建。视觉风格库的组织形式受到 [@lemomo_ai](https://x.com/lemomo_ai) 的 **[LemoLab / lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)** 启发，特此致谢。
+
+## Star 趋势
+
+<a href="https://www.star-history.com/#leoguolabs/codex-film-studio&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date" />
+  </picture>
+</a>

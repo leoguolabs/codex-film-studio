@@ -1,20 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emulsion Needle · Two scratch films</title>
-<meta name="description" content="Watch The Quiet Surface and One Wing Down, two scratch films with separately playable original scores and material Foley.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171313"><title>Emulsion Needle · Direct-on-film animation</title>
+<meta name="description" content="Wind a strip of scratched film from a bat’s echo to a falling maple seed, then watch the two films and hear their scores and Foley.">
+<link rel="icon" href="../../../catalog/mark.svg"><link rel="preload" as="image" href="bat-cover.webp">
 <link rel="stylesheet" href="screen.css"><script type="module" src="screen.mjs"></script>
 <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head>
 <body>
-<nav><a href="../../../">Codex Film Studio</a><a id="language" href="?lang=zh" lang="zh">中文</a></nav>
-<header><h1>Emulsion Needle</h1><p id="intro">Two films drawn into dark stock. A bat reads the surface of a pond. A maple seed draws a spiral through the air.</p></header>
-<main id="screening" aria-live="polite"></main>
-<template id="film"><article><div class="heading"><h2></h2><span class="duration"></span></div>
-<video playsinline controls preload="metadata"></video><p class="synopsis"></p>
-<div class="cues"></div><div class="stems"><section><h3 class="score-name"></h3><p class="composer"></p><audio class="score" controls preload="none"></audio></section><section><h3 class="foley-name"></h3><p class="material"></p><audio class="foley" controls preload="none"></audio></section></div>
+<a class="skip" href="#screening" data-zh="跳到放映室">Skip to the screening</a>
+<section class="journey" id="exposure" aria-labelledby="style-name">
+<div class="gate">
+  <header class="mast">
+    <a class="wordmark" href="../../../"><i aria-hidden="true"></i>Codex Film Studio</a>
+    <nav><a id="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="放映室">Screening</a><a id="language" href="?lang=zh" lang="zh">中文</a></nav>
+  </header>
+  <div class="bench" aria-hidden="true">
+    <div class="spool"><div class="strip">
+      <div class="cell leader"><div class="leader-cut"></div></div>
+      <div class="cell"><i class="stock-type">THE QUIET SURFACE</i><div class="exposure bat"></div></div>
+      <div class="cell"><i class="stock-type">ONE WING DOWN</i><div class="exposure samara"></div></div>
+      <div class="cell leader"><div class="leader-cut"></div></div>
+    </div></div>
+  </div>
+  <div class="copy">
+    <p class="medium" data-zh="直接在胶片上作画">Direct-on-film animation</p>
+    <h1 id="style-name"><span data-zh="胶片">Emulsion</span><em data-zh="直刻">Needle</em></h1>
+    <p class="deck" data-zh="一只蝙蝠贴水而过，一枚翅果旋转落下。转动胶片，让针痕里的两双翅膀动起来。">A bat skims the water. A maple wing turns in the air. Wind the strip to set the scratches in motion.</p>
+    <a class="watch" href="#screening"><span aria-hidden="true">▶</span><b data-zh="看两部短片">Watch the films</b></a>
+  </div>
+  <div class="transport">
+    <div class="wind-hint"><span class="arrow" aria-hidden="true">↓</span><span data-zh="向下滚动，推送胶片">Scroll to wind the strip</span></div>
+    <div class="index"><a href="#exposure" data-stop="bat" aria-current="step"><i></i><span data-zh="水面回声">Pond echo</span></a><span class="track"><i></i></span><a href="#seed" data-stop="samara"><i></i><span data-zh="翅果回旋">Maple spiral</span></a></div>
+  </div>
+</div>
+<span id="seed" aria-hidden="true"></span>
+</section>
+<main>
+<section class="programme" id="screening" tabindex="-1" aria-labelledby="screen-title">
+  <div class="section-head"><h2 id="screen-title" data-zh="双片放映">The screening</h2><div id="choices" aria-label="Films"><a href="#quiet" data-film="quiet" aria-current="true">The Quiet Surface</a><a href="#wing" data-film="wing">One Wing Down</a></div></div>
+  <div id="films"></div>
+  <a id="release-fallback" href="https://github.com/leoguolabs/codex-film-studio/releases/tag/emulsion-needle-sound-v1" data-zh="在 GitHub 下载两部影片">Download both films on GitHub</a>
+</section>
+<section class="workshop" id="material" aria-labelledby="work-title">
+  <figure class="glass-study"><div class="study" role="img" aria-label="Magnified needle cuts across the bat’s wing" data-zh-label="放大查看蝙蝠翅膜上的交叉刻痕"><div class="study-img"></div><div class="lens" aria-hidden="true"></div></div>
+    <figcaption><label for="loupe" data-zh="移动放大镜">Move the loupe</label><input id="loupe" type="range" min="9" max="91" value="40"></figcaption></figure>
+  <div class="work-copy"><p class="kicker" data-zh="在放大镜下">Under the loupe</p><h2 id="work-title" data-zh="翅膜上的针痕">Inside a wing</h2>
+    <p data-zh="乳白色的刻线划出翼骨，青绿色的斜纹填进翅膜。刻痕之间留着暗底，所以光从每一道线里单独透出来。">Cream incisions trace the bones. Teal hatching fills the membrane. A sliver of dark stock between the cuts lets each line catch its own light.</p>
+    <p data-zh="每秒画 15 张，每张放映两帧。仔细看翅尖，同一条线在下一张画里会轻轻颤动。">Fifteen drawings pass each second, each held for two frames. Look at a wingtip and you can see the line quiver between drawings.</p>
+    <a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/scratch-film/STYLE.md" data-zh="阅读胶片直刻手记 ↗">Read the style notes ↗</a>
+  </div>
+</section>
+</main>
+<template id="film"><article><div class="film-grid"><div class="screen"><video playsinline controls preload="none"></video></div>
+<div class="film-note"><span class="duration"></span><h3 class="film-title"></h3><p class="synopsis"></p><div class="cues"></div></div></div>
+<section class="sound"><div><h3 class="sound-title"></h3><p class="material"></p></div><div class="stems">
+<section><h4 class="score-name"></h4><p class="composer"></p><audio class="score" controls preload="none"></audio></section>
+<section><h4 class="foley-name"></h4><p class="foley-caption"></p><audio class="foley" controls preload="none"></audio></section></div></section>
 <details><summary></summary><p class="transcript" lang="en"></p></details>
 <footer><a class="master"></a><a class="source"></a><a class="credits"></a></footer></article></template>
-<noscript><p><a href="https://github.com/leoguolabs/codex-film-studio/releases/tag/emulsion-needle-sound-v1">Films and audio downloads</a></p></noscript>
 </body></html>

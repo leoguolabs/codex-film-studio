@@ -84,7 +84,7 @@ def render_gallery(catalog, language='en', prefix='', include_resource_links=Tru
         primary = style_page(entry)
         preview_page = next((p for p in entry.get('showcases', [])
                              if p['id'] == entry.get('preview_showcase')), None)
-        preview_target_page = preview_page or primary
+        preview_target_page = primary if entry.get("landing", {}).get("readme_cover_to_landing") else preview_page or primary
         preview_url = page_url(preview_target_page, language) if preview_target_page else None
         preview_target = escape(preview_url, quote=True) if preview_url else guide
         preview = entry.get('preview_zh') if zh else entry.get('preview')
