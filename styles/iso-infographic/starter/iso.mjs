@@ -48,13 +48,41 @@ export class Iso {
     const p = this.T, c = Math.cos(rot), sn = Math.sin(rot);
     this.T = { ox, oy, oz, c, s: sn, k: s, parent: p };
   }
+  // Rotate about local Y inside the current frame, for hinged and tilted parts.
+  tilt(angle) {
+    this.stack.push(this.T);
+    this.T = { parent: this.T, pitch: true, c: Math.cos(angle), s: Math.sin(angle), k: 1 };
+  }
   pop() { this.T = this.stack.pop(); }
-  w(x, y, z) { // local → world
-    let T = this.T;
-    while (T) { const X = (x * T.c - y * T.s) * T.k + T.ox, Y = (x * T.s + y * T.c) * T.k + T.oy; z = z * T.k + T.oz; x = X; y = Y; T = T.parent; }
+  w(x, y, z) {
+    for (let t = this.T; t; t = t.parent) {
+      if (t.pitch) {
+        const X = x * t.c + z * t.s;
+        z = z * t.c - x * t.s;
+        x = X;
+      } else {
+        const X = (x * t.c - y * t.s) * t.k + t.ox;
+        y = (x * t.s + y * t.c) * t.k + t.oy;
+        z = z * t.k + t.oz;
+        x = X;
+      }
+    }
     return [x, y, z];
   }
-  wn(nx, ny, nz) { let T = this.T; while (T) { const X = nx * T.c - ny * T.s, Y = nx * T.s + ny * T.c; nx = X; ny = Y; T = T.parent; } return [nx, ny, nz]; }
+  wn(x, y, z) {
+    for (let t = this.T; t; t = t.parent) {
+      if (t.pitch) {
+        const X = x * t.c + z * t.s;
+        z = z * t.c - x * t.s;
+        x = X;
+      } else {
+        const X = x * t.c - y * t.s;
+        y = x * t.s + y * t.c;
+        x = X;
+      }
+    }
+    return [x, y, z];
+  }
   // world → screen
   P(x, y, z) { const c = this.cam, k = c.k, X = x - c.x, Y = y - c.y; return [this.W / 2 + (X - Y) * C30 * k, this.H / 2 + ((X + Y) * S30 - (z - c.z)) * k]; }
   L(x, y, z) { const [a, b, c] = this.w(x, y, z); return this.P(a, b, c); } // local → screen
@@ -167,6 +195,33 @@ export class Iso {
     for (const [, f, i] of sides) this.face3(f, t3, { color: o.stripe && o.stripe(i), out: ring[i].map((v, q) => v + ring[(i + 1) % n][q]) });
     this.face3(B, t3, { color: o.capColor, out: ax });
     if (o.decal) o.decal(this);
+  }
+  // Revolve a section about local Z. A return along the inner wall leaves a cavity.
+  lathe(profile, color, o = {}) {
+    const segments = o.n ?? 32;
+    if (!Number.isInteger(segments) || segments < 3 || profile.length < 2) {
+      throw new RangeError('A revolved section needs two profile points and at least three segments');
+    }
+    const rings = profile.map(([radius, height]) =>
+      Array.from({length: segments}, (_, i) => {
+        const angle = TAU * i / segments;
+        return [radius * Math.cos(angle), radius * Math.sin(angle), height];
+      }));
+    for (let band = 0; band + 1 < rings.length; band++) {
+      const lower = rings[band], upper = rings[band + 1];
+      const paint = o.bands?.[band] ?? color;
+      const tones = typeof paint === 'string' ? tri(paint) : paint;
+      for (let i = 0; i < segments; i++) {
+        const j = (i + 1) % segments;
+        const quad = [lower[i], lower[j], upper[j], upper[i]];
+        const center = quad[0].map((_, axis) => quad.reduce((sum, p) => sum + p[axis], 0) / 4);
+        const world = this.w(...center);
+        const polygon = profile[band][0] === 0 ? [lower[i], upper[j], upper[i]]
+          : profile[band + 1][0] === 0 ? [lower[i], lower[j], upper[i]] : quad;
+        this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
+          () => this.face3(polygon, tones), o.layer ?? 1);
+      }
+    }
   }
   cone(x, y, z, r, h, t3, o = {}) { // vertical cone / pyramid (n sides)
     const n = o.n || 20;
