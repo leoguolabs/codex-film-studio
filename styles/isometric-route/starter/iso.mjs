@@ -237,19 +237,25 @@ export class Iso {
   text3Now(str, x, y, z, o = {}) {
     const g = this.g, k = this.cam.k * this.scale(), size = o.size || 2, plane = o.plane || 'xy', ex = o.extrude || 0;
     const t3 = typeof o.tri === 'string' ? tri(o.tri) : (o.tri || PAL.cream);
-    let u, v, e;
-    if (plane === 'xy') { u = [C30, -S30]; v = [C30, S30]; e = [0, -1]; }       // u = −y, v = +x, extrude +z
-    else if (plane === 'xz') { u = [C30, S30]; v = [0, 1]; e = [-C30, S30]; }  // u = +x, v = −z, extrude +y
-    else { u = [C30, -S30]; v = [0, 1]; e = [C30, S30]; }                       // 'yz': u = −y, v = −z, extrude +x
     const [sx, sy] = this.L(x, y, z);
+    const projected = (dx, dy, dz) => {
+      const [px, py] = this.L(x + dx, y + dy, z + dz);
+      return [px - sx, py - sy];
+    };
+    const u = plane === 'xz' ? projected(1, 0, 0) : projected(0, -1, 0);
+    const v = plane === 'xy' ? projected(1, 0, 0) : projected(0, 0, -1);
+    const e = plane === 'xy' ? projected(0, 0, 1)
+      : plane === 'xz' ? projected(0, 1, 0) : projected(1, 0, 0);
     g.save(); g.font = `${o.weight || 700} 100px ${o.font || 'Jost'}`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
     if (o.track) g.letterSpacing = o.track + 'px';
-    const sc = size * k / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
+    const sc = size / 100, steps = Math.max(1, Math.ceil(ex * k / 1.2));
     for (let i = 0; i <= steps; i++) {
-      const f = i / steps * ex * k;
-      g.setTransform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, sx + e[0] * f, sy + e[1] * f);
+      const f = i / steps * ex;
+      g.save();
+      g.transform(u[0] * sc, u[1] * sc, v[0] * sc, v[1] * sc, sx + e[0] * f, sy + e[1] * f);
       g.fillStyle = this.col(i === steps ? (o.face || t3[0]) : (i < steps * .5 ? t3[2] : t3[1]), o.a ?? 1);
       g.fillText(str, 0, 0);
+      g.restore();
     }
     g.restore();
   }
