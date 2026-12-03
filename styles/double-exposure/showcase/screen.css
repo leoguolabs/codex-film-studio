@@ -121,6 +121,7 @@ summary { cursor: pointer; font-weight: 500 }
   .shade { background:linear-gradient(100deg,#131c206b,transparent 80%),linear-gradient(180deg,#11191bb0,rgba(14,21,24,.48) 29%,transparent 52%,rgba(15,21,21,.18) 66%,#0d1516e8) }
   :lang(zh-CN) .exposure-copy h1,:lang(zh-CN) .exposure-copy h2 { font-size:clamp(43px,10.8vw,85px) }
   :lang(zh-CN) .exposure-copy h1 span,:lang(zh-CN) .exposure-copy h2 span,:lang(zh-CN) .exposure-copy em { display:inline; margin:0 }
+  :lang(zh-CN) .exposure-copy:not(.opening) h2 span,:lang(zh-CN) .exposure-copy:not(.opening) h2 em { display:block }
   :lang(zh-CN) .line { max-width:17em; font-size:16px }
   .exposure-foot { display:grid; grid-template-columns:1fr auto; gap:5px 12px; bottom:18px }
   .stops { grid-column:1/-1; grid-row:2; gap:16px }
