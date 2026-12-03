@@ -110,9 +110,10 @@ export function person(v, P) {
     [up(0, 5.5, 10), 9.6 * S], [up(0, -5.5, 10), 9.6 * S]], lk.shirt, { ...o(tc), bias: .01 });
   blob(v, [[neck0, 5.2 * S], [add3(headC, mul3(hU, -8 * S)), 4.8 * S]], lk.skin, { ...o(neck0), depth: v.depth(tc) + .02 });
   // arms
-  for (const A of arms) {
+  for (const [i,A] of arms.entries()) {
     blob(v, [[A.S, 6.4 * S], [A.E, 5.2 * S]], lk.shirt, o(mul3(add3(A.S, A.E), .5)));
     blob(v, [[A.E, 5 * S], [A.W, 3.9 * S]], lk.shirt, o(mul3(add3(A.E, A.W), .5)));
+    if(P.drawHand?.[i]){P.drawHand[i](v,A,sk);continue;}
     blob(v, [[A.W, 3.7 * S], [A.palm, 4.5 * S], [A.tip, 3.4 * S]], lk.skin, { ...o(A.palm), bias: .05 });
   }
   // head: nose (only its tip shows past the skull), the bun (in front of or behind the skull, by depth), skull + hair region
