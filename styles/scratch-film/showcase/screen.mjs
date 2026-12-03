@@ -9,7 +9,9 @@ if (zh) {
 const language = document.querySelector("#language");
 language.lang = zh ? "en" : "zh";
 language.textContent = tr("中文", "English");
-document.querySelector("#library").href = "../../../?lang=" + (zh ? "zh" : "en") + "#library";
+const libraryHome = zh ? "../../../zh/" : "../../../";
+document.querySelector(".wordmark").href = libraryHome;
+document.querySelector("#library").href = libraryHome + "#library";
 function syncLanguageLink() {
   const url = new URL(location.href);
   url.searchParams.set("lang", zh ? "en" : "zh");
