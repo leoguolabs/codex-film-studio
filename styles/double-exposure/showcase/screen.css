@@ -1,4 +1,146 @@
-@font-face{font-family:Instrument;src:url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/starter/fonts/InstrumentSerif.ttf") format("truetype");font-display:swap}
-:root{color-scheme:dark;--paper:#ece9da;--amber:#e2b775;--edge:#43463b}*{box-sizing:border-box}body{margin:0;background:#171915;color:var(--paper);font:16px/1.5 system-ui,sans-serif}
-header,main,footer{width:min(1160px,90%);margin:auto}header,footer,nav,.intro,.filmstrip,.notes{display:flex}header,footer{align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--edge)}nav{gap:24px;align-items:center}.home{font:24px Instrument,Georgia,serif}a,button{color:inherit}a{text-underline-offset:4px}button{font:inherit;cursor:pointer}header a,footer a{text-decoration:none}header button{background:none;border:0;padding:3px;color:var(--amber)}.intro{align-items:end;justify-content:space-between;gap:32px;padding:45px 0 27px}.type{font-size:.72rem;text-transform:uppercase;letter-spacing:.18em;color:var(--amber);margin:0 0 8px}h1,h2{font-family:Instrument,Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(64px,8.5vw,126px);letter-spacing:-.025em}.lede{max-width:33ch;color:#c8c9bb;margin:0 0 5px}.projection{position:relative;background:#090b09;line-height:0}.projection video{aspect-ratio:16/9;width:100%;display:block}.start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0 0 0 3px;width:65px;height:65px;border:1px solid #ddd8bbaa;border-radius:50%;background:#141811ae;color:#fff;font-size:21px}.start[hidden]{display:none}.filmstrip{gap:0;border-bottom:1px solid var(--edge)}.filmstrip button{position:relative;display:flex;align-items:center;gap:14px;width:50%;background:transparent;border:0;color:#b9bdb0;padding:14px 12px;text-align:left;font:clamp(20px,2.2vw,30px) Instrument,Georgia,serif}.filmstrip button[aria-pressed=true]{box-shadow:inset 0 -2px var(--amber);color:var(--paper);background:#21251d}.filmstrip img{width:90px;aspect-ratio:16/9;object-fit:cover}.filmstrip small{display:block;font:12px system-ui;color:var(--amber);letter-spacing:.07em}.notes{gap:8%;padding:38px 0 34px}.notes>div{flex:1}h2{font-size:clamp(38px,5vw,68px)}h3{font:30px Instrument,Georgia,serif;margin:2px 0 7px}.notes p,details p{color:#c3c6b8}.notes a,details a{color:var(--amber)}.mix label{display:grid;grid-template-columns:minmax(100px,1fr) minmax(150px,1.65fr);gap:14px;align-items:center;margin:12px 0;font-size:.83rem}audio{width:100%;height:38px}details{border-top:1px solid var(--edge);padding:18px 0 34px}summary{cursor:pointer}#sources a{display:inline-block;margin:4px 10px 4px 0}footer{border-top:1px solid var(--edge);border-bottom:0;margin-bottom:20px;font-size:.85rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-@media(max-width:650px){header,main,footer{width:92%}header{padding:14px 0}nav{gap:12px}.intro,.notes{display:block}.intro{padding:27px 0 18px}.lede{margin-top:12px;max-width:40ch}.filmstrip button{gap:7px;padding:9px 5px}.filmstrip img{width:45px}.start{width:48px;height:48px}.mix{margin-top:28px}.mix label{grid-template-columns:1fr}.notes{padding-top:25px}.type{letter-spacing:.13em}}
+@font-face {
+  font-family: Instrument;
+  src: url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/starter/fonts/InstrumentSerif.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --silk: #f0e9dc;
+  --gold: #e0b478;
+  --night: #171b1b;
+  --ash: #bcbab1;
+  --display: Instrument, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --body: "Helvetica Neue", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--night); color: var(--silk); font: 16px/1.6 var(--body) }
+h1,h2,h3,p,figure { margin: 0 }
+h1,h2,h3 { font: 400 1em/1.08 var(--display) }
+a,button,summary { color: inherit; -webkit-tap-highlight-color: transparent }
+a { text-decoration-thickness: 1px; text-underline-offset: .32em }
+button { font: inherit; border: 0; cursor: pointer }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #e48e33; outline-offset: 4px }
+[hidden] { display: none !important }
+.wrap { width: min(1280px, 89%); margin: 0 auto }
+.eyebrow { display: flex; gap: .85em; align-items: center; font: 600 .68rem/1.4 var(--body); text-transform: uppercase; letter-spacing: .18em }
+.skip { position: fixed; z-index: 10; left: 1rem; top: -10rem; background: var(--silk); color: #202322; padding: .6em 1em }
+.skip:focus { top: 1rem }
+#exposure { height: 267vh; height: 267svh }
+.room {
+  height: 100vh; height: 100svh; min-height: 360px; position: sticky; top: 0; isolation: isolate; overflow: hidden;
+  background: #424748 url("https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/sea.jpg") center/cover;
+}
+#print,.shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+#print { z-index: -3; opacity: 0 }
+#print.ready { opacity: 1 }
+.shade { z-index: -1; background: linear-gradient(90deg,rgba(12,18,19,.85),rgba(17,23,24,.62) 24%,rgba(17,22,23,.15) 50%,transparent 71%),linear-gradient(0deg,rgba(13,19,20,.89),transparent 22%,transparent 81%,rgba(14,19,21,.62)) }
+.mast, .exposure-foot { position: absolute; left: 5.5%; right: 5.5%; display: flex; align-items: center; justify-content: space-between; gap: 22px }
+.mast { top: 0; min-height: 82px; border-bottom: 1px solid #f0ead83d }
+.mast a,.exposure-foot a,.end a { text-decoration: none }
+.brand { display: flex; align-items: center; gap: .65em; font: 27px/1 var(--display) }
+.window-mark { display: inline-block; width: 14px; height: 17px; border: 1px solid currentColor; box-shadow: 3px -3px 0 -1px #89908c, 3px -3px 0 0 currentColor; transform: skewY(-6deg) }
+.mast nav { display: flex; align-items: center; gap: clamp(16px,2.4vw,36px); font-size: .82rem }
+.mast nav a:hover, .to-reel:hover, .end a:hover { color: var(--gold) }
+#language { border-left: 1px solid #e9e0c866; background: none; padding: .2em 0 .2em 1.6em }
+.exposure-copy { position: absolute; left: 6%; width: min(44vw,620px); top: 46%; transform: translateY(-45%); pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .26s ease }
+.room[data-exposure="0"] .opening, .room[data-exposure="1"] .middle, .room[data-exposure="2"] .closing { visibility: visible; opacity: 1 }
+.exposure-copy .eyebrow { color: #f2d6aa; margin-bottom: 24px }
+.glint { width: 7px; height: 7px; background: #ffe6ad; border-radius: 50%; box-shadow: 0 0 12px 2px #f7c97b66 }
+.exposure-copy h1,.exposure-copy h2 { font-size: clamp(75px,min(8.8vw,15.5vh),160px); letter-spacing: -.04em; line-height: .87; text-shadow: 0 2px 18px #17212115 }
+.exposure-copy h1 span,.exposure-copy h2 span,.exposure-copy em { display: block }
+.exposure-copy em { font-weight: 400; color: #f3dcaf; margin-left: .27em }
+.line { max-width: 32ch; margin-top: 26px; color: #f0ede3; font: clamp(17px,1.36vw,22px)/1.45 var(--display); letter-spacing: .012em }
+.exposure-foot { bottom: max(27px,4.6vh); font-size: .78rem }
+.directions,.to-reel { display: flex; align-items: center; gap: 10px }
+.directions .arrow { border: 1px solid #eee2cd70; border-radius: 50%; width: 34px; height: 34px; text-align: center; line-height: 32px; font-size: 17px; color: #f5d9a8 }
+.stops { display: flex; gap: 13px; align-items: center }
+.stops button { background: none; padding: 10px 0; display: flex; align-items: center; gap: 6px; color: #d0d0c9; font-size: .7rem }
+.stops i { width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg) }
+.stops [aria-pressed="true"] { color: #f5cf92 }
+.stops [aria-pressed="true"] i { background: currentColor }
+.development { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #d8c5aa2b }
+.development i { display: block; width: 100%; height: 100%; background: #d6ae74; transform-origin: left center; transform: scaleX(var(--exposure,0)) }
+.programme { background: #171b1b; padding: clamp(62px,8vw,124px) 0 }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 4vw; margin-bottom: 34px }
+.section-heading .eyebrow,.tracks .eyebrow { margin-bottom: 15px; color: var(--gold) }
+.section-heading h2 { font-size: clamp(47px,5.8vw,92px); letter-spacing: -.035em }
+.deck { max-width: 36ch; font-size: .95rem; color: var(--ash) }
+.reel-layout { display: grid; grid-template-columns: minmax(0,2.4fr) minmax(220px,1fr); gap: 4.5% }
+.projection { position: relative; overflow: hidden; background: #0b0e0f }
+.projection video { display: block; background: #111; width: 100%; aspect-ratio: 16/9 }
+.start { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 63px; height: 63px; border: 1px solid #efe8d997; border-radius: 50%; padding: 0 0 0 3px; background: #141a1bc9; color: white; font-size: 20px }
+.start:hover { background: #29251ce6; border-color: var(--gold) }
+.print-line { display: flex; justify-content: space-between; gap: 12px; margin-top: 11px; font-size: .73rem; color: var(--ash) }
+.print-line a { color: var(--gold) }
+.reels>.eyebrow { margin: 6px 0 13px; color: var(--ash) }
+.filmstrip { border-top: 1px solid #e1dcc936 }
+.filmstrip button { display: flex; align-items: center; width: 100%; gap: 14px; text-align: left; border-bottom: 1px solid #e1dcc936; background: transparent; padding: 14px 1px; color: #c7c6bd; font: clamp(22px,2.1vw,33px)/1.1 var(--display) }
+.filmstrip button[aria-pressed="true"] { color: #f5d2a1; border-bottom-color: #b38d56 }
+.filmstrip img { width: 27%; aspect-ratio:16/9; object-fit:cover }
+.filmstrip small { display: block; margin-top: 4px; font: .68rem var(--body); letter-spacing: .1em }
+.reels h3 { margin-top: 24px; font-size: 28px }
+#story,#sound { margin-top: 9px; color: var(--ash); font-size: .91rem }
+.tracks,.colophon { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; border-top: 1px solid #d6d3c53b; margin-top: 45px; padding-top: 34px }
+.tracks h3,.colophon h3 { font-size: clamp(31px,3vw,49px) }
+.players { display: grid; gap: 12px }
+.players label { display: grid; grid-template-columns: minmax(110px,1fr) minmax(145px,1.25fr); align-items: center; gap: 12px; font-size: .82rem }
+audio { width: 100%; height: 37px }
+.notebook { background: #e9e4d8; color: #262923; padding: clamp(60px,7.5vw,110px) 0 }
+.notebook .eyebrow,.notebook time { color: #6c573a }
+.notebook .deck,.notebook p:not(.eyebrow) { color: #4c504a }
+.contact-sheet { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.2% }
+.contact-sheet img { display: block; width: 100%; height: auto; padding: 5px; background: #262b29 }
+.contact-sheet time { display: block; margin: 14px 0 7px; font: .66rem var(--body); letter-spacing: .14em; font-variant-numeric: tabular-nums }
+.contact-sheet h3 { font-size: clamp(26px,2.65vw,39px) }
+.contact-sheet p,.colophon p { margin-top: 8px; font-size: .9rem; max-width: 45ch }
+.colophon { margin-top: 52px; border-color: #30362c47 }
+.source-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: .83rem }
+details { border-bottom: 1px solid #30362c47; padding: 13px 0; overflow-wrap: anywhere }
+summary { cursor: pointer; font-weight: 500 }
+#sources a { display: inline-block; margin: 4px 10px 4px 0 }
+.end .wrap { display:flex; justify-content:space-between; align-items:center; padding:27px 0; font-size:.81rem }
+.end .home { font:22px var(--display) }
+:lang(zh-CN) .exposure-copy h1,:lang(zh-CN) .exposure-copy h2 { line-height: 1.07; letter-spacing: .025em; font-size: clamp(66px,min(7.8vw,12vh),138px) }
+:lang(zh-CN) .exposure-copy em { font-style: normal; margin-left: .65em }
+:lang(zh-CN) .line { font-size: clamp(16px,1.2vw,20px); line-height: 1.68; max-width: 18em }
+:lang(zh-CN) .section-heading h2 { font-size: clamp(40px,4.6vw,70px); letter-spacing: .015em }
+@media(max-width:760px) {
+  .section-heading { display:block } .deck { margin-top:16px }
+  .reel-layout { grid-template-columns:1fr } .reels { margin-top: 23px }
+  .reels>.eyebrow { margin-top:0 } .filmstrip { display:flex }
+  .filmstrip button { width:50%; gap:8px; padding:10px 4px } .filmstrip img { width:30% }
+  .reels h3 { margin-top:16px } .tracks,.colophon { grid-template-columns:1fr; gap:24px }
+  .exposure-foot { gap:12px } .stops { gap:9px }
+}
+@media(max-aspect-ratio: 11/10) {
+  .mast { min-height: 60px } .brand { font-size:23px }
+  .exposure-copy { top:15.5%; transform:none; width:85% }
+  .exposure-copy h1,.exposure-copy h2 { font-size:clamp(60px,12vw,100px) }
+  .exposure-copy .eyebrow { margin-bottom:15px }
+  .line { max-width:27ch; margin-top:12px; font-size:17px }
+  .shade { background:linear-gradient(100deg,#131c206b,transparent 80%),linear-gradient(180deg,#11191bb0,rgba(14,21,24,.48) 29%,transparent 52%,rgba(15,21,21,.18) 66%,#0d1516e8) }
+  :lang(zh-CN) .exposure-copy h1,:lang(zh-CN) .exposure-copy h2 { font-size:clamp(43px,10.8vw,85px) }
+  :lang(zh-CN) .exposure-copy h1 span,:lang(zh-CN) .exposure-copy h2 span,:lang(zh-CN) .exposure-copy em { display:inline; margin:0 }
+  :lang(zh-CN) .line { max-width:17em; font-size:16px }
+  .exposure-foot { display:grid; grid-template-columns:1fr auto; gap:5px 12px; bottom:18px }
+  .stops { grid-column:1/-1; grid-row:2; gap:16px }
+  .directions { font-size:.76rem } .to-reel { justify-self:end; font-size:.76rem }
+}
+@media(max-width:580px) {
+  .mast nav { gap:14px } #language { padding-left:12px }
+  .eyebrow { font-size:.62rem } .wrap { width:89% }
+  .section-heading { margin-bottom:23px }
+  .contact-sheet { grid-template-columns:1fr; gap:28px }
+  .contact-sheet p { margin-top:5px } .players label { grid-template-columns:1fr; gap:4px }
+  .print-line { font-size:.67rem } .start { width:49px;height:49px }
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) {
+  .mast { min-height:48px } .exposure-copy { top:45% }
+  .exposure-copy h1,.exposure-copy h2 { font-size:58px }
+  .exposure-copy .eyebrow { margin-bottom:9px } .line { margin-top:10px;font-size:15px }
+  :lang(zh-CN) .exposure-copy h1,:lang(zh-CN) .exposure-copy h2 {font-size:48px}
+  .exposure-foot {bottom:12px}
+}
+@media(prefers-reduced-motion:reduce) { .exposure-copy { transition:none } }
+.transcript { margin-top:14px; color:var(--ash); border-color:#d6d3c53b; font-size:.82rem }
+.transcript p { margin-top:7px; font-family:var(--display); font-size:1.03rem }

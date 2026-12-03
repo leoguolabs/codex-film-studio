@@ -4537,20 +4537,30 @@
       "preview": "docs/readme/frames/double-exposure.jpg",
       "preview_zh": "docs/readme/frames/double-exposure.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "silver-window-sound",
       "landing": {
         "page": "styles/double-exposure/showcase/index.html",
         "assets": [
+          "styles/double-exposure/showcase/arches.webp",
+          "styles/double-exposure/showcase/battery-water.webp",
+          "styles/double-exposure/showcase/brooklyn-after-dark.webp",
+          "styles/double-exposure/showcase/brooklyn-silver.webp",
+          "styles/double-exposure/showcase/exposure.mjs",
+          "styles/double-exposure/showcase/far-wing.webp",
+          "styles/double-exposure/showcase/gull-body.webp",
+          "styles/double-exposure/showcase/lamplight.webp",
           "styles/double-exposure/showcase/mail.vtt",
+          "styles/double-exposure/showcase/near-wing.webp",
           "styles/double-exposure/showcase/programme.json",
           "styles/double-exposure/showcase/screen.css",
           "styles/double-exposure/showcase/screen.mjs",
-          "styles/double-exposure/showcase/sea.vtt"
+          "styles/double-exposure/showcase/sea.vtt",
+          "styles/double-exposure/showcase/train.webp"
         ],
-        "card_action": "Watch the double bill",
-        "card_action_zh": "观看双片",
-        "readme_action": "Screen both films",
-        "readme_action_zh": "观看两部短片"
+        "card_action": "Develop the double exposure",
+        "card_action_zh": "滚动显影，进入银盐之窗",
+        "readme_action": "Enter Silver Window · scroll to develop",
+        "readme_action_zh": "进入银盐之窗 · 滚动显影",
+        "pinned_webp_revision": "954ae0f5153952e569abbbd2cdccc30cd14824a8"
       }
     }
   ],

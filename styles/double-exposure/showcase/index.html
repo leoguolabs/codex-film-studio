@@ -1,26 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171915">
-<meta name="description" content="Two photographic double exposures in motion. Screen Leave the Light On and The Shortest Sea, then hear their music and Foley.">
-<title>Silver Window · Codex Film Studio</title>
-<link rel="icon" href="../../../catalog/mark.svg"><link rel="stylesheet" href="screen.css"><script type="module" src="screen.mjs"></script>
-<script type="module" src="../../../catalog/agent-start.mjs"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b1b">
+  <meta name="description" content="Follow a harbour through a gull’s wing in a scroll-driven photographic double exposure. Watch both Silver Window films, hear their recordings and explore the darkroom.">
+  <title>Silver Window · A harbour in flight</title>
+  <link rel="icon" href="../../../catalog/mark.svg">
+  <link rel="stylesheet" href="screen.css">
+  <script type="module" src="exposure.mjs"></script>
+  <script type="module" src="screen.mjs"></script>
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head>
 <body>
-<header><a class="home" href="../../../">Codex Film Studio</a><nav><a id="library" href="../../../#library" data-zh="全部风格">All styles</a><button type="button" id="language">中文</button></nav></header>
+<a class="skip" href="#screening" data-zh="跳到放映区">Skip to the films</a>
 <main>
-<div class="intro"><div><p class="type" data-zh="摄影双重曝光">Photographic double exposure</p><h1 data-zh="银盐之窗">Silver Window</h1></div><p class="lede" data-zh="一封信，一只海鸥。两个故事里，风景都藏在移动的轮廓中。">A letter on the night mail. A gull above the last ferry. Each carries a place inside its silhouette.</p></div>
-<section id="screening" aria-label="Screening">
-<div class="projection"><video id="movie" controls playsinline preload="none" poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/mail.jpg"></video><button class="start" id="start" aria-label="Play film"><span aria-hidden="true">▶</span></button></div>
-<div class="filmstrip" id="choices" aria-label="Films"><button type="button" data-film="mail" aria-pressed="true"><img src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/mail-small.jpg" alt=""><span>Leave the Light On<small>00:46</small></span></button><button type="button" data-film="sea" aria-pressed="false"><img src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/sea-small.jpg" alt=""><span>The Shortest Sea<small>00:54</small></span></button></div>
-<div class="notes"><div><h2 id="selected">Leave the Light On</h2><p id="story"></p><span data-zh="在线播放 720p · ">Streaming in 720p · </span><a id="download" data-zh="下载 1080p 母版">Download the 1080p master</a></div>
-<div class="mix"><h3 data-zh="分轨试听">Listen to the tracks</h3><p id="sound"></p>
-<label><span id="score-name"></span><audio id="score" controls preload="none"></audio></label>
-<label><span data-zh="现场录音与拟音">Field recordings &amp; Foley</span><audio id="effects" controls preload="none"></audio></label></div></div>
+<section id="exposure" aria-labelledby="exhibit-title">
+  <div class="room" data-exposure="0">
+    <canvas id="print" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <header class="mast">
+      <a class="brand home" href="../../../"><span class="window-mark" aria-hidden="true"></span>Codex Film Studio</a>
+      <nav><a id="library" href="../../../#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="放映">Films</a><button type="button" id="language" aria-label="Change language">中文</button></nav>
+    </header>
+    <div class="exposure-copy opening">
+      <p class="eyebrow"><span class="glint"></span><span data-zh="银盐之窗 · 摄影双重曝光">Silver Window · Photographic double exposure</span></p>
+      <h1 id="exhibit-title"><span data-zh="海港">A harbour</span><em data-zh="在翼间">in flight</em></h1>
+      <p class="line" data-zh="末班渡轮开走了。一只海鸥带着布鲁克林桥，掠过水面。">The last ferry leaves. A gull lifts the Brooklyn Bridge on its wings.</p>
+    </div>
+    <div class="exposure-copy middle" inert>
+      <p class="eyebrow" data-zh="第二次曝光">The second exposure</p>
+      <h2><span data-zh="飞羽里的">Inside</span><em data-zh="布鲁克林">the wing</em></h2>
+      <p class="line" data-zh="靠近一点。羽尖下的屋顶、吊索和桥塔，来自一张 1913 年的照片。">Come closer. Beneath the feathers are rooftops, cables and a bridge tower photographed in 1913.</p>
+    </div>
+    <div class="exposure-copy closing" inert>
+      <p class="eyebrow" data-zh="两次曝光在此重合">The prints meet</p>
+      <h2><span data-zh="海鸥飞过">The harbour</span><em data-zh="港灯还亮着">remains</em></h2>
+      <p class="line" data-zh="两座桥塔合成一座。海鸥飞出底片，灯火仍映在水面。">Two bridge towers settle into one. The gull leaves the print. Its lights stay on the water.</p>
+    </div>
+    <div class="exposure-foot">
+      <div class="directions"><span class="arrow" aria-hidden="true">↓</span><span data-zh="滚动，让照片显影">Scroll to develop the print</span></div>
+      <div class="stops" role="group" data-label-en="Choose an exposure" data-label-zh="选择曝光阶段">
+        <button type="button" data-stop aria-pressed="true"><i></i><span data-zh="展翼">In flight</span></button>
+        <button type="button" data-stop aria-pressed="false"><i></i><span data-zh="入画">Within</span></button>
+        <button type="button" data-stop aria-pressed="false"><i></i><span data-zh="重合">Together</span></button>
+      </div>
+      <a class="to-reel" href="#screening"><span data-zh="直接看短片">Straight to the films</span> ↘</a>
+    </div>
+    <div class="development" aria-hidden="true"><i></i></div>
+  </div>
 </section>
-<details id="credits"><summary data-zh="摄影、音乐与音效署名">Photography, music and sound credits</summary><div id="sources"></div></details>
-<details><summary data-zh="用这个风格创作短片">Make a film in this style</summary><film-agent-start style-id="double-exposure"></film-agent-start></details>
-</main><footer><a class="home" href="../../../">Codex Film Studio</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/.agents/skills/silver-window-film">Silver Window Skill ↗</a></footer>
-</body></html>
+
+<section class="programme" id="screening" aria-labelledby="programme-title">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow" data-zh="银盐之窗 · 双片放映">Silver Window · Double bill</p><h2 id="programme-title" data-zh="趁灯还亮着">While the lights are on</h2></div><p class="deck" data-zh="一封信沿着夜路回家，一只海鸥追着渡轮出港。两部英文短片，共用一种摄影语言。">A letter takes the night train home. A gull follows a ferry out to sea. Two English shorts share a photographic language.</p></div>
+    <div class="reel-layout">
+      <div>
+        <div class="projection"><video id="movie" controls playsinline preload="none" poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/mail.jpg"></video><button class="start" id="start" type="button" aria-label="Play film"><span aria-hidden="true">▶</span></button></div>
+        <div class="print-line"><span data-zh="720p 在线放映 · 英文字幕">720p screening · English captions</span><a id="download" data-zh="下载 1080p 母版 ↗">Download 1080p master ↗</a></div>
+      </div>
+      <aside class="reels"><p class="eyebrow" data-zh="选片">On the programme</p>
+        <div class="filmstrip" id="choices" role="group" data-label-en="Choose a film" data-label-zh="选择影片">
+          <button type="button" data-film="mail" aria-pressed="true"><img src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/mail-small.jpg" alt=""><span>Leave the Light On<small>00:46</small></span></button>
+          <button type="button" data-film="sea" aria-pressed="false"><img src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/43b8cde67c6b0d80cab768b4ed451c6a7e5b72e5/styles/double-exposure/showcase/sea-small.jpg" alt=""><span>The Shortest Sea<small>00:54</small></span></button>
+        </div>
+        <h3 id="selected">Leave the Light On</h3><p id="story"></p>
+        <details class="transcript"><summary data-zh="英文旁白文字稿">English transcript</summary><div id="transcript" lang="en"></div></details>
+      </aside>
+    </div>
+    <div class="tracks" id="sound-room">
+      <div><p class="eyebrow" data-zh="单独听一轨">Listen in isolation</p><h3 data-zh="画外的声音">Sound outside the frame</h3><p id="sound"></p></div>
+      <div class="players"><label><span id="score-name"></span><audio id="score" controls preload="none"></audio></label><label><span data-zh="现场录音与拟音">Field recordings &amp; Foley</span><audio id="effects" controls preload="none"></audio></label></div>
+    </div>
+  </div>
+</section>
+
+<section class="notebook" id="darkroom" aria-labelledby="darkroom-title"><div class="wrap">
+  <div class="section-heading"><div><p class="eyebrow" data-zh="暗房手记 ·《Leave the Light On》">Darkroom notes · Leave the Light On</p><h2 id="darkroom-title" data-zh="一封信的三次显影">A letter in three exposures</h2></div><p class="deck" data-zh="跟着同一封信，看轮廓怎样装下风景，又在恰当的时候退场。">Follow one letter to see how a landscape enters a silhouette, then outlives it.</p></div>
+  <div class="contact-sheet">
+    <figure><img src="train.webp" width="700" height="324" loading="lazy" alt="A stone viaduct fills the locomotive" data-alt-zh="石桥的拱券显影在机车车身里"><figcaption><time>00:04.6</time><h3 data-zh="借一副轮廓">Borrow a silhouette</h3><p data-zh="车轮描出机车，拱券填满锅炉。让观众一眼认出这两样东西。">The wheels describe the engine. The arches fill its boiler. Leave room to recognise both.</p></figcaption></figure>
+    <figure><img src="arches.webp" width="700" height="324" loading="lazy" alt="The camera has crossed into the stone bridge photograph" data-alt-zh="镜头越过车身边缘，进入石拱桥照片"><figcaption><time>00:09.2</time><h3 data-zh="走进照片">Cross the edge</h3><p data-zh="镜头往前，车身边缘退出视野。刚才挤在锅炉里的石桥，占满了整张底片。">The camera pushes past the engine’s edge. The bridge that fitted inside the boiler fills the print.</p></figcaption></figure>
+    <figure><img src="lamplight.webp" width="700" height="324" loading="lazy" alt="Lamplight at the end of the letter’s journey" data-alt-zh="送信旅途终点的一盏暖灯"><figcaption><time>00:38.7</time><h3 data-zh="把光留下">Leave a light</h3><p data-zh="街道渐渐暗下去，窗里那一点琥珀色，让这封信有了去处。">The street grows dark. One amber window gives the letter a destination.</p></figcaption></figure>
+  </div>
+  <div class="colophon">
+    <div><h3 data-zh="在你的底片上">On your own negative</h3><p data-zh="先选一个能认出轮廓的物件，再找一个值得藏进它里面的地方。">Choose an object you could recognise in silhouette. Find a place worth keeping inside it.</p><div class="source-links"><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/double-exposure/STYLE.md" data-zh="阅读风格手记 ↗">Read the style notes ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/.agents/skills/silver-window-film" data-zh="打开制作 Skill ↗">Open the production skill ↗</a></div></div>
+    <div class="backmatter"><details><summary data-zh="用这个风格拍一部片">Make a film in this style</summary><film-agent-start style-id="double-exposure"></film-agent-start></details><details id="credits"><summary data-zh="摄影、音乐与拟音署名">Photography, music and sound credits</summary><p data-zh="滚轮场景取材自《The Shortest Sea》。海鸟剪影来自原片，港面取自纽约公共图书馆藏炮台公园明信片，桥景取自欧文·安德希尔 1913 年的布鲁克林全景摄影。">The scroll uses the gull drawn for The Shortest Sea, the Battery postcard held by NYPL and Irving Underhill’s 1913 Brooklyn panorama.</p><div class="source-links"><a href="https://digitalcollections.nypl.org/items/2a120ae0-c62e-012f-1f77-58d385a7bc34">NYPL ↗</a><a href="https://hdl.loc.gov/loc.pnp/pan.6a36553">Library of Congress ↗</a></div><div id="sources"></div></details></div>
+  </div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><a class="home" href="../../../">Codex Film Studio</a><a href="#exposure" data-zh="回到海面 ↑">Return to the water ↑</a></div></footer>
+</body>
+</html>

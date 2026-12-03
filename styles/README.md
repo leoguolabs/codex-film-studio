@@ -767,13 +767,13 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening"><img src="../docs/readme/frames/double-exposure.jpg" alt="Silver Window Double Exposure — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en"><img src="../docs/readme/frames/double-exposure.jpg" alt="Silver Window Double Exposure — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>69 / <code>double-exposure</code></sub>
 <h3>Silver Window Double Exposure</h3>
 <sub>银盐双重曝光</sub>
 <p>Photographs of distant places develop inside moving silhouettes. Screen two English films and audition their music and field-recorded effects.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Screen both films</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Enter Silver Window · scroll to develop</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">Silver Window · Double bill</a> · <a href="../styles/double-exposure/STYLE.md">Style guide</a> · <a href="../styles/double-exposure/prompt.txt">Prompt</a> · <a href="../styles/double-exposure/starter">Project files</a></sub>
 </td>
 </tr>
