@@ -156,6 +156,33 @@ export function along(P, u) {
 const WB0 = 0.22, WBR = 1.13, NB = 34;
 export const BW = Array.from({ length: NB }, (_, b) => WB0 * Math.pow(WBR, b));
 const bucket = w => Math.max(0, Math.min(NB - 1, Math.round(Math.log(w / WB0) / Math.log(WBR))));
+// Only physically tracked cuts need a distance table; the other marks retain their timing.
+export function paceStroke(stroke) {
+  const distances = new Float64Array(stroke.n);
+  for (let i=1;i<stroke.n;i++) {
+    distances[i]=distances[i-1]+Math.hypot(stroke.xy[i*2]-stroke.xy[i*2-2],stroke.xy[i*2+1]-stroke.xy[i*2-1]);
+  }
+  stroke.distances=distances;
+}
+function cutIndex(stroke,t) {
+  const progress=clamp((t-stroke.s0)/(stroke.s1-stroke.s0)), last=stroke.n-1;
+  if (!stroke.distances || progress===0 || progress===1) return last*progress;
+  const distances=stroke.distances, run=distances[last]*progress;
+  let left=0,right=last;
+  while(right-left>1){const mid=Math.floor((left+right)/2);if(distances[mid]<=run)left=mid;else right=mid;}
+  const span=distances[right]-distances[left];
+  return span>0?left+(run-distances[left])/span:left;
+}
+export function cuttingTip(stroke,t) {
+  const f=cutIndex(stroke,t),i=Math.min(stroke.n-2,Math.floor(f)),u=f-i,xy=stroke.xy;
+  const x=xy[2*i]+u*(xy[2*i+2]-xy[2*i]),y=xy[2*i+1]+u*(xy[2*i+3]-xy[2*i+1]);
+  let a=i,b=i+1;
+  while(a>0&&xy[2*a]===xy[2*b]&&xy[2*a+1]===xy[2*b+1])a--;
+  while(b<stroke.n-1&&xy[2*a]===xy[2*b]&&xy[2*a+1]===xy[2*b+1])b++;
+  const dx=xy[2*b]-xy[2*a],dy=xy[2*b+1]-xy[2*a+1],len=Math.hypot(dx,dy)||1;
+  return {x,y,dx:dx/len,dy:dy/len,distance:stroke.len*clamp((t-stroke.s0)/(stroke.s1-stroke.s0))};
+}
+
 export class Ink {
   constructor({ color = INK, minW = 0.16, chunk = 160 } = {}) { this.color = color; this.minW = minW; this.chunk = chunk; this.S = []; this.g = 'main'; this.built = false; }
   group(name) { this.g = name; return this; }
@@ -228,7 +255,7 @@ export class Ink {
       const per = new Map(), S = this.sorted;
       for (let i = this.chunks[k].a; i < S.length; i++) {
         const s = S[i]; if (s.s0 >= t) { if (s.s1 > t + this.maxDur + 1e-3) break; continue; }
-        const f = s.s1 <= t ? s.n - 1 : (s.n - 1) * clamp((t - s.s0) / (s.s1 - s.s0));
+        const f = s.s1 <= t ? s.n - 1 : cutIndex(s,t);
         if (!vis(s.bb)) continue;
         this._runs(s, f, per);
         if (s.s1 > t) { const j = Math.min(s.n - 2, Math.floor(f)), u = f - j; tips.push([s.xy[2 * j] + (s.xy[2 * j + 2] - s.xy[2 * j]) * u, s.xy[2 * j + 1] + (s.xy[2 * j + 3] - s.xy[2 * j + 1]) * u, s.ws[j]]); }
