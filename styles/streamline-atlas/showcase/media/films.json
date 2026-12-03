@@ -6,18 +6,18 @@
       "title": "The Still Eye",
       "title_zh": "几乎不动的风眼",
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4",
-      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-web.mp4",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-screen.mp4",
       "seconds": 48,
       "sha256": "5ee723b845d77c1822feaabc997725a26b7c4026edd6103a59111b0da6d0f05c",
       "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d74cf9f743219cd78b5203b70f7249a5712251f6/styles/streamline-atlas/showcase/the-still-eye.webp",
       "caption": "the-still-eye.vtt",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-score.mp3",
       "foley": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-foley.mp3",
-      "stream_sha256": "d1dec4a1e06b9e8459a6e7102e09329b3f44c1ace15e403a4b276a3b631099c7",
+      "stream_sha256": "7835b42d948591d70e2660765fe6aaf71ead21f3c91467bfa0183d447d97d702",
       "width": 1920,
       "height": 1080,
-      "stream_width": 1280,
-      "stream_height": 720,
+      "stream_width": 960,
+      "stream_height": 540,
       "description": "Hurricane Dorian’s centre scarcely moves while wind races around the eye.",
       "captions": [
         {
@@ -54,25 +54,27 @@
           "at": 42.2,
           "en": "One storm. Two speeds. Only one of them came close to standing still."
         }
-      ]
+      ],
+      "stream_hd": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye-web.mp4",
+      "stream_hd_sha256": "d1dec4a1e06b9e8459a6e7102e09329b3f44c1ace15e403a4b276a3b631099c7"
     },
     {
       "id": "the-tidal-throat",
       "title": "The Tidal Throat",
       "title_zh": "潮过狭口",
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat.mp4",
-      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-web.mp4",
+      "stream": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-screen.mp4",
       "seconds": 38,
       "sha256": "4faff9e4d4dab3acb625ca4c88bfcf65c54b4037792f5d64ac2f1d28cdeb90b5",
       "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d74cf9f743219cd78b5203b70f7249a5712251f6/styles/streamline-atlas/showcase/the-tidal-throat.webp",
       "caption": "the-tidal-throat.vtt",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-score.mp3",
       "foley": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-foley.mp3",
-      "stream_sha256": "2642c3620ae11f7a011be1952ab708aad8a1061d8486241c1892697d51812080",
+      "stream_sha256": "1bc35dcddf1bbb942e9e336b14beb09204aa6a185c9316edbc0565c64e0dd439",
       "width": 1920,
       "height": 1080,
-      "stream_width": 1280,
-      "stream_height": 720,
+      "stream_width": 960,
+      "stream_height": 540,
       "description": "A depth-uniform tide speeds up in the throat of an imaginary sound.",
       "captions": [
         {
@@ -109,7 +111,9 @@
           "at": 33.55,
           "en": "The banks open. The stream slows again."
         }
-      ]
+      ],
+      "stream_hd": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat-web.mp4",
+      "stream_hd_sha256": "2642c3620ae11f7a011be1952ab708aad8a1061d8486241c1892697d51812080"
     }
   ]
 }
