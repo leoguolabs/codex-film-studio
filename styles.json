@@ -1125,7 +1125,11 @@
           "styles/ukiyoe/showcase/impression-3.webp",
           "styles/ukiyoe/showcase/impression-4.webp",
           "styles/ukiyoe/starter/fonts/shippori.ttf"
-        ]
+        ],
+        "pinned_files": {
+          "styles/ukiyoe/showcase/tide.webp": "1dcf0526df907fea7c5a044d8dddcc7a210b7317",
+          "styles/ukiyoe/showcase/tide-portrait.webp": "1dcf0526df907fea7c5a044d8dddcc7a210b7317"
+        }
       },
       "public_assets": "styles/ukiyoe/demo-assets.json"
     },
@@ -4675,7 +4679,14 @@
         "readme_cover_to_landing": true,
         "pinned_webp_revision": "d367f38d5ee39bc267906e86b56d1989730a1d08",
         "title": "Walk the sunlit desk",
-        "title_zh": "滚动穿过日光纸卡桌"
+        "title_zh": "滚动穿过日光纸卡桌",
+        "pinned_files": {
+          "styles/sunlit-relay/showcase/route-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
+          "styles/sunlit-relay/showcase/spine-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
+          "styles/sunlit-relay/showcase/tooth-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
+          "styles/sunlit-relay/starter/fonts/IBMPlexMono-Regular.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
+          "styles/sunlit-relay/starter/fonts/InstrumentSans.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b"
+        }
       }
     }
   ],
