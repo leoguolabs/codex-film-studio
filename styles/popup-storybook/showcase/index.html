@@ -45,9 +45,9 @@
      <button type="button" data-film="button" aria-pressed="false"><span class="roman">II</span><span><b data-zh="纽扣渡船">The Button Ferry</b><small>00:50</small></span></button>
     </div>
     <p id="synopsis" data-zh="Nell 在九岁生日那天搭火车、换渡船，把最后一封信送到父亲守着的灯塔。">On her ninth birthday, Nell takes a train and a ferry to deliver one last letter to her father at the lighthouse.</p>
-    <a id="master" class="plain-link" href="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-storybook-v1/the-last-blue-letter.mp4" data-zh="下载 1080p 成片 ↓">Download the 1080p film ↓</a>
+    <a id="master" class="plain-link" href="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-last-blue-letter.mp4" data-zh="下载 1080p 成片 ↓">Download the 1080p film ↓</a>
    </div>
-   <div class="projection"><video id="film" playsinline controls preload="none" poster="media/letter-poster.webp" aria-label="The Last Blue Letter"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-storybook-v1/letter-web.mp4" type="video/mp4"><track kind="captions" src="media/letter.vtt" srclang="en" label="English"></video>
+   <div class="projection"><video id="film" playsinline controls preload="none" poster="media/letter-poster.webp" aria-label="The Last Blue Letter"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-web.mp4" type="video/mp4"><track kind="captions" src="media/letter.vtt" srclang="en" label="English"></video>
     <div class="chapters" id="chapters" role="group" aria-label="Film chapters" data-zh-aria="影片章节"></div>
     <details><summary data-zh="英文旁白全文">English transcript</summary><p id="transcript" lang="en"></p></details>
    </div>
@@ -57,14 +57,14 @@
 <section id="sound" class="sound"><div class="wrap sound-layout">
  <figure class="keepsakes" aria-hidden="true"><img class="envelope" src="media/envelope.webp" alt="" loading="lazy"><img class="spool" src="media/spool.webp" alt="" loading="lazy"><img class="red-button" src="media/button.webp" alt="" loading="lazy"></figure>
  <div class="listening"><p class="rubric ink"><i></i><span data-zh="来自原片的录音">From the soundtracks</span></p><h2 data-zh="听，纸在动">Listen to the paper</h2>
- <p data-zh="竖琴和钟声陪着信上路。单独听纸张拟音，可以听到布景立起时轻轻的一刷。">Harp and bells carry the letter along the coast. Isolate the paper track to hear the little brush of a set rising.</p>
+ <p id="listening-note" aria-live="polite" data-zh="跟着《A Waltz for Paper Sails》的圆舞曲节拍，陪 Nell 把蓝信送到灯塔。">Follow the waltz of “A Waltz for Paper Sails” as Nell carries her letter to the lighthouse.</p>
  <label class="select-line"><span data-zh="影片">Film</span><select id="sound-film"><option value="letter" data-zh="最后一封蓝信">The Last Blue Letter</option><option value="button" data-zh="纽扣渡船">The Button Ferry</option></select></label>
  <div class="tracks" role="group" aria-label="Audio stems" data-zh-aria="原声分轨"><button type="button" data-stem="score" aria-pressed="true" data-zh="配乐">Film score</button><button type="button" data-stem="paper" aria-pressed="false" data-zh="纸张拟音">Paper Foley</button></div>
- <audio id="audio" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-storybook-v1/letter-score.m4a" aria-label="Film score"></audio>
+ <audio id="audio" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-score.m4a" aria-label="Film score"></audio>
  </div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="foot-title"><span>The Paper Coast</span><a class="library" href="../../../?lang=en#library" data-zh="返回全部风格 ↗">Back to all styles ↗</a></div>
- <details><summary data-zh="纸景制作与署名">Paper construction &amp; credits</summary><p data-zh="两部短片各自绘制了人物、水彩布景与地面。每张纸片沿底边折起，留下的投影交代了它离纸面有多远。网页里的灯塔、蓝信和纽扣沿用原画。">Both shorts have their own painted cast, scenery and printed ground. Each cutout opens along its bottom edge and casts a shadow onto the page. The lighthouse, letter and button in this book come from the film artwork.</p><p data-zh="英语旁白采用 Kokoro 的 Emma 声线。原创配乐使用 Versilian Studios 的 VCSL 乐器采样（CC0）。">English narration uses Kokoro’s Emma voice. The original scores use CC0 instrument recordings from Versilian Studios’ VCSL.</p><p><a href="https://github.com/xikhar/papercraft">Papercraft ↗</a>　<a href="https://github.com/sgossner/VCSL">VCSL ↗</a>　<a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/popup-storybook" data-zh="制作指南 ↗">Style guide ↗</a></p></details>
+ <details><summary data-zh="纸景制作与署名">Paper construction &amp; credits</summary><p data-zh="两部短片各自绘制了人物、水彩布景与地面。每张纸片沿底边折起，留下的投影交代了它离纸面有多远。网页里的灯塔、蓝信和纽扣沿用原画。">Both shorts have their own painted cast, scenery and printed ground. Each cutout opens along its bottom edge and casts a shadow onto the page. The lighthouse, letter and button in this book come from the film artwork.</p><p data-zh="英语旁白采用 Kokoro 的 Emma 声线。两首器乐配乐由 Google Gemini 为这两部短片生成，再按画面剪配。">English narration uses Kokoro’s Emma voice. Google Gemini generated the two instrumental scores, which were edited to picture.</p><p><a href="https://github.com/xikhar/papercraft">Papercraft ↗</a>　<a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/popup-storybook" data-zh="制作指南 ↗">Style guide ↗</a></p></details>
  <details><summary data-zh="制作自己的纸艺电影">Make your own pop-up film</summary><film-agent-start style-id="popup-storybook"></film-agent-start></details></div></footer>
 </body></html>

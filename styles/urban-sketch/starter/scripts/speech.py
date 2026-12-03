@@ -38,4 +38,3 @@ def make_voice(cfg,models):
         ms=round(t*1000);return f'{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}'
     (ROOT/'audio/English.srt').write_text('\n\n'.join(f"{i+1}\n{stamp(v['at'])} --> {stamp(v['until'])}\n"+v.get('caption',v['text']).replace('|','\n') for i,v in enumerate(result))+'\n')
     return result
-

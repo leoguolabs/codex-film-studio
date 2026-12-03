@@ -88,4 +88,3 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--models',type=Path)
     mix(parser.parse_args().models)
-

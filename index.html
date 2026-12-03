@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101816">
+  <meta name="theme-color" content="#161a18">
   <meta name="description" content="Make films and animated videos with OpenAI Codex. Explore open-source styles, public samples, editable projects and production guides.">
   <title>Make Films and Animated Videos with Codex | Codex Film Studio</title>
 
@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="catalog/studio-header.css">
   <script type="module" src="catalog/agent-start.mjs"></script>
   <script type="module" src="catalog/studio.mjs"></script>
-<link rel="icon" href="catalog/brand/studio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="catalog/brand.css">
+  <link rel="modulepreload" href="catalog/edit-desk.mjs">
+  <link rel="icon" href="catalog/brand/studio-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="catalog/brand.css">
   <link rel="stylesheet" href="catalog/home-theme.css">
+  <link rel="stylesheet" href="catalog/homepage.css">
+  <link rel="stylesheet" href="catalog/edit-desk.css">
 </head>
-<body>
+<body class="all-styles">
   <a class="skip-link" href="#library" data-i18n="skip">Skip to the style library</a>
   <header class="masthead studio-library-header">
     <a class="brand studio-brand-lockup" href="./" aria-label="Codex Film Studio home"><img class="studio-brand-logo" src="catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true">
@@ -29,8 +33,8 @@
     <div class="header-tools">
       <div class="appearance-tools">
         <button type="button" class="theme-toggle" aria-pressed="false" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <span data-i18n="lightTheme">Light theme</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/></svg>
+          <span class="theme-sun" data-i18n="lightTheme">Light theme</span><span class="theme-moon" data-i18n="darkTheme">Dark theme</span>
         </button>
         <div class="language-switch" role="group" aria-label="Language">
           <button type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false">中文</button>
@@ -42,43 +46,77 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"><img src="catalog/hero.svg" alt="" fetchpriority="high"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="heroEyebrow">A COLLECTION OF VISUAL POSSIBILITIES</span></p>
-        <h1 id="hero-title"><span data-i18n="heroLine1">One story.</span><br><em data-i18n="heroLine2">So many ways.</em></h1>
-        <p class="hero-description" data-i18n="heroDescription">A little ink. A cut of paper. A whole new world.<br>Find a visual language, then make it your own.</p>
-        <p class="product-definition" data-i18n="productDefinition">An open-source library of video styles and production workflows for OpenAI Codex. Style guides, editable projects, rendering tools and audiovisual QA; capabilities vary by style.</p>
-        <div class="hero-actions"><a class="button primary" href="#library"><span class="play-icon" aria-hidden="true"></span><span data-i18n="explore">Explore the styles</span></a><a class="button secondary" href="#create"><span data-i18n="create">Create a film</span><span aria-hidden="true">↗</span></a></div>
-        <p class="hero-signature" data-i18n="signature">DRAWN WITH INTENTION. DIRECTED WITH CODEX.</p>
+    <section class="desk-hero" id="edit-desk" aria-labelledby="hero-title">
+      <div class="desk-stage">
+        <div class="desk-copy">
+          <h1 id="hero-title"><i class="desk-splice" aria-hidden="true"></i><span data-i18n="deskHeadline">The cutting room</span></h1>
+          <div class="desk-caption">
+            <p class="desk-index"><span data-desk-number>01</span><span class="desk-index-rule" aria-hidden="true"></span><span data-desk-count></span></p>
+            <h2 class="desk-title" data-i18n="deskFirst">Ukiyo-e Woodblock</h2>
+            <a class="desk-watch" href="styles/ukiyoe/showcase/index.html"><span data-i18n="deskWatch">Watch sample</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="desk-library" href="#library"><span data-i18n="explore">Browse all styles</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="desk-program">
+          <div class="desk-program-head"><span><i class="desk-tally" aria-hidden="true"></i><span data-i18n="deskProgram">Program monitor</span></span><span aria-hidden="true">16:9</span></div>
+          <div class="desk-screen">
+            <img class="desk-poster" src="docs/readme/frames/ukiyoe.jpg" width="1280" height="720" alt="" fetchpriority="high">
+            <video class="desk-video" muted playsinline preload="none" loop aria-hidden="true"></video>
+          </div>
+          <div class="desk-slate"><span class="desk-film" data-i18n="deskFirstFilm">The Wind Has a Tail</span><button class="desk-expand" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span data-desk-full-label data-i18n="deskExpand">Full screen</span></button></div>
+        </div>
       </div>
-      <div class="hero-caption"><span class="caption-line"></span><span data-i18n="heroCaption">Different materials. A shared imagination.</span><span class="artwork-label" data-i18n="originalArtwork">ORIGINAL STYLE STUDY</span></div>
-      <div class="hero-index"><span id="collection-range">01 — 06</span><span data-i18n="collection">THE STYLE COLLECTION</span></div>
+      <div class="desk-console">
+        <div class="desk-controls">
+          <div class="desk-transport" role="group" aria-label="Playback">
+            <button class="desk-skip" type="button" data-cut="-1" aria-label="Previous edit" disabled><i aria-hidden="true"></i></button>
+            <button class="desk-play" type="button" aria-keyshortcuts="Space" aria-label="Play sequence" disabled><i aria-hidden="true"></i><span class="visually-hidden" data-i18n="deskPlay">Play sequence</span></button>
+            <button class="desk-skip" type="button" data-cut="1" aria-label="Next edit" disabled><i aria-hidden="true"></i></button>
+          </div>
+          <span class="desk-timecode" aria-hidden="true">00:00:00:00</span>
+          <div class="desk-rail">
+            <div class="desk-progress" aria-hidden="true"><i></i></div>
+            <input class="desk-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Sequence playhead" disabled>
+          </div>
+          <span class="desk-duration" aria-hidden="true"></span>
+        </div>
+        <div class="desk-strip-head"><h2 data-i18n="deskTimeline">Timeline</h2><p data-i18n="productDefinition">Scrub the reel or choose a shot.</p></div>
+        <div class="desk-strip" aria-label="Style clips" role="group"></div>
+        <p class="desk-media-error" role="status" hidden data-i18n="deskUnavailable">The preview could not load. Choose a style to open its sample.</p>
+      </div>
     </section>
 
-    <section class="library section-wrap" id="library" aria-labelledby="library-title">
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="libraryEyebrow">THE COLLECTION</p><h2 id="library-title" data-i18n="libraryTitle">Find your visual language.</h2></div><p class="section-aside" id="style-count" aria-live="polite"></p></div>
+    <section class="library section-wrap" id="library" aria-labelledby="library-title" tabindex="-1">
+      <div class="section-heading"><h2 id="library-title" data-i18n="libraryTitle">The style library</h2><p class="section-aside" id="style-count" role="status"></p></div>
       <div class="library-toolbar">
         <div class="filters" role="group" aria-label="Filter styles">
-          <button type="button" class="selected" data-filter="all" aria-pressed="true" data-i18n="all">All styles</button>
-          <button type="button" data-filter="drawn" aria-pressed="false" data-i18n="drawn">Hand-drawn</button>
-          <button type="button" data-filter="animation" aria-pressed="false" data-i18n="animation">Animation</button>
-          <button type="button" data-filter="material" aria-pressed="false" data-i18n="material">Paper & texture</button>
-          <button type="button" data-filter="geography" aria-pressed="false" data-i18n="geography">Geography</button>
+          <button type="button" class="selected" data-filter="all" aria-pressed="true" data-i18n="all" disabled>All styles</button>
+          <button type="button" data-filter="drawn" aria-pressed="false" data-i18n="drawn" disabled>Hand-drawn</button>
+          <button type="button" data-filter="animation" aria-pressed="false" data-i18n="animation" disabled>Animation</button>
+          <button type="button" data-filter="material" aria-pressed="false" data-i18n="material" disabled>Paper & texture</button>
+          <button type="button" data-filter="geography" aria-pressed="false" data-i18n="geography" disabled>Geography</button>
         </div>
-        <label class="search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5"/></svg><input id="style-search" type="search" placeholder="Find a style" aria-label="Find a style" autocomplete="off"></label>
+        <div class="library-tools">
+          <label class="search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5"/></svg><input id="style-search" type="search" placeholder="Style or subject" aria-label="Style or subject" autocomplete="off" disabled></label>
+          <button id="open-comparison" class="open-comparison" type="button" aria-label="Compare styles" aria-haspopup="dialog" aria-controls="compare-dialog" disabled><span class="compare-label" data-i18n="compareStyles">Compare styles</span><span class="compare-short" data-i18n="compareCard">Compare</span><span class="compare-count" aria-hidden="true">0/2</span></button>
+        </div>
       </div>
-      <div class="style-grid" id="style-grid" aria-live="polite"><p class="loading" data-i18n="loading">Opening the collection…</p></div>
-      <div class="collection-note"><span class="note-mark" aria-hidden="true">↳</span><p data-i18n="collectionNote">A style is a starting point. Each includes its own visual rules and tools; sample films and package readiness are listed separately.</p><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/README.md" target="_blank" rel="noopener noreferrer"><span data-i18n="compare">Compare capabilities</span> ↗</a></div>
+      <p id="compare-status" class="visually-hidden" role="status"></p>
+      <div class="style-grid" id="style-grid"><p class="loading" data-i18n="loading">Opening the collection…</p></div>
+      <div class="collection-note"><p data-i18n="collectionNote">Sample films show the look. The production guide explains what you can reuse.</p><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/README.md" target="_blank" rel="noopener noreferrer"><span data-i18n="compare">Full capability index</span> ↗</a></div>
     </section>
 
-    <section class="create section-wrap" id="create" aria-labelledby="create-title">
-      <div class="create-intro"><p class="eyebrow" data-i18n="createEyebrow">YOUR TURN IN THE DIRECTOR’S CHAIR</p><h2 id="create-title"><span data-i18n="createLine1">Bring the story.</span><br><em data-i18n="createLine2">Make it yours.</em></h2><p data-i18n="createDescription">Pick a style and tell your Agent what you want to make. It handles setup, production and review; you guide the story.</p><a class="text-link" href="https://github.com/leoguolabs/codex-film-studio#make-your-film" target="_blank" rel="noopener noreferrer"><span data-i18n="readGuide">Read the getting-started guide</span><span aria-hidden="true">↗</span></a></div>
+    <section class="create section-wrap" id="create" aria-labelledby="create-title" tabindex="-1">
+      <div class="create-intro"><h2 id="create-title" data-i18n="create">Create a film</h2><p data-i18n="createDescription">Pick a style and tell your Agent what you want to make. It handles setup, production and review; you guide the story.</p><a class="text-link" href="https://github.com/leoguolabs/codex-film-studio#make-your-film" target="_blank" rel="noopener noreferrer"><span data-i18n="readGuide">Read the getting-started guide</span><span aria-hidden="true">↗</span></a></div>
       <div class="create-steps"><film-agent-start style-id="midcentury-cartoon"><p>Open this repository in your coding Agent and describe your film. / 在 Agent 中打开仓库，描述你想制作的影片。</p><blockquote>Use the midcentury-cartoon style to make a film about [subject]. Handle project setup, production and review, then deliver the MP4 and editable project. / 请用 midcentury-cartoon 风格制作关于[主题]的视频，自动完成项目创建、制作与检查，交付 MP4 和可编辑工程。</blockquote></film-agent-start></div>
     </section>
   </main>
   <footer class="footer section-wrap"><div><a class="footer-brand studio-brand-lockup" href="./"><img class="studio-brand-logo" src="catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span class="studio-brand-name">CODEX FILM STUDIO<span class="live-dot"></span></span></a><p data-i18n="footerTagline">A visual language for your next film.</p></div><div class="footer-links"><a href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer">By LeoGuoLabs ↗</a><a href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer" data-i18n="source">Source & documentation ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/docs/readme/README.md#frame-sources" target="_blank" rel="noopener noreferrer" data-i18n="previewCredits">Preview credits ↗</a><div class="footer-meta"><p class="footer-inspiration"><span data-i18n="inspiration">With inspiration from</span> <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener noreferrer">Lemo-Opuscar</a> · <a href="https://x.com/lemomo_ai" target="_blank" rel="noopener noreferrer">@lemomo_ai</a></p><a class="footer-sitemap" href="sitemap.xml" data-i18n="sitemap">Sitemap</a></div></div></footer>
   <dialog id="style-dialog" aria-labelledby="detail-title"><button class="dialog-close" type="button" aria-label="Close style details">×</button><div id="style-detail"></div></dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <div class="compare-heading"><h2 id="compare-title" data-i18n="compareStyles">Compare styles</h2><button class="dialog-close" type="button" aria-label="Close comparison">×</button></div>
+    <div id="compare-content"></div>
+  </dialog>
   <p class="toast" id="toast" role="status"></p>
   <noscript><p class="noscript">Browse the complete style library in <a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/README.md">the style guide</a>. JavaScript enables search, filters and style details.</p></noscript>
 </body>

@@ -92,4 +92,3 @@ lim=np.minimum(1,.84/np.maximum(.01,envelope))
 mix*=lim[:,None]
 sf.write(root/"audio/mix.wav",mix,sr,subtype="PCM_24")
 print("Mix loudness",round(meter.integrated_loudness(mix),2),"LUFS; sample peak",round(20*np.log10(abs(mix).max()),2),"dBFS")
-

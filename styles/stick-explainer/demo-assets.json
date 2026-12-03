@@ -1,0 +1,52 @@
+{
+  "release": "stick-explainer-gemini-sound-v2",
+  "archive": {
+    "name": "stick-explainer-screening-v2.tar.gz",
+    "bytes": 2656,
+    "sha256": "143b014ce4b276dfec7533e72d7fac46421f1a3475ec513ea1b3fe24db9e6364",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/stick-explainer-screening-v2.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/middle.vtt",
+    "media/vacancy.vtt"
+  ],
+  "streams": [
+    {
+      "name": "middle-effects.m4a",
+      "bytes": 131075,
+      "sha256": "bdb877534ceb6468937c685039c7fc3b385e7a053118475b1d3093226571475c",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/middle-effects.m4a"
+    },
+    {
+      "name": "middle-score.m4a",
+      "bytes": 1245871,
+      "sha256": "404d4413cb5b33627a533a259c0d48bf94aa31b64b5de89c2ba4572f51b71bdd",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/middle-score.m4a"
+    },
+    {
+      "name": "middle.mp4",
+      "bytes": 22055186,
+      "sha256": "9472d6c2fa17cb009b12670a849f8c3efe2d78e0c97826c4b6ff396266224812",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/middle.mp4"
+    },
+    {
+      "name": "vacancy-effects.m4a",
+      "bytes": 187571,
+      "sha256": "7ae446a2a64b15ddbb37ff57cf2db47fe6e6a5a50fa0d5a404f0396736b7ccd5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/vacancy-effects.m4a"
+    },
+    {
+      "name": "vacancy-score.m4a",
+      "bytes": 1107601,
+      "sha256": "e97147a0485cb30ce30c2d120ab771b6f7c31257fd8701af601028ae110a1271",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/vacancy-score.m4a"
+    },
+    {
+      "name": "vacancy.mp4",
+      "bytes": 19158200,
+      "sha256": "63b8b769f0599d1a81bb4ec48e0e2c320b39ccaf16c7cac40689109889d024cc",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/vacancy.mp4"
+    }
+  ]
+}

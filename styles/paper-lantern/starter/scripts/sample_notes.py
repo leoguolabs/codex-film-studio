@@ -28,4 +28,3 @@ def perform(kind,key,duration,rate):
     attack=.004 if kind=='harp' else .085
     release=min(duration*.32,.15 if kind=='harp' else .39)
     return wave*np.minimum(1,t/attack)*np.minimum(1,(duration-t)/release)
-

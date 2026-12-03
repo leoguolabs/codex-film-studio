@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102e2d" />
+    <title>The Bell Under the Tide · Illuminated Folktale</title>
+    <meta
+      name="description"
+      content="Follow a heron across an illuminated coastline, watch The Bell Under the Tide, and turn the painted frames by hand."
+    />
+    <link rel="preload" href="art/folio-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <script type="module" src="showcase.mjs"></script>
+    <noscript
+      ><style>
+        .cover-scroll,
+        .study-scroll {
+          height: auto;
+        }
+        .cover-leaf,
+        .study-leaf {
+          position: relative;
+        }
+        .stops,
+        .wheel,
+        .study-copy label,
+        .study-copy input,
+        .scrub-meta,
+        .track-tabs,
+        .bell-cue,
+        .chapters,
+        .language {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#screening" data-zh="跳至影片">Skip to the film</a>
+    <main>
+      <section class="cover-scroll" id="cover" aria-labelledby="film-name">
+        <div class="cover-leaf">
+          <div class="sea-chart" aria-hidden="true"></div>
+          <canvas class="shorelines" aria-hidden="true"></canvas>
+          <header class="mast">
+            <a class="studio" href="../../../?lang=en#library"
+              ><i class="script-mark" aria-hidden="true">C</i><span>Codex Film Studio</span></a
+            >
+            <nav aria-label="Page navigation" data-aria-zh="页内导航">
+              <a href="#screening" data-zh="放映">Screening</a><a href="#leaves" data-zh="绘画">Paint</a
+              ><a href="#sound" data-zh="声音">Sound</a
+              ><a class="language" href="?lang=zh" lang="zh-CN">中文</a>
+            </nav>
+          </header>
+          <div class="spread">
+            <div class="prose">
+              <p class="rubric"><i></i><span data-zh="彩饰手抄本动画">Illuminated Folktale</span></p>
+              <h1 id="film-name" aria-label="The Bell Under the Tide" data-aria-zh="潮下之钟">
+                <span data-zh="潮下">The Bell</span> <em data-zh="之钟">Under the Tide</em>
+              </h1>
+              <div class="cover-ornament" aria-hidden="true"><b></b><i>✧</i><b></b></div>
+              <p class="premise" data-zh="海水带走了钟楼。岸上还留着一根绳。">
+                The sea took the bell tower.<br />
+                On shore, one rope remained.
+              </p>
+              <a class="watch" href="#screening"
+                ><i class="play-icon"></i><span data-zh="看全片">Watch the film</span
+                ><small>01:25</small></a
+              >
+            </div>
+            <figure
+              class="painting"
+              aria-label="An illuminated coastal triptych"
+              data-aria-zh="海岸彩饰三联画"
+            >
+              <div class="arch-edge">
+                <div class="paint-window">
+                  <img
+                    class="landscape coast"
+                    src="art/harbour.webp"
+                    width="1664"
+                    height="936"
+                    fetchpriority="high"
+                    alt="A painted village on ochre cliffs above spirals of seawater"
+                    data-alt-zh="赭色海崖上的村庄，脚下是画成螺旋线的潮水"
+                  /><img
+                    class="landscape depth"
+                    src="art/belfry.webp"
+                    width="1280"
+                    height="720"
+                    alt=""
+                  /><img class="landscape light" src="art/gold.webp" width="1280" height="720" alt="" />
+                  <div class="paint-shade"></div>
+                  <img class="sprigs" src="art/reeds.webp" alt="" />
+                  <div class="waterline"></div>
+                </div>
+              </div>
+              <canvas class="gilding" aria-hidden="true"></canvas>
+              <div class="heron" aria-hidden="true">
+                <img src="art/heron.webp" alt="" />
+                <div class="wings"></div>
+              </div>
+              <figcaption>
+                <span class="caption-rule"></span><em class="plate-name">The harbour</em
+                ><span class="caption-rule"></span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="cover-foot">
+            <div class="wheel">
+              <span class="quill" aria-hidden="true">↓</span
+              ><span data-zh="滚动，跟着白鹭走">Scroll with the heron</span>
+            </div>
+            <div class="stops" role="group" aria-label="Cover paintings" data-aria-zh="封面画幅">
+              <button data-stop="0" aria-pressed="true">
+                <i></i><span data-zh="海港">Harbour</span></button
+              ><button data-stop="1" aria-pressed="false">
+                <i></i><span data-zh="水下钟楼">Belfry</span></button
+              ><button data-stop="2" aria-pressed="false">
+                <i></i><span data-zh="归航">Homecoming</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screening" id="screening" aria-labelledby="screen-title">
+        <div class="folio-head">
+          <div>
+            <p class="rubric dark"><i></i><span data-zh="放映室">The screening</span></p>
+            <h2 id="screen-title" data-zh="潮下之钟">The Bell Under the Tide</h2>
+          </div>
+          <p class="brief" data-zh="女孩替一只白鹭解开脚上的绳结。浓雾里，三条渔船正驶向礁石。">
+            A girl untangles a heron from an old bell rope. In the fog beyond the rocks, three fishing
+            boats are losing their way.
+          </p>
+        </div>
+        <figure class="projection">
+          <video
+            id="film"
+            src="https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-screening.mp4"
+            controls
+            playsinline
+            preload="none"
+            poster="art/poster.webp"
+            width="1280"
+            height="720"
+            aria-label="The Bell Under the Tide"
+          >
+            <track kind="captions" src="art/english.vtt" srclang="en" label="English" />
+          </video>
+          <figcaption>
+            <span data-zh="英语旁白与对白 · 可选英文字幕"
+              >English voices · Optional English captions</span
+            ><a
+              class="download-film"
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/the-bell-under-the-tide.mp4"
+              data-zh="下载原片"
+              >Download the master</a
+            >
+          </figcaption>
+        </figure>
+        <div class="chapters" role="group" aria-label="Play a scene" data-aria-zh="从场景开始播放">
+          <button data-time="25.3">
+            <small>00:25</small><span data-zh="缠住白鹭的绳">The tangled heron</span>
+          </button>
+          <button data-time="39.32">
+            <small>00:39</small><span data-zh="叶缝里的眼睛">Eyes in the leaves</span>
+          </button>
+          <button data-time="61.4">
+            <small>01:01</small><span data-zh="水下传来钟声">The bell answers</span>
+          </button>
+        </div>
+        <details class="words">
+          <summary data-zh="读英文旁白">Read the English narration</summary>
+          <div lang="en">
+            <p>
+              We had a bell once. My grandmother said you could hear it through a winter coat. Then the
+              sea took the tower. We kept the rope. For years, it hung quite still. Until this morning.
+            </p>
+            <p>
+              A heron had caught her foot. Every time she pulled, something answered. “Hold still. I've
+              got you.” She was free. Only the water kept on pulling.
+            </p>
+            <p>
+              Out beyond the rocks, three little boats were sailing straight into the fog. I'd never rung
+              a bell. I put my whole weight on that rope. One sail turned. Then two. Then three. Gran was
+              right. I felt it through my coat.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section class="study-scroll" id="leaves" aria-labelledby="study-title">
+        <div class="study-leaf">
+          <div class="study-copy">
+            <p class="rubric"><i></i><span data-zh="画师的页边笔记">In the painted margins</span></p>
+            <h2 id="study-title" data-zh="从叶缝望去">
+              Through<br />
+              the leaves
+            </h2>
+            <p
+              data-zh="细茎先遮住女孩的脸，宽叶让出双眼的位置。留意她脸上的影子，叶片在动，影子也在动。"
+            >
+              The narrow stems hide her face. Broad leaves part just enough to reveal her eyes. Watch the
+              shadows travel over her cheeks.
+            </p>
+            <label for="frames" data-zh="滚动或拖动，逐格翻看">Scroll or drag to turn the frames</label>
+            <input id="frames" type="range" min="0" max="59" value="0" step="1" />
+            <div class="scrub-meta">
+              <span>00:39.32</span><output id="frame-label" for="frames">1 / 60</output
+              ><span>00:41.68</span>
+            </div>
+          </div>
+          <figure class="study-plate">
+            <div class="frame-mat">
+              <canvas
+                id="leaf-frame"
+                width="480"
+                height="270"
+                role="img"
+                aria-label="An original frame from the moving seaweed painted around the girl's eyes"
+                data-aria-zh="海藻在女孩双眼周围开合的成片画格"
+              ></canvas>
+            </div>
+            <figcaption>
+              <i class="lozenge"></i
+              ><span data-zh="青绿海藻 · 影片原画格">Sea-green dulse · Frames from the film</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="listening" id="sound" aria-labelledby="sound-title">
+        <figure class="bell-print">
+          <img
+            src="art/impact.webp"
+            width="960"
+            height="540"
+            loading="lazy"
+            alt="The vermilion bell caught between black ink and white paper"
+            data-alt-zh="朱红色的钟映在黑墨与白纸之间"
+          />
+          <figcaption>
+            <i class="lozenge"></i><span data-zh="钟舌触壁 · 01:01">The clapper strikes · 01:01</span>
+          </figcaption>
+        </figure>
+        <div class="sound-copy">
+          <p class="rubric dark"><i></i><span data-zh="原声册页">The sound leaves</span></p>
+          <h2 id="sound-title" data-zh="听，雾里的钟。">A bell in the fog.</h2>
+          <p data-zh="竖琴拨动，长笛接过旋律。换到拟音声轨，可以听见潮水、绳索受力，以及那一记铜钟。">
+            A harp plucks and a flute picks up the tune. On the effects track, listen for water, a rope
+            under strain and the bronze bell.
+          </p>
+          <div class="track-tabs" role="group" aria-label="Choose a recording" data-aria-zh="选择声轨">
+            <button data-track="score" aria-pressed="true" data-zh="原创配乐">Original score</button
+            ><button data-track="foley" aria-pressed="false" data-zh="潮水与拟音">
+              Sea &amp; Foley
+            </button>
+          </div>
+          <audio
+            id="audio"
+            controls
+            preload="none"
+            src="https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/tide-score.m4a"
+            aria-label="Original score"
+          ></audio
+          ><button class="bell-cue" data-zh="从钟声前一刻听起 · 01:00">
+            Hear the bell approach · 01:00
+          </button>
+        </div>
+      </section>
+      <section class="colophon" id="method" aria-labelledby="method-title">
+        <div class="coil-art">
+          <img src="art/rope.webp" width="960" height="540" loading="lazy" alt="" />
+        </div>
+        <div class="colophon-text">
+          <p class="rubric"><i></i><span data-zh="制作手记">The colophon</span></p>
+          <h2 id="method-title" data-zh="一根绳，穿过整本书。">One rope through the book.</h2>
+          <p
+            data-zh="十一张原创绘景撑起这段海岸。人物的脚先在画中站稳，再移动镜头。绳圈从外到内收紧，钟舌触壁的一刻，朱红与纸白交替闪过六帧。"
+          >
+            Eleven original paintings make up the coast. The girl’s feet stay planted as the camera
+            moves. A pull travels along the rope, and six frames of red and paper white mark the
+            clapper’s first strike.
+          </p>
+          <div class="resources">
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/the-bell-under-the-tide-editable.zip"
+              data-zh="下载可编辑工程"
+              >Download the editable film</a
+            ><a
+              href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/illuminated-folktale"
+              data-zh="阅读导演手册"
+              >Read the directing guide</a
+            >
+          </div>
+          <details class="credits">
+            <summary data-zh="创作自己的彩饰动画">Start your own illuminated film</summary>
+            <film-agent-start style-id="illuminated-folktale"></film-agent-start>
+          </details>
+          <details class="credits">
+            <summary data-zh="制作与参考">Credits &amp; references</summary>
+            <p
+              data-zh="原创海岸民间故事。场景以 ImageGen 绘制，人物、海藻、绳和镜头由程序逐帧绘制。英语配音使用 Kokoro 的 Isabella 与 Alice。配乐写于 D 多利亚调式，采用 GeneralUser GS 音色；潮水、绳索与铜钟为本片合成。"
+            >
+              An original coastal folktale. ImageGen supplied the painted scenes. The characters, fronds,
+              rope and camera were drawn frame by frame in code. Kokoro’s Isabella and Alice voiced the
+              English lines. The score is in D Dorian, played with GeneralUser GS. Sea, rope and bell
+              effects were synthesized for the film.
+            </p>
+            <p>
+              <a
+                href="https://www.youtube.com/watch?v=tMPhHTtKZ8Q"
+                data-zh="视觉参考：《凯尔经的秘密》预告片"
+                >Visual reference · The Secret of Kells trailer</a
+              >
+              · <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> ·
+              <a href="art/font-license.txt" data-zh="字体许可">Typeface licence</a>
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a
+      ><i class="seal" aria-hidden="true">✧</i
+      ><a href="#cover" data-zh="回到海港">Back to the harbour</a>
+    </footer>
+  </body>
+</html>

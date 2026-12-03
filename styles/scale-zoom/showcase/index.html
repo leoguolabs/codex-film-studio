@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d2052" />
+    <title>Into the Rings · Scale Zoom · Codex Film Studio</title>
+    <meta
+      name="description"
+      content="Fly through Saturn’s rings, down to a single water molecule. An interactive illustration and two English short films in the Scale Zoom style."
+    />
+    <meta property="og:title" content="Into the Rings · Scale Zoom" />
+    <meta
+      property="og:image"
+      content="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/ring-poster.webp"
+    />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <link rel="preload" as="image" href="saturn.webp" />
+    <link rel="stylesheet" href="orbit.css" />
+    <script type="module" src="orbit.mjs?v=gemini-1"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <section class="journey" id="orbit" aria-labelledby="journey-heading">
+        <div class="view">
+          <header class="mast">
+            <a class="studio" href="../../../" aria-label="Codex Film Studio"
+              ><i class="studio-mark" aria-hidden="true"></i>Codex Film Studio</a
+            >
+            <nav aria-label="Page">
+              <a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a
+              ><span aria-hidden="true">/</span
+              ><a id="language" href="?lang=zh" hreflang="zh" lang="zh">中文</a>
+            </nav>
+          </header>
+          <div class="spread">
+            <div class="sky" aria-hidden="true">
+              <div class="fallback-art"><img src="saturn.webp" width="1500" height="1000" alt="" /></div>
+              <canvas id="lens"></canvas>
+            </div>
+            <div class="opening-copy">
+              <p class="medium"><i></i><span data-zh="扁平尺度漫游">Scale Zoom</span></p>
+              <h1 id="journey-heading">
+                <span id="title-top">Into the</span><em id="title-bottom">rings.</em>
+              </h1>
+              <p class="lead" id="caption">From here, Saturn’s rings look solid. Fly closer.</p>
+            </div>
+            <div class="measure">
+              <span data-zh="片中视野宽度">Film field of view</span><b id="distance">500,000 km</b>
+            </div>
+          </div>
+          <div class="travel">
+            <div class="travel-head">
+              <span class="scroll-note"
+                ><i aria-hidden="true">↓</i
+                ><span class="wheel-hint" data-zh="滚动，跟随飞行镜头">Scroll to follow the lens</span
+                ><span class="touch-hint" data-zh="向上轻扫，跟随飞行镜头"
+                  >Swipe up to follow the lens</span
+                ></span
+              >
+              <a href="#screening" data-zh="直接看片 ↘">Skip to films ↘</a>
+            </div>
+            <div class="ruler" role="group" aria-label="Scale stops" data-aria-zh="尺度站点">
+              <div class="ticks" aria-hidden="true"></div>
+              <span class="needle" aria-hidden="true"></span>
+              <button type="button" data-stop="0" aria-pressed="true">
+                <i></i><span data-zh="土星环">Saturn’s rings</span>
+              </button>
+              <button type="button" data-stop="1" aria-pressed="false">
+                <i></i><span data-zh="一颗冰粒">One ice particle</span>
+              </button>
+              <button type="button" data-stop="2" aria-pressed="false">
+                <i></i><span data-zh="一个水分子">One molecule</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="screening" class="cinema" aria-labelledby="cinema-heading">
+        <div class="programme">
+          <div class="section-lead">
+            <p class="medium"><i></i><span data-zh="短片放映">The screening room</span></p>
+            <h2 id="cinema-heading" data-zh="两次近看">Two closer looks.</h2>
+          </div>
+          <div class="screen-layout">
+            <div class="film-list" role="group" aria-label="Choose a film" data-aria-zh="选择影片">
+              <button data-film="ring" aria-pressed="true">
+                <span class="film-dot"></span
+                ><span
+                  ><small data-zh="行星科学 · 59 秒">Planetary science · 59 s</small
+                  ><b data-zh="土星环里的冰">A Ring in Pieces</b></span
+                ><em aria-hidden="true">↗</em>
+              </button>
+              <button data-film="cat" aria-pressed="false">
+                <span class="film-dot"></span
+                ><span
+                  ><small data-zh="自然观察 · 54.5 秒">Natural history · 54.5 s</small
+                  ><b data-zh="猫舔一下的秘密">Inside a Cat’s Lick</b></span
+                ><em aria-hidden="true">↗</em>
+              </button>
+              <p id="synopsis">
+                Follow a dark stripe across Saturn’s rings until the ice resolves into a single water
+                molecule.
+              </p>
+            </div>
+            <div class="projection">
+              <div class="screen">
+                <video
+                  id="teaser"
+                  muted
+                  loop
+                  playsinline
+                  aria-hidden="true"
+                  poster="ring-poster.webp"
+                  preload="none"
+                ></video>
+                <button id="play" type="button">
+                  <span class="play-icon" aria-hidden="true">▶</span
+                  ><span data-zh="播放完整短片">Play the full film</span>
+                </button>
+                <video
+                  id="film"
+                  controls
+                  playsinline
+                  hidden
+                  preload="none"
+                  poster="ring-poster.webp"
+                  aria-label="A Ring in Pieces"
+                >
+                  <track kind="subtitles" src="media/ring.vtt" label="English" srclang="en" />
+                </video>
+              </div>
+              <div class="printline">
+                <span data-zh="英文配音 · 英文字幕">English voice · English captions</span
+                ><a
+                  id="download"
+                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4"
+                  data-zh="打开 MP4 ↗"
+                  >Open MP4 ↗</a
+                >
+              </div>
+              <p
+                id="film-error"
+                role="status"
+                hidden
+                data-zh="播放器未能加载影片。可以使用上面的 MP4 链接。"
+              >
+                The player could not load the film. Use the MP4 link above.
+              </p>
+              <details>
+                <summary data-zh="选看一幕">Jump to a scene</summary>
+                <div class="chapters" id="chapters"></div>
+              </details>
+              <details>
+                <summary data-zh="读英文旁白">Read the English narration</summary>
+                <div class="lines" id="transcript" lang="en"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="music" class="sound" aria-labelledby="sound-head">
+        <div class="sound-inner">
+          <div class="listen-copy">
+            <p class="medium"><i></i><span data-zh="片中原声">From the soundtrack</span></p>
+            <h2 id="sound-head">
+              <span data-zh="听镜头">Hear the</span><em data-zh="合焦。">lens click.</em>
+            </h2>
+            <p
+              data-zh="Google Gemini 为土星环生成了《Glass in Orbit》，为猫舌生成了《Velvet Comb》。这里可以单独听两首曲子的片中剪辑，也可以切换到镜头拟音。"
+            >
+              Google Gemini scored the trip through Saturn’s rings with “Glass in Orbit” and the tabby’s grooming with “Velvet Comb.” Listen to the film edits, or switch to the lens effects.
+            </p>
+          </div>
+          <div class="record">
+            <label for="sound-film" data-zh="选择影片原声">Soundtrack from</label>
+            <select id="sound-film">
+              <option value="ring" data-zh="土星环里的冰">A Ring in Pieces</option>
+              <option value="cat" data-zh="猫舔一下的秘密">Inside a Cat’s Lick</option>
+            </select>
+            <div id="waveform" aria-hidden="true"></div>
+            <div class="stems" role="group" aria-label="Track" data-aria-zh="选择声轨">
+              <button data-stem="score" aria-pressed="true" data-zh="片中配乐">Film score</button
+              ><button data-stem="effects" aria-pressed="false" data-zh="镜头拟音">Lens effects</button>
+            </div>
+            <audio id="audio" controls preload="none" aria-label="Selected soundtrack"></audio>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <details>
+          <summary data-zh="画面、声音与创作来源">Illustration, sound &amp; credits</summary>
+          <p
+            data-zh="本页的土星、冰粒、水分子和飞行镜头取自《土星环里的冰》的可编辑矢量画稿。两部影片使用 Jost 字体、Kokoro 英文配音，两首配乐由 Google Gemini 生成，再按画面和旁白剪辑混音。镜头拟音独立制作。"
+          >
+            Saturn, the ice particle, the water molecule and the flying lens come from the editable
+            artwork for A Ring in Pieces. Both films use Jost type, Kokoro English narration and original lens effects. Each score was generated with Google Gemini, then edited and mixed to the picture and narration.
+          </p>
+          <p>
+            <a
+              href="https://lemomo-ai.github.io/lemo-opuscar/styles/flat-space-explainer/"
+              data-zh="风格参考 · LemoLab ↗"
+              >Style reference · LemoLab ↗</a
+            >
+            ·
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/scale-zoom"
+              data-zh="尺度漫游制作指南 ↗"
+              >Scale Zoom production guide ↗</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary data-zh="用这个风格拍片">Make a Scale Zoom film</summary>
+          <film-agent-start style-id="scale-zoom"></film-agent-start>
+        </details>
+        <div class="back">
+          <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a
+          ><a href="#orbit" data-zh="回到土星环 ↑">Back to the rings ↑</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

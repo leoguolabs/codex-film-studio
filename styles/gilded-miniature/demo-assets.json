@@ -1,0 +1,52 @@
+{
+  "release": "gilded-folios-sound-v2",
+  "archive": {
+    "name": "gilded-folios-sound-captions.tar.gz",
+    "bytes": 1308,
+    "sha256": "ffc039ffc96e7e8581f172fbb0bce2bb1030f1d5b131428d9f2d8b09b317ca6e",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/gilded-folios-sound-captions.tar.gz"
+  },
+  "files": [
+    "media/bell.vtt",
+    "media/films.json",
+    "media/heron.vtt"
+  ],
+  "streams": [
+    {
+      "name": "bell-foley.m4a",
+      "bytes": 306535,
+      "sha256": "bb03ef995895b0bb964f862b87d720272f8ec1e7cf429d391e019107801476a8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/bell-foley.m4a"
+    },
+    {
+      "name": "bell-score.m4a",
+      "bytes": 1160646,
+      "sha256": "13d625d188f3c23222f4a922c6eae313e84dd7a5e350fd0c5eda3b593e773f70",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/bell-score.m4a"
+    },
+    {
+      "name": "bell.mp4",
+      "bytes": 45614847,
+      "sha256": "9efb7e0f8d555ff9289ef6fbbadee2acbf9dba5befd6cf5e515ce35828989652",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/bell.mp4"
+    },
+    {
+      "name": "heron-foley.m4a",
+      "bytes": 590211,
+      "sha256": "fb9f0b2ad7b189b61b931b63d635f27e8b6cbbfa7b38743784508eb443d76094",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/heron-foley.m4a"
+    },
+    {
+      "name": "heron-score.m4a",
+      "bytes": 1192838,
+      "sha256": "268fca270219e102a17fbfe719b351de8ecd9c9e86a0667bdc7fa98cbc377442",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/heron-score.m4a"
+    },
+    {
+      "name": "heron.mp4",
+      "bytes": 143944050,
+      "sha256": "7b2aafdad38aeccc6890baee8679df3e8f2443f23e69bc189b4fce746970f586",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/heron.mp4"
+    }
+  ]
+}

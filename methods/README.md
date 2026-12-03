@@ -29,4 +29,4 @@ All visual styles and their completion status are in [the style catalog](../styl
 [Reproduction and source bundles](reproduction.md) covers locked tools, materials,
 original-sample restoration and the distinction between integrity and style review.
 
-[Music continuity](music-continuity.md) covers carrying a score through a scene change, smoothing a loop and checking the delivered transition.
+[Staging physical contact and supported poses](physical-continuity.md)

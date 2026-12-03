@@ -68,4 +68,3 @@ fade=envelope(n,.012,.20)[:,None]
 buses={'score':score*fade,'foley':foley*fade,'speech':speech*fade}
 total=sum(buses.values());gain=min(1,.94/np.max(np.abs(total)))
 for k,b in {**buses,'mix':total}.items():sf.write(root/'audio'/(k+'.wav'),b*gain,sr,subtype='PCM_24')
-

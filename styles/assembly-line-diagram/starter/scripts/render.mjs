@@ -39,4 +39,3 @@ if(argv.includes('--still')){
     child.stdin.end();const [code]=await completed;if(code!==0)throw Error('Encoder exit '+code);fs.renameSync(tmp,output);console.log(output);
   }catch(error){child.stdin.destroy();child.kill();throw error;}
 }
-

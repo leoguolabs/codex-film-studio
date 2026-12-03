@@ -25,4 +25,3 @@ settings=':'.join(['measured_I='+values['input_i'],'measured_TP='+values['input_
 subprocess.run([*gate,'-loglevel','error','-af','loudnorm='+target+':'+settings+':linear=true','-ar','48000','-c:a','pcm_s24le','-y',str(mix)],check=True)
 values['output_sha256']=digest(mix)
 receipt.write_text(json.dumps(values,indent=2)+'\n')
-

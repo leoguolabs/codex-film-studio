@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一转，成曲。 · 剖面工厂剧场 | Codex Film Studio</title>
+<meta name="description" content="滚动拧紧八音盒的发条，看齿轮接力、音梳发声。在剖面工厂剧场观看《发条乐团》和《铅笔工厂》。">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="../../../catalog/mark.svg">
+<link rel="stylesheet" href="showcase.css">
+<script type="module" src="../../../catalog/agent-start.mjs"></script>
+</head>
+<body>
+<header class="bar"><a class="brand library" href="../../../?lang=zh#library"><img src="gear-brass.webp" alt="">Codex Film Studio</a>
+<span class="bar-title" data-en="Factory Cutaway Theatre">剖面工厂剧场</span>
+<nav><a href="#screening" data-en="Screening room ↓">放映室 ↓</a><button id="language" type="button" lang="en">English</button></nav></header>
+<main>
+<section class="journey" id="overture" aria-labelledby="headline"><div class="pin">
+<div class="paperfield" aria-hidden="true"></div>
+<div class="engraving"><div class="halo"></div><img class="fallback" src="cabinet.webp" alt=""><canvas id="stage" role="img" aria-label="剖开的八音盒里，微型工人照看发条、齿轮和音梳。"></canvas></div>
+<div class="letterpress">
+<p class="strip"><span class="pip"></span><span data-en="A music box in section">八音盒剖面放映</span></p>
+<h1 id="headline"><span id="line1">一转，</span><em id="line2">成曲。</em></h1>
+<p id="deck">一把黄铜钥匙，六个小工位。齿轮在盒子里接过发条的力气，舞者踮起了脚尖。</p>
+<a class="entry" href="#screening"><span class="playmark">▶</span><span data-en="Watch the two films">看两部短片</span></a>
+</div>
+<div class="caption"><b id="figure">FIG. 01</b><span id="part">发条八音盒</span></div>
+<div class="selvedge"><span class="scroll"><i>↓</i><span data-en="Scroll to wind the key">滚动，拧动发条</span></span><div class="notches" id="stops" aria-label="剖面中的工位"></div><span class="imprint">FACTORY CUTAWAY THEATRE</span></div>
+</div></section>
+
+<section id="screening" class="screening" aria-labelledby="screen-title"><div class="bound">
+<div class="section-head"><div><p class="kicker"><i></i><span data-en="Now showing · Double feature">正在放映 · 双片连映</span></p><h2 id="screen-title" data-en="The screening room">工厂放映室</h2></div>
+<div class="switch" aria-label="影片"><button type="button" data-film="clockwork" aria-pressed="true"><small>A</small><span data-en="The Clockwork Orchestra">发条乐团</span></button><button type="button" data-film="point" aria-pressed="false"><small>B</small><span data-en="The Point Works">铅笔工厂</span></button></div></div>
+<div class="screen-layout"><figure class="projection"><div class="aperture"><video id="film" playsinline controls preload="none" poster="clockwork-screen.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4"><track kind="subtitles" srclang="en" label="English" src="media/clockwork.vtt"></video></div><figcaption><span id="runtime">00:49 · 1080p · EN</span><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4" data-en="Open MP4 ↗">打开 MP4 ↗</a></figcaption></figure>
+<aside class="bill"><span class="film-no" id="film-no">A</span><div><h3 id="film-name">发条乐团</h3><p class="original" id="original" lang="en">The Clockwork Orchestra</p></div><p id="synopsis">音筒上的销钉依次拨动钢齿。木盒里响起的曲子，能一路追回钥匙的第一转。</p><details><summary data-en="Jump to a scene">跳到片中一幕</summary><div id="chapters"></div></details><details><summary data-en="English narration">英文旁白</summary><div id="transcript" lang="en"></div></details></aside></div>
+</div></section>
+<section id="listening" class="workshop"><div class="bound">
+<div class="listen-layout"><div class="listening-copy"><p class="kicker"><i></i><span data-en="At the listening bench">在听音台旁</span></p><h2 data-en="Listen to the works">听见小机器</h2><p data-en="Take the music away from the picture. Listen for the instant a pin lets go, or a cutter bites into wood.">把声音从画面里取出来。听一颗销钉松开的瞬间，或是滚刀咬进木头时的沙沙声。</p></div>
+<div class="soundbench"><img src="operator.webp" class="flagger" alt=""><div class="sound-body">
+<label for="sound-film" data-en="On the turntable">正在试听</label><select id="sound-film"><option value="clockwork" data-en="The Clockwork Orchestra">发条乐团</option><option value="point" data-en="The Point Works">铅笔工厂</option></select>
+<div class="tracks"><button data-track="score" aria-pressed="true" data-en="Original score">原创配乐</button><button data-track="foley" aria-pressed="false" data-en="Machine sounds">机械拟音</button></div><p id="sound-note"></p><audio id="sound" controls preload="none"></audio>
+<nav class="sound-links"><a id="original-score" href="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork-original.mp3" data-en="Full Gemini recording ↗">Gemini 完整配乐 ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/Sound-credits.md" data-en="Recording credits ↗">录音来源与署名 ↗</a></nav></div></div></div>
+<div class="making"><div class="makers-title"><img src="key.webp" alt=""><h2 data-en="Build a little world">造一座小工厂</h2></div><div><p data-en="Draw the shell of an everyday object and cut it open. Give each worker one real job. Follow the same piece of material from hand to hand, then pull back until you can see what the whole thing makes.">先画一件日用品的外壳，再把它剖开。给每个小工人一件做得成的事，跟着同一份材料从一个工位走到下一个。最后拉远镜头，让整台机器当场做出它的成品。</p><div class="resources"><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/assembly-line-diagram/STYLE.md" data-en="Read the style guide ↗">读风格手册 ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/assembly-line-diagram/prompt.txt" data-en="Use the film prompt ↗">取创作提示词 ↗</a></div><div class="resources"><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/assembly-line-diagram/starter/FOLEY.md" data-en="Foley at the workbench ↗">怎样给动作配音 ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/factory-cutaway-film-skill.zip" data-en="Download the filmmaking skill ↓">下载风格 Skill ↓</a></div><details class="brief"><summary data-en="Make a film in this style">用这个风格拍一部片</summary><film-agent-start style-id="assembly-line-diagram"></film-agent-start></details></div></div>
+</div></section>
+</main>
+<footer><a class="library" href="../../../?lang=zh#library" data-en="← All styles">← 全部风格</a><a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/assembly-line-diagram" data-en="Drawing lineage · LemoLab ↗">绘图源流 · LemoLab ↗</a><a href="#overture" data-en="Wind it again ↑">再拧一次 ↑</a></footer>
+<noscript><p><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point.mp4">The Point Works · MP4</a></p><style>.journey{height:auto}.pin{position:relative}.notches{display:none}</style></noscript>
+<script type="module" src="showcase.mjs"></script></body></html>

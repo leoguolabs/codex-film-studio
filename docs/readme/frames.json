@@ -388,23 +388,6 @@
       "treatment": "Full encoded frame at frame 438, preserved at its native size for the style gallery."
     },
     {
-      "style": "ipad-sketch",
-      "source_video": "The Long Way Down / final Gemini-scored master",
-      "source_sha256": "ca048854b2edfb3b28bd72636af71e4459a433495bf705ba0dfd4a5479db6d4b",
-      "title": "The Long Way Down",
-      "title_zh": "枫籽慢慢落",
-      "seconds": 17,
-      "frame": 408,
-      "fps": "24",
-      "native_dimensions": [
-        1920,
-        1080
-      ],
-      "image": "docs/readme/frames/ipad-sketch.jpg",
-      "image_sha256": "952514213690722d019cbc638036a2173963c1194569239dc682ca3a2a078335",
-      "treatment": "Full encoded frame at 17 seconds, resized to 960 × 540 for the style gallery."
-    },
-    {
       "style": "marker-paper",
       "source_video": "Which Pizza Wins? / Gemini mix, final master",
       "source_sha256": "098257b8434de92817f72beeb3a4e1a1fdf3fc03623d021f8fddd9dff9d2382d",
@@ -420,6 +403,23 @@
       "image": "docs/readme/frames/marker-paper.jpg",
       "image_sha256": "0940381908acb4817b1d88998220599fff800bf723765480c9b2cd46b6e8c157",
       "treatment": "The complete encoded frame, resized for the gallery."
+    },
+    {
+      "style": "ipad-sketch",
+      "source_video": "The Long Way Down / final Gemini-scored master",
+      "source_sha256": "ca048854b2edfb3b28bd72636af71e4459a433495bf705ba0dfd4a5479db6d4b",
+      "title": "The Long Way Down",
+      "title_zh": "枫籽慢慢落",
+      "seconds": 17,
+      "frame": 408,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/ipad-sketch.jpg",
+      "image_sha256": "952514213690722d019cbc638036a2173963c1194569239dc682ca3a2a078335",
+      "treatment": "Full encoded frame at 17 seconds, resized to 960 × 540 for the style gallery."
     },
     {
       "style": "city-symphony",
@@ -456,6 +456,23 @@
       "treatment": "Complete frame at the opening of the ink wave, resized to 960 × 540."
     },
     {
+      "style": "papercut-red",
+      "source_video": "The Wind’s Two Tails / final Gemini-scored master",
+      "source_sha256": "098ec43124339fd02e9632e505b5af5b4be150346d34baf9562183e0b488b177",
+      "title": "The Wind’s Two Tails",
+      "title_zh": "风的两条尾巴",
+      "seconds": 40.833333333333336,
+      "frame": 980,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/papercut-red.jpg",
+      "image_sha256": "2f7a3fb3ef7e1cae1559608acfb05d232ef153cce1f561ffb5dc5889ed6c7108",
+      "treatment": "Complete encoded frame of the paper turn, resized to 1280 × 720."
+    },
+    {
       "style": "paper-lantern",
       "source_video": "The Bell in the Fog / final Gemini-scored master",
       "source_sha256": "5936862cfab747c1e4cb4bbdd5d39e254e9ac397b23533748ea94f057a3c677d",
@@ -475,7 +492,7 @@
     {
       "style": "popup-storybook",
       "source_video": "The Last Blue Letter / final master",
-      "source_sha256": "8aecc88f70914032c84683128c479467621ed0f152eefd0d015cdda0431c9113",
+      "source_sha256": "38fc91d8550490b9eb0cd39b42d949b04f820b241caf7ee2afed8ce486044382",
       "title": "The Last Blue Letter",
       "title_zh": "最后一封蓝信",
       "seconds": 34.733333333333334,
@@ -488,23 +505,6 @@
       "image": "docs/readme/frames/popup-storybook.jpg",
       "image_sha256": "6e54cd1a0489daca8006e5aea8ae94c5b22775beb1229a025ca6a549e3713b65",
       "treatment": "Full encoded frame at Lighthouse Point, resized to 960 × 540."
-    },
-    {
-      "style": "sketchnote",
-      "title": "The Upside-Down Flame",
-      "title_zh": "倒过来的火焰",
-      "source_video": "The Upside-Down Flame / final master",
-      "source_sha256": "a0c0f3d62f4f1f515edc21f4228466c19dad09bf4786b8387bc54e111b88bcf7",
-      "seconds": 44.166666666666664,
-      "frame": 1060,
-      "fps": "24",
-      "native_dimensions": [
-        1920,
-        1080
-      ],
-      "image": "docs/readme/frames/sketchnote.jpg",
-      "image_sha256": "ebeacbeeafd3b503c1289afb82a609a433963d60fe75601fa839e252334d430f",
-      "treatment": "Complete final poster at frame 1060, resized to 960 × 540."
     },
     {
       "style": "line-cutaway",
@@ -522,6 +522,23 @@
       "image": "docs/readme/frames/line-cutaway.jpg",
       "image_sha256": "630ac8c13f42b5cbc5d250f51934234d938cf99f985979fcad7faf9fd3a93f48",
       "treatment": "Complete winding shot resized to 1280 × 720."
+    },
+    {
+      "style": "sketchnote",
+      "title": "The Upside-Down Flame",
+      "title_zh": "倒过来的火焰",
+      "source_video": "The Upside-Down Flame / final master",
+      "source_sha256": "a0c0f3d62f4f1f515edc21f4228466c19dad09bf4786b8387bc54e111b88bcf7",
+      "seconds": 44.166666666666664,
+      "frame": 1060,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/sketchnote.jpg",
+      "image_sha256": "ebeacbeeafd3b503c1289afb82a609a433963d60fe75601fa839e252334d430f",
+      "treatment": "Complete final poster at frame 1060, resized to 960 × 540."
     },
     {
       "style": "woodcut",
@@ -558,21 +575,38 @@
       "treatment": "Full carousel reaction shot at frame 540, resized to 768 × 432."
     },
     {
+      "style": "scale-zoom",
+      "title": "A Ring in Pieces",
+      "title_zh": "土星环里的冰",
+      "source_video": "A Ring in Pieces / English final master",
+      "source_sha256": "2c68260676d531f8511ae7c258fcf3a05c1703db47b8a27bd083d32ab6533e8a",
+      "seconds": 4,
+      "frame": 96,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/scale-zoom.jpg",
+      "image_sha256": "6991567890373bbeb1f950c80c71a9f6610084b8bbb14d0e8a283655918bdf4b",
+      "treatment": "Full opening view of Saturn at frame 96, resized to 960 × 540."
+    },
+    {
       "style": "vintage-collage",
-      "title": "Four Hooves in the Air",
-      "title_zh": "四蹄腾空",
-      "source_video": "Four Hooves in the Air / English final master",
-      "source_sha256": "99bb1d3ef8cf764b1ca4417926ff9a8bfbff026a7a4e78dab509423b96d5d5f2",
-      "seconds": 26.458333333333332,
-      "frame": 635,
+      "title": "The Last Room",
+      "title_zh": "最后一间房",
+      "source_video": "The Last Room / English final master",
+      "source_sha256": "f94674885c5676468871ae40208991679975ef2231972e52ca2f904488c3eed8",
+      "seconds": 3.1666666666666665,
+      "frame": 76,
       "fps": "24",
       "native_dimensions": [
         1280,
         720
       ],
       "image": "docs/readme/frames/vintage-collage.jpg",
-      "image_sha256": "a7a57117f80bd1202df453d9695761615180bba7c68f85934c8c55db751580c4",
-      "treatment": "Complete third-exposure shot from frame 635, resized to 768 × 432."
+      "image_sha256": "2b46874ae29c3a077e2cf39d59756fd6a1e0061f1e607ba292d04f4dbae5c9fb",
+      "treatment": "Complete shell-lift shot from frame 76, resized to 768 × 432."
     },
     {
       "style": "bauhaus-shapes",
@@ -607,6 +641,23 @@
       "image": "docs/readme/frames/shadow-puppet.jpg",
       "image_sha256": "b0f01676cbb89eb81524304bb264501f6e5cd4739d547360682a807fa20fddc5",
       "treatment": "Complete frame 552, resized to 768 × 432."
+    },
+    {
+      "style": "stained-glass",
+      "title": "The Moon in the Tide",
+      "title_zh": "蛎鹬拾月",
+      "source_video": "The Moon in the Tide / English Gemini sound master",
+      "source_sha256": "ed2458ba5135767d57e23c50925a0af11a35ed3ac376a526d0880c653f3e06b6",
+      "seconds": 44.166666666666664,
+      "frame": 1060,
+      "fps": "24",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/stained-glass.jpg",
+      "image_sha256": "0e6d4d3473fb8acefa9b9db140a8c5db7aea07a93d56b9f8c6392cf0c6889e6d",
+      "treatment": "Complete frame 1060, resized to 768 × 432."
     },
     {
       "style": "pop-art",
@@ -677,6 +728,125 @@
       "treatment": "Full picture at frame 1036, resized for the gallery."
     },
     {
+      "style": "molecular-stage",
+      "title": "The Folding Chamber",
+      "title_zh": "折叠室",
+      "source_video": "The Folding Chamber / English Gemini score master",
+      "source_sha256": "f039a30a652195d401da0330b9548ad615345a89e7e4c6322dcdd2af775f11f1",
+      "seconds": 42.0,
+      "frame": 1008,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/molecular-stage.jpg",
+      "image_sha256": "27a5349f347fdd253ee5747580cccbb7c05fb7dea8067648941cbda0869fd149",
+      "treatment": "Complete film frame, resized to 768 × 432."
+    },
+    {
+      "style": "telestrator",
+      "source_video": "Before the Bounce / final master",
+      "source_sha256": "e52ccf8f3bb0477e2a6ad71e580a7c9713c6035946afad3fdce4bd7cb9131442",
+      "title": "Before the Bounce",
+      "title_zh": "落地之前",
+      "seconds": 24.633333333333333,
+      "frame": 739,
+      "fps": "30",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/telestrator.jpg",
+      "image_sha256": "499b83e55126a6cc1f9fbe16291d122a06dcd653dbb0e94f1330c171d68581fc",
+      "treatment": "Full encoded picture at frame 739, sampled without cropping."
+    },
+    {
+      "style": "one-bit-inquiry",
+      "source_video": "The Missing Minute at Black Fell / English Gemini score master",
+      "source_sha256": "62a3709ab185cf5353e4e7af4c4c42aa002a8696d3a3b2190e770d29bc210068",
+      "title": "The Missing Minute at Black Fell",
+      "title_zh": "黑岭消失的一分钟",
+      "seconds": 59.0,
+      "frame": 3540,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/one-bit-inquiry.jpg",
+      "image_sha256": "383a5d3ca199a3dab987d4c7a89cea3a1beadfd6a1a5e8802acecd6c61e57fe4",
+      "treatment": "Complete frame at the brake, resized to 768 × 432."
+    },
+    {
+      "style": "urban-sketch",
+      "source_video": "The Morning Line / 1080p master",
+      "source_sha256": "9458b9ae7f8f69ddc7954c8109a0cba57e4e6317c832ef2935b4def1ae1b4414",
+      "title": "The Morning Line",
+      "title_zh": "清晨的缆绳",
+      "seconds": 26.208333333333332,
+      "frame": 629,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/urban-sketch.jpg",
+      "image_sha256": "f63cd2c9f0c546574d2c6b14d3a17485f41cc10d639f763c6bd14493a1fb62f1",
+      "treatment": "Complete harbour frame, resized to 768 × 432."
+    },
+    {
+      "style": "score-track",
+      "source_video": "The Clockmaker’s Run / English steep-track master",
+      "source_sha256": "397cf696ada3694bb3f18645512b98859aa766c2aed1595dfbf58891b7737973",
+      "title": "The Clockmaker’s Run",
+      "title_zh": "钟表匠的疾驰",
+      "seconds": 58.792067,
+      "frame": 3524,
+      "fps": "60000/1001",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/score-track.jpg",
+      "image_sha256": "e1c858bef758ede1e1eedcbf110d25395aa7154429aac72d1d90f75655323bec",
+      "treatment": "Full decoded frame at the final climb, resized to 768 × 432."
+    },
+    {
+      "style": "watercolor",
+      "source_video": "Where the Dune Walks / final master",
+      "source_sha256": "5301614aa8e9d39c16445c4d6616dad2ea40c34356e705a6889bf2e39034176e",
+      "title": "Where the Dune Walks",
+      "title_zh": "沙丘走过的地方",
+      "seconds": 46.9,
+      "frame": 2814,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/watercolor.jpg",
+      "image_sha256": "7357ca9140d6b2eca4a807135e8d6103b318a47fa99e6e1762d6a108d3b05eac",
+      "treatment": "Full encoded picture at frame 2814, sampled without cropping."
+    },
+    {
+      "style": "illuminated-folktale",
+      "source_video": "The Bell Under the Tide / English master",
+      "source_sha256": "5d502e22f37b342cc6c6286a604d344a2d6819042d833522da2260e7426f599a",
+      "title": "The Bell Under the Tide",
+      "title_zh": "潮下之钟",
+      "seconds": 38.0,
+      "frame": 950,
+      "fps": "25",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/illuminated-folktale.jpg",
+      "image_sha256": "8aaa11bfe5573efa7a3b40f01b2a0ed392cf60d77d782256022593a029774d03",
+      "treatment": "Complete frame of the heron taking flight, resized to 768 × 432."
+    },
+    {
       "style": "silkscreen-poster",
       "source_video": "Before the Flats Turn White / Gemini sound edition",
       "source_sha256": "0d6c006bd78c3165a61c8e9830e54ecc735ec9564da07f20a6c3b7608095f451",
@@ -692,6 +862,23 @@
       "image": "docs/readme/frames/silkscreen-poster.jpg",
       "image_sha256": "206ec06983b18029c8f34b1fde273f0c6ae8ad637ce54d37b2769b0fc374262b",
       "treatment": "Uncropped film frame, resized to 768 × 432."
+    },
+    {
+      "style": "gilded-miniature",
+      "source_video": "A Star for the Bell / Gemini sound edition",
+      "source_sha256": "9efb7e0f8d555ff9289ef6fbbadee2acbf9dba5befd6cf5e515ce35828989652",
+      "title": "A Star for the Bell",
+      "title_zh": "给钟一颗星",
+      "seconds": 32.5,
+      "frame": 975,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/gilded-miniature.jpg",
+      "image_sha256": "16ca976468c0cba2b0fe7ea8d4d49439d39337da0d0c6180b2142b10c2169a5e",
+      "treatment": "Full frame from the final render sequence, resized to 768 × 432."
     },
     {
       "style": "spy-titles",
@@ -711,21 +898,38 @@
       "treatment": "Complete frame of the stage manager inside the credit, resized to 768 × 432."
     },
     {
-      "style": "precise-mechanism",
-      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4",
-      "source_sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
-      "title": "One Picture at Rest",
-      "title_zh": "静止的一格",
-      "seconds": 22.833333333333332,
-      "frame": 548,
+      "style": "stick-explainer",
+      "source_video": "Who’s in the Middle? / English master",
+      "source_sha256": "9472d6c2fa17cb009b12670a849f8c3efe2d78e0c97826c4b6ff396266224812",
+      "title": "Who’s in the Middle?",
+      "title_zh": "谁在正中间？",
+      "seconds": 38.45,
+      "frame": 2307,
+      "fps": "60",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/stick-explainer.jpg",
+      "image_sha256": "24c173f017904f5a5e7c5c4707a6ed62e444ef4b80b81ce2c7145724e4002060",
+      "treatment": "Full encoded frame of the two lines, resized to 768 × 432."
+    },
+    {
+      "style": "copperplate",
+      "source_video": "The Shell That Writes Two Ways / English 1080p master",
+      "source_sha256": "c07a9ab61ecc64e773e62057f5bbd031600787116fa89eb8a826d5d44bdb3424",
+      "title": "The Shell That Writes Two Ways",
+      "title_zh": "一枚贝壳，两种读法",
+      "seconds": 39.25,
+      "frame": 942,
       "fps": "24",
       "native_dimensions": [
         1920,
         1080
       ],
-      "image": "docs/readme/frames/precise-mechanism.jpg",
-      "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
-      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
+      "image": "docs/readme/frames/copperplate.jpg",
+      "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
+      "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
     },
     {
       "style": "isometric-route",
@@ -743,6 +947,23 @@
       "image": "docs/readme/frames/isometric-route.jpg",
       "image_sha256": "4d217f22b47d1d5de085394c7ae5ba7ff5ecddbf5047d4ce87851e60f474c905",
       "treatment": "Full decoded frame of the mail ferry crossing the strait, resized to 768 × 432."
+    },
+    {
+      "style": "precise-mechanism",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-screening-v1/picture.mp4",
+      "source_sha256": "9f2fe1fcc47cf467cb56da5b3258c4cdb70a84d44b08740b78a436856186c188",
+      "title": "One Picture at Rest",
+      "title_zh": "静止的一格",
+      "seconds": 22.833333333333332,
+      "frame": 548,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/precise-mechanism.jpg",
+      "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
+      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
     },
     {
       "style": "iso-infographic",
@@ -777,6 +998,40 @@
       "image": "docs/readme/frames/blueprint.jpg",
       "image_sha256": "4882b2d13088edf227f79126b3fc9a1432815ff59ebf3a66b741b691a874b760",
       "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery."
+    },
+    {
+      "style": "pen-plotter",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4",
+      "source_sha256": "3635dd5f3c77bd15bb1d0517ac68f5712f578426bd9fd576e7a1406f1b27f346",
+      "title": "The Seventh Lap",
+      "title_zh": "第七圈",
+      "seconds": 25.0,
+      "frame": 750,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/pen-plotter.jpg",
+      "image_sha256": "4536ba6566230251950fc32e58b08b65efde3064f877fa5d98fb3ef05765af51",
+      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained."
+    },
+    {
+      "style": "assembly-line-diagram",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-double-bill-v1/clockwork.mp4",
+      "source_sha256": "2c1327f4471323e8b5223585a99a80430a68d203f62ad59ad1c7fa03e35a8929",
+      "title": "The Clockwork Orchestra",
+      "title_zh": "发条乐团",
+      "seconds": 12.833333333333334,
+      "frame": 308,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/assembly-line-diagram.jpg",
+      "image_sha256": "0b27cf4b7c821b41b2270ef7a2b4c9306304ccbf1fb153eb079af9c82f06d2e1",
+      "treatment": "Decoded gear-train shot from the English master, reduced to 768 × 432."
     },
     {
       "style": "rubber-hose",
@@ -828,23 +1083,6 @@
       "image": "docs/readme/frames/manga-panels.jpg",
       "image_sha256": "38b30564605da4dc072ead073c42e4842e76b7b7c7b409b2e87d1c91a6c7823c",
       "treatment": "Complete frame of the projectionist, resized for the gallery."
-    },
-    {
-      "style": "pen-plotter",
-      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4",
-      "source_sha256": "3635dd5f3c77bd15bb1d0517ac68f5712f578426bd9fd576e7a1406f1b27f346",
-      "title": "The Seventh Lap",
-      "title_zh": "第七圈",
-      "seconds": 25.0,
-      "frame": 750,
-      "fps": "30",
-      "native_dimensions": [
-        1920,
-        1080
-      ],
-      "image": "docs/readme/frames/pen-plotter.jpg",
-      "image_sha256": "4536ba6566230251950fc32e58b08b65efde3064f877fa5d98fb3ef05765af51",
-      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained."
     },
     {
       "style": "night-shift-cels",

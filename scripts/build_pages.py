@@ -10,7 +10,7 @@ import sys
 import tarfile
 import tempfile
 import urllib.request
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
 from build_search import build_search, DEFAULT_ORIGIN, REPO
 
@@ -90,9 +90,72 @@ def write_gallery_preview(source, destination):
 
     with Image.open(source) as image:
         image.thumbnail((960, 960), Image.Resampling.LANCZOS)
-        image.save(destination, 'JPEG', quality=84, optimize=True, progressive=True)
+        image.save(destination, 'JPEG', quality=83, optimize=True, progressive=True)
     if destination.stat().st_size >= source.stat().st_size:
         shutil.copyfile(source, destination)
+
+
+def optimize_large_jpegs(output, progressive_target=0):
+    """Keep the DCT coefficients and metadata, optimizing only the web copies."""
+    jpegtran = shutil.which("jpegtran")
+    if not jpegtran:
+        raise RuntimeError("Install jpegtran (libjpeg-turbo-progs on Ubuntu) to fit the public gallery.")
+    saved = 0
+    candidates = sorted(output.rglob("*.jpg"), key=lambda path: path.stat().st_size, reverse=True)
+    options = ["-progressive", "-optimize"] if progressive_target else ["-optimize"]
+    # Small gallery filmstrips contain thousands of frames that benefit from
+    # progressive scans. Stop as soon as the site fits the byte budget.
+    minimum_size = 4_000 if progressive_target else 1_000_000
+    for path in candidates:
+        original_size = path.stat().st_size
+        if original_size < minimum_size:
+            break
+        encoded = subprocess.check_output([jpegtran, "-copy", "all", *options, str(path)])
+        if len(encoded) < original_size:
+            path.write_bytes(encoded)
+            saved += original_size - len(encoded)
+            if progressive_target and saved >= progressive_target:
+                break
+    return saved
+
+
+def optimize_rgb_jpegs(output, target, scan_file):
+    """Use a lossless progressive scan on RGB JPEGs until the remaining byte target is met."""
+    from PIL import Image
+
+    jpegtran = shutil.which("jpegtran")
+    scans = Path(__file__).with_name(scan_file)
+    candidates = output.rglob("*.jpg")
+    saved = 0
+    for path in sorted(candidates, key=lambda p: p.stat().st_size, reverse=True):
+        with Image.open(path) as thumbnail:
+            if thumbnail.mode != "RGB":
+                continue
+        encoded = subprocess.check_output([jpegtran, "-copy", "all", "-optimize",
+                                           "-scans", str(scans), str(path)])
+        difference = path.stat().st_size - len(encoded)
+        if difference > 0:
+            path.write_bytes(encoded)
+            saved += difference
+            if saved >= target:
+                break
+    return saved
+
+
+def optimize_large_pngs(output, target):
+    """Shrink the largest public PNG copies until the gallery fits its byte budget."""
+    import oxipng
+
+    saved = 0
+    for path in sorted(output.rglob("*.png"), key=lambda p: p.stat().st_size, reverse=True):
+        original = path.read_bytes()
+        encoded = oxipng.optimize_from_memory(original, level=3)
+        if len(encoded) < len(original):
+            path.write_bytes(encoded)
+            saved += len(original) - len(encoded)
+            if saved >= target:
+                break
+    return saved
 
 
 def build_site(demo_root, output, revision="", published_roots=None, base_path="/codex-film-studio/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
@@ -115,16 +178,22 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     files.extend((ROOT / name, name) for name in [
         "index.html", "catalog/studio.css", "catalog/studio.mjs",
         "catalog/home-theme.css", "catalog/home-theme.js",
-        "catalog/hero.svg", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
+        "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
+        "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
         "catalog/agent-start.mjs",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
     ])
+    # Googlebot still requests these former gallery URLs.
+    for language in ('en', 'zh'):
+        preview_path = f'docs/readme/previews/whiteboard.{language}.jpg'
+        files.append((ROOT / preview_path, preview_path))
     # Public ownership proof downloaded from the owner's Search Console property.
     files.append((ROOT / "site-verification/google4f5a2a3073124a07.html", "google4f5a2a3073124a07.html"))
     catalog = json.loads((ROOT / "styles.json").read_text())
     mounts = {}
     public_pages = []
+    pinned_image_links = {}
     for style in catalog["styles"]:
         if style.get('public_assets'):
             bundle = json.loads((ROOT / style['public_assets']).read_text())
@@ -140,6 +209,27 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         # A generic style landing page can ship independently of its local film.
         # Only these explicitly registered sources enter the public artifact.
         if landing := style.get("landing"):
+            pins = {suffix: pin for suffix in (".webp", ".avif")
+                    if (pin := landing.get(f"pinned_{suffix[1:]}_revision"))}
+            if web_gallery and pins:
+                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in pins.values()):
+                    raise ValueError("Showcase artwork needs a full commit hash")
+                gallery = Path(landing["page"]).parent
+                raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}"
+                links = {}
+                for name in landing["assets"]:
+                    pin = pins.get(Path(name).suffix)
+                    if pin is None:
+                        continue
+                    retained = subprocess.check_output(["git", "show", f"{pin}:{name}"], cwd=ROOT)
+                    if (ROOT / name).read_bytes() != retained:
+                        raise ValueError(f"Update the pinned showcase artwork revision for {name}")
+                    relative_image = Path(name).relative_to(gallery).as_posix()
+                    links[relative_image] = f"{raw_root}/{pin}/{name}"
+                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix not in pins]
+                for name in [landing["page"], *landing["assets"]]:
+                    if Path(name).suffix in {".html", ".css", ".mjs"}:
+                        pinned_image_links[name] = links
             files.extend((ROOT / name, name) for name in [landing["page"], *landing["assets"]])
         for key in ["preview", "preview_zh", "poster"]:
             if style.get(key):
@@ -187,6 +277,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                                                 for prefix in mounts.values()))
             rewritten = (migrated if path.suffix == '.json' else
                          prepare_public_document(migrated, mounts, base_path, web_preview))
+            for image_path, address in pinned_image_links.get(relative, {}).items():
+                for quote in ('"', "'"):
+                    rewritten = rewritten.replace(f"{quote}{image_path}{quote}", f"{quote}{address}{quote}")
             if rewritten != original:
                 path.write_text(rewritten, encoding='utf-8')
     if revision:
@@ -195,9 +288,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         homepage = output / "index.html"
         html = homepage.read_text(encoding="utf-8")
         query = urlencode({"v": revision})
-        for asset in ["catalog/studio.css", "catalog/studio.mjs", "catalog/hero.svg", "catalog/mark.svg",
+        for asset in ["catalog/studio.css", "catalog/studio.mjs", "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
                       "catalog/home-theme.css", "catalog/home-theme.js"]:
             html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
+        html = re.sub(r'src="(docs/readme/frames/[^"]+)"', rf'src="\1?{query}"', html)
         homepage.write_text(html, encoding="utf-8")
         for style in catalog["styles"]:
             if landing := style.get("landing"):
@@ -221,7 +315,8 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
     (output / "docs/readme/frames.json").write_text(json.dumps({
-        "frames": [{"style": frame["style"], "image": frame["image"]} for frame in frames],
+        "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh") if key in frame}
+                   for frame in frames],
     }, indent=2) + "\n")
     (output / "catalog-availability.json").write_text(json.dumps({
         "mode": "public",
@@ -237,6 +332,24 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     }, indent=2) + "\n")
     # https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
     total_bytes = sum(path.stat().st_size for path in output.rglob('*') if path.is_file())
+    if web_gallery and total_bytes > 1_000_000_000:
+        saved = optimize_large_jpegs(output)
+        total_bytes -= saved
+        if total_bytes > 1_000_000_000:
+            extra = optimize_large_jpegs(output, progressive_target=total_bytes - 999_800_000)
+            total_bytes -= extra
+            saved += extra
+        if total_bytes > 1_000_000_000:
+            extra = optimize_large_pngs(output, total_bytes - 999_800_000)
+            total_bytes -= extra
+            saved += extra
+        for scan_file in ("review-thumbnail-scans.txt", "review-frequency-scans.txt"):
+            if total_bytes <= 1_000_000_000:
+                break
+            extra = optimize_rgb_jpegs(output, total_bytes - 999_800_000, scan_file)
+            total_bytes -= extra
+            saved += extra
+        print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
                          "Optimize the web previews before publishing.")

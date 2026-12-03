@@ -281,4 +281,3 @@ class Book:
         self.post['closing']=smooth((t-self.b['duration']+.42)/.40)
         self.screen.render(gl.TRIANGLE_STRIP)
         return self.final.read(components=3,alignment=1)
-

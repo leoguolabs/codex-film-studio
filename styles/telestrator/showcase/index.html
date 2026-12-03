@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101812" />
+    <title>Before the Bounce · Sports Telestrator · Codex Film Studio</title>
+    <meta
+      name="description"
+      content="Scroll through Novak Djokovic’s forehand one camera frame at a time, then watch two English sports analysis films and hear their original scores."
+    />
+    <script>
+      try {
+        document.documentElement.dataset.lang = document.documentElement.lang =
+          (
+            new URLSearchParams(location.search).get("lang") ||
+            localStorage.getItem("film-studio-language") ||
+            "en"
+          ).startsWith("zh")
+            ? "zh"
+            : "en";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="showcase.css" />
+    <link rel="icon" href="../../../catalog/mark.svg" />
+    <script type="module" src="showcase.mjs"></script>
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  </head>
+  <body id="top">
+    <header class="mast">
+      <a id="home" href="../../../" class="studio"
+        ><img
+          src="../../../catalog/mark.svg"
+          width="24"
+          height="24"
+          alt=""
+        />Codex Film Studio</a
+      >
+      <nav>
+        <a href="#replay"
+          ><span lang="en">Replay</span><span lang="zh">逐帧回放</span></a
+        ><a href="#screening"
+          ><span lang="en">Films</span><span lang="zh">影片</span></a
+        ><a href="#sound"
+          ><span lang="en">Scores</span><span lang="zh">配乐</span></a
+        ><button id="language" aria-label="Switch language">
+          <span lang="en">中文</span><span lang="zh">EN</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-copy">
+          <p class="kicker station">
+            <i></i><span lang="en">Sports Telestrator</span
+            ><span lang="zh">体育战术板</span>
+          </p>
+          <h1 id="cover-title">
+            <span lang="en">Before <br />the <em>bounce.</em></span
+            ><span lang="zh">落地<br /><em>之前。</em></span>
+          </h1>
+          <p class="standfirst">
+            <span lang="en"
+              >Watch the shoulders. Djokovic has started his forehand before the
+              ball hits the court.</span
+            ><span lang="zh"
+              >盯住德约科维奇的双肩。网球还在下落，他的正手准备已经开始。</span
+            >
+          </p>
+          <a class="go" href="#replay"
+            ><b aria-hidden="true">↓</b
+            ><span lang="en">Scroll the forehand</span
+            ><span lang="zh">滚动拆解这一拍</span></a
+          >
+        </div>
+        <figure class="cover-plate">
+          <img
+            class="hero-photo"
+            src="forehand.webp"
+            width="1280"
+            height="720"
+            alt="Novak Djokovic opens his arms as the incoming ball approaches on the blue practice court"
+          /><svg
+            class="hero-ink"
+            viewBox="0 0 1280 720"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <g
+              fill="none"
+              stroke="#ffda36"
+              stroke-width="5"
+              stroke-linecap="round"
+            >
+              <path
+                d="M935 478 Q942 442 985 449 Q1001 452 1001 474 Q998 497 961 502 Q930 503 935 478Z"
+              />
+              <path d="M999 453 Q1054 377 1140 369" stroke-dasharray="10 11" />
+            </g>
+          </svg>
+          <figcaption>
+            <span
+              ><i></i><span lang="en">COURT CAMERA</span
+              ><span lang="zh">场边机位</span></span
+            ><span>US OPEN · 2012</span>
+          </figcaption>
+        </figure>
+        <div class="cover-foot">
+          <span>DJOKOVIC <b>/</b> USA 2012</span
+          ><span
+            ><span lang="en">FOREHAND STUDY</span
+            ><span lang="zh">正手研究</span></span
+          >
+        </div>
+      </section>
+      <section class="replay" id="replay" aria-labelledby="replay-title">
+        <div class="pinned">
+          <div class="replay-heading">
+            <div>
+              <p class="kicker">
+                <i></i><span lang="en">The replay</span
+                ><span lang="zh">慢动作回放</span>
+              </p>
+              <h2 id="replay-title">
+                <span lang="en">Read the <em>bounce.</em></span
+                ><span lang="zh">看清<em>落点。</em></span>
+              </h2>
+            </div>
+            <p class="wheel-hint">
+              <span lang="en"
+                >Scroll down to advance the camera. Scroll back to rewind.</span
+              ><span lang="zh">向下滚动逐帧前进，向上滚动倒放。</span>
+            </p>
+          </div>
+          <div class="replay-grid">
+            <div class="monitor">
+              <canvas
+                width="1280"
+                height="720"
+                aria-label="Measured tennis camera frames and ball trail"
+              ></canvas>
+              <div class="monitor-tag">
+                <i></i> REPLAY <b id="index">F162</b>
+              </div>
+              <span class="monitor-stamp">JC / US OPEN 2012</span>
+            </div>
+            <div class="commentary">
+              <div class="readout">
+                <span class="kicker"
+                  ><span lang="en">From the bounce</span
+                  ><span lang="zh">距落地时刻</span></span
+                ><strong id="clock">−0.25</strong><small>SEC</small>
+              </div>
+              <div class="observation">
+                <p class="kicker" id="phase">01 / 03</p>
+                <h3 id="phase-title">
+                  <span lang="en">The turn</span><span lang="zh">转肩</span>
+                </h3>
+                <p id="phase-copy">
+                  <span lang="en"
+                    >Follow the shoulders while the ball is still falling.</span
+                  ><span lang="zh">球仍在下落。留意他何时开始转肩。</span>
+                </p>
+              </div>
+              <div class="stops" aria-label="Replay landmarks">
+                <button data-frame="164">
+                  <span lang="en">Turn</span><span lang="zh">转肩</span></button
+                ><button data-frame="168">
+                  <span lang="en">Bounce</span
+                  ><span lang="zh">落地</span></button
+                ><button data-frame="179">
+                  <span lang="en">Contact</span><span lang="zh">触拍</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shuttle">
+            <label for="scrub"
+              ><span lang="en">Frame</span><span lang="zh">逐帧</span></label
+            ><input
+              type="range"
+              id="scrub"
+              min="162"
+              max="183"
+              value="162"
+              step="1"
+            /><output for="scrub" id="counter">162 / 183</output>
+          </div>
+          <p class="replay-credit">
+            <span lang="en"
+              >Frames 162–183 · JC / CaliTennis.com · Camera samples about every
+              42 ms.</span
+            ><span lang="zh"
+              >第 162–183 帧 · JC / CaliTennis.com · 摄像机约每 42
+              毫秒记录一帧。</span
+            >
+          </p>
+        </div>
+      </section>
+      <section class="screening band" id="screening">
+        <div class="chapter">
+          <p class="kicker">
+            <i></i><span lang="en">The screening room</span
+            ><span lang="zh">放映室</span>
+          </p>
+          <h2>
+            <span lang="en">Two <em>plays.</em></span
+            ><span lang="zh">两个<em>瞬间。</em></span>
+          </h2>
+        </div>
+        <div class="double">
+          <article class="film">
+            <div class="film-head">
+              <p class="kicker">
+                <span lang="en">TENNIS / 00:55</span
+                ><span lang="zh">网球 / 00:55</span>
+              </p>
+              <h3>
+                <span lang="en">Before the Bounce</span
+                ><span lang="zh">落地之前</span>
+              </h3>
+            </div>
+            <video
+              preload="none"
+              controls
+              playsinline
+              poster="tennis-film.webp"
+              aria-label="Before the Bounce"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4"
+            >
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="media/tennis.vtt"
+              />
+            </video>
+            <p class="synopsis">
+              <span lang="en"
+                >A practice court in New York, 2012. Two synchronized crops let
+                you watch Djokovic and the ball at the same instant.</span
+              ><span lang="zh"
+                >2012
+                年，纽约练习场。两幅同步特写把球员和球放在一起，看清德约科维奇如何提前准备。</span
+              >
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4"
+                ><span lang="en">Download film ↓</span
+                ><span lang="zh">下载影片 ↓</span></a
+              ><a
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce-editable.zip"
+                ><span lang="en">Editable project ↗</span
+                ><span lang="zh">可编辑工程 ↗</span></a
+              >
+            </div>
+          </article>
+          <article class="film">
+            <div class="film-head">
+              <p class="kicker">
+                <span lang="en">FOOTBALL / 00:56</span
+                ><span lang="zh">足球 / 00:56</span>
+              </p>
+              <h3>
+                <span lang="en">Wrong Foot</span
+                ><span lang="zh">扑向另一侧</span>
+              </h3>
+            </div>
+            <video
+              preload="none"
+              controls
+              playsinline
+              poster="penalty-film.webp"
+              aria-label="Wrong Foot"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot.mp4"
+            >
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="media/football.vtt"
+              />
+            </video>
+            <p class="synopsis">
+              <span lang="en"
+                >Qatar against Ecuador, 2022. Follow Enner Valencia’s penalty
+                from his striking foot to the goal line in about 0.56
+                seconds.</span
+              ><span lang="zh"
+                >2022 年，卡塔尔对厄瓜多尔。从恩纳·瓦伦西亚起脚到球抵达门线，约
+                0.56 秒。</span
+              >
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot.mp4"
+                ><span lang="en">Download film ↓</span
+                ><span lang="zh">下载影片 ↓</span></a
+              ><a
+                href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot-editable.zip"
+                ><span lang="en">Editable project ↗</span
+                ><span lang="zh">可编辑工程 ↗</span></a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="sound" class="sound band">
+        <div class="chapter">
+          <p class="kicker">
+            <i></i><span lang="en">Original scores / Google Gemini</span
+            ><span lang="zh">原创配乐 / Google Gemini</span>
+          </p>
+          <h2>
+            <span lang="en">Off <em>mic.</em></span
+            ><span lang="zh">只听<em>配乐。</em></span>
+          </h2>
+        </div>
+        <div class="cues">
+          <article class="cue">
+            <div class="cue-name">
+              <b class="disc" aria-hidden="true"></b>
+              <div>
+                <p class="kicker">
+                  <span lang="en">CUE A</span><span lang="zh">曲目 A</span>
+                </p>
+                <h3>Between the Lines</h3>
+              </div>
+            </div>
+            <p>
+              <span lang="en">The tennis cut · 55 seconds.</span
+              ><span lang="zh">网球篇 · 55 秒。</span>
+            </p>
+            <audio
+              controls
+              preload="none"
+              aria-label="Between the Lines"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/between-the-lines.m4a"
+            ></audio>
+          </article>
+          <article class="cue">
+            <div class="cue-name">
+              <b class="disc" aria-hidden="true"></b>
+              <div>
+                <p class="kicker">
+                  <span lang="en">CUE B</span><span lang="zh">曲目 B</span>
+                </p>
+                <h3>Wrong Foot</h3>
+              </div>
+            </div>
+            <p>
+              <span lang="en">The penalty cut · 56 seconds.</span
+              ><span lang="zh">点球篇 · 56 秒。</span>
+            </p>
+            <audio
+              controls
+              preload="none"
+              aria-label="Wrong Foot"
+              src="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot-score.m4a"
+            ></audio>
+          </article>
+        </div>
+      </section>
+      <section class="notes band" id="credits">
+        <div>
+          <p class="kicker">
+            <span lang="en">From the touchline</span
+            ><span lang="zh">场边手记</span>
+          </p>
+          <h2>
+            <span lang="en">Make a <em>replay.</em></span
+            ><span lang="zh">做一次<em>回放。</em></span>
+          </h2>
+          <p>
+            <span lang="en"
+              >Bring a sporting decision, a camera angle and a question you can
+              answer in frames.</span
+            ><span lang="zh"
+              >选一个比赛瞬间、一个机位，问一个能用画面回答的问题。</span
+            >
+          </p>
+          <div class="links">
+            <a
+              href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/sports-telestrator-skill.zip"
+              ><span lang="en">Download the skill ↓</span
+              ><span lang="zh">下载风格技能 ↓</span></a
+            ><a
+              href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/telestrator/STYLE.md"
+              ><span lang="en">Style guide ↗</span
+              ><span lang="zh">风格指南 ↗</span></a
+            >
+          </div>
+          <film-agent-start style-id="telestrator"></film-agent-start>
+        </div>
+        <div class="credit-list">
+          <h3>
+            <span lang="en">Camera & credits</span
+            ><span lang="zh">摄影与来源</span>
+          </h3>
+          <p>
+            <span lang="en"
+              >New York practice footage by JC / CaliTennis.com. Indian Wells
+              portrait by Christian Mesiano. Crops, ink and timing adapted under
+              CC BY-SA 2.0.</span
+            ><span lang="zh"
+              >纽约训练影像由 JC / CaliTennis.com 拍摄，印第安维尔斯肖像由
+              Christian Mesiano 拍摄。裁切、画线与回放改编沿用 CC BY-SA
+              2.0。</span
+            >
+            <a href="https://www.flickr.com/photos/demiace/7863451406/">JC</a> ·
+            <a href="https://www.flickr.com/photos/30256598@N08/6980940325/"
+              >Mesiano</a
+            >
+            ·
+            <a href="https://creativecommons.org/licenses/by-sa/2.0/"
+              >CC BY-SA 2.0</a
+            >
+          </p>
+          <p>
+            <span lang="en"
+              >Penalty footage by Mehdi Mortazavian / Mehr. Match stills by
+              Hossein Zohrevand / Tasnim. Archive portrait by César Muñoz /
+              ANDES.</span
+            ><span lang="zh"
+              >点球镜头由 Mehdi Mortazavian / Mehr 拍摄，比赛照片来自 Hossein
+              Zohrevand / Tasnim，档案肖像来自 César Muñoz / ANDES。</span
+            >
+            <a
+              href="https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup%27s_first_goal_by_Enner_Valencia_of_Ecuador_against_Qatar.webm"
+              >Mehr</a
+            >
+            ·
+            <a href="https://www.tasnimnews.ir/fa/media/1401/08/29/2807442/"
+              >Tasnim</a
+            >
+            ·
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            ·
+            <a href="https://www.flickr.com/photos/agenciaandes_ec/18351313260/"
+              >ANDES (BY-SA 2.0)</a
+            >
+          </p>
+          <p>
+            <span lang="en"
+              >English voices by OpenAI. Instrumentals by Google Gemini.
+              Telestrator graphics adapted from Lemo-Opuscar.</span
+            ><span lang="zh"
+              >英文旁白由 OpenAI 生成，器乐配乐由 Google Gemini
+              生成。战术板图形改编自 Lemo-Opuscar。</span
+            >
+            <a href="https://github.com/lemomo-ai/lemo-opuscar"
+              >Lemo-Opuscar ↗</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a id="library" href="../../../#library"
+        >← <span lang="en">All Styles</span><span lang="zh">全部风格</span></a
+      ><a href="#top" id="to-top"
+        ><span lang="en">Back to the baseline ↑</span
+        ><span lang="zh">回到开场 ↑</span></a
+      >
+    </footer>
+  </body>
+</html>

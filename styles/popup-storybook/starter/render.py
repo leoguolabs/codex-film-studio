@@ -35,4 +35,3 @@ def main():
         pipe.stdin.close()
         if pipe.wait():raise RuntimeError('Film encoding failed')
 if __name__=='__main__':main()
-

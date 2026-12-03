@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from math import gcd
+from recorded_contacts import spot_recording
 import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
@@ -45,8 +46,11 @@ def main():
     music, contacts, voice = (np.zeros((count,2)) for _ in range(3))
     duck = np.zeros(frames * 8)
     for event in config['events']:
+        if event['kind'] == 'marked-contact':
+            spot_recording(contacts, ROOT, event, FPS, RATE)
+            continue
         if event['kind'] not in ('mallet','tick','recording'):
-            raise ValueError('Use mallet, tick or recording for the event kind')
+            raise ValueError('Use mallet, tick, recording or marked-contact for the event kind')
         pcm = load_pcm(ROOT/event['wav']) if event['kind']=='recording' else tone(event)
         track = music if event.get('stem', 'music' if event['kind']=='mallet' else 'contacts') == 'music' else contacts
         place(track, event['frame'], pcm, event['gain'], event.get('pan', 0))

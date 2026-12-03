@@ -82,4 +82,3 @@ def stamp(t):
 (root/"media").mkdir(exist_ok=True)
 (root/"media/English.srt").write_text("\n\n".join(f'{i+1}\n{stamp(q["start"])} --> {stamp(q["end"])}\n{q["text"]}' for i,q in enumerate(out))+"\n")
 print(f"Speech {sum(timings):.1f}s. Film {duration}s.")
-

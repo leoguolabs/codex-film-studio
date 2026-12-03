@@ -1,0 +1,53 @@
+{
+  "language": "en",
+  "assets": [
+    {
+      "name": "maple-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-1080p.mp4",
+      "bytes": 59545953,
+      "sha256": "6e254569d53dd2890f1bfc95705e22638954c52a631f34d66dbc7f1d8f96150e"
+    },
+    {
+      "name": "maple-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-foley.m4a",
+      "bytes": 388983,
+      "sha256": "ca1461c2a39e42759f4691d321c88d345ec7299dbcd52808fc5c1ea277fbbe9d"
+    },
+    {
+      "name": "maple-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-music.m4a",
+      "bytes": 938560,
+      "sha256": "f4b16980456845b5e9c17c044d00a997f937721b4f3c82918001c1bb08c0eb22"
+    },
+    {
+      "name": "maple.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple.mp4",
+      "bytes": 10326150,
+      "sha256": "04b7491da8b7b87c74da3b592ce8923459285bc572416a240ae32090f84ee590"
+    },
+    {
+      "name": "shell-1080p.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-1080p.mp4",
+      "bytes": 72770737,
+      "sha256": "c07a9ab61ecc64e773e62057f5bbd031600787116fa89eb8a826d5d44bdb3424"
+    },
+    {
+      "name": "shell-foley.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-foley.m4a",
+      "bytes": 389224,
+      "sha256": "0db2bc522a99fb92194e3f9ba3cd3f5c2f66fc2e09097519a4cdca1c642592c7"
+    },
+    {
+      "name": "shell-music.m4a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-music.m4a",
+      "bytes": 1083561,
+      "sha256": "310aff80a110f9bb3cce8cfd271a768a01fbdca49eb5da5582bbdb3973f442b9"
+    },
+    {
+      "name": "shell.mp4",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell.mp4",
+      "bytes": 13701128,
+      "sha256": "4851c8bb68b695aabe99e19541966919bad4cb4dce92202f0606036e0fde114f"
+    }
+  ]
+}

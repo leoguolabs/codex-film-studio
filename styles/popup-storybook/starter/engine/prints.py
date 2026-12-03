@@ -91,4 +91,3 @@ def furniture(kind):
         d.polygon(pts,fill='#eec04e',outline=ink,width=4)
         for i in range(0,10,2):d.polygon([pts[i],pts[(i+1)%10],(159,67)],fill='#ffdc70')
     return im.crop(im.getbbox())
-

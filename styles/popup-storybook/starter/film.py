@@ -16,4 +16,3 @@ def _stage(width, height):
 
 def frame(seconds, width=1920, height=1080):
     return _stage(width, height).frame(seconds)
-

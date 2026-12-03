@@ -1,0 +1,52 @@
+{
+  "release": "watercolor-field-journal-v1",
+  "archive": {
+    "name": "watercolor-screening-media.tar.gz",
+    "bytes": 1505,
+    "sha256": "5aead8ae0be6e7f9fe1ce03a7b83957e978e33e090afcc272443d31f1dcda13b",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/watercolor-screening-media.tar.gz"
+  },
+  "files": [
+    "media/dune.vtt",
+    "media/films.json",
+    "media/raindrop.vtt"
+  ],
+  "streams": [
+    {
+      "name": "dune-foley.m4a",
+      "bytes": 798775,
+      "sha256": "0647cf1525973d6ca6941c8c6bf6de2ca67c402c1a976ce2535695deba5e2534",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/dune-foley.m4a"
+    },
+    {
+      "name": "dune-music.m4a",
+      "bytes": 1579994,
+      "sha256": "f84a6ce8b838bdbc373bb507c7a2b623d10282945768195d262cd11f78477b73",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/dune-music.m4a"
+    },
+    {
+      "name": "dune.mp4",
+      "bytes": 66147652,
+      "sha256": "5301614aa8e9d39c16445c4d6616dad2ea40c34356e705a6889bf2e39034176e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/dune.mp4"
+    },
+    {
+      "name": "raindrop-foley.m4a",
+      "bytes": 428373,
+      "sha256": "b43d2e99f81198975f6565a5caaeb0a27e19b0bb6c30025e5b44c98b96245dbf",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/raindrop-foley.m4a"
+    },
+    {
+      "name": "raindrop-music.m4a",
+      "bytes": 865063,
+      "sha256": "b129e72bfb7339a8ae1086290c51a3758c6e4bbc3c24c9f790c381df2acd1d01",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/raindrop-music.m4a"
+    },
+    {
+      "name": "raindrop.mp4",
+      "bytes": 23618906,
+      "sha256": "0d04d4d0d0cf1a4577306e2667676687daa3d54538a24062ccb26fdc07ffa3e5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/raindrop.mp4"
+    }
+  ]
+}

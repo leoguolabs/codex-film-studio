@@ -34,4 +34,3 @@ export function line(c,points,width=.6){c.beginPath();c.lineWidth=width;points.f
 export function hole(c,fn){c.save();c.globalCompositeOperation='destination-out';c.fillStyle=c.strokeStyle='#000';fn(c);c.restore();}
 export function disc(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
 export function label(c,value,x,y,size,color='#201b31',weight=600){c.save();c.translate(x,y);c.scale(1,-1);c.fillStyle=color;c.font=weight+' '+size+'px CutSerif';c.textAlign='center';c.textBaseline='middle';c.fillText(value,0,0);c.restore();}
-
