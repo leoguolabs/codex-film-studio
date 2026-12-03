@@ -238,7 +238,18 @@ export function balloon(from, to, num, o = {}) {
 // Pen-tip glow (where drawing is happening)
 export function nibs(a = 1) {
   g.setTransform(1, 0, 0, 1, 0, 0);
-  for (const [x, y, d] of NIBS) { const [sx, sy] = S(x, y, d); const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 16 * zp); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(.25, `rgba(255,255,255,${.45 * a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(sx - 20 * zp, sy - 20 * zp, 40 * zp, 40 * zp); }
+  const lights = [];
+  for (const [x, y, d] of NIBS) {
+    const [sx, sy] = S(x, y, d);
+    if (lights.some(([px, py]) => Math.hypot(px - sx, py - sy) < 17 * zp)) continue;
+    lights.push([sx, sy]);
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 16 * zp);
+    gr.addColorStop(0, `rgba(255,255,255,${a})`);
+    gr.addColorStop(.25, `rgba(255,255,255,${.45 * a})`);
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.fillRect(sx - 20 * zp, sy - 20 * zp, 40 * zp, 40 * zp);
+  }
   NIBS.length = 0;
 }
 // fx: cast shadow / water stain / stamp
