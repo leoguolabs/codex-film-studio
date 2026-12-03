@@ -26,7 +26,7 @@
         "composerIcon": "./assets/studio-logo.svg"
       },
       "publication": {
-        "release_notes": "Includes all 64 homepage styles, their authoring resources and support for registered personal styles.",
+        "release_notes": "Includes all homepage styles, their authoring resources and support for registered personal styles.",
         "translations": {"zh-CN": {"subtitle": "用自然语言制作可编辑的动画短片", "description": "描述主题、风格和时长，在本机制作影片并交付 MP4 与可编辑工程。各风格保留原有成熟度，部分风格需要另外编写场景和渲染程序。"}}
       }
     }
