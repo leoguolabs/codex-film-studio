@@ -1,0 +1,1 @@
+The material and movement take inspiration from Lemomo's Firefly Pointillism. This kit implements a new point-sampling and compositing pipeline. Its geometry contract is blank. [Lemomo's style](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/firefly-pointillism). The bundled Instrument Serif is distributed under the accompanying SIL Open Font License.

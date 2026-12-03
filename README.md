@@ -104,7 +104,7 @@ Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2
 
 <!-- capability-summary:start -->
 
-**73 styles** · 69 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
+**74 styles** · 70 executable production kits, including 1 with a complete editable sample project (Whiteboard Explainer)
 
 <!-- capability-summary:end -->
 
@@ -179,10 +179,17 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en"><img src="docs/readme/motion/firefly-pointillism.gif" alt="Firefly Nocturne — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en"><strong>Firefly Nocturne</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">Watch sample</a></sub>
+</td>
+<td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=en#screening"><img src="docs/readme/motion/luminous-worlds.gif" alt="Luminous Worlds — animated film preview" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=en"><strong>Luminous Worlds</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en#screening"><img src="docs/readme/motion/vivid-science.gif" alt="Vivid Science — animated film preview" width="240"></a><br>
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en"><strong>Vivid Science</strong></a>
