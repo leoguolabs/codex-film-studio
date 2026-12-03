@@ -10,6 +10,8 @@
 //
 // o.wrist   the wrist centre (world, cm); the fingertips are ≈ 18.5 cm from it along `dir` (real adult size, o.scale = 1).
 //           Or place the hand by what it touches: o.tipAt (the index fingertip, for point / press) or o.palmAt (the palm centre)
+// o.contact  { point, normal }: touch a surface with the skin of the index pad.
+//            normal points outward from the contacted part, in world coordinates.
 // o.dir     forearm → fingers;  o.palm  the way the palm faces (what it touches or holds); both world directions
 // o.side    'r' or 'l' (which side the thumb is on follows from it)
 // o.pose    'relaxed' | 'flat' | 'point' | 'press' | 'grip' | 'pinch';  o.r  radius (cm) of what a 'grip' holds
@@ -85,7 +87,11 @@ export function hand(v, o) {
   parts.push([[[B1, 1.1 * S], [B2, 1.0 * S], [B3, .85 * S]], skin, mul3(add3(B1, B3), .5), 0]);
 
   // where the hand goes: the wrist, or the point the index fingertip (o.tipAt) or the palm centre (o.palmAt) must touch
-  const W = o.tipAt ? sub3(o.tipAt, tips[1]) : o.palmAt ? sub3(o.palmAt, palmC) : o.wrist;
+  const padRadius = FING[0].r * S * .8;
+  const normal = o.contact && norm3(o.contact.normal);
+  if(normal && Math.hypot(...normal)<.99)throw new RangeError('Contact needs a surface normal');
+  const tipAt = o.contact ? add3(o.contact.point, mul3(normal, padRadius)) : o.tipAt;
+  const W = tipAt ? sub3(tipAt, tips[1]) : o.palmAt ? sub3(o.palmAt, palmC) : o.wrist;
   const mv = (p) => add3(p, W);
   // sleeve and forearm: from the wrist back along the arm until well past the frame's edge; both sorted at the cuff,
   // the sleeve just over the forearm, so the cuff is one clean line across the arm
@@ -95,7 +101,7 @@ export function hand(v, o) {
   if (o.sleeve) blob(v, [[cuffP, 4.0 * S], [farP, 4.6 * S]], o.sleeve, { lw, depth: dc });
   else blob(v, [[cuffP, 2.9 * S], [farP, 3.6 * S]], skin, { lw, depth: dc - .02 });
   for (const [sph, fill, dp, nudge] of parts) blob(v, sph.map(([p, r]) => [mv(p), r]), fill, { lw, depth: v.depth(mv(dp)) + bias + nudge });
-  return { wrist: W, palm: mv(palmC), tips: tips.map(mv), F, N, T };
+  return { wrist: W, palm: mv(palmC), tips: tips.map(mv), contact: normal ? sub3(mv(tips[1]), mul3(normal, padRadius)) : null, F, N, T };
 }
 
 // how far (cm) to run the arm back from `p` along `d` so it leaves the frame by `pad` px

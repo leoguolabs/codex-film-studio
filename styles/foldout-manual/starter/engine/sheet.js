@@ -15,7 +15,10 @@ function shade(a,b,u){
 }
 export function installed(u){return Object.fromEntries(['top','z','x'].map(k=>[k,shade(PAL.neu[k],PAL.part[k],clamp(u))]));}
 export function label(g,txt,x,y,size=28,weight=600){
-  g.font=weight+' '+size+'px "Manual Inter"';g.fillStyle=PAL.ink;g.textBaseline='alphabetic';g.fillText(String(txt),x,y);
+  // Skia's CSS font parser treats intermediate numeric weights (e.g. 650)
+  // as the font size. Map numeric weights to the supported hundred steps.
+  const cssWeight=typeof weight==='number'?Math.max(100,Math.min(900,Math.round(weight/100)*100)):weight;
+  g.font=cssWeight+' '+size+'px "Manual Inter"';g.fillStyle=PAL.ink;g.textBaseline='alphabetic';g.fillText(String(txt),x,y);
 }
 export function step(g,n,x=54,y=118){label(g,n,x,y,106,700);}
 export function parts(g,x,y,items,w=154,h=80){
@@ -56,7 +59,19 @@ export function pageRenderer(subject,cues,scale=1.5){
     for(const cell of subject.cells){
       const {x,y}=cell;
       if(x>cx+W/2/z||x+W<cx-W/2/z||y>cy+H/2/z||y+H<cy-H/2/z)continue;
-      g.save();g.translate(x,y);g.beginPath();g.rect(0,0,W,H);g.clip();
+      g.save();g.translate(x,y);
+      if(cell.unfold){
+        // Rotate the page about its printed edge. The neighbouring page stays
+        // registered while the incoming sheet goes from edge-on to flat.
+        const {edge,start,end}=cell.unfold,u=progress(t,start,end);
+        const angle=(1-u)*Math.PI/2,extent=Math.max(.0001,Math.cos(angle)),skew=.19*Math.sin(angle);
+        const px=edge==='right'?W:0,py=edge==='bottom'?H:0;
+        g.translate(px,py);
+        if(edge==='left'||edge==='right')g.transform(extent,skew*(edge==='right'?-1:1),0,1,0,0);
+        else g.transform(1,0,skew*(edge==='bottom'?-1:1),extent,0,0);
+        g.translate(-px,-py);
+      }
+      g.beginPath();g.rect(0,0,W,H);g.clip();
       const local=Math.max(0,Math.min(t-cell.start,cell.length));
       if(z<.68 && local===cell.length){
         if(!finished.has(cell)){
