@@ -725,13 +725,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening"><img src="docs/readme/frames/scratch-film.jpg" alt="胶片直刻 — 影片截图" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh"><img src="docs/readme/frames/scratch-film.jpg" alt="胶片直刻 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>68 / <code>scratch-film</code></sub>
 <h3>胶片直刻</h3>
 <sub>Emulsion Needle</sub>
-<p>用奶白针痕和透明染料在暗色胶片上作画，每两帧重绘一次，声音跟随落针。</p>
-<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
+<p>滚动一段直刻胶片，看水蝙蝠的蓝色回声掠过池面，再跟着琥珀色的枫树翅果旋转落下。</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh">进入胶片直刻体验</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=zh#screening">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>

@@ -47,6 +47,7 @@ const categories = {
   'comic-history':['drawn','material','geography','animation'],
   'night-shift-cels':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
+  'scratch-film':['drawn','material','animation'],
   'pen-plotter':['drawn','material','animation'],
   'foldout-manual':['drawn','material','animation'],
   'blueprint':['drawn','material','animation'],
