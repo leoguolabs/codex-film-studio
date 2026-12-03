@@ -1,47 +1,103 @@
-<p align="center">
-  <a href="https://leoguolabs.github.io/codex-film-studio/">
-    <img src="docs/readme/cover-en.png" alt="Codex Film Studio — Stories take shape. A collection of film styles, from whiteboard drawings to paper collage and cartoons." width="100%">
-  </a>
-</p>
+<div align="center">
 
-<h1 align="center">Codex Film Studio — Stories take shape.</h1>
+<img alt="Codex Film Studio logo" src="catalog/brand/studio-logo.svg" width="88" height="88">
 
-<p align="center">
-  <strong>A visual language for your next film.</strong><br>
-  Choose a style, bring a story, and build it with Codex.<br>
-  Picture, narration, camera and sound on one timeline.
-</p>
+# Codex Film Studio
 
-<p align="center">
-  <a href="https://leoguolabs.github.io/codex-film-studio/"><strong>Open the style library ↗</strong></a> ·
-  <a href="#make-your-film">Start creating</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="README.zh-CN.md">简体中文</a>
-</p>
+**English** | [简体中文](README.zh-CN.md)
 
-<p align="center">
+[![Style Library](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/)
+[![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)
+[![Code License](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Media License](https://img.shields.io/badge/media-CC%20BY%204.0-green)](MEDIA-LICENSE.md)
+[![Codex Skill](https://img.shields.io/badge/Codex-plugin%20%26%20skill-10a37f)](.agents/skills/codex-film/SKILL.md)
+
+<p>
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="Follow @LeoGuoLabs on X" width="176" height="28"></a>
 </p>
 
-<br>
+<a href="https://leoguolabs.github.io/codex-film-studio/">
+  <img src="docs/readme/cover-en.png" alt="Codex Film Studio — 69 visual styles for code-rendered films" width="100%">
+</a>
 
-Codex Film Studio is an open-source library of video styles and production workflows for OpenAI Codex. It combines style guides, project scaffolds, rendering tools and documented audiovisual QA. Rendering capabilities and sample reproducibility vary by style.
+[**▶ Browse all 69 styles online**](https://leoguolabs.github.io/codex-film-studio/) · [**🎬 Watch the Whiteboard walkthrough**](https://leoguolabs.github.io/codex-film-studio/cases/whiteboard-rebuild/) · [**🤝 Contribute a style**](CONTRIBUTING.md)
 
-Working with existing footage? [Choose video editing software for your task](https://leoguolabs.github.io/codex-film-studio/guides/choose-video-editing-software/) or [edit a video with Codex, subtitles and music](https://leoguolabs.github.io/codex-film-studio/guides/how-to-edit-a-video-with-codex/).
+</div>
 
-## Install the Codex plugin
+## What it does
 
-Build the default plugin from the repository root and install it, then describe the film in a new local Codex chat. For example, “Make a ten-second Caption News film about leap day. Deliver the MP4 and editable project.”
+Tell Codex or your coding agent: *"Make a 3-minute whiteboard explainer about how pulleys work."* The agent picks a visual style, sets up a clean project folder outside this repo, writes the script, draws and animates the scenes in code, adds voiceover, captions, music, and sound effects, checks the rendered video, and hands you a finished **1080p MP4** along with the **editable source project**.
 
-```sh
+This is **not** a black-box AI video generator. Every frame, camera move, caption, and sound cue is driven by code on a single timeline—so text stays sharp, timing stays locked to the voice, and you can ask the agent to tweak any single line, drawing, or beat afterward.
+
+Already shooting real video? Check out our guides on [choosing video editing software](https://leoguolabs.github.io/codex-film-studio/guides/choose-video-editing-software/) or [editing footage with Codex, subtitles, and music](https://leoguolabs.github.io/codex-film-studio/guides/how-to-edit-a-video-with-codex/).
+
+## What's new
+
+> [!IMPORTANT]
+> ### 🎬 69 Film Styles & Bundled Codex Plugin
+> The library now ships **69 distinct visual styles**—from Whiteboard Explainer, Risograph Print, and Xuan Ink Wash to 80s Cel Anime, Moving Manga Panels, and Midnight Keynote—with **65 ready-to-run production kits** and a one-step Codex plugin packager.
+
+- **New screening rooms & styles** · Added *Emulsion Needle* (`scratch-film`), *Silver Window Double Exposure* (`double-exposure`), and *Midnight Keynote* (`dark-keynote`) with frame-accurate Foley and online previews.
+- **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
+- **Clear capability & replay labels** · Every style clearly states whether it includes a scene renderer, a public sample film, and downloadable original source files ([see full table](styles/README.md#capabilities--能力与网页)).
+
+## Install
+
+Built for **OpenAI Codex** and compatible coding agents (Claude Code, Factory Droid, Cursor, etc.).
+
+### Option 1: Hand the repo to your agent (easiest)
+
+Paste this into your agent—no terminal commands needed:
+
+```text
+Clone https://github.com/leoguolabs/codex-film-studio.git into a new folder, read AGENTS.md and .agents/skills/codex-film/SKILL.md, and help me make a film from my brief. Handle project setup and commands yourself.
+```
+
+### Option 2: Install as a Codex plugin
+
+Build and install the local plugin from the repository root, then open a new Codex chat in any workspace:
+
+```bash
+git clone https://github.com/leoguolabs/codex-film-studio.git
+cd codex-film-studio
 python3 scripts/package_plugin.py --output ../film-studio-distribution
 codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
 codex plugin add codex-film-studio@visiontrail
 ```
 
-[Installation, system requirements and release packaging](docs/plugin.md)
+See [docs/plugin.md](docs/plugin.md) for system setup, upgrades, and packaging details.
 
-## The style atlas
+### Option 3: Clone and symlink the skill
+
+```bash
+git clone https://github.com/leoguolabs/codex-film-studio.git
+cd codex-film-studio
+ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
+```
+
+## Use
+
+Open your workspace in Codex (or inside the cloned repo) and describe the video you want in plain language. The agent handles project creation, dependencies, rendering, and QA on its own.
+
+| What you say | What happens |
+|---|---|
+| `Make a 60-second Caption News video about leap day with English voiceover and subtitles.` | Creates a fresh project outside the library, writes the script, renders the scenes, mixes audio, checks frames, and delivers the MP4 + source code |
+| `Make an explainer on how vaccines work. Pick a style that fits.` | Chooses a suitable style from the 69 options, explains why it fits, and produces the full film |
+| `Use Mid-century Cartoon to make a 2-minute story about coffee for beginners.` | Uses `midcentury-cartoon` rules and renderer, builds custom characters and scenes for your topic, and outputs 1080p MP4 + project |
+| `Slow down the opening, make the narration warmer, and export a 9:16 vertical cut.` | Updates scenes, voice timing, captions, and sound together in the same project |
+| `Recreate the Whiteboard Explainer sample film from its original sources.` | Downloads the verified demo assets and rebuilds the exact sample film (if a style's original source bundle isn't public, the agent tells you upfront instead of faking it) |
+
+<details>
+<summary><b>Copy-paste starter prompt for a brand-new film</b></summary>
+
+```text
+Use the [Style Name, e.g. Mid-century Cartoon] style to make a [duration, e.g. 2-minute] film about [your topic] for [target audience], with [English/Chinese] narration and subtitles. Set up the independent project and environment yourself, then write the script, draw and animate the scenes, and mix the audio. Check the rendered frames and audio, fix any visual or timing issues, and deliver the 1080p MP4 plus the editable project folder.
+```
+
+</details>
+
+## Style library
 
 <!-- capability-summary:start -->
 
@@ -49,7 +105,12 @@ codex plugin add codex-film-studio@visiontrail
 
 <!-- capability-summary:end -->
 
-Package readiness, public films, source access and rebuild scope are separate. A renderer still needs authored scenes; a local source bundle is not a public download. [Compare capabilities](styles/README.md#capabilities--能力与网页) · [Whiteboard sample walkthrough](https://leoguolabs.github.io/codex-film-studio/cases/whiteboard-rebuild/).
+Browse interactive previews in the [online Style Library](https://leoguolabs.github.io/codex-film-studio/), or check the [per-style capability table](styles/README.md#capabilities--能力与网页) to see what each kit includes (renderer status, public sample films, and source availability).
+
+<details>
+<summary><b>Browse all 69 styles (click to expand full visual catalog)</b></summary>
+
+<br>
 
 <!-- style-atlas:start -->
 
@@ -748,142 +809,94 @@ Package readiness, public films, source access and rebuild scope are separate. A
 
 <!-- style-atlas:end -->
 
-## Make your film
-
-### 1 / Tell your Agent what to make
-
-Open the cloned **codex-film-studio** folder in Codex or your coding Agent.
-Paste a brief; the Agent chooses the tools, creates an independent film project
-and prepares the environment. You do not need to run setup commands.
-
-> Use the Mid-century Cartoon style to make a three-minute film about [subject]
-> for [audience], with English narration and subtitles. Read the studio's guides,
-> create the project and prepare the environment yourself, then produce the
-> script, drawings, animation and sound. Review the final pictures, motion and
-> audio, fix observed problems, and deliver a 1080p MP4 and editable project.
-> Tell me what you actually checked.
-
-Replace the style, subject, audience, language and duration. You can also give
-an Agent a Style page link or ask it to pick a style for your story.
-
-<details>
-<summary><b>Haven’t cloned the studio yet? Give your Agent this prompt.</b></summary>
-
-> Clone https://github.com/leoguolabs/codex-film-studio.git into a new folder
-> without overwriting existing files. Read AGENTS.md and the codex-film skill,
-> then help me make a film from my brief. Handle setup and commands yourself.
-
 </details>
 
-### 2 / Or ask to recreate a sample
+## What you get
 
-> Recreate the [sample title or link] in the [style] style. Find the available
-> original project, assets and recorded audio. Handle project setup, rendering
-> and review, then deliver the MP4 and editable project. If original sources
-> are missing, tell me exactly what is needed; do not replace them with a new story.
+Every film is created in its own standalone folder (`../codex-film-studio-projects/<name>` by default), keeping this style library clean and your projects independent.
 
-Exact recreation needs the original composition and inputs. The Agent can use
-the released whiteboard inputs; other samples require an available external
-source bundle. A showcase MP4 alone may not include those sources. The
-[reproduction guide](methods/reproduction.md) explains what the Agent checks.
+| Output | Details |
+|---|---|
+| **Finished video** | `MP4` (1080p H.264), with synchronized voiceover, burned-in captions, music, and sound effects |
+| **Subtitles** | Frame-accurate `VTT` / `SRT` subtitle files generated from the same timeline clock |
+| **Editable project** | Standalone folder with `content/production.json`, `src/scene.mjs`, style renderers, fonts, and audio stems |
+| **Built-in CLI** | `npm run doctor`, `check`, `preview` (fast low-res slice), `build`, `verify`, and `serve` |
+| **QA & review tools** | Frame extraction, contact sheets, face-consistency crops, and MP4 decode verification |
 
-### 3 / Watch, then direct the next revision
+## Requirements
 
-The Agent reads the [`codex-film` skill](.agents/skills/codex-film/SKILL.md),
-[DIRECTOR.md](DIRECTOR.md), [TECHNIQUE.md](TECHNIQUE.md) and the selected style
-rules, then handles the production workflow. It keeps each film in an independent
-project outside this library, preserves existing projects, and returns the film
-with its editable source and actual review coverage.
+| Tool | Used for |
+|---|---|
+| **macOS or Linux** (Windows via WSL2) | Shell scripts, rendering pipeline, and speech tools |
+| **Python 3.11+** (`venv` & `pip`) | Project scaffolding, build orchestration, TTS helpers, and verification |
+| **Node.js 22+** (24 recommended) & `npm` | Canvas / Three.js scene rendering and per-project scripts |
+| **FFmpeg & FFprobe** | Audio mixing, color-accurate H.264 encoding, frame extraction, and decode checks |
 
-Review the result and ask for changes in the same conversation: “Slow down the
-opening,” “Make the narration warmer,” or “Recompose this for a vertical screen.”
-The Agent updates picture, narration, captions and sound together.
-
-The Agent checks the required environment and available voice tools. If it needs
-a source image, a recording or access to a voice service, it names the missing
-input. For local browsing, ask it to open the studio; see the
-[local showcase guide](docs/pages.md#local-style-catalog) for technical details.
+Voiceover can use your own recorded WAVs, a local/configured Chatterbox TTS service, or the optional Edge TTS helper (requires internet).
 
 <details>
-<summary><b>Agent reference: whiteboard rebuild commands</b></summary>
+<summary><b>Manual commands: rebuild the Whiteboard sample film</b></summary>
 
-The Agent runs these commands from the repository root:
+Usually your agent runs these for you, but you can also build the released Whiteboard Explainer demo by hand from the repository root:
 
-```sh
+```bash
 python3 scripts/fetch_demo.py --edition short
 cd styles/whiteboard/studio
 npm ci
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-# Picture preview, then the full film with narration, music and marker sounds.
+# Render an 8-second preview first, then build the full 3-minute film
 node scripts/render.mjs --start 0 --end 8 --width 960 --out media/preview.mp4
 .venv/bin/python scripts/build.py --skip-atlases
 python3 scripts/serve.py
 ```
 
-Open **http://127.0.0.1:8246/**. The complete output is
-`styles/whiteboard/studio/media/does-ai-help-you-learn-3min.mp4`.
-
-For both editions, run `python3 scripts/fetch_demo.py --edition all` from the
-repository root. Add `--edition long` to the studio's render/build commands;
-the long output is `editions/long/media/does-ai-help-you-learn-long.mp4`.
-
-Git contains source, fonts and instrument samples. Films, narration WAVs and
-timing data come from the versioned Release, checked against SHA-256 hashes.
-Cloning alone does not download films. A rebuild preserves the composition and
-input audio; renderer and encoder versions can change the output bytes.
-
-Tested on Apple Silicon macOS with Node 24 and FFmpeg 8. A Linux CI smoke check
-renders a short picture preview. The speech client requires WSL on Windows.
+Open `http://127.0.0.1:8246/` in your browser. The finished video is saved to `styles/whiteboard/studio/media/does-ai-help-you-learn-3min.mp4`. (Pass `--edition all` to `fetch_demo.py` and `--edition long` to build the full-length edition.)
 
 </details>
 
 <details>
-<summary><b>Host the published showcase</b></summary>
+<summary><b>Repository structure & contributing</b></summary>
 
-For a fork, select **Settings → Pages → Source → GitHub Actions**, then run
-**Deploy film showcase** in Actions. Pushing to `main` also triggers deployment.
-The builder downloads checksum-pinned Release assets and publishes an explicit
-set of homepage, catalog, preview and player files. See [deployment and local preview](docs/pages.md).
+```text
+codex-film-studio/
+├── AGENTS.md                # Core instructions for coding agents
+├── DIRECTOR.md              # Storytelling, pacing, and visual direction guide
+├── TECHNIQUE.md             # Build pipeline, timeline clock, and technical rules
+├── styles.json              # Master registry of all 69 styles and their capabilities
+├── styles/<id>/             # Per-style packages (STYLE.md, starter/ or studio/, showcase/)
+├── methods/                 # Cross-style workflows (narration, Foley, continuity, QA, replay)
+├── runtime/                 # Shared build, audio mixer, subtitle, and verification runtime
+├── scripts/                 # Project creator (new_film.py), plugin packager, catalog sync, tests
+├── catalog/                 # Web showcase UI and style finder assets
+└── .agents/skills/          # Agent skills (codex-film and standalone style skills)
+```
 
-Published pages use verified web-preview bundles; local pages keep using the
-retained production originals. Publishing another film requires an explicit request.
-
-</details>
-
-## Grow the library
-
-All visual styles live in `styles/<id>/`; [styles.json](styles.json) records their
-completion and capabilities. Shared workflows belong in `methods/`.
-
-Contribute reusable visual rules, generic tools and blank inputs. Keep each film's
-story, portraits, media and review records in its external project. Specific real
-people need portraits supplied for that new film. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-After registering a style, run `python3 scripts/update_style_index.py` to update
-both README atlases and the detailed catalog. `--check` detects drift.
-
-<details>
-<summary>Continuing an older project</summary>
-
-The former `methods/<style>/` packages now live under `styles/<style>/`.
-`--method <id>` remains a deprecated alias for `--style <id>`. Existing projects
-are independent copies and can continue in place. Published examples and retained
-showcase entrypoints keep their original compositions.
+Want to add a new visual style? Put reusable style rules, blank starter templates, and generic tools under `styles/<id>/`, register it in `styles.json`, and run `python3 scripts/update_style_index.py` to sync the catalogs. Keep story-specific scripts, portraits, and rendered videos in external project folders. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/pages.md](docs/pages.md) for full details.
 
 </details>
 
-## Credits & license
+## Audio, assets & reproduction
 
-By **[LeoGuoLabs](https://x.com/LeoGuoLabs)**, built with Codex. Style-library
-inspiration: [LemoLab / lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)
-by [@lemomo_ai](https://x.com/lemomo_ai).
+- **Git stays lightweight:** Source code, open-licensed fonts, and small instrument samples live in Git. Full sample videos, voiceover WAVs, and timing manifests live in checksum-verified GitHub Releases.
+- **Honest sample replay:** Rebuilding a sample film word-for-word requires its original composition and source assets. Whiteboard Explainer includes a public demo fetcher (`scripts/fetch_demo.py`); other styles require an exported source bundle (`--replay-bundle`). See [methods/reproduction.md](methods/reproduction.md#portable-archives-and-acquisition).
+- **Real-person likeness:** Styles never bundle real people's faces as reusable assets. If your story features a real person, provide their portrait in your external project.
 
-Code, documentation and layout: [MIT](LICENSE). Original sample films and stills:
-[CC BY 4.0](MEDIA-LICENSE.md). Screenshot materials retain their
-[frame-source credits](docs/readme/README.md#frame-sources); fonts and instruments
-retain their own licenses. See [sample credits](styles/whiteboard/studio/CREDITS.md).
-[README design references and artwork notes](docs/readme/README.md).
+## License & acknowledgements
 
-Executable projects now include `doctor`, `check`, `preview`, `build`, `verify` and `serve` commands. The [capability table](styles/README.md#capabilities--能力与网页) separates public films, source access and rebuild scope. See [source bundle acquisition](methods/reproduction.md#portable-archives-and-acquisition).
+- **Code, documentation, and layout:** [MIT License](LICENSE)
+- **Original sample films and stills:** [CC BY 4.0](MEDIA-LICENSE.md)
+- **Third-party assets:** Bundled fonts, instrument samples, archival clips, and satellite imagery retain their original licenses and attributions. See [frame-source credits](docs/readme/README.md#frame-sources), [Whiteboard sample credits](styles/whiteboard/studio/CREDITS.md), and [README artwork notes](docs/readme/README.md).
+
+Created by **[LeoGuoLabs](https://x.com/LeoGuoLabs)** and built with OpenAI Codex. The visual style-library concept was inspired by **[LemoLab / lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)** by [@lemomo_ai](https://x.com/lemomo_ai).
+
+## Star history
+
+<a href="https://www.star-history.com/#leoguolabs/codex-film-studio&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=leoguolabs/codex-film-studio&type=Date" />
+  </picture>
+</a>
