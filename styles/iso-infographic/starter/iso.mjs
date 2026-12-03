@@ -202,9 +202,11 @@ export class Iso {
     if (!Number.isInteger(segments) || segments < 3 || profile.length < 2) {
       throw new RangeError('A revolved section needs two profile points and at least three segments');
     }
+    const start = o.start ?? 0, sweep = o.sweep ?? TAU;
+    if (!(sweep > 0 && sweep <= TAU)) throw new RangeError('Sweep must lie in (0, 2π]');
     const rings = profile.map(([radius, height]) =>
-      Array.from({length: segments}, (_, i) => {
-        const angle = TAU * i / segments;
+      Array.from({length: segments + 1}, (_, i) => {
+        const angle = start + sweep * i / segments;
         return [radius * Math.cos(angle), radius * Math.sin(angle), height];
       }));
     for (let band = 0; band + 1 < rings.length; band++) {
@@ -212,7 +214,7 @@ export class Iso {
       const paint = o.bands?.[band] ?? color;
       const tones = typeof paint === 'string' ? tri(paint) : paint;
       for (let i = 0; i < segments; i++) {
-        const j = (i + 1) % segments;
+        const j = i + 1;
         const quad = [lower[i], lower[j], upper[j], upper[i]];
         const center = quad[0].map((_, axis) => quad.reduce((sum, p) => sum + p[axis], 0) / 4);
         const world = this.w(...center);
@@ -220,6 +222,15 @@ export class Iso {
           : profile[band + 1][0] === 0 ? [lower[i], lower[j], upper[i]] : quad;
         this.add(world[0] + world[1] + world[2] + (o.bias ?? 0),
           () => this.face3(polygon, tones), o.layer ?? 1);
+      }
+    }
+    if (sweep < TAU && o.section) {
+      for (const index of [0, segments]) {
+        const edge = rings.map(ring => ring[index]);
+        const middle = edge[0].map((_, axis) => edge.reduce((sum, p) => sum + p[axis], 0) / edge.length);
+        const center = this.w(...middle);
+        this.add(center[0] + center[1] + center[2] + (o.bias ?? 0),
+          () => this.face3(edge, color, {both: true, color: o.section}), o.layer ?? 1);
       }
     }
   }
