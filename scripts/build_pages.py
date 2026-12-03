@@ -2,6 +2,7 @@
 """Build the style library and checksum-verified public sample previews."""
 import argparse
 import json
+import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
@@ -84,13 +85,13 @@ def prepare_public_document(text, mounts, base_path, web_preview=False):
     return text.replace('</style>', '</style>' + notice, 1)
 
 
-def write_gallery_preview(source, destination):
+def write_gallery_preview(source, destination, edge=960, quality=83):
     """Keep the source frame in Git and size its public copy for the gallery."""
     from PIL import Image
 
     with Image.open(source) as image:
-        image.thumbnail((960, 960), Image.Resampling.LANCZOS)
-        image.save(destination, 'JPEG', quality=83, optimize=True, progressive=True)
+        image.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+        image.save(destination, 'JPEG', quality=quality, optimize=True, progressive=True)
     if destination.stat().st_size >= source.stat().st_size:
         shutil.copyfile(source, destination)
 
@@ -193,7 +194,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     catalog = json.loads((ROOT / "styles.json").read_text())
     mounts = {}
     public_pages = []
-    pinned_image_links = {}
+    pinned_asset_links = {}
     for style in catalog["styles"]:
         if style.get('public_assets'):
             bundle = json.loads((ROOT / style['public_assets']).read_text())
@@ -209,27 +210,31 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         # A generic style landing page can ship independently of its local film.
         # Only these explicitly registered sources enter the public artifact.
         if landing := style.get("landing"):
-            pins = {suffix: pin for suffix in (".webp", ".avif")
+            pins = {suffix: pin for suffix in (".webp", ".avif", ".woff2")
                     if (pin := landing.get(f"pinned_{suffix[1:]}_revision"))}
-            if web_gallery and pins:
-                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in pins.values()):
-                    raise ValueError("Showcase artwork needs a full commit hash")
+            selected = landing.get("pinned_files", {})
+            revisions = {name: selected.get(name) or pins.get(Path(name).suffix)
+                         for name in landing["assets"]}
+            if web_gallery and (pins or selected):
+                if selected.keys() - revisions.keys():
+                    raise ValueError("Pinned files must be registered showcase assets")
+                if any(not re.fullmatch(r"[a-f0-9]{40}", pin) for pin in revisions.values() if pin):
+                    raise ValueError("Showcase assets need a full commit hash")
                 gallery = Path(landing["page"]).parent
                 raw_root = f"https://raw.githubusercontent.com{urlsplit(REPO).path}"
                 links = {}
-                for name in landing["assets"]:
-                    pin = pins.get(Path(name).suffix)
+                for name, pin in revisions.items():
                     if pin is None:
                         continue
                     retained = subprocess.check_output(["git", "show", f"{pin}:{name}"], cwd=ROOT)
                     if (ROOT / name).read_bytes() != retained:
-                        raise ValueError(f"Update the pinned showcase artwork revision for {name}")
-                    relative_image = Path(name).relative_to(gallery).as_posix()
-                    links[relative_image] = f"{raw_root}/{pin}/{name}"
-                landing["assets"] = [name for name in landing["assets"] if Path(name).suffix not in pins]
+                        raise ValueError(f"Update the pinned showcase asset revision for {name}")
+                    relative_asset = Path(os.path.relpath(name, gallery)).as_posix()
+                    links[relative_asset] = f"{raw_root}/{pin}/{name}"
+                landing["assets"] = [name for name in landing["assets"] if not revisions[name]]
                 for name in [landing["page"], *landing["assets"]]:
                     if Path(name).suffix in {".html", ".css", ".mjs"}:
-                        pinned_image_links[name] = links
+                        pinned_asset_links[name] = links
             files.extend((ROOT / name, name) for name in [landing["page"], *landing["assets"]])
         for key in ["preview", "preview_zh", "poster"]:
             if style.get(key):
@@ -277,9 +282,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                                                 for prefix in mounts.values()))
             rewritten = (migrated if path.suffix == '.json' else
                          prepare_public_document(migrated, mounts, base_path, web_preview))
-            for image_path, address in pinned_image_links.get(relative, {}).items():
+            for asset_path, address in pinned_asset_links.get(relative, {}).items():
                 for quote in ('"', "'"):
-                    rewritten = rewritten.replace(f"{quote}{image_path}{quote}", f"{quote}{address}{quote}")
+                    rewritten = rewritten.replace(f"{quote}{asset_path}{quote}", f"{quote}{address}{quote}")
             if rewritten != original:
                 path.write_text(rewritten, encoding='utf-8')
     if revision:
@@ -350,6 +355,22 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             total_bytes -= extra
             saved += extra
         print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
+    if web_gallery and total_bytes > 1_000_000_000:
+        # The gallery uses these stills as small cards. Render each smaller
+        # derivative from the tracked source so the JPEG is only encoded once.
+        gallery = output / "docs/readme/frames"
+        for card in sorted(gallery.glob("*.jpg"), key=lambda p: p.stat().st_size, reverse=True):
+            original = card.stat().st_size
+            candidate = card.with_suffix(".compact.jpg")
+            write_gallery_preview(ROOT / card.relative_to(output), candidate, edge=800, quality=78)
+            if candidate.stat().st_size < original:
+                candidate.replace(card)
+                total_bytes -= original - card.stat().st_size
+            else:
+                candidate.unlink()
+            if total_bytes <= 999_800_000:
+                break
+        print(f"Gallery card sizing brought the public site to {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
                          "Optimize the web previews before publishing.")
