@@ -85,13 +85,13 @@ def prepare_public_document(text, mounts, base_path, web_preview=False):
     return text.replace('</style>', '</style>' + notice, 1)
 
 
-def write_gallery_preview(source, destination):
+def write_gallery_preview(source, destination, edge=960, quality=83):
     """Keep the source frame in Git and size its public copy for the gallery."""
     from PIL import Image
 
     with Image.open(source) as image:
-        image.thumbnail((960, 960), Image.Resampling.LANCZOS)
-        image.save(destination, 'JPEG', quality=83, optimize=True, progressive=True)
+        image.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+        image.save(destination, 'JPEG', quality=quality, optimize=True, progressive=True)
     if destination.stat().st_size >= source.stat().st_size:
         shutil.copyfile(source, destination)
 
@@ -355,6 +355,22 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             total_bytes -= extra
             saved += extra
         print(f"Lossless image coding saved {saved:,} bytes; site size {total_bytes:,} bytes.")
+    if web_gallery and total_bytes > 1_000_000_000:
+        # The gallery uses these stills as small cards. Render each smaller
+        # derivative from the tracked source so the JPEG is only encoded once.
+        gallery = output / "docs/readme/frames"
+        for card in sorted(gallery.glob("*.jpg"), key=lambda p: p.stat().st_size, reverse=True):
+            original = card.stat().st_size
+            candidate = card.with_suffix(".compact.jpg")
+            write_gallery_preview(ROOT / card.relative_to(output), candidate, edge=800, quality=78)
+            if candidate.stat().st_size < original:
+                candidate.replace(card)
+                total_bytes -= original - card.stat().st_size
+            else:
+                candidate.unlink()
+            if total_bytes <= 999_800_000:
+                break
+        print(f"Gallery card sizing brought the public site to {total_bytes:,} bytes.")
     if total_bytes > 1_000_000_000:
         raise ValueError(f"Pages site exceeds the 1 GB budget: {total_bytes:,} bytes. "
                          "Optimize the web previews before publishing.")
