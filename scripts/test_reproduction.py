@@ -149,13 +149,25 @@ class ReproductionTests(unittest.TestCase):
                         'pixel-rpg': ('scripts/render.py', 'content/narration.json', 'lines', []),
                         'dark-keynote': ('scripts/render.mjs', 'content/score.json', 'events', []),
                         'scratch-film': ('render.py', 'film.json', 'notes', []),
-                        'double-exposure': ('scripts/render.py', 'film.json', 'shots', []),
                     }
                     if entry['id'] in contracts:
                         renderer, inputs, field, empty = contracts[entry['id']]
                         self.assertTrue((p / renderer).is_file())
                         self.assertTrue((p / entry['renderer_entry']).is_file())
                         self.assertEqual(json.loads((p / inputs).read_text())[field], empty)
+                        continue
+                    if entry['id'] == 'double-exposure':
+                        film = json.loads((p / 'film.json').read_text())
+                        self.assertEqual((film['duration'], film['shots']), (0, []))
+                        narration = json.loads((p / 'content/narration.json').read_text())
+                        self.assertEqual((narration['duration'], narration['lines']), (0, []))
+                        for name in (entry['render_script'], entry['renderer_entry'],
+                                     'lib/print.frag', 'lib/neutral.glsl', 'FOLEY.md',
+                                     'scripts/voice.py', 'scripts/ffmpeg_serial.py'):
+                            self.assertTrue((p / name).is_file(), name)
+                        self.assertIn('/*SUBJECT_HOOKS*/', (p / 'lib/print.frag').read_text())
+                        self.assertIn('from develop import Stage', (p / entry['render_script']).read_text())
+                        self.assertIn('moderngl==', (p / 'requirements.txt').read_text())
                         continue
                     if entry['id'] == 'isometric-route':
                         for name in (entry['renderer_entry'], entry['render_script'], 'scene.mjs', 'stage.mjs', 'iso.mjs'):
