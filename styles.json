@@ -4392,17 +4392,49 @@
         "project_creation": true,
         "scene_renderer": true,
         "published_demo": false,
-        "published_film": false,
+        "published_film": true,
         "material_proof": true,
         "locked_dependencies": true,
         "bundled_fonts": true,
         "audio_mix": true,
-        "original_source": "not-audited",
+        "original_source": "public-source-bundle",
         "sample_rebuild": "not-yet-revalidated",
         "new_film_scope": "style-tools-and-authored-scenes"
       },
-      "showcases": [],
-      "renderer_entry": "lib/stage.mjs"
+      "showcases": [
+        {
+          "id": "midnight-keynote-sound-edition",
+          "title": "Slatefold and Starfold",
+          "title_zh": "Slatefold 与 Starfold",
+          "page": "styles/dark-keynote/showcase/index.html",
+          "access": "release",
+          "media_manifest": "styles/dark-keynote/showcase/films.json"
+        }
+      ],
+      "renderer_entry": "lib/stage.mjs",
+      "preview": "docs/readme/frames/dark-keynote.jpg",
+      "preview_zh": "docs/readme/frames/dark-keynote.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "midnight-keynote-sound-edition",
+      "landing": {
+        "page": "styles/dark-keynote/showcase/index.html",
+        "assets": [
+          "styles/dark-keynote/showcase/credits.json",
+          "styles/dark-keynote/showcase/films.json",
+          "styles/dark-keynote/showcase/screening.css",
+          "styles/dark-keynote/showcase/screening.js",
+          "styles/dark-keynote/showcase/slatefold.jpg",
+          "styles/dark-keynote/showcase/slatefold.vtt",
+          "styles/dark-keynote/showcase/starfold.jpg",
+          "styles/dark-keynote/showcase/starfold.vtt"
+        ],
+        "card_action": "Watch the two films",
+        "card_action_zh": "观看两部短片",
+        "readme_action": "Screen the sound edition",
+        "readme_action_zh": "观看声音修订版",
+        "title": "Midnight Keynote",
+        "title_zh": "暗夜软件发布"
+      }
     },
     {
       "id": "scratch-film",

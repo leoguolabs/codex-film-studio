@@ -745,14 +745,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><img src="../docs/readme/frames/dark-keynote.jpg" alt="Midnight Keynote — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>67 / <code>dark-keynote</code></sub>
 <h3>Midnight Keynote</h3>
 <sub>暗夜软件发布</sub>
 <p>A software launch on a blue-black stage with timed interface motion and a travelling light.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
-<sub><a href="../styles/dark-keynote/STYLE.md">Style guide</a> · <a href="../styles/dark-keynote/prompt.txt">Prompt</a> · <a href="../styles/dark-keynote/starter">Project files</a></sub>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Screen the sound edition</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Style page</a> · <a href="../styles/dark-keynote/STYLE.md">Style guide</a> · <a href="../styles/dark-keynote/prompt.txt">Prompt</a> · <a href="../styles/dark-keynote/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
@@ -849,7 +849,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [铜钉地图漫画剧场 / Brass-Pin Atlas Theatre](comic-history/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en) · [Two paper histories](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [实时倒计时分屏 / Live Countdown Split-screen](countdown/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `local-source-bundle` | `not-yet-revalidated` |
 | [像素卡带剧场 / Cartridge Theatre](pixel-rpg/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
-| [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
+| [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) | `public-source-bundle` | `not-yet-revalidated` |
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 

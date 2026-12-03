@@ -715,13 +715,13 @@ Package readiness, public films, source access and rebuild scope are separate. A
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><img src="docs/readme/frames/dark-keynote.jpg" alt="Midnight Keynote — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>67 / <code>dark-keynote</code></sub>
 <h3>Midnight Keynote</h3>
 <sub>暗夜软件发布</sub>
 <p>A software launch on a blue-black stage with timed interface motion and a travelling light.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">Screen the sound edition</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en">▶ Watch online</a></p>
 </td>
 </tr>
 <tr>

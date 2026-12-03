@@ -715,13 +715,13 @@ codex plugin add codex-film-studio@visiontrail
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">预览待补充</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh"><img src="docs/readme/frames/dark-keynote.jpg" alt="暗夜软件发布 — 影片截图" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>67 / <code>dark-keynote</code></sub>
 <h3>暗夜软件发布</h3>
 <sub>Midnight Keynote</sub>
 <p>在近黑舞台上用游光、网格吸附和数字特写讲述软件发布。</p>
-<p><b>可执行制作包</b> · 尚无样片</p>
+<p><b>可执行制作包</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh">观看声音修订版</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh">▶ 在线播放</a></p>
 </td>
 </tr>
 <tr>

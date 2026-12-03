@@ -26,6 +26,7 @@ const categories = {
   'lidar-survey':['geography'], 'newsreel':['material'],
   'line-cutaway':['drawn','animation'],
   'precise-mechanism':['animation'],
+  'dark-keynote':['animation'],
   'exploded-teardown':['animation','material'],
   'halftone-dossier':['animation','material'],
   'prismatic-atlas':['animation'],
