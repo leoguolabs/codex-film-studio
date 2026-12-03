@@ -23,6 +23,20 @@ function carrier(x1,x2,y,t,scale=1) {
   const ang=t*7, r=4.8*scale;
   for(let x=x1+8;x<=x2-6;x+=32*scale){line([[x-r*Math.cos(ang),y-r*Math.sin(ang)],[x+r*Math.cos(ang),y+r*Math.sin(ang)]],1.45);}
 }
+// Project existing world geometry through a circular inspection glass. Draw
+// the selected mechanism at the same time as the main scene.
+function inspectionWindow(cx,cy,radius,focus,zoom,draw) {
+  if(!(radius>0 && zoom>0))throw new RangeError('Positive inspection radius and zoom required');
+  const clip='inspection-'+UID++, savedZoom=ZL, savedWeight=KS;
+  out('<defs><clipPath id="'+clip+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+radius+'"/></clipPath></defs>');
+  shape(E(cx,cy,radius+10),C.sun,3);
+  out('<g clip-path="url(#'+clip+')">');
+  fillOnly(R(cx-radius,cy-radius,2*radius,2*radius),C.wall);
+  out('<g transform="translate('+cx+' '+cy+') scale('+zoom+') translate('+(-focus[0])+' '+(-focus[1])+')">');
+  ZL=zoom; KS=zoom**-.65;
+  try{draw();}finally{ZL=savedZoom;KS=savedWeight;out('</g></g>');}
+  shape(E(cx,cy,radius),null,2);
+}
 function captionTicket(t) {
   const c=CUES.cues.find(k=>t>=k.start&&t<Math.min(k.end,k.speech_end+.32)); if(!c)return;
   const lines=Array.isArray(c.caption)?c.caption:[c.text];const fs=34;
