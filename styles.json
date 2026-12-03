@@ -4766,7 +4766,11 @@
         "card_action_zh": "滚动夜班桌面",
         "readme_action": "Scroll the desk and watch both films",
         "readme_action_zh": "滚动桌面，观看两部正片",
-        "readme_cover_to_landing": true
+        "readme_cover_to_landing": true,
+        "pinned_files": {
+          "styles/desktop-pixel/showcase/slipnote.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b",
+          "styles/desktop-pixel/showcase/foldline.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b"
+        }
       },
       "render_script": "scripts/render.mjs"
     }
