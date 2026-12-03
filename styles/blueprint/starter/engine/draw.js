@@ -19,9 +19,12 @@ export function clear() {
   f.fillStyle = '#000'; f.fillRect(0, 0, W, H);
   ov.setTransform(1, 0, 0, 1, 0, 0); ov.clearRect(0, 0, W, H);
 }
-// Paper point (with depth) → screen
+// Project individual vertices of a raised or tilted mechanism onto the sheet.
+export function onSheet(x, y, depth = 0) {
+  return [x + depth * proj.k * Math.cos(proj.a), y - depth * proj.k * Math.sin(proj.a)];
+}
 export function S(x, y, d = 0) {
-  if (d) { x += d * proj.k * Math.cos(proj.a); y -= d * proj.k * Math.sin(proj.a); }
+  if (d) [x, y] = onSheet(x, y, d);
   const dx = x - cam.x, dy = y - cam.y, c = Math.cos(cam.r), s = Math.sin(cam.r);
   return [(c * dx - s * dy) * cam.z + W / 2, (s * dx + c * dy) * cam.z + H / 2];
 }
@@ -62,6 +65,44 @@ export function line(pts, o = {}) {
   g.lineWidth = lw(o.w ?? LW.det); g.lineCap = o.cap || 'round'; g.lineJoin = 'round';
   if (o.dash) { g.setLineDash((DASH[o.dash] || o.dash).map(x => x * cam.z)); g.lineDashOffset = (o.dashOff || 0) * cam.z; } else g.setLineDash([]);
   pathScreen(g, P, o.d || 0, closed); g.stroke(); g.setLineDash([]);
+}
+// Draw the same working geometry at a second scale inside a paper-mounted
+// optical detail. Focus is a physical [x, y, depth] point on the mechanism.
+export function detailView(center, radius, focus, magnification, draw) {
+  if (!(radius > 0 && magnification > 0)) return;
+  const original = {...cam};
+  const [cx, cy] = S(...center), r = radius * cam.z;
+  const [px, py] = onSheet(...focus);
+  const scale = cam.z * magnification, c = Math.cos(cam.r), s = Math.sin(cam.r);
+  const dx = (cx - W / 2) / scale, dy = (cy - H / 2) / scale;
+  const outerNibs = NIBS.splice(0);
+  const contexts = [g, f, ov];
+  const projection = {...proj};
+  for (const ctx of contexts) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.filter = 'none';
+    if (ctx === ov) ctx.clearRect(cx-r, cy-r, 2*r, 2*r);
+    else {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(cx-r, cy-r, 2*r, 2*r);
+    }
+  }
+  try {
+    setCam({x: px - c * dx - s * dy, y: py + s * dx - c * dy, z: scale});
+    draw();
+    nibs();
+  } finally {
+    setCam(original);
+    Object.assign(proj, projection);
+    NIBS.length = 0;
+    NIBS.push(...outerNibs);
+    for (const ctx of contexts) ctx.restore();
+  }
 }
 // Hidden-line fill (paper colour)
 export function knock(pts, d = 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; pathScreen(g, pts, d, true); g.fill(); }
