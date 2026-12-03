@@ -42,6 +42,7 @@ const categories = {
   'pictogram-motion':['drawn','animation'],
   'urban-sketch':['drawn','material','animation'],
   'stick-explainer':['drawn','animation'],
+  'double-exposure':['material','animation'],
   'comic-history':['drawn','material','geography','animation'],
   'night-shift-cels':['drawn','animation'],
   'colored-pencil':['drawn','material','animation'],
