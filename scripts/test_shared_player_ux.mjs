@@ -8,6 +8,7 @@ class Element {
   getAttribute(name) { return this.attrs[name] ?? null; }
   toggleAttribute(name, value) { if (value) this.attrs[name] = ''; else delete this.attrs[name]; }
   addEventListener(name, callback) { const callbacks = this.events.get(name) ?? []; callbacks.push(callback); this.events.set(name, callbacks); }
+  dispatchEvent(event) { for (const callback of this.events.get(event.type) ?? []) callback(event); }
   async emit(name) { await Promise.all((this.events.get(name) ?? []).map(callback => callback({currentTarget: this}))); }
   append(child) { this.children.push(child); child.parent = this; }
   replaceChildren() { this.children = []; }

@@ -1,0 +1,108 @@
+{
+  "release": "three-screening-rooms-v1",
+  "archive": {
+    "name": "neon-tubes-programme.tar.gz",
+    "bytes": 114031,
+    "sha256": "2bb61a98444919bdaa45e6479648eea729fd8cbca7c677fd10172f194c2b0d0b",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/neon-tubes-programme.tar.gz"
+  },
+  "files": [
+    "media/cup.vtt",
+    "media/cup.webp",
+    "media/ferry-still-1.webp",
+    "media/ferry-still-2.webp",
+    "media/ferry-still-3.webp",
+    "media/ferry-still-4.webp",
+    "media/ferry.vtt",
+    "media/ferry.webp",
+    "media/films.json"
+  ],
+  "videos": [
+    {
+      "name": "ferry.mp4",
+      "bytes": 9428395,
+      "sha256": "c16865c322d30e7b31e4711954735d84d4a83c19357397928174872671ded886",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry.mp4"
+    },
+    {
+      "name": "cup.mp4",
+      "bytes": 9717305,
+      "sha256": "31a0930472e9655b8742df7e4965173436aa28671d46cc5bf4d93d4e0775baf3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup.mp4"
+    }
+  ],
+  "streams": [
+    {
+      "name": "ferry-original.m4a",
+      "bytes": 1197176,
+      "sha256": "8196c7c82062bff72ee79df244e2ebdc0a3c8eee32f77960f61f0413b612dfe3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-original.m4a"
+    },
+    {
+      "name": "ferry-score.m4a",
+      "bytes": 737437,
+      "sha256": "2cf808b196172a3c7925ee3a83426e649e5d999bcb29a42520efcce8aca77779",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-score.m4a"
+    },
+    {
+      "name": "ferry-effects.m4a",
+      "bytes": 730243,
+      "sha256": "e136c6cb5efc28df1ab3dae011da12c2731cde2fe7a02bd184cf238f43096c09",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-effects.m4a"
+    },
+    {
+      "name": "ferry-excerpt.mp4",
+      "bytes": 205322,
+      "sha256": "ac824ea54f1a46537cd1f7f92fa51f918ff200e4a307009bdf9efc954286e846",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-excerpt.mp4"
+    },
+    {
+      "name": "ferry-cut-1.webp",
+      "bytes": 256278,
+      "sha256": "b46b925ffa2408d2138508fa06f999ef81f28d154788cdbcd3707fe196ffb99b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-cut-1.webp"
+    },
+    {
+      "name": "ferry-cut-2.webp",
+      "bytes": 160116,
+      "sha256": "20fbc088dac98c7b818b96266d18264f2901a988f16ccd9a1b07890f2ed3fae2",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-cut-2.webp"
+    },
+    {
+      "name": "ferry-cut-3.webp",
+      "bytes": 222390,
+      "sha256": "a92bed7e1520ec2a60bc2821acfe19509874efb05b734e5509abed2a1be0ab82",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-cut-3.webp"
+    },
+    {
+      "name": "ferry-cut-4.webp",
+      "bytes": 232374,
+      "sha256": "e223a36eb63d0866476d61bb0c4819e522c8521becb53a58bdbbc11e1f1b4f78",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry-cut-4.webp"
+    },
+    {
+      "name": "cup-original.m4a",
+      "bytes": 1211444,
+      "sha256": "fb6c50a7447800d1460ca3ef5fe7b1177bbccc4adb9fb0ec1301d858e1790f62",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup-original.m4a"
+    },
+    {
+      "name": "cup-score.m4a",
+      "bytes": 659195,
+      "sha256": "2cf3995ef1cd8694ccb7f6d12123015d8e437fb53323201f2db0fb92076e09b5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup-score.m4a"
+    },
+    {
+      "name": "cup-effects.m4a",
+      "bytes": 668670,
+      "sha256": "ab78d7228f00ab5beafd08415973c334b63df478c6b96d7d24ace4417efd2c29",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup-effects.m4a"
+    },
+    {
+      "name": "cup-excerpt.mp4",
+      "bytes": 129041,
+      "sha256": "b98c65d86716e10657f73c0a3ad288c1d761dd02687e5c6084baad3e8b512c07",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup-excerpt.mp4"
+    }
+  ]
+}

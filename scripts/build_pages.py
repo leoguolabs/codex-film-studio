@@ -305,7 +305,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 for asset in landing["assets"]:
                     if Path(asset).parent == Path(landing["page"]).parent:
                         html = html.replace(f'"{Path(asset).name}"', f'"{Path(asset).name}?{query}"')
-                for asset in ['film-screening.css', 'film-screening.mjs']:
+                for asset in ['film-screening.css', 'film-screening.mjs', 'scroll-screening.css', 'scroll-screening.mjs']:
                     html = html.replace(f'"../../../catalog/{asset}"', f'"../../../catalog/{asset}?{query}"')
                 page.write_text(html, encoding="utf-8")
         # The shared prompt entry also appears on the legacy player and pages

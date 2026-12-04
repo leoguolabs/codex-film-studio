@@ -1253,6 +1253,57 @@
       "image": "docs/readme/frames/firefly-pointillism.jpg",
       "image_sha256": "6f56cb454bc1e3770db2eca6da08954f51eab935acd46b0f158c830efc872c59",
       "treatment": "Full decoded film frame, resized for the gallery."
+    },
+    {
+      "style": "countdown",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway.mp4",
+      "source_sha256": "bb3a937db30dbd1d1ddf1d5151204b33dab8da7fb220eac5bb167f32f6492764",
+      "title": "One Last Runway",
+      "title_zh": "最后一条跑道",
+      "seconds": 37.5,
+      "frame": 1125,
+      "fps": "30",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/countdown.jpg",
+      "image_sha256": "d2eff97eef6a626c52bbc9e4d027b17450a411a5fd778a4b036d481cdddd17e2",
+      "treatment": "Full decoded screening frame, resized for the gallery."
+    },
+    {
+      "style": "pixel-rpg",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell.mp4",
+      "source_sha256": "e3b0e8ad7493161024c09bd7eeb079cc8febb10bd74e7a2163e9a5baa1ae86a5",
+      "title": "The Fog Bell",
+      "title_zh": "雾钟",
+      "seconds": 45.5,
+      "frame": 1092,
+      "fps": "24",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/pixel-rpg.jpg",
+      "image_sha256": "744ab9231f9f6dbee3870446bc505f98995ca4ca13461b890159587480bface8",
+      "treatment": "Full decoded screening frame, resized for the gallery."
+    },
+    {
+      "style": "neon-tubes",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry.mp4",
+      "source_sha256": "c16865c322d30e7b31e4711954735d84d4a83c19357397928174872671ded886",
+      "title": "Last Ferry",
+      "title_zh": "末班渡船",
+      "seconds": 22.9,
+      "frame": 687,
+      "fps": "30",
+      "native_dimensions": [
+        1280,
+        720
+      ],
+      "image": "docs/readme/frames/neon-tubes.jpg",
+      "image_sha256": "27ea5b50e440e83f6855cd937ce56581fdfaf2ac28875f23165d5882d963c30c",
+      "treatment": "Full decoded screening frame, resized for the gallery."
     }
   ]
 }

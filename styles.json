@@ -4340,7 +4340,7 @@
         "project_creation": true,
         "scene_renderer": true,
         "published_demo": false,
-        "published_film": false,
+        "published_film": true,
         "material_proof": false,
         "locked_dependencies": false,
         "audio_mix": false,
@@ -4349,9 +4349,39 @@
         "new_film_scope": "style-tools-and-authored-scenes",
         "bundled_fonts": true
       },
-      "showcases": [],
+      "showcases": [
+        {
+          "id": "countdown-double-bill",
+          "title": "Screening room",
+          "title_zh": "双片放映",
+          "page": "styles/countdown/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/countdown/showcase/media/films.json"
+        }
+      ],
       "render_script": "scripts/render.py",
-      "renderer_entry": "scripts/render.py"
+      "renderer_entry": "scripts/render.py",
+      "landing": {
+        "page": "styles/countdown/showcase/index.html",
+        "assets": [
+          "styles/countdown/showcase/broadcast.woff2",
+          "styles/countdown/showcase/showcase.css",
+          "styles/countdown/starter/fonts/OFL-barlowcondensed.txt",
+          "catalog/scroll-screening.css",
+          "catalog/scroll-screening.mjs"
+        ],
+        "title": "Watch the landing",
+        "title_zh": "看主轮触地",
+        "card_action": "Watch the landing",
+        "card_action_zh": "看主轮触地",
+        "readme_cover_to_landing": true
+      },
+      "public_assets": "styles/countdown/demo-assets.json",
+      "preview": "docs/readme/frames/countdown.jpg",
+      "preview_zh": "docs/readme/frames/countdown.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "countdown-double-bill"
     },
     {
       "id": "pixel-rpg",
@@ -4372,7 +4402,7 @@
         "project_creation": true,
         "scene_renderer": true,
         "published_demo": false,
-        "published_film": false,
+        "published_film": true,
         "material_proof": false,
         "locked_dependencies": false,
         "bundled_fonts": true,
@@ -4381,9 +4411,39 @@
         "sample_rebuild": "not-yet-revalidated",
         "new_film_scope": "style-tools-and-authored-scenes"
       },
-      "showcases": [],
+      "showcases": [
+        {
+          "id": "pixel-rpg-double-bill",
+          "title": "Screening room",
+          "title_zh": "双片放映",
+          "page": "styles/pixel-rpg/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/pixel-rpg/showcase/media/films.json"
+        }
+      ],
       "render_script": "scripts/render.py",
-      "renderer_entry": "engine/stage.mjs"
+      "renderer_entry": "engine/stage.mjs",
+      "landing": {
+        "page": "styles/pixel-rpg/showcase/index.html",
+        "assets": [
+          "styles/pixel-rpg/showcase/cartridge.woff2",
+          "styles/pixel-rpg/showcase/showcase.css",
+          "styles/pixel-rpg/starter/engine/LICENSE-MIT.txt",
+          "catalog/scroll-screening.css",
+          "catalog/scroll-screening.mjs"
+        ],
+        "title": "Enter the cartridge",
+        "title_zh": "进入雾钟卡带",
+        "card_action": "Enter the cartridge",
+        "card_action_zh": "进入雾钟卡带",
+        "readme_cover_to_landing": true
+      },
+      "public_assets": "styles/pixel-rpg/demo-assets.json",
+      "preview": "docs/readme/frames/pixel-rpg.jpg",
+      "preview_zh": "docs/readme/frames/pixel-rpg.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "pixel-rpg-double-bill"
     },
     {
       "id": "dark-keynote",
@@ -5049,13 +5109,44 @@
         "captions": false,
         "bundled_fonts": false,
         "audio_mix": false,
-        "published_film": false,
+        "published_film": true,
         "published_demo": false,
         "original_source": "not-audited",
         "sample_rebuild": "not-yet-revalidated",
         "new_film_scope": "style-tools-and-authored-scenes",
         "project_creation": true
-      }
+      },
+      "landing": {
+        "page": "styles/neon-tubes/showcase/index.html",
+        "assets": [
+          "styles/neon-tubes/showcase/marquee.woff2",
+          "styles/neon-tubes/showcase/showcase.css",
+          "styles/visual-investigation/starter/fonts/OFL-Cormorant.txt",
+          "catalog/scroll-screening.css",
+          "catalog/scroll-screening.mjs"
+        ],
+        "title": "Walk the rainy pier",
+        "title_zh": "沿雨夜渡口漫步",
+        "card_action": "Walk the rainy pier",
+        "card_action_zh": "沿雨夜渡口漫步",
+        "readme_cover_to_landing": true
+      },
+      "public_assets": "styles/neon-tubes/demo-assets.json",
+      "showcases": [
+        {
+          "id": "neon-tubes-double-bill",
+          "title": "Screening room",
+          "title_zh": "双片放映",
+          "page": "styles/neon-tubes/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/neon-tubes/showcase/media/films.json"
+        }
+      ],
+      "preview": "docs/readme/frames/neon-tubes.jpg",
+      "preview_zh": "docs/readme/frames/neon-tubes.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "neon-tubes-double-bill"
     }
   ],
   "capability_schema_version": 2

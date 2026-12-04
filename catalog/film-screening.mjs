@@ -94,6 +94,7 @@ function choose(index) {
   failed = '';
   renderLanguage();
   player.load();
+  section.dispatchEvent(new CustomEvent('film-selected', {detail: film}));
 }
 play.addEventListener('click', async () => {
   if (!player.paused && !player.ended) { player.pause(); return; }
@@ -132,6 +133,7 @@ async function loadFilms() {
     choices.hidden = films.length < 2;
     manifestFailed = false;
     section.dataset.ready = 'true';
+    section.dispatchEvent(new CustomEvent('programme-loaded', {detail: manifest}));
   } catch (error) {
     // Keep usable native sources and offer an actual retry if metadata is unavailable.
     manifestFailed = true;
