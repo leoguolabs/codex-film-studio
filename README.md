@@ -129,8 +129,9 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="styles/countdown/STYLE.md"><img src="docs/readme/motion/countdown.gif" alt="Live Countdown Split-screen — animated film preview" width="240"></a><br>
-<a href="styles/countdown/STYLE.md"><strong>Live Countdown Split-screen</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en"><img src="docs/readme/motion/countdown.gif" alt="Live Countdown Split-screen — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en"><strong>Live Countdown Split-screen</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 </tr>
 <tr>
@@ -467,8 +468,9 @@ Preview to come<br>
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="styles/pixel-rpg/STYLE.md"><img src="docs/readme/motion/pixel-rpg.gif" alt="Cartridge Theatre — animated film preview" width="240"></a><br>
-<a href="styles/pixel-rpg/STYLE.md"><strong>Cartridge Theatre</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en"><img src="docs/readme/motion/pixel-rpg.gif" alt="Cartridge Theatre — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en"><strong>Cartridge Theatre</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#films"><img src="docs/readme/motion/microgame.gif" alt="Microgame Frenzy — animated film preview" width="240"></a><br>
@@ -505,8 +507,9 @@ Preview to come<br>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
-Preview to come<br>
-<a href="styles/neon-tubes/STYLE.md"><strong>Rainlit Glass</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en"><img src="docs/readme/frames/neon-tubes.jpg" alt="Rainlit Glass — film frame" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en"><strong>Rainlit Glass</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 </tr>
 </table>

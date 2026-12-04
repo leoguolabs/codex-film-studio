@@ -1,0 +1,38 @@
+@font-face { font-family:Marquee; src:url(marquee.woff2) format("woff2"); font-style:italic; font-display:swap; }
+:root { --ground:#0d1519; --paper:#152226; --ink:#e6eeeb; --accent:#87e0d3; --button-ink:#102725; --line:#546566; --selected:#9ad8ce; --selected-ink:#122723; --radius:2em; --mono:"SFMono-Regular",Consolas,monospace; --display:Georgia,"Songti SC",serif; --gutter:clamp(20px,5.8vw,110px); }
+.pinned { background:#050909; }
+header { background:#080e0f; border-bottom:1px solid #263234; }
+.quayside { flex:1; position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; background:radial-gradient(ellipse at 60% 55%,#182123,transparent 63%),#060b0c; }
+.signboard { position:absolute; inset:0 0 0 25%; z-index:-2; display:grid; align-items:center; }
+.signboard .picture { width:100%; height:100%; background:transparent; }
+.signboard img,.signboard canvas { object-fit:cover; object-position:52% 50%; }
+.signboard::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#060b0c 0%,#060b0cd5 6%,transparent 44%),linear-gradient(0deg,#060b0cbf,transparent 20%,transparent 88%,#060b0c55); }
+.marquee { width:42%; padding-left:var(--gutter); color:#f2e8d3; }
+.pier-name,.sign-caption { display:flex; align-items:center; gap:.8em; color:#b4d9cd; font:.75rem/1.25 var(--mono); text-transform:uppercase; letter-spacing:.13em; }
+.pier-name i,.sign-caption i { border-radius:50%; width:6px; height:6px; background:#7be7d2; box-shadow:0 0 8px #7be7d2; }
+.marquee h1 { font:italic 400 clamp(6rem,11.7vw,14rem)/.65 Marquee,Georgia,serif; letter-spacing:-.06em; margin:.22em 0 .28em -.04em; }
+.marquee h1 em { font:inherit; color:#c1e7d9; margin-left:.16em; }
+.marquee .brief { color:#cbcec2; max-width:28ch; }
+.marquee .watch { color:#eab491; margin-top:1.2em; }
+.sign-caption { position:absolute; bottom:1.5em; right:var(--gutter); background:#061012b8; padding:.5em .8em; }
+.journey-foot { border-top:1px solid #364445; background:#0b1314; }
+.stops i { border-radius:50%; }
+.stops [aria-pressed=true] i { box-shadow:0 0 7px #87e0d3; }
+.room h2,.craft h2 { font-family:Marquee,Georgia,"Songti SC",serif; font-style:italic; font-size:clamp(2.8rem,6vw,7.2rem); }
+:lang(zh-CN) .marquee h1 { font-family:"Songti SC",SimSun,serif; font-size:clamp(4.6rem,8.1vw,10rem); font-style:normal; line-height:.98; }
+:lang(zh-CN) .marquee h1 em { margin-left:.34em; }
+@media(max-width:760px) {
+  .quayside { flex-direction:column; align-items:stretch; justify-content:center; }
+  .marquee { width:100%; padding:10px var(--gutter); position:relative; }
+  .marquee h1 { margin:.14em 0 .13em; font-size:clamp(4.2rem,17.5vw,6.4rem); line-height:.9; }
+  .marquee h1 span,.marquee h1 em { display:inline; }
+  .marquee h1 em { margin-left:.12em; }
+  .marquee .brief { font-size:.88rem; max-width:39ch; }
+  .marquee .watch { margin-top:.48em; font-size:.81rem; }
+  .signboard { position:relative; inset:auto; width:100%; order:2; z-index:0; }
+  .signboard .picture { height:auto; }
+  .signboard::after { background:linear-gradient(180deg,#060b0c 0%,transparent 17%,transparent 90%,#060b0c); }
+  .sign-caption { z-index:1; bottom:.5em; font-size:.62rem; }
+  :lang(zh-CN) .marquee h1 { font-size:clamp(2.8rem,12vw,4.7rem); }
+  :lang(zh-CN) .marquee h1 em { margin:0; }
+}

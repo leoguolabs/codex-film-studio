@@ -1,0 +1,42 @@
+@font-face { font-family:Cartridge; src:url(cartridge.woff2) format("woff2"); font-display:swap; }
+:root { --ground:#eadfbb; --paper:#d8cca6; --ink:#222e39; --accent:#963d30; --button-ink:#fff0c9; --line:#817a66; --mono:"Courier New",monospace; --display:Georgia,"Songti SC",serif; --gutter:clamp(20px,5vw,90px); }
+.pinned { background-color:#e9dfbc; background-image:radial-gradient(#a3986b55 .7px,transparent .8px); background-size:4px 4px; }
+header { border-bottom:2px solid var(--ink); }
+.mast { font-family:Cartridge,var(--mono); letter-spacing:.02em; font-size:.85rem; }
+.sleeve { width:100%; max-width:1690px; margin:auto; padding:25px var(--gutter); }
+.sleeve-head { display:flex; align-items:center; gap:.75em; font:700 .85rem var(--mono); letter-spacing:.05em; padding-bottom:8px; border-bottom:4px double var(--ink); }
+.sleeve-head span:first-child,.sleeve-head span:last-child { color:var(--accent); }
+.cartridge { display:grid; grid-template-columns:minmax(0,.74fr) minmax(0,1.5fr); gap:clamp(24px,4vw,84px); align-items:center; padding-top:clamp(14px,2.8vw,45px); }
+.bell-icon { width:clamp(35px,4.2vw,75px); image-rendering:pixelated; }
+.box-copy h1 { font:normal clamp(3.7rem,6.3vw,7.3rem)/.81 Cartridge,var(--mono); letter-spacing:-.065em; text-transform:uppercase; margin: .12em 0 .32em; }
+.box-copy h1 em { font-style:normal; color:var(--accent); }
+.box-copy .watch { margin-top:1.15em; }
+.game { border:3px solid #282d39; padding:clamp(8px,1.2vw,20px); background:#495166; box-shadow:4px 4px 0 #222e39,8px 8px 0 #a19a80; }
+.game-edge,.game-status { display:flex; align-items:center; justify-content:space-between; gap:1em; font:normal .82rem Cartridge,var(--mono); color:#e2e3cc; }
+.game-edge { margin-bottom:10px; letter-spacing:.1em; }
+.game-edge i { display:block; height:5px; width:15%; background:repeating-linear-gradient(90deg,#8990a2 0 6px,transparent 6px 10px); }
+.game .picture { border:3px solid #171c2a; image-rendering:pixelated; }
+.game-status { margin-top:9px; justify-content:start; font-family:var(--mono); }
+.game-status > :last-child { margin-left:auto; color:#ffcd61; letter-spacing:.1em; }
+.game-status b { color:#ffc669; }
+.journey-foot { border-top:4px double var(--ink); }
+.stops i { transform:rotate(45deg); }
+.screen,.craft img { image-rendering:pixelated; }
+.room h2,.room h3 { font-weight:bold; }
+:lang(zh-CN) .box-copy h1 { font-family:"Songti SC","SimSun",serif; font-size:clamp(4.3rem,7.5vw,9rem); font-weight:900; line-height:.98; }
+@media(max-width:760px) {
+  .sleeve { padding-block:14px; }
+  .sleeve-head { font-size:.75rem; justify-content:center; }
+  .cartridge { grid-template-columns:1fr; gap:1rem; }
+  .box-copy { display:grid; grid-template-columns:1fr auto; gap:.3rem .75rem; align-items:center; }
+  .box-copy h1 { grid-row:1; grid-column:1; margin:0; font-size:clamp(2.65rem,11.6vw,5rem); }
+  .box-copy h1 span,.box-copy h1 em { display:inline; }
+  .box-copy h1 span::after { content:' '; }
+  .bell-icon { grid-column:2; grid-row:1; width:35px; }
+  .box-copy .brief { font-size:.85rem; max-width:100%; }
+  .box-copy .watch { font-size:.76rem; margin:0; }
+  .game { padding:7px; }
+  .game-edge { font-size:.65rem; margin-bottom:5px; }
+  .game-status { margin-top:5px; font-size:.72rem; }
+  :lang(zh-CN) .box-copy h1 { font-size:3.6rem; }
+}

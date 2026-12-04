@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>One Last Runway · Live Countdown Split-screen | Codex Film Studio</title>
+    <meta name="description" content="The broadcast clock is set to the first visible tyre smoke. Scroll through the camera cuts, then listen for the call.">
+    <link rel="icon" href="../../../catalog/mark.svg">
+    <link rel="stylesheet" href="../../../catalog/scroll-screening.css">
+    <link rel="stylesheet" href="showcase.css">
+    <script type="module" src="../../../catalog/agent-start.mjs"></script>
+    <script type="module" src="../../../catalog/scroll-screening.mjs"></script>
+    <script type="module" src="../../../catalog/film-screening.mjs"></script>
+  </head>
+  <body class="countdown">
+    <main>
+      <section class="journey" aria-label="Live Countdown Split-screen" data-aria-zh="实时倒计时分屏">
+        <div class="pinned">
+          <header><a class="back" href="../../../?lang=en#library">← <span data-zh="全部风格">All styles</span></a><span class="mast"><span data-zh="实时倒计时分屏">Live Countdown Split-screen</span></span>
+            <button id="language" type="button" lang="zh-CN">中文</button>
+          </header>
+          <div class="broadcast">
+            <div class="headline">
+              <p class="slug"><i></i> STS–133 <b>/</b> NASA TV</p>
+              <h1><span data-zh="最后一条">One last</span><em data-zh="跑道。">runway.</em></h1>
+              <p class="brief" data-zh="以画面里第一缕轮胎烟为零点。滚过几个机位，再听解说员何时喊出触地。">The broadcast clock is set to the first visible tyre smoke. Scroll through the camera cuts, then listen for the call.</p><a class="watch" href="#screening" data-zh="观看双片 ↘">Watch the films ↘</a>
+            </div>
+            <div class="monitor">
+              <div class="monitor-cap"><span>STS–133 / KSC</span><span data-zh="着陆重放">Landing replay</span>
+              </div>
+              <div class="picture">
+                <img id="still" fetchpriority="high" src="media/runway-still-1.webp" alt="">
+                <canvas id="sequence" width="640" height="360" aria-hidden="true"></canvas>
+              </div>
+              <div class="clock">
+                <output id="clock">T−27.3</output><span id="scene-name">Approach</span>
+              </div>
+              <div class="ruler" aria-hidden="true"><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="journey-foot">
+            <p><span aria-hidden="true">↓</span><span data-zh="滚动至主轮触地">Scroll to touchdown</span></p>
+            <div class="stops" role="group" aria-label="Scroll scenes" data-aria-zh="滚动场景">
+              <button type="button" data-stop="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="进近">Approach</span></button>
+              <button type="button" data-stop="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="九格">Nine feeds</span></button>
+              <button type="button" data-stop="2" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="接地">Contact</span></button>
+              <button type="button" data-stop="3" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="滑跑">Rollout</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="screening" tabindex="-1" data-film-screening="media/films.json" class="room">
+        <div class="room-title">
+          <h2><span data-zh="着陆放映室">The screening room</span></h2>
+          <div data-film-choices>
+          </div>
+        </div>
+        <div class="projector">
+          <div class="screen">
+            <video controls playsinline preload="none" poster="media/runway.webp"></video>
+          </div>
+          <aside>
+            <p class="meta" data-film-meta></p>
+            <h3 data-film-title>One Last Runway</h3>
+            <p id="synopsis"></p>
+            <p class="transport">
+            <button data-film-play type="button"><span data-zh="播放影片">Play film</span></button><a data-film-download><span data-zh="打开 MP4 ↗">Open MP4 ↗</span></a></p>
+            <p data-film-status hidden></p>
+            <h4><span data-zh="章节跳转">Scene selection</span></h4>
+            <div id="chapters">
+            </div>
+          </aside>
+        </div>
+        <div class="companions">
+          <details id="transcript">
+            <summary><span data-zh="英文台词本">English transcript</span></summary>
+            <ol></ol>
+          </details>
+          <details id="excerpt">
+            <summary><span data-zh="无声动态片段">Silent moving excerpt</span></summary>
+            <video muted loop controls playsinline preload="none"></video>
+          </details>
+        </div>
+        <div class="listening">
+          <h3><span data-zh="单听声轨">Listen to the tracks</span></h3>
+          <div id="tracks">
+          </div>
+          <audio controls preload="none"></audio>
+        </div>
+      </section>
+      <section class="craft">
+        <img loading="lazy" src="media/runway-still-2.webp" alt="">
+        <div>
+          <h2><span data-zh="主轮离地的最后一段距离">The last thirty metres</span></h2>
+          <p data-zh="剪一次镜头，就可能错过轮胎触地。分屏把进近、侧面和时钟留在同一眼里。到零点，画面之间的缝隙合上，只剩跑道。">A camera cut can hide the instant of contact. The split screen keeps the approach, the side view and the clock in sight together. At zero the gutters close around the landing.</p>
+          <details>
+            <summary><span data-zh="用这个风格拍片">Make a film in this style</span></summary>
+            <film-agent-start style-id="countdown"></film-agent-start>
+          </details>
+          <details>
+            <summary><span data-zh="制作与素材来源">Credits &amp; sources</span></summary>
+            <p data-zh="档案影像与电视原声来自 NASA。火星影像来自 NASA/JPL-Caltech，人物照片由 NASA/Bill Ingalls 拍摄，地图来自 NASA/JPL-Caltech/亚利桑那大学。两片内标明档案、补录旁白与原创配乐。">Images and broadcast audio from NASA. Mars images from NASA/JPL-Caltech, portrait by NASA/Bill Ingalls, map by NASA/JPL-Caltech/University of Arizona. The archive, additional narration and original scores are identified in each film.</p>
+            <p class="links"><a href="https://www.nasa.gov/mission/sts-133/">STS-133 · NASA</a> · <a href="https://pds-imaging.jpl.nasa.gov/volumes/mars2020.html">Mars 2020 · PDS</a></p>
+          </details>
+        </div>
+      </section>
+      <footer><a class="back" href="../../../?lang=en#library">← <span data-zh="全部风格">All styles</span></a><a href="#screening"><span data-zh="回到放映区 ↑">Return to the films ↑</span></a>
+      </footer>
+    </main>
+  </body>
+</html>

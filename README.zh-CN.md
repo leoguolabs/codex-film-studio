@@ -129,8 +129,9 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="styles/countdown/STYLE.md"><img src="docs/readme/motion/countdown.gif" alt="实时倒计时分屏 — 样片动图" width="240"></a><br>
-<a href="styles/countdown/STYLE.md"><strong>实时倒计时分屏</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=zh"><img src="docs/readme/motion/countdown.gif" alt="实时倒计时分屏 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=zh"><strong>实时倒计时分屏</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 <tr>
@@ -467,8 +468,9 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="styles/pixel-rpg/STYLE.md"><img src="docs/readme/motion/pixel-rpg.gif" alt="像素卡带剧场 — 样片动图" width="240"></a><br>
-<a href="styles/pixel-rpg/STYLE.md"><strong>像素卡带剧场</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=zh"><img src="docs/readme/motion/pixel-rpg.gif" alt="像素卡带剧场 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=zh"><strong>像素卡带剧场</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/microgame.gif" alt="极速微游戏 — 样片动图" width="240"></a><br>
@@ -505,8 +507,9 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-预览待补充<br>
-<a href="styles/neon-tubes/STYLE.md"><strong>雨街霓虹</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=zh"><img src="docs/readme/frames/neon-tubes.jpg" alt="雨街霓虹 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=zh"><strong>雨街霓虹</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 </table>

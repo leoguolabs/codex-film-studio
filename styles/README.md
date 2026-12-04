@@ -723,25 +723,25 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en"><img src="../docs/readme/frames/countdown.jpg" alt="Live Countdown Split-screen — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>65 / <code>countdown</code></sub>
 <h3>Live Countdown Split-screen</h3>
 <sub>实时倒计时分屏</sub>
 <p>Multiple views of one event share a live clock and collapse to one picture at zero.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
-<sub><a href="../styles/countdown/STYLE.md">Style guide</a> · <a href="../styles/countdown/prompt.txt">Prompt</a> · <a href="../styles/countdown/starter">Project files</a></sub>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en#screening">Screening room</a> · <a href="../styles/countdown/STYLE.md">Style guide</a> · <a href="../styles/countdown/prompt.txt">Prompt</a> · <a href="../styles/countdown/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en"><img src="../docs/readme/frames/pixel-rpg.jpg" alt="Cartridge Theatre — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>66 / <code>pixel-rpg</code></sub>
 <h3>Cartridge Theatre</h3>
 <sub>像素卡带剧场</sub>
 <p>An indexed 16-bit RPG with portrait dialogue, palette eras and an original chip score.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
-<sub><a href="../styles/pixel-rpg/STYLE.md">Style guide</a> · <a href="../styles/pixel-rpg/prompt.txt">Prompt</a> · <a href="../styles/pixel-rpg/starter">Project files</a></sub>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening">Screening room</a> · <a href="../styles/pixel-rpg/STYLE.md">Style guide</a> · <a href="../styles/pixel-rpg/prompt.txt">Prompt</a> · <a href="../styles/pixel-rpg/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
@@ -844,14 +844,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en"><img src="../docs/readme/frames/neon-tubes.jpg" alt="Rainlit Glass — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>76 / <code>neon-tubes</code></sub>
 <h3>Rainlit Glass</h3>
 <sub>雨街霓虹</sub>
 <p>Switched glass figures and shop signs reflected on a rainy street.</p>
-<p><b>Material toolkit</b> · No sample yet</p>
-<sub><a href="../styles/neon-tubes/STYLE.md">Style guide</a> · <a href="../styles/neon-tubes/prompt.txt">Prompt</a> · <a href="../styles/neon-tubes/starter">Project files</a></sub>
+<p><b>Material toolkit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en#screening">Screening room</a> · <a href="../styles/neon-tubes/STYLE.md">Style guide</a> · <a href="../styles/neon-tubes/prompt.txt">Prompt</a> · <a href="../styles/neon-tubes/starter">Project files</a></sub>
 </td>
 </tr>
 </table>
@@ -924,8 +924,8 @@ Ask your Agent to open local showcases and check their retained project files.
 | [黑白漫画分格 / Moving Manga Panels](manga-panels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en) · [Moving Manga Panels · Sound Edition](https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#reel) | `local-source-bundle` | `not-yet-revalidated` |
 | [夜班赛璐璐 / Night Shift Cels](night-shift-cels/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en) · [After Hours Double Feature](https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [铜钉地图漫画剧场 / Brass-Pin Atlas Theatre](comic-history/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en) · [Two paper histories](https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
-| [实时倒计时分屏 / Live Countdown Split-screen](countdown/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `local-source-bundle` | `not-yet-revalidated` |
-| [像素卡带剧场 / Cartridge Theatre](pixel-rpg/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
+| [实时倒计时分屏 / Live Countdown Split-screen](countdown/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en) · [Screening room](https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
+| [像素卡带剧场 / Cartridge Theatre](pixel-rpg/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en) · [Screening room](https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
 | [暗夜软件发布 / Midnight Keynote](dark-keynote/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) · [Slatefold and Starfold](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening) | `public-source-bundle` | `not-yet-revalidated` |
 | [胶片直刻 / Emulsion Needle](scratch-film/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) · [The Quiet Surface / One Wing Down](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening) | `public-source-bundle` | `clip` |
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
@@ -935,7 +935,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [萤光点彩 / Firefly Nocturne](firefly-pointillism/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en) · [Two films after dark](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [流线图志 / Streamline Atlas](streamline-atlas/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [Wind & Water · Two chart films](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [荧光示波器 / Phosphor Scope](phosphor-scope/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en) · [Two studies on glass](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
-| [雨街霓虹 / Rainlit Glass](neon-tubes/README.md) | `toolkit-ready` | Included / 已有 | Not published / 未发布 | `not-audited` | `not-yet-revalidated` |
+| [雨街霓虹 / Rainlit Glass](neon-tubes/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en) · [Screening room](https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |
 
 ## What is complete / 已完成什么
 
