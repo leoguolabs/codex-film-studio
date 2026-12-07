@@ -2,6 +2,7 @@
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -29,8 +30,9 @@ LANG_LABELS = {'en': 'EN', 'zh': '简体中文', LANGUAGE: '繁體中文', 'ja':
 AUTHOR_PROFILES = [AUTHOR, 'https://github.com/leoguolabs']
 SITE_IMAGE = 'catalog/social-card.jpg'
 SITE_IMAGE_ALT = 'Codex Film Studio — animation and video styles'
-KEYWORDS = ['OpenAI Codex', 'AI video', 'animated explainer video', 'whiteboard animation',
-            'motion graphics', 'programmatic video', 'video as code', 'agent skills']
+KEYWORDS = ['OpenAI Codex', 'Claude Code', 'Cursor AI', 'AI coding agent', 'AI video',
+            'animated explainer video', 'whiteboard animation', 'motion graphics',
+            'programmatic video', 'video as code', 'agent skills']
 
 
 def site_base(origin, base_path):
@@ -157,6 +159,13 @@ def metadata(source, title, description, url, image, lang='en', alternates=None,
     if graph:
         payload = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
         tags.append(f'<script type="application/ld+json">{payload}</script>')
+    cf_token = os.environ.get('CF_WEB_ANALYTICS_TOKEN', '').strip()
+    if cf_token:
+        beacon = json.dumps({'token': cf_token})
+        tags.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{escape(beacon, quote=True)}\'></script>')
+    plausible_domain = os.environ.get('PLAUSIBLE_DOMAIN', '').strip()
+    if plausible_domain:
+        tags.append(f'<script defer data-domain="{escape(plausible_domain, quote=True)}" src="https://plausible.io/js/script.js"></script>')
     return re.sub(r'</head\s*>', lambda _: '\n' + '\n'.join(tags) + '\n</head>', source, count=1, flags=re.I)
 
 
@@ -697,9 +706,9 @@ def render_make_film(base, prefix, lang, date, revision):
     home = base + LANG_PREFIX.get(lang, '')
     rel = 'guides/make-a-film-with-codex/'
     if lang in ('zh', LANGUAGE):
-        heading = '如何用 Codex 制作动画视频与影片（完整开源工作流）'
-        desc = '用 OpenAI Codex 与开源风格库制作可编辑的动画视频、白板解说与短片：含环境配置、可直接复制的 Prompt 简报模板、配音字幕对齐与渲染审片全流程。'
-        intro = 'Codex Film Studio 是开源的视频风格与制作流程库，内置 76 种可执行视觉风格。你只需用自然语言描述影片主题、风格与时长，Codex 就会在本地工作区建立独立项目，完成脚本、分镜、动画代码、旁白字幕对齐，并输出可复查的 MP4 与可编辑工程。'
+        heading = '如何用 AI Coding Agent（Codex / Claude Code / Cursor）制作动画视频'
+        desc = '不限于 Codex——支持 Claude Code、Cursor、Windsurf、Gemini CLI 等任意 Coding Agent 的 76 种开源动画风格工作流：含环境配置、通用 Prompt 模板、配音字幕对齐与审片全流程。'
+        intro = 'Codex Film Studio 是一套面向所有 AI Coding Agent 的开源视频风格与制作流程库（支持 OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等），内置 76 种可执行视觉风格。用自然语言描述影片，Agent 即可在本地独立项目中完成脚本、动画、配音字幕对齐，并交付可复查的 MP4 与可编辑工程。'
         sections = [
             ('为什么用 Codex 做动画视频：核心优势与适用场景', '传统黑盒 AI 视频生成工具往往难以修改单句台词、精确对齐字幕或保证多镜头角色一致；而手写代码（如纯 Remotion / Manim / FFmpeg）又需要大量样板工程。Codex Film Studio 把两者结合：每种风格都有完整的镜头规则、渲染器与校验脚本，让 Coding Agent 像专业制片团队一样交付可随时二次修改的本地工程和 MP4 成片。'),
             ('第一步：准备 Codex 与完整制作仓库', f'安装并打开 Codex，克隆<a href="{REPO}">完整仓库</a>并在本地 Codex 会话中打开该目录；也可以按<a href="{REPO}/blob/main/docs/plugin.md">插件安装说明</a>安装已发布版本。所需依赖随风格而异，常见的白板与 2D 动画制作需要 Node.js、Python 3 和 FFmpeg。请让 Agent 自动检查依赖并创建外部独立项目，切勿只复制 Skill 文件夹。'),
@@ -711,9 +720,9 @@ def render_make_film(base, prefix, lang, date, revision):
         edit_label = '用已有素材剪片、加字幕和配乐'
         caption = '白板样片剧照'
     elif lang == 'ja':
-        heading = 'Codex で映像・アニメーション動画を制作する方法（完全オープンソース手順）'
-        desc = 'OpenAI Codex と 76 種のオープンソーススタイルで編集可能なアニメーション動画・ホワイトボード解説を制作。環境構築、コピペ用プロンプト、字幕同期、品質チェックまで解説。'
-        intro = 'Codex Film Studio は 76 種類の実行可能な映像スタイルを収めたオープンソース制作ワークフロー集です。作りたいテーマ・スタイル・尺を自然言語で伝えるだけで、Codex がローカルに独立プロジェクトを構築し、脚本・作画・ナレーション字幕同期・検証済み MP4 と編集可能プロジェクトを納品します。'
+        heading = 'AI コーディング Agent（Codex・Claude Code・Cursor）でアニメーション動画を制作する方法'
+        desc = 'OpenAI Codex に限らず Claude Code・Cursor・Windsurf・Gemini CLI など任意の Agent で使える 76 種のオープンソース動画スタイル。環境構築、汎用プロンプト、字幕同期まで完全解説。'
+        intro = 'Codex Film Studio は OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI などファイル操作とコマンド実行ができるあらゆる AI コーディング Agent に対応したオープンソース制作ワークフロー集です。'
         sections = [
             ('Codex でアニメーション動画を制作する強み', '一般的なブラックボックス型 AI 動画生成ツールはセリフ修正や字幕の厳密な同期が困難です。一方、Codex Film Studio はスタイル別の演出ルールとローカルレンダラーを備え、コーディング Agent が編集可能なソース一式と MP4 を同時に納品するため、部分的な再編集やシリーズ量産に適しています。'),
             ('ステップ 1：Codex と完全なリポジトリを準備する', f'Codex をインストールして開き、<a href="{REPO}">リポジトリ全体</a>をクローンしてローカルチャットで開きます。<a href="{REPO}/blob/main/docs/plugin.md">公開プラグインの導入ガイド</a>も利用可能です。ホワイトボードや 2D アニメ制作には通常 Node.js・Python 3・FFmpeg が必要です。Skill フォルダだけをコピーせず、Agent に環境確認と外部プロジェクト作成を任せてください。'),
@@ -725,9 +734,9 @@ def render_make_film(base, prefix, lang, date, revision):
         edit_label = '既存映像のカット編集・字幕付け・BGMミックスを行う'
         caption = 'ホワイトボード・サンプル映像フレーム'
     elif lang == 'hi':
-        heading = 'Codex के साथ फ़िल्म या एनिमेटेड वीडियो कैसे बनाएँ (संपूर्ण ओपन-सोर्स गाइड)'
-        desc = 'OpenAI Codex और 76 ओपन-सोर्स शैलियों के साथ संपादन-योग्य एनिमेटेड वीडियो, व्हाइटबोर्ड एक्सप्लेनर और शॉर्ट फ़िल्में बनाएँ: सेटअप, कॉपी-पेस्ट ब्रीफ़ टेम्पलेट, वॉइसओवर सिंक और QA।'
-        intro = 'Codex Film Studio 76 निष्पादन-योग्य वीडियो शैलियों और प्रोडक्शन वर्कफ़्लो की ओपन-सोर्स लाइब्रेरी है। सहज भाषा में अपनी फ़िल्म का विषय, शैली और अवधि लिखें; Codex अलग लोकल प्रोजेक्ट बनाता है, स्क्रिप्ट, दृश्य, नैरेशन व कैप्शन सिंक करता है, और समीक्षा-योग्य MP4 के साथ संपादन-योग्य प्रोजेक्ट देता है।'
+        heading = 'AI कोडिंग एजेंट (Codex, Claude Code, Cursor) से एनिमेटेड वीडियो कैसे बनाएँ'
+        desc = 'केवल Codex ही नहीं — OpenAI Codex, Claude Code, Cursor, Windsurf और Gemini CLI जैसे किसी भी कोडिंग एजेंट के साथ 76 ओपन-सोर्स शैलियों में संपादन-योग्य एनिमेटेड वीडियो बनाएँ।'
+        intro = 'Codex Film Studio सभी AI कोडिंग एजेंट्स (Codex, Claude Code, Cursor, Windsurf, Gemini CLI) के लिए 76 निष्पादन-योग्य वीडियो शैलियों और प्रोडक्शन वर्कफ़्लो की ओपन-सोर्स लाइब्रेरी है।'
         sections = [
             ('Codex से एनिमेटेड वीडियो क्यों बनाएँ', 'ब्लैक-बॉक्स AI वीडियो जनरेटर में किसी एक सीन या सबटाइटल को बाद में बदलना कठिन होता है। Codex Film Studio हर शैली के लिए स्पष्ट रेंडरिंग नियम और लोकल प्रोजेक्ट देता है, जिससे आप MP4 के साथ पूरी तरह संपादन-योग्य सोर्स प्रोजेक्ट प्राप्त करते हैं।'),
             ('चरण 1: Codex और पूरी रिपॉज़िटरी सेट अप करें', f'Codex इंस्टॉल करके खोलें, <a href="{REPO}">पूरी रिपॉज़िटरी</a> क्लोन करें और लोकल चैट में खोलें। आप <a href="{REPO}/blob/main/docs/plugin.md">प्रकाशित प्लगइन इंस्टॉलेशन गाइड</a> भी अपना सकते हैं। सामान्य 2D/व्हाइटबोर्ड वर्कफ़्लो के लिए Node.js, Python 3 और FFmpeg आवश्यक होते हैं। केवल Skill फ़ोल्डर कॉपी न करें; Agent से वातावरण की जाँच करवाएँ।'),
@@ -739,9 +748,9 @@ def render_make_film(base, prefix, lang, date, revision):
         edit_label = 'मौजूदा फुटेज एडिट करें, सबटाइटल और संगीत मिलाएँ'
         caption = 'व्हाइटबोर्ड सैंपल फ़्रेम'
     else:
-        heading = 'How to Make a Film or Animated Video with Codex (Complete Open-Source Workflow)'
-        desc = 'Step-by-step guide to making editable animated videos, whiteboard explainers and short films with OpenAI Codex: setup, copy-paste brief templates, narration sync and QA.'
-        intro = 'Codex Film Studio is an open-source library of 76 runnable video styles and local production workflows. Describe your topic, visual style and length in natural language; Codex builds an independent local project, authors scenes and narration-synced captions, and delivers both a reviewed MP4 and the editable source project.'
+        heading = 'How to Make Animated Videos with Any AI Coding Agent (Codex, Claude Code, Cursor)'
+        desc = 'Works with OpenAI Codex, Claude Code, Cursor, Windsurf and Gemini CLI. Step-by-step open-source workflow across 76 runnable video styles with copy-paste prompts, narration sync and QA.'
+        intro = 'Codex Film Studio is an open-source library of 76 runnable video styles built for any coding agent that can read files and run commands—including OpenAI Codex, Claude Code, Cursor, Windsurf and Gemini CLI. Describe your film in natural language to receive both a reviewed MP4 and an editable local project.'
         sections = [
             ('Why make animated videos with a coding agent', 'One-click black-box video generators make it hard to fix a single line of text, keep diagrams accurate, or retime subtitles without regenerating the whole clip. Pure code tools like raw FFmpeg or Remotion require heavy boilerplate. Codex Film Studio bridges both: each style ships with explicit framing rules, renderers and review scripts so your agent delivers a reproducible MP4 plus an editable local project.'),
             ('Step 1: Set up Codex and the complete film kit', f'Install and open Codex, clone the <a href="{REPO}">complete repository</a>, and open it in a local Codex chat—or follow the <a href="{REPO}/blob/main/docs/plugin.md">published plugin installation guide</a>. Dependencies vary by style; most 2D and whiteboard workflows require Node.js, Python 3 and FFmpeg. Ask the agent to verify dependencies and create an external working project; copying the Skill folder alone is not enough.'),
@@ -825,6 +834,277 @@ def render_selection(groups, content, base, prefix, lang, date, revision):
 
 
 SRT_TOOL_PATH = 'tools/srt-retimer/'
+STYLE_FINDER_PATH = 'tools/style-finder/'
+
+STYLE_FINDER_COPY = {
+    'en': {
+        'heading': '76-Style Film Finder & Universal AI Agent Prompt Generator',
+        'description': 'Filter 76 open-source animation styles by subject and generate a ready-to-paste video production prompt for OpenAI Codex, Claude Code, Cursor, Windsurf or Gemini CLI.',
+        'intro': 'Not limited to one agent: pick your coding agent (Codex, Claude Code, Cursor, Windsurf, Gemini CLI), filter all 76 open-source styles by subject, and copy a structured production brief ready to run.',
+        'agent_label': 'Coding Agent',
+        'group_label': 'Subject / visual family',
+        'all_groups': 'All 76 styles',
+        'search_label': 'Filter by keyword (e.g. whiteboard, map, puppet, pixel)',
+        'topic_label': 'Your film subject',
+        'topic_placeholder': 'How a pulley reduces mechanical effort',
+        'duration_label': 'Duration (seconds)',
+        'ratio_label': 'Aspect ratio',
+        'lang_label': 'Narration & caption language',
+        'selected_label': 'Selected style',
+        'prompt_label': 'Universal Agent Brief (copy & paste into your agent)',
+        'copy': 'Copy prompt',
+        'copied': 'Prompt copied to clipboard.',
+        'open_guide': 'Style guide →',
+        'count': '{n} matching styles',
+        'how_h': 'Works with any coding agent that reads files and runs commands',
+        'how_p': 'Clone the Codex Film Studio repository locally and open it in OpenAI Codex, Claude Code, Cursor, Windsurf, or Gemini CLI. Paste the generated brief above: the agent reads AGENTS.md, DIRECTOR.md, TECHNIQUE.md and the chosen style guide, creates an independent project outside the repo, renders the MP4, inspects stills and audio sync, and delivers the editable project.',
+        'next_srt': 'Free SRT Subtitle Retimer & Time-Shift Tool',
+        'next_compare': 'Compare AI Coding Agents vs Remotion, Manim & AI Video Generators',
+        'next_make': 'Complete guide: make animated videos with any coding agent',
+    },
+    'zh': {
+        'heading': '76 种动画风格选型器 & 通用 AI Agent 视频 Prompt 生成器',
+        'description': '按题材筛选 76 种开源动画风格，一键生成适用于 OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等任意 Coding Agent 的标准视频制作简报。',
+        'intro': '不限于 Codex：选择你正在使用的任意 AI Coding Agent（Codex / Claude Code / Cursor / Windsurf / Gemini CLI），按题材筛选 76 种开源风格，并一键生成可直接粘贴执行的标准制作 Prompt。',
+        'agent_label': '选择 Coding Agent',
+        'group_label': '题材 / 视觉大类',
+        'all_groups': '全部 76 种风格',
+        'search_label': '关键词筛选（如 白板、皮影、地图、像素、浮世绘）',
+        'topic_label': '你的影片主题',
+        'topic_placeholder': '向初学者讲清滑轮组如何省力',
+        'duration_label': '目标时长（秒）',
+        'ratio_label': '画幅比例',
+        'lang_label': '旁白与字幕语言',
+        'selected_label': '当前选中风格',
+        'prompt_label': '通用 Agent 制作简报（直接复制发给你的 Agent）',
+        'copy': '一键复制 Prompt',
+        'copied': '已复制 Prompt 到剪贴板。',
+        'open_guide': '查看风格指南 →',
+        'count': '共匹配 {n} 种风格',
+        'how_h': '支持所有能读写文件并执行命令的 AI Agent',
+        'how_p': '在本地克隆 Codex Film Studio 仓库后，使用 OpenAI Codex、Claude Code、Cursor、Windsurf 或 Gemini CLI 打开仓库目录，直接粘贴上方生成的制作简报。Agent 会自动阅读 AGENTS.md 与所选风格规范，在仓库外创建独立工程并交付 MP4 与可编辑源码。',
+        'next_srt': '免费在线 SRT 字幕时间轴重对齐工具',
+        'next_compare': 'AI Coding Agent 对比 Remotion、Manim 与黑盒 AI 视频工具',
+        'next_make': '完整教程：用任意 AI Coding Agent 制作动画视频',
+    },
+    'ja': {
+        'heading': '76 種の動画スタイル診断 ＆ 汎用 AI Agent プロンプト生成器',
+        'description': '76 種類のオープンソース動画スタイルをテーマ別に絞り込み、Codex・Claude Code・Cursor・Windsurf・Gemini CLI でそのまま使える制作プロンプトを生成。',
+        'intro': '特定の Agent に限定されません。お使いの AI コーディング Agent とテーマを選び、76 種のスタイルから最適な画法を見つけて実行用ブリーフをワンクリックで生成できます。',
+        'agent_label': '使用する Coding Agent',
+        'group_label': 'テーマ / ビジュアル分類',
+        'all_groups': '全 76 スタイル',
+        'search_label': 'キーワード検索（例：ホワイトボード、影絵、地図、ピクセル）',
+        'topic_label': '動画のテーマ',
+        'topic_placeholder': '滑車が力を減らす仕組みを初心者向けに解説する',
+        'duration_label': '尺（秒）',
+        'ratio_label': 'アスペクト比',
+        'lang_label': 'ナレーション・字幕言語',
+        'selected_label': '選択中のスタイル',
+        'prompt_label': '汎用 Agent 制作ブリーフ（コピーしてそのまま実行）',
+        'copy': 'プロンプトをコピー',
+        'copied': 'クリップボードにコピーしました。',
+        'open_guide': 'スタイルガイド →',
+        'count': '{n} 件のスタイルが一致',
+        'how_h': 'あらゆるコーディング Agent で動作します',
+        'how_p': 'リポジトリをクローンして OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI のいずれかで開き、上のプロンプトを貼り付けるだけで、独立プロジェクトの構築から MP4 レンダリングと品質チェックまで自動実行されます。',
+        'next_srt': '無料 SRT 字幕タイミング調整ツール',
+        'next_compare': 'AI コーディング Agent 動画制作 vs Remotion・Manim・AI動画生成',
+        'next_make': '完全ガイド：AI コーディング Agent でアニメーション動画を制作する',
+    },
+    'hi': {
+        'heading': '76-स्टाइल फ़िल्म फ़ाइंडर और यूनिवर्सल AI एजेंट प्रॉम्प्ट जनरेटर',
+        'description': '76 ओपन-सोर्स एनिमेशन शैलियों को विषय के अनुसार फ़िल्टर करें और OpenAI Codex, Claude Code, Cursor, Windsurf या Gemini CLI के लिए रेडी-टू-पेस्ट वीडियो ब्रीफ़ बनाएँ।',
+        'intro': 'केवल एक एजेंट तक सीमित नहीं: अपना कोडिंग एजेंट चुनें, सभी 76 ओपन-सोर्स शैलियों में से सही शैली चुनें और तुरंत कॉपी-पेस्ट करने योग्य प्रोडक्शन ब्रीफ़ पाएँ।',
+        'agent_label': 'कोडिंग एजेंट चुनें',
+        'group_label': 'विषय / विज़ुअल श्रेणी',
+        'all_groups': 'सभी 76 शैलियाँ',
+        'search_label': 'कीवर्ड से खोजें (जैसे whiteboard, puppet, map)',
+        'topic_label': 'आपकी फ़िल्म का विषय',
+        'topic_placeholder': 'पुली (घिरनी) से बल कैसे कम होता है',
+        'duration_label': 'अवधि (सेकंड)',
+        'ratio_label': 'आस्पेक्ट रेशियो',
+        'lang_label': 'नैरेशन और सबटाइटल भाषा',
+        'selected_label': 'चयनित शैली',
+        'prompt_label': 'यूनिवर्सल एजेंट ब्रीफ़ (कॉपी कर अपने एजेंट में पेस्ट करें)',
+        'copy': 'प्रॉम्प्ट कॉपी करें',
+        'copied': 'प्रॉम्प्ट कॉपी हो गया।',
+        'open_guide': 'स्टाइल गाइड →',
+        'count': '{n} मिलती-जुलती शैलियाँ',
+        'how_h': 'हर कोडिंग एजेंट के साथ काम करता है',
+        'how_p': 'रिपॉज़िटरी क्लोन कर OpenAI Codex, Claude Code, Cursor, Windsurf या Gemini CLI में खोलें और ऊपर दिया गया प्रॉम्प्ट पेस्ट करें। एजेंट स्वतंत्र प्रोजेक्ट बनाकर MP4 और संपादन-योग्य फ़ाइलें डिलीवर करता है।',
+        'next_srt': 'मुफ़्त SRT सबटाइटल रीटाइमर टूल',
+        'next_compare': 'AI कोडिंग एजेंट्स बनाम Remotion, Manim और AI वीडियो जनरेटर',
+        'next_make': 'पूरी गाइड: किसी भी कोडिंग एजेंट से एनिमेटेड वीडियो कैसे बनाएँ',
+    },
+}
+
+
+def render_style_finder(groups, base, prefix, lang, date, revision):
+    c = with_traditional_copy(STYLE_FINDER_COPY)[lang]
+    ui = with_traditional_copy(GUIDE_UI)[lang]
+    home = base + LANG_PREFIX.get(lang, '')
+    url = home + STYLE_FINDER_PATH
+    title = c['heading'] + ' | Codex Film Studio'
+    alts = all_alternates(base, STYLE_FINDER_PATH)
+    version = '?v=' + revision if revision else ''
+    image = f'{base}docs/readme/frames/line-cutaway.jpg'
+    library = ui['library']
+    style_items = []
+    group_options = [f'<option value="all">{escape(c["all_groups"])}</option>']
+    for idx, group in enumerate(groups):
+        gtitle = loc(group, 'heading', lang)
+        gid = f'g{idx}'
+        group_options.append(f'<option value="{gid}">{escape(gtitle)} ({len(group["styles"])})</option>')
+        for s in group['styles']:
+            style_items.append({
+                'id': s['id'],
+                'name': loc(s, 'name', lang),
+                'desc': loc(s, 'description', lang),
+                'group': gid,
+                'groupName': gtitle,
+                'url': base + route(s, lang),
+            })
+    items_json = json.dumps(style_items, ensure_ascii=False).replace('<', '\\u003c')
+    copy_json = json.dumps({
+        'copied': c['copied'],
+        'count': c['count'],
+        'openGuide': c['open_guide'],
+        'defaultTopic': c['topic_placeholder'],
+        'lang': lang,
+    }, ensure_ascii=False).replace('<', '\\u003c')
+    tool_html = f"""<section class="sf-tool" aria-label="{escape(c['heading'])}">
+<style>
+.sf-tool{{margin:24px 0;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}}
+.sf-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}}
+.sf-grid label{{display:flex;flex-direction:column;gap:6px;font-size:.9rem}}
+.sf-grid input,.sf-grid select,.sf-prompt textarea{{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:inherit;font:14px/1.5 inherit}}
+.sf-cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-height:320px;overflow-y:auto;padding:4px 0;margin:12px 0}}
+.sf-card{{text-align:left;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}}
+.sf-card.active{{border-color:#e0c36e;background:rgba(224,195,110,.12)}}
+.sf-card strong{{display:block;margin-bottom:4px;font-size:.95rem}}
+.sf-card small{{display:block;opacity:.8;font-size:.82rem;line-height:1.4}}
+.sf-card a{{display:inline-block;margin-top:6px;font-size:.82rem;color:#e0c36e}}
+.sf-prompt textarea{{min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}}
+.sf-actions{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}}
+.sf-actions button{{padding:9px 16px;border-radius:8px;border:1px solid #e0c36e;background:#e0c36e;color:#141715;font-weight:600;cursor:pointer}}
+</style>
+<div class="sf-grid">
+  <label>{escape(c['agent_label'])}
+    <select id="sf-agent">
+      <option value="Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)">Any Coding Agent</option>
+      <option value="OpenAI Codex">OpenAI Codex</option>
+      <option value="Claude Code">Claude Code</option>
+      <option value="Cursor">Cursor</option>
+      <option value="Gemini CLI">Gemini CLI</option>
+      <option value="Windsurf">Windsurf</option>
+    </select>
+  </label>
+  <label>{escape(c['group_label'])}<select id="sf-group">{"".join(group_options)}</select></label>
+  <label>{escape(c['search_label'])}<input id="sf-q" type="search" autocomplete="off"></label>
+</div>
+<div class="sf-grid">
+  <label>{escape(c['topic_label'])}<input id="sf-topic" type="text" placeholder="{escape(c['topic_placeholder'])}"></label>
+  <label>{escape(c['duration_label'])}<input id="sf-dur" type="number" min="10" max="600" value="90"></label>
+  <label>{escape(c['ratio_label'])}
+    <select id="sf-ratio"><option value="16:9 (1920x1080)">16:9 (1920×1080)</option><option value="9:16 (1080x1920)">9:16 (1080×1920)</option><option value="1:1 (1080x1080)">1:1 (1080×1080)</option></select>
+  </label>
+  <label>{escape(c['lang_label'])}
+    <select id="sf-lang"><option value="English">English</option><option value="Simplified Chinese">简体中文</option><option value="Traditional Chinese">繁體中文</option><option value="Japanese">日本語</option><option value="Hindi">हिन्दी</option></select>
+  </label>
+</div>
+<p id="sf-count" role="status" style="font-size:.9rem;opacity:.85"></p>
+<div id="sf-cards" class="sf-cards" role="listbox" aria-label="{escape(c['selected_label'])}"></div>
+<div class="sf-prompt">
+  <label>{escape(c['prompt_label'])}<textarea id="sf-out" readonly></textarea></label>
+  <div class="sf-actions">
+    <button type="button" id="sf-copy">{escape(c['copy'])}</button>
+    <span id="sf-status" role="status" style="font-size:.9rem;opacity:.85"></span>
+  </div>
+</div>
+</section>
+<section><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></section>
+<section><ul>
+  <li><a href="{home}{SRT_TOOL_PATH}">{escape(c['next_srt'])} →</a></li>
+  <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/">{escape(c['next_compare'])} →</a></li>
+  <li><a href="{home}guides/make-a-film-with-codex/">{escape(c['next_make'])} →</a></li>
+</ul></section>
+<script>
+(() => {{
+  const items = {items_json};
+  const cfg = {copy_json};
+  const $ = id => document.getElementById(id);
+  let selectedId = items[0] ? items[0].id : 'whiteboard';
+  if (cfg.lang === 'zh') $('sf-lang').value = 'Simplified Chinese';
+  else if (cfg.lang === 'zh-Hant') $('sf-lang').value = 'Traditional Chinese';
+  else if (cfg.lang === 'ja') $('sf-lang').value = 'Japanese';
+  else if (cfg.lang === 'hi') $('sf-lang').value = 'Hindi';
+  const updatePrompt = () => {{
+    const st = items.find(x => x.id === selectedId) || items[0];
+    if (!st) return;
+    const topic = ($('sf-topic').value || '').trim() || cfg.defaultTopic;
+    const dur = $('sf-dur').value || '90';
+    const ratio = $('sf-ratio').value;
+    const outLang = $('sf-lang').value;
+    const agent = $('sf-agent').value;
+    $('sf-out').value = `Using ${{agent}}, open this Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/${{st.id}}/STYLE.md.\\n\\nMake a ${{dur}}-second ${{outLang}} film in the "${{st.id}}" (${{st.name}}) style about: ${{topic}}.\\n- Aspect ratio: ${{ratio}}\\n- Create an independent project outside the repo via scripts/new_film.py\\n- Write original narration and drawings, align captions to real audio duration\\n- Inspect rendered stills, motion and audio sync, then deliver the final MP4 and editable project with the actual review scope.`;
+  }};
+  const render = () => {{
+    const grp = $('sf-group').value;
+    const q = ($('sf-q').value || '').trim().toLowerCase();
+    const filtered = items.filter(it => (grp === 'all' || it.group === grp) && (!q || (it.name + ' ' + it.id + ' ' + it.desc + ' ' + it.groupName).toLowerCase().includes(q)));
+    $('sf-count').textContent = cfg.count.replace('{{n}}', filtered.length);
+    if (filtered.length && !filtered.some(x => x.id === selectedId)) selectedId = filtered[0].id;
+    const host = $('sf-cards');
+    host.innerHTML = '';
+    for (const it of filtered) {{
+      const card = document.createElement('div');
+      card.className = 'sf-card' + (it.id === selectedId ? ' active' : '');
+      card.setAttribute('role', 'option');
+      card.setAttribute('aria-selected', it.id === selectedId ? 'true' : 'false');
+      card.tabIndex = 0;
+      card.innerHTML = `<strong>${{it.name}}</strong><small>${{it.desc.slice(0, 95)}}</small><a href="${{it.url}}">${{cfg.openGuide}}</a>`;
+      card.addEventListener('click', e => {{ if (e.target.tagName === 'A') return; selectedId = it.id; render(); }});
+      card.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); selectedId = it.id; render(); }} }});
+      host.appendChild(card);
+    }}
+    updatePrompt();
+  }};
+  ['sf-agent','sf-group','sf-q','sf-topic','sf-dur','sf-ratio','sf-lang'].forEach(id => {{
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  }});
+  $('sf-copy').addEventListener('click', async () => {{
+    await navigator.clipboard.writeText($('sf-out').value);
+    $('sf-status').textContent = cfg.copied;
+  }});
+  render();
+}})();
+</script>"""
+    page = f"""<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
+<link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
+<a class="skip-link" href="#guide">{ui['skip']}</a>
+<header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
+{lang_nav(alts, lang, ' · ')}</header>
+<main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
+<section class="guide-hero"><div><h1>{escape(c['heading'])}</h1><p class="guide-description">{escape(c['intro'])}</p>
+{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</div></section>
+<article class="case-body">{tool_html}</article></main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
+    graph = schema(base, url, title, c['description'], lang, date)
+    graph.append({
+        '@type': 'WebApplication',
+        'name': c['heading'],
+        'url': url,
+        'applicationCategory': 'MultimediaApplication',
+        'operatingSystem': 'Any',
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+    })
+    graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': library, 'item': home},
+        {'@type': 'ListItem', 'position': 2, 'name': c['heading'], 'item': url}]})
+    return metadata(page, title, c['description'], url, image, lang, alts, graph, image_alt=c['heading'])
 
 SRT_TOOL_COPY = {
     'en': {
@@ -1393,6 +1673,13 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         'ja': '字幕ツール',
         'hi': 'SRT टूल',
     }
+    nav_finder_label = {
+        'en': 'Style Finder',
+        'zh': '风格选型器',
+        'zh-Hant': '風格選型器',
+        'ja': 'スタイル診断',
+        'hi': 'स्टाइल फ़ाइंडर',
+    }
     home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     home_alts = all_alternates(base)
@@ -1409,7 +1696,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('href="./"', f'href="{url}"')
         page = page.replace(
             '<a href="#create" data-i18n="create">',
-            f'<a href="{url}{SELECTION_PATH}">{nav_guides_label[lang]}</a>\n      <a href="{url}{SRT_TOOL_PATH}">{nav_tools_label[lang]}</a>\n      <a href="#create" data-i18n="create">',
+            f'<a href="{url}{SELECTION_PATH}">{nav_guides_label[lang]}</a>\n      <a href="{url}{STYLE_FINDER_PATH}">{nav_finder_label[lang]}</a>\n      <a href="{url}{SRT_TOOL_PATH}">{nav_tools_label[lang]}</a>\n      <a href="#create" data-i18n="create">',
             1,
         )
         page = re.sub(
@@ -1483,6 +1770,12 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         tool_target.write_text(render_srt_retimer(base, prefix, lang, guide_date, revision))
         public_urls.add(base + tool_rel)
         url_lastmod[base + tool_rel] = guide_date
+        finder_rel = LANG_PREFIX[lang] + STYLE_FINDER_PATH
+        finder_target = output / finder_rel / 'index.html'
+        finder_target.parent.mkdir(parents=True, exist_ok=True)
+        finder_target.write_text(render_style_finder(groups, base, prefix, lang, selection_date, revision))
+        public_urls.add(base + finder_rel)
+        url_lastmod[base + finder_rel] = selection_date
     for case in cases:
         case_date = modified('catalog/case-studies.json',case['media']['manifest'],'scripts/build_search.py')
         for lang in LANGUAGES:

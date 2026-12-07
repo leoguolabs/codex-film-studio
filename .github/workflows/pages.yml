@@ -32,6 +32,9 @@ jobs:
       - name: Check packaging
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Build showcase with verified sample films
+        env:
+          CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
+          PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
         run: python3 scripts/build_pages.py --revision "$GITHUB_SHA" --site-origin https://leoguolabs.github.io
       - uses: actions/upload-pages-artifact@v4
         with:

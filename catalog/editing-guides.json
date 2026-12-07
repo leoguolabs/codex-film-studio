@@ -619,9 +619,9 @@
     "path": "guides/codex-vs-remotion-manim-ai-video/",
     "frame": "whiteboard",
     "en": {
-      "heading": "Codex Film Studio vs Remotion, Manim and AI Video Generators",
-      "description": "Compare Codex Film Studio with Remotion, Manim, VideoScribe and black-box AI video generators like Runway or Sora. Choose the best workflow for editable animated explainers.",
-      "intro": "Not every video needs the same toolchain. If you want an editable MP4 with accurate diagrams, locked narration-to-caption timing and reusable visual styles, choosing between a coding-agent film studio, a code-first animation framework and a black-box video model saves days of rework.",
+      "heading": "AI Coding Agents (Codex, Claude Code, Cursor) vs Remotion, Manim & AI Video Generators",
+      "description": "Compare Codex Film Studio (works with OpenAI Codex, Claude Code, Cursor, Gemini CLI) against Remotion, Manim, VideoScribe and Runway/Sora for editable animated videos.",
+      "intro": "Codex Film Studio works with any coding agent that can read files and run commands—including OpenAI Codex, Claude Code, Cursor, Windsurf and Gemini CLI. Here is how an agent-driven open-source film studio compares to Remotion, Manim and black-box AI video generators.",
       "caption": "Editable whiteboard explainer rendered from local project files",
       "sections": [
         {
@@ -639,6 +639,10 @@
             {
               "label": "Browse all 76 styles by subject",
               "href": "{home}guides/choose-a-film-style/"
+            },
+            {
+              "label": "Try the interactive 76-Style Finder & Universal Agent Prompt Generator",
+              "href": "{home}tools/style-finder/"
             }
           ]
         },
@@ -699,9 +703,9 @@
       ]
     },
     "zh": {
-      "heading": "Codex Film Studio 对比 Remotion、Manim 与 AI 视频生成工具",
-      "description": "深度对比 Codex Film Studio 与 Remotion、Manim、VideoScribe 及 Runway/Sora 等黑盒 AI 视频工具，帮你按题材、可编辑性与交付成本选出最佳动画制作工作流。",
-      "intro": "不同视频需求对应完全不同的工具链。如果你需要画面文字精准、旁白与字幕严丝合缝、且成片后还能随时修改单句台词的可编辑 MP4，选对“Coding Agent 制片库 / 代码动画框架 / 黑盒生成模型”能省下数天返工。",
+      "heading": "用 AI Coding Agent（Codex / Claude Code / Cursor）做视频 vs Remotion、Manim 与黑盒 AI 视频工具",
+      "description": "全面对比支持任意 Coding Agent（OpenAI Codex、Claude Code、Cursor、Gemini CLI）的 Codex Film Studio 与 Remotion、Manim、Runway/Sora，选出最佳可编辑动画制作工作流。",
+      "intro": "Codex Film Studio 并不局限于单一工具——任何能读写文件并执行命令的 AI Coding Agent（包括 OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等）都可直接驱动全套 76 种开源风格。本文帮你对比它与 Remotion、Manim 和黑盒生成模型的适用边界。",
       "caption": "由本地可编辑工程渲染的白板解说样片帧",
       "sections": [
         {
@@ -719,6 +723,10 @@
             {
               "label": "按题材对比全部 76 种视觉风格",
               "href": "{home}guides/choose-a-film-style/"
+            },
+            {
+              "label": "使用 76 种风格交互式选型器 & 通用 Agent Prompt 生成器",
+              "href": "{home}tools/style-finder/"
             }
           ]
         },
@@ -779,9 +787,9 @@
       ]
     },
     "ja": {
-      "heading": "Codex Film Studio と Remotion・Manim・AI動画生成ツールの比較",
-      "description": "Codex Film Studio と Remotion、Manim、Runway/Sora などのブラックボックス型 AI 動画生成ツールを比較。編集可能な解説動画に最適なワークフローの選び方。",
-      "intro": "すべての動画に同じツールが向くわけではありません。正確な図解、ナレーションと完全に同期した字幕、そして後から部分修正できる MP4 が欲しい場合、コーディング Agent 制作庫・コード動画フレームワーク・ブラックボックス生成モデルの使い分けが重要です。",
+      "heading": "AI コーディング Agent（Codex・Claude Code・Cursor）動画制作 vs Remotion・Manim・AI動画生成",
+      "description": "OpenAI Codex、Claude Code、Cursor、Gemini CLI などあらゆるコーディング Agent で使える Codex Film Studio と Remotion・Manim・Runway/Sora を徹底比較。",
+      "intro": "Codex Film Studio は特定のエージェントに限定されず、ファイル操作とコマンド実行ができるあらゆる AI コーディング Agent（Codex・Claude Code・Cursor・Windsurf・Gemini CLI）で利用できます。",
       "caption": "ローカルの編集可能プロジェクトから書き出したホワイトボード解説フレーム",
       "sections": [
         {
@@ -799,6 +807,10 @@
             {
               "label": "76 種類のスタイルをテーマ別に比較する",
               "href": "{home}guides/choose-a-film-style/"
+            },
+            {
+              "label": "76 種のスタイル診断＆汎用 Agent プロンプト生成器を使う",
+              "href": "{home}tools/style-finder/"
             }
           ]
         },
@@ -859,9 +871,9 @@
       ]
     },
     "hi": {
-      "heading": "Codex Film Studio बनाम Remotion, Manim और AI वीडियो जनरेटर",
-      "description": "Codex Film Studio की तुलना Remotion, Manim, VideoScribe और Runway/Sora जैसे ब्लैक-बॉक्स AI वीडियो टूल्स से करें और संपादन-योग्य एनिमेटेड वीडियो के लिए सही वर्कफ़्लो चुनें।",
-      "intro": "हर वीडियो के लिए एक ही टूल सही नहीं होता। यदि आपको सटीक आरेख, वॉइसओवर के साथ बिल्कुल सिंक किए गए सबटाइटल और बाद में संपादन-योग्य MP4 चाहिए, तो सही टूलचेन चुनना आपका बहुत समय बचाता है।",
+      "heading": "AI कोडिंग एजेंट्स (Codex, Claude Code, Cursor) बनाम Remotion, Manim और AI वीडियो जनरेटर",
+      "description": "OpenAI Codex, Claude Code, Cursor और Gemini CLI के साथ चलने वाले Codex Film Studio की तुलना Remotion, Manim और Runway/Sora से करें।",
+      "intro": "Codex Film Studio केवल एक एजेंट तक सीमित नहीं है—यह OpenAI Codex, Claude Code, Cursor, Windsurf और Gemini CLI जैसे किसी भी कोडिंग एजेंट के साथ काम करता है।",
       "caption": "लोकल संपादन-योग्य प्रोजेक्ट से रेंडर किया गया व्हाइटबोर्ड फ़्रेम",
       "sections": [
         {
@@ -879,6 +891,10 @@
             {
               "label": "विषय के अनुसार सभी 76 शैलियाँ देखें",
               "href": "{home}guides/choose-a-film-style/"
+            },
+            {
+              "label": "76-स्टाइल फ़ाइंडर और यूनिवर्सल एजेंट प्रॉम्प्ट जनरेटर आज़माएँ",
+              "href": "{home}tools/style-finder/"
             }
           ]
         },

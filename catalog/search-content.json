@@ -3217,8 +3217,8 @@
           "a": "The kit includes hide-carving vector tools, a two-sided backlit cotton stage, articulated pin-joint puppet rigs, English caption boards, narration and percussion score tools, and a deterministic 24 fps MP4 renderer."
         },
         {
-          "q": "How do I make a custom shadow puppet film with Codex?",
-          "a": "Clone Codex Film Studio, open it in Codex, and describe your story, duration, language, and aspect ratio using the shadow-puppet style ID. Codex creates an independent local project, authors scenes and captions, and delivers both the MP4 and editable source files. Yes. Every delivery includes the complete local project outside the library so you can retime narration, adjust puppet poses or camera cuts, switch subtitle languages, and re-render cleanly."
+          "q": "How do I make a custom shadow puppet film with Codex, Claude Code, or Cursor?",
+          "a": "Clone Codex Film Studio and open it in any coding agent (OpenAI Codex, Claude Code, Cursor, Windsurf, or Gemini CLI). Describe your story, duration, language, and aspect ratio using the shadow-puppet style ID; the agent creates an independent local project, renders the 24 fps MP4, and delivers every editable source file so you can retime narration, adjust poses, or switch subtitles anytime."
         }
       ]
     },
@@ -3241,8 +3241,8 @@
           "a": "包含皮片雕刻绘制工具、支持台前幕后双面拍摄的灯幕舞台、关节铆点绑定、字幕牌排版、旁白与打击乐配乐工具，以及每秒 24 帧的确定性渲染器。"
         },
         {
-          "q": "如何用 Codex 制作自己的原创皮影动画？",
-          "a": "克隆完整仓库并在 Codex 中打开，指定使用 shadow-puppet 风格，写清故事主题、语言、时长与画幅。Codex 会在仓库外新建独立工程，完成分镜、配音对齐、渲染与视听检查，并交付 MP4 和可编辑工程。 可以。交付的是结构化本地工程，你可以随时微调人物动作、重录或重对齐旁白字幕，然后重新渲染而无需整片重来。"
+          "q": "如何用 Codex、Claude Code 或 Cursor 等任意 AI Agent 制作原创皮影动画？",
+          "a": "克隆完整仓库并在任意 Coding Agent（OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等）中打开，指定 shadow-puppet 风格并写清主题、语言、时长与画幅。Agent 会在仓库外新建独立工程并交付 24fps MP4 与完整可编辑源码，后续随时可单独修改动作、旁白或字幕并重渲染。"
         }
       ]
     },
@@ -3265,8 +3265,8 @@
           "a": "彫刻ツール、表裏両面から撮影できる照明付き舞台、関節リグ、字幕ボード、ナレーション・音楽ツール、および 24 fps レンダラーが含まれています。"
         },
         {
-          "q": "Codex でオリジナルの影絵アニメーションを作るには？",
-          "a": "リポジトリ全体をクローンして Codex で開き、shadow-puppet スタイルを指定してテーマ・言語・尺を伝えます。Codex が独立プロジェクトを構築し、MP4 と編集可能プロジェクトを納品します。 はい。編集可能なローカルプロジェクト一式が納品されるため、ナレーションや字幕のタイミング、人形のポーズを部分修正して再レンダリングできます。"
+          "q": "Codex・Claude Code・Cursor などの AI Agent でオリジナル影絵動画を作るには？",
+          "a": "リポジトリ全体をクローンし、Codex・Claude Code・Cursor・Gemini CLI など任意のコーディング Agent で開いて shadow-puppet スタイルとテーマ・言語・尺を指定します。独立した編集可能プロジェクトと 24fps MP4 が納品されるため、後からカットや字幕の部分修正も可能です。"
         }
       ]
     },
@@ -3289,8 +3289,8 @@
           "a": "किट में नक़्क़ाशी टूल, दोनों तरफ़ से रोशन मंच, जोड़दार कठपुतली रिग, कैप्शन बोर्ड, स्पीच व स्कोर टूल्स और 24 fps MP4 रेंडरर शामिल हैं।"
         },
         {
-          "q": "Codex के साथ अपनी शैडो पपेट फ़िल्म कैसे बनाएँ?",
-          "a": "पूरी रिपॉज़िटरी क्लोन कर Codex में खोलें और shadow-puppet शैली चुनकर अपनी कहानी, भाषा और अवधि बताएँ। Codex स्वतंत्र लोकल प्रोजेक्ट बनाकर MP4 और संपादन-योग्य फ़ाइलें डिलीवर करता है। हाँ। आपको पूरा संपादन-योग्य लोकल प्रोजेक्ट मिलता है, जिससे आप किसी भी दृश्य, नैरेशन या सबटाइटल को बदलकर दोबारा रेंडर कर सकते हैं।"
+          "q": "Codex, Claude Code या Cursor जैसे किसी भी AI एजेंट से शैडो पपेट फ़िल्म कैसे बनाएँ?",
+          "a": "पूरी रिपॉज़िटरी क्लोन कर OpenAI Codex, Claude Code, Cursor या Gemini CLI जैसे किसी भी कोडिंग एजेंट में खोलें और shadow-puppet शैली चुनकर अपनी कहानी, भाषा और अवधि बताएँ। एजेंट स्वतंत्र संपादन-योग्य प्रोजेक्ट और 24fps MP4 डिलीवर करता है।"
         }
       ]
     }
