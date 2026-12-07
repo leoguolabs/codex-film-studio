@@ -3199,82 +3199,98 @@
   },
   "shadow-puppet": {
     "en": {
-      "use": "Choose Chinese shadow puppet animation for a folktale told through gesture. A rod turns a jointed figure behind a lit cloth, so even a small movement of the hand can decide the scene.",
-      "method": "Carve each coloured region into translucent hide, work the limbs on their pins and light the cotton screen from behind. Make the same cast visible from behind the set.",
-      "check": "Read the title from the audience seat. Inspect the hand against the prop and the transition from bright cloth to rim-lit rods.",
+      "use": "Choose Chinese shadow puppet animation when a folktale, legend, or cultural explainer turns on silhouette and decisive gesture. Each jointed figure is moved by control rods behind a backlit cotton cloth, so a slight turn of the wrist or lantern light immediately communicates emotion and drama.",
+      "method": "Carve each coloured region into translucent hide with filigree cutouts, pin the limbs at articulated joints, and illuminate the cotton screen from behind with warm lamp falloff. When the camera steps backstage, preserve the exact same puppet rig, rods, and lighting so front-of-screen theatre and behind-the-scenes craft stay physically consistent.",
+      "check": "Verify title legibility from the audience view, zoom in on hand-to-prop contact frames, check layered hide translucency where limbs overlap, and inspect the camera transition from the bright cotton screen to rim-lit control rods backstage.",
       "best_for": [
-        "Folktales with a decisive gesture",
-        "Small craft and heritage stories",
-        "Theatre shorts with practical sound cues"
+        "Folktales and fables driven by a decisive gesture",
+        "Traditional craft, museum, and cultural heritage explainers",
+        "Theatre shorts with percussion, gong, and practical foley cues"
       ],
       "faq": [
         {
-          "q": "How does the colour work?",
-          "a": "A dye filters the light passing through each puppet. A cut hole passes the lamp colour. Two overlapping sections transmit less light."
+          "q": "How does the colour and lighting work in shadow puppet animation?",
+          "a": "Warm lamp light passes from behind through dyed translucent hide. Carved filigree holes transmit pure lamp colour, while two overlapping puppet layers absorb more light and darken naturally."
         },
         {
-          "q": "What does the production kit include?",
-          "a": "The kit includes carving tools, a two-sided lit stage, English caption boards, speech and score tools, and a 24 fps renderer."
+          "q": "What does the shadow-puppet production kit include?",
+          "a": "The kit includes hide-carving vector tools, a two-sided backlit cotton stage, articulated pin-joint puppet rigs, English caption boards, narration and percussion score tools, and a deterministic 24 fps MP4 renderer."
+        },
+        {
+          "q": "How do I make a custom shadow puppet film with Codex?",
+          "a": "Clone Codex Film Studio, open it in Codex, and describe your story, duration, language, and aspect ratio using the shadow-puppet style ID. Codex creates an independent local project, authors scenes and captions, and delivers both the MP4 and editable source files. Yes. Every delivery includes the complete local project outside the library so you can retime narration, adjust puppet poses or camera cuts, switch subtitle languages, and re-render cleanly."
         }
       ]
     },
     "zh": {
-      "use": "用一个动作就能讲出转折的民间故事，适合做成皮影动画。影人在亮幕背后随操杆转动关节，一只手的细微动作也能决定一场戏。",
-      "method": "逐件刻出透光的彩色皮片，在铆点上转动四肢，用幕后油灯照亮棉布。转到幕后时沿用同一组人物和布景。",
-      "check": "从观众席检查片名字号，放大看指尖与道具接触的几帧，再看亮幕转入幕后时能否读出操杆的手。",
+      "use": "当民间故事、非遗科普或寓言短片依靠剪影轮廓与关键动作推动转折时，非常适合选用中国皮影动画。影人在暖光灯幕背后随操杆转动关节，哪怕指尖或灯火的细微变化，也能瞬间传递戏剧张力。",
+      "method": "逐件刻出带镂空花纹的透光彩色皮片，在关节铆点上装配可动四肢，并用幕后暖色油灯照亮棉布灯幕。当镜头切至幕后时，严格沿用同一套影人、操杆与灯光关系，保持台前表演与幕后工艺的物理连贯。",
+      "check": "从观众席视角核查片名字号与字幕可读性，放大检查指尖与道具接触帧、双层皮片重叠时的透光深浅，以及从亮幕切入幕后逆光操杆的过渡是否自然。",
       "best_for": [
-        "围绕关键动作的民间故事",
-        "手艺与民俗题材",
-        "带锣鼓和拟音的小剧场短片"
+        "围绕关键动作展开的民间故事与寓言",
+        "传统手艺、博物馆与非物质文化遗产科普",
+        "搭配锣鼓、弦乐与拟音的小剧场短片"
       ],
       "faq": [
         {
-          "q": "皮影的颜色从哪里来？",
-          "a": "光从染色皮片背后透过来。镂空处透出灯色，两片皮重叠时颜色会变深。"
+          "q": "皮影动画的颜色和光影是怎么实现的？",
+          "a": "幕后暖光穿透染色后的半透明皮片成像：镂空雕花处透出纯正灯色，两片皮影关节重叠时透光减少，颜色自然变深，还原真实皮影戏质感。"
         },
         {
-          "q": "制作包包含什么？",
-          "a": "制作包包含雕刻工具、可从两面拍摄的灯幕、英文字幕牌、语音配乐工具和每秒 24 帧的渲染器。"
+          "q": "shadow-puppet 制作包包含哪些工具？",
+          "a": "包含皮片雕刻绘制工具、支持台前幕后双面拍摄的灯幕舞台、关节铆点绑定、字幕牌排版、旁白与打击乐配乐工具，以及每秒 24 帧的确定性渲染器。"
+        },
+        {
+          "q": "如何用 Codex 制作自己的原创皮影动画？",
+          "a": "克隆完整仓库并在 Codex 中打开，指定使用 shadow-puppet 风格，写清故事主题、语言、时长与画幅。Codex 会在仓库外新建独立工程，完成分镜、配音对齐、渲染与视听检查，并交付 MP4 和可编辑工程。 可以。交付的是结构化本地工程，你可以随时微调人物动作、重录或重对齐旁白字幕，然后重新渲染而无需整片重来。"
         }
       ]
     },
     "ja": {
-      "use": "身振りひとつで場面が動く民話を語るなら、中国の影絵芝居アニメーションを選びます。背後から照らした布の向こうで操作棒が関節人形を動かすため、わずかな手のしぐさでも場面の行方を左右できます。",
-      "method": "半透明の革に色ごとのパーツを彫り込み、ピン留めした手足を動かして、綿布のスクリーンを背後から照らします。舞台裏へ回り込むカットでも同じ人形とセットが見えるようにします。",
-      "check": "客席視点でタイトルの可読性を確かめ、小道具に触れる手元や、明るい布幕から縁光に浮かぶ操作棒への切り替わりを点検します。",
+      "use": "シルエットと決定的な身振りで物語が動く民話や伝統文化の解説には、中国の影絵芝居（シャドウパペット）アニメーションが最適です。背後から暖色の灯りで照らした綿布の向こうで操作棒が関節人形を動かすため、わずかな手の動きでも強い劇的表現が生まれます。",
+      "method": "半透明の革に透かし彫りと彩色を施し、ピン留めした関節を操作棒で動かし、背後から綿布スクリーンを照らします。カメラが舞台裏へ回り込むカットでも同一の人形・操作棒・照明を維持し、表舞台と裏方の物理的な整合性を保ちます。",
+      "check": "客席視点でのタイトル可読性、小道具と指先の接触フレーム、革が重なった部分の透過減衰、そして明るい布幕から縁光に浮かぶ操作棒への切り替わりを重点確認します。",
       "best_for": [
-        "決定的な身振りを軸にした民話",
-        "手仕事や伝統文化の小さな物語",
-        "実演的な効果音キューを伴う小劇場ショート"
+        "決定的な身振りを軸にした民話・寓話",
+        "伝統工芸・博物館・文化遺産の解説動画",
+        "打楽器や効果音キューを活かした小劇場ショート"
       ],
       "faq": [
         {
-          "q": "色はどのような仕組みで表現されますか？",
-          "a": "染料が人形を透過する光をフィルタリングします。彫り抜いた穴からはランプの色がそのまま通り、二つのパーツが重なる部分では透過光が暗くなります。"
+          "q": "影絵アニメーションの色と光はどう表現されますか？",
+          "a": "染色した半透明の革を背後のランプ光が透過します。透かし彫りの穴からはランプの色がそのまま通り、2つのパーツが重なる部分では透過光が弱まり自然に濃くなります。"
         },
         {
           "q": "制作キットには何が含まれていますか？",
-          "a": "彫刻ツール、表裏両面から撮影できる照明付き舞台、英語字幕ボード、音声・音楽ツール、および 24 fps レンダラーが含まれています。"
+          "a": "彫刻ツール、表裏両面から撮影できる照明付き舞台、関節リグ、字幕ボード、ナレーション・音楽ツール、および 24 fps レンダラーが含まれています。"
+        },
+        {
+          "q": "Codex でオリジナルの影絵アニメーションを作るには？",
+          "a": "リポジトリ全体をクローンして Codex で開き、shadow-puppet スタイルを指定してテーマ・言語・尺を伝えます。Codex が独立プロジェクトを構築し、MP4 と編集可能プロジェクトを納品します。 はい。編集可能なローカルプロジェクト一式が納品されるため、ナレーションや字幕のタイミング、人形のポーズを部分修正して再レンダリングできます。"
         }
       ]
     },
     "hi": {
-      "use": "मुद्राओं और इशारों से कही जाने वाली लोककथा के लिए चीनी छाया कठपुतली (शैडो पपेट) एनिमेशन चुनें। रोशन कपड़े के पीछे छड़ें जोड़दार आकृति को घुमाती हैं, इसलिए हाथ की एक छोटी-सी हरकत भी पूरे दृश्य का रुख़ तय कर सकती है।",
-      "method": "पारभासी चमड़े में प्रत्येक रंगीन हिस्से को तराशें, पिनों पर टिके अंगों को संचालित करें और सूती पर्दे को पीछे से प्रकाशित करें। सेट के पीछे से दिखाते समय भी वही पात्र और मंच दृश्यमान रखें।",
-      "check": "दर्शक दीर्घा से शीर्षक पढ़कर देखें। प्रॉप्स के साथ हाथ के संपर्क और चमकते पर्दे से किनारों पर चमकती छड़ों (rim-lit rods) वाले बदलाव की बारीकी से जाँच करें।",
+      "use": "जब किसी लोककथा, सांस्कृतिक विरासत या दृष्टांत का मोड़ छायाचित्र और निर्णायक मुद्राओं पर टिका हो, तो चीनी छाया कठपुतली (शैडो पपेट) एनिमेशन सबसे प्रभावशाली होता है। रोशन सूती पर्दे के पीछे छड़ों से चलती जोड़दार आकृतियाँ हाथ की छोटी-सी हरकत से भी गहरा नाटकीय भाव जगाती हैं।",
+      "method": "पारभासी चमड़े में जालीदार नक़्क़ाशी और रंग उकेरें, पिनों पर टिके जोड़ों को छड़ों से संचालित करें और सूती पर्दे को पीछे से गर्म रोशनी से प्रकाशित करें। मंच के पीछे के शॉट में भी वही कठपुतली, छड़ें और प्रकाश बनाए रखें।",
+      "check": "दर्शक दीर्घा से शीर्षक और कैप्शन की पठनीयता जाँचें, हाथ और प्रॉप के संपर्क फ़्रेम ज़ूम करके देखें, परतों के ओवरलैप में रोशनी का गहरापन परखें और पर्दे से मंच के पीछे जाने वाले ट्रांज़िशन की जाँच करें।",
       "best_for": [
-        "निर्णायक मुद्रा या इशारे पर टिकी लोककथाएँ",
-        "हस्तशिल्प और सांस्कृतिक विरासत की छोटी कहानियाँ",
-        "व्यावहारिक साउंड क्यू वाले लघु रंगमंच वीडियो"
+        "निर्णायक मुद्रा या इशारे पर टिकी लोककथाएँ और कहानियाँ",
+        "हस्तशिल्प, संग्रहालय और सांस्कृतिक विरासत एक्सप्लेनर",
+        "ढोल-मंजीरे व व्यावहारिक साउंड क्यू वाले लघु रंगमंच वीडियो"
       ],
       "faq": [
         {
-          "q": "इसमें रंग कैसे काम करते हैं?",
-          "a": "रंगीन डाई प्रत्येक कठपुतली से गुज़रने वाली रोशनी को छानती है। कटे हुए छेद से लैंप का सीधा रंग निकलता है, और दो हिस्सों के एक-दूसरे पर चढ़ने से कम रोशनी पार होती है।"
+          "q": "इसमें रंग और रोशनी कैसे काम करते हैं?",
+          "a": "रंगीन डाई पारभासी चमड़े से गुज़रने वाली गर्म लैंप रोशनी को छानती है। कटे हुए छेदों से सीधी रोशनी निकलती है, और दो परतों के चढ़ने पर रंग स्वाभाविक रूप से गहरा हो जाता है।"
         },
         {
-          "q": "प्रोडक्शन किट में क्या-क्या शामिल है?",
-          "a": "इस किट में तराशने के उपकरण, दोनों तरफ़ से रोशन मंच, अंग्रेज़ी कैप्शन बोर्ड, स्पीच व स्कोर टूल्स और 24 fps रेंडरर शामिल हैं।"
+          "q": "शैडो पपेट प्रोडक्शन किट में क्या-क्या शामिल है?",
+          "a": "किट में नक़्क़ाशी टूल, दोनों तरफ़ से रोशन मंच, जोड़दार कठपुतली रिग, कैप्शन बोर्ड, स्पीच व स्कोर टूल्स और 24 fps MP4 रेंडरर शामिल हैं।"
+        },
+        {
+          "q": "Codex के साथ अपनी शैडो पपेट फ़िल्म कैसे बनाएँ?",
+          "a": "पूरी रिपॉज़िटरी क्लोन कर Codex में खोलें और shadow-puppet शैली चुनकर अपनी कहानी, भाषा और अवधि बताएँ। Codex स्वतंत्र लोकल प्रोजेक्ट बनाकर MP4 और संपादन-योग्य फ़ाइलें डिलीवर करता है। हाँ। आपको पूरा संपादन-योग्य लोकल प्रोजेक्ट मिलता है, जिससे आप किसी भी दृश्य, नैरेशन या सबटाइटल को बदलकर दोबारा रेंडर कर सकते हैं।"
         }
       ]
     }

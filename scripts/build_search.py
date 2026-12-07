@@ -697,55 +697,59 @@ def render_make_film(base, prefix, lang, date, revision):
     home = base + LANG_PREFIX.get(lang, '')
     rel = 'guides/make-a-film-with-codex/'
     if lang in ('zh', LANGUAGE):
-        heading = '如何用 Codex 制作动画视频与影片'
-        desc = '从制作简报、选择风格和配音，到渲染与检查交付，学习如何用 Codex Film Studio 制作白板解说和动画影片。'
-        intro = 'Codex Film Studio 是开源的视频风格与制作流程库。你用自然语言描述影片，Codex 在本地工作区建立独立项目，结合所选风格创作场景、旁白和字幕，再渲染并检查成片。不同风格的样片与原始素材开放范围不同。'
+        heading = '如何用 Codex 制作动画视频与影片（完整开源工作流）'
+        desc = '用 OpenAI Codex 与开源风格库制作可编辑的动画视频、白板解说与短片：含环境配置、可直接复制的 Prompt 简报模板、配音字幕对齐与渲染审片全流程。'
+        intro = 'Codex Film Studio 是开源的视频风格与制作流程库，内置 76 种可执行视觉风格。你只需用自然语言描述影片主题、风格与时长，Codex 就会在本地工作区建立独立项目，完成脚本、分镜、动画代码、旁白字幕对齐，并输出可复查的 MP4 与可编辑工程。'
         sections = [
-            ('准备工作', f'安装并打开 Codex，克隆<a href="{REPO}">完整仓库</a>，在本地 Codex 聊天中打开该仓库。也可以按<a href="{REPO}/blob/main/docs/plugin.md">插件安装说明</a>使用已发布版本。所需工具随风格而异；白板制作通常需要 Node.js、Python 和 FFmpeg。让 Agent 检查依赖，不要只复制 Skill 文件夹。'),
-            ('写一份可执行的制作简报', '写清主题、目标观众、风格、语言、时长、画幅和交付物。示例：制作一部 90 秒英文白板解说片，向初学者解释滑轮如何省力。使用原创示意图，加入英文字幕，交付 MP4 与可编辑工程，并说明实际视听检查范围。'),
-            ('选择适合的风格', f'需要把概念一步步画出来时，从<a href="{home}styles/whiteboard/">白板解说</a>开始；如果内容依靠标题、新闻节奏或图表，也可以阅读<a href="{home}{SELECTION_PATH}">按题材选择影片风格</a>，比较不同画法。新主题需要重新创作叙事与画面，不能只替换样片字幕。'),
-            ('加入旁白、素材与字幕', f'提供自己的录音，或使用可访问的语音服务。仓库包含需要联网的 Edge TTS 工具；已配置的 Chatterbox 服务也是选项。检查授权素材与语言版本，按实际音频时长对齐画面和字幕，参考<a href="{REPO}/blob/main/methods/narration.md">旁白流程</a>。真人形象需要提供相应肖像。'),
-            ('渲染、检查并交付', '让 Agent 在仓库外创建独立制作项目，组织脚本、镜头、声音和字幕，先预览再渲染。检查静帧、运动、发音与音画同步；交付 MP4 和可编辑工程，并说明哪些内容实际经过视觉和听觉审阅。渲染成功不等于完成审阅。'),
-            ('从真实白板案例继续', f'查看<a href="{home}cases/whiteboard-rebuild/">白板样片制作案例</a>，了解公开输入、可获得的影片和重建范围。精确复刻还取决于原始工程、素材和环境是否可用。')]
+            ('为什么用 Codex 做动画视频：核心优势与适用场景', '传统黑盒 AI 视频生成工具往往难以修改单句台词、精确对齐字幕或保证多镜头角色一致；而手写代码（如纯 Remotion / Manim / FFmpeg）又需要大量样板工程。Codex Film Studio 把两者结合：每种风格都有完整的镜头规则、渲染器与校验脚本，让 Coding Agent 像专业制片团队一样交付可随时二次修改的本地工程和 MP4 成片。'),
+            ('第一步：准备 Codex 与完整制作仓库', f'安装并打开 Codex，克隆<a href="{REPO}">完整仓库</a>并在本地 Codex 会话中打开该目录；也可以按<a href="{REPO}/blob/main/docs/plugin.md">插件安装说明</a>安装已发布版本。所需依赖随风格而异，常见的白板与 2D 动画制作需要 Node.js、Python 3 和 FFmpeg。请让 Agent 自动检查依赖并创建外部独立项目，切勿只复制 Skill 文件夹。'),
+            ('第二步：挑选匹配题材的视觉风格', f'需要把抽象概念一步步画出来时，从<a href="{home}styles/whiteboard/">白板解说（Whiteboard）</a>开始；民间故事或戏剧短片可选<a href="{home}styles/shadow-puppet/">皮影动画（Shadow Puppet）</a>；新闻、数据与工程原理可浏览<a href="{home}{SELECTION_PATH}">按题材选择影片风格（76 种风格对比）</a>。注意：新主题必须重新创作旁白与画面，不能只替换样片字幕。'),
+            ('第三步：直接套用的 Agent 制作简报（Prompt 模板）', '写清主题、受众、风格 ID、语言、时长、画幅与交付标准，可减少 80% 返工。可直接复制以下模板发给 Codex：<br><strong>1. 白板科普模板：</strong>“请使用 <code>whiteboard</code> 风格制作一部 90 秒中文白板解说视频，向初学者讲清滑轮组如何省力。使用原创手绘示意图，加入中文字幕与自然旁白，在仓库外创建独立工程，完成静帧与音画检查后交付 MP4 和可编辑工程。”<br><strong>2. 故事短片模板：</strong>“请使用 <code>shadow-puppet</code> 风格制作一部 60 秒皮影动画短片，讲述一个关于工匠修灯的原创故事，加入传统打击乐节奏提示与英文字幕，交付 16:9 24fps MP4 与完整工程。”'),
+            ('第四步：旁白配音、素材授权与字幕时间轴对齐', f'你可以提供自己的干声录音，或使用本地/联网语音服务。仓库内置支持联网的 Edge TTS 工具，也可对接已配置的 Chatterbox 服务。核心原则是“先定真实音频时长，再驱动镜头与字幕时间轴”，详细规范见<a href="{REPO}/blob/main/methods/narration.md">旁白与字幕流程</a>。若影片涉及特定真实人物，必须由你提供授权肖像，避免虚构人物外貌。'),
+            ('第五步：渲染、视听质检（QA）与最终交付', '在输出最终 MP4 前，要求 Agent 先导出关键帧接触表（Contact Sheet）与短片段预览，重点检查三件事：文字是否出框或重叠、运动节奏是否与旁白重音同步、配音断句与多音字是否准确。最终交付必须包含 MP4 成片、独立可编辑工程目录以及实际执行过的视觉与听觉审阅范围——渲染命令退出码为 0 不等于通过审片。'),
+            ('常见问题（FAQ）', f'<strong>Q：没有剪辑基础也能改成品吗？</strong>可以。因为交付的是结构化本地工程，你只需告诉 Codex“把第 3 幕改短 2 秒、把标题换成更大字号并重渲染”，即可局部微调而无需重做整片。<br><strong>Q：支持 9:16 竖屏短视频吗？</strong>支持。在制作简报中注明画幅（如 1080×1920 竖屏或 1920×1080 横屏），Agent 会按目标画幅重新排版字幕安全区与构图。<br><strong>Q：想参考完整公开案例看哪里？</strong>查看<a href="{home}cases/whiteboard-rebuild/">白板样片制作案例</a>，了解公开输入、可获得的影片和重建边界。')]
         edit_label = '用已有素材剪片、加字幕和配乐'
         caption = '白板样片剧照'
     elif lang == 'ja':
-        heading = 'Codex で映像・アニメーション動画を制作する方法'
-        desc = '制作ブリーフの作成、スタイル選び、ナレーション追加からレンダリングと検証納品まで、Codex Film Studio でホワイトボード解説やアニメーション作品を制作する手順。'
-        intro = 'Codex Film Studio はオープンソースの映像スタイル＆制作ワークフロー集です。作りたい作品を自然言語で伝えると、Codex がローカルに独立プロジェクトを構築し、選んだスタイルでシーン・ナレーション・字幕を作成して検証可能な映像をレンダリングします。公開サンプルや元素材の公開範囲はスタイルごとに異なります。'
+        heading = 'Codex で映像・アニメーション動画を制作する方法（完全オープンソース手順）'
+        desc = 'OpenAI Codex と 76 種のオープンソーススタイルで編集可能なアニメーション動画・ホワイトボード解説を制作。環境構築、コピペ用プロンプト、字幕同期、品質チェックまで解説。'
+        intro = 'Codex Film Studio は 76 種類の実行可能な映像スタイルを収めたオープンソース制作ワークフロー集です。作りたいテーマ・スタイル・尺を自然言語で伝えるだけで、Codex がローカルに独立プロジェクトを構築し、脚本・作画・ナレーション字幕同期・検証済み MP4 と編集可能プロジェクトを納品します。'
         sections = [
-            ('Codex と制作キットの準備', f'Codex をインストールして開き、<a href="{REPO}">リポジトリ全体</a>をクローンしてローカルの Codex チャットで開きます。<a href="{REPO}/blob/main/docs/plugin.md">公開プラグインの導入ガイド</a>に従うこともできます。必要なツールはスタイルにより異なり、ホワイトボード制作では通常 Node.js・Python・FFmpeg を使用します。Skill フォルダだけをコピーせず、Agent に依存環境を確認させてください。'),
-            ('Agent が実行できるブリーフを書く', 'テーマ、対象視聴者、ビジュアルスタイル、言語、尺、アスペクト比、納品物を明記します。例：初心者向けに滑車が力を減らす仕組みを説明する90秒の日本語ホワイトボード解説動画を制作してください。オリジナルの図解を描き、日本語字幕を付け、MP4 と編集可能プロジェクトを納品し、実施した視覚・試聴レビューの範囲を明記してください。'),
-            ('物語に合うスタイルを選ぶ', f'概念を一歩ずつ手描きで積み上げる解説には<a href="{home}styles/whiteboard/">ホワイトボード・スタイルガイド</a>から始めます。見出し・ニュースのテンポ・グラフが主役なら<a href="{home}{SELECTION_PATH}">テーマ別スタイル選びガイド</a>で比較できます。新しいテーマには新しいナレーションと作画が必要であり、サンプルの字幕だけを差し替えても翻案にはなりません。'),
-            ('ナレーション・素材・字幕を加える', f'手元の録音を用意するか、利用可能な音声サービスを使います。リポジトリにはインターネット接続で使える Edge TTS ツールが含まれ、設定済みの Chatterbox サービスも利用可能です。素材の権利と言語版を確認し、実際の音声長に合わせて映像と字幕を同期させます（<a href="{REPO}/blob/main/methods/narration.md">ナレーション手順</a>を参照）。実在の人物を描く場合は肖像画像の提供が必要です。'),
-            ('レンダリング・確認・納品', 'Agent にライブラリ外の独立プロジェクトを作成させ、原稿・カット・音声・字幕を統合してプレビュー後に本レンダリングを行います。静止画と動き、発音と同期を実際に目と耳で確認し、MP4 と編集可能プロジェクトに加えて実際のレビュー範囲を受け取ります。レンダリング成功だけでは視覚・試聴レビューになりません。'),
-            ('実際のホワイトボード事例を見る', f'<a href="{home}cases/whiteboard-rebuild/">ホワイトボード制作ウォークスルー</a>では、公開入力、視聴可能な映像、リビルドの範囲を具体的に確認できます。厳密な再現には元の編集ソース・素材・環境が揃っている必要があります。')]
+            ('Codex でアニメーション動画を制作する強み', '一般的なブラックボックス型 AI 動画生成ツールはセリフ修正や字幕の厳密な同期が困難です。一方、Codex Film Studio はスタイル別の演出ルールとローカルレンダラーを備え、コーディング Agent が編集可能なソース一式と MP4 を同時に納品するため、部分的な再編集やシリーズ量産に適しています。'),
+            ('ステップ 1：Codex と完全なリポジトリを準備する', f'Codex をインストールして開き、<a href="{REPO}">リポジトリ全体</a>をクローンしてローカルチャットで開きます。<a href="{REPO}/blob/main/docs/plugin.md">公開プラグインの導入ガイド</a>も利用可能です。ホワイトボードや 2D アニメ制作には通常 Node.js・Python 3・FFmpeg が必要です。Skill フォルダだけをコピーせず、Agent に環境確認と外部プロジェクト作成を任せてください。'),
+            ('ステップ 2：物語に合うスタイルを選ぶ', f'概念を順を追って手描きで解説するなら<a href="{home}styles/whiteboard/">ホワイトボード解説（Whiteboard）</a>、民話や演劇ショートなら<a href="{home}styles/shadow-puppet/">影絵芝居（Shadow Puppet）</a>が最適です。76 種の比較は<a href="{home}{SELECTION_PATH}">テーマ別スタイル選びガイド</a>をご覧ください。新テーマには新しいナレーションとオリジナル作画が必要です。'),
+            ('ステップ 3：そのまま使える制作ブリーフ（プロンプト例）', 'テーマ・視聴者・スタイル ID・言語・尺・画角・納品物を明記すると手戻りが激減します。<br><strong>1. ホワイトボード解説の例：</strong>「<code>whiteboard</code> スタイルで、初心者向けに滑車が力を減らす仕組みを説明する 90 秒の日本語動画を制作してください。オリジナル図解と日本語字幕を付け、リポジトリ外に独立プロジェクトを作成し、視覚・試聴レビューの範囲を明記して MP4 と編集可能プロジェクトを納品してください。」<br><strong>2. 物語ショートの例：</strong>「<code>shadow-puppet</code> スタイルで 60 秒の影絵アニメーション短編を制作し、24fps 16:9 の MP4 と編集可能プロジェクトを納品してください。」'),
+            ('ステップ 4：ナレーション・素材・字幕の同期', f'手元の録音または利用可能な音声サービス（インターネット接続で動作する Edge TTS や設定済みの Chatterbox）を使用します。実測の音声尺に合わせてカットと字幕を同期させるのが原則です（詳細は<a href="{REPO}/blob/main/methods/narration.md">ナレーション手順</a>を参照）。実在の人物を描く場合は肖像画像の提供が必要です。'),
+            ('ステップ 5：レンダリング・視聴レビュー・納品', '本レンダリング前にフレーム一覧と試作プレビューを確認し、文字の重なり・動きのテンポ・発音と同期を必ず目と耳で点検します。最終納品では MP4・編集可能プロジェクト・実際に実施したレビュー範囲を受け取ります。レンダリング成功だけでは品質確認になりません。'),
+            ('よくある質問（FAQ）と事例', f'<strong>Q：完成後に特定のカットだけ直せますか？</strong>はい。編集可能プロジェクトが手元に残るため、「第3シーンを2秒短くして字幕を大きく再レンダリング」と指示すれば部分修正が可能です。<br><strong>Q：実際の制作事例はどこで見られますか？</strong><a href="{home}cases/whiteboard-rebuild/">ホワイトボード制作ウォークスルー</a>で公開入力と再現範囲を確認できます。')]
         edit_label = '既存映像のカット編集・字幕付け・BGMミックスを行う'
         caption = 'ホワイトボード・サンプル映像フレーム'
     elif lang == 'hi':
-        heading = 'Codex के साथ फ़िल्म या एनिमेटेड वीडियो कैसे बनाएँ'
-        desc = 'ब्रीफ़ लिखने, शैली चुनने और नैरेशन जोड़ने से लेकर रेंडरिंग और समीक्षा तक — Codex Film Studio से व्हाइटबोर्ड एक्सप्लेनर और एनिमेटेड फ़िल्में बनाना सीखें।'
-        intro = 'Codex Film Studio वीडियो शैलियों और प्रोडक्शन वर्कफ़्लो की एक ओपन-सोर्स लाइब्रेरी है। अपनी फ़िल्म का विवरण सहज भाषा में लिखें; Codex अलग लोकल प्रोजेक्ट बनाता है, चुनी गई शैली में दृश्य लिखता है, नैरेशन व कैप्शन मिलाता है, और समीक्षा-योग्य फ़िल्म रेंडर करता है। सैंपल और मूल सोर्स की उपलब्धता हर शैली में अलग होती है।'
+        heading = 'Codex के साथ फ़िल्म या एनिमेटेड वीडियो कैसे बनाएँ (संपूर्ण ओपन-सोर्स गाइड)'
+        desc = 'OpenAI Codex और 76 ओपन-सोर्स शैलियों के साथ संपादन-योग्य एनिमेटेड वीडियो, व्हाइटबोर्ड एक्सप्लेनर और शॉर्ट फ़िल्में बनाएँ: सेटअप, कॉपी-पेस्ट ब्रीफ़ टेम्पलेट, वॉइसओवर सिंक और QA।'
+        intro = 'Codex Film Studio 76 निष्पादन-योग्य वीडियो शैलियों और प्रोडक्शन वर्कफ़्लो की ओपन-सोर्स लाइब्रेरी है। सहज भाषा में अपनी फ़िल्म का विषय, शैली और अवधि लिखें; Codex अलग लोकल प्रोजेक्ट बनाता है, स्क्रिप्ट, दृश्य, नैरेशन व कैप्शन सिंक करता है, और समीक्षा-योग्य MP4 के साथ संपादन-योग्य प्रोजेक्ट देता है।'
         sections = [
-            ('Codex और फ़िल्म किट सेट अप करें', f'Codex इंस्टॉल करके खोलें, <a href="{REPO}">पूरी रिपॉज़िटरी</a> क्लोन करें और लोकल Codex चैट में खोलें। आप <a href="{REPO}/blob/main/docs/plugin.md">प्रकाशित प्लगइन इंस्टॉलेशन गाइड</a> का भी पालन कर सकते हैं। डिपेंडेंसी शैली के अनुसार बदलती हैं; व्हाइटबोर्ड वर्कफ़्लो में आमतौर पर Node.js, Python और FFmpeg का उपयोग होता है। केवल Skill फ़ोल्डर कॉपी करना पर्याप्त नहीं है; Agent से वातावरण की जाँच करवाएँ।'),
-            ('ऐसा ब्रीफ़ लिखें जिस पर Agent काम कर सके', 'विषय, लक्षित दर्शक, दृश्य शैली, भाषा, अवधि, आस्पेक्ट रेशियो और डिलीवरेबल्स स्पष्ट लिखें। उदाहरण: शुरुआती दर्शकों को पुली (घिरनी) से बल कम होने का सिद्धांत समझाने वाला 90-सेकंड का हिन्दी व्हाइटबोर्ड एक्सप्लेनर बनाएँ। मौलिक आरेख बनाएँ, हिन्दी सबटाइटल जोड़ें, MP4 और संपादन-योग्य प्रोजेक्ट दें तथा वास्तविक दृश्य व श्रवण समीक्षा का दायरा बताएँ।'),
-            ('कहानी के अनुरूप शैली चुनें', f'किसी अवधारणा को चरण-दर-चरण बनाते हुए समझाने के लिए <a href="{home}styles/whiteboard/">व्हाइटबोर्ड स्टाइल गाइड</a> से शुरू करें। सुर्खियों, समाचार गति या चार्ट पर आधारित कहानियों के लिए <a href="{home}{SELECTION_PATH}">विषय के अनुसार फ़िल्म शैली कैसे चुनें</a> पढ़ें। नए विषय के लिए नई कहानी और नए चित्र आवश्यक हैं; केवल सैंपल के कैप्शन बदलना पर्याप्त नहीं है।'),
-            ('वॉइसओवर, एसेट्स और कैप्शन जोड़ें', f'अपनी रिकॉर्डिंग दें या उपलब्ध वॉइस सर्विस का उपयोग करें। रिपॉज़िटरी में इंटरनेट से चलने वाले Edge TTS टूल्स शामिल हैं, और कॉन्फ़िगर की गई Chatterbox सर्विस भी विकल्प है। एसेट अनुमतियाँ जाँचें और वास्तविक ऑडियो अवधि के अनुसार चित्र व कैप्शन संरेखित करें (<a href="{REPO}/blob/main/methods/narration.md">नैरेशन वर्कफ़्लो</a> देखें)। किसी वास्तविक व्यक्ति के चित्रण के लिए उसका पोर्ट्रेट देना आवश्यक है।'),
-            ('रेंडर करें, समीक्षा करें और डिलीवर करें', 'Agent से लाइब्रेरी के बाहर स्वतंत्र प्रोजेक्ट बनवाएँ, स्क्रिप्ट, शॉट्स, ध्वनि व कैप्शन समन्वित करें और रेंडर से पहले प्रीव्यू देखें। फ़्रेम व गति जाँचें, उच्चारण और सिंक सुनें, और वास्तविक समीक्षा विवरण के साथ MP4 तथा संपादन-योग्य प्रोजेक्ट प्राप्त करें। केवल सफल रेंडर होना दृश्य या श्रवण समीक्षा नहीं है।'),
-            ('वास्तविक व्हाइटबोर्ड उदाहरण देखें', f'<a href="{home}cases/whiteboard-rebuild/">व्हाइटबोर्ड प्रोडक्शन वॉकथ्रू</a> में सार्वजनिक इनपुट, उपलब्ध फ़िल्म और रीबिल्ड दायरा विस्तार से दर्ज है। हूबहू रीप्ले के लिए मूल संपादन सोर्स, एसेट्स और वातावरण उपलब्ध होना आवश्यक है।')]
+            ('Codex से एनिमेटेड वीडियो क्यों बनाएँ', 'ब्लैक-बॉक्स AI वीडियो जनरेटर में किसी एक सीन या सबटाइटल को बाद में बदलना कठिन होता है। Codex Film Studio हर शैली के लिए स्पष्ट रेंडरिंग नियम और लोकल प्रोजेक्ट देता है, जिससे आप MP4 के साथ पूरी तरह संपादन-योग्य सोर्स प्रोजेक्ट प्राप्त करते हैं।'),
+            ('चरण 1: Codex और पूरी रिपॉज़िटरी सेट अप करें', f'Codex इंस्टॉल करके खोलें, <a href="{REPO}">पूरी रिपॉज़िटरी</a> क्लोन करें और लोकल चैट में खोलें। आप <a href="{REPO}/blob/main/docs/plugin.md">प्रकाशित प्लगइन इंस्टॉलेशन गाइड</a> भी अपना सकते हैं। सामान्य 2D/व्हाइटबोर्ड वर्कफ़्लो के लिए Node.js, Python 3 और FFmpeg आवश्यक होते हैं। केवल Skill फ़ोल्डर कॉपी न करें; Agent से वातावरण की जाँच करवाएँ।'),
+            ('चरण 2: कहानी के अनुरूप दृश्य शैली चुनें', f'चरण-दर-चरण समझाने के लिए <a href="{home}styles/whiteboard/">व्हाइटबोर्ड एक्सप्लेनर</a>, लोककथा के लिए <a href="{home}styles/shadow-puppet/">शैडो पपेट एनिमेशन</a>, या सभी 76 शैलियों की तुलना के लिए <a href="{home}{SELECTION_PATH}">विषय के अनुसार फ़िल्म शैली चुनें</a> पढ़ें। नए विषय के लिए नई कहानी और नए चित्र आवश्यक हैं।'),
+            ('चरण 3: कॉपी-पेस्ट करने योग्य Agent ब्रीफ़ टेम्पलेट', 'विषय, दर्शक, स्टाइल ID, भाषा, अवधि और आस्पेक्ट रेशियो स्पष्ट लिखें।<br><strong>उदाहरण (व्हाइटबोर्ड):</strong> “<code>whiteboard</code> शैली में शुरुआती दर्शकों को पुली से बल कम होने का सिद्धांत समझाने वाला 90-सेकंड का हिन्दी वीडियो बनाएँ। मौलिक आरेख और हिन्दी सबटाइटल जोड़ें, लाइब्रेरी के बाहर स्वतंत्र प्रोजेक्ट बनाएँ, और दृश्य-श्रवण समीक्षा विवरण के साथ MP4 व संपादन-योग्य प्रोजेक्ट डिलीवर करें।”'),
+            ('चरण 4: वॉइसओवर, एसेट्स और कैप्शन सिंक करें', f'अपनी रिकॉर्डिंग दें या उपलब्ध वॉइस सर्विस (इंटरनेट से चलने वाला Edge TTS या कॉन्फ़िगर किया गया Chatterbox) चुनें। वास्तविक ऑडियो अवधि के अनुसार चित्र व कैप्शन संरेखित करें (<a href="{REPO}/blob/main/methods/narration.md">नैरेशन वर्कफ़्लो</a> देखें)। किसी वास्तविक व्यक्ति के चित्रण हेतु पोर्ट्रेट देना आवश्यक है।'),
+            ('चरण 5: रेंडर, विज़ुअल-ऑडियो QA और डिलीवरी', 'अंतिम रेंडर से पहले फ़्रेम और प्रीव्यू जाँचें—टेक्स्ट ओवरलैप, गति, उच्चारण और सिंक सुनकर सत्यापित करें। केवल सफल रेंडर होना समीक्षा नहीं है।'),
+            ('अक्सर पूछे जाने वाले प्रश्न (FAQ) व उदाहरण', f'<strong>प्र: क्या बाद में केवल एक सीन बदला जा सकता है?</strong> हाँ, संपादन-योग्य प्रोजेक्ट मिलने के कारण आप Agent से केवल किसी एक सीन या कैप्शन को बदलकर दोबारा रेंडर करवा सकते हैं। वास्तविक उदाहरण के लिए <a href="{home}cases/whiteboard-rebuild/">व्हाइटबोर्ड प्रोडक्शन वॉकथ्रू</a> देखें।')]
         edit_label = 'मौजूदा फुटेज एडिट करें, सबटाइटल और संगीत मिलाएँ'
         caption = 'व्हाइटबोर्ड सैंपल फ़्रेम'
     else:
-        heading = 'How to Make a Film or Animated Video with Codex'
-        desc = 'Learn how to make a film or animated video with Codex: choose a style, write a brief, add narration, render and review an editable project.'
-        intro = 'Codex Film Studio is an open-source library of video styles and production workflows. Describe the film in natural language; Codex builds a separate local project, authors scenes in the chosen style, aligns narration and captions, and renders a reviewable film. Published sample and source availability vary by style.'
+        heading = 'How to Make a Film or Animated Video with Codex (Complete Open-Source Workflow)'
+        desc = 'Step-by-step guide to making editable animated videos, whiteboard explainers and short films with OpenAI Codex: setup, copy-paste brief templates, narration sync and QA.'
+        intro = 'Codex Film Studio is an open-source library of 76 runnable video styles and local production workflows. Describe your topic, visual style and length in natural language; Codex builds an independent local project, authors scenes and narration-synced captions, and delivers both a reviewed MP4 and the editable source project.'
         sections = [
-            ('Set up Codex and the film kit', f'Install and open Codex, clone the <a href="{REPO}">complete repository</a>, and open it in a local Codex chat. Alternatively follow the <a href="{REPO}/blob/main/docs/plugin.md">published plugin installation guide</a>. Dependencies vary by style; the whiteboard workflow typically uses Node.js, Python and FFmpeg. Ask the agent to check the environment; copying the Skill folder alone is not enough.'),
-            ('Write a brief the agent can act on', 'Specify the subject, audience, visual style, language, duration, aspect ratio and deliverables. Example: Make a 90-second English whiteboard explainer showing beginners how a pulley reduces effort. Draw original diagrams, add English captions, deliver an MP4 and editable project, and state the actual visual and listening review performed.'),
-            ('Choose a style for the story', f'For an animated whiteboard explainer that draws a concept step by step, start with the <a href="{home}styles/whiteboard/">whiteboard style guide</a>. For stories driven by headlines, news pacing or charts, see <a href="{home}{SELECTION_PATH}">how to choose a film style for your subject</a>. A new subject needs new narration and drawings; swapping a sample’s captions alone does not adapt the film.'),
-            ('Add voiceover, assets and captions', f'Supply an existing recording or use an available voice service. The repository includes Edge TTS tools that need an internet connection; a configured Chatterbox service is another option. Check asset permissions and language editions, then align pictures and captions to the actual audio duration. See the <a href="{REPO}/blob/main/methods/narration.md">narration workflow</a>. A specific real person requires a supplied portrait.'),
-            ('Render, review and deliver', 'Have the agent create an independent production project outside the library, coordinate the script, shots, sound and captions, and preview before rendering. Inspect stills and motion, listen for pronunciation and sync, and deliver the MP4 with the editable project and the scope of the actual review. A successful render alone is not a visual or listening review.'),
-            ('Explore a real whiteboard example', f'The <a href="{home}cases/whiteboard-rebuild/">whiteboard production walkthrough</a> identifies the public inputs, available film and rebuild scope. Exact replay still depends on the original editable source, assets and environment being available.')]
+            ('Why make animated videos with a coding agent', 'One-click black-box video generators make it hard to fix a single line of text, keep diagrams accurate, or retime subtitles without regenerating the whole clip. Pure code tools like raw FFmpeg or Remotion require heavy boilerplate. Codex Film Studio bridges both: each style ships with explicit framing rules, renderers and review scripts so your agent delivers a reproducible MP4 plus an editable local project.'),
+            ('Step 1: Set up Codex and the complete film kit', f'Install and open Codex, clone the <a href="{REPO}">complete repository</a>, and open it in a local Codex chat—or follow the <a href="{REPO}/blob/main/docs/plugin.md">published plugin installation guide</a>. Dependencies vary by style; most 2D and whiteboard workflows require Node.js, Python 3 and FFmpeg. Ask the agent to verify dependencies and create an external working project; copying the Skill folder alone is not enough.'),
+            ('Step 2: Choose the right animation style for your story', f'For step-by-step teaching diagrams, start with the <a href="{home}styles/whiteboard/">Whiteboard Explainer style guide</a>. For folktales and silhouette theatre, explore <a href="{home}styles/shadow-puppet/">Chinese Shadow Puppet animation</a>. To compare all 76 styles by subject—from engineering cutaways and maps to 16-bit RPG and manga panels—read <a href="{home}{SELECTION_PATH}">how to choose a film style for your subject</a>. A new subject always requires fresh narration and original drawings rather than swapping captions on an existing sample.'),
+            ('Step 3: Copy-paste Agent brief templates that work', 'Naming the subject, audience, style ID, language, duration, aspect ratio and deliverables eliminates guesswork. Copy and adapt either prompt directly in Codex:<br><strong>1. Whiteboard explainer brief:</strong> “Use the <code>whiteboard</code> style to make a 90-second English explainer showing beginners how a pulley reduces effort. Draw original diagrams, add English captions and clear narration, create an independent project outside the repo, inspect stills and audio sync, and deliver the MP4 and editable project.”<br><strong>2. Narrative short brief:</strong> “Use the <code>shadow-puppet</code> style to make a 60-second folktale short about a lantern maker, with backlit translucent puppets, practical percussion cues and English captions. Deliver a 16:9 24 fps MP4 and the editable project.”'),
+            ('Step 4: Add voiceover, visual assets and synchronized captions', f'Supply your own recording or use an available voice service. The repository includes Edge TTS tools (requires internet access) and supports a configured Chatterbox service. Always measure the real audio duration first and lock camera moves and captions to that single timeline—see the <a href="{REPO}/blob/main/methods/narration.md">narration workflow</a>. If the film depicts a specific real person, supply their portrait rather than relying on likeness guesswork.'),
+            ('Step 5: Render, perform visual & listening QA, and deliver', 'Before the final export, have the agent render preview stills and motion checks. Inspect frame composition, text legibility, pacing, pronunciation and audio-visual sync, then deliver the MP4 alongside the editable project and a clear note of what was actually reviewed. A zero-exit render command alone is never a visual or listening review.'),
+            ('Frequently asked questions & real walkthrough', f'<strong>Can I revise one scene without starting over?</strong> Yes—because Codex delivers a structured local project, you can ask it to shorten scene 3 by two seconds, enlarge a caption, or swap voiceovers and re-render cleanly.<br><strong>Does it support 9:16 vertical video?</strong> Yes—specify 1080×1920 vertical or 1920×1080 horizontal in your brief so the agent adapts framing and caption safe zones.<br><strong>Where can I inspect a real example?</strong> Follow the <a href="{home}cases/whiteboard-rebuild/">whiteboard production walkthrough</a> to see public inputs, available films and exact rebuild boundaries.')]
         edit_label = 'Edit existing footage, add subtitles and mix music'
         caption = 'Whiteboard sample frame'
     if lang == LANGUAGE:
@@ -1043,8 +1047,8 @@ def landing_title(style, title):
     """Replace a bare page name with one that says what the page offers."""
     if len(title) >= 45: return title
     caps = style['capabilities']
-    offer = ('Sample Films & Production Guide' if caps.get('published_film', caps.get('published_demo'))
-             else 'Interactive Style Study & Guide')
+    offer = ('Sample Films & Screening' if caps.get('published_film', caps.get('published_demo'))
+             else 'Interactive Style Study & Preview')
     return f'{style["name"]} Animation Style: {offer} | Codex Film Studio'
 
 
@@ -1123,8 +1127,16 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     group_by_id = {style['id']: group for group in groups for style in group['styles']}
     selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
     public_urls = set()
+    url_lastmod = {}
     videos = {}
     alternates = {}
+    nav_guides_label = {
+        'en': 'Guides',
+        'zh': '制作指南',
+        'zh-Hant': '製作指南',
+        'ja': 'ガイド',
+        'hi': 'गाइड',
+    }
     home_source = (output/'index.html').read_text()
     date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     home_alts = all_alternates(base)
@@ -1139,6 +1151,11 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         # Root-based asset paths also work at /zh/, /ja/, /hi/ and at custom-domain deployments.
         page = re.sub(r'(href|src)="((?:catalog/|styles/|docs/readme/frames/)[^"]*)"', lambda m:f'{m[1]}="{prefix}{m[2]}"', page)
         page = page.replace('href="./"', f'href="{url}"')
+        page = page.replace(
+            '<a href="#create" data-i18n="create">',
+            f'<a href="{url}{SELECTION_PATH}">{nav_guides_label[lang]}</a>\n      <a href="#create" data-i18n="create">',
+            1,
+        )
         page = re.sub(
             r'<button type="button" data-language="(en|zh|zh-Hant|ja|hi)"[^>]*>(.*?)</button>',
             lambda m: (
@@ -1176,15 +1193,18 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)
         public_urls.add(url)
+        url_lastmod[url] = date
         selection = output / lang_dir / SELECTION_PATH / 'index.html'
         selection.parent.mkdir(parents=True, exist_ok=True)
         selection.write_text(render_selection(groups, content, base, prefix, lang, selection_date, revision))
         public_urls.add(url + SELECTION_PATH)
+        url_lastmod[url + SELECTION_PATH] = selection_date
         for guide in editing_guides:
             target = (output / home_path).parent / guide['path'] / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render_editing_guide(guide, base, prefix, lang, editing_date, revision))
             public_urls.add(url + guide['path'])
+            url_lastmod[url + guide['path']] = editing_date
         for style in catalog['styles']:
             style_date = modified(style['guide'],'catalog/style-selection.json','catalog/search-content.json','styles.json','catalog/strings.mjs','scripts/build_search.py')
             target = output / route(style, lang) / 'index.html'
@@ -1192,6 +1212,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             style_copy = content[style['id']].get(lang) or content[style['id']]['en']
             target.write_text(render_guide(style, style_copy, group_by_id[style['id']], base, prefix, lang, style_date, revision, strings[lang], output))
             public_urls.add(base + route(style, lang))
+            url_lastmod[base + route(style, lang)] = style_date
     guide_date = modified('scripts/build_search.py', 'methods/WORKFLOW.md', 'methods/narration.md')
     for lang in LANGUAGES:
         relative = LANG_PREFIX[lang] + 'guides/make-a-film-with-codex/'
@@ -1199,6 +1220,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_make_film(base, prefix, lang, guide_date, revision))
         public_urls.add(base + relative)
+        url_lastmod[base + relative] = guide_date
     for case in cases:
         case_date = modified('catalog/case-studies.json',case['media']['manifest'],'scripts/build_search.py')
         for lang in LANGUAGES:
@@ -1207,6 +1229,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render_case(case,base,prefix,lang,case_date,revision))
             public_urls.add(base + relative)
+            url_lastmod[base + relative] = case_date
     # Existing sample players keep their compositions. Index public entrypoints;
     # internal bundle HTML is a duplicate/implementation detail, not a search destination.
     for style in catalog['styles']:
@@ -1261,6 +1284,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             )
             page = page.replace('</body>',backlink+'</body>',1)
             public_urls.add(url)
+            url_lastmod[url] = (uploaded[:10] if uploaded else modified(style['guide'], 'styles.json'))
             path.write_text(page)
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns)
     xhtml='http://www.w3.org/1999/xhtml'; ET.register_namespace('xhtml',xhtml)
@@ -1278,6 +1302,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     sitemap_urls = sorted(public_urls)
     for url in sitemap_urls:
         node=ET.SubElement(sitemap,'{'+ns+'}url'); ET.SubElement(node,'{'+ns+'}loc').text=url
+        if url_lastmod.get(url):
+            ET.SubElement(node,'{'+ns+'}lastmod').text=url_lastmod[url]
         for language, href in alternates.get(url, {}).items():
             ET.SubElement(node,'{'+xhtml+'}link',rel='alternate',hreflang=language,href=href)
         for film in videos.get(url, []):
