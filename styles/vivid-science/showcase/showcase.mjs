@@ -1,7 +1,18 @@
 // Story-specific chapters and transcript are supplied by the pinned media Release.
 const video = document.querySelector('video');
 const revision = new URL(import.meta.url).searchParams.get('v');
-const language = () => document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'Vivid Science — Codex Film Studio',
+  zh: '鲜彩科学动画 — Codex Film Studio',
+  ja: 'ビビッド科学アニメ — Codex Film Studio',
+  hi: 'जीवंत विज्ञान एनिमेशन — Codex Film Studio',
+};
+const language = () => {
+  const l = document.documentElement.lang;
+  return l.startsWith('zh') ? 'zh' : LANGS.includes(l) ? l : 'en';
+};
 const localized = value => typeof value === 'string' ? value : value?.[language()] ?? value?.en ?? '';
 let chapters = [];
 function markChapter() {
@@ -25,24 +36,27 @@ function renderChapters() {
   markChapter();
 }
 function setLanguage(next) {
-  document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-  document.title = next === 'zh' ? '鲜彩科学动画 — Codex Film Studio' : 'Vivid Science — Codex Film Studio';
-  document.querySelectorAll('[data-en]').forEach(node => node.textContent = next === 'zh' ? node.dataset.zh : node.dataset.en);
-  document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === next)));
+  const code = LANGS.includes(next) ? next : 'en';
+  document.documentElement.lang = HTML_LANG[code];
+  document.title = TITLES[code];
+  document.querySelectorAll('[data-en]').forEach(node => node.textContent = node.dataset[code] ?? node.dataset.en);
+  const filmKey = `film${code[0].toUpperCase()}${code.slice(1)}`;
+  document.querySelectorAll('[data-film-en]').forEach(node => node.textContent = node.dataset[filmKey] ?? node.dataset.filmEn);
+  document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === code)));
   document.querySelectorAll('[data-home]').forEach(link => {
     const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) || location.protocol === 'file:';
-    const url = new URL(local ? '../../../index.html' : next === 'zh' ? '../../../zh/' : '../../../',location.href);
+    const url = new URL(local ? '../../../index.html' : '../../../',location.href);
     url.hash = new URL(link.href).hash;
-    if(local) url.searchParams.set('lang',next);
+    url.searchParams.set('lang',code);
     link.href = url.href;
   });
-  const url = new URL(location.href); url.searchParams.set('lang',next); history.replaceState(null,'',url);
-  try { localStorage.setItem('film-studio-language',next); } catch { /* Storage may be disabled. */ }
+  const url = new URL(location.href); url.searchParams.set('lang',code); history.replaceState(null,'',url);
+  try { localStorage.setItem('film-studio-language',code); } catch { /* Storage may be disabled. */ }
   renderChapters();
 }
 const requested = new URLSearchParams(location.search).get('lang');
 let saved; try { saved = localStorage.getItem('film-studio-language'); } catch {}
-setLanguage(['en','zh'].includes(requested) ? requested : saved === 'zh' ? 'zh' : 'en');
+setLanguage(LANGS.includes(requested) ? requested : LANGS.includes(saved) ? saved : 'en');
 document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click',() => setLanguage(button.dataset.lang)));
 document.querySelectorAll('[data-scale]').forEach(button => button.addEventListener('click',() => {
   const phase = button.dataset.scale;

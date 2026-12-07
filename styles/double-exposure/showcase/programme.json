@@ -11,17 +11,23 @@
       "seconds": 46,
       "story": {
         "en": "A letter crosses a stone bridge by rail, rides the tide, and comes home to a light in an upstairs window.",
-        "zh": "一封信乘火车越过石桥，随潮水渡河，最后在楼上一扇亮着的窗前抵达。"
+        "zh": "一封信乘火车越过石桥，随潮水渡河，最后在楼上一扇亮着的窗前抵达。",
+        "ja": "一通の手紙が列車で石橋を渡り、潮に乗って川を越え、二階の灯る窓へと帰り着く。",
+        "hi": "एक चिट्ठी रेल से पत्थर के पुल को पार करती है, ज्वार के साथ बहती है, और ऊपर की खिड़की की रोशनी तक घर लौट आती है।"
       },
       "sound": {
         "en": "The rod turns, leather creaks, and a single match strikes. The score and effects below follow the same 46-second edit.",
-        "zh": "连杆换向、皮革受力，最后是一根火柴划亮。下方两条分轨与 46 秒成片同步。"
+        "zh": "连杆换向、皮革受力，最后是一根火柴划亮。下方两条分轨与 46 秒成片同步。",
+        "ja": "ロッドが回り、革がきしみ、一本のマッチが擦られる。下のスコアと効果音は46秒の本編と同期しています。",
+        "hi": "छड़ घूमती है, चमड़ा चरमराता है, और एक माचिस जलती है। नीचे का संगीत और प्रभाव 46 सेकंड के संपादन के साथ सिंक हैं।"
       },
       "credits": [
         {
           "text": {
             "en": "Archival photographs were cropped and developed as moving double exposures.",
-            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。"
+            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。",
+            "ja": "アーカイブ写真をトリミング・現像し、動く二重露光として構成しました。",
+            "hi": "अभिलेखीय तस्वीरों को क्रॉप और डेवलप करके चलती हुई डबल एक्सपोज़र बनाई गई।"
           },
           "links": [
             {
@@ -49,7 +55,9 @@
         {
           "text": {
             "en": "Score generated with Google Gemini. Voice recorded with Kokoro. The original music file carries the title Ink Under the Door.",
-            "zh": "配乐由 Google Gemini 生成，英文旁白使用 Kokoro。原曲文件中的曲名为 Ink Under the Door。"
+            "zh": "配乐由 Google Gemini 生成，英文旁白使用 Kokoro。原曲文件中的曲名为 Ink Under the Door。",
+            "ja": "音楽は Google Gemini で生成、英語ナレーションは Kokoro で録音。原曲タイトルは Ink Under the Door。",
+            "hi": "संगीत Google Gemini से बनाया गया। आवाज़ Kokoro से रिकॉर्ड की गई। मूल संगीत फ़ाइल का शीर्षक Ink Under the Door है।"
           },
           "links": []
         },
@@ -178,17 +186,23 @@
       "seconds": 54,
       "story": {
         "en": "On the last ferry out, a passenger watches a gull find the air behind the funnel. When the engine stops, the bird carries on.",
-        "zh": "末班渡轮驶出港湾。乘客望着海鸥借烟囱后的气流滑行。发动机停了，海鸥还在飞。"
+        "zh": "末班渡轮驶出港湾。乘客望着海鸥借烟囱后的气流滑行。发动机停了，海鸥还在飞。",
+        "ja": "最終フェリーの甲板から、乗客は煙突の後ろの気流に乗るカモメを見つめる。エンジンが止まっても、鳥は飛び続ける。",
+        "hi": "आख़िरी फेरी पर एक यात्री समुद्री पक्षी को चिमनी के पीछे की हवा में उड़ते देखता है। इंजन रुक जाने पर भी पक्षी उड़ता रहता है।"
       },
       "sound": {
         "en": "A rail trembles over the engine. As the gull glides, its wings fall quiet. Water keeps moving after the motor winds down.",
-        "zh": "栏杆随发动机颤动，海鸥滑翔时翼声消失。船上的机械声停下后，还能听见水拍岸。"
+        "zh": "栏杆随发动机颤动，海鸥滑翔时翼声消失。船上的机械声停下后，还能听见水拍岸。",
+        "ja": "エンジンの上で手すりが震える。カモメが滑空すると羽音が消え、機関が止まった後も波の音だけが残る。",
+        "hi": "इंजन के ऊपर रेलिंग काँपती है। पक्षी के फिसलते ही पंख शांत हो जाते हैं। मोटर बंद होने के बाद भी पानी बहता रहता है।"
       },
       "credits": [
         {
           "text": {
             "en": "Archival photographs were cropped and developed as moving double exposures.",
-            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。"
+            "zh": "馆藏照片经裁切、调色和遮罩处理，形成片中的移动双重曝光。",
+            "ja": "アーカイブ写真をトリミング・現像し、動く二重露光として構成しました。",
+            "hi": "अभिलेखीय तस्वीरों को क्रॉप और डेवलप करके चलती हुई डबल एक्सपोज़र बनाई गई।"
           },
           "links": [
             {

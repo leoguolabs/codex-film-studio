@@ -1,14 +1,21 @@
 const one = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const query = new URL(location.href);
-let lang = query.searchParams.get("lang") === "zh" ? "zh" : "en";
+const langs = ["en", "zh", "ja", "hi"];
+const htmlLang = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+let lang = (() => {
+  const q = query.searchParams.get("lang");
+  if (langs.includes(q)) return q;
+  try { const s = localStorage.getItem("film-studio-language"); if (langs.includes(s)) return s; } catch {}
+  return "en";
+})();
 let filmId = query.searchParams.get("film") === "tape" ? "tape" : "pizza";
 let soundId = filmId;
 let take = "original";
 let films = [];
 const player = one("#film"),
   audio = one("#audio");
-const text = (en, zh) => (lang === "zh" ? zh : en);
+const text = (en, zh, ja = en, hi = en) => ({ en, zh, ja, hi })[lang] ?? en;
 const revision = new URL(import.meta.url).searchParams.get("v");
 function media(file) {
   const url = new URL(file, new URL("media/", document.baseURI));
@@ -20,20 +27,28 @@ const synopsis = {
   pizza: [
     "The shop offers two eight-inch pizzas or one twelve-inch pizza. Draw the radii before placing your order.",
     "店里有两种选择：两个八英寸披萨，或者一个十二英寸披萨。先画出半径，再点单。",
+    "お店には8インチのピザ2枚と12インチのピザ1枚があります。注文する前に半径を描いてみましょう。",
+    "दुकान में दो आठ-इंच पिज़्ज़ा या एक बारह-इंच पिज़्ज़ा का विकल्प है। ऑर्डर देने से पहले त्रिज्या खींचकर देखें।",
   ],
   tape: [
     "Peel a five-centimetre roll halfway down to its cardboard core. The outer turns and inner turns tell different stories.",
     "一卷胶带，外半径五厘米。剥到离纸芯一半的位置，猜猜还剩多长？外圈与内圈各有一笔账。",
+    "外半径5センチのテープを芯までの半分まで減らします。外側のひと巻きと内側のひと巻きはまったく違う長さです。",
+    "पाँच सेंटीमीटर के रोल को गत्ते की कोर तक आधे रास्ते छीलें। बाहरी और भीतरी चक्कर अलग-अलग कहानी कहते हैं।",
   ],
 };
 const musicNotes = {
   pizza: [
     "The brief called for nylon-string guitar and two answering notes on felt piano. The first cue gives way as the pizza sheet turns.",
     "这首纯器乐从尼龙弦吉他与毡音钢琴的两音应答写起。算完两份披萨，音乐在翻页处让开。",
+    "ナイロン弦ギターとフェルトピアノの2音の掛け合いから成る器楽曲。紙がめくれる瞬間に最初のキューがすっと引きます。",
+    "इसमें नायलॉन-स्ट्रिंग गिटार और फ़ेल्ट पियानो के दो जवाबी स्वरों की रचना है। पिज़्ज़ा का पन्ना पलटते ही पहला संकेत शांत हो जाता है।",
   ],
   tape: [
     "A low viola, Rhodes piano and a little bass clarinet were the brief for this slow instrumental in three. The paper turns before the last phrase returns.",
     "配乐题记里写着低音区的中提琴、Rhodes 电钢琴和低音单簧管。缓慢的三拍子跟着胶带走，在翻页后接回尾句。",
+    "低いヴィオラ、ローズピアノ、少しのバスクラリネットによるゆったりとした3拍子の器楽曲。ページがめくれたあと最後のフレーズが戻ります。",
+    "धीमी तीन-ताल की इस रचना में लो वायोला, रोड्स पियानो और थोड़ा बास क्लैरिनेट है। अंतिम वाक्यांश लौटने से पहले पन्ना पलटता है।",
   ],
 };
 const localizedNodes = all("[data-zh], [data-alt-zh], [data-label-zh]").map(
@@ -45,26 +60,29 @@ const localizedNodes = all("[data-zh], [data-alt-zh], [data-label-zh]").map(
   }),
 );
 function localizeStatic() {
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.documentElement.lang = htmlLang[lang];
   document.title =
-    text("Paper Math · Marker on Paper", "纸上有数 · 马克笔白纸速写") +
+    text("Paper Math · Marker on Paper", "纸上有数 · 马克笔白纸速写", "紙の算数 · 紙の上のマーカー", "काग़ज़ी गणित · काग़ज़ पर मार्कर") +
     " · Codex Film Studio";
   document.querySelector("meta[name=description]").content = text(
     "Two everyday puzzles worked out in felt-tip ink. Watch the pizza and tape films, unwind a roll, and hear both original scores.",
     "两道日常问题，画在白纸上。看披萨和胶带短片，动手拉开一卷胶带，再听两首原创配乐。",
+    "身近な2つの算数の謎をマーカーインクで解き明かします。ピザとテープの短編を見て、ロールをほどき、2つのオリジナルスコアを聴いてください。",
+    "फ़ेल्ट-टिप स्याही से सुलझाई गई दो रोज़मर्रा की पहेलियाँ। पिज़्ज़ा और टेप की फ़िल्में देखें, रोल खोलें और दोनों मूल संगीत सुनें।",
   );
+  const cap = lang[0].toUpperCase() + lang.slice(1);
   for (const { node, en, alt, label } of localizedNodes) {
-    if (en !== null) node.textContent = text(en, node.dataset.zh);
-    if (node.dataset.altZh) node.alt = text(alt, node.dataset.altZh);
+    if (en !== null) node.textContent = lang === "en" ? en : (node.dataset[lang] ?? en);
+    if (node.dataset.altZh) node.alt = lang === "en" ? alt : (node.dataset["alt" + cap] ?? alt);
     if (node.dataset.labelZh)
-      node.setAttribute("aria-label", text(label, node.dataset.labelZh));
+      node.setAttribute("aria-label", lang === "en" ? label : (node.dataset["label" + cap] ?? label));
   }
   for (const home of all("[data-home]"))
     home.href = "../../../?lang=" + lang + "#library";
-  const toggle = one("#language");
-  toggle.textContent = text("中文", "EN");
-  toggle.lang = text("zh-CN", "en");
-  toggle.setAttribute("aria-label", text("切换为中文", "Switch to English"));
+  all("[data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
+  );
+  try { localStorage.setItem("film-studio-language", lang); } catch {}
 }
 function setQuery() {
   const url = new URL(location.href);
@@ -78,8 +96,8 @@ const stamp = (t) =>
 function filmWords() {
   const film = byId(filmId);
   if (!film) return;
-  one("#film-title").textContent = film.title[lang];
-  player.setAttribute("aria-label", film.title[lang]);
+  one("#film-title").textContent = film.title[lang] ?? film.title.en;
+  player.setAttribute("aria-label", film.title[lang] ?? film.title.en);
   one("#synopsis").textContent = text(...synopsis[filmId]);
   one("#transcript").textContent = film.transcript.join("\n");
   one("#original-film").href = film.original;
@@ -94,7 +112,7 @@ function filmWords() {
         time = document.createElement("time");
       time.textContent = stamp(chapter.time);
       button.type = "button";
-      button.append(time, document.createTextNode(chapter[lang]));
+      button.append(time, document.createTextNode(chapter[lang] ?? chapter.en));
       button.addEventListener("click", async () => {
         const seek = () => {
           player.currentTime = chapter.time;
@@ -118,6 +136,8 @@ function reportFilmError() {
   status.textContent = text(
     "The web film could not play. Open the 1080p original below the chapters.",
     "网页视频暂时无法播放，可以从章节下方打开 1080p 原片。",
+    "ウェブ版を再生できませんでした。チャプターの下から 1080p 本編を開いてください。",
+    "वेब फ़िल्म नहीं चल सकी। अध्यायों के नीचे से 1080p मूल फ़िल्म खोलें।",
   );
 }
 function changeFilm(id) {
@@ -162,18 +182,26 @@ function soundWords() {
     original: text(
       "The complete Google Gemini instrumental.",
       "Google Gemini 生成的完整纯器乐。",
+      "Google Gemini による完全版インストゥルメンタル。",
+      "संपूर्ण Google Gemini वाद्य रचना।",
     ),
     score: text(
       "The two music cues as cut for the film, raised in level for solo listening.",
       "按成片时序剪好的两段音乐，单听时调高了电平。",
+      "本編用に編集した2つのキュー。単独試聴用に音量を上げています。",
+      "फ़िल्म के लिए संपादित दो संगीत क्यू, अलग से सुनने के लिए स्तर बढ़ाया गया।",
     ),
     paper: text(
       "The felt-tip rub and turning page, isolated and raised for listening.",
       "单独听笔尖摩擦和翻页，试听时调高了电平。",
+      "ペン先の擦れとページめくりを分離し、聴きやすくしたトラック。",
+      "फ़ेल्ट-टिप की रगड़ और पन्ना पलटने की आवाज़, अलग करके बढ़ाई गई।",
     ),
     mix: text(
       "Narration, music and paper at their actual film levels.",
       "旁白、音乐和翻页，保留真实的成片音量。",
+      "ナレーション・音楽・紙の音を本編そのままの音量バランスで。",
+      "नैरेशन, संगीत और काग़ज़ अपने वास्तविक फ़िल्म स्तर पर।",
     ),
   };
   one("#track-line").textContent = names[take];
@@ -225,6 +253,8 @@ audio.addEventListener("error", () => {
   one("#track-line").textContent = text(
     "This track could not load. Select another track or retry playback.",
     "音轨暂时无法载入。可切换音轨，或重试播放。",
+    "トラックを読み込めませんでした。別のトラックを選ぶか、再試行してください。",
+    "यह ट्रैक लोड नहीं हो सका। दूसरा ट्रैक चुनें या पुनः प्रयास करें।",
   );
 });
 all("[data-film]").forEach((button) =>
@@ -243,19 +273,21 @@ all("[data-take]").forEach((button) =>
 one("#sound-film").addEventListener("change", (event) =>
   changeSound(event.target.value, take),
 );
-one("#language").addEventListener("click", () => {
-  lang = lang === "en" ? "zh" : "en";
-  localizeStatic();
-  filmWords();
-  soundWords();
-  drawRoll();
-  setQuery();
-  one("#copy-status").textContent = "";
-});
+all("[data-lang]").forEach((button) =>
+  button.addEventListener("click", () => {
+    lang = button.dataset.lang;
+    localizeStatic();
+    filmWords();
+    soundWords();
+    drawRoll();
+    setQuery();
+    one("#copy-status").textContent = "";
+  }),
+);
 one("#copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(one("#prompt").textContent.trim().replace(/\s+/g, " "));
-    one("#copy-status").textContent = text("Copied.", "已复制。");
+    one("#copy-status").textContent = text("Copied.", "已复制。", "コピーしました。", "कॉपी हो गया।");
   } catch {
     const range = document.createRange();
     range.selectNodeContents(one("#prompt"));
@@ -265,6 +297,8 @@ one("#copy").addEventListener("click", async () => {
     one("#copy-status").textContent = text(
       "Brief selected. Copy with your keyboard.",
       "题目已选中，可用键盘复制。",
+      "お題を選択しました。キーボードでコピーしてください。",
+      "प्रॉम्प्ट चुना गया है। कीबोर्ड से कॉपी करें।",
     );
   }
 });
@@ -369,7 +403,7 @@ function drawRoll() {
   );
   remark(label, cx + outer * 0.62, cy - 13, 29, ink.blue, "center");
   remark(
-    text("full roll", "满卷") + " · 5 cm",
+    text("full roll", "满卷", "満巻", "पूरा रोल") + " · 5 cm",
     cx,
     459,
     32,
@@ -380,7 +414,7 @@ function drawRoll() {
     b = 855,
     barY = 262,
     width = b - a;
-  remark(text("Length left", "剩余长度"), a, 167, 39, ink.black);
+  remark(text("Length left", "剩余长度", "残りの長さ", "बची लंबाई"), a, 167, 39, ink.black);
   pen.save();
   pen.fillStyle = "#f3ece0";
   pen.fillRect(a, barY, width, 42);
@@ -441,5 +475,7 @@ try {
   status.textContent = text(
     "The program could not load. The first film and original download are available above.",
     "片单暂时无法载入，可先播放第一部影片或下载原片。",
+    "プログラムを読み込めませんでした。上の1本目とオリジナル版ダウンロードは利用できます。",
+    "कार्यक्रम लोड नहीं हो सका। पहली फ़िल्म और मूल डाउनलोड ऊपर उपलब्ध हैं।",
   );
 }

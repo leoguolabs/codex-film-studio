@@ -16,24 +16,38 @@ const navy = '#1d2052',
   mist = '#9298d4';
 const distance = ['500,000 km', '40 cm', '0.60 nm'];
 const copy = [
-  [
-    ['Into the', 'rings.', 'From here, Saturn’s rings look solid. Fly closer.'],
-    ['飞入', '土星环', '从这里看，土星环连成一片。再飞近一点。'],
-  ],
-  [
-    ['A piece', 'of ice.', 'One particle could sit on a fingertip. Look inside it.'],
-    ['一颗', '冰粒', '一颗冰粒，就能放在指尖。再往里面看看。'],
-  ],
-  [
-    [
+  {
+    en: ['Into the', 'rings.', 'From here, Saturn’s rings look solid. Fly closer.'],
+    zh: ['飞入', '土星环', '从这里看，土星环连成一片。再飞近一点。'],
+    ja: ['土星の', '環へ。', 'ここからは一枚の板のように見えます。もっと近づいてみましょう。'],
+    hi: ['छल्लों के', 'भीतर।', 'यहाँ से शनि के छल्ले ठोस लगते हैं। और क़रीब चलें।'],
+  },
+  {
+    en: ['A piece', 'of ice.', 'One particle could sit on a fingertip. Look inside it.'],
+    zh: ['一颗', '冰粒', '一颗冰粒，就能放在指尖。再往里面看看。'],
+    ja: ['ひと粒の', '氷。', '指先に載るほどの小さな粒。その中をのぞいてみましょう。'],
+    hi: ['बर्फ़ का', 'एक कण।', 'एक कण उँगली की नोक पर टिक सकता है। इसके भीतर देखें।'],
+  },
+  {
+    en: [
       'A little',
       'water.',
       'Two hydrogen atoms and one oxygen. Put the ice back in sunlight, and a ring shines.',
     ],
-    ['一个', '水分子', '两个氢原子，一个氧原子。无数这样的冰粒在阳光下映亮了土星环。'],
-  ],
+    zh: ['一个', '水分子', '两个氢原子，一个氧原子。无数这样的冰粒在阳光下映亮了土星环。'],
+    ja: [
+      'ひとつの',
+      '水分子。',
+      '水素原子が2つ、酸素原子が1つ。氷が太陽光を浴びると、環全体が輝きます。',
+    ],
+    hi: [
+      'थोड़ा-सा',
+      'जल।',
+      'दो हाइड्रोजन और एक ऑक्सीजन परमाणु। बर्फ़ पर धूप पड़ते ही पूरा छल्ला चमक उठता है।',
+    ],
+  },
 ];
-export function mountFlight(getChinese) {
+export function mountFlight(getLang) {
   const section = document.querySelector('.journey'),
     view = section.querySelector('.view');
   const canvas = document.querySelector('#lens'),
@@ -249,7 +263,8 @@ export function mountFlight(getChinese) {
   function updateText(scene, force = false) {
     if (active === scene && !force) return;
     active = scene;
-    const [one, two, line] = copy[scene][getChinese() ? 1 : 0];
+    const lang = getLang();
+    const [one, two, line] = copy[scene][lang] || copy[scene].en;
     document.querySelector('#title-top').textContent = one;
     document.querySelector('#title-bottom').textContent = two;
     document.querySelector('#caption').textContent = line;

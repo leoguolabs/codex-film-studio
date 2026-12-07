@@ -13,7 +13,7 @@
   --indigo:#151936;
   --indigo-darker:#0d1229;
   --gold:#e4b87d;
-  --song:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;
+  --song:"Songti SC","Noto Serif CJK SC","STSong","SimSun","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",serif;
   --book:PaperText,Georgia,var(--song);
   --display:PaperDisplay,Georgia,var(--song);
   --paper-grain:url(media/rice-fibre.webp);
@@ -27,6 +27,9 @@ body{
 }
 html{scroll-behavior:smooth}
 :lang(zh){font-family:var(--song)}
+:lang(ja){font-family:PaperText,"Hiragino Mincho ProN","Noto Serif JP",serif}
+:lang(hi){font-family:PaperText,"Noto Serif Devanagari","Kohinoor Devanagari",serif}
+.lang-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);border-radius:var(--round);padding:2px;background:var(--ivory)}.lang-switch button{border:0;background:none;padding:2px 8px;font-size:12px;line-height:1.5;white-space:nowrap;border-radius:var(--round)}.lang-switch button[aria-pressed=true]{background:var(--vermilion);color:var(--ivory)}
 img,video{display:block;max-width:100%}
 img{height:auto}
 button,select{font:inherit;color:inherit}

@@ -177,14 +177,14 @@ class PortalTests(unittest.TestCase):
                            'catalog/edit-desk.css', 'catalog/edit-desk.mjs']
             for asset in desk_assets:
                 self.assertTrue((output / asset).is_file())
-            for relative in ['index.html', 'zh/index.html']:
+            for relative in ['index.html', 'zh/index.html', 'ja/index.html', 'hi/index.html']:
                 html = (output / relative).read_text()
                 self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
                 extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
                 self.assertCountEqual(cut_ids + extras, [*registered_ids, *premieres])
                 for cut in premieres.values():
                     preview = cut['stylePreview']
-                    name = preview['name_zh' if relative.startswith('zh/') else 'name']
+                    name = preview['name' if relative == 'index.html' else f'name_{relative.split("/")[0]}']
                     self.assertIn(f'title="{name}"', html)
                     self.assertIn(f'src="{preview["preview"]}"', html)
                 for asset in desk_assets:
@@ -241,8 +241,8 @@ class PortalTests(unittest.TestCase):
             self.assertFalse((output / 'productions').exists())
             # Generated guides and cases must reference images that actually ship.
             # Checking only registry previews missed the case page's legacy artwork.
-            generated_pages = [output / 'index.html', output / 'zh/index.html']
-            for directory in (output, output / 'zh'):
+            generated_pages = [output / prefix / 'index.html' for prefix in ('', 'zh', 'ja', 'hi')]
+            for directory in (output, output / 'zh', output / 'ja', output / 'hi'):
                 generated_pages.extend(directory.glob('styles/*/index.html'))
                 generated_pages.extend(directory.glob('cases/*/index.html'))
             for page in generated_pages:
@@ -263,7 +263,7 @@ class PortalTests(unittest.TestCase):
                 self.assertEqual((output / legacy_preview).read_bytes(), (ROOT / legacy_preview).read_bytes())
             for frame in json.loads((output / 'docs/readme/frames.json').read_text())['frames']:
                 self.assertTrue((output / frame['image']).is_file())
-                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh'})
+                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh', 'title_ja', 'title_hi'})
             with self.assertRaises(FileExistsError):
                 build_site(demo, output)
 

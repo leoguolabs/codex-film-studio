@@ -4,7 +4,7 @@
 
 # Codex Film Studio
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [हिन्दी](README.hi.md)
 
 [![Style Library](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/)
 [![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)

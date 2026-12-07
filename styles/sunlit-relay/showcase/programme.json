@@ -11,35 +11,45 @@
       "sha256": "ab504c3eb62c760dac5a322cbf6a5f5efe4cd6cb7c68bdd3292b2c4d24cb23c5",
       "story": {
         "en": "A reader wants Low Tide. Follow one returned copy from the scanner to the shelf marked Bay 04.",
-        "zh": "读者预约了《Low Tide》。跟着这本刚归还的小书，从扫码枪一路走到 04 号取书格。"
+        "zh": "读者预约了《Low Tide》。跟着这本刚归还的小书，从扫码枪一路走到 04 号取书格。",
+        "ja": "読者が『Low Tide』を予約しました。返却されたばかりの小さな本が、スキャナーから04番の受取棚へ進む道のりをたどります。",
+        "hi": "एक पाठक को Low Tide चाहिए। स्कैनर से खाँचा 04 तक लौटाई गई एक किताब का सफ़र देखें।"
       },
       "chapters": [
         {
           "time": 0,
           "title": {
             "en": "Place a hold",
-            "zh": "预约"
+            "zh": "预约",
+            "ja": "予約する",
+            "hi": "आरक्षण करें"
           }
         },
         {
           "time": 12,
           "title": {
             "en": "Read the barcode",
-            "zh": "扫码"
+            "zh": "扫码",
+            "ja": "バーコードを読む",
+            "hi": "बारकोड पढ़ें"
           }
         },
         {
           "time": 22.5,
           "title": {
             "en": "Print the slip",
-            "zh": "打印取书条"
+            "zh": "打印取书条",
+            "ja": "受取票を印刷",
+            "hi": "पर्ची छापें"
           }
         },
         {
           "time": 32.75,
           "title": {
             "en": "Bay four",
-            "zh": "04 号格"
+            "zh": "04 号格",
+            "ja": "04番棚",
+            "hi": "खाँचा चार"
           }
         }
       ],
@@ -86,35 +96,45 @@
       "sha256": "c21a6ae4abe952a11f8406ea864401aa2f355f7218175d3e37e244cc401eb31e",
       "story": {
         "en": "Two beetles mind a ticket roll. A brass lever holds the wheel just long enough for ticket forty-two to tear free.",
-        "zh": "两只甲虫守着一卷票。黄铜棘爪卡住转轮的一瞬，四十二号票沿齿口撕开。"
+        "zh": "两只甲虫守着一卷票。黄铜棘爪卡住转轮的一瞬，四十二号票沿齿口撕开。",
+        "ja": "2匹の甲虫が切符のロールを見守ります。真鍮の爪が歯車を押さえる一瞬に、42番の切符がミシン目から切り離されます。",
+        "hi": "दो भृंग टिकट के रोल की रखवाली करते हैं। पीतल की कुंडी पहिये को बस इतनी देर रोकती है कि बयालीसवाँ टिकट फटकर अलग हो जाए।"
       },
       "chapters": [
         {
           "time": 0,
           "title": {
             "en": "Meet the beetles",
-            "zh": "甲虫登场"
+            "zh": "甲虫登场",
+            "ja": "甲虫の登場",
+            "hi": "भृंगों से मिलें"
           }
         },
         {
           "time": 7,
           "title": {
             "en": "Feed the roll",
-            "zh": "送纸"
+            "zh": "送纸",
+            "ja": "ロールを送る",
+            "hi": "रोल आगे बढ़ाएँ"
           }
         },
         {
           "time": 16.45,
           "title": {
             "en": "Catch a tooth",
-            "zh": "棘爪落位"
+            "zh": "棘爪落位",
+            "ja": "歯を噛む",
+            "hi": "दाँत थामें"
           }
         },
         {
           "time": 25.55,
           "title": {
             "en": "Tear away",
-            "zh": "撕票"
+            "zh": "撕票",
+            "ja": "切り離す",
+            "hi": "फाड़कर अलग करें"
           }
         }
       ],

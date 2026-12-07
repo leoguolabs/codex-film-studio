@@ -16,13 +16,13 @@
   --paper: #efe9d8;
   --rust: #934f32;
   --serif:
-    Instrument, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    Instrument, "Songti SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", "Noto Serif CJK SC", "Source Han Serif SC",
     Georgia, serif;
   --hand: Caveat, "Kaiti SC", KaiTi, "STKaiti", cursive;
   --grain: url(art/grain.png);
   --gutter: clamp(19px, 4vw, 75px);
   color: var(--ink);
-  font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: "Avenir Next", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft YaHei", sans-serif;
   font-size: 16px;
 }
 * {
@@ -97,6 +97,22 @@ footer {
 }
 .mast a {
   text-decoration: none;
+}
+.mast .lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mast .lang-switch button {
+  border: 1px solid #d5d7b744;
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+}
+.mast .lang-switch button[aria-pressed="true"] {
+  background: #faf3df;
+  color: var(--cloth);
+  border-color: #faf3df;
 }
 .mast a:hover,
 .mast button:hover {

@@ -3,19 +3,27 @@
   "statuses": {
     "demo-ready": {
       "name": "Published sample",
-      "name_zh": "已发布样片"
+      "name_zh": "已发布样片",
+      "name_ja": "公開サンプルあり",
+      "name_hi": "प्रकाशित सैंपल"
     },
     "starter-ready": {
       "name": "Authoring starter",
-      "name_zh": "创作起步包"
+      "name_zh": "创作起步包",
+      "name_ja": "制作スターター",
+      "name_hi": "लेखन स्टार्टर किट"
     },
     "toolkit-ready": {
       "name": "Material toolkit",
-      "name_zh": "材质工具包"
+      "name_zh": "材质工具包",
+      "name_ja": "マテリアルツールキット",
+      "name_hi": "मटीरियल टूलकिट"
     },
     "renderer-ready": {
       "name": "Executable production kit",
-      "name_zh": "可执行制作包"
+      "name_zh": "可执行制作包",
+      "name_ja": "実行可能な制作キット",
+      "name_hi": "निष्पादन-योग्य प्रोडक्शन किट"
     }
   },
   "styles": [
@@ -54,13 +62,21 @@
           "title": "Short and long published samples",
           "page": "styles/whiteboard/studio/index.html",
           "access": "release",
-          "title_zh": "短版与长版发布样片"
+          "title_zh": "短版与长版发布样片",
+          "title_ja": "短編・長編の公開サンプル",
+          "title_hi": "शॉर्ट और लॉन्ग प्रकाशित सैंपल"
         }
       ],
       "description_zh": "一块持续保留内容的白板，用手写文字、移动马克笔和线条人物逐步解释想法。",
       "preview": "docs/readme/frames/whiteboard.jpg",
       "preview_kind": "frame",
-      "preview_zh": "docs/readme/frames/whiteboard.jpg"
+      "preview_zh": "docs/readme/frames/whiteboard.jpg",
+      "name_ja": "ホワイトボード解説",
+      "name_hi": "व्हाइटबोर्ड एक्सप्लेनर",
+      "description_ja": "1枚のボードに描いた図を残しながら、手書き文字・動くマーカー・線画キャラクターで段階的にアイデアを解説します。",
+      "description_hi": "एक स्थायी बोर्ड पर हाथ से लिखे विचार, चलते मार्कर और रेखाओं वाले पात्र चरण-दर-चरण अवधारणा समझाते हैं।",
+      "status_note_ja": "公開済みの短編・長編サンプルと編集可能なレンダラーを同梱。",
+      "status_note_hi": "प्रकाशित शॉर्ट और लॉन्ग सैंपल तथा संपादन-योग्य रेंडरर शामिल।"
     },
     {
       "id": "art-collage",
@@ -97,7 +113,9 @@
           "anchor": "film",
           "access": "release",
           "media_manifest": "styles/art-collage/showcase/media/manifest.json",
-          "title_zh": "艺术拼贴 · 完整影片"
+          "title_zh": "艺术拼贴 · 完整影片",
+          "title_ja": "アートコラージュ・本編映像",
+          "title_hi": "आर्ट कोलाज · पूरी फ़िल्म"
         }
       ],
       "description_zh": "纸张剪贴、错落字体与层叠构图，让信息通过进入、遮挡和替换形成关系。",
@@ -112,7 +130,13 @@
         ]
       },
       "public_assets": "styles/art-collage/demo-assets.json",
-      "preview_showcase": "art-collage-preview"
+      "preview_showcase": "art-collage-preview",
+      "name_ja": "アートコラージュ",
+      "name_hi": "आर्ट कोलाज",
+      "description_ja": "紙の切り抜き、重なり合うタイポグラフィ、物理的なコラージュの動きで情報の関係性を組み立てます。",
+      "description_hi": "काग़ज़ के कटआउट, परतदार टाइपोग्राफ़ी और कोलाज की भौतिक गति से जानकारी के संबंध उभरते हैं।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "midcentury-cartoon",
@@ -149,7 +173,9 @@
           "access": "release",
           "project": "productions/ai-learning-midcentury",
           "source_page": "index.html",
-          "title_zh": "短片"
+          "title_zh": "短片",
+          "title_ja": "短編映像",
+          "title_hi": "शॉर्ट फ़िल्म"
         },
         {
           "id": "midcentury-long",
@@ -158,7 +184,9 @@
           "access": "release",
           "project": "productions/ai-learning-midcentury",
           "source_page": "editions/long/index.html",
-          "title_zh": "长片"
+          "title_zh": "长片",
+          "title_ja": "長編映像",
+          "title_hi": "लॉन्ग फ़िल्म"
         },
         {
           "id": "midcentury-motion",
@@ -167,7 +195,9 @@
           "access": "release",
           "project": "productions/ai-learning-midcentury",
           "source_page": "editions/long/review/motion.html",
-          "title_zh": "长片运动审阅"
+          "title_zh": "长片运动审阅",
+          "title_ja": "長編モーションレビュー",
+          "title_hi": "लॉन्ग-फ़िल्म मोशन समीक्षा"
         }
       ],
       "description_zh": "柔和套色、微微错位的墨线与停格姿态，配合清楚的教学表演和爵士节奏。",
@@ -204,7 +234,13 @@
         ]
       },
       "public_assets": "styles/midcentury-cartoon/demo-assets.json",
-      "preview_showcase": "midcentury-short"
+      "preview_showcase": "midcentury-short",
+      "name_ja": "ミッドセンチュリー・カートゥーン",
+      "name_hi": "मिड-सेंचुरी कार्टून",
+      "description_ja": "わずかに版ずれしたフラットカラー、かすれたインク線、タメのあるポーズとジャズのリズム。",
+      "description_hi": "हल्के ऑफ़-रजिस्टर सपाट रंग, टूटी स्याही रेखाएँ, ठहरे हुए पोज़ और जैज़ की लय।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "satellite-briefing",
@@ -241,7 +277,9 @@
           "access": "release",
           "project": "productions/singapore-satellite-briefing",
           "source_page": "watch.html",
-          "title_zh": "新加坡影片"
+          "title_zh": "新加坡影片",
+          "title_ja": "シンガポール編",
+          "title_hi": "सिंगापुर फ़िल्म"
         },
         {
           "id": "satellite-composition",
@@ -250,7 +288,9 @@
           "access": "release",
           "project": "productions/singapore-satellite-briefing",
           "source_page": "index.html",
-          "title_zh": "实时构图"
+          "title_zh": "实时构图",
+          "title_ja": "ライブ・コンポジション",
+          "title_hi": "लाइव कंपोज़िशन"
         },
         {
           "id": "satellite-comparison",
@@ -259,7 +299,9 @@
           "access": "release",
           "project": "productions/singapore-satellite-briefing",
           "source_page": "review/comparison.html",
-          "title_zh": "逐帧对照"
+          "title_zh": "逐帧对照",
+          "title_ja": "フレーム比較",
+          "title_hi": "फ़्रेम तुलना"
         }
       ],
       "description_zh": "以地理镜头连接真实卫星影像，用克制的标注解释位置、尺度与空间关系。",
@@ -290,7 +332,13 @@
         ]
       },
       "public_assets": "styles/satellite-briefing/demo-assets.json",
-      "preview_showcase": "satellite-film"
+      "preview_showcase": "satellite-film",
+      "name_ja": "衛星ブリーフィング",
+      "name_hi": "सैटेलाइट ब्रीफ़िंग",
+      "description_ja": "地理カメラで実際の衛星画像をつなぎ、抑制の効いた注釈で位置・縮尺・空間関係を解き明かします。",
+      "description_hi": "भौगोलिक कैमरा, वास्तविक उपग्रह चित्र और सटीक एनोटेशन से स्थान, पैमाने व दूरी का विश्लेषण।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "scifi-sitcom",
@@ -330,7 +378,9 @@
           "linked_files": [
             "reference/coffee-run.mp4"
           ],
-          "title_zh": "The House Gets Coffee"
+          "title_zh": "The House Gets Coffee",
+          "title_ja": "ハウス・ゲッツ・コーヒー",
+          "title_hi": "द हाउस गेट्स कॉफ़ी"
         }
       ],
       "description_zh": "粗墨线、平涂阴影与反差表演，用反应镜头和空间变化组织喜剧节奏。",
@@ -353,7 +403,13 @@
         ]
       },
       "public_assets": "styles/scifi-sitcom/demo-assets.json",
-      "preview_showcase": "scifi-review"
+      "preview_showcase": "scifi-review",
+      "name_ja": "SFシットコム・トゥーン",
+      "name_hi": "साइ-फ़ाई सिटकॉम टून",
+      "description_ja": "太いインク線とフラットな陰影、対照的な演技とリアクションカットで空間コメディを展開します。",
+      "description_hi": "स्पष्ट कार्टून ड्रॉइंग, विपरीत अभिनय और रिएक्शन शॉट्स से बुनी स्पेस कॉमेडी।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "microgame",
@@ -390,7 +446,9 @@
           "page": "styles/microgame/showcase/index.html",
           "anchor": "films",
           "access": "release",
-          "media_manifest": "styles/microgame/showcase/media/films.json"
+          "media_manifest": "styles/microgame/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्में"
         }
       ],
       "prompt": "styles/microgame/prompt.txt",
@@ -411,7 +469,13 @@
       "preview_zh": "docs/readme/frames/microgame.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/microgame/demo-assets.json",
-      "preview_showcase": "microgame-films"
+      "preview_showcase": "microgame-films",
+      "name_ja": "マイクロゲーム・フレンジー",
+      "name_hi": "माइक्रोगेम फ़्रेंज़ी",
+      "description_ja": "「指令・アクション・結果」の高速ミニゲームを、変化する質感・ライフ表示・加速するテンपोでつなぎます。",
+      "description_hi": "बदलते माध्यमों, लाइफ़ काउंटर और तेज़ होती लय के साथ 'कमांड-एक्शन-रिज़ल्ट' वाले त्वरित मिनी-गेम।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "art-deco",
@@ -449,7 +513,9 @@
           "page": "styles/art-deco/showcase/index.html",
           "anchor": "films",
           "access": "release",
-          "media_manifest": "styles/art-deco/showcase/media/films.json"
+          "media_manifest": "styles/art-deco/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्में"
         },
         {
           "id": "art-deco-landscape",
@@ -458,7 +524,9 @@
           "page": "styles/art-deco/showcase/landscape.html",
           "access": "local",
           "project": "../codex-film-studio-projects/art-deco-landscape-20261026",
-          "source_page": "index.html"
+          "source_page": "index.html",
+          "title_ja": "横長エディション・16:9",
+          "title_hi": "लैंडस्केप संस्करण · 16:9"
         }
       ],
       "preview": "docs/readme/frames/art-deco.jpg",
@@ -482,7 +550,13 @@
         ]
       },
       "public_assets": "styles/art-deco/demo-assets.json",
-      "preview_showcase": "art-deco-films"
+      "preview_showcase": "art-deco-films",
+      "name_ja": "アール・デコ",
+      "name_hi": "आर्ट डेको",
+      "description_ja": "黒漆、グラデーション真鍮、ファセット造形の人物と立体的な機械モーション。",
+      "description_hi": "काला लाख, चमकता पीतल, तराशे हुए पात्र और स्थानिक यांत्रिक गति।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "caption-news",
@@ -520,7 +594,9 @@
           "anchor": "screening",
           "access": "release",
           "media_manifest": "styles/caption-news/showcase/media/manifest.json",
-          "title_zh": "完整影片预览"
+          "title_zh": "完整影片预览",
+          "title_ja": "本編プレビュー",
+          "title_hi": "पूर्ण फ़िल्म प्रीव्यू"
         },
         {
           "id": "caption-news-film",
@@ -530,7 +606,9 @@
           "access": "local",
           "project": "productions/caption-news-week-2026-10-23",
           "source_page": "media/caption-news-combined.mp4",
-          "title_zh": "字幕新闻合并版影片"
+          "title_zh": "字幕新闻合并版影片",
+          "title_ja": "統合エディトリアル版",
+          "title_hi": "संयुक्त संपादकीय फ़िल्म"
         }
       ],
       "preview": "docs/readme/frames/caption-news.jpg",
@@ -551,7 +629,13 @@
         ]
       },
       "public_assets": "styles/caption-news/demo-assets.json",
-      "preview_showcase": "caption-news-preview"
+      "preview_showcase": "caption-news-preview",
+      "name_ja": "字幕ニュース",
+      "name_hi": "कैप्शन न्यूज़",
+      "description_ja": "大きなエディトリアル字幕、黄色のハイライト、台帳風チャートとリズミカルな登場モーション。",
+      "description_hi": "बड़े संपादकीय कैप्शन, पीला हाइलाइट, लेज़र ग्राफ़िक्स और लयबद्ध काइनेटिक एंट्री।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "line-chart-comedy",
@@ -589,7 +673,9 @@
           "page": "styles/line-chart-comedy/showcase/index.html",
           "anchor": "films",
           "access": "release",
-          "media_manifest": "styles/line-chart-comedy/showcase/media/films.json"
+          "media_manifest": "styles/line-chart-comedy/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/line-chart-comedy.jpg",
@@ -606,7 +692,13 @@
         ]
       },
       "public_assets": "styles/line-chart-comedy/demo-assets.json",
-      "preview_showcase": "line-chart-comedy-films"
+      "preview_showcase": "line-chart-comedy-films",
+      "name_ja": "アニメーション折れ線チャート・コメディ",
+      "name_hi": "एनिमेटेड लाइन चार्ट कॉमेडी",
+      "description_ja": "静かなチャート画面の上で伸びる折れ線、表情豊かな先端トークン、イベントカードでデータの変化をユーモरラスに描きます。",
+      "description_hi": "शांत चार्ट इंटरफ़ेस पर बढ़ती रेखाएँ, भावपूर्ण एंडपॉइंट टोकन और इवेंट कार्ड डेटा के उतार-चढ़ाव को रोचक बनाते हैं।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "lidar-survey",
@@ -644,7 +736,9 @@
           "page": "styles/lidar-survey/showcase/index.html",
           "anchor": "films",
           "access": "release",
-          "media_manifest": "styles/lidar-survey/showcase/media/films.json"
+          "media_manifest": "styles/lidar-survey/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/lidar-survey.jpg",
@@ -668,7 +762,13 @@
         ]
       },
       "public_assets": "styles/lidar-survey/demo-assets.json",
-      "preview_showcase": "lidar-survey-films"
+      "preview_showcase": "lidar-survey-films",
+      "name_ja": "LiDAR 点群測量",
+      "name_hi": "LiDAR सर्वेक्षण",
+      "description_ja": "計測点群、樹冠の剥離、斜光に浮かぶ地形と精密な断面を、途切れない1つのカメラワークでたどります。",
+      "description_hi": "मापे गए पॉइंट क्लाउड, हटती वृक्ष-छतरी, तिरछी रोशनी में उभरती ज़मीन और बारीक सेक्शन को जोड़ता सतत कैमरा मूव।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "newsreel",
@@ -724,10 +824,18 @@
           "page": "styles/newsreel/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/newsreel/showcase/media/films.json"
+          "media_manifest": "styles/newsreel/showcase/media/films.json",
+          "title_ja": "ニュース映画・2本立て",
+          "title_hi": "न्यूज़रील · दो पूरी फ़िल्में"
         }
       ],
-      "preview_showcase": "newsreel-double-feature"
+      "preview_showcase": "newsreel-double-feature",
+      "name_ja": "ニュース映画",
+      "name_hi": "न्यूज़रील",
+      "description_ja": "アーカイブ写真、回転する見出し、9枚カードのモンタージュ、映写室から届くアナウंस。",
+      "description_hi": "आर्काइव तस्वीरें, घूमती सुर्खियाँ, नौ-कार्ड मोंटाज और प्रोजेक्शन बूथ से गूँजती आवाज़।",
+      "status_note_ja": "固定ランタイム、ライセンス済みフォント、スタイル材質レンダラー、フレームタイムライン、音声ミックス、納品チェックを同梱。新しい物語のシーンを作成してください。",
+      "status_note_hi": "पिन किया हुआ रनटाइम, लाइसेंस प्राप्त फ़ॉन्ट, स्टाइल मटीरियल रेंडरर, फ़्रेम टाइमलाइन, ऑडियो मिक्स और डिलीवरी जाँच शामिल; नई कहानी के लिए सीन लिखें।"
     },
     {
       "id": "exploded-teardown",
@@ -780,10 +888,18 @@
           "page": "styles/exploded-teardown/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/exploded-teardown/showcase/media/films.json"
+          "media_manifest": "styles/exploded-teardown/showcase/media/films.json",
+          "title_ja": "本編2作品",
+          "title_hi": "दो पूरी फ़िल्में"
         }
       ],
-      "preview_showcase": "exploded-teardown-films"
+      "preview_showcase": "exploded-teardown-films",
+      "name_ja": "分解図ティアダウン",
+      "name_hi": "एक्सप्लोडेड टियरडाउन",
+      "description_ja": "暗室スタジオの精密機器を段階的に展開し、材質のクローズアップと工学ラベルで内部構造を解き明かします。",
+      "description_hi": "डार्क-स्टूडियो ऑब्जेक्ट्स, क्रमबद्ध लेयर अलगाव, मटीरियल क्लोज़-अप और सटीक इंजीनियरिंग लेबल।",
+      "status_note_ja": "PBR材質・段階分離・カメラ・ラベル対応の実行可能な Three.js アセンブリレンダラー。新規テーマにはジオメトリとタイミングの作成が必要です。元のソースバンドルはローカル保管で、30〜34秒の抜粋2本を再構築済みです。",
+      "status_note_hi": "PBR मटीरियल, क्रमबद्ध अलगाव, कैमरा और लेबल सहित निष्पादन-योग्य Three.js असेंबली रेंडरर; नए विषयों के लिए ज्यामिति और टाइमिंग लिखना आवश्यक है। मूल सोर्स बंडल लोकल हैं और 30–34 सेकंड के दोनों क्लिप पुनर्निर्मित हैं।"
     },
     {
       "id": "halftone-dossier",
@@ -820,7 +936,9 @@
           "page": "styles/halftone-dossier/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/halftone-dossier/showcase/media/films.json"
+          "media_manifest": "styles/halftone-dossier/showcase/media/films.json",
+          "title_ja": "英語ナレーション付きサンプル",
+          "title_hi": "अंग्रेज़ी नैरेशन वाली सैंपल फ़िल्म"
         }
       ],
       "preview": "docs/readme/frames/halftone-dossier.jpg",
@@ -838,7 +956,13 @@
           "styles/halftone-dossier/showcase/preview.jpg"
         ]
       },
-      "public_assets": "styles/halftone-dossier/demo-assets.json"
+      "public_assets": "styles/halftone-dossier/demo-assets.json",
+      "name_ja": "ハーフトーン調査ファイル",
+      "name_hi": "हाफ़टोन डोज़ियर",
+      "description_ja": "温かみのある記録紙、特色網点、版ずれ見出し、スタンプ押印で物語を証拠品の連鎖に仕立てます。",
+      "description_hi": "गर्म आर्काइव काग़ज़, स्पॉट-इंक डॉट्स, ऑफ़सेट हेडलाइन और भौतिक मुहरें कहानी को सबूतों की कड़ी बनाती हैं।",
+      "status_note_ja": "特色網点ポリゴンとフレーム指定スタンプを描画可能。作品ごとにレイヤーと音声を構成します。",
+      "status_note_hi": "स्क्रीन किए गए स्पॉट-इंक बहुभुज और फ़्रेम-टाइम्ड स्टैम्प प्रभाव। हर फ़िल्म के लिए लेयर और साउंडट्रैक तैयार करें।"
     },
     {
       "id": "prismatic-atlas",
@@ -875,7 +999,9 @@
           "page": "styles/prismatic-atlas/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/prismatic-atlas/showcase/media/films.json"
+          "media_manifest": "styles/prismatic-atlas/showcase/media/films.json",
+          "title_ja": "英語ナレーション付きサンプル",
+          "title_hi": "अंग्रेज़ी नैरेशन वाली सैंपल फ़िल्म"
         }
       ],
       "preview": "docs/readme/frames/prismatic-atlas.jpg",
@@ -893,7 +1019,13 @@
           "styles/prismatic-atlas/prompt.txt",
           "styles/prismatic-atlas/PROVENANCE.md"
         ]
-      }
+      },
+      "name_ja": "プリズマティック・アトラス",
+      "name_hi": "प्रिज़्मैटिक एटलस",
+      "description_ja": "鮮やかなベクター世界とアイソメトリック空間を、意味のあるスケール変化でつないで科学の仕組みを描きます。",
+      "description_hi": "संतृप्त वेक्टर दुनिया, आइसोमेट्रिक दृश्य और स्पष्ट तंत्र जो सार्थक पैमाना-परिवर्तन से जुड़ते हैं।",
+      "status_note_ja": "奥行き順のアイソメタイル・高さ変化・多面体プリズムを描画可能。作品ごとにレイヤーと音声を構成します。",
+      "status_note_hi": "गहराई-क्रमबद्ध आइसोमेट्रिक टाइल्स, एनिमेटेड ऊँचाई और प्रिज्म रेंडरिंग। हर फ़िल्म के लिए लेयर और ध्वनि लिखें।"
     },
     {
       "id": "hologram-hud",
@@ -930,7 +1062,9 @@
           "page": "styles/hologram-hud/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/hologram-hud/showcase/media/films.json"
+          "media_manifest": "styles/hologram-hud/showcase/media/films.json",
+          "title_ja": "英語ナレーション V60 本編",
+          "title_hi": "अंग्रेज़ी नैरेशन वाली V60 फ़िल्म"
         }
       ],
       "preview": "styles/hologram-hud/showcase/preview.jpg",
@@ -952,7 +1086,13 @@
           "styles/hologram-hud/showcase/fonts/ShareTechMono-Regular.ttf"
         ]
       },
-      "public_assets": "styles/hologram-hud/demo-assets.json"
+      "public_assets": "styles/hologram-hud/demo-assets.json",
+      "name_ja": "SFホログラム HUD",
+      "name_hi": "साइ-फ़ाई होलोग्राम HUD",
+      "description_ja": "発光ワイヤーフレーム、走査プレーン、ターゲットロック、局所分解図で物体の仕組みを段階的に可視化します。",
+      "description_hi": "चमकते वायरफ़्रेम, स्कैनिंग प्लेन, टारगेट लॉक और स्थानीय एक्सप्लोडेड व्यू दिखाते हैं कि कोई वस्तु कैसे काम करती है।",
+      "status_note_ja": "投影メッシュエッジ・走査バンド・プロジェクターリングを描画可能。作品ごとにレイヤーと音声を構成します。",
+      "status_note_hi": "प्रोजेक्टेड मेश एज, स्कैनिंग बैंड और प्रोजेक्टर रिंग्स। हर फ़िल्म के लिए लेयर और साउंडट्रैक लिखें।"
     },
     {
       "id": "luminous-worlds",
@@ -989,7 +1129,9 @@
           "page": "styles/luminous-worlds/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/luminous-worlds/showcase/media/films.json"
+          "media_manifest": "styles/luminous-worlds/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्म"
         }
       ],
       "preview": "docs/readme/frames/luminous-worlds.jpg",
@@ -1009,7 +1151,13 @@
         ]
       },
       "public_assets": "styles/luminous-worlds/demo-assets.json",
-      "preview_showcase": "luminous-worlds-film"
+      "preview_showcase": "luminous-worlds-film",
+      "name_ja": "ルミナス・ワールド",
+      "name_hi": "ल्यूमिनस वर्ल्ड्स",
+      "description_ja": "多層イラストの世界、明快なキャラクター動作、発光するメカニズムと役割別の全フレーム診断ツール。",
+      "description_hi": "परतदार चित्रित दुनिया, स्पष्ट एनिमेटेड पात्र और चमकदार तंत्र, भूमिका-आधारित हर-फ़्रेम डायग्नॉस्टिक्स के साथ।",
+      "status_note_ja": "多層イラスト空間と曲線パスをたどる発光マーカーを描画可能。作品ごとにレイヤーと音声を構成します。",
+      "status_note_hi": "परतदार इलस्ट्रेशन फ़ील्ड और क्यूबिक पथों पर चलते चमकदार मार्कर। हर फ़िल्म के लिए लेयर और ध्वनि बनाएँ।"
     },
     {
       "id": "vivid-science",
@@ -1047,7 +1195,9 @@
           "page": "styles/vivid-science/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/vivid-science/showcase/media/films.json"
+          "media_manifest": "styles/vivid-science/showcase/media/films.json",
+          "title_ja": "完成映像",
+          "title_hi": "तैयार फ़िल्म"
         }
       ],
       "preview": "docs/readme/frames/vivid-science.jpg",
@@ -1068,7 +1218,13 @@
         ]
       },
       "public_assets": "styles/vivid-science/demo-assets.json",
-      "preview_showcase": "vivid-science-film"
+      "preview_showcase": "vivid-science-film",
+      "name_ja": "ビビッド・サイエンス",
+      "name_hi": "विविड साइंस",
+      "description_ja": "表情豊かなベクターキャラクター、鮮やかな色彩世界、ミクロからマクロへ横断する科学解説。",
+      "description_hi": "भावपूर्ण वेक्टर पात्र, गहरे रंगों की दुनिया और पैमाना बदलते वैज्ञानिक स्पष्टीकरण।",
+      "status_note_ja": "色影付きベクター造形と補間ポーズ対応のテーパーリボンを描画可能。作品ごとにレイヤーと音声を構成します。",
+      "status_note_hi": "छायांकित वेक्टर आकृतियाँ और इंटरपोलेटेड पोज़ वाले रिबन। हर फ़िल्म के लिए लेयर और साउंडट्रैक लिखें।"
     },
     {
       "id": "ukiyoe",
@@ -1104,7 +1260,9 @@
           "page": "styles/ukiyoe/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/ukiyoe/showcase/media/films.json"
+          "media_manifest": "styles/ukiyoe/showcase/media/films.json",
+          "title_ja": "英語短編2作品",
+          "title_hi": "दो अंग्रेज़ी फ़िल्में"
         }
       ],
       "uses_shared_runtime": false,
@@ -1138,7 +1296,13 @@
           "styles/ukiyoe/showcase/tide-portrait.webp": "1dcf0526df907fea7c5a044d8dddcc7a210b7317"
         }
       },
-      "public_assets": "styles/ukiyoe/demo-assets.json"
+      "public_assets": "styles/ukiyoe/demo-assets.json",
+      "name_ja": "浮世絵木版画",
+      "name_hi": "उकियो-ए वुडब्लॉक",
+      "description_ja": "手摺りの色分解、彫り線、表装された横長絵巻で新しい物語を描き出します。",
+      "description_hi": "हाथ से छपे रंग-पृथक्करण, तराशी हुई रूपरेखाएँ और पैनोरमिक स्क्रॉल में बुनी नई कहानियाँ।",
+      "status_note_ja": "コード描画の演者・絵巻カメラ・公開済みの英語短編2本を収録。",
+      "status_note_hi": "कोड-निर्मित पात्र, माउंटेड स्क्रॉल कैमरा और दो सार्वजनिक अंग्रेज़ी फ़िल्में।"
     },
     {
       "id": "impasto",
@@ -1174,7 +1338,9 @@
           "page": "styles/impasto/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/impasto/showcase/media/films.json"
+          "media_manifest": "styles/impasto/showcase/media/films.json",
+          "title_ja": "港を描く英語短編2作品",
+          "title_hi": "बंदरगाह की दो अंग्रेज़ी फ़िल्में"
         }
       ],
       "public_assets": "styles/impasto/demo-assets.json",
@@ -1201,7 +1367,13 @@
           "styles/impasto/PROVENANCE.md"
         ],
         "pinned_webp_revision": "8ad20fb4dc80e1333ae584827b0a236559c91ef1"
-      }
+      },
+      "name_ja": "インパスト厚塗り油彩",
+      "name_hi": "इम्पास्टो ऑयल पेंटिंग",
+      "description_ja": "パレットナイフの盛り上がった絵具の畝が斜光を受け、ひと刷けの色が絵画世界を旅します。",
+      "description_hi": "पैलेट-नाइफ़ की उभरी लकीरें रोशनी पकड़ती हैं जब रंग का एक धब्बा चित्रित दुनिया से गुज़रता है।",
+      "status_note_ja": "WebGL2 ナイフプレートと白紙のオーサリング・タイムラインを同梱。",
+      "status_note_hi": "WebGL2 नाइफ़ प्लेट्स और नई कहानियों के लिए खाली टाइमलाइन।"
     },
     {
       "id": "colored-pencil",
@@ -1238,7 +1410,9 @@
           "page": "styles/colored-pencil/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/colored-pencil/showcase/media/films.json"
+          "media_manifest": "styles/colored-pencil/showcase/media/films.json",
+          "title_ja": "フィールドノート・英語自然短編2本",
+          "title_hi": "फ़ील्ड नोट्स · दो अंग्रेज़ी प्रकृति फ़िल्में"
         }
       ],
       "uses_shared_runtime": false,
@@ -1264,7 +1438,13 @@
         ],
         "pinned_webp_revision": "c4e44e3d7964d600a6bbf54fc86a874f03a0d58a"
       },
-      "public_assets": "styles/colored-pencil/demo-assets.json"
+      "public_assets": "styles/colored-pencil/demo-assets.json",
+      "name_ja": "色鉛筆サイエンス図解",
+      "name_hi": "रंगीन पेंसिल विज्ञान चित्रण",
+      "description_ja": "地下へ消える小川と翼のある松の種を、紙目の立った博物イラストと断面図でたどります。",
+      "description_hi": "बनावट वाले काग़ज़ पर प्राकृतिक इतिहास के चित्रों के ज़रिए गायब होती जलधारा और पंखदार देवदार बीज का सफ़र।",
+      "status_note_ja": "実行可能な WebGL 色鉛筆コンパイラと編集可能なシーン契約を同梱。",
+      "status_note_hi": "WebGL पेंसिल कंपाइलर और संपादन-योग्य सीन कॉन्ट्रैक्ट शामिल।"
     },
     {
       "id": "workbench-clay",
@@ -1306,7 +1486,9 @@
           "page": "styles/workbench-clay/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/workbench-clay/showcase/media/films.json"
+          "media_manifest": "styles/workbench-clay/showcase/media/films.json",
+          "title_ja": "そっとベルを鳴らして",
+          "title_hi": "धीरे से घंटी बजाएँ"
         }
       ],
       "landing": {
@@ -1320,7 +1502,13 @@
           "styles/workbench-clay/STYLE.md"
         ]
       },
-      "public_assets": "styles/workbench-clay/demo-assets.json"
+      "public_assets": "styles/workbench-clay/demo-assets.json",
+      "name_ja": "ワークベンチ・クレイ",
+      "name_hi": "वर्कबेंच क्ले",
+      "description_ja": "小さな木のカウンターを挟む2体のクレイ人形。触れる音と一瞬の間（ま）でユーモアを届けます。",
+      "description_hi": "छोटे लकड़ी के काउंटर पर दो मिट्टी की कठपुतलियाँ। एक स्पर्श, एक आवाज़ और ठहरी प्रतिक्रिया से मज़ाक उभरता है।",
+      "status_note_ja": "オリジナルシーン制作用のネイティブ Metal ミニチュアステージ。",
+      "status_note_hi": "मौलिक दृश्यों के लिए नेटिव Metal मिनिएचर स्टेज।"
     },
     {
       "id": "marker-paper",
@@ -1359,7 +1547,9 @@
           "page": "styles/marker-paper/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/marker-paper/showcase/media/films.json"
+          "media_manifest": "styles/marker-paper/showcase/media/films.json",
+          "title_ja": "ペーパー・マス・英語短編2本",
+          "title_hi": "पेपर मैथ · दो अंग्रेज़ी फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/marker-paper.jpg",
@@ -1387,7 +1577,13 @@
           "styles/marker-paper/showcase/kalam-regular.woff2",
           "styles/marker-paper/starter/fonts/OFL.txt"
         ]
-      }
+      },
+      "name_ja": "紙とマーカーの速写",
+      "name_hi": "काग़ज़ पर मार्कर स्केच",
+      "description_ja": "2枚のピザと1巻きのテープから面積の謎を解きます。黒が形を描き、青が寸法を測り、赤が答えを丸で囲みます。",
+      "description_hi": "दो पिज़्ज़ा और टेप का एक रोल क्षेत्रफल के सवाल बनते हैं। काला मार्कर आकार बनाता है, नीला माप लिखता है और लाल उत्तर घेरता है।",
+      "status_note_ja": "マット紙、丸芯フェルトペン、同期音声とステレオ音響。英語の短編2本を公開中。",
+      "status_note_hi": "मैट काग़ज़, गोल फ़ेल्ट टिप, समयबद्ध आवाज़ और स्टीरियो साउंड। दो मूल अंग्रेज़ी फ़िल्में देखने के लिए उपलब्ध हैं।"
     },
     {
       "id": "ipad-sketch",
@@ -1426,7 +1622,9 @@
           "page": "styles/ipad-sketch/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/ipad-sketch/showcase/media/films.json"
+          "media_manifest": "styles/ipad-sketch/showcase/media/films.json",
+          "title_ja": "2本立てを見る",
+          "title_hi": "डबल फ़ीचर देखें"
         }
       ],
       "preview": "docs/readme/frames/ipad-sketch.jpg",
@@ -1448,7 +1646,13 @@
           "styles/ipad-sketch/starter/fonts/OFL.txt"
         ]
       },
-      "public_assets": "styles/ipad-sketch/demo-assets.json"
+      "public_assets": "styles/ipad-sketch/demo-assets.json",
+      "name_ja": "タブレット・スケッチ解説",
+      "name_hi": "टैबलेट स्केच एक्सप्लेनर",
+      "description_ja": "スタイラスが紙目のある黒鉛線を引き、わずかにずれた色面が重なります。動くキャンバスが最終的に1枚の図解ページを現します。",
+      "description_hi": "स्टायलस पहले दानेदार ग्रेफ़ाइट रेखाएँ खींचता है और फिर ऑफ़-रजिस्टर रंग भरते हैं। घूमता कैनवास अंत में पूरा चित्रित पन्ना दिखाता है।",
+      "status_note_ja": "オフライン鉛筆レンダラー、ジェスチャーカメラ、英語音声タイミング、描画連動の効果音を収録。",
+      "status_note_hi": "ऑफ़लाइन पेंसिल रेंडरर, जेस्चर कैमरा, अंग्रेज़ी वॉइस टाइमिंग और स्ट्रोक-आधारित ध्वनि।"
     },
     {
       "id": "city-symphony",
@@ -1486,7 +1690,9 @@
           "page": "styles/city-symphony/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/city-symphony/showcase/media/films.json"
+          "media_manifest": "styles/city-symphony/showcase/media/films.json",
+          "title_ja": "3つの都市映画を見る",
+          "title_hi": "तीनों शहर फ़िल्में देखें"
         }
       ],
       "render_script": "scripts/assemble.py",
@@ -1507,7 +1713,13 @@
           "styles/city-symphony/showcase/symphony.mjs"
         ]
       },
-      "public_assets": "styles/city-symphony/demo-assets.json"
+      "public_assets": "styles/city-symphony/demo-assets.json",
+      "name_ja": "都市交響曲",
+      "name_hi": "सिटी सिम्फनी",
+      "description_ja": "オリジナル楽曲のリズムに乗せて実写の街角、移ろう光、アーカイブ映像を切り結び、都市の肖像を描きます。",
+      "description_hi": "मौलिक संगीत की लय पर वास्तविक सड़कें, बदलती रोशनी और आर्काइव फ़िल्म जुड़कर शहर का चित्र रचते हैं।",
+      "status_note_ja": "実行可能な実写モンタージュ制作キットとタイムスタンプ基準のプレートレンダラー。",
+      "status_note_hi": "निष्पादन-योग्य फ़ोटोग्राफ़िक मोंटाज किट और टाइमस्टैम्प-आधारित प्लेट रेंडरर।"
     },
     {
       "id": "ink-wash",
@@ -1545,7 +1757,9 @@
           "page": "styles/ink-wash/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/ink-wash/showcase/media/films.json"
+          "media_manifest": "styles/ink-wash/showcase/media/films.json",
+          "title_ja": "一筆のあいだ・水墨寓話2本",
+          "title_hi": "एक स्ट्रोक के बीच · दो इंक लोककथाएँ"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -1568,7 +1782,13 @@
           "styles/ink-wash/starter/fonts/OFL-Cormorant.txt"
         ]
       },
-      "public_assets": "styles/ink-wash/demo-assets.json"
+      "public_assets": "styles/ink-wash/demo-assets.json",
+      "name_ja": "宣紙水墨画",
+      "name_hi": "शुआन इंक वॉश",
+      "description_ja": "水面の月を突くアオサギ、秋の柿へ跳ぶキツネ。宣紙の絵巻をスクロールして2つの筆致を広げます。",
+      "description_hi": "पानी में चाँद पर चोंच मारता बगुला और तेंदूफल के लिए उछलती लोमड़ी। शुआन काग़ज़ पर दोनों भंगिमाएँ खोलें।",
+      "status_note_ja": "編集可能な筆圧ブラシ、宣紙コンポジター、山水ツール、音声・オフスクリーンコンパイラ。",
+      "status_note_hi": "संपादन-योग्य प्रेशर ब्रश, पेपर कंपोज़िटर, लैंडस्केप टूल्स, ऑडियो और ऑफ़स्क्रीन कंपाइलर।"
     },
     {
       "id": "papercut-red",
@@ -1605,7 +1825,9 @@
           "title_zh": "纸里有光 · 朱红窗花剪纸双片",
           "page": "styles/papercut-red/showcase/index.html",
           "access": "release",
-          "media_manifest": "styles/papercut-red/showcase/media/films.json"
+          "media_manifest": "styles/papercut-red/showcase/media/films.json",
+          "title_ja": "紙に宿る光・切り紙短編2本",
+          "title_hi": "काग़ज़ में रोशनी · दो पेपर-कट फ़िल्में"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -1625,7 +1847,13 @@
           "styles/papercut-red/starter/fonts/OFL-Bodoni-Moda.txt"
         ]
       },
-      "public_assets": "styles/papercut-red/demo-assets.json"
+      "public_assets": "styles/papercut-red/demo-assets.json",
+      "name_ja": "朱色の切り紙（剪紙）",
+      "name_hi": "सिंदूरी पेपर कट",
+      "description_ja": "紙切りばさみ、左右対称の折り紙、蝋燭が灯る窓辺で綴る朱色の切り紙寓話2編。",
+      "description_hi": "काग़ज़ की कैंची, सममित तहें और मोमबत्ती से रोशन झरोखों में बुनी दो सिंदूरी पेपर-कट कथाएँ।",
+      "status_note_ja": "編集可能な切り紙レンダラーと同期音軌。英語短編2本を公開中。",
+      "status_note_hi": "संपादन-योग्य कट-पेपर रेंडरर, सिंक्रनाइज़्ड ऑडियो और दो प्रकाशित अंग्रेज़ी शॉर्ट्स।"
     },
     {
       "id": "paper-lantern",
@@ -1662,7 +1890,9 @@
           "title_zh": "纸窗入夜 · 纸雕灯影双片",
           "page": "styles/paper-lantern/showcase/index.html",
           "access": "release",
-          "media_manifest": "styles/paper-lantern/showcase/media/films.json"
+          "media_manifest": "styles/paper-lantern/showcase/media/films.json",
+          "title_ja": "夜の紙窓・ライトボックス短編2本",
+          "title_hi": "रात की खिड़कियाँ · दो पेपर लाइटबॉक्स फ़िल्में"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -1681,7 +1911,13 @@
           "styles/paper-lantern/starter/fonts/OFL-Cormorant.txt"
         ]
       },
-      "public_assets": "styles/paper-lantern/demo-assets.json"
+      "public_assets": "styles/paper-lantern/demo-assets.json",
+      "name_ja": "ペーパー・ライトボックス",
+      "name_hi": "पेपर लाइटबॉक्स",
+      "description_ja": "逆光に浮かぶ紙彫りの霧の港とぜんまい仕掛けのミソサザイをスクロールで抜け、夜の寓話2編を鑑賞します。",
+      "description_hi": "बैकलाइट वाले काग़ज़ के बंदरगाह और घड़ी-कल फुदकी के बीच स्क्रॉल करें, फिर रात की दोनों कथाएँ देखें।",
+      "status_note_ja": "編集可能な多層ペーパーシアター。Gemini 楽曲付きの英語短編2本を公開中。",
+      "status_note_hi": "संपादन-योग्य परतदार पेपर थिएटर, दो प्रकाशित अंग्रेज़ी शॉर्ट्स और Gemini संगीत स्कोर सहित।"
     },
     {
       "id": "popup-storybook",
@@ -1718,7 +1954,9 @@
           "title_zh": "纸上海岸 · 两段航程",
           "page": "styles/popup-storybook/showcase/index.html",
           "access": "release",
-          "media_manifest": "styles/popup-storybook/showcase/media/films.json"
+          "media_manifest": "styles/popup-storybook/showcase/media/films.json",
+          "title_ja": "紙の海岸・ポップアップ航海記2本",
+          "title_hi": "काग़ज़ का तट · दो पॉप-अप यात्राएँ"
         }
       ],
       "render_script": "render.py",
@@ -1738,7 +1976,13 @@
           "styles/popup-storybook/starter/fonts/OFL-Cormorant.txt"
         ]
       },
-      "public_assets": "styles/popup-storybook/demo-assets.json"
+      "public_assets": "styles/popup-storybook/demo-assets.json",
+      "name_ja": "飛び出す絵本（ポップアップ・ブック）",
+      "name_hi": "पॉप-अप स्टोरीबुक",
+      "description_ja": "スクロールで水彩の海岸ページを開き、誕生日の青い手紙とボタンの渡し舟の旅を見届けます。",
+      "description_hi": "स्क्रॉल करके वॉटरकलर समुद्रतट खोलें, फिर जन्मदिन की नीली चिट्ठी और बटन वाली नाव की यात्रा देखें।",
+      "status_note_ja": "ヒンジ付き紙舞台レンダラー。字幕・音楽・紙のフォーリー音を備えた英語完成作2本を収録。",
+      "status_note_hi": "हिंज्ड-कार्ड रेंडरर, कैप्शन, संगीत और काग़ज़ की फ़ोली ध्वनि के साथ दो तैयार अंग्रेज़ी फ़िल्में।"
     },
     {
       "id": "line-cutaway",
@@ -1775,7 +2019,9 @@
           "title_zh": "声音的剖面 · 线稿剖面双片",
           "page": "styles/line-cutaway/showcase/index.html",
           "access": "release",
-          "media_manifest": "styles/line-cutaway/showcase/media/films.json"
+          "media_manifest": "styles/line-cutaway/showcase/media/films.json",
+          "title_ja": "声の解剖図・線画断面短編2本",
+          "title_hi": "आवाज़ की संरचना · दो लाइन कटअवे फ़िल्में"
         }
       ],
       "render_script": "scripts/render.py",
@@ -1797,7 +2043,13 @@
           "styles/line-cutaway/starter/fonts/OFL-mono.txt",
           "styles/line-cutaway/starter/fonts/OFL-sans.txt"
         ]
-      }
+      },
+      "name_ja": "線画カットアウェイ断面図",
+      "name_hi": "लाइन कटअवे",
+      "description_ja": "スクロールでダイナミックマイクを切り開き、黒鉛線と銅色の断面で動く機構を描く2本の短編を鑑賞します。",
+      "description_hi": "स्क्रॉल व्हील से माइक्रोफ़ोन खोलें, फिर ग्रेफ़ाइट और ताँबे की रेखाओं में गतिशील पुर्ज़ों पर बनी दो फ़िल्में देखें।",
+      "status_note_ja": "編集可能なミリ単位ソリッドモデルと、Google Gemini 楽曲・実録機械フォーリー付きの英語短編2本。",
+      "status_note_hi": "संपादन-योग्य मिलीमीटर सॉलिड्स और Google Gemini स्कोर व रिकॉर्डेड मैकेनिकल फ़ोली वाली दो अंग्रेज़ी शॉर्ट फ़िल्में।"
     },
     {
       "id": "sketchnote",
@@ -1823,7 +2075,9 @@
           "page": "styles/sketchnote/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/sketchnote/showcase/media/films.json"
+          "media_manifest": "styles/sketchnote/showcase/media/films.json",
+          "title_ja": "ドット紙の上の短編2本",
+          "title_hi": "डॉट पेपर पर दो फ़िल्में"
         }
       ],
       "capabilities": {
@@ -1857,7 +2111,13 @@
           "styles/sketchnote/starter/fonts/OFL-patrickhand.txt"
         ]
       },
-      "public_assets": "styles/sketchnote/demo-assets.json"
+      "public_assets": "styles/sketchnote/demo-assets.json",
+      "name_ja": "スケッチノート（図解ノート）",
+      "name_hi": "स्केचनोट",
+      "description_ja": "ピンホールを抜ける蝋燭の光と、弾けるポップコーンの粒。どちらも1枚の手描きノートの上に広がります。",
+      "description_hi": "पिनहोल से गुज़रती मोमबत्ती की किरण और पॉपकॉर्न के दाने का रहस्य — दोनों फ़िल्में हाथ से बने नोट्स के एक पन्ने पर खुलती हैं।",
+      "status_note_ja": "手書き文字・カメラ・英語ナレーション同期・ステム音源を備えた実行可能な白紙キット。",
+      "status_note_hi": "हैंडराइटिंग, कैमरा, अंग्रेज़ी नैरेशन टाइमिंग और साउंड स्टेम्स के साथ निष्पादन-योग्य स्टार्टर किट।"
     },
     {
       "id": "woodcut",
@@ -1895,7 +2155,9 @@
           "page": "styles/woodcut/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/woodcut/showcase/media/films.json"
+          "media_manifest": "styles/woodcut/showcase/media/films.json",
+          "title_ja": "闇から彫る光・木版画短編2本",
+          "title_hi": "अँधेरे से तराशी रोशनी · दो वुडकट फ़िल्में"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -1916,7 +2178,13 @@
           "styles/woodcut/showcase/fell-small-caps.woff2",
           "styles/woodcut/starter/fonts/OFL-IMFell.txt"
         ]
-      }
+      },
+      "name_ja": "簀の目紙の木版画",
+      "name_hi": "लेड पेपर पर वुडकट",
+      "description_ja": "版木から紙を引き上げて灯台・銅色の炎・峠の羊の鈴を刷り出し、手彫りの英語短編2本を上映します。",
+      "description_hi": "लकड़ी के ब्लॉक से लाइटहाउस, ताँबई लौ और भेड़ की घंटी छापें, फिर हाथ से तराशी दो अंग्रेज़ी फ़िल्में देखें।",
+      "status_note_ja": "浮彫り彫刻刀エンジン、マクロ質感、紙のめくれ、室内楽スコアと英語音声。",
+      "status_note_hi": "रिलीफ़ नाइफ़ इंजन, मैक्रो उभार, काग़ज़ का मुड़ना, चैम्बर स्कोर और अंग्रेज़ी वॉइस।"
     },
     {
       "id": "risograph",
@@ -1954,7 +2222,9 @@
           "page": "styles/risograph/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/risograph/showcase/media/films.json"
+          "media_manifest": "styles/risograph/showcase/media/films.json",
+          "title_ja": "ミッドウェイ・プレス・リソグラフ2本立て",
+          "title_hi": "मिडवे प्रेस · रिसोग्राफ़ डबल बिल"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -1979,8 +2249,16 @@
           "styles/risograph/starter/engine/riso.js",
           "styles/risograph/starter/engine/LICENSE-MIT.txt",
           "styles/risograph/starter/fonts/Bricolage-OFL.txt"
-        ]
-      }
+        ],
+        "card_action_ja": "刷り上がりを見る",
+        "card_action_hi": "प्रिंट निकालें"
+      },
+      "name_ja": "リソグラフ孔版印刷",
+      "name_hi": "रिसोग्राफ़ प्रिंट",
+      "description_ja": "回転木馬の真鍮リングに手を伸ばす少女と、ホテルの猫を起こすスズメ。3色のインク版を重ねて2本の短編を見ます。",
+      "description_hi": "कैरोसेल पर पीतल के छल्ले तक पहुँचती लड़की और होटल की बिल्ली को जगाती गौरैया। तीन स्याही छापों से गुज़रें और दोनों शॉर्ट्स देखें।",
+      "status_note_ja": "3版 WebGL コンポジター、フィルムクロック、英語音声と多層スコア。",
+      "status_note_hi": "तीन-प्लेट WebGL कंपोज़िटर, फ़िल्म क्लॉक, अंग्रेज़ी संवाद और परतदार संगीत।"
     },
     {
       "id": "scale-zoom",
@@ -2020,7 +2298,9 @@
           "page": "styles/scale-zoom/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/scale-zoom/showcase/media/films.json"
+          "media_manifest": "styles/scale-zoom/showcase/media/films.json",
+          "title_ja": "環のなかへ・スケールズーム短編2本",
+          "title_hi": "छल्लों के भीतर · दो स्केल ज़ूम फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/scale-zoom.jpg",
@@ -2044,8 +2324,16 @@
           "styles/scale-zoom/showcase/waves.json",
           "styles/scale-zoom/starter/fonts/Jost.ttf",
           "styles/scale-zoom/starter/fonts/OFL.txt"
-        ]
-      }
+        ],
+        "card_action_ja": "土星の環へ飛び込む",
+        "card_action_hi": "छल्लों के भीतर उड़ें"
+      },
+      "name_ja": "スケール・ズーム",
+      "name_hi": "स्केल ज़ूम",
+      "description_ja": "土星の環から氷の結晶へ飛び込み、トラ猫の舌先から微細な溝へ迫ります。スクロールでレンズを操作し2本の映像を見ます。",
+      "description_hi": "शनि के छल्लों से बर्फ़ के कण तक उड़ें, फिर बिल्ली की जीभ से सूक्ष्म खाँचे तक जाएँ। स्क्रॉल से लेंस चलाएँ और दोनों फ़िल्में देखें।",
+      "status_note_ja": "編集可能な Skia レンダラー、光学キャラクター、スケール計器と同期英語音声。",
+      "status_note_hi": "संपादन-योग्य Skia रेंडरर, ऑप्टिकल पात्र, स्केल मीटर और सिंक्रनाइज़्ड अंग्रेज़ी ऑडियो।"
     },
     {
       "id": "vintage-collage",
@@ -2085,7 +2373,9 @@
           "page": "styles/vintage-collage/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/vintage-collage/showcase/programme.json"
+          "media_manifest": "styles/vintage-collage/showcase/programme.json",
+          "title_ja": "彫版師の標本箱・4つの短編",
+          "title_hi": "एनग्रेवर की कैबिनेट · चार फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/vintage-collage.jpg",
@@ -2111,8 +2401,16 @@
           "styles/vintage-collage/showcase/moving-plate.html",
           "styles/vintage-collage/showcase/art/cabinet-cover.webp",
           "styles/vintage-collage/showcase/programme.json"
-        ]
-      }
+        ],
+        "card_action_ja": "版画の標本箱を開く",
+        "card_action_hi": "एनग्रेवर की कैबिनेट खोलें"
+      },
+      "name_ja": "ヴィンテージ銅版画コラージュ",
+      "name_hi": "विंटेज एनग्रेविंग कोलाज",
+      "description_ja": "スクロールでオウムガイの版画を持ち上げて裏返し、留め針を布に通します。ちぎり紙と古版画、室内楽による4本の短編。",
+      "description_hi": "स्क्रॉल से नॉटिलस नक्काशी उठाएँ, पलटें और कपड़े में पिन पिरोएँ। फटे काग़ज़, पुराने प्रिंट और चैम्बर संगीत से बनी चार लघु फ़िल्में।",
+      "status_note_ja": "アーカイブ版画マウント・1文字単位の活字・音声・音楽・効果音を備えた紙舞台。",
+      "status_note_hi": "माउंटेड आर्काइव प्रिंट्स, अक्षर-दर-अक्षर टाइप, आवाज़, संगीत और प्रभावों वाला पेपर स्टेज।"
     },
     {
       "id": "bauhaus-shapes",
@@ -2152,7 +2450,9 @@
           "page": "styles/bauhaus-shapes/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/bauhaus-shapes/showcase/media/films.json"
+          "media_manifest": "styles/bauhaus-shapes/showcase/media/films.json",
+          "title_ja": "一回転と二倍の正方形",
+          "title_hi": "एक चक्कर और दोगुना वर्ग"
         }
       ],
       "preview": "docs/readme/frames/bauhaus-shapes.jpg",
@@ -2172,8 +2472,16 @@
           "styles/bauhaus-shapes/showcase/tooth.png",
           "styles/bauhaus-shapes/starter/fonts/Jost.ttf",
           "styles/bauhaus-shapes/starter/fonts/OFL.txt"
-        ]
-      }
+        ],
+        "card_action_ja": "車輪を転がす",
+        "card_action_hi": "पहिया घुमाएँ"
+      },
+      "name_ja": "バウハウス幾何",
+      "name_hi": "बाउहाउस ज्यामिति",
+      "description_ja": "車輪を転がしてサイクロイドを描き、4つの三角形を開いて2倍の正方形に組み替えます。2本の幾何短編と音楽を体験します。",
+      "description_hi": "पहिया घुमाकर साइक्लॉइड खींचें, फिर चार त्रिभुजों को खोलकर दो वर्ग बनाएँ। दोनों ज्यामिति फ़िल्में और उनका संगीत सुनें।",
+      "status_note_ja": "編集可能なマット印刷レンダラー、英語音声、MIDI スコアと同期接触音。",
+      "status_note_hi": "संपादन-योग्य मैट प्रिंट रेंडरर, अंग्रेज़ी आवाज़, MIDI और सिंक्रनाइज़्ड संपर्क ध्वनियाँ।"
     },
     {
       "id": "shadow-puppet",
@@ -2211,7 +2519,9 @@
           "page": "styles/shadow-puppet/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/shadow-puppet/showcase/media/films.json"
+          "media_manifest": "styles/shadow-puppet/showcase/media/films.json",
+          "title_ja": "眠れる水車と静かな鐘",
+          "title_hi": "सोती पनचक्की और शांत घंटी"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -2237,8 +2547,18 @@
           "styles/shadow-puppet/starter/fonts/OFL-Cormorant.txt"
         ],
         "readme_action": "Enter the lamplit theatre",
-        "readme_action_zh": "进入影窗，提杆入戏"
-      }
+        "readme_action_zh": "进入影窗，提杆入戏",
+        "card_action_ja": "影絵の棒を操る",
+        "card_action_hi": "कठपुतली की छड़ें चलाएँ",
+        "readme_action_ja": "灯りの影絵劇場へ入る",
+        "readme_action_hi": "दीप-रंजित थिएटर में प्रवेश करें"
+      },
+      "name_ja": "灯下の影絵芝居",
+      "name_hi": "छाया कठपुतली",
+      "description_ja": "操作棒を持ち上げて水車を外し、灯り幕の裏側へ回り、蛾とともに渡し場の鐘へ向かいます。",
+      "description_hi": "छड़ी उठाकर पनचक्की को मुक्त करें, दीप-पर्दे के पीछे झाँकें, और पतंगे के साथ घाट की घंटी तक चलें।",
+      "status_note_ja": "油灯の表舞台と舞台裏視点、演技シーン、音声と楽曲を編集可能。",
+      "status_note_hi": "तेल-दीप मंच और पर्दे के पीछे का दृश्य, अभिनय सीन, आवाज़ और संगीत।"
     },
     {
       "id": "stained-glass",
@@ -2278,7 +2598,9 @@
           "page": "styles/stained-glass/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/stained-glass/showcase/media/films.json"
+          "media_manifest": "styles/stained-glass/showcase/media/films.json",
+          "title_ja": "ガラスのなかの二羽",
+          "title_hi": "काँच के भीतर पक्षी"
         }
       ],
       "preview": "docs/readme/frames/stained-glass.jpg",
@@ -2311,8 +2633,18 @@
         ],
         "anchor": "light",
         "readme_action": "Carry the light through the windows",
-        "readme_action_zh": "滚动，让光穿过彩窗"
-      }
+        "readme_action_zh": "滚动，让光穿过彩窗",
+        "card_action_ja": "彩り窓に光を通す",
+        "card_action_hi": "रंगीन काँच से रोशनी ले जाएँ",
+        "readme_action_ja": "ステンドグラスに光を通す",
+        "readme_action_hi": "खिड़कियों से रोशनी गुज़ारें"
+      },
+      "name_ja": "ステンドグラス",
+      "name_hi": "स्टेंड ग्लास",
+      "description_ja": "銀の月から銅色の羽根へ、さらに石畳へと光を移します。2編の寓話と Gemini 楽曲を鑑賞します。",
+      "description_hi": "चाँदी से चाँद से ताँबई पंख और फिर पत्थर के फ़र्श तक रोशनी ले जाएँ। दोनों लोककथाएँ और उनके Gemini स्कोर सुनें।",
+      "status_note_ja": "編集可能な WebGL ガラス舞台、色光投影、英語音声とスコア音響。",
+      "status_note_hi": "संपादन-योग्य WebGL ग्लास स्टेज, प्रकाश प्रक्षेपण, अंग्रेज़ी आवाज़ और संगीत।"
     },
     {
       "id": "pop-art",
@@ -2352,7 +2684,9 @@
           "page": "styles/pop-art/showcase/index.html",
           "anchor": "cover",
           "access": "release",
-          "media_manifest": "styles/pop-art/showcase/media/films.json"
+          "media_manifest": "styles/pop-art/showcase/media/films.json",
+          "title_ja": "ポップ！イン・プリント",
+          "title_hi": "पॉप! इन प्रिंट"
         }
       ],
       "preview": "docs/readme/frames/pop-art.jpg",
@@ -2374,8 +2708,16 @@
           "styles/pop-art/showcase/press-art.mjs",
           "styles/pop-art/showcase/kernel-scenes.webp",
           "styles/pop-art/showcase/domino-scenes.webp"
-        ]
-      }
+        ],
+        "card_action_ja": "印刷プレスを回す",
+        "card_action_hi": "प्रिंटिंग प्रेस चलाएँ"
+      },
+      "name_ja": "ポップアート・シルクスクリーン",
+      "name_hi": "पॉप आर्ट स्क्रीनप्रिंट",
+      "description_ja": "プレス機を回して弾けるコーンから倒れるドミノへ。4色インクで刷り上げた英語短編2本を上映します。",
+      "description_hi": "प्रेस घुमाकर उछलते मक्के के दाने से गिरते डोमिनो तक जाएँ, फिर चार स्याहियों में छपी दो अंग्रेज़ी शॉर्ट्स देखें।",
+      "status_note_ja": "紙面固定ドット・英語キャプション紙片・独立音声と音楽ミックスを備えた WebGL スクリーン印刷機。",
+      "status_note_hi": "पेज-स्थिर डॉट्स, अंग्रेज़ी प्रिंट पर्चियाँ, आवाज़ और संगीत मिक्स के साथ WebGL स्क्रीन प्रिंटर।"
     },
     {
       "id": "pictogram-motion",
@@ -2415,7 +2757,9 @@
           "page": "styles/pictogram-motion/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/pictogram-motion/showcase/media/films.json"
+          "media_manifest": "styles/pictogram-motion/showcase/media/films.json",
+          "title_ja": "最終便 / ジップ・トリップ",
+          "title_hi": "लास्ट पोस्ट / ज़िप ट्रिप"
         }
       ],
       "preview": "docs/readme/frames/pictogram-motion.jpg",
@@ -2438,8 +2782,18 @@
         ],
         "readme_action": "Scroll the moving posters",
         "readme_action_zh": "滚动两张电影海报",
-        "anchor": "journey"
-      }
+        "anchor": "journey",
+        "card_action_ja": "手紙を出し、ジッパーを引く",
+        "card_action_hi": "चिट्ठी डालें, ज़िप खींचें",
+        "readme_action_ja": "動くポスターをスクロール",
+        "readme_action_hi": "गतिशील पोस्टर स्क्रॉल करें"
+      },
+      "name_ja": "ピクトグラム・モーション",
+      "name_hi": "पिक्टोग्राम मोशन",
+      "description_ja": "バースデーケーキを投函し、ファスナーに噛んだマフラーを外します。4つの動く標識を抜けて英語短編2本を見ます。",
+      "description_hi": "जन्मदिन का केक पोस्ट करें और ज़िपर में फँसा मफ़लर निकालें। चार गतिशील चिह्नों से गुज़रकर दोनों अंग्रेज़ी शॉर्ट्स देखें।",
+      "status_note_ja": "編集可能なグリッド・ピクトグラム・サウンドレンダラー。",
+      "status_note_hi": "संपादन-योग्य ग्रिड, चिह्न और साउंड रेंडरर।"
     },
     {
       "id": "silhouette-rhythm",
@@ -2479,7 +2833,9 @@
           "page": "styles/silhouette-rhythm/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/silhouette-rhythm/showcase/media/films.json"
+          "media_manifest": "styles/silhouette-rhythm/showcase/media/films.json",
+          "title_ja": "水面の上で",
+          "title_hi": "पानी की सतह पर"
         }
       ],
       "public_assets": "styles/silhouette-rhythm/demo-assets.json",
@@ -2508,8 +2864,18 @@
           "styles/silhouette-rhythm/showcase/river-portrait.webp"
         ],
         "readme_action": "Enter the sunset scroll",
-        "readme_action_zh": "进入滚动水面"
-      }
+        "readme_action_zh": "进入滚动水面",
+        "card_action_ja": "水面をスクロール",
+        "card_action_hi": "पानी की सतह स्क्रॉल करें",
+        "readme_action_ja": "夕映えの水面へ入る",
+        "readme_action_hi": "सूर्यास्त स्क्रॉल में प्रवेश करें"
+      },
+      "name_ja": "シルエット・リズム",
+      "name_hi": "सिल्हूट रिदम",
+      "description_ja": "夕焼けの水面を漕ぐカヤックの波紋から、種を持ち上げるアメンボへ。音楽と水のフォーリー音も試聴できます。",
+      "description_hi": "डूबते सूरज के प्रतिबिंब में कयाक की पतवार से उठती लहर और बीज उठाते जल-कीट का पीछा करें; संगीत और जल-फ़ोली सुनें।",
+      "status_note_ja": "編集可能なシルエット舞台、GPU 夕景、水面反射と同期英語オーディオ。",
+      "status_note_hi": "संपादन-योग्य सिल्हूट स्टेज, GPU सूर्यास्त, जल प्रतिबिंब और सिंक्रनाइज़्ड अंग्रेज़ी ऑडियो।"
     },
     {
       "id": "visual-investigation",
@@ -2547,7 +2913,9 @@
           "page": "styles/visual-investigation/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/visual-investigation/showcase/media/films.json"
+          "media_manifest": "styles/visual-investigation/showcase/media/films.json",
+          "title_ja": "記録された2つの映像",
+          "title_hi": "रिकॉर्ड पर दो फ़िल्में"
         }
       ],
       "renderer_entry": "scripts/desk.py",
@@ -2565,13 +2933,23 @@
         "card_action": "Examine the prints",
         "card_action_zh": "滚动检查原图",
         "readme_action": "Trace the photographic evidence",
-        "readme_action_zh": "滚动查看影像证据"
+        "readme_action_zh": "滚动查看影像证据",
+        "card_action_ja": "原판写真を検証する",
+        "card_action_hi": "प्रिंट्स की जाँच करें",
+        "readme_action_ja": "写真証拠をたどる",
+        "readme_action_hi": "फ़ोटोग्राफ़िक साक्ष्य का पीछा करें"
       },
       "public_assets": "styles/visual-investigation/demo-assets.json",
       "preview": "docs/readme/frames/visual-investigation.jpg",
       "preview_zh": "docs/readme/frames/visual-investigation.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "visual-investigation-double-bill"
+      "preview_showcase": "visual-investigation-double-bill",
+      "name_ja": "ビジュアル調査報道",
+      "name_hi": "विज़ुअल इन्वेस्टिगेशन",
+      "description_ja": "火星に落ちたヘリコプターの影と太陽面を通過する惑星を、写真・時計・一次記録から検証します。",
+      "description_hi": "मंगल पर हेलीकॉप्टर की छाया और सूर्य के सामने से गुज़रते ग्रह को फ़ोटो, घड़ियों और मूल रिकॉर्ड से परखें।",
+      "status_note_ja": "一次資料の再構成に向けた白紙のエビデンスデスク・タイポグラフィ・出典注釈ツール。",
+      "status_note_hi": "मौलिक पुनर्निर्माण के लिए खाली एविडेंस डेस्क, टाइपोग्राफ़ी और स्रोत-एनोटेशन टूल्स।"
     },
     {
       "id": "molecular-stage",
@@ -2609,7 +2987,9 @@
           "page": "styles/molecular-stage/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/molecular-stage/showcase/media/films.json"
+          "media_manifest": "styles/molecular-stage/showcase/media/films.json",
+          "title_ja": "折りたたみ室",
+          "title_hi": "द फ़ोल्डिंग चैम्बर"
         }
       ],
       "public_assets": "styles/molecular-stage/demo-assets.json",
@@ -2642,8 +3022,18 @@
         "card_action_zh": "滚动观察分子",
         "readme_action": "Open the molecular stage",
         "readme_action_zh": "滚动进入分子剧场",
-        "pinned_webp_revision": "c4fcc52484624d869a2dab6c0bfd0268e0e24398"
-      }
+        "pinned_webp_revision": "c4fcc52484624d869a2dab6c0bfd0268e0e24398",
+        "card_action_ja": "分子標本を回す",
+        "card_action_hi": "नमूने को घुमाएँ",
+        "readme_action_ja": "分子ステージを開く",
+        "readme_action_hi": "मॉलिक्यूलर स्टेज खोलें"
+      },
+      "name_ja": "モレキュラー・ステージ（分子劇場）",
+      "name_hi": "मॉलिक्यूलर स्टेज",
+      "description_ja": "2つのタンパク質リングを回し、緑のキャップを下ろし、チャンバー壁の断面を開きます。『折りたたみ室』本編と音楽を収録。",
+      "description_hi": "दो प्रोटीन रिंग घुमाएँ, हरी टोपी नीचे करें और चैम्बर की दीवार का सेक्शन खोलें। 'द फ़ोल्डिंग चैम्बर' और उसका वाद्य स्कोर सुनें।",
+      "status_note_ja": "PDB リーダーと表面ライティングベーカーを備えた白紙プロジェクト。カメラ・動き・音は作品ごとに作成します。",
+      "status_note_hi": "PDB रीडर और सरफ़ेस-लाइटिंग बेकर के साथ तैयार खाली प्रोजेक्ट। कैमरा, एनिमेशन और ध्वनि प्रति फ़िल्म लिखे जाते हैं।"
     },
     {
       "id": "telestrator",
@@ -2683,7 +3073,9 @@
           "page": "styles/telestrator/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/telestrator/showcase/media/films.json"
+          "media_manifest": "styles/telestrator/showcase/media/films.json",
+          "title_ja": "バウンドの前 / 逆を突かれて",
+          "title_hi": "बाउंस से पहले / ग़लत क़दम"
         }
       ],
       "landing": {
@@ -2707,13 +3099,23 @@
         "card_action": "Scrub the forehand",
         "card_action_zh": "逐帧拆解正手",
         "readme_action": "Replay the forehand",
-        "readme_action_zh": "滚动拆解正手"
+        "readme_action_zh": "滚动拆解正手",
+        "card_action_ja": "フォアハンドをコマ送り",
+        "card_action_hi": "फ़ोरहैंड स्क्रब करें",
+        "readme_action_ja": "フォアハンドをリプレイ",
+        "readme_action_hi": "फ़ोरहैंड रीप्ले करें"
       },
       "public_assets": "styles/telestrator/demo-assets.json",
       "preview": "docs/readme/frames/telestrator.jpg",
       "preview_zh": "docs/readme/frames/telestrator.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "telestrator-double-bill"
+      "preview_showcase": "telestrator-double-bill",
+      "name_ja": "スポーツ・テレストレーター（戦術ボード）",
+      "name_hi": "स्पोर्ट्स टेलीस्ट्रेटर",
+      "description_ja": "ジョコビッチのフォアハンドとバレンシアのPKを、コート映像・弾道トラッキング・リプレイ時計でコマ送り解析します。",
+      "description_hi": "जोकोविच के फ़ोरहैंड और वेलेंसिया की पेनल्टी को कोर्ट-कैमरा फुटेज, बॉल ट्रैकिंग और रीप्ले घड़ी के साथ फ़्रेम-दर-फ़्रेम समझें।",
+      "status_note_ja": "追尾マーカー・スポットライト・放送パッケージ・フレームレンダラー付きの白紙 Canvas キット。",
+      "status_note_hi": "ट्रैक्ड मार्कर, स्पॉटलाइट, ब्रॉडकास्ट पैकेज और फ़्रेम रेंडरर सहित खाली Canvas किट।"
     },
     {
       "id": "one-bit-inquiry",
@@ -2747,7 +3149,9 @@
           "page": "styles/one-bit-inquiry/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/one-bit-inquiry/showcase/art/streams.json"
+          "media_manifest": "styles/one-bit-inquiry/showcase/art/streams.json",
+          "title_ja": "ブラック・フェルの消えた1分",
+          "title_hi": "ब्लैक फ़ेल का गायब एक मिनट"
         }
       ],
       "landing": {
@@ -2778,12 +3182,22 @@
         "card_action": "Climb to Black Fell",
         "card_action_zh": "走进黑岭山站",
         "readme_action": "Enter the inquiry",
-        "readme_action_zh": "走进黑岭调查现场"
+        "readme_action_zh": "走进黑岭调查现场",
+        "card_action_ja": "ブラック・フェルへ登る",
+        "card_action_hi": "ब्लैक फ़ेल पर चढ़ें",
+        "readme_action_ja": "調査現場へ入る",
+        "readme_action_hi": "जाँच में प्रवेश करें"
       },
       "preview": "docs/readme/frames/one-bit-inquiry.jpg",
       "preview_zh": "docs/readme/frames/one-bit-inquiry.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "black-fell-inquiry"
+      "preview_showcase": "black-fell-inquiry",
+      "name_ja": "1ビット二色ミステリー",
+      "name_hi": "वन-बिट इन्क्वायरी",
+      "description_ja": "ブラック・フェル観測所の正午球が落ちない。2色インクの山岳駅を登り、ブレーキ前の番人と記録簿から空白の1分を突き止めます。",
+      "description_hi": "ब्लैक फ़ेल वेधशाला में दोपहर का सिग्नल अटका रह जाता है। दो स्याहियों में पहाड़ी स्टेशन चढ़ें और गायब एक मिनट की गुत्थी सुलझाएँ।",
+      "status_note_ja": "2色インク演出ガイドとショット整合の双方向フレーム検証ツール付きの白紙制作キット。",
+      "status_note_hi": "दो-स्याही स्टेजिंग नोट्स और शॉट-संरेखित फ़्रेम समीक्षा टूल्स के साथ खाली लेखन किट।"
     },
     {
       "id": "urban-sketch",
@@ -2823,7 +3237,9 @@
           "page": "styles/urban-sketch/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/urban-sketch/showcase/art/streams.json"
+          "media_manifest": "styles/urban-sketch/showcase/art/streams.json",
+          "title_ja": "朝の係留ロープとパンの滑車",
+          "title_hi": "सुबह की रस्सी और ब्रेड लिफ़्ट"
         }
       ],
       "landing": {
@@ -2894,12 +3310,22 @@
         "card_action_zh": "翻开两页街头速写",
         "readme_action": "Scroll from the quay to the blue door",
         "readme_action_zh": "从码头翻到蓝门前",
-        "pinned_avif_revision": "471a254d6c2147ab67b05b273214b5aa611fa422"
+        "pinned_avif_revision": "471a254d6c2147ab67b05b273214b5aa611fa422",
+        "card_action_ja": "2枚の街角スケッチをめくる",
+        "card_action_hi": "दो रंगे पन्ने पलटें",
+        "readme_action_ja": "岸壁から青い扉までスクロール",
+        "readme_action_hi": "घाट से नीले दरवाज़े तक स्क्रॉल करें"
       },
       "preview": "docs/readme/frames/urban-sketch.jpg",
       "preview_zh": "docs/readme/frames/urban-sketch.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "quayside-short-films"
+      "preview_showcase": "quayside-short-films",
+      "name_ja": "アーバンスケッチ・ペンと淡彩",
+      "name_hi": "अर्बन स्केच · पेन और वॉश",
+      "description_ja": "係留ロープとともに岸壁の時計台を抜け、ページをめくって青い鎧戸の窓へ朝食かごを引き上げ、パン屋の線画に水彩を塗ります。",
+      "description_hi": "उड़ती रस्सी के साथ घाट की घड़ी के पास से गुज़रें, पन्ना पलटकर नीली खिड़की तक नाश्ते की टोकरी उठाएँ और बेकरी के पेन स्केच पर वॉटरकलर फेरें।",
+      "status_note_ja": "時間制御のインク線・水彩のにじみ・関節人物を備えた編集可能なペン＆ウォッシュ舞台。",
+      "status_note_hi": "समयबद्ध स्याही रेखाओं, गीले रंगों के फैलाव और गतिशील पात्रों वाला पेन-एंड-वॉश स्टेज।"
     },
     {
       "id": "score-track",
@@ -2933,7 +3359,9 @@
           "page": "styles/score-track/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/score-track/showcase/art/streams.json"
+          "media_manifest": "styles/score-track/showcase/art/streams.json",
+          "title_ja": "時計職人の疾走",
+          "title_hi": "घड़ीसाज़ की दौड़"
         }
       ],
       "landing": {
@@ -2956,12 +3384,22 @@
         "card_action": "Ride the score",
         "card_action_zh": "沿乐谱滑行",
         "readme_action": "Ride the score",
-        "readme_action_zh": "沿乐谱滑行"
+        "readme_action_zh": "沿乐谱滑行",
+        "card_action_ja": "楽譜のレールを滑る",
+        "card_action_hi": "संगीत की पटरी पर चलें",
+        "readme_action_ja": "楽譜のレールを滑る",
+        "readme_action_hi": "संगीत की पटरी पर चलें"
       },
       "preview": "docs/readme/frames/score-track.jpg",
       "preview_zh": "docs/readme/frames/score-track.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "clockmakers-run"
+      "preview_showcase": "clockmakers-run",
+      "name_ja": "スコア・トラック（楽譜レール）",
+      "name_hi": "स्कोर ट्रैक",
+      "description_ja": "時計職人がモーツァルトの描いた旋律の上を滑走して正午へ急ぐ。スクロールで冒頭を巻き上げ、波形と着地を1コマずつ照合します。",
+      "description_hi": "मोत्सार्ट की खींची सुर-रेखा पर घड़ीसाज़ दोपहर से पहले दौड़ता है। स्क्रॉल से शुरुआत चलाएँ और वेवफ़ॉर्म पर हर लैंडिंग परखें।",
+      "status_note_ja": "描画と重力ベースの振り付けガイドおよびフレームケイデンス検証ツール。",
+      "status_note_hi": "ड्रॉइंग व गुरुत्व-आधारित कोरियोग्राफ़ी गाइड और फ़्रेम-कैडेंस टूल।"
     },
     {
       "id": "watercolor",
@@ -3001,7 +3439,9 @@
           "page": "styles/watercolor/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/watercolor/showcase/media/films.json"
+          "media_manifest": "styles/watercolor/showcase/media/films.json",
+          "title_ja": "砂丘が歩く場所 / 雨粒の乗客",
+          "title_hi": "जहाँ टीला चलता है / बारिश की बूँद का यात्री"
         }
       ],
       "landing": {
@@ -3018,13 +3458,23 @@
         "card_action": "Unfold the field notes",
         "card_action_zh": "展开水彩田野手记",
         "readme_action": "Unfold the field notes",
-        "readme_action_zh": "展开水彩田野手记"
+        "readme_action_zh": "展开水彩田野手记",
+        "card_action_ja": "水彩フィールドノートを広げる",
+        "card_action_hi": "फ़ील्ड नोट्स खोलें",
+        "readme_action_ja": "水彩フィールドノートを広げる",
+        "readme_action_hi": "फ़ील्ड नोट्स खोलें"
       },
       "public_assets": "styles/watercolor/demo-assets.json",
       "preview": "docs/readme/frames/watercolor.jpg",
       "preview_zh": "docs/readme/frames/watercolor.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "watercolor-field-journal"
+      "preview_showcase": "watercolor-field-journal",
+      "name_ja": "水彩フィールドジャーナル",
+      "name_hi": "वॉटरकलर फ़ील्ड जर्नल",
+      "description_ja": "スクロールで砂州の島を横断し、雨粒が胞子を弾き飛ばす瞬間をスローで観察します。ドライブラシ水彩による自然史短編2本。",
+      "description_hi": "स्क्रॉल से बैरियर द्वीप पार करें और बीजाणु बिखेरती बारिश की बूँद को धीमा करके देखें। ड्राई-ब्रश वॉटरकलर में दो प्राकृतिक-इतिहास फ़िल्में।",
+      "status_note_ja": "60 fps 対応の独立ペインティングキット。英語音声とステレオステムに対応。",
+      "status_note_hi": "स्वतंत्र 60 fps पेंटिंग किट, मौलिक विषय, अंग्रेज़ी वॉइस और स्टीरियो स्टेम्स सहित।"
     },
     {
       "id": "illuminated-folktale",
@@ -3058,7 +3508,9 @@
           "page": "styles/illuminated-folktale/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/illuminated-folktale/showcase/art/streams.json"
+          "media_manifest": "styles/illuminated-folktale/showcase/art/streams.json",
+          "title_ja": "潮の下の鐘",
+          "title_hi": "ज्वार के नीचे की घंटी"
         }
       ],
       "landing": {
@@ -3089,12 +3541,22 @@
         "card_action": "Follow the tide",
         "card_action_zh": "沿潮声入画",
         "readme_action": "Enter the painted coast",
-        "readme_action_zh": "走进画中海岸"
+        "readme_action_zh": "走进画中海岸",
+        "card_action_ja": "潮の音をたどる",
+        "card_action_hi": "ज्वार के साथ चलें",
+        "readme_action_ja": "描かれた海岸へ入る",
+        "readme_action_hi": "चित्रित तट में प्रवेश करें"
       },
       "preview": "docs/readme/frames/illuminated-folktale.jpg",
       "preview_zh": "docs/readme/frames/illuminated-folktale.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "the-bell-under-the-tide"
+      "preview_showcase": "the-bell-under-the-tide",
+      "name_ja": "彩飾写本フォークテイル",
+      "name_hi": "इल्यूमिनेटेड लोककथा",
+      "description_ja": "少女が古い鐘の綱からアオサギを解き放つ。霧が港を包んだとき、彼女は再びその綱に手を伸ばす。彩飾写本のように描かれた海岸の物語。",
+      "description_hi": "एक लड़की पुरानी घंटी की रस्सी से बगुले को छुड़ाती है। जब कोहरा बंदरगाह को ढक लेता है, तो वह फिर उसी रस्सी को थामती है।",
+      "status_note_ja": "背景画・演技・カメラ・音響の演出ガイドと白紙カット表を同梱。公開作品は編集可能な制作アーカイブを別途備えています。",
+      "status_note_hi": "स्टार्टर में पेंट, अभिनय, कैमरा व ध्वनि की निर्देशन गाइड और खाली शॉट शीट शामिल है।"
     },
     {
       "id": "silkscreen-poster",
@@ -3134,7 +3596,9 @@
           "page": "styles/silkscreen-poster/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/silkscreen-poster/showcase/art/films.json"
+          "media_manifest": "styles/silkscreen-poster/showcase/art/films.json",
+          "title_ja": "塩と水",
+          "title_hi": "नमक और पानी"
         }
       ],
       "landing": {
@@ -3166,12 +3630,22 @@
         "card_action_zh": "拉墨套印 · 升起窄船",
         "readme_action": "Enter the Salt & Water print room",
         "readme_action_zh": "走进《盐与水》丝印展",
-        "pinned_webp_revision": "4a9f2641b59e95ae830479eb15f7ee4dc682d0f5"
+        "pinned_webp_revision": "4a9f2641b59e95ae830479eb15f7ee4dc682d0f5",
+        "card_action_ja": "インクを刷り・閘門を上げる",
+        "card_action_hi": "प्रिंट खींचें · लॉक उठाएँ",
+        "readme_action_ja": "『塩と水』印刷室へ入る",
+        "readme_action_hi": "सॉल्ट एंड वॉटर प्रिंट रूम खोलें"
       },
       "preview": "docs/readme/frames/silkscreen-poster.jpg",
       "preview_zh": "docs/readme/frames/silkscreen-poster.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "salt-and-water"
+      "preview_showcase": "salt-and-water",
+      "name_ja": "シルクスクリーン旅行ポスター",
+      "name_hi": "सिल्कस्क्रीन ट्रैवल पोस्टर",
+      "description_ja": "塩湿地のポスターに4色のインクを刷り重ね、スクロールでレンガ造りの閘門のナローボートを8フィート持ち上げます。",
+      "description_hi": "नमक-दलदल के पोस्टर पर चार स्याहियाँ खींचें, फिर स्क्रॉल करके ईंटों वाले नहर-लॉक में नाव को आठ फ़ुट ऊपर उठाएँ।",
+      "status_note_ja": "版合わせプレート・カメラ・英語音声・音響を備えた編集可能なスクリーン印刷ステージ。",
+      "status_note_hi": "रजिस्टर्ड प्लेट्स, कैमरा, अंग्रेज़ी वॉइस और ध्वनि सहित संपादन-योग्य स्क्रीन-प्रिंट स्टेज।"
     },
     {
       "id": "gilded-miniature",
@@ -3211,7 +3685,9 @@
           "page": "styles/gilded-miniature/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/gilded-miniature/showcase/media/films.json"
+          "media_manifest": "styles/gilded-miniature/showcase/media/films.json",
+          "title_ja": "鐘に贈る星・アオサギの金ピン",
+          "title_hi": "घंटी के लिए तारा · बगुले की पिन"
         }
       ],
       "landing": {
@@ -3245,13 +3721,23 @@
         "card_action": "Turn the gilded folio",
         "card_action_zh": "滚动金箔画卷",
         "readme_action": "Follow the light on the gold leaf",
-        "readme_action_zh": "沿金箔移光"
+        "readme_action_zh": "沿金箔移光",
+        "card_action_ja": "金箔の画帖をめくる",
+        "card_action_hi": "स्वर्ण पन्ना पलटें",
+        "readme_action_ja": "金箔の上の光を追う",
+        "readme_action_hi": "स्वर्ण वर्क पर रोशनी के साथ चलें"
       },
       "public_assets": "styles/gilded-miniature/demo-assets.json",
       "preview": "docs/readme/frames/gilded-miniature.jpg",
       "preview_zh": "docs/readme/frames/gilded-miniature.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "gilded-folios"
+      "preview_showcase": "gilded-folios",
+      "name_ja": "金箔ミニアチュール細密画",
+      "name_hi": "गिल्डेड मिनिएचर",
+      "description_ja": "移ろうひと筋の光が、彩色された風景のなかの刻印入り金箔を次々と浮かび上がらせます。",
+      "description_hi": "चलती हुई रोशनी एक चित्रित परिदृश्य में नक्काशीदार सोने के पतरों को क्रम से चमकाती है।",
+      "status_note_ja": "編集可能な顔料・金属箔プレート、カメラ、英語ナレーションと音楽。",
+      "status_note_hi": "संपादन-योग्य रंगद्रव्य और धातु प्लेट्स, कैमरा, अंग्रेज़ी आवाज़ और संगीत।"
     },
     {
       "id": "spy-titles",
@@ -3291,7 +3777,9 @@
           "page": "styles/spy-titles/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/spy-titles/showcase/media/films.json"
+          "media_manifest": "styles/spy-titles/showcase/media/films.json",
+          "title_ja": "ダウンビートを捕まえろ・切り紙2本立て",
+          "title_hi": "डाउनबीट पकड़ें · कट-पेपर डबल बिल"
         }
       ],
       "public_assets": "styles/spy-titles/demo-assets.json",
@@ -3327,8 +3815,18 @@
         "card_action_zh": "滚动剪纸剧场",
         "readme_action": "Enter the scrolling paper theatre",
         "readme_action_zh": "进入滚轮剪纸剧场",
-        "pinned_webp_revision": "38d4c878724effc16d6caa4fda06fe1c1650f2fc"
-      }
+        "pinned_webp_revision": "38d4c878724effc16d6caa4fda06fe1c1650f2fc",
+        "card_action_ja": "切り紙シアターをスクロール",
+        "card_action_hi": "पेपर थिएटर स्क्रॉल करें",
+        "readme_action_ja": "スクロール切り紙シアターへ入る",
+        "readme_action_hi": "स्क्रॉलिंग पेपर थिएटर खोलें"
+      },
+      "name_ja": "切り紙スパイ映画タイトル",
+      "name_hi": "कट-पेपर स्पाई टाइटल्स",
+      "description_ja": "消えた1拍を追って舞台監督がクレジットを駆け抜ける。欠けた音叉をオーケストラピットからタイトルへ追い、本編シーンを再生します。",
+      "description_hi": "खोई हुई पहली बीट के पीछे स्टेज मैनेजर क्रेडिट्स के बीच दौड़ता है। टूटे ट्यूनिंग फ़ोर्क का पीछा करें और दोनों फ़िल्मों के दृश्य चलाएँ।",
+      "status_note_ja": "編集可能な切り紙・レタリング・シルエット・同期スコアリングキット。",
+      "status_note_hi": "संपादन-योग्य काग़ज़, लेटरिंग, सिल्हूट और सिंक्रनाइज़्ड स्कोरिंग किट।"
     },
     {
       "id": "stick-explainer",
@@ -3368,7 +3866,9 @@
           "page": "styles/stick-explainer/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/stick-explainer/showcase/media/films.json"
+          "media_manifest": "styles/stick-explainer/showcase/media/films.json",
+          "title_ja": "手と手のあいだ・短編2本",
+          "title_hi": "हाथों के बीच · दो लघु फ़िल्में"
         }
       ],
       "public_assets": "styles/stick-explainer/demo-assets.json",
@@ -3406,8 +3906,18 @@
         "card_action": "Set the hands in motion",
         "card_action_zh": "滚动，让手动起来",
         "readme_action": "Enter Between Hands",
-        "readme_action_zh": "进入《手与手之间》"
-      }
+        "readme_action_zh": "进入《手与手之间》",
+        "card_action_ja": "つないだ手を動かす",
+        "card_action_hi": "हाथों को गति दें",
+        "readme_action_ja": "『手と手のあいだ』へ入る",
+        "readme_action_hi": "'हाथों के बीच' में प्रवेश करें"
+      },
+      "name_ja": "棒人間エクスプレイナー",
+      "name_hi": "स्टिक-फ़िगर एक्सप्लेनर",
+      "description_ja": "つないだ手の列を伝わる赤い合図を追い、今度は反対方向へ移動する「空席」をたどります。",
+      "description_hi": "लोगों की कतार में हाथों से गुज़रते लाल संकेत का पीछा करें, फिर विपरीत दिशा में खिसकती खाली जगह को देखें।",
+      "status_note_ja": "編集可能な 60 fps 棒人間リグ、手つなぎ動作、英語音声と映像同期スコア。",
+      "status_note_hi": "संपादन-योग्य 60 fps फ़िगर रिग, जुड़े हाथ, अंग्रेज़ी वॉइस और चित्र-समयबद्ध संगीत।"
     },
     {
       "id": "copperplate",
@@ -3447,7 +3957,9 @@
           "page": "styles/copperplate/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/copperplate/showcase/art/films.json"
+          "media_manifest": "styles/copperplate/showcase/art/films.json",
+          "title_ja": "ホタテ貝とカエデの翼果",
+          "title_hi": "सीप और मेपल बीज · डबल बिल"
         }
       ],
       "landing": {
@@ -3477,12 +3989,22 @@
         "card_action": "Pull a copperplate proof",
         "card_action_zh": "滚动揭开铜版印样",
         "readme_action": "Open the print cabinet",
-        "readme_action_zh": "进入铜版博物图谱"
+        "readme_action_zh": "进入铜版博物图谱",
+        "card_action_ja": "銅版画の校正刷りをめくる",
+        "card_action_hi": "कॉपरप्लेट प्रूफ़ उठाएँ",
+        "readme_action_ja": "銅版画キャビネットを開く",
+        "readme_action_hi": "प्रिंट कैबिनेट खोलें"
       },
       "preview": "docs/readme/frames/copperplate.jpg",
       "preview_zh": "docs/readme/frames/copperplate.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "copperplate-double-bill"
+      "preview_showcase": "copperplate-double-bill",
+      "name_ja": "銅版画ナチュラルヒストリー",
+      "name_hi": "कॉपरप्लेट अध्ययन",
+      "description_ja": "手彩色の銅版画短編2本で、ホタテ貝の肋（ろく）とカエデの翼果の葉脈を読み解きます。",
+      "description_hi": "हाथ से रँगी दो कॉपरप्लेट फ़िल्मों में स्कैलप सीप की पसलियों और मेपल बीज की शिराओं को पढ़ें।",
+      "status_note_ja": "標本描画と英語音響に対応する汎用凹版（インタリオ）ステージ。",
+      "status_note_hi": "मौलिक नमूनों के चित्रण और अंग्रेज़ी ध्वनि के साथ इंटेग्लियो कॉपरप्लेट स्टेज।"
     },
     {
       "id": "isometric-route",
@@ -3522,7 +4044,9 @@
           "page": "styles/isometric-route/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/isometric-route/showcase/art/films.json"
+          "media_manifest": "styles/isometric-route/showcase/art/films.json",
+          "title_ja": "アイランド・ポスト・2つの小さな旅",
+          "title_hi": "आइलैंड पोस्ट · दो लघु यात्राएँ"
         }
       ],
       "landing": {
@@ -3553,12 +4077,22 @@
           "styles/isometric-route/starter/fonts/Jost-600.ttf",
           "styles/isometric-route/starter/fonts/OFL.txt"
         ],
-        "pinned_webp_revision": "ed4672f99afc16b32e166eee0460ec60973f2192"
+        "pinned_webp_revision": "ed4672f99afc16b32e166eee0460ec60973f2192",
+        "card_action_ja": "島の郵便ルートをスクロール",
+        "card_action_hi": "द्वीप डाक मार्ग स्क्रॉल करें",
+        "readme_action_ja": "アイランド・ポストを開く",
+        "readme_action_hi": "आइलैंड पोस्ट खोलें"
       },
       "preview": "docs/readme/frames/isometric-route.jpg",
       "preview_zh": "docs/readme/frames/isometric-route.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "isometric-postroads"
+      "preview_showcase": "isometric-postroads",
+      "name_ja": "アイソメトリック・ルートアトラス",
+      "name_hi": "आइसोमेट्रिक रूट एटलस",
+      "description_ja": "赤い切手を郵便車とフェリーで追いかけ、続いて縞模様のビー玉が重力ガーデンを抜ける旅をたどります。",
+      "description_hi": "डाक वैन और नौका से लाल डाक-टिकट का पीछा करें, फिर ग्रैविटी गार्डन से गुज़रते धारीदार कंचे के साथ चलें।",
+      "status_note_ja": "カメラ・幾何プリミティブ・英語同期音声と音響を備えた編集可能な 1080p 地図レンダラー。",
+      "status_note_hi": "कैमरा, ज्यामितीय प्रिमिटिव्स, अंग्रेज़ी वॉइस और ध्वनि सहित संपादन-योग्य 1080p मैप रेंडरर।"
     },
     {
       "id": "precise-mechanism",
@@ -3598,7 +4132,9 @@
           "page": "styles/precise-mechanism/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/precise-mechanism/showcase/media/films.json"
+          "media_manifest": "styles/precise-mechanism/showcase/media/films.json",
+          "title_ja": "動きの狭間・英語短編2本",
+          "title_hi": "गति के बीच · दो अंग्रेज़ी फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/precise-mechanism.jpg",
@@ -3627,8 +4163,18 @@
         "card_action": "Turn the handle",
         "card_action_zh": "转动手柄",
         "readme_action": "Turn the handle",
-        "readme_action_zh": "转动手柄"
-      }
+        "readme_action_zh": "转动手柄",
+        "card_action_ja": "ハンドルを回す",
+        "card_action_hi": "हैंडल घुमाएँ",
+        "readme_action_ja": "ハンドルを回す",
+        "readme_action_hi": "हैंडल घुमाएँ"
+      },
+      "name_ja": "メカニズム・アトラス（分色機構図譜）",
+      "name_hi": "मैकेनिज़्म एटलस",
+      "description_ja": "フィルム送り機構を回し、オルゴールに耳を澄ます。ピンが離れる決定的な瞬間を追う断面短編2本。",
+      "description_hi": "फ़िल्म ट्रांसपोर्ट घुमाएँ और म्यूज़िक बॉक्स सुनें। दो कटअवे फ़िल्में उस सटीक क्षण को पकड़ती हैं जब पिन छूटती है।",
+      "status_note_ja": "奥行き判定付きセルレンダラー、部品プロファイル、同期英語サウンド。",
+      "status_note_hi": "डेप्थ-टेस्टेड सेल रेंडरर, पार्ट प्रोफ़ाइल और सिंक्रनाइज़्ड अंग्रेज़ी साउंड।"
     },
     {
       "id": "iso-infographic",
@@ -3668,7 +4214,9 @@
           "page": "styles/iso-infographic/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/iso-infographic/showcase/art/films.json"
+          "media_manifest": "styles/iso-infographic/showcase/art/films.json",
+          "title_ja": "働く水",
+          "title_hi": "वॉटर एट वर्क (पानी का कौशल)"
         }
       ],
       "landing": {
@@ -3713,12 +4261,22 @@
         "card_action_zh": "滚动过船闸",
         "readme_action": "Enter Water at Work",
         "readme_action_zh": "进入《水的手艺》",
-        "pinned_webp_revision": "0d7165c383bb9bc6b7fc77d68f066995223ff028"
+        "pinned_webp_revision": "0d7165c383bb9bc6b7fc77d68f066995223ff028",
+        "card_action_ja": "運河の閘門を動かす",
+        "card_action_hi": "नहर का लॉक चलाएँ",
+        "readme_action_ja": "『働く水』へ入る",
+        "readme_action_hi": "'वॉटर एट वर्क' में प्रवेश करें"
       },
       "preview": "docs/readme/frames/iso-infographic.jpg",
       "preview_zh": "docs/readme/frames/iso-infographic.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "water-at-work"
+      "preview_showcase": "water-at-work",
+      "name_ja": "アイソメトリック図解（インフォグラフィック）",
+      "name_hi": "आइसोमेट्रिक इन्फ़ोग्राफ़िक",
+      "description_ja": "『働く水』でナローボートを2メートル上昇させ、紙漉き職人の簀桁を傾けます。運河の閘門と製紙水車を訪ねる等角短編2本。",
+      "description_hi": "'वॉटर एट वर्क' में नाव को दो मीटर ऊपर उठाएँ और काग़ज़ बनाने वाले का साँचा घुमाएँ। नहर लॉक और पेपर मिल के भीतर ले जाती दो फ़िल्में।",
+      "status_note_ja": "編集可能な白紙ジオメトリ・カメラ・ラベル・英語オーディオキット。",
+      "status_note_hi": "संपादन-योग्य ज्यामिति, कैमरा, लेबल और अंग्रेज़ी ऑडियो किट।"
     },
     {
       "id": "blueprint",
@@ -3758,7 +4316,9 @@
           "page": "styles/blueprint/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/blueprint/showcase/media/films.json"
+          "media_manifest": "styles/blueprint/showcase/media/films.json",
+          "title_ja": "紙の上の潮汐とインクなき翅",
+          "title_hi": "काग़ज़ी ज्वार और स्याही-रहित पंख"
         }
       ],
       "public_assets": "styles/blueprint/demo-assets.json",
@@ -3791,8 +4351,18 @@
         "card_action_zh": "滚动让蓝图显影",
         "readme_action": "Lift the paper boat and reveal the moth",
         "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
-        "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a"
-      }
+        "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a",
+        "card_action_ja": "青写真を感光させる",
+        "card_action_hi": "सायनोटाइप उजागर करें",
+        "readme_action_ja": "紙の舟を浮かべ、蛾の翅脈を現す",
+        "readme_action_hi": "काग़ज़ की नाव उठाएँ और पतंगा उभारें"
+      },
+      "name_ja": "サイアノタイプ青写真製図室",
+      "name_hi": "सायनोटाइप ब्लूप्रिंट कक्ष",
+      "description_ja": "潮位線に沿って折り紙の舟を浮かべ、空押しされた蛾を光へ傾けます。1枚の青い製図紙の上で展開する英語短編2本。",
+      "description_hi": "ज्वार रेखा पर काग़ज़ की नाव उठाएँ और उभरे हुए पतंगे को रोशनी की ओर झुकाएँ। एक नीली ड्रॉइंग शीट पर दो अंग्रेज़ी फ़िल्में।",
+      "status_note_ja": "青写真光学・製図線・独自機構・計測済み音声とサウンドを編集可能。",
+      "status_note_hi": "संपादन-योग्य शीट ऑप्टिक्स, ड्राफ़्टिंग रेखाएँ, तंत्र, आवाज़ और ध्वनि।"
     },
     {
       "id": "pen-plotter",
@@ -3832,7 +4402,9 @@
           "page": "styles/pen-plotter/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/pen-plotter/showcase/media/films.json"
+          "media_manifest": "styles/pen-plotter/showcase/media/films.json",
+          "title_ja": "赤い線をたどって・プロッター短編2本",
+          "title_hi": "लाल रेखा के पीछे · दो प्लॉटर फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/pen-plotter.jpg",
@@ -3866,8 +4438,18 @@
         "card_action": "Scroll with the pen",
         "card_action_zh": "滚动，跟着笔尖走",
         "readme_action": "Follow the red line",
-        "readme_action_zh": "循着红线，进入绘图台"
-      }
+        "readme_action_zh": "循着红线，进入绘图台",
+        "card_action_ja": "ペン先と一緒にスクロール",
+        "card_action_hi": "पेन के साथ स्क्रॉल करें",
+        "readme_action_ja": "赤い線をたどる",
+        "readme_action_hi": "लाल रेखा के साथ चलें"
+      },
+      "name_ja": "ランプの下のペンプロッター",
+      "name_hi": "लैम्पलिट पेन प्लॉटर",
+      "description_ja": "『二つの波紋の静寂』と『七周目』で赤いペン先を追い、各作品の音楽と紙を擦るペン先の音に耳を傾けます。",
+      "description_hi": "'दो लहरों के बीच की शांति' और 'सातवाँ चक्कर' में लाल पेन के साथ चलें, फिर संगीत और काग़ज़ पर निब की सरसराहट सुनें।",
+      "status_note_ja": "編集可能な A2 プロッター、4本ペンラック、焦点光学、単線フォントと機械駆動サウンド。",
+      "status_note_hi": "संपादन-योग्य A2 प्लॉटर, चार-पेन रैक, फ़ोकस ऑप्टिक्स, सिंगल-स्ट्रोक फ़ॉन्ट और मशीन ध्वनि।"
     },
     {
       "id": "assembly-line-diagram",
@@ -3907,7 +4489,9 @@
           "page": "styles/assembly-line-diagram/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/assembly-line-diagram/showcase/media/films.json"
+          "media_manifest": "styles/assembly-line-diagram/showcase/media/films.json",
+          "title_ja": "ぜんまいオーケストラ＆鉛筆工場",
+          "title_hi": "क्लॉकवर्क ऑर्केस्ट्रा और पेंसिल फ़ैक्ट्री"
         }
       ],
       "public_assets": "styles/assembly-line-diagram/demo-assets.json",
@@ -3939,8 +4523,18 @@
         "card_action": "Wind the music box",
         "card_action_zh": "拧动八音盒",
         "readme_action": "Wind the key and watch the double feature",
-        "readme_action_zh": "拧动发条，观看工厂双片"
-      }
+        "readme_action_zh": "拧动发条，观看工厂双片",
+        "card_action_ja": "オルゴールを巻く",
+        "card_action_hi": "म्यूज़िक बॉक्स में चाबी भरें",
+        "readme_action_ja": "ぜんまいを巻いて工場2本立てを見る",
+        "readme_action_hi": "चाबी घुमाएँ और डबल फ़ीचर देखें"
+      },
+      "name_ja": "工場カットアウェイ劇場",
+      "name_hi": "फ़ैक्ट्री कटअवे थिएटर",
+      "description_ja": "『ぜんまいオーケストラ』で真鍮の鍵を巻き、『ポイント・ワークス』で1本の鉛筆がカッターを抜けて最初の線を引くまでを追います。",
+      "description_hi": "'क्लॉकवर्क ऑर्केस्ट्रा' में पीतल की चाबी घुमाएँ, फिर 'पॉइंट वर्क्स' के कटर से गुज़रती एक पेंसिल का सफ़र देखें।",
+      "status_note_ja": "編集可能なベクター工場、カメラ、作業伝票字幕、ナレーションと室内楽スコア。",
+      "status_note_hi": "संपादन-योग्य वेक्टर फ़ैक्ट्री, कैमरा, वर्क-टिकट कैप्शन, सधी आवाज़ और चैम्बर स्कोर।"
     },
     {
       "id": "rubber-hose",
@@ -3978,7 +4572,9 @@
           "page": "styles/rubber-hose/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/rubber-hose/showcase/media/films.json"
+          "media_manifest": "styles/rubber-hose/showcase/media/films.json",
+          "title_ja": "ドットにご用心！＆ソーダ・セレナーデ",
+          "title_hi": "माइंड द डॉट! और सोडा सेरेनेड"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -4009,8 +4605,18 @@
         "card_action_zh": "摇起放映机",
         "readme_action": "Hand-crank the cartoon double bill",
         "readme_action_zh": "滚动放映橡皮管双片连映",
-        "pinned_webp_revision": "c2169fa890c7ebce3a78b8897bdd33572749efb5"
-      }
+        "pinned_webp_revision": "c2169fa890c7ebce3a78b8897bdd33572749efb5",
+        "card_action_ja": "映写機を回す",
+        "card_action_hi": "प्रोजेक्टर घुमाएँ",
+        "readme_action_ja": "ラバーホース2本立てを手回し上映",
+        "readme_action_hi": "कार्टून डबल बिल हैंड-क्रैंक से चलाएँ"
+      },
+      "name_ja": "ラバーホース・マチネ劇場",
+      "name_hi": "रबर होज़ मैटिनी",
+      "description_ja": "スウィング時代の白黒カートゥーン2本を手回し上映。『ドットにご用心！』で逃げる点を追い、『ソーダ・セレナーデ』で演奏を指揮します。",
+      "description_hi": "स्विंग-युग के दो कार्टून हैंड-क्रैंक से चलाएँ। 'माइंड द डॉट!' में भागते बिंदु को पकड़ें और 'सोडा सेरेनेड' में बैंड का नेतृत्व करें।",
+      "status_note_ja": "Skia 描画リグ、映写機エフェクト、スウィングバンド編曲と英語ラジオボイス。",
+      "status_note_hi": "Skia ड्रॉइंग रिग, प्रोजेक्शन प्रभाव, स्विंग-बैंड संगीत और अंग्रेज़ी रेडियो आवाज़।"
     },
     {
       "id": "foldout-manual",
@@ -4050,7 +4656,9 @@
           "page": "styles/foldout-manual/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/foldout-manual/showcase/media/films.json"
+          "media_manifest": "styles/foldout-manual/showcase/media/films.json",
+          "title_ja": "最後のひと欠片・2本立て",
+          "title_hi": "आख़िरी टुकड़ा · डबल बिल"
         }
       ],
       "landing": {
@@ -4075,13 +4683,23 @@
         "card_action_zh": "滚动装配街角书柜",
         "readme_action": "Unfold the illustrated manual",
         "readme_action_zh": "展开折页，滚动装配",
-        "pinned_webp_revision": "fc9cd7d6882aeede05248bbaf1efa7385d0655c1"
+        "pinned_webp_revision": "fc9cd7d6882aeede05248bbaf1efa7385d0655c1",
+        "card_action_ja": "街角の本棚を組み立てる",
+        "card_action_hi": "स्ट्रीट लाइब्रेरी जोड़ें",
+        "readme_action_ja": "図解マニュアルを広げる",
+        "readme_action_hi": "सचित्र मैनुअल खोलें"
       },
       "public_assets": "styles/foldout-manual/demo-assets.json",
       "preview": "docs/readme/frames/foldout-manual.jpg",
       "preview_zh": "docs/readme/frames/foldout-manual.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "foldout-manual-double-bill"
+      "preview_showcase": "foldout-manual-double-bill",
+      "name_ja": "折り畳み組立マニュアル",
+      "name_hi": "फ़ोल्डआउट असेंबली मैनुअल",
+      "description_ja": "スクロールで街角の小さな図書館を組み立て、最後に人の手で届けられる「最後の1ピース」を描いた英語短編2本を鑑賞します。",
+      "description_hi": "स्क्रॉल करके गली की छोटी लाइब्रेरी जोड़ें, फिर हाथ से पहुँचने वाले आख़िरी टुकड़े पर बनी दो अंग्रेज़ी फ़िल्में देखें।",
+      "status_note_ja": "編集可能なアイソメリグ、自由な紙面カメラ、英語音声と接触フォーリー音。",
+      "status_note_hi": "संपादन-योग्य आइसोमेट्रिक रिग, मुक्त पेज कैमरा, अंग्रेज़ी वॉइस और संपर्क ध्वनियाँ।"
     },
     {
       "id": "manga-panels",
@@ -4119,7 +4737,9 @@
           "page": "styles/manga-panels/showcase/index.html",
           "anchor": "reel",
           "access": "release",
-          "media_manifest": "styles/manga-panels/showcase/art/films.json"
+          "media_manifest": "styles/manga-panels/showcase/art/films.json",
+          "title_ja": "動くモノクロ漫画・サウンド改訂版",
+          "title_hi": "मूविंग मांगा पैनल्स · साउंड संस्करण"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -4156,8 +4776,20 @@
         "readme_action_zh": "翻开《格间一瞬》",
         "pinned_webp_revision": "a9279406f7cb7868757010f028eb7c8dfaf1bd79",
         "title": "Between the Panels",
-        "title_zh": "格间一瞬"
-      }
+        "title_zh": "格间一瞬",
+        "title_ja": "コマとコマのあいだ",
+        "title_hi": "पैनलों के बीच",
+        "card_action_ja": "漫画のページをめくる",
+        "card_action_hi": "मांगा के पन्ने पलटें",
+        "readme_action_ja": "『コマとコマのあいだ』を開く",
+        "readme_action_hi": "'पैनलों के बीच' खोलें"
+      },
+      "name_ja": "動くモノクロ漫画コマ割り",
+      "name_hi": "मूविंग मांगा पैनल्स",
+      "description_ja": "スクリーントーンの線画、ただ1つの朱色の小道具、ビートに合わせて分割・移動・定着するコマ割り演出。",
+      "description_hi": "स्क्रीन-टोन स्याही चित्र, एक सिंदूरी प्रॉप्स और बीट पर बँटते, चलते व ठहरते कॉमिक पैनल।",
+      "status_note_ja": "白紙 Skia ステージ、網点プレート、英語描き文字、直列エンコーダーを同梱。",
+      "status_note_hi": "खाली Skia स्टेज, स्क्रीन प्लेट्स, अंग्रेज़ी लेटरिंग और सीरियलाइज़्ड एनकोडर।"
     },
     {
       "id": "night-shift-cels",
@@ -4195,7 +4827,9 @@
           "page": "styles/night-shift-cels/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/night-shift-cels/showcase/art/films.json"
+          "media_manifest": "styles/night-shift-cels/showcase/art/films.json",
+          "title_ja": "アフター・アワーズ2本立て",
+          "title_hi": "आफ़्टर आवर्स डबल फ़ीचर"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -4236,8 +4870,18 @@
         "card_action_zh": "进入夜港",
         "readme_action": "Enter the night harbour",
         "readme_action_zh": "进入夜港",
-        "pinned_webp_revision": "a32cec2a840a8386d627cc6c77a6f9fc4947aef0"
-      }
+        "pinned_webp_revision": "a32cec2a840a8386d627cc6c77a6f9fc4947aef0",
+        "card_action_ja": "夜の港へ入る",
+        "card_action_hi": "रात्रि बंदरगाह में जाएँ",
+        "readme_action_ja": "夜の港へ入る",
+        "readme_action_hi": "रात्रि बंदरगाह में जाएँ"
+      },
+      "name_ja": "ナイトシフト・セルアニメ",
+      "name_hi": "नाइट शिफ़्ट सेल्स",
+      "description_ja": "エアブラシの夜景背景、2トーンのセル画人物、ブラウン管越しに滲む透過光。",
+      "description_hi": "पेंट की हुई रात्रि दुनिया, दो-टोन सेल पात्र और CRT स्क्रीन से झलकती बैकलिट रोशनी।",
+      "status_note_ja": "2プレート WebGL コンポジター、人物下描き、英語セリフ、音楽と H.264 レンダラー。",
+      "status_note_hi": "दो-प्लेट WebGL कंपोज़िटर, पात्र अंडरड्रॉइंग, अंग्रेज़ी संवाद, संगीत और H.264 रेंडरर।"
     },
     {
       "id": "comic-history",
@@ -4275,7 +4919,9 @@
           "page": "styles/comic-history/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/comic-history/showcase/art/films.json"
+          "media_manifest": "styles/comic-history/showcase/art/films.json",
+          "title_ja": "紙の上の2つの歴史",
+          "title_hi": "काग़ज़ पर दो इतिहास"
         }
       ],
       "render_script": "scripts/render.mjs",
@@ -4318,8 +4964,18 @@
         "card_action": "Open the moving atlas",
         "card_action_zh": "翻开铜钉地图",
         "readme_action": "Open the theatre",
-        "readme_action_zh": "进入漫画剧场"
-      }
+        "readme_action_zh": "进入漫画剧场",
+        "card_action_ja": "動く地図帳を開く",
+        "card_action_hi": "गतिशील एटलस खोलें",
+        "readme_action_ja": "コミック劇場を開く",
+        "readme_action_hi": "कॉमिक थिएटर खोलें"
+      },
+      "name_ja": "真鍮ピン地図コミック劇場",
+      "name_hi": "ब्रास-पिन एटलस कॉमिक थिएटर",
+      "description_ja": "関節付きの紙人形が印刷地図の上で歴史を演じ、カメラが1ページのコミックを旅します。",
+      "description_hi": "पीतल-पिन वाले काग़ज़ के पात्र छपे हुए नक्शे को बदलते हैं जबकि कैमरा एक कॉमिक पन्ने पर घूमता है।",
+      "status_note_ja": "紙人形・地図タイポグラフィ・同期ナレーション・直列エンコーダー付きの白紙 Skia ステージ。",
+      "status_note_hi": "पेपर एक्टर्स, नक्शा टाइपोग्राफ़ी, समयबद्ध नैरेशन और एनकोडर सहित खाली Skia स्टेज।"
     },
     {
       "id": "countdown",
@@ -4357,7 +5013,9 @@
           "page": "styles/countdown/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/countdown/showcase/media/films.json"
+          "media_manifest": "styles/countdown/showcase/media/films.json",
+          "title_ja": "上映ルーム",
+          "title_hi": "स्क्रीनिंग रूम"
         }
       ],
       "render_script": "scripts/render.py",
@@ -4375,13 +5033,23 @@
         "title_zh": "看主轮触地",
         "card_action": "Watch the landing",
         "card_action_zh": "看主轮触地",
-        "readme_cover_to_landing": true
+        "readme_cover_to_landing": true,
+        "title_ja": "着陸の瞬間を見る",
+        "title_hi": "लैंडिंग देखें",
+        "card_action_ja": "着陸の瞬間を見る",
+        "card_action_hi": "लैंडिंग देखें"
       },
       "public_assets": "styles/countdown/demo-assets.json",
       "preview": "docs/readme/frames/countdown.jpg",
       "preview_zh": "docs/readme/frames/countdown.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "countdown-double-bill"
+      "preview_showcase": "countdown-double-bill",
+      "name_ja": "ライブ・カウントダウン分割画面",
+      "name_hi": "लाइव काउंटडाउन स्प्लिट-स्क्रीन",
+      "description_ja": "1つの出来事を捉えた複数のカメラがカウントダウン時計を共有し、ゼロの瞬間に1枚の映像へと収束します。",
+      "description_hi": "एक ही घटना के कई दृश्य साझा लाइव घड़ी पर चलते हैं और शून्य पर एक ही तस्वीर में मिल जाते हैं।",
+      "status_note_ja": "実写映像・計測ソース時計・イベントパネル・トランスクリプトレンダラーを編集可能。",
+      "status_note_hi": "संपादन-योग्य लाइव फुटेज, मापी गई स्रोत घड़ियाँ, इवेंट पैनल और ट्रांसक्रिप्ट रेंडरर।"
     },
     {
       "id": "pixel-rpg",
@@ -4419,7 +5087,9 @@
           "page": "styles/pixel-rpg/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/pixel-rpg/showcase/media/films.json"
+          "media_manifest": "styles/pixel-rpg/showcase/media/films.json",
+          "title_ja": "上映ルーム",
+          "title_hi": "स्क्रीनिंग रूम"
         }
       ],
       "render_script": "scripts/render.py",
@@ -4437,13 +5107,23 @@
         "title_zh": "进入雾钟卡带",
         "card_action": "Enter the cartridge",
         "card_action_zh": "进入雾钟卡带",
-        "readme_cover_to_landing": true
+        "readme_cover_to_landing": true,
+        "title_ja": "カートリッジに入る",
+        "title_hi": "कार्ट्रिज में प्रवेश करें",
+        "card_action_ja": "カートリッジに入る",
+        "card_action_hi": "कार्ट्रिज में प्रवेश करें"
       },
       "public_assets": "styles/pixel-rpg/demo-assets.json",
       "preview": "docs/readme/frames/pixel-rpg.jpg",
       "preview_zh": "docs/readme/frames/pixel-rpg.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "pixel-rpg-double-bill"
+      "preview_showcase": "pixel-rpg-double-bill",
+      "name_ja": "カートリッジ・シアター（16ビットRPG）",
+      "name_hi": "कार्ट्रिज थिएटर (16-बिट RPG)",
+      "description_ja": "顔グラフィック付き会話ウィンドウ、色数変化による時代演出、オリジナルチップチューンで紡ぐ16ビットRPG短編。",
+      "description_hi": "पोर्ट्रेट संवाद, पैलेट युग-परिवर्तन और मौलिक चिप-म्यूज़िक के साथ 16-बिट पिक्सेल RPG कथा।",
+      "status_note_ja": "オリジナルスプライト、カートリッジUI、ニアレストネイバー H.264 書き出しに対応。",
+      "status_note_hi": "मौलिक स्प्राइट्स, कार्ट्रिज UI और नियरेस्ट-नेबर H.264 एक्सपोर्ट।"
     },
     {
       "id": "dark-keynote",
@@ -4481,7 +5161,9 @@
           "page": "styles/dark-keynote/showcase/index.html",
           "access": "release",
           "media_manifest": "styles/dark-keynote/showcase/films.json",
-          "anchor": "screening"
+          "anchor": "screening",
+          "title_ja": "Slatefold と Starfold",
+          "title_hi": "Slatefold और Starfold"
         }
       ],
       "renderer_entry": "lib/stage.mjs",
@@ -4515,8 +5197,20 @@
         "title": "Midnight Keynote",
         "title_zh": "暗夜软件发布",
         "pinned_webp_revision": "088c900434943a19ff706f1ba0035eef75fdc1c5",
-        "pinned_woff2_revision": "bfb05d3f75d40ee278af5f67f5bab7f7e32ae104"
-      }
+        "pinned_woff2_revision": "bfb05d3f75d40ee278af5f67f5bab7f7e32ae104",
+        "title_ja": "ミッドナイト・キーノート",
+        "title_hi": "मिडनाइट कीनोट",
+        "card_action_ja": "夜空をスクロールする",
+        "card_action_hi": "रात का आकाश स्क्रॉल करें",
+        "readme_action_ja": "スクロール星空ギャラリーへ入る",
+        "readme_action_hi": "स्क्रॉलिंग तारामंडल में प्रवेश करें"
+      },
+      "name_ja": "ミッドナイト・キーノート",
+      "name_hi": "मिडनाइट कीनोट",
+      "description_ja": "濃紺のステージの上を走る光、グリッドに吸着するUI、数値のクローズアップで魅せるソフトウェア発表映像。",
+      "description_hi": "नीले-काले मंच पर घूमती रोशनी, स्नैप करते इंटरफ़ेस और गतिशील आँकड़ों के साथ सॉफ़्टवेयर लॉन्च प्रस्तुति।",
+      "status_note_ja": "1080p ステージ、UI プリミティブ、音声、フレーム書き出しツールを同梱。",
+      "status_note_hi": "1080p स्टेज, इंटरफ़ेस प्रिमिटिव्स, वॉइस और फ़्रेम एक्सपोर्ट टूल्स शामिल।"
     },
     {
       "id": "scratch-film",
@@ -4554,7 +5248,9 @@
           "page": "styles/scratch-film/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/scratch-film/showcase/media/films.json"
+          "media_manifest": "styles/scratch-film/showcase/media/films.json",
+          "title_ja": "静かな水面 / 片翼の落下",
+          "title_hi": "शांत सतह / एक पंख नीचे"
         }
       ],
       "render_script": "render.py",
@@ -4583,8 +5279,18 @@
         "readme_action": "Enter the moving filmstrip",
         "readme_action_zh": "进入胶片直刻体验",
         "readme_cover_to_landing": true,
-        "pinned_webp_revision": "46f57047a1b6545e826ce94aeffa2167db53eb6c"
-      }
+        "pinned_webp_revision": "46f57047a1b6545e826ce94aeffa2167db53eb6c",
+        "card_action_ja": "フィルムを巻き送る",
+        "card_action_hi": "फ़िल्म घुमाएँ",
+        "readme_action_ja": "動くフィルムストリップへ入る",
+        "readme_action_hi": "गतिशील फ़िल्मस्ट्रिप में प्रवेश करें"
+      },
+      "name_ja": "エマルジョン・ニードル（フィルム直彫り）",
+      "name_hi": "इमल्शन नीडल (स्क्रैच फ़िल्म)",
+      "description_ja": "直彫りフィルムを巻き送り、水面を渡るコウモリの青い反響から琥珀色に舞い落ちるカエデの種までをたどります。",
+      "description_hi": "खुरची हुई फ़िल्म पट्टी को घुमाएँ — पानी पर चमगादड़ की नीली प्रतिध्वनि से लेकर अंबर रंग में घूमते मेपल बीज तक।",
+      "status_note_ja": "編集可能なニードル刻線・透明染料ハッチング・映写ハレーション・英語音声付きステレオ音響。",
+      "status_note_hi": "संपादन-योग्य सुई रेखाएँ, पारदर्शी रंग, प्रोजेक्टर चमक और अंग्रेज़ी नैरेशन वाला स्टीरियो साउंड।"
     },
     {
       "id": "double-exposure",
@@ -4624,7 +5330,9 @@
           "page": "styles/double-exposure/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/double-exposure/showcase/programme.json"
+          "media_manifest": "styles/double-exposure/showcase/programme.json",
+          "title_ja": "シルバー・ウィンドウ・2本立て",
+          "title_hi": "सिल्वर विंडो · डबल बिल"
         }
       ],
       "preview": "docs/readme/frames/double-exposure.jpg",
@@ -4653,8 +5361,18 @@
         "card_action_zh": "滚动显影，进入银盐之窗",
         "readme_action": "Enter Silver Window · scroll to develop",
         "readme_action_zh": "进入银盐之窗 · 滚动显影",
-        "pinned_webp_revision": "954ae0f5153952e569abbbd2cdccc30cd14824a8"
-      }
+        "pinned_webp_revision": "954ae0f5153952e569abbbd2cdccc30cd14824a8",
+        "card_action_ja": "スクロールで二重露光を現像",
+        "card_action_hi": "डबल एक्सपोज़र उभारें",
+        "readme_action_ja": "シルバー・ウィンドウへ入る・スクロール現像",
+        "readme_action_hi": "सिल्वर विंडो खोलें · स्क्रॉल से उभारें"
+      },
+      "name_ja": "シルバー・ウィンドウ二重露光",
+      "name_hi": "सिल्वर विंडो डबल एक्सपोज़र",
+      "description_ja": "動くシルエットのなかに遠い土地の写真が現像される。英語短編2本の上映と音楽・フィールド録音の試聴。",
+      "description_hi": "चलती हुई परछाइयों के भीतर दूरदराज़ स्थानों की तस्वीरें उभरती हैं। दो अंग्रेज़ी फ़िल्में देखें और संगीत व फ़ील्ड रिकॉर्डिंग सुनें।",
+      "status_note_ja": "関節マット付きの編集可能な写真プリンター、英語音声ツールとフォーリーガイド。",
+      "status_note_hi": "जोड़दार मैट वाला संपादन-योग्य फ़ोटोग्राफ़िक प्रिंटर, अंग्रेज़ी वॉइस टूल्स और फ़ोली गाइड।"
     },
     {
       "id": "desktop-pixel",
@@ -4692,7 +5410,9 @@
           "page": "styles/desktop-pixel/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/desktop-pixel/showcase/programme.json"
+          "media_manifest": "styles/desktop-pixel/showcase/programme.json",
+          "title_ja": "デスクトップの小さな夜勤・短編2本",
+          "title_hi": "छोटी नाइट शिफ़्ट · दो लघु फ़िल्में"
         }
       ],
       "renderer_entry": "scene.mjs",
@@ -4737,9 +5457,21 @@
         "pinned_files": {
           "styles/desktop-pixel/showcase/slipnote.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b",
           "styles/desktop-pixel/showcase/foldline.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b"
-        }
+        },
+        "title_ja": "デスクトップの小さな夜勤",
+        "title_hi": "डेस्कटॉप की छोटी नाइट शिफ़्ट",
+        "card_action_ja": "夜勤デスクをスクロール",
+        "card_action_hi": "नाइट डेस्क चलाएँ",
+        "readme_action_ja": "デスクをスクロールして本編2本を見る",
+        "readme_action_hi": "डेस्क स्क्रॉल करें और दोनों फ़िल्में देखें"
       },
-      "render_script": "scripts/render.mjs"
+      "render_script": "scripts/render.mjs",
+      "name_ja": "デスクトップ・ピクセルシアター",
+      "name_hi": "डेस्कटॉप पिक्सेल थिएटर",
+      "description_ja": "シャープに描かれたデスクトップアプリの中で小さなピクセル俳優がUIを操作し、検証可能な結果を実演します。",
+      "description_hi": "तीक्ष्ण रूप से बनाए गए डेस्कटॉप एप्लिकेशन के भीतर एक नन्हा पिक्सेल कलाकार कंट्रोल्स चलाकर परिणाम दिखाता है।",
+      "status_note_ja": "フレーム指定スクリーンレンダラー、スプライト描画、カメラ、音声と直列エンコーダーを同梱。",
+      "status_note_hi": "फ़्रेम-आधारित स्क्रीन रेंडरर, स्प्राइट प्रिमिटिव्स, कैमरा, ऑडियो और एनकोडर शामिल।"
     },
     {
       "id": "sunlit-relay",
@@ -4779,7 +5511,9 @@
           "page": "styles/sunlit-relay/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/sunlit-relay/showcase/programme.json"
+          "media_manifest": "styles/sunlit-relay/showcase/programme.json",
+          "title_ja": "1つのデスク、2つの物語",
+          "title_hi": "एक मेज़, दो फ़िल्में"
         }
       ],
       "preview": "docs/readme/frames/sunlit-relay.jpg",
@@ -4838,8 +5572,20 @@
           "styles/sunlit-relay/showcase/tooth-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
           "styles/sunlit-relay/starter/fonts/IBMPlexMono-Regular.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
           "styles/sunlit-relay/starter/fonts/InstrumentSans.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b"
-        }
-      }
+        },
+        "title_ja": "日差しのデスクを歩く",
+        "title_hi": "धूप भरी मेज़ पर चलें",
+        "card_action_ja": "カードデスクをスクロール",
+        "card_action_hi": "कार्ड डेस्क पर स्क्रॉल करें",
+        "readme_action_ja": "デスクを巡り本編2本を見る",
+        "readme_action_hi": "डेस्क देखें और दोनों फ़िल्में चलाएँ"
+      },
+      "name_ja": "サンリット・カードリレー",
+      "name_hi": "सनलिट कार्ड रिले",
+      "description_ja": "日差しの差すデスクに並ぶ紙のインターフェースカードの上を、立体ピクセルキャラクターを追ってワンカット飛行します。",
+      "description_hi": "धूप से भरी मेज़ पर रखे काग़ज़ी इंटरफ़ेस कार्डों के ऊपर立体 पिक्सेल खिलौने के पीछे निरंतर उड़ान।",
+      "status_note_ja": "編集可能な WebGL 紙舞台・ボクセルリグ・オフラインレンダラー。",
+      "status_note_hi": "संपादन-योग्य WebGL पेपर स्टेज, वॉक्सेल रिग और ऑफ़लाइन रेंडरर।"
     },
     {
       "id": "copper-signal",
@@ -4869,7 +5615,13 @@
         "audio_mix": false
       },
       "renderer_entry": "src/film.js",
-      "render_script": "scripts/render.mjs"
+      "render_script": "scripts/render.mjs",
+      "name_ja": "カッパー・シグナル（基板回路ドキュメンタリー）",
+      "name_hi": "कॉपर सिग्नल (सर्किट बोर्ड)",
+      "description_ja": "緑のプリント基板の銅箔パターン、金メッキパッド、部品フットプリントをたどり、信号の変化を追跡します。",
+      "description_hi": "हरे सर्किट बोर्ड की ताँबे की रेखाओं, सुनहरे पैड और कंपोनेंट फ़ुटप्रिंट्स के भीतर चलते सिग्नल का पीछा करें।",
+      "status_note_ja": "編集可能な PCB 材質エンジン・カメラ・レンダリングキット。作品ごとに回路と音響を作成します。",
+      "status_note_hi": "संपादन-योग्य PCB मटीरियल इंजन, कैमरा और रेंडरिंग किट; प्रत्येक फ़िल्म के लिए सर्किट और ध्वनि लिखें।"
     },
     {
       "id": "firefly-pointillism",
@@ -4910,7 +5662,9 @@
           "page": "styles/firefly-pointillism/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/firefly-pointillism/showcase/media/films.json"
+          "media_manifest": "styles/firefly-pointillism/showcase/media/films.json",
+          "title_ja": "夜更けの短編2本立て",
+          "title_hi": "अँधेरे के बाद की दो फ़िल्में"
         }
       ],
       "landing": {
@@ -4936,8 +5690,16 @@
           "styles/firefly-pointillism/showcase/water-crossing.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
           "styles/firefly-pointillism/showcase/wing-cover.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
           "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf": "6c5424356b259727f6ec89c70907bd0a15e1239f"
-        }
-      }
+        },
+        "card_action_ja": "スクロールで花粉を追う",
+        "card_action_hi": "परागकण के साथ चलें"
+      },
+      "name_ja": "ファイアフライ・ノクターン（蛍火点描）",
+      "name_hi": "फ़ायरफ़्लाई नॉक्टर्न (जुगनू बिंदुचित्र)",
+      "description_ja": "池を渡る1粒の花粉と、夜行列車に飛び乗る郵便袋。金緑色に呼吸する点描の夜をたどる2つの物語。",
+      "description_hi": "तालाब पार करता परागकण और रात की ट्रेन पकड़ता डाक-थैला। सुनहरे बिंदुओं की रोशनी में दो रात्रिकालीन कथाएँ।",
+      "status_note_ja": "5焦点面の点描レンダラー、白紙スターター、公開済みの英語短編2本。",
+      "status_note_hi": "पाँच-तल बिंदु रेंडरर, खाली स्टार्टर और दो सार्वजनिक अंग्रेज़ी फ़िल्में।"
     },
     {
       "id": "streamline-atlas",
@@ -5004,7 +5766,13 @@
         "pinned_files": {
           "styles/streamline-atlas/showcase/wind.json": "d74cf9f743219cd78b5203b70f7249a5712251f6",
           "styles/streamline-atlas/showcase/tide.json": "d74cf9f743219cd78b5203b70f7249a5712251f6"
-        }
+        },
+        "title_ja": "風と潮",
+        "title_hi": "हवा और ज्वार",
+        "card_action_ja": "海図をスクロール",
+        "card_action_hi": "चार्ट स्क्रॉल करें",
+        "readme_action_ja": "海図を巡り短編2本を見る",
+        "readme_action_hi": "चार्ट देखें और दोनों फ़िल्में चलाएँ"
       },
       "showcases": [
         {
@@ -5014,9 +5782,17 @@
           "page": "styles/streamline-atlas/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/streamline-atlas/showcase/media/films.json"
+          "media_manifest": "styles/streamline-atlas/showcase/media/films.json",
+          "title_ja": "風と潮・海図短編2本",
+          "title_hi": "हवा और ज्वार · दो चार्ट फ़िल्में"
         }
-      ]
+      ],
+      "name_ja": "ストリームライン・アトラス（流線海図）",
+      "name_hi": "स्ट्रीमलाइन एटलस",
+      "description_ja": "2枚の銅版海図の上で、ほぼ静止した台風の目と狭い瀬戸を駆け抜ける潮流をたどります。",
+      "description_hi": "दो उकेरे हुए समुद्री चार्ट पर लगभग स्थिर तूफ़ान की आँख और सँकरी जलसंधि से दौड़ते ज्वार का पीछा करें।",
+      "status_note_ja": "白紙のベクトル場レンダラーとオリジナル英語短編2本。",
+      "status_note_hi": "खाली वेक्टर-फ़ील्ड रेंडरर और दो मौलिक अंग्रेज़ी फ़िल्में।"
     },
     {
       "id": "phosphor-scope",
@@ -5072,7 +5848,11 @@
         "readme_action_zh": "转动小轮，观看两部短片",
         "readme_cover_to_landing": true,
         "pinned_webp_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7",
-        "pinned_woff2_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7"
+        "pinned_woff2_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7",
+        "card_action_ja": "蛍光ホイールを回す",
+        "card_action_hi": "पहिया घुमाएँ",
+        "readme_action_ja": "車輪を転がして短編2本を見る",
+        "readme_action_hi": "पहिया घुमाएँ और दोनों फ़िल्में देखें"
       },
       "showcases": [
         {
@@ -5082,9 +5862,17 @@
           "page": "styles/phosphor-scope/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/phosphor-scope/showcase/media/films.json"
+          "media_manifest": "styles/phosphor-scope/showcase/media/films.json",
+          "title_ja": "ガラスの上の2つの習作",
+          "title_hi": "काँच पर दो अध्ययन"
         }
-      ]
+      ],
+      "name_ja": "フォスファー・スコープ（蛍光オシロスコープ）",
+      "name_hi": "फ़ॉस्फ़र स्कोप (ऑसिलोस्कोप)",
+      "description_ja": "深い緑のガラス面の上で、アナログ電子ビームが計測可能な数学の命題を描き出します。",
+      "description_hi": "गहरे हरे काँच पर एक एनालॉग वेक्टर किरण मापने योग्य गणितीय तर्क खींचती है।",
+      "status_note_ja": "白紙のベクターレンダラーと公開済みのオリジナル短編2本。",
+      "status_note_hi": "खाली वेक्टर रेंडरर और दो प्रकाशित मौलिक फ़िल्में।"
     },
     {
       "id": "neon-tubes",
@@ -5129,7 +5917,11 @@
         "title_zh": "沿雨夜渡口漫步",
         "card_action": "Walk the rainy pier",
         "card_action_zh": "沿雨夜渡口漫步",
-        "readme_cover_to_landing": true
+        "readme_cover_to_landing": true,
+        "title_ja": "雨の桟橋を歩く",
+        "title_hi": "बरसाती घाट पर टहलें",
+        "card_action_ja": "雨の桟橋を歩く",
+        "card_action_hi": "बरसाती घाट पर टहलें"
       },
       "public_assets": "styles/neon-tubes/demo-assets.json",
       "showcases": [
@@ -5140,13 +5932,21 @@
           "page": "styles/neon-tubes/showcase/index.html",
           "anchor": "screening",
           "access": "release",
-          "media_manifest": "styles/neon-tubes/showcase/media/films.json"
+          "media_manifest": "styles/neon-tubes/showcase/media/films.json",
+          "title_ja": "上映ルーム",
+          "title_hi": "स्क्रीनिंग रूम"
         }
       ],
       "preview": "docs/readme/frames/neon-tubes.jpg",
       "preview_zh": "docs/readme/frames/neon-tubes.jpg",
       "preview_kind": "frame",
-      "preview_showcase": "neon-tubes-double-bill"
+      "preview_showcase": "neon-tubes-double-bill",
+      "name_ja": "レインリット・グラス（雨夜のネオン管）",
+      "name_hi": "रेनलिट ग्लास (बरसाती निऑन)",
+      "description_ja": "雨に濡れた夜の路面に、回路ごとに切り替わるガラスのネオン管人形と看板が映り込みます。",
+      "description_hi": "बारिश से भीगी सड़क पर स्विच होते काँच के निऑन पात्र और दुकानों के साइनबोर्ड झिलमिलाते हैं।",
+      "status_note_ja": "物理ガラス管ステージと白紙シーン契約。",
+      "status_note_hi": "भौतिक ग्लास स्टेज और खाली सीन कॉन्ट्रैक्ट।"
     }
   ],
   "capability_schema_version": 2

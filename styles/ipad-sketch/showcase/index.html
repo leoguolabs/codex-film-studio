@@ -23,79 +23,79 @@
   <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#screening" data-zh="跳到放映区">Skip to the films</a>
+<a class="skip" href="#screening" data-zh="跳到放映区" data-ja="映画へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
 <header class="mast">
   <a class="studio-brand-lockup home" href="../../../?lang=en" aria-label="Codex Film Studio"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" width="40" height="40" alt=""><span>Codex Film Studio</span></a>
-  <nav aria-label="Navigation"><a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="看短片">Films</a><a href="#study" data-zh="翻画稿">The pencil</a><a href="#sound" data-zh="听声音">Sound</a></nav>
-  <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><i aria-hidden="true">/</i><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button></div>
+  <nav aria-label="Navigation"><a class="library" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a><a href="#screening" data-zh="看短片" data-ja="映画" data-hi="फ़िल्में">Films</a><a href="#study" data-zh="翻画稿" data-ja="鉛筆画" data-hi="पेंसिल">The pencil</a><a href="#sound" data-zh="听声音" data-ja="音" data-hi="ध्वनि">Sound</a></nav>
+  <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><i aria-hidden="true">/</i><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><i aria-hidden="true">/</i><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><i aria-hidden="true">/</i><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div>
 </header>
 <main>
   <div class="cover-reel">
     <section class="cover" aria-labelledby="page-title">
       <div class="cover-plate">
-        <img class="cover-art" src="jacket.webp" width="1774" height="887" fetchpriority="high" alt="One golden kernel sits at the crown of a corn cob. A winged maple seed hangs beside it." data-zh-alt="一颗金黄的籽粒嵌在玉米穗顶，旁边悬着一枚带翅的枫籽。">
+        <img class="cover-art" src="jacket.webp" width="1774" height="887" fetchpriority="high" alt="One golden kernel sits at the crown of a corn cob. A winged maple seed hangs beside it." data-zh-alt="一颗金黄的籽粒嵌在玉米穗顶，旁边悬着一枚带翅的枫籽。" data-ja-alt="トウモロコシの穂先に金色の一粒が座り、その横に羽根のついたカエデの種が浮かんでいる。" data-hi-alt="भुट्टे के सिरे पर एक सुनहरा दाना बैठा है। उसके बगल में पंख वाला मेपल का बीज लटका है।">
         <img class="cutout-sheet" src="pencil-pieces.webp" width="788" height="324" alt="" hidden>
         <canvas hidden aria-hidden="true"></canvas>
-        <button type="button" class="cover-trigger" aria-controls="pop-caption" aria-describedby="pop-hint" aria-label="Watch the kernel pop and the maple seed turn" data-zh-label="看玉米粒爆开、枫籽旋落" hidden></button>
+        <button type="button" class="cover-trigger" aria-controls="pop-caption" aria-describedby="pop-hint" aria-label="Watch the kernel pop and the maple seed turn" data-zh-label="看玉米粒爆开、枫籽旋落" data-ja-label="トウモロコシが弾け、カエデの種が回るのを見る" data-hi-label="दाने का फूटना और मेपल बीज का घूमना देखें" hidden></button>
       </div>
       <div class="cover-copy">
-        <p class="imprint"><span aria-hidden="true"></span><span data-zh="平板速写讲解">Tablet Sketch Explainer</span></p>
-        <h1 id="page-title"><span data-zh="一跃，">A Pop</span><em><span class="amp" data-zh="一"> &amp; a </span><span data-zh="旋">Pirouette</span></em></h1>
+        <p class="imprint"><span aria-hidden="true"></span><span data-zh="平板速写讲解" data-ja="タブレットスケッチ解説" data-hi="टैबलेट स्केच व्याख्या">Tablet Sketch Explainer</span></p>
+        <h1 id="page-title"><span data-zh="一跃，" data-ja="弾けて、" data-hi="एक उछाल">A Pop</span><em><span class="amp" data-zh="一" data-ja="" data-hi=" और "> &amp; a </span><span data-zh="旋" data-ja="舞う" data-hi="चक्कर">Pirouette</span></em></h1>
         <p class="deck pop-caption" id="pop-caption">
-          <span data-pop-from="0" aria-hidden="false" data-zh="玉米穗顶，一颗籽粒还裹着金黄的外壳。旁边的枫籽正要旋落。">One golden kernel sits in its row. Beside it, a maple seed is about to turn.</span>
-          <span data-pop-from=".065" aria-hidden="true" data-zh="籽粒受热，里面的水变成蒸汽，顶住紧闭的外壳。">The kernel heats up. Inside, water turns to steam and presses against the hull.</span>
-          <span data-pop-from=".29" aria-hidden="true" data-zh="金黄色的外壳裂开一道缝，露出一点白色。">A seam splits the golden hull. A speck of white shows through.</span>
-          <span data-pop-from=".42" aria-hidden="true" data-zh="壳里的压力骤降，白色淀粉从裂口翻出来，膨成一朵花。">The pressure drops. Soft starch spills through the split and billows into white folds.</span>
-          <span data-pop-from=".615" aria-hidden="true" data-zh="砰！爆米花离开穗顶，向上蹦了起来。">Pop! The open flake springs up from the ear.</span>
-          <span data-pop-from=".94" aria-hidden="true" data-zh="白花飞到半空，中央还能看见金黄的外壳。旁边的枫籽旋着落下。">High above the ear, a bit of golden hull still clings to the flake. The maple seed spirals down.</span>
+          <span data-pop-from="0" aria-hidden="false" data-zh="玉米穗顶，一颗籽粒还裹着金黄的外壳。旁边的枫籽正要旋落。" data-ja="穂先に金色の一粒が収まっている。その横で、カエデの種がいま回ろうとしている。" data-hi="अपनी कतार में एक सुनहरा दाना बैठा है। उसके पास मेपल का बीज घूमने ही वाला है।">One golden kernel sits in its row. Beside it, a maple seed is about to turn.</span>
+          <span data-pop-from=".065" aria-hidden="true" data-zh="籽粒受热，里面的水变成蒸汽，顶住紧闭的外壳。" data-ja="粒が熱せられ、中の水分が蒸気となって硬い殻を内側から押す。" data-hi="दाना गरम होता है। भीतर का पानी भाप बनकर छिलके पर दबाव डालता है।">The kernel heats up. Inside, water turns to steam and presses against the hull.</span>
+          <span data-pop-from=".29" aria-hidden="true" data-zh="金黄色的外壳裂开一道缝，露出一点白色。" data-ja="金色の殻に割れ目が走り、わずかな白がのぞく。" data-hi="सुनहरे छिलके में दरार पड़ती है। भीतर से थोड़ी सफ़ेदी झाँकती है।">A seam splits the golden hull. A speck of white shows through.</span>
+          <span data-pop-from=".42" aria-hidden="true" data-zh="壳里的压力骤降，白色淀粉从裂口翻出来，膨成一朵花。" data-ja="圧力が一気に下がり、柔らかなデンプンが割れ目からあふれて白いひだに膨らむ。" data-hi="दबाव अचानक घटता है। नरम स्टार्च दरार से बाहर निकलकर सफ़ेद फूल-सा फैल जाता है।">The pressure drops. Soft starch spills through the split and billows into white folds.</span>
+          <span data-pop-from=".615" aria-hidden="true" data-zh="砰！爆米花离开穗顶，向上蹦了起来。" data-ja="ポン！開いたポップコーンが穂先から宙へ跳ね上がる。" data-hi="फट! खिला हुआ पॉपकॉर्न भुट्टे से ऊपर उछल पड़ता है।">Pop! The open flake springs up from the ear.</span>
+          <span data-pop-from=".94" aria-hidden="true" data-zh="白花飞到半空，中央还能看见金黄的外壳。旁边的枫籽旋着落下。" data-ja="高く舞った白い花の中央に金色の殻が少し残る。横ではカエデの種が螺旋を描いて降りていく。" data-hi="भुट्टे के ऊपर हवा में भी थोड़ा सुनहरा छिलका चिपका रहता है। मेपल का बीज घूमते हुए नीचे उतरता है।">High above the ear, a bit of golden hull still clings to the flake. The maple seed spirals down.</span>
         </p>
-        <div class="cover-actions"><a class="watch" href="#screening"><i class="triangle" aria-hidden="true"></i><span data-zh="看两部短片">Watch the films</span></a><span class="runtime" data-zh="每部 3 分钟">3 minutes each</span></div>
-        <p class="turn-note" id="pop-hint"><i aria-hidden="true">↝</i><span class="motion-hint" data-zh="滚动细看，或点插画看它爆开">Scroll through the pop, or tap the illustration to play</span><span class="still-hint" data-zh="点插画，逐张看玉米爆开">Tap the illustration to step through the pop</span></p>
+        <div class="cover-actions"><a class="watch" href="#screening"><i class="triangle" aria-hidden="true"></i><span data-zh="看两部短片" data-ja="2本の映画を見る" data-hi="दोनों फ़िल्में देखें">Watch the films</span></a><span class="runtime" data-zh="每部 3 分钟" data-ja="各3分" data-hi="प्रत्येक 3 मिनट">3 minutes each</span></div>
+        <p class="turn-note" id="pop-hint"><i aria-hidden="true">↝</i><span class="motion-hint" data-zh="滚动细看，或点插画看它爆开" data-ja="スクロールで見るか、イラストをタップして再生" data-hi="स्क्रॉल करके देखें, या चलाने के लिए चित्र पर टैप करें">Scroll through the pop, or tap the illustration to play</span><span class="still-hint" data-zh="点插画，逐张看玉米爆开" data-ja="イラストをタップして段階ごとに見る" data-hi="चरण-दर-चरण देखने के लिए चित्र पर टैप करें">Tap the illustration to step through the pop</span></p>
       </div>
     </section>
   </div>
   <section class="cinema" id="screening" aria-labelledby="screening-title">
     <div class="wrap">
-      <div class="section-top"><h2 id="screening-title" data-zh="两颗种子的放映会">The double feature</h2><p class="edition" data-zh="英语旁白 · 英文手写字幕">English voice · Handwritten English captions</p></div>
-      <div class="film-tabs" role="group" aria-label="Choose a film" data-zh-label="选片">
-        <button data-film="kernel" type="button" aria-pressed="true"><i class="kernel-mark" aria-hidden="true"></i><span data-zh="一粒玉米，砰">A Kernel Lets Go</span><small>3:00</small></button>
-        <button data-film="maple" type="button" aria-pressed="false"><i class="wing-mark" aria-hidden="true"></i><span data-zh="枫籽慢慢落">The Long Way Down</span><small>3:00</small></button>
+      <div class="section-top"><h2 id="screening-title" data-zh="两颗种子的放映会" data-ja="2本立て上映" data-hi="दो फ़िल्मों का प्रदर्शन">The double feature</h2><p class="edition" data-zh="英语旁白 · 英文手写字幕" data-ja="英語音声・英語手書き字幕" data-hi="अंग्रेज़ी आवाज़ · हस्तलिखित अंग्रेज़ी सबटाइटल">English voice · Handwritten English captions</p></div>
+      <div class="film-tabs" role="group" aria-label="Choose a film" data-zh-label="选片" data-ja-label="映画を選ぶ" data-hi-label="फ़िल्म चुनें">
+        <button data-film="kernel" type="button" aria-pressed="true"><i class="kernel-mark" aria-hidden="true"></i><span data-zh="一粒玉米，砰" data-ja="弾ける一粒" data-hi="एक दाने की उछाल">A Kernel Lets Go</span><small>3:00</small></button>
+        <button data-film="maple" type="button" aria-pressed="false"><i class="wing-mark" aria-hidden="true"></i><span data-zh="枫籽慢慢落" data-ja="長い帰り道" data-hi="धीमी उतरान">The Long Way Down</span><small>3:00</small></button>
       </div>
       <div class="projection">
         <video id="player" controls playsinline preload="metadata" poster="media/kernel-poster.webp" aria-label="A Kernel Lets Go"><source src="https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel.mp4" type="video/mp4"><track kind="captions" src="media/kernel.vtt" srclang="en" label="English"></video>
         <div class="programme"><h3 id="film-title">A Kernel Lets Go</h3><p id="synopsis">Inside a hard yellow shell, a little water waits. When the shell gives way, what pushes the kernel off the pan?</p>
-          <nav id="chapters" class="chapters" aria-label="Film scenes" data-zh-label="片中镜头"></nav>
-          <details><summary data-zh="读英文旁白">Read the English narration</summary><div id="transcript" lang="en"></div></details>
-          <a class="master-link" id="master" href="https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-hd.mp4"><span data-zh="下载 1080p 原片">Download the 1080p film</span> <span aria-hidden="true">↓</span></a>
+          <nav id="chapters" class="chapters" aria-label="Film scenes" data-zh-label="片中镜头" data-ja-label="映画のシーン" data-hi-label="फ़िल्म के दृश्य"></nav>
+          <details><summary data-zh="读英文旁白" data-ja="英語のナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">Read the English narration</summary><div id="transcript" lang="en"></div></details>
+          <a class="master-link" id="master" href="https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-hd.mp4"><span data-zh="下载 1080p 原片" data-ja="1080p本編をダウンロード" data-hi="1080p फ़िल्म डाउनलोड करें">Download the 1080p film</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
   </section>
   <section class="study wrap" id="study" aria-labelledby="study-title">
-    <div class="study-copy"><p class="hand kicker" data-zh="看笔尖走过">At the pencil tip</p><h2 id="study-title" data-zh="线条怎样变成颜色？">When does a line become colour?</h2>
+    <div class="study-copy"><p class="hand kicker" data-zh="看笔尖走过" data-ja="鉛筆の先端で" data-hi="पेंसिल की नोक पर">At the pencil tip</p><h2 id="study-title" data-zh="线条怎样变成颜色？" data-ja="線はいつ色になるのか？" data-hi="रेखा कब रंग बनती है?">When does a line become colour?</h2>
       <p id="study-note">Watch the pencil pick out the rows on the cob, one grain at a time. Then the green of the husk slides just over the edge of the line.</p>
-      <div class="specimens" role="group" aria-label="Drawing subject" data-zh-label="速写题材"><button type="button" data-study="kernel" aria-pressed="true" data-zh="玉米穗">Corn ear</button><button type="button" data-study="maple" aria-pressed="false" data-zh="枫树枝">Maple twig</button></div>
+      <div class="specimens" role="group" aria-label="Drawing subject" data-zh-label="速写题材" data-ja-label="スケッチの題材" data-hi-label="स्केच विषय"><button type="button" data-study="kernel" aria-pressed="true" data-zh="玉米穗" data-ja="トウモロコシの穂" data-hi="भुट्टा">Corn ear</button><button type="button" data-study="maple" aria-pressed="false" data-zh="枫树枝" data-ja="カエデの小枝" data-hi="मेपल की टहनी">Maple twig</button></div>
     </div>
     <figure class="leaf"><div class="leaf-art" role="img" aria-label="Pencil study from the film" id="study-frame"></div>
-      <figcaption><div class="study-control"><button type="button" id="study-play" aria-label="Play the drawing" data-zh-label="播放画稿"><span aria-hidden="true">▶</span></button><label for="scrub" class="hand"><span class="scroll-label" data-zh="滚动或拖动画稿">Scroll or scrub the drawing</span><span class="drag-label" data-zh="拖动画稿">Scrub the drawing</span></label><output id="study-time" for="scrub">0:00</output></div><input type="range" id="scrub" min="0" max="35" step="1" value="0" aria-label="Scrub the drawing" data-zh-label="拖动查看落笔过程"></figcaption>
+      <figcaption><div class="study-control"><button type="button" id="study-play" aria-label="Play the drawing" data-zh-label="播放画稿" data-ja-label="作画を再生" data-hi-label="चित्र चलाएँ"><span aria-hidden="true">▶</span></button><label for="scrub" class="hand"><span class="scroll-label" data-zh="滚动或拖动画稿" data-ja="スクロールまたはドラッグで作画を見る" data-hi="चित्र देखने के लिए स्क्रॉल या ड्रैग करें">Scroll or scrub the drawing</span><span class="drag-label" data-zh="拖动画稿" data-ja="ドラッグで作画を見る" data-hi="चित्र को ड्रैग करें">Scrub the drawing</span></label><output id="study-time" for="scrub">0:00</output></div><input type="range" id="scrub" min="0" max="35" step="1" value="0" aria-label="Scrub the drawing" data-zh-label="拖动查看落笔过程" data-ja-label="作画の進行を操作" data-hi-label="चित्र की प्रगति बदलें"></figcaption>
     </figure>
   </section>
   <section class="sound" id="sound" aria-labelledby="sound-title"><div class="wrap sound-grid">
-    <div class="sound-copy"><p class="hand kicker" data-zh="把耳朵贴近纸面">An ear to the paper</p><h2 id="sound-title" data-zh="听见那一瞬">Listen for the moment</h2>
-      <p data-zh="音乐停出一个空隙，玉米才“砰”地一声；枫籽碰到靴边，只剩轻轻一擦。两首配乐都由 Google Gemini 为这两部短片创作。">The music leaves room for a pop. A seed brushes a boot with barely a sound. Google Gemini composed an original score for each film.</p>
+    <div class="sound-copy"><p class="hand kicker" data-zh="把耳朵贴近纸面" data-ja="紙に耳を寄せて" data-hi="कागज़ पर कान लगाएँ">An ear to the paper</p><h2 id="sound-title" data-zh="听见那一瞬" data-ja="その一瞬を聴く" data-hi="उस पल को सुनें">Listen for the moment</h2>
+      <p data-zh="音乐停出一个空隙，玉米才“砰”地一声；枫籽碰到靴边，只剩轻轻一擦。两首配乐都由 Google Gemini 为这两部短片创作。" data-ja="音楽がひと呼吸あけたところで粒が弾け、種はブーツの縁をかすめるだけ。2曲のオリジナル音楽はGoogle Geminiがそれぞれの映画のために作曲しました。" data-hi="संगीत फूटने के लिए जगह छोड़ता है। बीज बूट के किनारे को हल्के से छूता है। Google Gemini ने दोनों फ़िल्मों के लिए मूल संगीत रचा है।">The music leaves room for a pop. A seed brushes a boot with barely a sound. Google Gemini composed an original score for each film.</p>
     </div>
-    <div class="record"><div class="score-tabs" role="group" aria-label="Choose a soundtrack" data-zh-label="选择配乐"><button type="button" data-score="kernel" aria-pressed="true" data-zh="玉米">The kernel</button><button type="button" data-score="maple" aria-pressed="false" data-zh="枫籽">The maple seed</button></div>
+    <div class="record"><div class="score-tabs" role="group" aria-label="Choose a soundtrack" data-zh-label="选择配乐" data-ja-label="サウンドトラックを選ぶ" data-hi-label="साउंडट्रैक चुनें"><button type="button" data-score="kernel" aria-pressed="true" data-zh="玉米" data-ja="トウモロコシ" data-hi="दाना">The kernel</button><button type="button" data-score="maple" aria-pressed="false" data-zh="枫籽" data-ja="カエデの種" data-hi="मेपल का बीज">The maple seed</button></div>
       <h3 id="score-title" lang="en">Pressure, Then Air</h3><p id="score-note">Muted upright piano, bass clarinet and plucked strings gather around the pop.</p>
-      <div class="audio-row"><label for="music" data-zh="单听配乐">Music alone</label><audio id="music" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-music.m4a"></audio></div>
-      <div class="audio-row"><label for="foley" data-zh="单听笔触与拟音">Pencil &amp; foley</label><audio id="foley" controls preload="none" src="media/kernel-foley.m4a"></audio></div>
+      <div class="audio-row"><label for="music" data-zh="单听配乐" data-ja="音楽のみ" data-hi="केवल संगीत">Music alone</label><audio id="music" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-music.m4a"></audio></div>
+      <div class="audio-row"><label for="foley" data-zh="单听笔触与拟音" data-ja="鉛筆とフォーリー" data-hi="पेंसिल और फ़ोली">Pencil &amp; foley</label><audio id="foley" controls preload="none" src="media/kernel-foley.m4a"></audio></div>
       <a href="#screening" id="sound-cue" class="cue-link"></a>
     </div>
   </div></section>
-  <section class="colophon wrap" id="make"><div><h2 data-zh="下一页，你来画。">What will you draw?</h2><p data-zh="挑一样你想弄明白的小东西。从它的一根轮廓线开始。">Pick one small thing you would like to understand. Start with its outline.</p>
-    <details><summary data-zh="用平板速写风格拍短片">Make a tablet sketch film</summary><film-agent-start style-id="ipad-sketch"><p data-zh="在 Codex 里打开项目，描述你的短片。">Open the project in Codex and describe your film.</p></film-agent-start></details></div>
-    <div class="sources"><h3 data-zh="画页旁的参考">In the margins</h3><a href="https://lemomo-ai.github.io/lemo-opuscar/styles/ipad-sketch/" data-zh="风格灵感 · LemoLab 平板速写">Style inspiration · LemoLab tablet sketch</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/" data-zh="玉米为什么会跳 · Virot 与 Ponomarenko">The popcorn jump · Virot &amp; Ponomarenko</a><a href="https://doi.org/10.1126/science.1174196" data-zh="枫籽的飞行 · Lentink 等">Maple seed flight · Lentink et al.</a></div>
+  <section class="colophon wrap" id="make"><div><h2 data-zh="下一页，你来画。" data-ja="次に何を描きますか？" data-hi="आप क्या चित्रित करेंगे?">What will you draw?</h2><p data-zh="挑一样你想弄明白的小东西。从它的一根轮廓线开始。" data-ja="仕組みを知りたい小さな対象をひとつ選び、その輪郭線から始めてみましょう。" data-hi="कोई एक छोटी चीज़ चुनें जिसे आप समझना चाहते हैं। उसकी रूपरेखा से शुरुआत करें।">Pick one small thing you would like to understand. Start with its outline.</p>
+    <details><summary data-zh="用平板速写风格拍短片" data-ja="タブレットスケッチ映画を作る" data-hi="टैबलेट स्केच फ़िल्म बनाएँ">Make a tablet sketch film</summary><film-agent-start style-id="ipad-sketch"><p data-zh="在 Codex 里打开项目，描述你的短片。" data-ja="Codexでプロジェクトを開き、作りたい映画を伝えてください。" data-hi="Codex में प्रोजेक्ट खोलें और अपनी फ़िल्म का वर्णन करें।">Open the project in Codex and describe your film.</p></film-agent-start></details></div>
+    <div class="sources"><h3 data-zh="画页旁的参考" data-ja="余白の参考資料" data-hi="हाशिये में संदर्भ">In the margins</h3><a href="https://lemomo-ai.github.io/lemo-opuscar/styles/ipad-sketch/" data-zh="风格灵感 · LemoLab 平板速写" data-ja="スタイルの着想 · LemoLab タブレットスケッチ" data-hi="शैली प्रेरणा · LemoLab टैबलेट स्केच">Style inspiration · LemoLab tablet sketch</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/" data-zh="玉米为什么会跳 · Virot 与 Ponomarenko" data-ja="ポップコーンの跳躍 · Virot &amp; Ponomarenko" data-hi="पॉपकॉर्न की उछाल · Virot व Ponomarenko">The popcorn jump · Virot &amp; Ponomarenko</a><a href="https://doi.org/10.1126/science.1174196" data-zh="枫籽的飞行 · Lentink 等" data-ja="カエデの種の飛行 · Lentink ほか" data-hi="मेपल बीज की उड़ान · Lentink आदि">Maple seed flight · Lentink et al.</a></div>
   </section>
 </main>
-<footer><a class="home" href="../../../?lang=en">Codex Film Studio</a><a class="library" href="../../../?lang=en#library" data-zh="回到全部风格 ↗">Back to all styles ↗</a><a href="https://x.com/LeoGuoLabs">@LeoGuoLabs</a></footer>
+<footer><a class="home" href="../../../?lang=en">Codex Film Studio</a><a class="library" href="../../../?lang=en#library" data-zh="回到全部风格 ↗" data-ja="すべてのスタイルへ戻る ↗" data-hi="सभी शैलियों पर लौटें ↗">Back to all styles ↗</a><a href="https://x.com/LeoGuoLabs">@LeoGuoLabs</a></footer>
 </body>
 </html>

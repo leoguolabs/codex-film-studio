@@ -13,7 +13,7 @@
   <script type="module" src="showcase.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#screening" data-en="Skip to the films">跳到正片</a>
+<a class="skip" href="#screening" data-en="Skip to the films" data-ja="映画へスキップ" data-hi="फ़िल्मों पर जाएँ">跳到正片</a>
 <main>
   <section class="journey" id="top" aria-labelledby="page-title">
     <div class="pinned" id="pinned">
@@ -21,7 +21,7 @@
       <header class="mast">
         <a class="studio" href="../../../?lang=zh#library"><span class="studio-mark" aria-hidden="true">✳</span><span>Codex Film Studio</span></a>
         <span class="mast-rule" aria-hidden="true"></span>
-        <nav aria-label="展览导航" data-aria-en="Exhibition navigation"><a class="library" href="../../../?lang=zh#library" data-en="All styles">全部风格</a><span class="nav-rule"></span><button id="language" type="button" lang="en">English</button></nav>
+        <nav aria-label="展览导航" data-aria-en="Exhibition navigation" data-aria-ja="展示ナビゲーション" data-aria-hi="प्रदर्शनी नेविगेशन"><a class="library" href="../../../?lang=zh#library" data-en="All styles" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">全部风格</a><span class="nav-rule"></span><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span></nav>
       </header>
       <div class="exposure" aria-hidden="true">
         <div class="stage-rules"></div>
@@ -43,18 +43,18 @@
       </div>
       <div class="hero-body">
         <div class="titles">
-          <p class="medium"><span class="rule"></span><span data-en="Cyanotype Drawing Office">蓝晒制图室</span></p>
-          <h1 id="page-title"><span class="chapter-title tide-title"><span data-en="Paper">纸上</span><em data-en="tides.">潮汐</em></span><span class="chapter-title moth-title" aria-hidden="true"><span data-en="Inkless">无墨</span><em data-en="wings.">之翼</em></span></h1>
-          <div class="deck"><p class="tide-title" data-en="A harbour float lifts a pencil. A small paper boat comes off the drawing.">浮子提笔记下潮水。纸船从蓝图上折起。</p><p class="moth-title" aria-hidden="true" data-en="A bookplate turns towards the light. The wings rise from the paper.">藏书票转向侧光，翅脉从一张纸上浮现。</p></div>
-          <a class="watch-link" href="#screening"><span class="play-small" aria-hidden="true"></span><span data-en="Enter the screening room">进入放映室</span></a>
+          <p class="medium"><span class="rule"></span><span data-en="Cyanotype Drawing Office" data-ja="サイアノタイプ製図室" data-hi="सायनोटाइप ड्राइंग ऑफ़िस">蓝晒制图室</span></p>
+          <h1 id="page-title"><span class="chapter-title tide-title"><span data-en="Paper" data-ja="紙の上の" data-hi="कागज़ की">纸上</span><em data-en="tides." data-ja="潮汐。" data-hi="लहरें।">潮汐</em></span><span class="chapter-title moth-title" aria-hidden="true"><span data-en="Inkless" data-ja="無墨の" data-hi="स्याही-रहित">无墨</span><em data-en="wings." data-ja="翅脈。" data-hi="पंख।">之翼</em></span></h1>
+          <div class="deck"><p class="tide-title" data-en="A harbour float lifts a pencil. A small paper boat comes off the drawing." data-ja="港の浮きが鉛筆を持ち上げ、図面から小さな紙の舟が折り上がります。" data-hi="बंदरगाह का फ़्लोट पेंसिल उठाता है। नक्शे से एक छोटी कागज़ की नाव उभरती है।">浮子提笔记下潮水。纸船从蓝图上折起。</p><p class="moth-title" aria-hidden="true" data-en="A bookplate turns towards the light. The wings rise from the paper." data-ja="蔵書票が斜めの光に向き、紙から翅脈が浮かび上がります。" data-hi="बुकप्लेट रोशनी की ओर मुड़ती है। कागज़ से पंखों की उभार उभर आती है।">藏书票转向侧光，翅脉从一张纸上浮现。</p></div>
+          <a class="watch-link" href="#screening"><span class="play-small" aria-hidden="true"></span><span data-en="Enter the screening room" data-ja="上映室へ入る" data-hi="स्क्रीनिंग रूम में जाएँ">进入放映室</span></a>
         </div>
       </div>
       <div class="margin">
-        <span class="scroll-cue"><span class="down-arrow" aria-hidden="true">↓</span><span class="wheel" data-en="Scroll to expose the print">滚动，让图纸显影</span><span class="swipe" data-en="Swipe to expose the print">轻扫，让图纸显影</span></span>
-        <div class="positions" role="group" aria-label="选择印样" data-aria-en="Choose a print">
-          <button type="button" data-position="tide" aria-pressed="true"><i></i><span data-en="Tide">潮汐</span></button>
+        <span class="scroll-cue"><span class="down-arrow" aria-hidden="true">↓</span><span class="wheel" data-en="Scroll to expose the print" data-ja="スクロールして印画を露光" data-hi="प्रिंट उभारने के लिए स्क्रॉल करें">滚动，让图纸显影</span><span class="swipe" data-en="Swipe to expose the print" data-ja="スワイプして印画を露光" data-hi="प्रिंट उभारने के लिए स्वाइप करें">轻扫，让图纸显影</span></span>
+        <div class="positions" role="group" aria-label="选择印样" data-aria-en="Choose a print" data-aria-ja="印画を選ぶ" data-aria-hi="प्रिंट चुनें">
+          <button type="button" data-position="tide" aria-pressed="true"><i></i><span data-en="Tide" data-ja="潮汐" data-hi="ज्वार">潮汐</span></button>
           <span class="scale"><b></b></span>
-          <button type="button" data-position="moth" aria-pressed="false"><i></i><span data-en="Wings">翅脉</span></button>
+          <button type="button" data-position="moth" aria-pressed="false"><i></i><span data-en="Wings" data-ja="翅脈" data-hi="पंख">翅脉</span></button>
         </div>
       </div>
     </div>
@@ -62,47 +62,47 @@
   <noscript><style>.journey{height:auto}.pinned{position:relative}.positions,.scroll-cue{visibility:hidden}</style><p class="plain-films"><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4">The Tide Scribe · MP4</a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/moth.mp4">The Moth Press · MP4</a></p></noscript>
   <section class="screening" id="screening" aria-labelledby="screen-title" tabindex="-1">
     <div class="folio">
-      <div class="screen-head"><div><p class="edition-label"><i></i><span data-en="The drawing office presents">制图室放映</span></p><h2 id="screen-title" data-en="Two films on paper">纸上双片</h2></div>
-        <div class="film-tabs" role="group" aria-label="选择影片" data-aria-en="Choose a film"><button data-film="tide" type="button" aria-pressed="true"><span data-en="The Tide Scribe">潮汐记录仪</span></button><button data-film="moth" type="button" aria-pressed="false"><span data-en="The Moth Press">飞蛾压印机</span></button></div>
+      <div class="screen-head"><div><p class="edition-label"><i></i><span data-en="The drawing office presents" data-ja="製図室上映" data-hi="ड्राइंग ऑफ़िस की प्रस्तुति">制图室放映</span></p><h2 id="screen-title" data-en="Two films on paper" data-ja="紙の上の2本立て" data-hi="कागज़ पर दो फ़िल्में">纸上双片</h2></div>
+        <div class="film-tabs" role="group" aria-label="选择影片" data-aria-en="Choose a film" data-aria-ja="映画を選ぶ" data-aria-hi="फ़िल्म चुनें"><button data-film="tide" type="button" aria-pressed="true"><span data-en="The Tide Scribe" data-ja="潮汐記録計" data-hi="द टाइड स्क्राइब">潮汐记录仪</span></button><button data-film="moth" type="button" aria-pressed="false"><span data-en="The Moth Press" data-ja="蛾の空押し機" data-hi="द मॉथ प्रेस">飞蛾压印机</span></button></div>
       </div>
       <div class="film-spread">
         <figure class="projection">
           <div class="aperture" id="aperture">
             <img id="poster" src="tide-screen.webp" width="1056" height="594" loading="lazy" alt="潮位记录仪上方折起一只纸船">
             <video id="film" playsinline controls preload="none" aria-label="The Tide Scribe"></video>
-            <button id="play" type="button" aria-label="放映正片" data-aria-en="Play the full film"><i aria-hidden="true"></i><span data-en="Play film">播放正片</span></button>
+            <button id="play" type="button" aria-label="放映正片" data-aria-en="Play the full film" data-aria-ja="本編を再生" data-aria-hi="पूरी फ़िल्म चलाएँ"><i aria-hidden="true"></i><span data-en="Play film" data-ja="本編を再生" data-hi="फ़िल्म चलाएँ">播放正片</span></button>
           </div>
-          <figcaption><span id="film-meta">00:47 · 1080p · EN</span><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4" data-en="Open MP4 ↗">打开 MP4 ↗</a></figcaption>
+          <figcaption><span id="film-meta">00:47 · 1080p · EN</span><a id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4" data-en="Open MP4 ↗" data-ja="MP4を開く ↗" data-hi="MP4 खोलें ↗">打开 MP4 ↗</a></figcaption>
         </figure>
         <article class="film-sheet">
           <p class="hand" id="plate-name" lang="en">The Tide Scribe</p><h3 id="film-name">潮汐记录仪</h3>
           <p id="synopsis">港口的浮子牵动铅笔。高潮位时，一只纸船从蓝图上折起。</p>
-          <div class="chapters"><h4 data-en="Take a closer look">选看一幕</h4><div id="chapters"></div></div>
-          <details class="transcript"><summary data-en="Read the English narration">读英文旁白</summary><div id="words" lang="en"></div></details>
+          <div class="chapters"><h4 data-en="Take a closer look" data-ja="シーンを選ぶ" data-hi="क़रीब से देखें">选看一幕</h4><div id="chapters"></div></div>
+          <details class="transcript"><summary data-en="Read the English narration" data-ja="英語ナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">读英文旁白</summary><div id="words" lang="en"></div></details>
         </article>
       </div>
-      <p id="film-error" class="error" hidden data-en="The browser could not play the film. Use the MP4 link below the screen.">浏览器未能播放影片，可用画面下方的 MP4 链接观看。</p>
+      <p id="film-error" class="error" hidden data-en="The browser could not play the film. Use the MP4 link below the screen." data-ja="ブラウザで再生できませんでした。画面下のMP4リンクからご覧ください。" data-hi="ब्राउज़र फ़िल्म नहीं चला सका। स्क्रीन के नीचे दिए MP4 लिंक का उपयोग करें।">浏览器未能播放影片，可用画面下方的 MP4 链接观看。</p>
     </div>
   </section>
   <section class="listening" id="sound" aria-labelledby="sound-title">
     <div class="sound-inner">
-      <div class="sound-copy"><p class="edition-label"><i></i><span data-en="From the cutting room">从声音分轨里</span></p><h2 id="sound-title" data-en="Listen to the paper">听见纸上的声音</h2><p data-en="Hear each Gemini performance in full, then listen to its film edit or the pencil, folding stock and press on their own.">可以听 Gemini 演奏的完整原曲、剪入正片的配乐，也可以只听铅笔、折纸和压模。</p></div>
+      <div class="sound-copy"><p class="edition-label"><i></i><span data-en="From the cutting room" data-ja="音響編集室より" data-hi="कटिंग रूम से">从声音分轨里</span></p><h2 id="sound-title" data-en="Listen to the paper" data-ja="紙の音を聴く" data-hi="कागज़ की आवाज़ सुनें">听见纸上的声音</h2><p data-en="Hear each Gemini performance in full, then listen to its film edit or the pencil, folding stock and press on their own." data-ja="Geminiによる演奏のフル音源、本編編集版、あるいは鉛筆・折り紙・圧印機の音だけを聴き比べられます。" data-hi="Gemini की पूरी प्रस्तुति सुनें, फिर फ़िल्म संपादन या पेंसिल, कागज़ मोड़ने और प्रेस की आवाज़ अलग से सुनें।">可以听 Gemini 演奏的完整原曲、剪入正片的配乐，也可以只听铅笔、折纸和压模。</p></div>
       <div class="sound-player">
-        <label for="audio-film" data-en="Sound from">选择原声</label><select id="audio-film"><option value="tide">The Tide Scribe</option><option value="moth">The Moth Press</option></select>
-        <div class="sound-tabs" role="group" aria-label="音轨" data-aria-en="Audio track"><button type="button" data-track="score" aria-pressed="true" data-en="Film score">片中配乐</button><button type="button" data-track="performance" aria-pressed="false" data-en="Full performance">完整原曲</button><button type="button" data-track="foley" aria-pressed="false" data-en="Foley">拟音</button></div>
+        <label for="audio-film" data-en="Sound from" data-ja="音源を選択" data-hi="ध्वनि चुनें">选择原声</label><select id="audio-film"><option value="tide">The Tide Scribe</option><option value="moth">The Moth Press</option></select>
+        <div class="sound-tabs" role="group" aria-label="音轨" data-aria-en="Audio track" data-aria-ja="音声トラック" data-aria-hi="ऑडियो ट्रैक"><button type="button" data-track="score" aria-pressed="true" data-en="Film score" data-ja="本編音楽" data-hi="फ़िल्म संगीत">片中配乐</button><button type="button" data-track="performance" aria-pressed="false" data-en="Full performance" data-ja="フル演奏" data-hi="पूरी प्रस्तुति">完整原曲</button><button type="button" data-track="foley" aria-pressed="false" data-en="Foley" data-ja="フォーリー" data-hi="फ़ोली">拟音</button></div>
         <p id="sound-caption">Soundings in Indigo · Gemini 配乐</p><audio id="audio" controls preload="none" aria-label="原创配乐"></audio>
       </div>
     </div>
   </section>
 </main>
 <footer>
-  <div class="footer-inner"><details class="colophon"><summary data-en="Print notes & credits">制作手记与署名</summary>
-    <p data-en="The boat folds, instrument outlines and embossed bookplate in this exhibition come from the films’ editable drawings. The Prussian-blue paper is a frame from The Tide Scribe.">展页上的纸船折面、机器线稿与飞蛾压纹取自两部正片的可编辑绘图。普鲁士蓝的纸面取自《潮汐记录仪》的一帧。</p>
-    <p data-en="The films use English Kokoro voices, Daniel and Emma. Google Gemini generated two separate instrumental performances, Soundings in Indigo and A Wing in Relief. Each was edited to the picture.">两部正片分别由 Kokoro 的 Daniel 和 Emma 作英文旁白。两首器乐曲 Soundings in Indigo 和 A Wing in Relief 分别由 Google Gemini 生成，再按画面剪辑。</p>
-    <p data-en="The pencil is a field recording by OwlStorm. Paper, wood, metal and water come from recordings by OwlishMedia, Luckius, rubberduck, Rmutt, Alex_hears_things and Jan Schupke (Vehicle). Each contact was edited against the drawn movement.">铅笔录音来自 OwlStorm。纸、木、金属和水声取自 OwlishMedia、Luckius、rubberduck、Rmutt、Alex_hears_things 与 Jan Schupke（Vehicle）的录音，每处动作都按画面对点剪辑。</p>
-    <p><a href="https://github.com/leoguolabs/codex-film-studio/releases/tag/blueprint-drawing-office-sound-v2" data-en="Recordings, credits &amp; film downloads ↗">录音出处与影片下载 ↗</a></p>
-    <p><a href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/blueprint/" id="reference" data-en="Blueprint inspiration by Lemomo / LemoLab ↗">蓝晒风格原作 · Lemomo / LemoLab ↗</a> · <a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/blueprint" data-en="Drawing kit & licences ↗">绘图工具与授权 ↗</a></p>
-    <details><summary data-en="Make a cyanotype film">制作一部蓝晒短片</summary><film-agent-start style-id="blueprint"></film-agent-start></details>
-  </details><div class="foot-links"><a href="#top" data-en="Back to the print ↑">回到图纸 ↑</a><a class="library" href="../../../?lang=zh#library" data-en="All styles ↗">全部风格 ↗</a></div></div>
+  <div class="footer-inner"><details class="colophon"><summary data-en="Print notes & credits" data-ja="制作ノートとクレジット" data-hi="प्रिंट नोट्स और श्रेय">制作手记与署名</summary>
+    <p data-en="The boat folds, instrument outlines and embossed bookplate in this exhibition come from the films’ editable drawings. The Prussian-blue paper is a frame from The Tide Scribe." data-ja="本展示の紙舟の折り面、計器の線画、空押し蔵書票は2作品の編集可能な図面から取り出しています。プルシアンブルーの紙面は『潮汐記録計』の1フレームです。" data-hi="इस प्रदर्शनी में कागज़ की नाव की तहें, यंत्र रेखाचित्र और उभरी बुकप्लेट फ़िल्मों के संपादन योग्य चित्रों से लिए गए हैं। प्रशियन-ब्लू कागज़ 'द टाइड स्क्राइब' का एक फ़्रेम है।">展页上的纸船折面、机器线稿与飞蛾压纹取自两部正片的可编辑绘图。普鲁士蓝的纸面取自《潮汐记录仪》的一帧。</p>
+    <p data-en="The films use English Kokoro voices, Daniel and Emma. Google Gemini generated two separate instrumental performances, Soundings in Indigo and A Wing in Relief. Each was edited to the picture." data-ja="ナレーションには英語Kokoro音声のDanielとEmmaを使用。Google Geminiが生成した2曲の器楽演奏「Soundings in Indigo」「A Wing in Relief」を映像に合わせて編集しました。" data-hi="फ़िल्मों में अंग्रेज़ी Kokoro आवाज़ें, Daniel और Emma हैं। Google Gemini ने दो वाद्य रचनाएँ, Soundings in Indigo और A Wing in Relief, तैयार कीं जिन्हें दृश्य के अनुसार संपादित किया गया।">两部正片分别由 Kokoro 的 Daniel 和 Emma 作英文旁白。两首器乐曲 Soundings in Indigo 和 A Wing in Relief 分别由 Google Gemini 生成，再按画面剪辑。</p>
+    <p data-en="The pencil is a field recording by OwlStorm. Paper, wood, metal and water come from recordings by OwlishMedia, Luckius, rubberduck, Rmutt, Alex_hears_things and Jan Schupke (Vehicle). Each contact was edited against the drawn movement." data-ja="鉛筆の音はOwlStormの実録。紙・木・金属・水の音はOwlishMedia、Luckius、rubberduck、Rmutt、Alex_hears_things、Jan Schupke（Vehicle）の録音を用い、描かれた動きに合わせて配置しました。" data-hi="पेंसिल की आवाज़ OwlStorm की फ़ील्ड रिकॉर्डिंग है। कागज़, लकड़ी, धातु और पानी की आवाज़ें OwlishMedia, Luckius, rubberduck, Rmutt, Alex_hears_things और Jan Schupke (Vehicle) से ली गई हैं।">铅笔录音来自 OwlStorm。纸、木、金属和水声取自 OwlishMedia、Luckius、rubberduck、Rmutt、Alex_hears_things 与 Jan Schupke（Vehicle）的录音，每处动作都按画面对点剪辑。</p>
+    <p><a href="https://github.com/leoguolabs/codex-film-studio/releases/tag/blueprint-drawing-office-sound-v2" data-en="Recordings, credits &amp; film downloads ↗" data-ja="音源・クレジット・映画ダウンロード ↗" data-hi="रिकॉर्डिंग, श्रेय और फ़िल्म डाउनलोड ↗">录音出处与影片下载 ↗</a></p>
+    <p><a href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/blueprint/" id="reference" data-en="Blueprint inspiration by Lemomo / LemoLab ↗" data-ja="ブループリント着想 · Lemomo / LemoLab ↗" data-hi="ब्लूप्रिंट प्रेरणा · Lemomo / LemoLab ↗">蓝晒风格原作 · Lemomo / LemoLab ↗</a> · <a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/blueprint" data-en="Drawing kit & licences ↗" data-ja="描画キットとライセンス ↗" data-hi="ड्राइंग किट और लाइसेंस ↗">绘图工具与授权 ↗</a></p>
+    <details><summary data-en="Make a cyanotype film" data-ja="サイアノタイプ映画を作る" data-hi="सायनोटाइप फ़िल्म बनाएँ">制作一部蓝晒短片</summary><film-agent-start style-id="blueprint"></film-agent-start></details>
+  </details><div class="foot-links"><a href="#top" data-en="Back to the print ↑" data-ja="図面へ戻る ↑" data-hi="प्रिंट पर लौटें ↑">回到图纸 ↑</a><a class="library" href="../../../?lang=zh#library" data-en="All styles ↗" data-ja="すべてのスタイル ↗" data-hi="सभी शैलियाँ ↗">全部风格 ↗</a></div></div>
 </footer>
 </body></html>

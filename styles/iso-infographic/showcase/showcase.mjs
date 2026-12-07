@@ -1,10 +1,24 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 const lookup = new URLSearchParams(location.search);
-let locale = (lookup.get("lang") || navigator.language).startsWith("zh")
-  ? "zh"
-  : "en";
-const local = (en, zh) => (locale === "zh" ? zh : en);
+const LANGS = ["en", "zh", "ja", "hi"];
+const DOC_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+let storedLocale = null;
+try { storedLocale = localStorage.getItem("film-studio-language"); } catch {}
+const requestedLocale = lookup.get("lang");
+const navLocale = navigator.language.toLowerCase();
+let locale = LANGS.includes(requestedLocale)
+  ? requestedLocale
+  : LANGS.includes(storedLocale)
+    ? storedLocale
+    : navLocale.startsWith("zh")
+      ? "zh"
+      : navLocale.startsWith("ja")
+        ? "ja"
+        : navLocale.startsWith("hi")
+          ? "hi"
+          : "en";
+const local = (en, zh, ja = en, hi = en) => ({ en, zh, ja, hi }[locale] || en);
 const bounded = (n, min, max) => Math.max(min, Math.min(max, n));
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const shortPhone = matchMedia("(max-height: 560px) and (max-width: 650px)");
@@ -107,22 +121,22 @@ class PlateSequence {
 }
 
 const stops = [
-  [0, "The lower reach", "下游航道"],
-  [0.24, "The gates close behind the boat", "身后的闸门合上"],
-  [0.4, "Inside the culvert", "闸壁里的水道"],
-  [0.62, "The boat rises with the water", "船随水面升高"],
-  [0.85, "Out to the upper reach", "驶入上游航道"],
+  [0, "The lower reach", "下游航道", "下流の水路", "निचला किनारा"],
+  [0.24, "The gates close behind the boat", "身后的闸门合上", "船の背後で門が閉じる", "नाव के पीछे द्वार बंद"],
+  [0.4, "Inside the culvert", "闸壁里的水道", "壁内の導水路", "दीवार की नाली के भीतर"],
+  [0.62, "The boat rises with the water", "船随水面升高", "水位とともに船が上がる", "पानी के साथ उठती नाव"],
+  [0.85, "Out to the upper reach", "驶入上游航道", "上流の水路へ", "ऊपरी धारा की ओर"],
 ];
 const landings = [0, 0.25, 0.5, 0.77, 1];
 function labelMap(frame) {
   mapFrame = frame;
   const where = frame / 80;
   const stop = stops.filter(([p]) => where >= p).at(-1);
-  $("#station").textContent = local(stop[1], stop[2]);
+  $("#station").textContent = local(stop[1], stop[2], stop[3], stop[4]);
   const withinWall = where >= 0.39 && where <= 0.64;
   $("#pin-name").textContent = withinWall
-    ? local("Culvert", "输水廊道")
-    : local("Brass porthole", "黄铜舷窗");
+    ? local("Culvert", "输水廊道", "導水路", "नाली")
+    : local("Brass porthole", "黄铜舷窗", "真鍮の丸窓", "पीतल की खिड़की");
   const [x, y, level] = anchors[frame] || [285, 216, 0];
   const pin = $(".map-pin");
   pin.style.left = (x / 960) * 100 + "%";
@@ -131,21 +145,21 @@ function labelMap(frame) {
   $(".ruler").style.setProperty("--lift", level * 50 + "%");
   $("#next-stop span").textContent =
     where > 0.99
-      ? local("To the films", "去放映处")
-      : local("Next stop", "下一站");
+      ? local("To the films", "去放映处", "上映室へ", "फ़िल्मों पर जाएँ")
+      : local("Next stop", "下一站", "次の地点", "अगला पड़ाव");
 }
 function labelPaper(frame) {
   paperFrame = frame;
   $("#paper-note").textContent =
     frame < 12
-      ? local("On the wire", "湿纸在帘上")
+      ? local("On the wire", "湿纸在帘上", "網の上", "जाली पर")
       : frame < 23
-        ? local("Against the felt", "纸帘贴上毛毡")
-        : local("The sheet stays behind", "湿纸留在毡上");
+        ? local("Against the felt", "纸帘贴上毛毡", "フェルトへ伏せる", "फ़ेल्ट पर")
+        : local("The sheet stays behind", "湿纸留在毡上", "紙だけが残る", "शीट पीछे रह जाती है");
   $("#turn-paper span").textContent =
     frame >= 35
-      ? local("Turn it back", "翻回去")
-      : local("Turn the mould", "翻动纸帘");
+      ? local("Turn it back", "翻回去", "元に戻す", "वापस पलटें")
+      : local("Turn the mould", "翻动纸帘", "漉き桁を返す", "साँचा पलटें");
 }
 const mapPlate = new PlateSequence($("#map-canvas"), mapImages, 80, labelMap);
 const paperPlate = new PlateSequence(
@@ -274,6 +288,8 @@ async function playFilm(time) {
     message.textContent = local(
       "If playback is unavailable here, use Open MP4 below the picture.",
       "如果播放器暂未载入，可以点画面下方的“打开 MP4”。",
+      "ここで再生できない場合は、映像下の「MP4を開く」をご利用ください。",
+      "यदि यहाँ प्लेबैक उपलब्ध न हो, तो चित्र के नीचे \"MP4 खोलें\" का उपयोग करें।",
     );
     message.hidden = false;
   }
@@ -299,42 +315,51 @@ function setScore(id) {
   musicText();
 }
 function translate() {
-  const zh = locale === "zh";
-  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.documentElement.lang = DOC_LANG[locale] || "en";
   document.title = local(
     "Water at Work · Isometric Infographic",
     "水的手艺 · 等距信息图",
+    "水の手仕事 · アイソメトリック図解",
+    "पानी का हुनर · आइसोमेट्रिक इन्फ़ोग्राफ़िक",
   );
   for (const [node, en] of textNodes)
-    node.textContent = local(en, node.dataset.zh);
-  for (const [node, en] of imgAlts) node.alt = local(en, node.dataset.alt);
-  const lang = $("#language");
-  lang.textContent = zh ? "English" : "中文";
-  lang.lang = zh ? "en" : "zh-CN";
+    node.textContent = locale === "en" ? en : (node.dataset[locale] || en);
+  for (const [node, en] of imgAlts) {
+    const val = locale === "zh" ? node.dataset.alt : locale === "ja" ? node.dataset.altJa : locale === "hi" ? node.dataset.altHi : en;
+    node.alt = val || en;
+  }
+  $$("#language button[data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === locale)),
+  );
   $$(".library").forEach(
     (a) => (a.href = "../../../?lang=" + locale + "#library"),
   );
-  $(".map-figure").ariaLabel = local("Canal lock in motion", "船闸运转模型");
-  $(".programme").ariaLabel = local("Choose a film", "选择短片");
-  $(".score-selector").ariaLabel = local("Choose a score", "选择配乐");
+  $(".map-figure").ariaLabel = local("Canal lock in motion", "船闸运转模型", "動く運河の閘門", "चलता हुआ नहर लॉक");
+  $(".programme").ariaLabel = local("Choose a film", "选择短片", "映画を選ぶ", "फ़िल्म चुनें");
+  $(".score-selector").ariaLabel = local("Choose a score", "选择配乐", "音楽を選ぶ", "संगीत चुनें");
   if (isManual())
     $(".wheel b").textContent = local(
       "Explore the lock in steps",
       "逐站看船闸",
+      "段階ごとに閘門を見る",
+      "चरण-दर-चरण लॉक देखें",
     );
+  try { localStorage.setItem("film-studio-language", locale); } catch {}
   labelMap(mapFrame);
   labelPaper(paperFrame);
   filmText();
   musicText();
   frameRequest();
 }
-$("#language").addEventListener("click", () => {
-  locale = locale === "zh" ? "en" : "zh";
-  const u = new URL(location.href);
-  u.searchParams.set("lang", locale);
-  history.replaceState(null, "", u);
-  translate();
-});
+$$("#language button[data-lang]").forEach((b) =>
+  b.addEventListener("click", () => {
+    locale = b.dataset.lang;
+    const u = new URL(location.href);
+    u.searchParams.set("lang", locale);
+    history.replaceState(null, "", u);
+    translate();
+  }),
+);
 $$("[data-film]").forEach((b) =>
   b.addEventListener("click", () => setFilm(b.dataset.film)),
 );
@@ -381,5 +406,7 @@ fetch("art/films.json")
     message.textContent = local(
       "The programme could not load. The first film can still be opened directly.",
       "片单暂时未能加载，可直接打开第一部影片。",
+      "プログラムを読み込めませんでした。1本目の映画は直接開けます。",
+      "कार्यक्रम लोड नहीं हो सका। पहली फ़िल्म सीधे खोली जा सकती है।",
     );
   });

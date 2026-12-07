@@ -1,7 +1,15 @@
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const assetVersion = new URL(import.meta.url).search;
-let zh = params.get('lang') === 'zh';
+const htmlLang = {en:'en', zh:'zh-CN', ja:'ja', hi:'hi'};
+const say = (en, zhText, jaText = en, hiText = en) => ({en, zh:zhText, ja:jaText, hi:hiText})[lang] ?? en;
+function initialLang() {
+  const q = params.get('lang');
+  if (['en','zh','ja','hi'].includes(q)) return q;
+  try { const s = localStorage.getItem('film-studio-language'); if (['en','zh','ja','hi'].includes(s)) return s; } catch {}
+  return 'en';
+}
+let lang = initialLang();
 const translations = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/';
 const files = {clean:'the-clockmakers-run-steep-cut.mp4', proof:'the-clockmakers-run-steep-review.mp4'};
@@ -9,25 +17,19 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const film = $('film'), audio = document.querySelector('audio');
 let take, studies, ride, scheduled = false;
 
-function translate() {
-  document.documentElement.lang = zh ? 'zh' : 'en';
-  document.title = zh ? '乐谱轨道 · 钟表匠的疾驰' : 'Score Track · The Clockmaker’s Run';
-  for (const [node,en] of translations) node.textContent = zh ? node.dataset.zh : en;
-  const toggle = $('language');
-  toggle.textContent = zh ? 'EN' : '中文'; toggle.lang = zh ? 'en' : 'zh';
-  const url = new URL(location.href); url.searchParams.set('lang',toggle.lang);
-  toggle.href = url.pathname + url.search + url.hash;
-  for (const link of document.querySelectorAll('.library')) link.href = '../../../?lang='+(zh?'zh':'en')+'#library';
-  $('playhead').setAttribute('aria-label',zh?'落轨画面，按方向键逐帧移动':'Contact frame, use the arrow keys to step');
-  film.setAttribute('aria-label',zh?'钟表匠的疾驰，英语短片':'The Clockmaker’s Run, English film');
+function translate(updateURL = false) {
+  document.documentElement.lang = htmlLang[lang];
+  document.title = say('Score Track · The Clockmaker’s Run', '乐谱轨道 · 钟表匠的疾驰', 'スコア・トラック · 時計職人の疾走', 'स्कोर ट्रैक · घड़ीसाज़ की दौड़');
+  for (const [node, en] of translations) node.textContent = lang === 'en' ? en : (node.dataset[lang] ?? en);
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  for (const link of document.querySelectorAll('.library')) link.href = '../../../?lang=' + lang + '#library';
+  $('playhead').setAttribute('aria-label', say('Contact frame, use the arrow keys to step', '落轨画面，按方向键逐帧移动', '着地フレーム。矢印キーで1フレームずつ移動', 'संपर्क फ़्रेम, आगे-पीछे करने के लिए तीर कुंजियाँ दबाएँ'));
+  film.setAttribute('aria-label', say('The Clockmaker’s Run, English film', '钟表匠的疾驰，英语短片', '時計職人の疾走（英語短編映画）', 'द क्लॉकमेकर्स रन, अंग्रेज़ी फ़िल्म'));
+  try { localStorage.setItem('film-studio-language', lang); } catch {}
+  if (updateURL) { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); }
   drawStudy(); queuePaint();
 }
-$('language').addEventListener('click',event=>{
-  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault(); zh=!zh;
-  const url=new URL(location.href); url.searchParams.set('lang',zh?'zh':'en');
-  history.replaceState(null,'',url); translate();
-});
+for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; translate(true); });
 for (const button of document.querySelectorAll('[data-edition]')) {
   button.addEventListener('click',()=>{
     if(button.getAttribute('aria-pressed')==='true')return;
@@ -153,7 +155,7 @@ function drawStudy(){
   $('detail').style.backgroundImage='url(art/'+take.id+'.webp)';
   $('detail').style.backgroundPosition=(i/12*100)+'% center';
   $('angle').textContent=Math.abs(take.angle)+'°';
-  $('frame-label').value=(zh?'帧 ':'Frame ')+(take.frame+offset)+' / '+(take.pts+offset*1001/60000).toFixed(3)+' s';
+  $('frame-label').value=say('Frame ','帧 ','フレーム ','फ़्रेम ')+(take.frame+offset)+' / '+(take.pts+offset*1001/60000).toFixed(3)+' s';
   $('playhead').setAttribute('aria-valuetext',$('frame-label').value);
   const s=surface($('wave'));if(!s)return;
   const {ctx:c,w,h}=s,windowTime=12*1001/60000,center=h/2;

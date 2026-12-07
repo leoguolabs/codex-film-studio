@@ -17,9 +17,9 @@
   --blue: #233a84;
   --pencil: #736955;
   --rule: #ada087;
-  --serif: Baskerville, "Iowan Old Style", "Songti SC", Georgia, serif;
+  --serif: Baskerville, "Iowan Old Style", "Songti SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", Georgia, serif;
   --letter: Instrument, Brush, var(--serif);
-  --sans: "Avenir Next", "PingFang SC", system-ui, sans-serif;
+  --sans: "Avenir Next", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, sans-serif;
   --edge: polygon(1% 13%,17% 7%,35% 10%,54% 2%,72% 6%,98% 0,97% 15%,100% 18%,98% 36%,99% 64%,97% 69%,99% 83%,80% 90%,59% 89%,34% 98%,15% 95%,1% 100%,2% 78%,0 72%,2% 53%,0 41%,2% 30%);
 }
 * { box-sizing: border-box; }

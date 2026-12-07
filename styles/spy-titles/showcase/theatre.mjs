@@ -6,10 +6,12 @@ const phase=(p,a,b)=>smooth((p-a)/(b-a));
 const angle=Math.PI*2;
 const images={};
 const marks=[0,.36,.65,1];
-const words={en:['Overture','Letter street','The handoff','The last letter'],zh:['序曲','字母街','暗中交接','最后一个字母']};
+const words={en:['Overture','Letter street','The handoff','The last letter'],zh:['序曲','字母街','暗中交接','最后一个字母'],ja:['序曲','文字通り','受け渡し','最後の文字'],hi:['प्रस्तावना','अक्षरों की गली','आदान-प्रदान','आख़िरी अक्षर']};
 const cutLabels = {
  en: ['', 'Walk the letters on film', 'Watch the handoff', 'See the fork become the U'],
- zh: ['', '看正片里的字母街', '看两只手交接音叉', '看音叉嵌进片名']
+ zh: ['', '看正片里的字母街', '看两只手交接音叉', '看音叉嵌进片名'],
+ ja: ['', '本編で文字通りを見る', '音叉の受け渡しを見る', '音叉がUになる瞬間を見る'],
+ hi: ['', 'फ़िल्म में अक्षरों की गली देखें', 'आदान-प्रदान देखें', 'फ़ॉर्क को U बनते देखें']
 };
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 export function mountTheatre(getLanguage){

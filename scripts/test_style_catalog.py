@@ -55,7 +55,8 @@ class CatalogTests(unittest.TestCase):
                     if page["access"] == "local":
                         self.assertIn(f'/_projects/{page["id"]}/', (ROOT / page["page"]).read_text())
         self.assertEqual((ROOT / "styles/README.md").read_text(), render(catalog))
-        for filename, language in [('README.md', 'en'), ('README.zh-CN.md', 'zh')]:
+        for filename, language in [('README.md', 'en'), ('README.zh-CN.md', 'zh'),
+                                   ('README.ja.md', 'ja'), ('README.hi.md', 'hi')]:
             document = (ROOT / filename).read_text()
             self.assertEqual(document, replace_block(document, 'style-atlas', render_readme_gallery(catalog, language)))
 

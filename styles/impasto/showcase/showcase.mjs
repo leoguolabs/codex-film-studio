@@ -8,11 +8,17 @@ const filmButtons = [...document.querySelectorAll('[data-film]')];
 let films = [];
 let selected;
 let sound;
-let language = url.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const DOC_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+let storedLang = null;
+try { storedLang = localStorage.getItem('film-studio-language'); } catch {}
+const requestedLang = url.searchParams.get('lang');
+let language = LANGS.includes(requestedLang) ? requestedLang : LANGS.includes(storedLang) ? storedLang : 'en';
 let pendingSeek;
 let waveforms = {};
 
-const words = (en, zh) => language === 'zh' ? zh : en;
+const words = (en, zh, ja = en, hi = en) => ({ en, zh, ja, hi }[language] || en);
+const pick = obj => (obj && (obj[language] || obj.en)) || '';
 const asset = file => new URL(file, media).href;
 function clock(time) {
   return Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
@@ -41,30 +47,34 @@ player.addEventListener('loadedmetadata', () => {
   }
 });
 function highlightFilm() {
-  byId('film-title').textContent = selected.title[language];
-  byId('synopsis').textContent = selected.synopsis[language];
-  player.setAttribute('aria-label', selected.title[language]);
+  byId('film-title').textContent = pick(selected.title);
+  byId('synopsis').textContent = pick(selected.synopsis);
+  player.setAttribute('aria-label', pick(selected.title));
   byId('chapters').replaceChildren(...selected.chapters.map(chapter => {
     const button = document.createElement('button');
-    button.append(element('time',clock(chapter.at)), element('span',chapter.label[language]));
+    button.append(element('time',clock(chapter.at)), element('span',pick(chapter.label)));
     button.type = 'button';
     button.onclick = () => { seek(chapter.at); player.play().catch(() => {}); };
     return button;
   }));
 }
 function labelAudio() {
-  const labels = [words('Gemini original','Gemini 原曲'),words('Edited score','成片配乐'),words('Foley & ambience','拟音与环境声')];
+  const labels = [
+    words('Gemini original','Gemini 原曲','Gemini原曲','Gemini मूल'),
+    words('Edited score','成片配乐','本編用スコア','संपादित संगीत'),
+    words('Foley & ambience','拟音与环境声','フォーリーと環境音','फ़ोली व परिवेश'),
+  ];
   [...byId('tracks').children].forEach((row, i) => {
-    const title = sound.title[language] + ' · ' + labels[i];
+    const title = pick(sound.title) + ' · ' + labels[i];
     row.querySelector('strong').textContent = labels[i];
-    row.querySelector('button').setAttribute('aria-label', words('Play or pause ', '播放或暂停') + title);
+    row.querySelector('button').setAttribute('aria-label', words('Play or pause ', '播放或暂停', '再生または一時停止：', 'चलाएँ या रोकें: ') + title);
     const seekbar = row.querySelector('input');
-    if (seekbar) seekbar.setAttribute('aria-label', words('Seek ', '跳转试听位置：') + title);
-    row.querySelector('small').textContent = (i ? words('Film','成片') : words('Source','原曲')) + ' ' + clock(sound.samples[i].start);
-    row.querySelector('audio').setAttribute('aria-label', sound.title[language] + ' · ' + labels[i]);
+    if (seekbar) seekbar.setAttribute('aria-label', words('Seek ', '跳转试听位置：', 'シーク：', 'आगे-पीछे करें: ') + title);
+    row.querySelector('small').textContent = (i ? words('Film','成片','本編','फ़िल्म') : words('Source','原曲','原曲','मूल')) + ' ' + clock(sound.samples[i].start);
+    row.querySelector('audio').setAttribute('aria-label', pick(sound.title) + ' · ' + labels[i]);
   });
-  byId('edits').replaceChildren(...sound.edits.map(([original, film]) => element('div', words('Gemini','原曲') + ' ' + original + ' → ' + words('film','成片') + ' ' + film)));
-  byId('score-note').textContent = sound.score[language];
+  byId('edits').replaceChildren(...sound.edits.map(([original, film]) => element('div', words('Gemini','原曲','原曲','Gemini') + ' ' + original + ' → ' + words('film','成片','本編','फ़िल्म') + ' ' + film)));
+  byId('score-note').textContent = pick(sound.score);
 }
 function soundTrack(sample) {
   const row = element('div', '');
@@ -152,12 +162,15 @@ function chooseFilm(film, time = 0) {
   selectSound(film);
 }
 function localize() {
-  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-  document.title = words('Impasto Oil Painting','厚涂油画') + ' · Codex Film Studio';
-  for (const [node, en] of copy) node.textContent = words(en, node.dataset.zh);
-  for (const [node, en] of illustrations) node.alt = words(en, node.dataset.zhAlt);
-  byId('library').href = language === 'zh' ? '../../../zh/#library' : '../../../#library';
-  document.querySelector('.brand').href = language === 'zh' ? '../../../zh/' : '../../../';
+  document.documentElement.lang = DOC_LANG[language] || 'en';
+  document.title = words('Impasto Oil Painting','厚涂油画','厚塗り油彩','इम्पास्टो तैलचित्र') + ' · Codex Film Studio';
+  for (const [node, en] of copy) node.textContent = language === 'en' ? en : (node.dataset[language] || en);
+  for (const [node, en] of illustrations) {
+    const key = language + 'Alt';
+    node.alt = language === 'en' ? en : (node.dataset[key] || en);
+  }
+  byId('library').href = `../../../?lang=${language}#library`;
+  document.querySelector('.brand').href = `../../../?lang=${language}`;
   document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
   document.querySelectorAll('[data-shot]').forEach(link => {
     const dest = new URL(link.href);
@@ -165,7 +178,8 @@ function localize() {
     link.href = dest;
   });
   document.querySelector('.pigment').setAttribute('aria-label',
-    words('Four palette-knife pigments under movable light', '随侧光改变明暗的四块画刀颜料'));
+    words('Four palette-knife pigments under movable light', '随侧光改变明暗的四块画刀颜料', '動く光の下にある4色のペインティングナイフ絵具', 'चलती रोशनी के नीचे चार पैलेट-नाइफ़ रंग'));
+  try { localStorage.setItem('film-studio-language', language); } catch {}
   updateLight();
   if (selected) highlightFilm();
   if (sound) labelAudio();
@@ -178,7 +192,7 @@ function updateLight() {
   document.querySelector('.pigment').style.backgroundPosition =
     (step%4)*100/3 + '% ' + Math.floor(step/4)*50 + '%';
   const degrees = -82.5 + step*15;
-  const direction = degrees < 0 ? words('left ', '左侧 ') : words('right ', '右侧 ');
+  const direction = degrees < 0 ? words('left ', '左侧 ', '左 ', 'बाएँ ') : words('right ', '右侧 ', '右 ', 'दाएँ ');
   const value = Math.abs(degrees) + '°';
   byId('angle').value = (degrees < 0 ? '−' : '+') + value;
   byId('light').setAttribute('aria-valuetext', direction + value);
@@ -217,6 +231,6 @@ try {
     };
   });
 } catch (error) {
-  byId('chapters').textContent = words('Film details could not load. Reload to try again.','影片资料未加载，请刷新重试。');
+  byId('chapters').textContent = words('Film details could not load. Reload to try again.','影片资料未加载，请刷新重试。','作品情報を読み込めませんでした。再読み込みしてください。','फ़िल्म विवरण लोड नहीं हो सका। पुनः प्रयास करने के लिए रीलोड करें।');
   console.error(error);
 }

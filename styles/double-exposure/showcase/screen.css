@@ -9,8 +9,8 @@
   --gold: #e0b478;
   --night: #171b1b;
   --ash: #bcbab1;
-  --display: Instrument, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  --body: "Helvetica Neue", "PingFang SC", sans-serif;
+  --display: Instrument, Georgia, "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
+  --body: "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
 }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--night); color: var(--silk); font: 16px/1.6 var(--body) }
@@ -41,7 +41,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .window-mark { display: inline-block; width: 14px; height: 17px; border: 1px solid currentColor; box-shadow: 3px -3px 0 -1px #89908c, 3px -3px 0 0 currentColor; transform: skewY(-6deg) }
 .mast nav { display: flex; align-items: center; gap: clamp(16px,2.4vw,36px); font-size: .82rem }
 .mast nav a:hover, .to-reel:hover, .end a:hover { color: var(--gold) }
-#language { border-left: 1px solid #e9e0c866; background: none; padding: .2em 0 .2em 1.6em }
+.lang-switch { display: inline-flex; align-items: center; gap: 8px; border-left: 1px solid #e9e0c866; padding-left: 1.2em }
+.lang-switch button { background: none; padding: .2em .25em; font-size: .78rem; color: var(--ash) }
+.lang-switch button:hover, .lang-switch button[aria-pressed="true"] { color: var(--gold) }
 .exposure-copy { position: absolute; left: 6%; width: min(44vw,620px); top: 46%; transform: translateY(-45%); pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .26s ease }
 .room[data-exposure="0"] .opening, .room[data-exposure="1"] .middle, .room[data-exposure="2"] .closing { visibility: visible; opacity: 1 }
 .exposure-copy .eyebrow { color: #f2d6aa; margin-bottom: 24px }

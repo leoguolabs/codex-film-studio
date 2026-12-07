@@ -16,8 +16,8 @@
   --ink: #292b28;
   --rust: #93472f;
   --line: #a2967c;
-  --body: News, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  --type: Plex, ui-monospace, "PingFang SC", monospace;
+  --body: News, Georgia, "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
+  --type: Plex, ui-monospace, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", monospace;
 }
 * {
   box-sizing: border-box;
@@ -33,8 +33,10 @@ body {
   font-size: 19px;
   -webkit-font-smoothing: antialiased;
 }
-html:lang(en) span[lang="zh"],
-html:lang(zh) span[lang="en"] {
+html:lang(en) span[lang]:not([lang="en"]),
+html:lang(zh) span[lang]:not([lang="zh"]),
+html:lang(ja) span[lang]:not([lang="ja"]),
+html:lang(hi) span[lang]:not([lang="hi"]) {
   display: none !important;
 }
 a {

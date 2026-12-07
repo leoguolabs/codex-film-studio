@@ -16,7 +16,7 @@
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
   </head>
   <body>
-    <a class="skip" href="#screening" data-zh="跳至影片">Skip to the films</a>
+    <a class="skip" href="#screening" data-zh="跳至影片" data-ja="映像へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <main>
       <section class="journey" id="press" aria-labelledby="title">
         <div class="pinned">
@@ -30,28 +30,32 @@
                 data-library
                 href="../../../?lang=en#library"
                 data-zh="全部风格"
+                data-ja="すべてのスタイル"
+                data-hi="सभी शैलियाँ"
                 >All styles</a
-              ><a href="#screening" data-zh="放映室">Screening room</a
-              ><a id="language" href="?lang=zh" lang="zh-CN">中文</a>
+              ><a href="#screening" data-zh="放映室" data-ja="上映室" data-hi="स्क्रीनिंग रूम">Screening room</a
+              ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </nav>
           </header>
           <div class="press-layout">
             <div class="edition">
-              <p class="medium" data-zh="木刻版画">Woodcut on Laid Paper</p>
+              <p class="medium" data-zh="木刻版画" data-ja="木版画" data-hi="वुडकट प्रिंट">Woodcut on Laid Paper</p>
               <h1 id="title">
-                <span data-zh="从暗处">Cut from</span
-                ><em data-zh="刻出光">the dark.</em>
+                <span data-zh="从暗处" data-ja="闇から" data-hi="अँधेरे से">Cut from</span
+                ><em data-zh="刻出光" data-ja="彫り出す。" data-hi="तराशा हुआ।">the dark.</em>
               </h1>
               <p
                 class="intro"
                 data-zh="一盏灯照亮海岬，一声铃穿过山雾。两个故事，从同一片墨黑里刻出来。"
+                data-ja="岬の灯り。霧のなかの鈴。黒いインクから彫り出した二つの物語。"
+                data-hi="अंतरीप पर एक दीया। कोहरे में एक घंटी। काली स्याही से तराशी गई दो कहानियाँ।"
               >
                 A lamp on the headland. A bell in the fog. Two stories carved
                 out of black ink.
               </p>
               <a class="to-films" href="#screening"
                 ><i aria-hidden="true">▶</i
-                ><span data-zh="看两部短片">Watch the two films</span></a
+                ><span data-zh="看两部短片" data-ja="2本の短編を見る" data-hi="दोनों फ़िल्में देखें">Watch the two films</span></a
               >
             </div>
             <figure class="impression">
@@ -62,6 +66,8 @@
                   fetchpriority="high"
                   alt="A white lighthouse throws a beam across a black sea towards a small boat."
                   data-alt-zh="木刻灯塔从海岬投下一束光，照向海面上的小船。"
+                  data-alt-ja="白い灯台が黒い海を越えて小舟へ光条を投げかける木版画。"
+                  data-alt-hi="एक सफ़ेद लाइटहाउस काले समुद्र के पार एक छोटी नाव पर रोशनी की किरण डालता है।"
                 />
                 <canvas id="sheet" aria-hidden="true"></canvas>
               </div>
@@ -74,6 +80,8 @@
                     id="previous"
                     aria-label="Previous impression"
                     data-label-zh="上一张印样"
+                    data-label-ja="前の刷り"
+                    data-label-hi="पिछला प्रिंट"
                   >
                     ←</button
                   ><button
@@ -81,6 +89,8 @@
                     id="next"
                     aria-label="Next impression"
                     data-label-zh="下一张印样"
+                    data-label-ja="次の刷り"
+                    data-label-hi="अगला प्रिंट"
                   >
                     →
                   </button>
@@ -91,12 +101,12 @@
           <div class="press-foot">
             <div class="scroll-cue">
               <span class="scroll-arrow" aria-hidden="true">↓</span
-              ><span data-zh="向下滚动，揭起印张"
+              ><span data-zh="向下滚动，揭起印张" data-ja="スクロールして刷りをめくる" data-hi="प्रिंट उठाने के लिए स्क्रॉल करें"
                 >Scroll to pull the print</span
               >
             </div>
             <div class="etch" aria-hidden="true"><b></b></div>
-            <a href="#screening" data-zh="跳至放映 ↓">Skip to screening ↓</a>
+            <a href="#screening" data-zh="跳至放映 ↓" data-ja="上映室へ ↓" data-hi="स्क्रीनिंग पर जाएँ ↓">Skip to screening ↓</a>
           </div>
         </div>
       </section>
@@ -104,19 +114,21 @@
         <div class="inner">
           <div class="section-head">
             <div>
-              <p class="medium" data-zh="木刻短片双映">A woodcut double bill</p>
-              <h2 id="screen-title" data-zh="纸上放映室">The screening room</h2>
+              <p class="medium" data-zh="木刻短片双映" data-ja="木版画短編の二本立て" data-hi="वुडकट दोहरी स्क्रीनिंग">A woodcut double bill</p>
+              <h2 id="screen-title" data-zh="纸上放映室" data-ja="上映室" data-hi="स्क्रीनिंग रूम">The screening room</h2>
             </div>
             <div
               class="film-choices"
               role="group"
               aria-label="Select a film"
               data-label-zh="选择影片"
+              data-label-ja="作品を選ぶ"
+              data-label-hi="फ़िल्म चुनें"
             >
               <button data-film="wick" type="button" aria-pressed="true">
-                <span>Ⅰ</span> <b data-zh="灯塔">The lighthouse</b></button
+                <span>Ⅰ</span> <b data-zh="灯塔" data-ja="灯台" data-hi="लाइटहाउस">The lighthouse</b></button
               ><button data-film="pass" type="button" aria-pressed="false">
-                <span>Ⅱ</span> <b data-zh="羊铃">The sheep bell</b>
+                <span>Ⅱ</span> <b data-zh="羊铃" data-ja="羊の鈴" data-hi="भेड़ की घंटी">The sheep bell</b>
               </button>
             </div>
           </div>
@@ -147,11 +159,11 @@
                 headland.
               </p>
               <details>
-                <summary data-zh="选看一幕">Scenes</summary>
+                <summary data-zh="选看一幕" data-ja="場面を選ぶ" data-hi="दृश्य">Scenes</summary>
                 <div id="scenes"></div>
               </details>
               <details>
-                <summary data-zh="英文旁白">English narration</summary>
+                <summary data-zh="英文旁白" data-ja="英語ナレーション" data-hi="अंग्रेज़ी नैरेशन">English narration</summary>
                 <div id="lines" lang="en"></div>
               </details>
               <a
@@ -159,6 +171,8 @@
                 id="direct"
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick.mp4"
                 data-zh="单独打开影片 ↗"
+                data-ja="映像ファイルを開く ↗"
+                data-hi="फ़िल्म खोलें ↗"
                 >Open the film ↗</a
               >
             </div>
@@ -174,19 +188,21 @@
               loading="lazy"
               alt="A carved hand trims a wick with shears."
               data-alt-zh="木刻画面中，一只手用剪刀修剪灯芯。"
+              data-alt-ja="大ばさみで灯心を整える手を描いた木版画。"
+              data-alt-hi="कैंची से बाती काटते हाथ का वुडकट चित्र।"
             />
           </figure>
           <div class="sound-copy">
-            <p class="medium" data-zh="声音与刀痕">Sound &amp; incision</p>
-            <h2 id="sound-title" data-zh="听见手上的动作">
+            <p class="medium" data-zh="声音与刀痕" data-ja="音と彫り跡" data-hi="ध्वनि और तराश">Sound &amp; incision</p>
+            <h2 id="sound-title" data-zh="听见手上的动作" data-ja="手元の音を聴く" data-hi="हाथों की आवाज़ सुनें">
               Listen to the hands
             </h2>
-            <label for="sound-film" data-zh="选择影片原声">Sound from</label>
+            <label for="sound-film" data-zh="选择影片原声" data-ja="作品を選ぶ" data-hi="ध्वनि स्रोत">Sound from</label>
             <select id="sound-film">
               <option value="wick">A Wick Against the Sea</option>
               <option value="pass">The Bell at Grey Pass</option>
             </select>
-            <p id="sound-note" data-zh="海上一片漆黑，只剩一根火柴。剪刀合拢、火柴头擦亮时，Gemini 配乐轻轻退开。">
+            <p id="sound-note" data-zh="海上一片漆黑，只剩一根火柴。剪刀合拢、火柴头擦亮时，Gemini 配乐轻轻退开。" data-ja="暗い海を越えるのはたった1本のマッチ。はさみが閉じ、マッチが擦られる瞬間、Gemini の音楽がそっと引きます。" data-hi="अँधेरे समुद्र के पार एक ही माचिस का सहारा है। कैंची बंद होते और माचिस जलते ही Gemini संगीत धीमा पड़ जाता है।">
               One match has to carry across a dark sea. The Gemini score draws back as the blades close and the match head strikes.
             </p>
             <div
@@ -194,12 +210,16 @@
               role="group"
               aria-label="Select an audio track"
               data-label-zh="选择声音分轨"
+              data-label-ja="音声トラックを選ぶ"
+              data-label-hi="ऑडियो ट्रैक चुनें"
             >
               <button
                 type="button"
                 data-track="music"
                 aria-pressed="true"
                 data-zh="配乐"
+                data-ja="音楽"
+                data-hi="संगीत"
               >
                 Score</button
               ><button
@@ -207,6 +227,8 @@
                 data-track="foley"
                 aria-pressed="false"
                 data-zh="拟音"
+                data-ja="フォーリー"
+                data-hi="फ़ोली"
               >
                 Foley
               </button>
@@ -223,9 +245,11 @@
       </section>
       <footer class="inner colophon">
         <div>
-          <h2 data-zh="版尾记">Colophon</h2>
+          <h2 data-zh="版尾记" data-ja="奥付" data-hi="कोलोफ़ॉन">Colophon</h2>
           <p
             data-zh="刻去的地方留下纸白。守塔人的火焰用铜色，牧羊人的鞋带用暗红。灯光和铃声都沿着原有的刀槽散开。"
+            data-ja="彫り抜いたところに紙の白が残ります。灯台守の炎には銅色、羊飼いの靴紐には暗赤色。光も鈴の音も、版木の溝を伝わって広がります。"
+            data-hi="तराशी गई जगह पर काग़ज़ की सफ़ेदी बचती है। रखवाले की लौ ताँबाई है और चरवाहे का फ़ीता गहरा लाल। रोशनी और ध्वनि ब्लॉक की खाँचों से होकर फैलती हैं।"
           >
             The cut leaves the paper bare. Copper belongs to the keeper’s flame,
             oxblood to the shepherd’s lace. Light and sound travel through the
@@ -234,26 +258,28 @@
         </div>
         <div class="notes">
           <details>
-            <summary data-zh="创作与署名">Making &amp; credits</summary>
-            <p data-zh="插画取自两部影片，刻线与卷纸沿用 LemoLab 的木刻工具。字体为 Igino Marini 的 IM FELL English，英文旁白由 Kokoro 配音。两部片的原创配乐分别由 Google Gemini 生成，再按画面剪辑。">
+            <summary data-zh="创作与署名" data-ja="制作とクレジット" data-hi="निर्माण और श्रेय">Making &amp; credits</summary>
+            <p data-zh="插画取自两部影片，刻线与卷纸沿用 LemoLab 的木刻工具。字体为 Igino Marini 的 IM FELL English，英文旁白由 Kokoro 配音。两部片的原创配乐分别由 Google Gemini 生成，再按画面剪辑。" data-ja="図版は2作品から収録し、彫り線と紙めくりは LemoLab の木版エンジンを基にしています。書体は Igino Marini の IM FELL English、英語ナレーションは Kokoro。各作品のオリジナル音楽は Google Gemini で生成し映像に合わせて編集しました。" data-hi="चित्र दोनों फ़िल्मों से हैं। रिलीफ़ टूल LemoLab के वुडकट इंजन पर आधारित हैं। टाइप Igino Marini का IM FELL English है और अंग्रेज़ी आवाज़ Kokoro की है। प्रत्येक फ़िल्म का मूल संगीत Google Gemini से बनाकर दृश्य के अनुसार संपादित किया गया।">
               The two films supply the illustrations. The relief tools build on LemoLab’s woodcut engine. Type is IM FELL English by Igino Marini. English voices use Kokoro. Each film has its own score generated with Google Gemini and edited to picture.
             </p>
             <p>
-              <span data-zh="木凿划过桦木的实录来自 Frostnox：">Birchwood chisel recordings by Frostnox:</span>
+              <span data-zh="木凿划过桦木的实录来自 Frostnox：" data-ja="樺の木を彫るのみ音は Frostnox の録音：" data-hi="बर्च की लकड़ी पर छेनी की रिकॉर्डिंग Frostnox द्वारा:">Birchwood chisel recordings by Frostnox:</span>
               <a href="https://freesound.org/people/Frostnox/sounds/796654/">Wood Carve 1</a> ·
               <a href="https://freesound.org/people/Frostnox/sounds/796655/">Wood Carve 2</a>
               (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
-              <span data-zh="片中节选、调速并混合了这些录音。羊铃采用 Versilian Studios 录制的两次牛铃敲击。">The recordings were excerpted, retimed and mixed. Two acoustic cowbell strikes from Versilian Studios give the ewe her bell.</span>
+              <span data-zh="片中节选、调速并混合了这些录音。羊铃采用 Versilian Studios 录制的两次牛铃敲击。" data-ja="録音を抜粋・速度調整してミックスしました。羊の鈴には Versilian Studios によるカウベルの2打を使用しています。" data-hi="इन रिकॉर्डिंग्स को छाँटकर, गति बदलकर मिक्स किया गया। भेड़ की घंटी के लिए Versilian Studios के दो काउबेल आघात उपयोग किए गए।">The recordings were excerpted, retimed and mixed. Two acoustic cowbell strikes from Versilian Studios give the ewe her bell.</span>
             </p>
-            <a href="media/sound-credits.json" data-zh="全部实物录音与授权 ↗">All field recordings and licences ↗</a>
+            <a href="media/sound-credits.json" data-zh="全部实物录音与授权 ↗" data-ja="すべての録音ソースとライセンス ↗" data-hi="सभी फ़ील्ड रिकॉर्डिंग और लाइसेंस ↗">All field recordings and licences ↗</a>
             <a
               href="https://lemomo-ai.github.io/lemo-opuscar/styles/woodcut/"
               data-zh="LemoLab 的木刻原片 ↗"
+              data-ja="LemoLab の木版画オリジナル作品 ↗"
+              data-hi="LemoLab की मूल वुडकट फ़िल्म ↗"
               >LemoLab’s original woodcut film ↗</a
             >
           </details>
           <details>
-            <summary data-zh="用这个风格拍片">Make a woodcut film</summary>
+            <summary data-zh="用这个风格拍片" data-ja="木版画の映画を作る" data-hi="वुडकट फ़िल्म बनाएँ">Make a woodcut film</summary>
             <film-agent-start style-id="woodcut"></film-agent-start>
           </details>
           <div class="footer-links">
@@ -261,8 +287,10 @@
               data-library
               href="../../../?lang=en#library"
               data-zh="← 全部风格"
+              data-ja="← すべてのスタイル"
+              data-hi="← सभी शैलियाँ"
               >← All styles</a
-            ><a href="#press" data-zh="回到木版 ↑">Back to the block ↑</a>
+            ><a href="#press" data-zh="回到木版 ↑" data-ja="版木へ戻る ↑" data-hi="ब्लॉक पर लौटें ↑">Back to the block ↑</a>
           </div>
         </div>
       </footer>

@@ -1,17 +1,30 @@
 const $ = selector => document.querySelector(selector);
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'Sunlit Card Relay · Codex Film Studio',
+  zh: '日光纸卡接力 · Codex Film Studio',
+  ja: '日だまりカードリレー · Codex Film Studio',
+  hi: 'धूप वाला कार्ड रिले · Codex Film Studio',
+};
 const params = new URLSearchParams(location.search);
-let lang = params.get('lang') === 'zh' ? 'zh' : 'en';
-const zh = () => lang === 'zh';
+function initialLang() {
+  const q = params.get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('film-studio-language'); if (LANGS.includes(s)) return s; } catch {}
+  return 'en';
+}
+let lang = initialLang();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const runway = $('.runway');
 const canvas = $('#scene');
 const ctx = canvas.getContext('2d');
 const sheets = ['relay-00.webp', 'relay-01.webp', 'relay-02.webp', 'relay-03.webp', 'relay-04.webp', 'relay-05.webp', 'relay-06.webp', 'relay-07.webp', 'relay-08.webp', 'relay-09.webp', 'relay-10.webp', 'relay-11.webp', 'relay-12.webp', 'relay-13.webp', 'relay-14.webp', 'relay-15.webp', 'relay-16.webp', 'relay-17.webp', 'relay-18.webp', 'relay-19.webp', 'relay-20.webp', 'relay-21.webp'];
 const stations = [
-  { frame: 0, en: 'The book wakes', zh: '小书醒来' },
-  { frame: 47, en: 'Across the dotted line', zh: '越过蓝色虚线' },
-  { frame: 91, en: 'A slip for bay four', zh: '04 号取书条出槽' },
-  { frame: 131, en: 'The whole desk', zh: '整张桌面尽收眼底' },
+  { frame: 0, en: 'The book wakes', zh: '小书醒来', ja: '小さな本が目覚める', hi: 'किताब जागती है' },
+  { frame: 47, en: 'Across the dotted line', zh: '越过蓝色虚线', ja: '青い点線を越えて', hi: 'नीली बिंदुदार रेखा के पार' },
+  { frame: 91, en: 'A slip for bay four', zh: '04 号取书条出槽', ja: '04番の受取票が出る', hi: 'खाँचा 04 की पर्ची' },
+  { frame: 131, en: 'The whole desk', zh: '整张桌面尽收眼底', ja: '机の全体を見渡す', hi: 'पूरी मेज़' },
 ];
 let target = 0;
 const cache = new Map();
@@ -81,9 +94,24 @@ const audio = $('#audio');
 let stem = 'music';
 let audioFilm = 'library';
 const notes = {
-  music: {en: 'Original instrumental score by Google Gemini, cut to the picture.', zh: 'Google Gemini 原创器乐配乐，按成片节奏剪辑。'},
-  library: {en: 'Paper, taps and wood from CC0 recordings by Luckius, OwlishMedia and rubberduck.', zh: '纸声、轻敲与木声来自 Luckius、OwlishMedia 和 rubberduck 的 CC0 录音。'},
-  ticket: {en: 'Synthesized lever clicks, paper feeds and a short, dry tear follow the crank.', zh: '为曲柄逐拍合成棘爪声、进纸声和干脆的撕纸声。'},
+  music: {
+    en: 'Original instrumental score by Google Gemini, cut to the picture.',
+    zh: 'Google Gemini 原创器乐配乐，按成片节奏剪辑。',
+    ja: '映像に合わせて編集した Google Gemini オリジナル器楽スコア。',
+    hi: 'Google Gemini का मूल वाद्य संगीत, फ़िल्म की लय के अनुसार संपादित।',
+  },
+  library: {
+    en: 'Paper, taps and wood from CC0 recordings by Luckius, OwlishMedia and rubberduck.',
+    zh: '纸声、轻敲与木声来自 Luckius、OwlishMedia 和 rubberduck 的 CC0 录音。',
+    ja: 'Luckius、OwlishMedia、rubberduck による CC0 録音の紙音・タップ音・木音。',
+    hi: 'Luckius, OwlishMedia और rubberduck की CC0 रिकॉर्डिंग से काग़ज़, थपकी और लकड़ी की आवाज़ें।',
+  },
+  ticket: {
+    en: 'Synthesized lever clicks, paper feeds and a short, dry tear follow the crank.',
+    zh: '为曲柄逐拍合成棘爪声、进纸声和干脆的撕纸声。',
+    ja: 'クランクの動きに合わせて合成したレバーのクリック音、紙送り音、乾いた切り離し音。',
+    hi: 'क्रैंक के साथ तालमेल में बनी लीवर की क्लिक, काग़ज़ खिसकने और फटने की ध्वनियाँ।',
+  },
 };
 function soundLabels() {
   $('.sources').hidden = stem !== 'foley' || audioFilm !== 'library';
@@ -114,7 +142,7 @@ function chapters() {
       const b = document.createElement('button');
       const tick = document.createElement('time');
       tick.textContent = '0:' + String(Math.floor(time)).padStart(2, '0');
-      b.append(tick, ' ' + title[lang]);
+      b.append(tick, ' ' + (title[lang] ?? title.en));
       b.addEventListener('click', () => { player.currentTime = time; player.play().catch(() => {}); });
       lane.append(b);
     });
@@ -123,23 +151,32 @@ function chapters() {
 const translated = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.innerHTML]);
 const alts = [...document.querySelectorAll('[data-alt-zh],[data-aria-zh]')].map(node => [node, node.getAttribute('alt') ?? node.getAttribute('aria-label')]);
 function language() {
-  document.documentElement.lang = zh() ? 'zh-CN' : 'en';
-  document.title = zh() ? '日光纸卡接力 · Codex Film Studio' : 'Sunlit Card Relay · Codex Film Studio';
-  translated.forEach(([node, english]) => { if (zh()) node.textContent = node.dataset.zh; else node.innerHTML = english; });
-  alts.forEach(([node, en]) => { const alt = node.hasAttribute('alt'); node.setAttribute(alt ? 'alt' : 'aria-label', zh() ? (alt ? node.dataset.altZh : node.dataset.ariaZh) : en); });
-  $('#lang').textContent = zh() ? 'EN' : '中文';
-  $('#lang').setAttribute('aria-label', zh() ? 'Switch to English' : '切换为中文');
-  $('#all').href = '../../../' + (zh() ? 'zh/' : '') + '#library';
+  document.documentElement.lang = HTML_LANG[lang] || 'en';
+  document.title = TITLES[lang] || TITLES.en;
+  translated.forEach(([node, english]) => {
+    const val = lang === 'en' ? null : node.dataset[lang];
+    if (val) node.textContent = val;
+    else node.innerHTML = english;
+  });
+  alts.forEach(([node, en]) => {
+    const alt = node.hasAttribute('alt');
+    const key = alt ? `alt${lang[0].toUpperCase()}${lang.slice(1)}` : `aria${lang[0].toUpperCase()}${lang.slice(1)}`;
+    node.setAttribute(alt ? 'alt' : 'aria-label', lang === 'en' ? en : (node.dataset[key] || en));
+  });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#all').href = '../../../?lang=' + lang + '#library';
   $('.brand').href = '../../../?lang=' + lang;
+  try { localStorage.setItem('film-studio-language', lang); } catch {}
   setPose(target);
   soundLabels();
   if (programme) chapters();
 }
-$('#lang').addEventListener('click', () => {
-  lang = zh() ? 'en' : 'zh';
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  if (!LANGS.includes(b.dataset.lang)) return;
+  lang = b.dataset.lang;
   const url = new URL(location.href); url.searchParams.set('lang', lang);
   history.replaceState(null, '', url); language();
-});
+}));
 document.addEventListener('play', e => {
   if (!e.target.matches('video,audio')) return;
   document.querySelectorAll('video,audio').forEach(el => { if (el !== e.target) el.pause(); });

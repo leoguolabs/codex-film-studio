@@ -23,7 +23,7 @@
   --cyan: #75eee6;
   --line: #536052;
   --pad: clamp(20px, 5.4vw, 100px);
-  font-family: Barlow, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: Barlow, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft YaHei", sans-serif;
   color: var(--paper);
   background: var(--ink);
   color-scheme: dark;
@@ -71,8 +71,10 @@ input:focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 4px;
 }
-html[data-lang="en"] span[lang="zh"],
-html[data-lang="zh"] span[lang="en"] {
+html[data-lang="en"] span[lang]:not([lang="en"]),
+html[data-lang="zh"] span[lang]:not([lang="zh"]),
+html[data-lang="ja"] span[lang]:not([lang="ja"]),
+html[data-lang="hi"] span[lang]:not([lang="hi"]) {
   display: none !important;
 }
 .mast,
@@ -104,11 +106,21 @@ nav {
   align-items: center;
   font-size: 15px;
 }
-#language {
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lang-switch button {
   background: none;
   border: 1px solid #667060;
-  padding: 3px 9px;
-  font-size: 13px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
 }
 .cover {
   position: relative;

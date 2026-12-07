@@ -11,8 +11,9 @@
       content="Scroll through two engraved charts of wind and tidal flow, then watch The Still Eye and The Tidal Throat." /><link
       rel="icon"
       href="../../../catalog/mark.svg" /><script>
-      if (new URLSearchParams(location.search).get("lang") === "zh")
-        document.documentElement.lang = "zh-CN";</script
+      const _l = new URLSearchParams(location.search).get("lang");
+      if (_l === "zh") document.documentElement.lang = "zh-CN";
+      else if (_l === "ja" || _l === "hi") document.documentElement.lang = _l;</script
     ><link rel="preload" as="image" href="wind.webp" /><link
       rel="stylesheet"
       href="atlas.css" /><script type="module" src="atlas.mjs"></script
@@ -21,7 +22,7 @@
   <body
     ><header
       ><a class="back" data-home href="../../../?lang=en#library"
-        >← <span lang="en">All styles</span><span lang="zh">全部风格</span></a
+        >← <span lang="en">All styles</span><span lang="zh">全部风格</span><span lang="ja">すべてのスタイル</span><span lang="hi">सभी शैलियाँ</span></a
       ><a class="identity" href="#atlas"
         ><svg viewBox="0 0 50 56" fill="none" aria-hidden="true">
           <circle cx="25" cy="30" r="17" />
@@ -30,11 +31,15 @@
           <path d="M25 48l-5-18 5 4 5-4z" /></svg
         ><span
           ><span lang="en">Streamline Atlas</span
-          ><span lang="zh">流线图志</span></span
+          ><span lang="zh">流线图志</span
+          ><span lang="ja">流線図誌</span
+          ><span lang="hi">स्ट्रीमलाइन एटलस</span></span
         ></a
       ><nav aria-label="Language"
         ><a href="?lang=en" data-language="en" lang="en">EN</a><i>/</i
-        ><a href="?lang=zh" data-language="zh" lang="zh">中文</a></nav
+        ><a href="?lang=zh" data-language="zh" lang="zh-CN">中文</a><i>/</i
+        ><a href="?lang=ja" data-language="ja" lang="ja">日本語</a><i>/</i
+        ><a href="?lang=hi" data-language="hi" lang="hi">हिन्दी</a></nav
       ></header
     >
     <main
@@ -46,10 +51,14 @@
                 ><p class="kicker"
                   ><i></i
                   ><span lang="en">Northern Bahamas · September 2019</span
-                  ><span lang="zh">北巴哈马 · 2019 年 9 月</span></p
+                  ><span lang="zh">北巴哈马 · 2019 年 9 月</span
+                  ><span lang="ja">バハマ北部 · 2019年9月</span
+                  ><span lang="hi">उत्तरी बहामास · सितंबर 2019</span></p
                 ><h1
                   ><span lang="en">Wind <i>&amp;</i><br /><em>Water</em></span
-                  ><span lang="zh">风眼<em>与</em><br />潮汐</span></h1
+                  ><span lang="zh">风眼<em>与</em><br />潮汐</span
+                  ><span lang="ja">風<em>と</em><br />潮流</span
+                  ><span lang="hi">हवा <em>और</em><br />जल</span></h1
                 ><p class="intro"
                   ><span lang="en"
                     >In the Bahamas, a storm turns around an eye that barely
@@ -57,15 +66,23 @@
                     headlands.</span
                   ><span lang="zh"
                     >在巴哈马，飓风绕着一个几乎不动的风眼旋转。在一条虚构的海峡里，潮水从两座岬角之间加速穿过。</span
+                  ><span lang="ja"
+                    >バハマでは、ほとんど動かない目のまわりを嵐が回り続けます。架空の海峡では、二つの岬のあいだを潮が勢いよく駆け抜けます。</span
+                  ><span lang="hi"
+                    >बहामास में एक तूफ़ान लगभग स्थिर आँख के चारों ओर घूमता है। एक काल्पनिक खाड़ी में ज्वार दो अंतरीपों के बीच तेज़ी से बहता है।</span
                   ></p
                 ></article
               ><article class="leaf" data-leaf="1" hidden
                 ><p class="kicker"
                   ><i></i><span lang="en">From one fix to the next</span
-                  ><span lang="zh">从一次定位到下一次</span></p
+                  ><span lang="zh">从一次定位到下一次</span
+                  ><span lang="ja">ひとつの観測点から次へ</span
+                  ><span lang="hi">एक बिंदु से अगले बिंदु तक</span></p
                 ><h2
                   ><span lang="en">The still<br /><em>eye.</em></span
-                  ><span lang="zh">风眼<br /><em>近乎静止。</em></span></h2
+                  ><span lang="zh">风眼<br /><em>近乎静止。</em></span
+                  ><span lang="ja">動かぬ<br /><em>台風眼。</em></span
+                  ><span lang="hi">स्थिर<br /><em>आँख।</em></span></h2
                 ><p class="intro"
                   ><span lang="en"
                     >Twelve hours separate two fixes over Grand Bahama. They lie
@@ -74,16 +91,24 @@
                   ><span lang="zh"
                     >在大巴哈马岛上空，两次风眼定位相隔十二小时，直线距离却只有
                     24 公里。第二次定位时，风暴最强持续风速仍达 105 节。</span
+                  ><span lang="ja"
+                    >グランドバハマ島上空で12時間を隔てた2回の観測点は、わずか24キロしか離れていません。2回目の観測でも最大持続風速は105ノットに達していました。</span
+                  ><span lang="hi"
+                    >ग्रैंड बहामा के ऊपर बारह घंटे के अंतर से लिए गए दो बिंदु केवल 24 किलोमीटर दूर हैं। दूसरे बिंदु पर भी तूफ़ान की अधिकतम स्थायी हवा 105 नॉट्स थी।</span
                   ></p
                 ></article
               ><article class="leaf" data-leaf="2" hidden
                 ><p class="kicker"
                   ><i></i
                   ><span lang="en">Selkie Sound · An idealised channel</span
-                  ><span lang="zh">塞尔基海峡 · 理想化水道</span></p
+                  ><span lang="zh">塞尔基海峡 · 理想化水道</span
+                  ><span lang="ja">セルキー海峡 · 理想化した水路</span
+                  ><span lang="hi">सेल्की साउंड · एक आदर्श जलमार्ग</span></p
                 ><h2
                   ><span lang="en">Through the<br /><em>narrows.</em></span
-                  ><span lang="zh">潮水<br /><em>穿过狭口。</em></span></h2
+                  ><span lang="zh">潮水<br /><em>穿过狭口。</em></span
+                  ><span lang="ja">狭まりを<br /><em>抜けて。</em></span
+                  ><span lang="hi">सँकरे मार्ग<br /><em>से होकर।</em></span></h2
                 ><p class="intro"
                   ><span lang="en"
                     >The banks draw together, from 240 metres across to 80. The
@@ -92,6 +117,10 @@
                   ><span lang="zh"
                     >两岸渐渐靠近，水道由 240 米收窄至 80
                     米。水深不变，同样多的水要从这里通过，流速就升到了三倍。</span
+                  ><span lang="ja"
+                    >両岸の幅は240メートルから80メートルへと狭まります。同じ水量が一定の深さを通るため、潮流の速さは3倍になります。</span
+                  ><span lang="hi"
+                    >किनारे 240 मीटर से सिमटकर 80 मीटर रह जाते हैं। समान गहराई पर वही पानी बीच से गुज़रता है, तो धारा की गति तीन गुना हो जाती है।</span
                   ></p
                 ></article
               ></div
@@ -99,7 +128,9 @@
               ><span class="turn-mark" aria-hidden="true">↕</span
               ><span
                 ><span lang="en">Scroll the chart</span
-                ><span lang="zh">滚动翻阅海图</span></span
+                ><span lang="zh">滚动翻阅海图</span
+                ><span lang="ja">スクロールして海図を読む</span
+                ><span lang="hi">चार्ट स्क्रॉल करें</span></span
               ><span class="leafmarks"
                 ><button
                   type="button"
@@ -118,7 +149,9 @@
                 ></button></span></div
             ><a class="skip" href="#screening"
               ><span lang="en">Go to the films</span
-              ><span lang="zh">直接看影片</span> ↓</a
+              ><span lang="zh">直接看影片</span
+              ><span lang="ja">映像へ進む</span
+              ><span lang="hi">फ़िल्मों पर जाएँ</span> ↓</a
             ></div
           >
           <figure class="chart"
@@ -157,19 +190,26 @@
         ><div class="inner"
           ><div class="rule"
             ><span lang="en">Screening room</span><span lang="zh">放映厅</span
+            ><span lang="ja">上映室</span><span lang="hi">स्क्रीनिंग रूम</span
             ><i></i><span>48″ + 38″</span></div
           ><h2
             ><span lang="en">Two charts in <em>motion.</em></span
-            ><span lang="zh">当海图<em>动起来。</em></span></h2
+            ><span lang="zh">当海图<em>动起来。</em></span
+            ><span lang="ja">動き出す<em>二つの海図。</em></span
+            ><span lang="hi">गति में <em>दो चार्ट।</em></span></h2
           ><div class="filmgrid"
             ><article class="film"
               ><div class="filmhead"
                 ><p class="kicker"
                   ><span lang="en">Northern Bahamas, 2019</span
-                  ><span lang="zh">北巴哈马，2019 年</span></p
+                  ><span lang="zh">北巴哈马，2019 年</span
+                  ><span lang="ja">バハマ北部、2019年</span
+                  ><span lang="hi">उत्तरी बहामास, 2019</span></p
                 ><h3
                   ><span lang="en">The Still Eye</span
-                  ><span lang="zh">几乎不动的风眼</span></h3
+                  ><span lang="zh">几乎不动的风眼</span
+                  ><span lang="ja">動かぬ台風眼</span
+                  ><span lang="hi">स्थिर आँख</span></h3
                 ></div
               >
               <video
@@ -188,11 +228,14 @@
               <div class="filmfoot"
                 ><span
                   >00:48 &nbsp;·&nbsp; <span lang="en">English</span
-                  ><span lang="zh">英语</span></span
+                  ><span lang="zh">英语</span><span lang="ja">英語</span
+                  ><span lang="hi">अंग्रेज़ी</span></span
                 ><a
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4"
                   ><span lang="en">1080p original ↓</span
-                  ><span lang="zh">1080p 原片 ↓</span></a
+                  ><span lang="zh">1080p 原片 ↓</span
+                  ><span lang="ja">1080p オリジナル ↓</span
+                  ><span lang="hi">1080p मूल फ़ाइल ↓</span></a
                 ></div
               ><p
                 ><span lang="en"
@@ -202,16 +245,24 @@
                   travelled.</span
                 ><span lang="zh"
                   >跟随多里安飓风每六小时一次的定位。环绕风眼的墨线用颜色表示风速，定位点之间越来越短的距离则记录风眼前行的速度。</span
+                ><span lang="ja"
+                  >ハリケーン・ドリアンの6時間ごとの中心位置を追います。インクの色が渦巻く風の速さを示し、点と点の縮まる間隔が中心の遅い移動を語ります。</span
+                ><span lang="hi"
+                  >हरिकेन डोरियन के हर छह घंटे के बिंदुओं का पीछा करें। स्याही का रंग घूमती हवा की गति बताता है, जबकि बिंदुओं के बीच घटती दूरी केंद्र की धीमी चाल दिखाती है।</span
                 ></p
               ></article
             ><article class="film"
               ><div class="filmhead"
                 ><p class="kicker"
                   ><span lang="en">Selkie Sound, an imagined coast</span
-                  ><span lang="zh">塞尔基海峡，一段虚构的海岸</span></p
+                  ><span lang="zh">塞尔基海峡，一段虚构的海岸</span
+                  ><span lang="ja">セルキー海峡、架空の海岸</span
+                  ><span lang="hi">सेल्की साउंड, एक काल्पनिक तट</span></p
                 ><h3
                   ><span lang="en">The Tidal Throat</span
-                  ><span lang="zh">潮过狭口</span></h3
+                  ><span lang="zh">潮过狭口</span
+                  ><span lang="ja">潮流の狭口</span
+                  ><span lang="hi">ज्वारीय संकरा मार्ग</span></h3
                 ></div
               >
               <video
@@ -230,11 +281,14 @@
               <div class="filmfoot"
                 ><span
                   >00:38 &nbsp;·&nbsp; <span lang="en">English</span
-                  ><span lang="zh">英语</span></span
+                  ><span lang="zh">英语</span><span lang="ja">英語</span
+                  ><span lang="hi">अंग्रेज़ी</span></span
                 ><a
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-tidal-throat.mp4"
                   ><span lang="en">1080p original ↓</span
-                  ><span lang="zh">1080p 原片 ↓</span></a
+                  ><span lang="zh">1080p 原片 ↓</span
+                  ><span lang="ja">1080p オリジナル ↓</span
+                  ><span lang="hi">1080p मूल फ़ाइल ↓</span></a
                 ></div
               ><p
                 ><span lang="en"
@@ -243,6 +297,10 @@
                   close in.</span
                 ><span lang="zh"
                   >沿同一股潮水穿过两个断面。将水深固定在十米，看看两岸靠近时，水会发生什么变化。</span
+                ><span lang="ja"
+                  >同じ潮流の二つの断面を行き来します。水深を10メートルに保ったまま、両岸が迫るとき何が起きるかを見てください。</span
+                ><span lang="hi"
+                  >एक ही ज्वार के दो अनुप्रस्थ काट के बीच चलें। पानी की गहराई दस मीटर स्थिर रखें और देखें किनारे पास आने पर क्या बदलता है।</span
                 ></p
               ></article
             ></div
@@ -253,12 +311,15 @@
         ><div class="inner"
           ><div class="rule"
             ><span lang="en">Sound room</span><span lang="zh">声音室</span
+            ><span lang="ja">サウンドルーム</span><span lang="hi">ध्वनि कक्ष</span
             ><i></i><span>♫</span></div
           ><div class="soundgrid"
             ><div
               ><h2
                 ><span lang="en">Listen to<br />the <em>paper.</em></span
-                ><span lang="zh">听见<em>纸张。</em></span></h2
+                ><span lang="zh">听见<em>纸张。</em></span
+                ><span lang="ja">紙の音を<br /><em>聴く。</em></span
+                ><span lang="hi">काग़ज़ को<br /><em>सुनें।</em></span></h2
               ><p
                 ><span lang="en"
                   >A pencil makes landfall. A tap sets a fix. Play the recorded
@@ -267,6 +328,10 @@
                 ><span lang="zh"
                   >铅笔落在海岸，轻敲标出定位点。可以单听纸面上的拟音，也可以听
                   Google Gemini 为两部影片分别生成的室内乐。</span
+                ><span lang="ja"
+                  >鉛筆が海岸線を描き、軽い打音が観測点を打つ。紙面の録音だけを聴くことも、Google Gemini が2作のために生成した室内楽を聴くこともできます。</span
+                ><span lang="hi"
+                  >पेंसिल तट पर उतरती है। हल्की थाप बिंदु अंकित करती है। रिकॉर्ड किए गए निशान अकेले सुनें या Google Gemini में बने दोनों चैम्बर संगीत सुनें।</span
                 ></p
               ></div
             ><div class="sounddesk"
@@ -277,9 +342,12 @@
                   aria-pressed="false"
                   ><b
                     ><span lang="en">The Still Eye</span
-                    ><span lang="zh">几乎不动的风眼</span></b
+                    ><span lang="zh">几乎不动的风眼</span
+                    ><span lang="ja">動かぬ台風眼</span
+                    ><span lang="hi">स्थिर आँख</span></b
                   ><span
-                    ><span lang="en">Score</span><span lang="zh">配乐</span>
+                    ><span lang="en">Score</span><span lang="zh">配乐</span
+                    ><span lang="ja">音楽</span><span lang="hi">संगीत</span>
                     <i aria-hidden="true">▷</i></span
                   ></button
                 ><button
@@ -288,9 +356,12 @@
                   aria-pressed="false"
                   ><b
                     ><span lang="en">The Still Eye</span
-                    ><span lang="zh">几乎不动的风眼</span></b
+                    ><span lang="zh">几乎不动的风眼</span
+                    ><span lang="ja">動かぬ台風眼</span
+                    ><span lang="hi">स्थिर आँख</span></b
                   ><span
-                    ><span lang="en">Foley</span><span lang="zh">拟音</span>
+                    ><span lang="en">Foley</span><span lang="zh">拟音</span
+                    ><span lang="ja">フォーリー</span><span lang="hi">फ़ोली</span>
                     <i aria-hidden="true">▷</i></span
                   ></button
                 ><button
@@ -299,9 +370,12 @@
                   aria-pressed="false"
                   ><b
                     ><span lang="en">The Tidal Throat</span
-                    ><span lang="zh">潮过狭口</span></b
+                    ><span lang="zh">潮过狭口</span
+                    ><span lang="ja">潮流の狭口</span
+                    ><span lang="hi">ज्वारीय संकरा मार्ग</span></b
                   ><span
-                    ><span lang="en">Score</span><span lang="zh">配乐</span>
+                    ><span lang="en">Score</span><span lang="zh">配乐</span
+                    ><span lang="ja">音楽</span><span lang="hi">संगीत</span>
                     <i aria-hidden="true">▷</i></span
                   ></button
                 ><button
@@ -310,9 +384,12 @@
                   aria-pressed="false"
                   ><b
                     ><span lang="en">The Tidal Throat</span
-                    ><span lang="zh">潮过狭口</span></b
+                    ><span lang="zh">潮过狭口</span
+                    ><span lang="ja">潮流の狭口</span
+                    ><span lang="hi">ज्वारीय संकरा मार्ग</span></b
                   ><span
-                    ><span lang="en">Foley</span><span lang="zh">拟音</span>
+                    ><span lang="en">Foley</span><span lang="zh">拟音</span
+                    ><span lang="ja">フォーリー</span><span lang="hi">फ़ोली</span>
                     <i aria-hidden="true">▷</i></span
                   ></button
                 ></div
@@ -335,12 +412,16 @@
         ><div class="inner"
           ><div class="rule"
             ><span lang="en">Chartmaker’s notes</span
-            ><span lang="zh">制图者手记</span><i></i></div
+            ><span lang="zh">制图者手记</span
+            ><span lang="ja">製図者のノート</span
+            ><span lang="hi">मानचित्रकार के नोट्स</span><i></i></div
           ><div class="notes"
             ><div
               ><h2
                 ><span lang="en">Reading the <em>ink.</em></span
-                ><span lang="zh">读懂<em>墨线。</em></span></h2
+                ><span lang="zh">读懂<em>墨线。</em></span
+                ><span lang="ja">インクを<em>読む。</em></span
+                ><span lang="hi">स्याही को <em>पढ़ना।</em></span></h2
               ></div
             ><div
               ><p
@@ -351,6 +432,10 @@
                   place.</span
                 ><span lang="zh"
                   >顺着一笔墨线读方向，对照图例的墨色读速度。海岸、定位点和移动的笔迹共用一张底图，转动视角时也依然对齐。</span
+                ><span lang="ja"
+                  >一本の線で向きをたどり、インクの色を速度凡例と照らし合わせます。海岸線、観測点、動く流線はすべて同じ地図を共有し、回転してもずれません。</span
+                ><span lang="hi"
+                  >दिशा के लिए एक रेखा का पीछा करें। गति कुंजी से स्याही का रंग पढ़ें। तटरेखा, बिंदु और चलती रेखाएँ एक ही नक्शे पर हैं, इसलिए चार्ट घूमने पर भी सब अपनी जगह रहते हैं।</span
                 ></p
               ><p
                 ><span lang="en"
@@ -360,60 +445,84 @@
                   and discharge.</span
                 ><span lang="zh"
                   >多里安的风眼定位和最大风速来自美国国家飓风中心。周围的流线由模型推算。塞尔基海峡则是一场固定水深与流量的理想化实验。</span
+                ><span lang="ja"
+                  >ドリアンの中心位置と最大風速は米国立ハリケーンセンターのデータに基づき、周囲の流線はモデル計算です。セルキー海峡は水深と流量を一定にした理想実験です。</span
+                ><span lang="hi"
+                  >डोरियन के केंद्र बिंदु और अधिकतम हवाएँ यूएस नेशनल हरिकेन सेंटर से हैं। आसपास की रेखाएँ एक मॉडल हैं। सेल्की साउंड स्थिर गहराई और प्रवाह का आदर्श प्रयोग है।</span
                 ></p
               >
               <details
                 ><summary
                   ><span lang="en">Sources &amp; recording credits</span
-                  ><span lang="zh">资料与录音署名</span></summary
+                  ><span lang="zh">资料与录音署名</span
+                  ><span lang="ja">出典と録音クレジット</span
+                  ><span lang="hi">स्रोत और रिकॉर्डिंग श्रेय</span></summary
                 ><p
                   ><a
                     href="https://www.nhc.noaa.gov/data/tcr/AL052019_Dorian.pdf"
                     ><span lang="en">NHC · Hurricane Dorian</span
-                    ><span lang="zh">美国国家飓风中心 · 多里安报告</span></a
+                    ><span lang="zh">美国国家飓风中心 · 多里安报告</span
+                    ><span lang="ja">NHC · ハリケーン・ドリアン</span
+                    ><span lang="hi">NHC · हरिकेन डोरियन</span></a
                   >
                   ·
                   <a href="https://www.naturalearthdata.com/about/terms-of-use/"
                     ><span lang="en">Natural Earth coastlines</span
-                    ><span lang="zh">Natural Earth 海岸线</span></a
+                    ><span lang="zh">Natural Earth 海岸线</span
+                    ><span lang="ja">Natural Earth 海岸線</span
+                    ><span lang="hi">Natural Earth तटरेखाएँ</span></a
                   >
                   ·
                   <a
                     href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
                     ><span lang="en">Mapzen terrain</span
-                    ><span lang="zh">Mapzen 地形</span></a
+                    ><span lang="zh">Mapzen 地形</span
+                    ><span lang="ja">Mapzen 地形</span
+                    ><span lang="hi">Mapzen भूभाग</span></a
                   ></p
                 ><p
                   ><span lang="en">Field chart inspiration</span
-                  ><span lang="zh">图志风格参考</span> ·
+                  ><span lang="zh">图志风格参考</span
+                  ><span lang="ja">海図スタイルの着想</span
+                  ><span lang="hi">फ़ील्ड चार्ट प्रेरणा</span> ·
                   <a
                     href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/flow-field/"
                     ><span lang="en">Lemo-Opuscar / Flow Field</span
-                    ><span lang="zh">Lemo-Opuscar / 流场风线</span></a
+                    ><span lang="zh">Lemo-Opuscar / 流场风线</span
+                    ><span lang="ja">Lemo-Opuscar / Flow Field</span
+                    ><span lang="hi">Lemo-Opuscar / Flow Field</span></a
                   ></p
                 ><p
                   >CC0 ·
                   <a href="https://freesound.org/people/OwlStorm/sounds/320151/"
                     ><span lang="en">OwlStorm / pencil</span
-                    ><span lang="zh">OwlStorm / 铅笔</span></a
+                    ><span lang="zh">OwlStorm / 铅笔</span
+                    ><span lang="ja">OwlStorm / 鉛筆</span
+                    ><span lang="hi">OwlStorm / पेंसिल</span></a
                   >
                   ·
                   <a
                     href="https://opengameart.org/content/various-paper-sound-effects"
                     ><span lang="en">Luckius / paper</span
-                    ><span lang="zh">Luckius / 纸张</span></a
+                    ><span lang="zh">Luckius / 纸张</span
+                    ><span lang="ja">Luckius / 紙</span
+                    ><span lang="hi">Luckius / काग़ज़</span></a
                   >
                   ·
                   <a href="https://opengameart.org/content/sound-effects-pack"
                     ><span lang="en">OwlishMedia / taps</span
-                    ><span lang="zh">OwlishMedia / 轻敲</span></a
+                    ><span lang="zh">OwlishMedia / 轻敲</span
+                    ><span lang="ja">OwlishMedia / 打音</span
+                    ><span lang="hi">OwlishMedia / थाप</span></a
                   ></p
                 ></details
               >
               <details
                 ><summary
                   ><span lang="en">Make a Streamline Atlas film</span
-                  ><span lang="zh">用流线图志制作影片</span></summary
+                  ><span lang="zh">用流线图志制作影片</span
+                  ><span lang="ja">Streamline Atlas の映画を作る</span
+                  ><span lang="hi">स्ट्रीमलाइन एटलस फ़िल्म बनाएँ</span></summary
                 ><film-agent-start
                   style-id="streamline-atlas"
                 ></film-agent-start
@@ -421,7 +530,9 @@
                   ><a
                     href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/streamline-atlas"
                     ><span lang="en">Open the style guide ↗</span
-                    ><span lang="zh">查看风格手册 ↗</span></a
+                    ><span lang="zh">查看风格手册 ↗</span
+                    ><span lang="ja">スタイルガイドを開く ↗</span
+                    ><span lang="hi">शैली गाइड खोलें ↗</span></a
                   ></p
                 ></details
               ></div
@@ -431,10 +542,12 @@
       ></main
     ><footer class="inner"
       ><a data-home href="../../../?lang=en#library"
-        >← <span lang="en">All styles</span><span lang="zh">全部风格</span></a
+        >← <span lang="en">All styles</span><span lang="zh">全部风格</span><span lang="ja">すべてのスタイル</span><span lang="hi">सभी शैलियाँ</span></a
       ><a href="#atlas"
         ><span lang="en">Back to the chart</span
-        ><span lang="zh">回到海图</span> ↑</a
+        ><span lang="zh">回到海图</span
+        ><span lang="ja">海図へ戻る</span
+        ><span lang="hi">चार्ट पर लौटें</span> ↑</a
       ></footer
     ></body
   ></html

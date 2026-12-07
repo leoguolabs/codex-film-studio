@@ -1,35 +1,58 @@
 import {makeBoard,phaseAt,starts} from './board.mjs';
 
+const LANGS=['en','zh','ja','hi'];
+const htmlLang={en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
 const plates=[
-  {lines:['LAST','POST'], slug:['LAST COLLECTION','最后一班收信'], clock:'16:59',
+  {lines:['LAST','POST'], slug:{en:'LAST COLLECTION',zh:'最后一班收信',ja:'最終集荷',hi:'आख़िरी डाक'}, clock:'16:59',
    en:['The last collection is at five. Nan’s birthday cake has one postbox to beat.','Scroll to post the letter'],
-   zh:['五点收信。寄给奶奶的生日蛋糕，还差一个投口。','向下滚动，把信投入邮筒']},
-  {lines:['FOR','NAN'], slug:['BIRTHDAY MAIL','寄给奶奶'], clock:'6 SEA LANE',
+   zh:['五点收信。寄给奶奶的生日蛋糕，还差一个投口。','向下滚动，把信投入邮筒'],
+   ja:['最終集荷は5時。おばあちゃんの誕生日ケーキが挑むポストはひとつ。','スクロールして手紙を投函'],
+   hi:['आख़िरी डाक शाम पाँच बजे है। नानी के जन्मदिन के केक को एक लेटरबॉक्स पार करना है।','चिट्ठी डालने के लिए स्क्रॉल करें']},
+  {lines:['FOR','NAN'], slug:{en:'BIRTHDAY MAIL',zh:'寄给奶奶',ja:'誕生日の郵便',hi:'जन्मदिन की डाक'}, clock:'6 SEA LANE',
    en:['An envelope slips through the door. Five candles rise out of a single fold.','Scroll to open the card'],
-   zh:['信封滑过门上的投口。奶奶打开卡片，五支蜡烛从折痕里立起来。','向下滚动，展开贺卡']},
-  {lines:['ZIP','TRIP'],slug:['SCARF IN THE TEETH','齿缝里的围巾'],clock:'PLATFORM',
+   zh:['信封滑过门上的投口。奶奶打开卡片，五支蜡烛从折痕里立起来。','向下滚动，展开贺卡'],
+   ja:['封筒がドアの郵便受けをくぐる。ひと折りから5本のろうそくが立ち上がる。','スクロールしてカードを開く'],
+   hi:['लिफ़ाफ़ा दरवाज़े से भीतर फिसलता है। एक ही तह से पाँच मोमबत्तियाँ उठ खड़ी होती हैं।','कार्ड खोलने के लिए स्क्रॉल करें']},
+  {lines:['ZIP','TRIP'],slug:{en:'SCARF IN THE TEETH',zh:'齿缝里的围巾',ja:'歯に噛んだマフラー',hi:'दाँतों में फँसा स्कार्फ़'},clock:'PLATFORM',
    en:['The train is here. A corner of the scarf is caught in the teeth. The slider stops.','Scroll to find the snag'],
-   zh:['火车进站，围巾的一角咬进齿缝。拉头停住了。','向下滚动，找到卡住的位置']},
-  {lines:['ALL','ABOARD'],slug:['TRAIN DEPARTING','列车即将离站'],clock:'DEPARTURE',
+   zh:['火车进站，围巾的一角咬进齿缝。拉头停住了。','向下滚动，找到卡住的位置'],
+   ja:['列車が来た。マフラーの端が歯に噛み、スライダーが止まる。','スクロールして引っかかりを探す'],
+   hi:['ट्रेन आ गई है। स्कार्फ़ का एक कोना दाँतों में फँस गया है। स्लाइडर रुक जाता है।','अड़चन खोजने के लिए स्क्रॉल करें']},
+  {lines:['ALL','ABOARD'],slug:{en:'TRAIN DEPARTING',zh:'列车即将离站',ja:'発車間近',hi:'ट्रेन छूट रही है'},clock:'DEPARTURE',
    en:['Back the slider up. Lift the cloth. Both rows of teeth slide home.','Scroll on to the films'],
-   zh:['拉头先退半步，围巾就能抽出来。两排齿重新合拢，赶上车了。','继续向下，观看两部短片']}
+   zh:['拉头先退半步，围巾就能抽出来。两排齿重新合拢，赶上车了。','继续向下，观看两部短片'],
+   ja:['スライダーを少し戻し、布を持ち上げる。二列の歯が滑らかに噛み合う。','このままスクロールして本編へ'],
+   hi:['स्लाइडर को थोड़ा पीछे करें। कपड़ा उठाएँ। दोनों पंक्तियाँ सहजता से बंद हो जाती हैं।','फ़िल्में देखने के लिए नीचे स्क्रॉल करें']}
 ];
 const $=selector=>document.querySelector(selector);
 const chapter=$('.journey'),plate=$('.plate'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const tabs=[...document.querySelectorAll('[data-stop]')];
 const words=[...document.querySelectorAll('[data-zh]')].map(el=>[el,el.textContent]);
-let language,visible=-1,manualProgress=0,frame=0,render=null;
-function languageFromURL(){
-  language=new URL(location.href).searchParams.get('lang')==='zh'?'zh':'en';
-  const chinese=language==='zh';
-  document.documentElement.lang=chinese?'zh-CN':'en';
-  document.title=chinese?'最后一班邮车 / 拉链之旅 · 象形运动图形':'Last Post / Zip Trip · Pictogram Motion';
-  for(const [el,en] of words)el.textContent=chinese?el.dataset.zh:en;
+let language='en',visible=-1,manualProgress=0,frame=0,render=null;
+function initialLang(){
+  const q=new URL(location.href).searchParams.get('lang');
+  if(LANGS.includes(q))return q;
+  try{const s=localStorage.getItem('film-studio-language');if(LANGS.includes(s))return s;}catch{}
+  return 'en';
+}
+const titles={
+  en:'Last Post / Zip Trip · Pictogram Motion',
+  zh:'最后一班邮车 / 拉链之旅 · 象形运动图形',
+  ja:'ラストポスト / ジップトリップ · ピクトグラム・モーション',
+  hi:'लास्ट पोस्ट / ज़िप ट्रिप · पिक्टोग्राम मोशन'
+};
+function applyLanguage(next,update=false){
+  language=LANGS.includes(next)?next:'en';
+  document.documentElement.lang=htmlLang[language];
+  document.title=titles[language]??titles.en;
+  for(const [el,en] of words)el.textContent=language==='en'?en:(el.dataset[language]??en);
   $('#library').href='../../../?lang='+language+'#library';
-  const switcher=$('#language'),url=new URL(location.href);url.searchParams.set('lang',chinese?'en':'zh');
-  switcher.textContent=chinese?'English':'中文';switcher.lang=chinese?'en':'zh';switcher.href=url.href;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
+  try{localStorage.setItem('film-studio-language',language);}catch{}
+  if(update){const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);}
   visible=-1;requestPaint();
 }
+function languageFromURL(){applyLanguage(initialLang());}
 function progress(){
   if(motion.matches)return manualProgress;
   const top=parseFloat(getComputedStyle(plate).top)||0;
@@ -38,10 +61,12 @@ function progress(){
 }
 function renderText(index){
   const item=plates[index];
+  const pair=item[language]??item.en;
   $('#line-one').textContent=item.lines[0];$('#line-two').textContent=item.lines[1];
-  $('#film-name').textContent=item.slug[language==='zh'?1:0];$('#stamp-time').textContent=item.clock;
-  $('#deck').textContent=item[language][0];
-  $('#gesture').textContent=motion.matches?(language==='zh'?'选择一个动作':'Choose a moment'):item[language][1];
+  $('#film-name').textContent=item.slug[language]??item.slug.en;$('#stamp-time').textContent=item.clock;
+  $('#deck').textContent=pair[0];
+  const chooseMoment={en:'Choose a moment',zh:'选择一个动作',ja:'場面を選ぶ',hi:'कोई पल चुनें'};
+  $('#gesture').textContent=motion.matches?(chooseMoment[language]??chooseMoment.en):pair[1];
   plate.dataset.scene=String(index);
   for(const [i,b] of tabs.entries())b.setAttribute('aria-pressed',String(i===index));
 }
@@ -67,10 +92,7 @@ function go(index){
   window.scrollTo({top:dest,behavior:'instant'});
 }
 for(const [index,b] of tabs.entries())b.addEventListener('click',()=>go(index));
-$('#language').addEventListener('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-  e.preventDefault();const url=new URL(location.href);url.searchParams.set('lang',language==='zh'?'en':'zh');history.pushState(null,'',url);languageFromURL();
-});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang,true)));
 window.addEventListener('popstate',languageFromURL);
 motion.addEventListener('change',()=>{manualProgress=starts[Math.max(0,visible)];visible=-1;requestPaint();});
 languageFromURL();
@@ -96,5 +118,6 @@ try{
   if(['screening','last','zip'].includes(hash))document.getElementById(hash).scrollIntoView();
   requestPaint();
 }catch{
-  $('#gesture').textContent=language==='zh'?'向下观看两部短片':'Scroll down for the films';
+  const fallbackScroll={en:'Scroll down for the films',zh:'向下观看两部短片',ja:'下にスクロールして本編を見る',hi:'फ़िल्मों के लिए नीचे स्क्रॉल करें'};
+  $('#gesture').textContent=fallbackScroll[language]??fallbackScroll.en;
 }

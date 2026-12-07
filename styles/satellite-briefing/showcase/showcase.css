@@ -3,8 +3,8 @@
 @font-face { font-family:Plex; src:url('/_projects/satellite-film/assets/fonts/IBMPlexMono-Regular.ttf'); font-display:swap; }
 :root {
   color-scheme:dark; --night:#091719; --ink:#eeeee3; --secondary:#acbcb6; --gold:#e9b980;
-  --line:#738f833c; --mono:Plex,ui-monospace,monospace; --serif:Atlas,Baskerville,"Songti SC",serif;
-  --sans:"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --line:#738f833c; --mono:Plex,ui-monospace,monospace; --serif:Atlas,Baskerville,"Songti SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",serif;
+  --sans:"Helvetica Neue","PingFang SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",Arial,sans-serif;
   --margin:clamp(24px,6vw,112px);
 }
 * { box-sizing:border-box; }

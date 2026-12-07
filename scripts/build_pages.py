@@ -73,7 +73,7 @@ def prepare_public_document(text, mounts, base_path, web_preview=False):
     home = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     notice = ('<aside style="padding:10px 18px;background:#eee7d8;color:#343258;'
               'font:14px/1.6 system-ui">'
-              f'<a style="color:inherit" href="{home}">All styles / 全部风格</a> · Online edition · '
+              f'<a style="color:inherit" href="{home}">All styles / 全部风格 / 全スタイル / सभी शैलियाँ</a> · Online edition · '
               'Films and review images are web previews. Full-resolution originals '
               'and review records remain in the local production. '
               '线上版为网络预览，原始分辨率素材和审阅记录保留在本地工程。</aside>')
@@ -320,9 +320,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
     (output / "docs/readme/frames.json").write_text(json.dumps({
-        "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh") if key in frame}
+        "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh", "title_ja", "title_hi") if key in frame}
                    for frame in frames],
-    }, indent=2) + "\n")
+    }, ensure_ascii=False, indent=2) + "\n")
     (output / "catalog-availability.json").write_text(json.dumps({
         "mode": "public",
         "pages": {page["id"]: page["access"] == "release"

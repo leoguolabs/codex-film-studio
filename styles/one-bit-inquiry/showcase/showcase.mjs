@@ -10,18 +10,30 @@ const video = $('#film');
 const audio = $('#audio');
 const soundButtons = [...document.querySelectorAll('[data-sound]')];
 const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/';
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
 const stations = [
-  {at:0, en:['The iron stair','A gloved hand finds the ladder.'], zh:['山梯','手扶铁梯，往高处走。']},
-  {at:.20, en:['The landing','Beyond the railing, the valley opens.'], zh:['站台','越过栏杆，山谷出现在脚下。']},
-  {at:.55, en:['The noon signal','Follow the mast to the ball above the roof.'], zh:['正午信号','顺着桅杆往上看，报时球还悬在屋顶上方。']},
-  {at:.91, en:['The plumb sight','The inspector raises the instrument.'], zh:['瞄准仪','调查员举起手中的仪器。']}
+  {at:0, en:['The iron stair','A gloved hand finds the ladder.'], zh:['山梯','手扶铁梯，往高处走。'], ja:['鉄の階段','手袋をはめた手が梯子をつかむ。'], hi:['लोहे की सीढ़ी','दस्ताने पहना हाथ सीढ़ी थामता है।']},
+  {at:.20, en:['The landing','Beyond the railing, the valley opens.'], zh:['站台','越过栏杆，山谷出现在脚下。'], ja:['踊り場','手すりの向こうに谷が開ける。'], hi:['चबूतरा','रेलिंग के पार घाटी खुलती है।']},
+  {at:.55, en:['The noon signal','Follow the mast to the ball above the roof.'], zh:['正午信号','顺着桅杆往上看，报时球还悬在屋顶上方。'], ja:['正午の信号','マストをたどると屋根の上に報時球が浮かぶ。'], hi:['दोपहर का सिग्नल','मस्तूल के ऊपर छत पर सिग्नल बॉल लटकी है।']},
+  {at:.91, en:['The plumb sight','The inspector raises the instrument.'], zh:['瞄准仪','调查员举起手中的仪器。'], ja:['照準器','捜査官が器具を掲げる。'], hi:['निशाना यंत्र','इंस्पेक्टर यंत्र ऊपर उठाता है।']}
 ];
 const phrases = {
   en:['Scroll to climb','Continue the climb','Enter the screening room','Original score','Recorded effects','Timber, ratchet & stone'],
-  zh:['滚动，登上山梯','继续向山顶走','进入放映室','原创配乐','现场拟音','木板、棘轮与落石']
+  zh:['滚动，登上山梯','继续向山顶走','进入放映室','原创配乐','现场拟音','木板、棘轮与落石'],
+  ja:['スクロールして登る','登り続ける','試写室へ入る','オリジナル音楽','収録フォーリー','木材、ラチェット、落石'],
+  hi:['चढ़ने के लिए स्क्रॉल करें','चढ़ाई जारी रखें','स्क्रीनिंग रूम में प्रवेश करें','मूल संगीत','रिकॉर्डेड फ़ोली','लकड़ी, रैचेट और पत्थर']
 };
-const choice = new URL(location.href).searchParams.get('lang');
-let lang = choice === 'en' || (choice !== 'zh' && !navigator.language.startsWith('zh')) ? 'en' : 'zh';
+function initialLang() {
+  const q = new URL(location.href).searchParams.get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('film-studio-language'); if (LANGS.includes(s)) return s; } catch {}
+  if (navigator.language.startsWith('zh')) return 'zh';
+  if (navigator.language.startsWith('ja')) return 'ja';
+  if (navigator.language.startsWith('hi')) return 'hi';
+  return 'en';
+}
+let lang = initialLang();
 let selectedSound = 'score';
 let stop = 0;
 let progress = 0;
@@ -30,51 +42,56 @@ let request = 0;
 let atlas;
 let sheets = [];
 let lastFrame = -1;
-const staticText = [...document.querySelectorAll('[data-en]')].map(node => [node,node.textContent,node.dataset.en]);
-const alternates = [...document.querySelectorAll('[data-alt-en]')].map(node => [node,node.alt,node.dataset.altEn]);
+const staticText = [...document.querySelectorAll('[data-en]')].map(node => [node, { zh: node.textContent, en: node.dataset.en, ja: node.dataset.ja, hi: node.dataset.hi }]);
+const alternates = [...document.querySelectorAll('[data-alt-en]')].map(node => [node, { zh: node.alt, en: node.dataset.altEn, ja: node.dataset.altJa, hi: node.dataset.altHi }]);
 const limit = value => Math.max(0,Math.min(1,value));
 function fieldNotes() {
-  const [title,note] = stations[stop][lang];
+  const [title,note] = (stations[stop][lang] ?? stations[stop].en);
   $('#station-name').textContent = title;
   $('#station-note').textContent = note;
-  $('#advance-text').textContent = phrases[lang][motion.matches || progress >= .94 ? 2 : progress < .13 ? 0 : 1];
+  const p = phrases[lang] ?? phrases.en;
+  $('#advance-text').textContent = p[motion.matches || progress >= .94 ? 2 : progress < .13 ? 0 : 1];
 }
 function soundLabel() {
-  $('#track-title').textContent = selectedSound === 'score' ? 'A Minute Held' : phrases[lang][5];
-  $('#track-title').lang = selectedSound === 'score' ? 'en' : lang;
-  $('#track-by').textContent = phrases[lang][selectedSound === 'score' ? 3 : 4];
+  const p = phrases[lang] ?? phrases.en;
+  $('#track-title').textContent = selectedSound === 'score' ? 'A Minute Held' : p[5];
+  $('#track-title').lang = selectedSound === 'score' ? 'en' : htmlLang[lang];
+  $('#track-by').textContent = p[selectedSound === 'score' ? 3 : 4];
   audio.setAttribute('aria-label',$('#track-title').textContent);
 }
-function language() {
-  const english = lang === 'en';
-  document.documentElement.lang = english ? 'en' : 'zh-CN';
-  document.title = english ? 'The Missing Minute at Black Fell · One-Bit Inquiry' : '黑岭消失的一分钟 · 双色探案';
-  document.querySelector('meta[name="description"]').content = english
-    ? 'Climb the stairs at Black Fell and investigate a missing minute in 1884. Watch the two-ink film, examine its evidence and hear the score and Foley.'
-    : '沿山梯登上黑岭缆车站，调查一宗发生在 1884 年的正午悬案。观看双色短片，翻阅证物，试听配乐与拟音。';
-  for (const [node,zh,en] of staticText) node.textContent = english ? en : zh;
-  for (const [node,zh,en] of alternates) node.alt = english ? en : zh;
-  for (const link of document.querySelectorAll('.library')) link.href = '../../../' + (english ? '' : 'zh/') + '#library';
-  const next = english ? 'zh' : 'en';
-  const address = new URL(location.href);
-  address.searchParams.set('lang', next);
-  const link = $('.language');
-  link.href = address.href;
-  link.textContent = english ? '中文' : 'EN';
-  link.lang = next;
-  link.setAttribute('aria-label', english ? '切换到中文' : 'Switch to English');
+const titles = {
+  en: 'The Missing Minute at Black Fell · One-Bit Inquiry',
+  zh: '黑岭消失的一分钟 · 双色探案',
+  ja: 'ブラック・フェル消えた1分間 · 1ビット捜査録',
+  hi: 'ब्लैक फ़ेल का लापता एक मिनट · वन-बिट जांच'
+};
+const descriptions = {
+  en: 'Climb the stairs at Black Fell and investigate a missing minute in 1884. Watch the two-ink film, examine its evidence and hear the score and Foley.',
+  zh: '沿山梯登上黑岭缆车站，调查一宗发生在 1884 年的正午悬案。观看双色短片，翻阅证物，试听配乐与拟音。',
+  ja: 'ブラック・フェルの階段を登り、1884年正午の消えた1分間を捜査する。2色短編映像、証拠、音楽とフォーリーを体験。',
+  hi: 'ब्लैक फ़ेल की सीढ़ियाँ चढ़ें और 1884 के लापता एक मिनट की जाँच करें। दो-रंगी फ़िल्म देखें, साक्ष्य परखें और संगीत व फ़ोली सुनें।'
+};
+function language(update = false) {
+  document.documentElement.lang = htmlLang[lang] ?? 'en';
+  document.title = titles[lang] ?? titles.en;
+  document.querySelector('meta[name="description"]').content = descriptions[lang] ?? descriptions.en;
+  for (const [node, map] of staticText) node.textContent = map[lang] ?? map.en;
+  for (const [node, map] of alternates) node.alt = map[lang] ?? map.en;
+  for (const link of document.querySelectorAll('.library')) link.href = '../../../?lang=' + lang + '#library';
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  try { localStorage.setItem('film-studio-language', lang); } catch {}
+  if (update) {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', url);
+  }
   fieldNotes();
   soundLabel();
 }
-$('.language').addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  lang = lang === 'en' ? 'zh' : 'en';
-  const url = new URL(location.href);
-  url.searchParams.set('lang',lang);
-  history.replaceState(history.state,'',url);
-  language();
-});
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  lang = LANGS.includes(b.dataset.lang) ? b.dataset.lang : 'en';
+  language(true);
+}));
 addEventListener('hashchange',language);
 function draw() {
   request = 0;

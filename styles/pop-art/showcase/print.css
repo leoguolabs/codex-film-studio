@@ -1,5 +1,5 @@
 @font-face{font-family:Press;src:url(press.woff2) format("woff2");font-display:swap}
-:root{--paper:#f7efda;--black:#1c2026;--red:#ed4437;--blue:#265cc3;--yellow:#ffcd32;--gutter:clamp(18px,5vw,88px);--display:Press,Impact,"Arial Black","PingFang SC","Microsoft YaHei",sans-serif;color:var(--black);background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+:root{--paper:#f7efda;--black:#1c2026;--red:#ed4437;--blue:#265cc3;--yellow:#ffcd32;--gutter:clamp(18px,5vw,88px);--display:Press,Impact,"Arial Black","PingFang SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;color:var(--black);background:var(--paper);font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",Arial,sans-serif}
 *{box-sizing:border-box}
 body,figure,h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:.22em}
@@ -12,7 +12,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible,a
 .brand{display:inline-flex;gap:.55rem;align-items:center;margin-right:auto;white-space:nowrap;letter-spacing:-.025em}
 .inkmark{width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:4px 1px var(--blue);margin-right:4px}
 .mast nav{display:flex;gap:clamp(12px,2.4vw,32px)}
-#lang{background:none;border:1px solid var(--black);padding:4px 9px;font-size:.8rem;font-weight:700;min-width:46px}
+.lang-switch{display:inline-flex;gap:4px;align-items:center}
+.lang-switch button{background:none;border:1px solid var(--black);padding:3px 7px;font-size:.76rem;font-weight:700}
+.lang-switch button[aria-pressed=true]{background:var(--black);color:var(--paper)}
 #cover{height:315vh;height:315svh;position:relative}
 .pin{position:sticky;top:0;min-height:calc(100vh - 58px);height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;background-color:var(--paper);background-image:radial-gradient(#67583719 .65px,transparent .85px);background-size:4px 5px}
 .cover-layout,.press-rail,.section-inner{width:min(1550px,100%);margin:auto;padding-left:var(--gutter);padding-right:var(--gutter)}

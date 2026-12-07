@@ -19,43 +19,66 @@ const poses = [
 ];
 const sequence = [2, 0, 4, 1, 5, 3];
 const records = $$(".record");
-const language = $("#language");
-let isChinese;
+const langButtons = $$(".lang-switch [data-lang]");
+const LANGS = ["en", "zh", "ja", "hi"];
+const HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+const TITLES = {
+  en: "Midnight Keynote · Codex Film Studio",
+  zh: "午夜发布会 · Codex Film Studio",
+  ja: "ミッドナイト・キーノート · Codex Film Studio",
+  hi: "मिडनाइट कीनोट · Codex Film Studio",
+};
+const ORBITAL_ARIA = {
+  en: "Six overlapping exposures from Starfold assemble into the Cinder Veil as you scroll",
+  zh: "六张有重叠星点的曝光底片随滚动拼成一片星云",
+  ja: "スクロールに合わせて『Starfold』の6枚の露光がシンダー・ヴェール星雲へと重なり合う",
+  hi: "स्क्रॉल करने पर Starfold के छह ओवरलैपिंग एक्सपोज़र मिलकर सिंडर वेल निहारिका बनाते हैं",
+};
+const EDIT_ARIA = {
+  en: "Four harbor camera strips slide into sync at the clap",
+  zh: "四条港口影像与拍板的波峰逐渐对齐",
+  ja: "4本の港湾カメラ映像がカチンコの音に合わせて同期する",
+  hi: "चार बंदरगाह कैमरा स्ट्रिप्स क्लैप की आवाज़ पर सिंक में आ जाती हैं",
+};
+let currentLang = "en";
 let pending = false;
 let waveData;
 
-function setLanguage() {
-  const url = new URL(location.href);
-  isChinese = url.searchParams.get("lang") === "zh";
-  document.documentElement.lang = isChinese ? "zh-CN" : "en";
-  language.lang = isChinese ? "en" : "zh-CN";
-  language.textContent = isChinese ? "English" : "中文";
-  language.setAttribute("aria-label", isChinese ? "Switch to English" : "切换中文");
-  url.searchParams.set("lang", isChinese ? "en" : "zh");
-  language.href = url.href;
-  for (const link of $$(".library, .brand"))
-    link.href = "../../../?lang=" + (isChinese ? "zh" : "en") + "#library";
-  $(".orbital").setAttribute(
-    "aria-label",
-    isChinese
-      ? "六张有重叠星点的曝光底片随滚动拼成一片星云"
-      : "Six overlapping exposures from Starfold assemble into the Cinder Veil as you scroll",
-  );
-  $(".edit-figure").setAttribute(
-    "aria-label",
-    isChinese ? "四条港口影像与拍板的波峰逐渐对齐" : "Four harbor camera strips slide into sync at the clap",
-  );
+function resolveLang() {
+  const param = new URL(location.href).searchParams.get("lang");
+  if (LANGS.includes(param)) return param;
+  try {
+    const saved = localStorage.getItem("codex-film-studio.lang");
+    if (LANGS.includes(saved)) return saved;
+  } catch {}
+  return "en";
 }
-language.addEventListener("click", (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const url = new URL(location.href);
-  url.searchParams.set("lang", isChinese ? "en" : "zh");
-  history.replaceState(null, "", url);
-  setLanguage();
-});
-window.addEventListener("popstate", setLanguage);
-window.addEventListener("hashchange", setLanguage);
+
+function setLanguage(lang) {
+  currentLang = LANGS.includes(lang) ? lang : resolveLang();
+  document.documentElement.lang = HTML_LANG[currentLang];
+  document.title = TITLES[currentLang] || TITLES.en;
+  for (const btn of langButtons)
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+  for (const link of $$(".library, .brand"))
+    link.href = "../../../?lang=" + currentLang + "#library";
+  $(".orbital").setAttribute("aria-label", ORBITAL_ARIA[currentLang] || ORBITAL_ARIA.en);
+  $(".edit-figure").setAttribute("aria-label", EDIT_ARIA[currentLang] || EDIT_ARIA.en);
+}
+for (const btn of langButtons) {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url);
+    try {
+      localStorage.setItem("codex-film-studio.lang", next);
+    } catch {}
+    setLanguage(next);
+  });
+}
+window.addEventListener("popstate", () => setLanguage());
+window.addEventListener("hashchange", () => setLanguage());
 setLanguage();
 
 function progress(section, pin) {

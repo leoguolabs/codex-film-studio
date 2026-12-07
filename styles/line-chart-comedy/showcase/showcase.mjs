@@ -35,6 +35,42 @@ const copy = {
     credits:'影片制作方法参考',reference:'图表动效参考 ↗',provenance:'来源说明',top:'回到顶部 ↑',
     chartAria:'动态折线图风格示意',chartDescription:'三条示意曲线，配有端点角色、事件卡片、漫画重音与镜头特写。这些曲线不代表真实观测数据。',
     headlineEvent:'给重要时刻，留一点空间。',headlineClose:'拉近一点，看见表情。',headlineEnd:'再回到，完整的图景。'
+  },
+  ja: {
+    skip:'本文へスキップ',back:'↖ すべてのスタイル',eyebrow:'グラフに、鼓動がある。',title:'線に、<br><em>性格を。</em>',name:'アニメーション折れ線グラフコメディ',
+    intro:'静かなグラフ。表情豊かな登場人物たち。線に事実を語らせ、小さな割り込みで個性を出しましょう。',start:'完成本編を見る ↓',studyTitle:'コメディの間の取り方を持つグラフ。',studyLabel:'インタラクティブ習作 · 14 秒',
+    chartTitle:'一本の線の解剖学。',chartSub:'解説用の曲線 · 実測値ではありません',seriesA:'系列 A',seriesB:'系列 B',seriesC:'系列 C',illustration:'スタイル演示',eventLabel:'注目すべき瞬間',eventTitle:'変化に文脈を与える。',eventSub:'登場し、落ち着き、読む時間を残す。',
+    headline:'小さな線、大きな個性。',noScript:'習作を再生するには JavaScript を有効にしてください。下のスタイルガイドはそのまま読めます。',play:'習作を再生',pause:'一時停止',replay:'↻ リプレイ',timelineLabel:'アニメーションタイムライン',
+    phase1:'伸ばしていく',phase2:'要点を示す',phase3:'寄って見る',phase4:'全体へ戻る',caption:'このスタイルの構成要素を示すオリジナルモーション習作です。実際の映像では独自のデータ、テーマ、出典を使用してください。',
+    grammarOver:'視覚言語',grammarTitle:'下地は精密に。<br>上は遊び心で。',grammarIntro:'グラフ自体は落ち着かせ、本当に見せるべき瞬間にエネルギーを注ぎます。',
+    rule1Title:'変化のための静かな舞台。',rule1Text:'寒色の紙面、角丸の白いカード、淡いグリッド、控えめな操作部。視聴者はずっと同じグラフの中に留まります。',
+    rule2Title:'先端こそが俳優。',rule2Text:'目線、まばたき、小さなのけぞり。キャラクターは観測点に結び付けたままにし、窮屈なときだけラベルを逃がします。',
+    rule3Title:'絶妙なタイミングの割り込み。',rule3Text:'縁取り見出し、イベントカード、短いコミックのアクセント。カメラを寄せ、意味を留めてから引きます。',
+    rhythmOver:'映像と音',rhythmTitle:'瞬間を、<br>しっかり着地させる。',rhythmText:'到着の小さなクリック、カードの風切り音、短いインパクトのあとに声の余白を。音楽は映像と一緒に呼吸させます。',
+    createOver:'あなたの次の映像',createTitle:'事実を持ち寄り、<br>リズムを見つける。',createText:'問いと信頼できる時系列データから始めましょう。変化を説明する出来事を選び、単位・推計・出典を明示します。',
+    status:'制作スターター',toolsTitle:'土台となるメソッド。',toolsText:'視覚ルール、空のデータ・タイムライン契約、フレーム確認ツール、エンコード連携を含みます。テーマに合わせてシーン描画・ナレーション・音楽を制作してください。',
+    copy:'コピー',copied:'コマンドをコピーしました。',copyFailed:'上のコマンドを選択してコピーしてください。',guide:'スタイルガイドを読む ↗',prompt:'制作プロンプトを見る ↗',files:'スターターを見る ↗',
+    credits:'映像制作手法の着想元',reference:'グラフモーション参考 ↗',provenance:'出典情報',top:'先頭へ戻る ↑',
+    chartAria:'アニメーション折れ線グラフのスタイル習作',chartDescription:'表情豊かな先端キャラクターを持つ3本の解説用曲線、イベントカード、コミックバースト、カメラのクローズアップ。実測データではありません。',
+    headlineEvent:'大切な瞬間に、少し余白を。',headlineClose:'もう少し寄って、表情を見る。',headlineEnd:'そして、全体像へ戻る。'
+  },
+  hi: {
+    skip:'मुख्य सामग्री पर जाएँ',back:'↖ सभी शैलियाँ',eyebrow:'चार्ट की अपनी धड़कन है।',title:'रेखाएँ जिनमें<br><em>किरदार है।</em>',name:'एनिमेटेड लाइन चार्ट कॉमेडी',
+    intro:'एक शांत चार्ट। बेहद अभिव्यक्तिपूर्ण किरदार। रेखाओं को तथ्य कहने दें और छोटे-छोटे विरामों को व्यक्तित्व दिखाने दें।',start:'पूरी फ़िल्म देखें ↓',studyTitle:'कॉमिक टाइमिंग वाला चार्ट।',studyLabel:'इंटरैक्टिव शैली अध्ययन · 14 सेकंड',
+    chartTitle:'एक रेखा की संरचना।',chartSub:'उदाहरण वक्र · वास्तविक माप नहीं',seriesA:'शृंखला A',seriesB:'शृंखला B',seriesC:'शृंखला C',illustration:'शैली प्रदर्शन',eventLabel:'एक महत्वपूर्ण क्षण',eventTitle:'बदलाव को संदर्भ दें।',eventSub:'प्रवेश करें। ठहरें। पढ़ने का समय दें।',
+    headline:'छोटी रेखाएँ। बड़ा व्यक्तित्व।',noScript:'अध्ययन चलाने के लिए JavaScript सक्षम करें। नीचे दी गई शैली गाइड बिना इसके भी पढ़ी जा सकती है।',play:'अध्ययन चलाएँ',pause:'रोकें',replay:'↻ फिर चलाएँ',timelineLabel:'एनिमेशन टाइमलाइन',
+    phase1:'इसे बढ़ने दें।',phase2:'मुख्य बात रखें।',phase3:'क़रीब से देखें।',phase4:'पूरी तस्वीर पर लौटें।',caption:'इस शैली के मूल तत्वों का एक मौलिक गति अध्ययन। अपनी फ़िल्म के लिए अपने अवलोकन, विषय और स्रोतों का उपयोग करें।',
+    grammarOver:'दृश्य भाषा',grammarTitle:'नीचे सटीकता।<br>ऊपर चुलबुलापन।',grammarIntro:'चार्ट को शांत रखें। ऊर्जा उस क्षण पर खर्च करें जो इसका हक़दार है।',
+    rule1Title:'बदलाव के लिए शांत मंच।',rule1Text:'शीतल काग़ज़, गोल किनारों वाला सफ़ेद कार्ड, हल्की ग्रिड और संयमित नियंत्रण। दर्शक उसी एक चार्ट के साथ बना रहता है।',
+    rule2Title:'सिरा ही अभिनेता है।',rule2Text:'एक नज़र, एक पलक, हल्का झटका। किरदार को उसके डेटा बिंदु से जोड़े रखें; जगह कम होने पर केवल लेबल खिसकाएँ।',
+    rule3Title:'सही समय पर एक विराम।',rule3Text:'आउटलाइन शीर्षक, इवेंट कार्ड और संक्षिप्त कॉमिक एक्सेंट। कैमरा क़रीब लाएँ, अर्थ को ठहरने दें, फिर पीछे हटें।',
+    rhythmOver:'चित्र + ध्वनि',rhythmTitle:'हर क्षण को<br>सटीक उतारें।',rhythmText:'आगमन पर हल्की टिक। कार्ड के लिए हल्का स्विश। संक्षिप्त आघात, फिर आवाज़ के लिए जगह। संगीत को चित्र के साथ साँस लेने दें।',
+    createOver:'आपकी अगली फ़िल्म',createTitle:'तथ्य लाएँ।<br>उनकी लय खोजें।',createText:'एक प्रश्न और विश्वसनीय डेटा शृंखला से शुरुआत करें। बदलाव समझाने वाली घटनाएँ चुनें। इकाइयाँ, अनुमान और स्रोत स्पष्ट रखें।',
+    status:'लेखन स्टार्टर',toolsTitle:'निर्माण की एक पद्धति।',toolsText:'दृश्य नियम, खाली डेटा और टाइमलाइन अनुबंध, फ़्रेम-समीक्षा उपकरण और एनकोडर समन्वय। अपने विषय के लिए दृश्य रेंडरर, नैरेशन और संगीत बनाएँ।',
+    copy:'कॉपी करें',copied:'कमांड कॉपी हो गया।',copyFailed:'ऊपर दिया गया कमांड चुनकर कॉपी करें।',guide:'शैली गाइड पढ़ें ↗',prompt:'क्रिएटिव प्रॉम्प्ट लें ↗',files:'स्टार्टर देखें ↗',
+    credits:'फ़िल्म निर्माण पद्धति की प्रेरणा',reference:'चार्ट-मोशन संदर्भ ↗',provenance:'स्रोत विवरण',top:'ऊपर जाएँ ↑',
+    chartAria:'एनिमेटेड लाइन चार्ट शैली अध्ययन',chartDescription:'अभिव्यक्तिपूर्ण सिरे वाले किरदारों के साथ तीन उदाहरण रेखाएँ, एक इवेंट कार्ड, एक कॉमिक बर्स्ट और कैमरा क्लोज़-अप। ये वक्र वास्तविक माप नहीं दर्शाते।',
+    headlineEvent:'महत्वपूर्ण क्षण को थोड़ी जगह दें।',headlineClose:'थोड़ा और क़रीब। थोड़ा और किरदार।',headlineEnd:'और फिर बड़ी तस्वीर पर वापस।'
   }
 };
 const $ = s => document.querySelector(s);
@@ -95,20 +131,29 @@ $('#replay').addEventListener('click',()=>{pause();state.time=0;play();});
 $('#timeline').addEventListener('input',e=>{const time=Number(e.target.value);pause();state.time=time;render();});
 document.querySelectorAll('[data-seek]').forEach(b=>b.addEventListener('click',()=>{pause();state.time=Number(b.dataset.seek);render();}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const pageTitles = {
+  en: 'Animated Line Chart Comedy — Codex Film Studio',
+  zh: '动态折线图喜剧 — Codex Film Studio',
+  ja: 'アニメーション折れ線グラフコメディ — Codex Film Studio',
+  hi: 'एनिमेटेड लाइन चार्ट कॉमेडी — Codex Film Studio'
+};
+const phasesAria = { en: 'Study chapters', zh: '演示章节', ja: '習作チャプター', hi: 'अध्ययन अध्याय' };
 function setLanguage(language){
-  state.language=language;document.documentElement.lang=language;
-  document.title=`${language==='zh'?'动态折线图喜剧':'Animated Line Chart Comedy'} — Codex Film Studio`;
+  state.language=['en','zh','ja','hi'].includes(language)?language:'en';
+  document.documentElement.lang=htmlLang[state.language];
+  document.title=pageTitles[state.language];
   document.querySelectorAll('[data-i18n]').forEach(n=>{n.innerHTML=t(n.dataset.i18n);});
-  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
-  document.querySelectorAll('[data-home]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',language);a.href=u.href;});
+  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===state.language)));
+  document.querySelectorAll('[data-home]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',state.language);a.href=u.href;});
   $('#chart-title').textContent=t('chartAria');$('#chart-description').textContent=t('chartDescription');$('#copy-status').textContent='';
-  $('.phases').setAttribute('aria-label',language==='zh'?'演示章节':'Study chapters');
-  const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);
-  try{localStorage.setItem('film-studio-language',language);}catch{/* Storage is optional. */}
+  $('.phases').setAttribute('aria-label',phasesAria[state.language]);
+  const url=new URL(location.href);url.searchParams.set('lang',state.language);history.replaceState(null,'',url);
+  try{localStorage.setItem('film-studio-language',state.language);}catch{/* Storage is optional. */}
   render();
 }
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language)));
 let language=new URLSearchParams(location.search).get('lang');
-if(!['en','zh'].includes(language)){try{language=localStorage.getItem('film-studio-language');}catch{}}
-setLanguage(language==='zh'?'zh':'en');
+if(!['en','zh','ja','hi'].includes(language)){try{language=localStorage.getItem('film-studio-language');}catch{}}
+setLanguage(['en','zh','ja','hi'].includes(language)?language:'en');
 // Deliberately wait for Play: no surprise motion, sound, or reduced-motion override.

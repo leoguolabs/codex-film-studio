@@ -11,9 +11,23 @@ const canvas = get('#sequence');
 const ctx = canvas.getContext('2d');
 const stops = [...document.querySelectorAll('[data-stop]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const dictionaries = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
+const dictionaries = [...document.querySelectorAll('[data-zh],[data-ja],[data-hi]')].map(node => [node, node.textContent]);
+const ariaNodes = [...document.querySelectorAll('[data-aria-zh],[data-aria-ja],[data-aria-hi]')];
+ariaNodes.forEach(node => { node.dataset.ariaEn ??= node.getAttribute('aria-label') ?? ''; });
+const langTags = {en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi'};
+const isolatedLabels = {en: 'Isolated tracks', zh: '独立声轨', ja: '個別トラック', hi: 'अलग ऑडियो ट्रैक'};
+const normalizeLang = value => {
+  const code = (value || '').toLowerCase();
+  if (/^zh(?:-|$)/.test(code)) return 'zh';
+  if (/^ja(?:-|$)/.test(code)) return 'ja';
+  if (/^hi(?:-|$)/.test(code)) return 'hi';
+  if (/^en(?:-|$)/.test(code)) return 'en';
+  return null;
+};
 const url = new URL(location.href);
-let lang = (url.searchParams.get('lang') || navigator.language).toLowerCase().startsWith('zh') ? 'zh' : 'en';
+let storedLang = null;
+try { storedLang = localStorage.getItem('codex-film-language') || localStorage.getItem('film-studio-language'); } catch {}
+let lang = normalizeLang(url.searchParams.get('lang')) || normalizeLang(storedLang) || normalizeLang(navigator.language) || 'en';
 let cuts = [], sheets = [], index = 0, frame = 0, pending = false;
 let film, stem = 0, chapter = -1;
 
@@ -115,7 +129,7 @@ function describe() {
     const b = button(tr(s.title), () => selectStem(i));
     b.setAttribute('aria-pressed', String(i === stem)); return b;
   }));
-  audio.setAttribute('aria-label', tr(film.title) + ' · ' + (lang === 'zh' ? '独立声轨' : 'Isolated tracks'));
+  audio.setAttribute('aria-label', tr(film.title) + ' · ' + (isolatedLabels[lang] ?? isolatedLabels.en));
 }
 screen.addEventListener('film-selected', ({detail}) => {
   film = detail; stem = 0;
@@ -136,23 +150,43 @@ for (const medium of [player, audio, excerpt]) medium.addEventListener('play', (
   for (const other of [player, audio, excerpt]) if (other !== medium) other.pause();
 });
 
+function setLanguage(nextLang) {
+  const normalized = normalizeLang(nextLang);
+  if (!normalized) return;
+  lang = normalized;
+  const address = new URL(location.href);
+  address.searchParams.set('lang', lang);
+  history.replaceState(null, '', address);
+  try { localStorage.setItem('codex-film-language', lang); } catch {}
+  translate();
+}
+
 function translate() {
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  dictionaries.forEach(([node, en]) => { node.textContent = lang === 'zh' ? node.dataset.zh : en; });
-  document.querySelectorAll('[data-aria-zh]').forEach(node => {
-    node.dataset.ariaEn ??= node.getAttribute('aria-label');
-    node.setAttribute('aria-label', lang === 'zh' ? node.dataset.ariaZh : node.dataset.ariaEn);
+  document.documentElement.lang = langTags[lang] || 'en';
+  dictionaries.forEach(([node, en]) => {
+    node.textContent = (lang === 'en' ? en : node.dataset[lang]) ?? en;
+  });
+  ariaNodes.forEach(node => {
+    const key = 'aria' + lang[0].toUpperCase() + lang.slice(1);
+    node.setAttribute('aria-label', (lang === 'en' ? node.dataset.ariaEn : node.dataset[key]) ?? node.dataset.ariaEn);
+  });
+  document.querySelectorAll('.lang-switch [data-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
   const toggle = get('#language');
-  toggle.textContent = lang === 'zh' ? 'English' : '中文';
-  toggle.lang = lang === 'zh' ? 'en' : 'zh-CN';
+  if (toggle) {
+    toggle.textContent = lang === 'zh' ? 'English' : '中文';
+    toggle.lang = lang === 'zh' ? 'en' : 'zh-CN';
+  }
   document.querySelectorAll('a.back').forEach(a => { a.href = '../../../?lang=' + lang + '#library'; });
   describe(); paint();
 }
-get('#language').addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  const address = new URL(location.href); address.searchParams.set('lang', lang);
-  history.replaceState(null, '', address); translate();
+document.querySelectorAll('.lang-switch [data-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
 });
+const legacyToggle = get('#language');
+if (legacyToggle) {
+  legacyToggle.addEventListener('click', () => setLanguage(lang === 'zh' ? 'en' : 'zh'));
+}
 canvas.hidden = true;
 translate();

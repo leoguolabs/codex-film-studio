@@ -16,10 +16,31 @@ function setOpeningPortrait(city) {
   }
 }
 document.querySelectorAll('[data-film] img').forEach(img => { img.src = plate(img.closest('button').dataset.film); });
+const LANGS = ['en','zh','ja','hi'];
+const LANG_ATTR = {en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
 const params = new URLSearchParams(location.search);
-let language = params.get('lang') === 'zh' || (!params.has('lang') && navigator.language.startsWith('zh')) ? 'zh' : 'en';
+function readStoredLang(){try{const v=localStorage.getItem('codex-film-lang');return LANGS.includes(v)?v:'';}catch{return '';}}
+function detectLang(){
+  if(LANGS.includes(params.get('lang'))) return params.get('lang');
+  const s=readStoredLang(); if(s) return s;
+  const n=(navigator.language||'').toLowerCase();
+  if(n.startsWith('zh')) return 'zh';
+  if(n.startsWith('ja')) return 'ja';
+  if(n.startsWith('hi')) return 'hi';
+  return 'en';
+}
+let language = detectLang();
 const titles = [...document.querySelectorAll('[data-zh]')].map(node => [node,node.textContent]);
-const translate = pair => pair[language==='zh'?1:0];
+const translate = pair => Array.isArray(pair) ? pair[language==='zh'?1:0] : (pair[language] ?? pair.en);
+const ui = {
+  pageTitle:{en:'City Symphony — Three City Films',zh:'城市交响曲 · 三城放映',ja:'都市交響曲 · 3都市上映',hi:'शहर सिम्फ़नी · तीन शहरों की फ़िल्में'},
+  timecode:{en:'Minutes, seconds, frames at 30 fps',zh:'分、秒、帧，每秒三十帧',ja:'分・秒・フレーム（30 fps）',hi:'मिनट, सेकंड, फ़्रेम (30 fps)'},
+  filmMix:{en:'Film mix',zh:'成片混音',ja:'本編ミックス',hi:'फ़िल्म मिक्स'},
+  closing:{en:'Closing transition',zh:'片尾转场',ja:'終幕トランジション',hi:'समापन संक्रमण'},
+  projAria:{en:'Use the scroll wheel to run real film frames forward and backward',zh:'用滚轮正放或倒放成片的真实画格',ja:'スクロールホイールで本編の実フレームを前後に送る',hi:'असली फ़िल्म फ़्रेम आगे-पीछे चलाने के लिए स्क्रॉल करें'},
+  cityAria:{en:'Choose a city for the prologue',zh:'选择序幕中的城市',ja:'プロローグの都市を選ぶ',hi:'प्रस्तावना के लिए शहर चुनें'},
+  loadError:{en:'The programme could not load. Reload to choose another city.',zh:'片单加载失败，刷新后可重新选片。',ja:'プログラムを読み込めませんでした。再読み込みして別の都市を選んでください。',hi:'प्रोग्राम लोड नहीं हो सका। दूसरा शहर चुनने के लिए पेज रीलोड करें।'}
+};
 const films = {
   'chongqing':{
     name:['Chongqing','重庆'], synopsis:['At Liziba, a train disappears into a block of flats. Down by the Jialing, another street begins several floors below.','在李子坝，列车钻进一栋居民楼。走到嘉陵江边抬头看，刚才那条街已经高出好几层。'],
@@ -79,7 +100,7 @@ function labelCue(name, frame) {
   select('stage-caption').textContent=translate(sharedCues[name] || phrases[active][name]);
   select('cut-time').textContent = frame===null ? '' :
     [Math.floor(frame/1800), Math.floor(frame/30)%60, frame%30].map(n=>String(n).padStart(2,'0')).join(':');
-  select('cut-time').title=translate(['Minutes, seconds, frames at 30 fps','分、秒、帧，每秒三十帧']);
+  select('cut-time').title=translate(ui.timecode);
   select('match-cut').hidden=frame===null;
 }
 function playFrom(seconds) {
@@ -100,9 +121,9 @@ function drawFilm(changeMedia=false) {
   select('archive-caption').textContent=translate(text.archive);select('archive-note').textContent=translate(text.note);
   select('line').textContent='“'+item.line+'”';select('line').lang='en';select('line-source').textContent=translate(text.lineCredit);
   select('sound-note').textContent=translate(text.sound);select('score-title').textContent=item.scoreTitle;
-  select('coda-window').textContent=translate(['Film mix','成片混音'])+' · '+clock(item.codaStart)+' – '+clock(item.codaStart+item.codaLength);
+  select('coda-window').textContent=translate(ui.filmMix)+' · '+clock(item.codaStart)+' – '+clock(item.codaStart+item.codaLength);
   select('credits').href='credits.html?lang='+language+'#'+active;
-  player.setAttribute('aria-label',item.title);score.setAttribute('aria-label',item.scoreTitle);coda.setAttribute('aria-label',translate(['Closing transition','片尾转场'])+' · '+item.title);
+  player.setAttribute('aria-label',item.title);score.setAttribute('aria-label',item.scoreTitle);coda.setAttribute('aria-label',translate(ui.closing)+' · '+item.title);
   document.querySelectorAll('[data-film]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.film===active)));
   select('chapter-list').replaceChildren(...text.cuts.map(([time,en,zh])=>{
     const b=document.createElement('button');b.type='button';b.className='chapter';
@@ -121,18 +142,19 @@ function drawFilm(changeMedia=false) {
   }
 }
 function setLanguage() {
-  document.documentElement.lang=language;document.title=translate(['City Symphony — Three City Films','城市交响曲 · 三城放映'])+' · Codex Film Studio';
-  titles.forEach(([el,en])=>el.textContent=language==='zh'?el.dataset.zh:en);
-  const other=language==='zh'?'en':'zh', langLink=select('language'),url=new URL(location.href);
-  url.searchParams.set('lang',other);url.searchParams.set('film',active);langLink.href=url;langLink.textContent=other==='en'?'EN':'中文';langLink.lang=other;langLink.hreflang=other;
+  document.documentElement.lang=LANG_ATTR[language]||'en';
+  document.title=translate(ui.pageTitle)+' · Codex Film Studio';
+  titles.forEach(([el,en])=>el.textContent=el.dataset[language]||en);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
   document.querySelectorAll('a.brand').forEach(el=>el.href='../../../?lang='+language);
   document.querySelectorAll('a.library').forEach(el=>el.href='../../../?lang='+language+'#library');
-  select('projection-frame').parentElement.setAttribute('aria-label',translate(['Use the scroll wheel to run real film frames forward and backward','用滚轮正放或倒放成片的真实画格']));
-  document.querySelector('.city-selector').setAttribute('aria-label',translate(['Choose a city for the prologue','选择序幕中的城市']));
+  select('projection-frame').parentElement.setAttribute('aria-label',translate(ui.projAria));
+  document.querySelector('.city-selector').setAttribute('aria-label',translate(ui.cityAria));
   document.querySelectorAll('[data-prologue]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.prologue===active)));
+  try{localStorage.setItem('codex-film-lang',language);}catch{}
   labelCue(phase,sourceFrame);drawFilm();
 }
-select('language').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();language=language==='zh'?'en':'zh';setURL();setLanguage()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.lang;setURL();setLanguage();}));
 function chooseCity(id) {
   if (id===active) return;
   active=id;
@@ -162,5 +184,5 @@ try {
   const response=await fetch('media/films.json');if(!response.ok)throw Error(response.status);
   ({films:entries}=await response.json());drawFilm(true);
 } catch {
-  const state=select('load-state');state.hidden=false;state.textContent=translate(['The programme could not load. Reload to choose another city.','片单加载失败，刷新后可重新选片。']);
+  const state=select('load-state');state.hidden=false;state.textContent=translate(ui.loadError);
 }

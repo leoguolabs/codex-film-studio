@@ -3,9 +3,9 @@
 @font-face{font-family:Pencil;src:url("../starter/fonts/KleeLatin.ttf") format("truetype");font-display:swap}
 :root{
   --ink:#283021;--red:#83432b;--paper:#f6efdf;--night:#253226;--faint:#bdaf93;
-  --book:Field,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
-  --hand:Pencil,"Kaiti SC",STKaiti,"Songti SC",serif;
-  --ui:system-ui,-apple-system,"PingFang SC",sans-serif;
+  --book:Field,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",Georgia,serif;
+  --hand:Pencil,"Kaiti SC",STKaiti,"Songti SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",serif;
+  --ui:system-ui,-apple-system,"PingFang SC","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;
   color-scheme:light;font:16px/1.65 var(--ui);
 }
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}
@@ -42,7 +42,7 @@ img{display:block}button{border:0}button:disabled{cursor:default}
 .opening{z-index:2;pointer-events:none}.opening a,.opening button{pointer-events:auto}
 .imprint,.language{position:absolute;top:max(24px,env(safe-area-inset-top));font:14px/1.2 var(--hand);letter-spacing:.035em}
 .imprint{left:clamp(24px,5.8vw,110px);display:flex;align-items:center;gap:12px;color:#46503a}.imprint a,.language button,.skip-flight{color:inherit;text-decoration:none}
-.imprint .sep{opacity:.55}.language{right:clamp(20px,4vw,76px)}.language button{font:inherit;border:1px solid #74674e66;border-radius:50%;padding:5px 10px;line-height:1.15;background:#f7edd4e8;color:#474a37}
+.imprint .sep{opacity:.55}.language{right:clamp(20px,4vw,76px);display:flex;gap:4px}.language button{font:inherit;border:1px solid #74674e66;border-radius:14px;padding:4px 8px;line-height:1.15;background:#f7edd4e8;color:#474a37;font-size:12px}.language button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .title-block{position:absolute;top:clamp(95px,25%,270px);left:clamp(24px,7vw,150px);max-width:46%}
 .medium,.pencil-note{font:16px/1.35 var(--hand);color:var(--red)}
 h1{font-size:clamp(88px,min(9.9vw,16vh),176px);line-height:.84;letter-spacing:-.045em;margin:17px 0 22px}

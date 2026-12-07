@@ -19,7 +19,7 @@
   --line: #ffffff24;
   --mono: "Stage Mono", ui-monospace, monospace;
   --edge: clamp(24px, 5.8vw, 98px);
-  font-family: Keynote, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: Keynote, "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
   background: #090c13;
   color: var(--paper);
 }
@@ -73,7 +73,17 @@ summary {
   transform: none;
 }
 html:lang(en) span[lang="zh-CN"],
-html:lang(zh-CN) span[lang="en"] {
+html:lang(en) span[lang="ja"],
+html:lang(en) span[lang="hi"],
+html:lang(zh-CN) span[lang="en"],
+html:lang(zh-CN) span[lang="ja"],
+html:lang(zh-CN) span[lang="hi"],
+html:lang(ja) span[lang="en"],
+html:lang(ja) span[lang="zh-CN"],
+html:lang(ja) span[lang="hi"],
+html:lang(hi) span[lang="en"],
+html:lang(hi) span[lang="zh-CN"],
+html:lang(hi) span[lang="ja"] {
   display: none;
 }
 .sitehead {
@@ -133,11 +143,25 @@ nav a:hover,
 .downloads a:hover {
   color: var(--gold);
 }
-#language {
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border-left: 1px solid var(--line);
-  padding-left: clamp(15px, 2.5vw, 38px);
+  padding-left: clamp(12px, 2vw, 28px);
   font-family: var(--mono);
   font-size: 11px;
+}
+.lang-switch button {
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: var(--dim);
+}
+.lang-switch button:hover,
+.lang-switch button[aria-pressed="true"] {
+  color: var(--gold);
 }
 .sky-run,
 .harbor-run {

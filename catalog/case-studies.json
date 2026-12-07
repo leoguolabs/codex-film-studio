@@ -109,36 +109,142 @@
         }
       ]
     },
+    "ja": {
+      "title": "公開入力からホワイトボード解説サンプルを再構築する",
+      "description": "Codex Film Studio の3分間ホワイトボード・サンプルについて、公開音声・タイムライン・編集可能なシーンコード・レンダリング手順と検証範囲をたどります。",
+      "sections": [
+        {
+          "id": "sample",
+          "heading": "公開サンプルについて",
+          "paragraphs": [
+            "『Does AI Help You Learn?』はホワイトボード解説スタイルを採用し、1枚の連続するボード、手書きの概念図、動くマーカー、線画キャラクターで画面を構成しています。本ケーススタディは公開済みの3分間英語版を扱い、プロジェクトメンテナーの LeoGuoLabs が執筆しています。",
+            "v0.1.0 で固定された再生ファイルの実測値は、180秒・1920 × 1080・24 fps・H.264 映像・48 kHz ステレオ AAC 音声、ファイルサイズ 32,014,920 バイトです。これは公開ファイルの実測値であり、すべてのスタイルに共通する書き出し保証値ではありません。"
+          ]
+        },
+        {
+          "id": "inputs",
+          "heading": "入力素材と動作環境",
+          "paragraphs": [
+            "下記リンク先のコードリビジョンの完全なチェックアウトに加え、SHA-256 で固定された whiteboard-short-inputs.tar.gz と MP4 を使用します。入力アーカイブには 18 本のナレーション WAV、音声マニフェスト、timeline.json、字幕、media/asr/review.json が含まれ、ソースコード・フォント・楽器サンプルはリポジトリ内にあります。",
+            "記録されている環境は Apple Silicon macOS、Node 24、Python、FFmpeg 8 です。ロックされた npm 依存関係と studio の requirements.txt を仮想環境にインストールします。既存音声の再生リプレイには収録済み音声で足りますが、新規ナレーションには利用可能な音声サービスまたは外部音声ファイルが必要です（認証情報は同梱されていません）。"
+          ]
+        },
+        {
+          "id": "composition",
+          "heading": "編集可能なプロジェクトの構成",
+          "paragraphs": [
+            "content/narration.json に原稿、src/film.mjs に短編のコンポジションが収められ、media/timeline.json がナレーション・字幕・映像クロックを同期させます。長尺版は独自の content ディレクトリと src/long-film.mjs を持つため、短編の入力と混用できません。",
+            "新しいテーマを制作する場合は、独立した外部プロジェクトを作成し、ナレーションとシーンの両方を書き直してください。映像・音声・字幕・カメラ・効果音は単一のタイムラインで管理します。字幕だけを差し替えても作品の翻案にはなりません。"
+          ]
+        },
+        {
+          "id": "render",
+          "heading": "入力から出力までの手順",
+          "paragraphs": [
+            "Codex にリポジトリ内のホワイトボード再構築手順を実行させます。以下のコマンドは独立したチェックアウトを使うため、保持されている制作プロジェクトを上書きしません。fetch_demo.py は展開前に Release ファイルのサイズと SHA-256 を検証します。",
+            "8秒間のコマンドは映像プレビュー用です。その後 build.py がシーン検証・レンダリング・音声ミックス・メタデータ書き出し・納品チェックを実行します。--skip-atlases はアトラス生成を省略するだけで、視覚確認や試聴確認の完了を意味しません。"
+          ],
+          "code": "git clone https://github.com/leoguolabs/codex-film-studio.git whiteboard-replay\ncd whiteboard-replay\ngit checkout a331a949c97f7350084e0f84630c80538cf81621\npython3 scripts/fetch_demo.py --edition short\ncd styles/whiteboard/studio\nnpm ci\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\nnode scripts/render.mjs --start 0 --end 8 --width 960 --out media/preview.mp4\n.venv/bin/python scripts/build.py --skip-atlases"
+        },
+        {
+          "id": "verification",
+          "heading": "検証の根拠と範囲の制限",
+          "paragraphs": [
+            "リンク先リビジョンのレジストリには public-inputs-and-repository、利用可能なシーンレンダラー、および sample_rebuild: clip が記録されています。これは抜粋リビルドの記録であり、新規のフル本編リプレイ保証ではありません。Release 内の media/asr/review.json は音声認識とアライメントの記録であり、画質や主観的な聴感を保証するものではありません。",
+            "本ウォークスルーは公開アセットの同一性と再生ファイルのメタデータを検証したものであり、新規の本編完全リビルド・バイト単位の一致・全編の視覚レビューや試聴レビュー・制作コストやレンダリング時間の計測を主張するものではありません。レンダラーやエンコーダーのバージョンにより出力は変わり得ます。下記のソースとレビュー方法から対象範囲を確認してください。"
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "title": "सार्वजनिक इनपुट से व्हाइटबोर्ड एक्सप्लेनर सैंपल का पुनर्निर्माण",
+      "description": "Codex Film Studio के तीन-मिनट के व्हाइटबोर्ड सैंपल को रिलीज़ किए गए ऑडियो और टाइमिंग से लेकर संपादन-योग्य सीन, रेंडरिंग चरणों और स्पष्ट सत्यापन सीमाओं तक समझें।",
+      "sections": [
+        {
+          "id": "sample",
+          "heading": "प्रकाशित सैंपल फ़िल्म",
+          "paragraphs": [
+            "“Does AI Help You Learn?” व्हाइटबोर्ड एक्सप्लेनर शैली में बनी है: एक स्थायी बोर्ड, हाथ से लिखे विचार, चलते मार्कर और रेखाओं वाले पात्र। यह वॉकथ्रू प्रकाशित तीन-मिनट के अंग्रेज़ी संस्करण को कवर करता है और प्रोजेक्ट मेंटेनर LeoGuoLabs द्वारा लिखा गया है।",
+            "v0.1.0 की पिन की गई प्लेबैक फ़ाइल 180 सेकंड, 1920 × 1080, 24 fps, H.264 वीडियो और 48 kHz स्टीरियो AAC ऑडियो है, जिसका आकार 32,014,920 बाइट्स है। ये सार्वजनिक फ़ाइल के वास्तविक माप हैं, हर शैली के लिए तय एक्सपोर्ट वादा नहीं।"
+          ]
+        },
+        {
+          "id": "inputs",
+          "heading": "इनपुट और वातावरण",
+          "paragraphs": [
+            "लिंक किए गए कोड रिवीज़न के पूर्ण चेकआउट के साथ SHA-256-पिन किए गए whiteboard-short-inputs.tar.gz और MP4 का उपयोग करें। इनपुट आर्काइव में 18 नैरेशन WAV फ़ाइलें, ऑडियो मैनिफ़ेस्ट, timeline.json, कैप्शन और media/asr/review.json शामिल हैं। सोर्स कोड, फ़ॉन्ट और वाद्य सैंपल रिपॉज़िटरी में हैं।",
+            "दस्तावेज़ित वातावरण Apple Silicon macOS, Node 24, Python और FFmpeg 8 है। लॉक किए गए npm डिपेंडेंसी और studio के requirements.txt को वर्चुअल एनवायरनमेंट में इंस्टॉल करें। रीप्ले के लिए मौजूदा रिकॉर्डेड आवाज़ पर्याप्त है; नए नैरेशन के लिए उपलब्ध वॉइस सर्विस या इम्पोर्टेड ऑडियो चाहिए। कोई क्रेडेंशियल बंडल नहीं किया गया है।"
+          ]
+        },
+        {
+          "id": "composition",
+          "heading": "संपादन-योग्य फ़िल्म की संरचना",
+          "paragraphs": [
+            "content/narration.json में स्क्रिप्ट है और src/film.mjs में शॉर्ट-फ़िल्म कंपोज़िशन। media/timeline.json नैरेशन, कैप्शन और पिक्चर क्लॉक को एक साथ मिलाता है। लॉन्ग एडिशन की अपनी अलग content डायरेक्टरी और src/long-film.mjs है, इसलिए उसे शॉर्ट एडिशन की जगह इस्तेमाल नहीं करना चाहिए।",
+            "नए विषय के लिए एक स्वतंत्र बाहरी प्रोजेक्ट बनाएँ और नैरेशन व सीन दोनों को नया लिखें। चित्र, आवाज़, कैप्शन, कैमरा और ध्वनि को एक ही टाइमलाइन पर रखें। केवल कैप्शन बदलने से फ़िल्म रूपांतरित नहीं होती।"
+          ]
+        },
+        {
+          "id": "render",
+          "heading": "इनपुट से आउटपुट तक",
+          "paragraphs": [
+            "Codex से रिपॉज़िटरी के व्हाइटबोर्ड रीबिल्ड निर्देशों का पालन करने को कहें। नीचे दिए गए कमांड एक अलग चेकआउट का उपयोग करते हैं ताकि जनरेट की गई मीडिया किसी संरक्षित प्रोजेक्ट को ओवरराइट न करे। fetch_demo.py इनपुट इंस्टॉल करने से पहले Release आकार और SHA-256 की जाँच करता है।",
+            "आठ-सेकंड का कमांड केवल पिक्चर प्रीव्यू बनाता है। इसके बाद build.py सीन सत्यापित करता है, रेंडर करता है, ध्वनि मिक्स करता है, मेटाडेटा एक्सपोर्ट करता है और डिलीवरी जाँच चलाता है। --skip-atlases केवल एटलस निर्माण छोड़ता है; यह दृश्य या श्रवण समीक्षा को पूर्ण घोषित नहीं करता।"
+          ],
+          "code": "git clone https://github.com/leoguolabs/codex-film-studio.git whiteboard-replay\ncd whiteboard-replay\ngit checkout a331a949c97f7350084e0f84630c80538cf81621\npython3 scripts/fetch_demo.py --edition short\ncd styles/whiteboard/studio\nnpm ci\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\nnode scripts/render.mjs --start 0 --end 8 --width 960 --out media/preview.mp4\n.venv/bin/python scripts/build.py --skip-atlases"
+        },
+        {
+          "id": "verification",
+          "heading": "साक्ष्य और सीमाएँ",
+          "paragraphs": [
+            "लिंक किए गए रिवीज़न की रजिस्ट्री में public-inputs-and-repository, उपलब्ध सीन रेंडरर और sample_rebuild: clip दर्ज है। यह एक अंश-पुनर्निर्माण (excerpt-rebuild) रिकॉर्ड है, नया पूर्ण-फ़िल्म रीप्ले प्रमाणपत्र नहीं। Release का media/asr/review.json वाक्-पहचान और टाइमिंग संरेखण दर्ज करता है; यह दृश्य गुणवत्ता या व्यक्तिपरक श्रवण अनुभव प्रमाणित नहीं करता।",
+            "यह वॉकथ्रू सार्वजनिक एसेट की पहचान और प्लेबैक-फ़ाइल मेटाडेटा की पुष्टि करता है। यह नए पूर्ण रीबिल्ड, बाइट-समान एनकोडिंग, पूरी फ़िल्म की दृश्य या श्रवण समीक्षा, अथवा उत्पादन लागत व रेंडर समय का दावा नहीं करता। रेंडरर और एनकोडर संस्करण बदलने से आउटपुट बदल सकता है।"
+          ]
+        }
+      ]
+    },
     "sources": [
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/styles.json",
         "en": "Capability record at the audited revision",
-        "zh": "核查版本的能力记录"
+        "zh": "核查版本的能力记录",
+        "ja": "監査対象リビジョンにおける機能記録",
+        "hi": "समीक्षित रिवीज़न पर क्षमता रिकॉर्ड"
       },
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/styles/whiteboard/demo-assets.json",
         "en": "Release file sizes, checksums and download URLs",
-        "zh": "Release 大小、校验值与下载地址"
+        "zh": "Release 大小、校验值与下载地址",
+        "ja": "Release ファイルサイズ・チェックサム・ダウンロード URL",
+        "hi": "Release फ़ाइल आकार, चेकसम और डाउनलोड URL"
       },
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/styles/whiteboard/studio/src/film.mjs",
         "en": "Editable scene composition",
-        "zh": "可编辑场景源码"
+        "zh": "可编辑场景源码",
+        "ja": "編集可能なシーン構成コード",
+        "hi": "संपादन-योग्य सीन कंपोज़िशन"
       },
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/styles/whiteboard/studio/scripts/build.py",
         "en": "Build and technical checks",
-        "zh": "构建与技术检查"
+        "zh": "构建与技术检查",
+        "ja": "ビルドおよび技術検証スクリプト",
+        "hi": "बिल्ड और तकनीकी जाँच"
       },
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/methods/reproduction.md",
         "en": "Reproduction and review boundaries",
-        "zh": "复现与审阅范围"
+        "zh": "复现与审阅范围",
+        "ja": "再現とレビューの境界条件",
+        "hi": "पुनरुत्पादन और समीक्षा की सीमाएँ"
       },
       {
         "url": "https://github.com/leoguolabs/codex-film-studio/blob/a331a949c97f7350084e0f84630c80538cf81621/styles/whiteboard/studio/CREDITS.md",
         "en": "Sample credits and asset licenses",
-        "zh": "样片署名与素材许可"
+        "zh": "样片署名与素材许可",
+        "ja": "サンプルのクレジットと素材ライセンス",
+        "hi": "सैंपल क्रेडिट और एसेट लाइसेंस"
       }
     ]
   }

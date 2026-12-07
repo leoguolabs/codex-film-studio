@@ -4,17 +4,26 @@ const full = $('#film'), teaser = $('#teaser'), audio = $('#audio'), screen = $(
 const params = new URL(location.href).searchParams;
 const offline = window.fieldPreview;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let lang = (params.get('lang') || document.documentElement.lang).startsWith('en') ? 'en' : 'zh';
+const LANGS = ['en','zh','ja','hi'];
+const LANG_ATTR = {en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
+function readStoredLang(){try{const v=localStorage.getItem('codex-film-lang');return LANGS.includes(v)?v:'';}catch{return '';}}
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : (readStoredLang() || (document.documentElement.lang.startsWith('en') ? 'en' : 'zh'));
 let filmId = params.get('film') === 'creek' ? 'creek' : 'pine';
 let selectedSound = filmId, selectedTrack = 'score-original';
 let films = [], sound, visible = false, pendingSeek = null;
-const choose = (en,zh) => lang === 'en' ? en : zh;
+const pick = obj => obj[lang] ?? obj.en;
 const clock = seconds => String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const media = name => new URL('media/'+name,document.baseURI).href;
 const fallbackRoot = 'https://github.com/leoguolabs/codex-film-studio/releases/download/colored-pencil-field-notes-v1/';
 const defaults = {
-  pine:{id:'pine',title:{en:'After the Rain',zh:'雨后的松果'},description:{en:'Follow the winged seed back to the forest floor.',zh:'一粒带翅的种子离开枝头，落回林地。'},duration:4028/24,chapters:[],transcript:[]},
-  creek:{id:'creek',title:{en:'Where the Creek Goes',zh:'溪流去了哪里'},description:{en:'Follow a vanishing creek through limestone to its spring.',zh:'跟随溪流走进石灰岩，再到山脚的泉口找它。'},duration:180,chapters:[],transcript:[]}
+  pine:{id:'pine',title:{en:'After the Rain',zh:'雨后的松果',ja:'雨上がりの松ぼっくり',hi:'बारिश के बाद'},description:{en:'Follow the winged seed back to the forest floor.',zh:'一粒带翅的种子离开枝头，落回林地。',ja:'翼のある松の種が枝を離れ、森の地面へ舞い降りるまでを辿ります。',hi:'पंख वाले बीज का पीछा करते हुए जंगल की धरती तक आएँ।'},duration:4028/24,chapters:[],transcript:[]},
+  creek:{id:'creek',title:{en:'Where the Creek Goes',zh:'溪流去了哪里',ja:'小川のゆくえ',hi:'धारा कहाँ जाती है'},description:{en:'Follow a vanishing creek through limestone to its spring.',zh:'跟随溪流走进石灰岩，再到山脚的泉口找它。',ja:'石灰岩へ消えた小川を辿り、山麓の湧き水で再び見つけます。',hi:'चूना पत्थर में गायब होती धारा का पीछा करते हुए उसके झरने तक जाएँ।'},duration:180,chapters:[],transcript:[]}
+};
+const ui = {
+  pageTitle:{en:'A seed on the wind · Field Notes',zh:'松籽乘风 · 山野手记',ja:'風に舞う松の種 · 山野の手記',hi:'हवा में एक बीज · फ़ील्ड नोट्स'},
+  playPrefix:{en:'Play ',zh:'播放全片 · ',ja:'再生 · ',hi:'चलाएँ · '},
+  genPrefix:{en:'Generated in Google Gemini · Original ',zh:'Google Gemini 生成 · 原曲 ',ja:'Google Gemini 生成 · 原曲 ',hi:'Google Gemini में निर्मित · मूल '},
+  usedPrefix:{en:' · Used in the film ',zh:' · 入片位置 ',ja:' · 本編使用 ',hi:' · फ़िल्म में उपयोग '}
 };
 function film(id) {return films.find(item=>item.id===id)||defaults[id];}
 function filmURL(id){return offline?.movies?.[id] || film(id).file || fallbackRoot+id+'.mp4';}
@@ -28,15 +37,18 @@ function setQuery(changes){
   history.replaceState(null,'',u);
 }
 function filmNotes(){
-  const f=film(filmId);
-  $('#film-title').textContent=f.title[lang];$('#other-title').textContent=film(other()).title[lang];
-  $('#synopsis').textContent=f.description[lang];$('#runtime').textContent=clock(Math.round(f.duration))+' · EN';
-  full.setAttribute('aria-label',f.title[lang]);
-  $('#enter-film').setAttribute('aria-label',choose('Play ','播放全片 · ')+f.title[lang]);
+  const f=film(filmId), def=defaults[filmId], otherDef=defaults[other()];
+  const fTitle=f.title[lang]||def.title[lang]||f.title.en;
+  const oTitle=film(other()).title[lang]||otherDef.title[lang]||film(other()).title.en;
+  const fDesc=f.description[lang]||def.description[lang]||f.description.en;
+  $('#film-title').textContent=fTitle;$('#other-title').textContent=oTitle;
+  $('#synopsis').textContent=fDesc;$('#runtime').textContent=clock(Math.round(f.duration))+' · EN';
+  full.setAttribute('aria-label',fTitle);
+  $('#enter-film').setAttribute('aria-label',pick(ui.playPrefix)+fTitle);
   $('#transcript').textContent=f.transcript.join('\n\n');
   $('#chapters').replaceChildren(...f.chapters.map(chapter=>{
     const b=document.createElement('button'),t=document.createElement('time');
-    b.type='button';t.textContent=clock(chapter.time);b.append(t,chapter[lang]);
+    b.type='button';t.textContent=clock(chapter.time);b.append(t,chapter[lang]||chapter.en);
     b.addEventListener('click',()=>{startFilm(chapter.time);$('.projection').scrollIntoView({block:'center'});});return b;
   }));
 }
@@ -46,15 +58,16 @@ function soundNotes(){
   const s=sound?.films[selectedSound];
   if(!s)return;
   $('#score-title').textContent=s.title;$('#music-prompt').textContent=s.prompt;
-  $('#sound-edit').textContent=choose('Generated in Google Gemini · Original ','Google Gemini 生成 · 原曲 ')+clock(s.sourceIn)+'–'+clock(s.sourceOut)+choose(' · Used in the film ',' · 入片位置 ')+clock(s.filmIn)+'–'+clock(s.filmOut);
+  $('#sound-edit').textContent=pick(ui.genPrefix)+clock(s.sourceIn)+'–'+clock(s.sourceOut)+pick(ui.usedPrefix)+clock(s.filmIn)+'–'+clock(s.filmOut);
   audio.setAttribute('aria-label',s.title+' · '+$('[data-track="'+selectedTrack+'"]').textContent);
 }
 function language(){
-  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-  document.title=choose('A seed on the wind · Field Notes','松籽乘风 · 山野手记');
-  many('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=choose(el.dataset.en,el.dataset.zh);});
-  $('#language').textContent=choose('中文','English');$('#language').lang=choose('zh-CN','en');
-  many('.library').forEach(a=>{a.href='https://leoguolabs.github.io/codex-film-studio/?lang='+lang+'#library';});
+  document.documentElement.lang=LANG_ATTR[lang]||'en';
+  document.title=pick(ui.pageTitle);
+  many('[data-en]').forEach(el=>{el.dataset.zh??=el.textContent;el.textContent=el.dataset[lang]||el.dataset.en;});
+  many('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  many('.library').forEach(a=>{a.href='../../../?lang='+lang+'#library';});
+  try{localStorage.setItem('codex-film-lang',lang);}catch{}
   filmNotes();soundNotes();
 }
 function previewPlayback(){
@@ -92,7 +105,7 @@ $('.other-film').addEventListener('click',()=>{
   audio.pause();selectedSound=filmId;soundtrack();
   setQuery({film:filmId,t:null});
 });
-$('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';setQuery({lang});language();});
+many('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;setQuery({lang});language();}));
 function soundtrack(){
   const resume=!audio.paused;
   audio.src=media(selectedSound+'-'+selectedTrack+'.m4a');audio.load();soundNotes();

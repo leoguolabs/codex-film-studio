@@ -1,32 +1,51 @@
 const $ = (selector) => document.querySelector(selector);
 const address = new URL(location.href);
-const lang =
-  address.searchParams.get("lang") ||
-  (navigator.language.startsWith("zh") ? "zh" : "en");
-const zh = lang === "zh";
-const local = (en, cn) => (zh ? cn : en);
-document.documentElement.lang = zh ? "zh-CN" : "en";
-if (zh) {
-  document.title = "从暗处刻出光 · 木刻版画 · Codex Film Studio";
-  for (const node of document.querySelectorAll("[data-zh]"))
-    node.textContent = node.dataset.zh;
-  for (const node of document.querySelectorAll("[data-label-zh]"))
-    node.setAttribute("aria-label", node.dataset.labelZh);
-  for (const node of document.querySelectorAll("[data-alt-zh]"))
-    node.alt = node.dataset.altZh;
+const htmlLang = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+function initialLang() {
+  const q = address.searchParams.get("lang");
+  if (["en", "zh", "ja", "hi"].includes(q)) return q;
+  try { const s = localStorage.getItem("film-studio-language"); if (["en", "zh", "ja", "hi"].includes(s)) return s; } catch {}
+  return "en";
 }
-for (const a of document.querySelectorAll("[data-library]"))
-  a.href = "../../../?lang=" + lang + "#library";
-const languageLink = $("#language");
-const alternate = new URL(address);
-alternate.searchParams.set("lang", zh ? "en" : "zh");
-languageLink.href = alternate.href;
-languageLink.textContent = zh ? "English" : "中文";
-languageLink.lang = zh ? "en" : "zh-CN";
-languageLink.addEventListener("click", () => {
-  alternate.hash = location.hash;
-  languageLink.href = alternate.href;
-});
+let lang = initialLang();
+const local = (en, cn, ja = en, hi = en) => ({ en, zh: cn, ja, hi })[lang] ?? en;
+const zhNodes = [...document.querySelectorAll("[data-zh]")].map((n) => [n, n.textContent]);
+const labelNodes = [...document.querySelectorAll("[data-label-zh]")].map((n) => [n, n.getAttribute("aria-label")]);
+const altNodes = [...document.querySelectorAll("[data-alt-zh]")].map((n) => [n, n.alt]);
+
+function applyStaticLang() {
+  document.documentElement.lang = htmlLang[lang];
+  document.title = local(
+    "Cut from the Dark · Woodcut on Laid Paper · Codex Film Studio",
+    "从暗处刻出光 · 木刻版画 · Codex Film Studio",
+    "闇から彫り出す · 木版画 · Codex Film Studio",
+    "अँधेरे से तराशा हुआ · वुडकट प्रिंट · Codex Film Studio",
+  );
+  for (const [node, en] of zhNodes) node.textContent = lang === "en" ? en : (node.dataset[lang] ?? en);
+  for (const [node, en] of labelNodes) {
+    const key = "label" + lang[0].toUpperCase() + lang.slice(1);
+    node.setAttribute("aria-label", lang === "en" ? en : (node.dataset[key] ?? en));
+  }
+  for (const [node, en] of altNodes) {
+    const key = "alt" + lang[0].toUpperCase() + lang.slice(1);
+    node.alt = lang === "en" ? en : (node.dataset[key] ?? en);
+  }
+  for (const a of document.querySelectorAll("[data-library]"))
+    a.href = "../../../?lang=" + lang + "#library";
+  for (const b of document.querySelectorAll("[data-lang]"))
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  try { localStorage.setItem("film-studio-language", lang); } catch {}
+}
+applyStaticLang();
+for (const b of document.querySelectorAll("[data-lang]")) {
+  b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    const nextUrl = new URL(location.href);
+    nextUrl.searchParams.set("lang", lang);
+    history.replaceState(null, "", nextUrl);
+    location.reload();
+  });
+}
 
 // Pin these exhibition plates to their reviewed Git artwork revision.
 const plates =
@@ -34,29 +53,35 @@ const plates =
 const impressions = [
   {
     file: "headland.webp",
-    name: local("The headland", "海岬"),
+    name: local("The headland", "海岬", "岬", "अंतरीप"),
     center: 0.49,
     alt: local(
       "A carved lighthouse sends a beam over a boat.",
       "海岬上的木刻灯塔把光投向一条小船。",
+      "木版画の灯台が小舟へ光条を投げかけている。",
+      "तराशा हुआ लाइटहाउस नाव पर रोशनी की किरण डालता है।",
     ),
   },
   {
     file: plates + "lantern.webp",
-    name: local("The last match", "最后一根火柴"),
+    name: local("The last match", "最后一根火柴", "最後のマッチ", "आख़िरी माचिस"),
     center: 0.5,
     alt: local(
       "Copper rays radiate through the black cuts around the flame.",
       "灯焰四周，铜色光芒沿着黑色刻槽铺开。",
+      "炎の周囲の黒い彫り跡から銅色の光が広がる。",
+      "लौ के चारों ओर काली खाँचों से ताँबाई किरणें फैलती हैं।",
     ),
   },
   {
     file: plates + "sheep.webp",
-    name: local("A bell in the fog", "雾中铃声"),
+    name: local("A bell in the fog", "雾中铃声", "霧のなかの鈴", "कोहरे में घंटी"),
     center: 0.58,
     alt: local(
       "The ewe’s bell glows with oxblood lines.",
       "母羊颈下的铃铛泛出暗红色刀纹。",
+      "母羊の鈴が暗赤色の彫り線で浮かび上がる。",
+      "भेड़ की घंटी गहरे लाल रंग की रेखाओं से चमकती है।",
     ),
   },
 ];
@@ -246,19 +271,23 @@ const notes = {
     synopsis: local(
       "A keeper has one match left. A boat is still out beyond the headland.",
       "守塔人只剩一根火柴。海岬外，还有一条船没能归港。",
+      "灯台守に残されたマッチは1本。岬の沖にはまだ帰らぬ小舟がある。",
+      "रखवाले के पास केवल एक माचिस बची है। अंतरीप के पार अब भी एक नाव समुद्र में है।",
     ),
     scenes: [
-      [0, "The reversed block", "反刻的木版"],
-      [19, "Trimming the wick", "剪去灯芯"],
-      [36.125, "The lamp catches", "灯焰燃起"],
-      [40.3, "The turn for home", "小船转向归途"],
+      [0, "The reversed block", "反刻的木版", "反転した版木", "उल्टा ब्लॉक"],
+      [19, "Trimming the wick", "剪去灯芯", "灯心を整える", "बाती काटना"],
+      [36.125, "The lamp catches", "灯焰燃起", "灯りがともる", "दीया जलना"],
+      [40.3, "The turn for home", "小船转向归途", "帰路へ向かう", "घर की ओर मुड़ना"],
     ],
     sound: local(
       "One match has to carry across a dark sea. The Gemini score draws back as the blades close and the match head strikes.",
       "海上一片漆黑，只剩一根火柴。剪刀合拢、火柴头擦亮时，Gemini 配乐轻轻退开。",
+      "暗い海を越えるのはたった1本のマッチ。はさみが閉じ、マッチが擦られる瞬間、Gemini の音楽がそっと引きます。",
+      "अँधेरे समुद्र के पार एक ही माचिस का सहारा है। कैंची बंद होते और माचिस जलते ही Gemini संगीत धीमा पड़ जाता है।",
     ),
     art: plates + "shears.webp",
-    alt: local("A hand trims a wick with shears.", "一只手用剪刀修剪灯芯。"),
+    alt: local("A hand trims a wick with shears.", "一只手用剪刀修剪灯芯。", "大ばさみで灯心を整える手。", "कैंची से बाती काटता हाथ।"),
   },
   pass: {
     title: "The Bell at Grey Pass",
@@ -266,21 +295,27 @@ const notes = {
     synopsis: local(
       "Fog reaches the wall. Nell pulls a red lace from her boot to give her ewe a voice again.",
       "雾漫到了石墙边。内尔从靴子上抽出一根红鞋带，让母羊的铃重新响起来。",
+      "霧が石垣に迫る。ネルは靴から赤い紐を抜き、母羊の鈴に再び音を取り戻す。",
+      "कोहरा दीवार तक पहुँच गया है। नेल अपने जूते से लाल फ़ीता निकालकर भेड़ की घंटी को फिर से आवाज़ देती है।",
     ),
     scenes: [
-      [0, "Cutting the bell", "刻出羊铃"],
-      [23.75, "A red bootlace", "解下红鞋带"],
-      [41.375, "The first ring", "第一声铃"],
-      [49.25, "Counting the lambs", "数着羊羔归来"],
+      [0, "Cutting the bell", "刻出羊铃", "鈴を彫る", "घंटी तराशना"],
+      [23.75, "A red bootlace", "解下红鞋带", "赤い靴紐", "लाल जूते का फ़ीता"],
+      [41.375, "The first ring", "第一声铃", "最初の一音", "पहली झंकार"],
+      [49.25, "Counting the lambs", "数着羊羔归来", "子羊を数える", "मेमनों को गिनना"],
     ],
     sound: local(
       "Leather creaks as Nell ties the knot. The Gemini score falls away for the first ring, then the bell recedes with the flock.",
       "内尔收紧绳结，皮革轻轻吱响。Gemini 配乐在第一声铃前压低；羊群走远，铃声也渐渐远去。",
+      "ネルが結び目を締めると革がきしむ。最初の一音の前で Gemini の音楽が引き、鈴の音は群れとともに遠ざかります。",
+      "नेल के गाँठ बाँधते ही चमड़ा चरमराता है। पहली झंकार के लिए Gemini संगीत धीमा होता है, फिर घंटी झुंड के साथ दूर चली जाती है।",
     ),
     art: plates + "knot.webp",
     alt: local(
       "Carved fingers thread a red bootlace through the bell.",
       "木刻的手指把红鞋带穿进铃舌。",
+      "木版画の指が赤い靴紐を鈴に通す。",
+      "तराशी हुई उँगलियाँ घंटी में लाल फ़ीता पिरोती हैं।",
     ),
   },
 };
@@ -321,6 +356,8 @@ function renderLines() {
       $("#lines").textContent = local(
         "Subtitles are available in the film.",
         "影片内附英文字幕。",
+        "映像に英語字幕が含まれています。",
+        "फ़िल्म में अंग्रेज़ी उपशीर्षक उपलब्ध हैं।",
       );
     });
 }
@@ -346,17 +383,17 @@ function pickFilm(key) {
   film.setAttribute("aria-label", info.title);
   $("#film-title").textContent = info.title;
   $("#runtime").textContent =
-    clock(info.seconds) + local(" · English", " · 英文");
+    clock(info.seconds) + local(" · English", " · 英文", " · 英語", " · अंग्रेज़ी");
   $("#synopsis").textContent = info.synopsis;
   for (const btn of document.querySelectorAll("[data-film]"))
     btn.setAttribute("aria-pressed", String(btn.dataset.film === key));
   $("#scenes").replaceChildren(
-    ...info.scenes.map(([s, en, cn]) => {
+    ...info.scenes.map(([s, en, cn, ja, hi]) => {
       const btn = document.createElement("button");
       btn.type = "button";
       const time = document.createElement("time");
       time.textContent = clock(s);
-      btn.append(time, local(en, cn));
+      btn.append(time, local(en, cn, ja, hi));
       btn.onclick = () => {
         film.currentTime = s;
         film.play().catch(() => {});

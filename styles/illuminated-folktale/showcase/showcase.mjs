@@ -13,9 +13,19 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const archive =
   'https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/';
 const sources = { film: 'tide-screening.mp4', score: 'tide-score.m4a', foley: 'tide-foley.m4a' };
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const DOC_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'The Bell Under the Tide · Illuminated Folktale',
+  zh: '潮下之钟 · 彩饰手抄本动画',
+  ja: '潮の下の鐘 · 装飾写本アニメーション',
+  hi: 'ज्वार के नीचे की घंटी · सचित्र लोककथा',
+};
 const plateNames = {
   en: ['The harbour', 'The drowned belfry', 'The returning light'],
   zh: ['白鹭过港', '水下钟楼', '归航的光'],
+  ja: ['港', '沈んだ鐘楼', '帰港の光'],
+  hi: ['बंदरगाह', 'डूबा घंटाघर', 'लौटती रोशनी'],
 };
 const inscriptions = {
   en: [
@@ -28,10 +38,22 @@ const inscriptions = {
     '岸边的绳动了。水下，一口铜钟开始摇晃。',
     '一面帆转了向。接着是第二面、第三面。',
   ],
+  ja: [
+    '海が鐘楼をさらった。岸には一本の綱だけが残った。',
+    '波止場の綱が揺れた。はるか水底で、青銅の鐘が動いた。',
+    'ひと張りの帆が向きを変えた。そして二隻目、三隻目。',
+  ],
+  hi: [
+    'समुद्र घंटाघर को बहा ले गया। किनारे पर बस एक रस्सी बची।',
+    'घाट पर रस्सी हिली। गहरे पानी के नीचे काँसे की घंटी डोली।',
+    'एक पाल मुड़ा। फिर दूसरा। फिर तीसरा।',
+  ],
 };
 const trackNames = {
   en: { score: 'Original score', foley: 'Sea and Foley' },
   zh: { score: '原创配乐', foley: '潮水与拟音' },
+  ja: { score: 'オリジナル音楽', foley: '潮とフォーリー' },
+  hi: { score: 'मूल संगीत', foley: 'समुद्र और फ़ोली' },
 };
 const stopAt = [0, 0.54, 1],
   TAU = Math.PI * 2;
@@ -40,9 +62,20 @@ const ease = (v) => {
   const x = clamp(v);
   return x * x * (3 - 2 * x);
 };
+let storedLanguage = null;
+try {
+  storedLanguage = localStorage.getItem('film-studio-language');
+} catch {
+  storedLanguage = null;
+}
 let language = new URL(location.href).searchParams.get('lang');
-if (!['en', 'zh'].includes(language))
-  language = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+if (!LANGS.includes(language)) {
+  if (LANGS.includes(storedLanguage)) language = storedLanguage;
+  else {
+    const nav = navigator.language.toLowerCase();
+    language = nav.startsWith('zh') ? 'zh' : nav.startsWith('ja') ? 'ja' : nav.startsWith('hi') ? 'hi' : 'en';
+  }
+}
 let selected = 0,
   sound = 'score',
   manualStop = 0,
@@ -54,43 +87,56 @@ let shouldLoadFrames = false,
   coverWidth = 0,
   coverHeight = 0;
 let lastPaint = -1;
-const inkTexts = $$('[data-zh]').map((el) => ({ el, english: el.innerHTML, chinese: el.dataset.zh }));
-const altTexts = $$('[data-alt-zh]').map((el) => ({ el, english: el.alt, chinese: el.dataset.altZh }));
+const inkTexts = $$('[data-zh]').map((el) => ({
+  el,
+  en: el.innerHTML,
+  zh: el.dataset.zh,
+  ja: el.dataset.ja,
+  hi: el.dataset.hi,
+}));
+const altTexts = $$('[data-alt-zh]').map((el) => ({
+  el,
+  en: el.alt,
+  zh: el.dataset.altZh,
+  ja: el.dataset.altJa,
+  hi: el.dataset.altHi,
+}));
 const ariaTexts = $$('[data-aria-zh]').map((el) => ({
   el,
-  english: el.getAttribute('aria-label'),
-  chinese: el.dataset.ariaZh,
+  en: el.getAttribute('aria-label'),
+  zh: el.dataset.ariaZh,
+  ja: el.dataset.ariaJa,
+  hi: el.dataset.ariaHi,
 }));
-const languageLink = $('.language');
 function setLanguage() {
-  const zh = language === 'zh';
-  document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.title = zh ? '潮下之钟 · 彩饰手抄本动画' : 'The Bell Under the Tide · Illuminated Folktale';
-  for (const { el, english, chinese } of inkTexts) {
-    if (zh) el.textContent = chinese;
-    else el.innerHTML = english;
+  document.documentElement.lang = DOC_LANG[language] || 'en';
+  document.title = TITLES[language] || TITLES.en;
+  for (const row of inkTexts) {
+    if (language === 'en') row.el.innerHTML = row.en;
+    else row.el.textContent = row[language] || row.en;
   }
-  for (const { el, english, chinese } of altTexts) el.alt = zh ? chinese : english;
-  for (const { el, english, chinese } of ariaTexts)
-    el.setAttribute('aria-label', zh ? chinese : english);
-  languageLink.textContent = zh ? 'EN' : '中文';
-  languageLink.lang = zh ? 'en' : 'zh-CN';
-  const destination = new URL(location.href);
-  destination.searchParams.set('lang', zh ? 'en' : 'zh');
-  languageLink.href = destination.href;
-  for (const a of $$('.library,.studio')) a.href = zh ? '../../../zh/#library' : '../../../?lang=en#library';
-  $('.plate-name').textContent = plateNames[language][selected];
-  $('.premise').innerHTML = inscriptions[language][selected];
-  audio.setAttribute('aria-label', trackNames[language][sound]);
+  for (const row of altTexts) row.el.alt = row[language] || row.en;
+  for (const row of ariaTexts) row.el.setAttribute('aria-label', row[language] || row.en);
+  for (const b of $$('.language button[data-lang]'))
+    b.setAttribute('aria-pressed', String(b.dataset.lang === language));
+  for (const a of $$('.library,.studio')) a.href = `../../../?lang=${language}#library`;
+  $('.plate-name').textContent = (plateNames[language] || plateNames.en)[selected];
+  $('.premise').innerHTML = (inscriptions[language] || inscriptions.en)[selected];
+  audio.setAttribute('aria-label', (trackNames[language] || trackNames.en)[sound]);
+  try {
+    localStorage.setItem('film-studio-language', language);
+  } catch {}
   requestPaint();
 }
-languageLink.addEventListener('click', (e) => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  language = language === 'en' ? 'zh' : 'en';
-  history.replaceState({}, '', languageLink.href);
-  setLanguage();
-});
+for (const b of $$('.language button[data-lang]')) {
+  b.addEventListener('click', () => {
+    language = b.dataset.lang;
+    const destination = new URL(location.href);
+    destination.searchParams.set('lang', language);
+    history.replaceState({}, '', destination.href);
+    setLanguage();
+  });
+}
 function progress(section) {
   const rect = section.getBoundingClientRect(),
     travel = section.offsetHeight - section.firstElementChild.offsetHeight;
@@ -268,12 +314,13 @@ function drawFrame(n) {
   currentFrame = clamp(Math.round(n), 0, 59);
   dial.value = currentFrame;
   $('#frame-label').textContent = currentFrame + 1 + ' / 60';
-  dial.setAttribute(
-    'aria-valuetext',
-    language === 'zh'
-      ? '第 ' + (currentFrame + 1) + ' 帧，共 60 帧'
-      : 'Frame ' + (currentFrame + 1) + ' of 60',
-  );
+  const frameValueText = {
+    en: `Frame ${currentFrame + 1} of 60`,
+    zh: `第 ${currentFrame + 1} 帧，共 60 帧`,
+    ja: `60フレーム中 ${currentFrame + 1}フレーム目`,
+    hi: `60 में से फ़्रेम ${currentFrame + 1}`,
+  };
+  dial.setAttribute('aria-valuetext', frameValueText[language] || frameValueText.en);
   if (!shouldLoadFrames) return;
   const img = atlas(Math.floor(currentFrame / 15)),
     cell = currentFrame % 15;

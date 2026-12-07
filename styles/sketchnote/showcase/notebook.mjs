@@ -1,65 +1,54 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const url = new URL(location.href);
-const zh = (url.searchParams.get('lang') || 'en').startsWith('zh');
-const say = (en, cn) => (zh ? cn : en);
-document.documentElement.lang = zh ? 'zh-CN' : 'en';
-document.title = say('Catch the light · Sketchnote', '接住一束光 · 视觉笔记') + ' · Codex Film Studio';
-if (zh)
-  all('[data-zh]').forEach((el) => {
-    el.textContent = el.dataset.zh;
-  });
-all('[data-library]').forEach((a) => {
-  a.href = '../../../?lang=' + (zh ? 'zh' : 'en') + '#library';
-});
-function updateLanguageLink() {
-  const other = new URL(location.href);
-  other.searchParams.set('lang', zh ? 'en' : 'zh');
-  const link = $('#language');
-  link.href = other.href;
-  link.textContent = say('中文', 'English');
-  link.lang = say('zh-CN', 'en');
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+function initialLang() {
+  const q = url.searchParams.get('lang');
+  if (['en', 'zh', 'ja', 'hi'].includes(q)) return q;
+  try { const s = localStorage.getItem('film-studio-language'); if (['en', 'zh', 'ja', 'hi'].includes(s)) return s; } catch {}
+  return 'en';
 }
-updateLanguageLink();
-window.addEventListener('hashchange', updateLanguageLink);
+let lang = initialLang();
+const say = (en, cn, ja = en, hi = en) => ({ en, zh: cn, ja, hi })[lang] ?? en;
+const zhNodes = all('[data-zh]').map((el) => [el, el.textContent]);
 
 const views = [
-  [
-    'Fig. 1 · The dark box',
-    '图一 · 暗箱',
-    'Catch',
-    '接住',
-    'the light.',
-    '一束光。',
-    'A candle stands upright. Its image hangs upside down. Where did the flip happen?',
-    '蜡烛立得好好的，纸上的火焰却倒过来了。它是在哪里翻过来的？',
-    'a hole in a sheet of foil',
-    '锡箔上的一个小孔',
-  ],
-  [
-    'Fig. 2 · The aperture',
-    '图二 · 针孔',
-    'Through',
-    '穿过',
-    'the hole.',
-    '针孔。',
-    'The foil stops most of the light. One narrow bundle from the tip slips through, already heading down.',
-    '锡箔挡住了大部分光。从火焰尖端射来的一小束光穿过针孔时，已经在往下走。',
-    'one narrow bundle gets through',
-    '只有一小束光穿过',
-  ],
-  [
-    'Fig. 3 · The finished sheet',
-    '图三 · 全页',
-    'See it',
-    '摊开',
-    'whole.',
-    '整张纸。',
-    'The tip lands below the base. Pull back and the whole path fits on one sheet of dot paper.',
-    '火焰尖端落在了底部的下方。镜头退远，整条光路就画在一张点阵纸上。',
-    'one sheet, from flame to screen',
-    '从火焰到纸屏，都在这一页',
-  ],
+  {
+    folio: { en: 'Fig. 1 · The dark box', zh: '图一 · 暗箱', ja: '図1 · 暗箱', hi: 'चित्र 1 · अँधेरा बक्सा' },
+    a: { en: 'Catch', zh: '接住', ja: '光を', hi: 'रोशनी' },
+    b: { en: 'the light.', zh: '一束光。', ja: 'とらえる。', hi: 'पकड़ें।' },
+    lede: {
+      en: 'A candle stands upright. Its image hangs upside down. Where did the flip happen?',
+      zh: '蜡烛立得好好的，纸上的火焰却倒过来了。它是在哪里翻过来的？',
+      ja: 'ろうそくは真っすぐ立っているのに、紙の上の像は逆さまです。どこで反転したのでしょう？',
+      hi: 'मोमबत्ती सीधी खड़ी है, पर उसकी छवि उल्टी बनती है। यह पलटाव कहाँ हुआ?'
+    },
+    note: { en: 'a hole in a sheet of foil', zh: '锡箔上的一个小孔', ja: 'アルミ箔に開けた小さな穴', hi: 'फ़ॉइल की शीट में एक छोटा छेद' }
+  },
+  {
+    folio: { en: 'Fig. 2 · The aperture', zh: '图二 · 针孔', ja: '図2 · 絞り穴', hi: 'चित्र 2 · छिद्र' },
+    a: { en: 'Through', zh: '穿过', ja: '穴を', hi: 'छेद से' },
+    b: { en: 'the hole.', zh: '针孔。', ja: '通り抜ける。', hi: 'गुज़रकर।' },
+    lede: {
+      en: 'The foil stops most of the light. One narrow bundle from the tip slips through, already heading down.',
+      zh: '锡箔挡住了大部分光。从火焰尖端射来的一小束光穿过针孔时，已经在往下走。',
+      ja: 'アルミ箔がほとんどの光を遮ります。炎の先からの細い光束だけが穴を抜け、すでに下へ向かっています。',
+      hi: 'फ़ॉइल ज़्यादातर रोशनी रोक लेता है। लौ के सिरे से एक पतली किरण छेद से निकलकर नीचे की ओर जाती है।'
+    },
+    note: { en: 'one narrow bundle gets through', zh: '只有一小束光穿过', ja: '細い光束だけが通り抜ける', hi: 'केवल एक पतली किरण पार जाती है' }
+  },
+  {
+    folio: { en: 'Fig. 3 · The finished sheet', zh: '图三 · 全页', ja: '図3 · 完成した一枚', hi: 'चित्र 3 · पूरा पन्ना' },
+    a: { en: 'See it', zh: '摊开', ja: '全体を', hi: 'पूरा' },
+    b: { en: 'whole.', zh: '整张纸。', ja: '見渡す。', hi: 'देखें।' },
+    lede: {
+      en: 'The tip lands below the base. Pull back and the whole path fits on one sheet of dot paper.',
+      zh: '火焰尖端落在了底部的下方。镜头退远，整条光路就画在一张点阵纸上。',
+      ja: '炎の先は根元より下に着地します。カメラを引くと、光の道筋すべてが1枚のドット方眼紙に収まります。',
+      hi: 'लौ का सिरा आधार के नीचे उतरता है। पीछे हटें तो पूरी प्रकाश-रेखा डॉट पेपर के एक पन्ने पर समा जाती है।'
+    },
+    note: { en: 'one sheet, from flame to screen', zh: '从火焰到纸屏，都在这一页', ja: '炎から紙のスクリーンまで1枚に', hi: 'लौ से परदे तक, सब एक पन्ने पर' }
+  }
 ];
 const journey = $('#notebook'),
   canvas = $('#paper'),
@@ -94,17 +83,19 @@ function place(image, x, y, width, opacity = 1) {
   ctx.drawImage(image, x, y, width, (width * image.height) / image.width);
   ctx.restore();
 }
-function letter(p) {
+function letter(p, force = false) {
   const n = p < 0.34 ? 0 : p < 0.74 ? 1 : 2;
-  if (selected === n) return;
+  if (selected === n && !force) return;
   selected = n;
   const row = views[n];
-  ['#folio', '#headline-a', '#headline-b', '#lede', '#art-note'].forEach((id, i) => {
-    $(id).textContent = row[i * 2 + Number(zh)];
-  });
-  canvas.setAttribute('aria-label', row[6 + Number(zh)]);
+  $('#folio').textContent = row.folio[lang] ?? row.folio.en;
+  $('#headline-a').textContent = row.a[lang] ?? row.a.en;
+  $('#headline-b').textContent = row.b[lang] ?? row.b.en;
+  $('#lede').textContent = row.lede[lang] ?? row.lede.en;
+  $('#art-note').textContent = row.note[lang] ?? row.note.en;
+  canvas.setAttribute('aria-label', row.lede[lang] ?? row.lede.en);
   all('[data-stop]').forEach((b, i) => {
-    b.setAttribute('aria-label', views[i][Number(zh)]);
+    b.setAttribute('aria-label', views[i].folio[lang] ?? views[i].folio.en);
     b.setAttribute('aria-pressed', String(i === n));
   });
 }
@@ -246,14 +237,18 @@ all('[data-stop]').forEach((button, index) =>
 schedule();
 
 const desc = {
-  pinhole: [
-    'A single point of candlelight travels through a cardboard camera. Follow it all the way to the paper screen.',
-    '追着烛火尖上的一个亮点，穿过纸板暗箱，看它落在纸屏的什么地方。',
-  ],
-  popcorn: [
-    'A hard gold fleck hides in a fold of popcorn. Trace it back to the coat that once held the whole kernel together.',
-    '爆米花的褶皱里藏着一小片金色硬壳。从这条线索倒回去，看它怎样裹住整粒玉米。',
-  ],
+  pinhole: {
+    en: 'A single point of candlelight travels through a cardboard camera. Follow it all the way to the paper screen.',
+    zh: '追着烛火尖上的一个亮点，穿过纸板暗箱，看它落在纸屏的什么地方。',
+    ja: 'ろうそくの炎の1点がボール紙のカメラを通り抜けます。紙のスクリーンに届くまで追いかけてください。',
+    hi: 'मोमबत्ती की लौ का एक बिंदु गत्ते के कैमरे से होकर गुज़रता है। काग़ज़ के परदे तक उसका पीछा करें।'
+  },
+  popcorn: {
+    en: 'A hard gold fleck hides in a fold of popcorn. Trace it back to the coat that once held the whole kernel together.',
+    zh: '爆米花的褶皱里藏着一小片金色硬壳。从这条线索倒回去，看它怎样裹住整粒玉米。',
+    ja: 'ポップコーンのひだに隠れた小さな金色の硬いかけら。粒全体を包んでいた殻までさかのぼります。',
+    hi: 'पॉपकॉर्न की तह में एक सख़्त सुनहरा टुकड़ा छिपा है। इसे उस आवरण तक वापस खोजें जिसने पूरे दाने को थामे रखा था।'
+  }
 };
 const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/sketchnote-screenings-v1/';
 const movie = $('#movie'),
@@ -268,7 +263,7 @@ function sound() {
   audio.src = release + id + '-' + stem + '.m4a';
   audio.setAttribute(
     'aria-label',
-    (filmData[id]?.title[Number(zh)] || id) + ' · ' + $('[data-stem="' + stem + '"]').textContent,
+    (filmData[id]?.title[lang === 'zh' ? 1 : 0] || id) + ' · ' + $('[data-stem="' + stem + '"]').textContent,
   );
   all('[data-stem]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stem === stem)));
 }
@@ -290,13 +285,13 @@ function setMovie(id, writeURL = false) {
   }
   const info = filmData[id],
     names = {
-      pinhole: say('The Upside-Down Flame', '倒过来的火焰'),
-      popcorn: say('Inside a Popcorn Kernel', '爆米花的里面'),
+      pinhole: say('The Upside-Down Flame', '倒过来的火焰', '逆さまの炎', 'उल्टी लौ'),
+      popcorn: say('Inside a Popcorn Kernel', '爆米花的里面', 'ポップコーンの粒の中', 'पॉपकॉर्न के दाने के भीतर'),
     };
   all('[data-film]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.film === id)));
   $('#film-title').textContent = names[id];
   movie.setAttribute('aria-label', names[id]);
-  $('#synopsis').textContent = desc[id][Number(zh)];
+  $('#synopsis').textContent = desc[id][lang] ?? desc[id].en;
   $('#duration').textContent = (id === 'pinhole' ? '00:46' : '00:53') + ' · EN';
   $('#chapters').replaceChildren(
     ...(info?.chapters || []).map(([t, en, cn]) => {
@@ -313,9 +308,27 @@ function setMovie(id, writeURL = false) {
     const next = new URL(location.href);
     next.searchParams.set('film', id);
     history.replaceState(null, '', next);
-    updateLanguageLink();
   }
 }
+function applyLanguage(next, updateURL = false) {
+  lang = ['en', 'zh', 'ja', 'hi'].includes(next) ? next : 'en';
+  document.documentElement.lang = htmlLang[lang];
+  document.title = say('Catch the light · Sketchnote', '接住一束光 · 视觉笔记', '光をとらえる · スケッチノート', 'रोशनी पकड़ें · स्केचनोट') + ' · Codex Film Studio';
+  for (const [el, en] of zhNodes) el.textContent = lang === 'en' ? en : (el.dataset[lang] ?? en);
+  all('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  all('[data-library]').forEach((a) => { a.href = '../../../?lang=' + lang + '#library'; });
+  try { localStorage.setItem('film-studio-language', lang); } catch {}
+  if (updateURL) {
+    const nextUrl = new URL(location.href);
+    nextUrl.searchParams.set('lang', lang);
+    history.replaceState(null, '', nextUrl);
+  }
+  letter(progress, true);
+  setMovie(filmId);
+  sound();
+}
+all('[data-lang]').forEach((b) => b.addEventListener('click', () => applyLanguage(b.dataset.lang, true)));
+applyLanguage(lang, false);
 function playAt(t) {
   movie.currentTime = t;
   movie.play().catch(() => {

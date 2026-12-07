@@ -8,38 +8,46 @@ const programme = await fetch(
   return response.json();
 });
 const films = Object.fromEntries(programme.films.map((film) => [film.id, film]));
-const title = (film) => say([film.title, film.titleZh]);
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const LANG_INDEX = { en: 0, zh: 1, ja: 2, hi: 3 };
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const title = (film) => say([film.title, film.titleZh, film.titleJa || film.title, film.titleHi || film.title]);
 const labels = [
   {
-    chapter: ['The shell', '贝壳'],
+    chapter: ['The shell', '贝壳', '貝殻', 'शंख'],
     line: [
       'Lift the shell from its page. A pale impression stays behind.',
       '贝壳从书页上揭起，原处留下一枚淡淡的印迹。',
+      '紙面から貝殻をめくると、淡い刷り跡が残ります。',
+      'पन्ने से शंख उठाएँ। पीछे एक हल्की छाप रह जाती है।',
     ],
     name: 'Nautilus pompilius',
-    source: ['Bevalet · 1868', '贝瓦莱 · 1868'],
+    source: ['Bevalet · 1868', '贝瓦莱 · 1868', 'ベヴァレ · 1868', 'बेवालेट · 1868'],
   },
   {
-    chapter: ['The chambers', '壳腔'],
+    chapter: ['The chambers', '壳腔', '殻室', 'कक्ष'],
     line: [
       'Turn the shell edge-on. Three empty chambers lift from the blue engraving.',
       '贝壳侧身翻过，蓝色刻线间的三个壳腔逐个揭起。',
+      '貝殻を裏返すと、青い銅版画から3つの空の殻室が浮かび上がります。',
+      'शंख को पलटें। नीले उत्कीर्णन से तीन खाली कक्ष ऊपर उठते हैं।',
     ],
     name: 'Nautilus pompilius',
-    source: ['Kingsley · Fig. 106', '金斯利 · 图 106'],
+    source: ['Kingsley · Fig. 106', '金斯利 · 图 106', 'キングズリー · 図106', 'किंग्सले · चित्र 106'],
   },
   {
-    chapter: ['The catch', '针扣'],
+    chapter: ['The catch', '针扣', '留め具', 'हुक'],
     line: [
       'The wire slips through the cloth. Release it and the point comes to rest inside the catch.',
       '金属丝穿过布料。轻轻松手，针尖就落入扣槽。',
+      '針金が布を通り抜け、手を離すと針先が留め具の内側に収まります。',
+      'तार कपड़े से गुजरता है। छोड़ते ही नोक हुक के भीतर टिक जाती है।',
     ],
     name: 'Dress-pin',
-    source: ['Hunt · 1849', '亨特 · 1849'],
+    source: ['Hunt · 1849', '亨特 · 1849', 'ハント · 1849', 'हंट · 1849'],
   },
 ];
-const otherLanguage = $('#language'),
-  film = $('#film'),
+const film = $('#film'),
   sound = $('#audio');
 const texts = [...document.querySelectorAll('[data-zh]')].map((el) => [el, el.textContent]);
 const arias = [...document.querySelectorAll('[data-aria-zh]')].map((el) => [
@@ -47,14 +55,23 @@ const arias = [...document.querySelectorAll('[data-aria-zh]')].map((el) => [
   el.getAttribute('aria-label'),
 ]);
 const query = new URL(location.href);
-let language = query.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
+function initialLang() {
+  const q = query.searchParams.get('lang');
+  if (LANGS.includes(q)) return q;
+  try {
+    const s = localStorage.getItem('film-studio-language');
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  return 'en';
+}
+let language = initialLang();
 let selected = Object.hasOwn(films, query.searchParams.get('film'))
   ? query.searchParams.get('film')
   : 'nautilus';
 let stem = 'score',
   phase = 0,
   transcriptToken = 0;
-const say = ([en, zh]) => (language === 'zh' ? zh : en);
+const say = (arr) => arr[LANG_INDEX[language]] ?? arr[0];
 const selectedFilm = () => films[selected];
 function translatePlate(index) {
   phase = index;
@@ -75,11 +92,7 @@ function remember() {
   url.searchParams.set('film', selected);
   history.replaceState(history.state, '', url);
 }
-function alternate() {
-  const url = new URL(location.href);
-  url.searchParams.set('lang', language === 'en' ? 'zh' : 'en');
-  otherLanguage.href = url.href;
-}
+function alternate() {}
 function selectStem(load = true) {
   const f = selectedFilm(),
     isMusic = stem === 'score';
@@ -89,7 +102,7 @@ function selectStem(load = true) {
     .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stem === stem)));
   sound.setAttribute(
     'aria-label',
-    title(f) + ' · ' + (isMusic ? say(['Score', '配乐']) : say(['Foley', '拟音'])),
+    title(f) + ' · ' + (isMusic ? say(['Score', '配乐', '音楽', 'संगीत']) : say(['Foley', '拟音', 'フォーリー', 'फ़ोली'])),
   );
   if (load) {
     sound.pause();
@@ -116,12 +129,12 @@ function renderProgramme() {
   $('#sound-film-title').textContent = title(f);
   $('#sound-note').textContent = say(f.heard);
   $('#chapters').replaceChildren(
-    ...f.chapters.map(([at, en, zh]) => {
+    ...f.chapters.map(([at, ...names]) => {
       const b = document.createElement('button'),
         time = document.createElement('time');
       b.type = 'button';
       time.textContent = Math.floor(at / 60) + ':' + String(Math.floor(at % 60)).padStart(2, '0');
-      b.append(time, say([en, zh]));
+      b.append(time, say(names));
       b.addEventListener('click', () => cue(at));
       return b;
     }),
@@ -200,28 +213,37 @@ for (const [key, f] of Object.entries(films)) {
   $('#films').append(b);
 }
 function translate() {
-  document.documentElement.lang = language;
+  document.documentElement.lang = HTML_LANG[language] || 'en';
   document.title =
-    say(['The Engraver’s Cabinet · Vintage Engraving Collage', '版画珍奇柜 · 复古版画拼贴']) +
-    ' · Codex Film Studio';
-  for (const [el, en] of texts) el.textContent = say([en, el.dataset.zh]);
-  for (const [el, en] of arias) el.setAttribute('aria-label', say([en, el.dataset.ariaZh]));
+    say([
+      'The Engraver’s Cabinet · Vintage Engraving Collage',
+      '版画珍奇柜 · 复古版画拼贴',
+      '銅版画家の珍品棚 · ヴィンテージ銅版コラージュ',
+      'उत्कीर्णक की अलमारी · विंटेज उत्कीर्णन कोलाज',
+    ]) + ' · Codex Film Studio';
+  for (const [el, en] of texts) el.textContent = language === 'en' ? en : (el.dataset[language] || en);
+  const ariaKey = `aria${language[0].toUpperCase()}${language.slice(1)}`;
+  for (const [el, en] of arias) el.setAttribute('aria-label', language === 'en' ? en : (el.dataset[ariaKey] || en));
   for (const a of document.querySelectorAll('.studio,.library'))
     a.href = '../../../?lang=' + language + '#library';
   $('#legacy').href = 'moving-plate.html?lang=' + language;
-  otherLanguage.lang = otherLanguage.hreflang = language === 'en' ? 'zh' : 'en';
-  otherLanguage.textContent = say(['中文', 'English']);
-  alternate();
+  document
+    .querySelectorAll('.lang-switch [data-lang]')
+    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === language)));
+  try {
+    localStorage.setItem('film-studio-language', language);
+  } catch {}
   translatePlate(phase);
   renderProgramme();
 }
-otherLanguage.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  language = language === 'en' ? 'zh' : 'en';
-  remember();
-  translate();
-});
+document.querySelectorAll('.lang-switch [data-lang]').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (!LANGS.includes(b.dataset.lang)) return;
+    language = b.dataset.lang;
+    remember();
+    translate();
+  }),
+);
 for (const b of document.querySelectorAll('[data-stem]'))
   b.addEventListener('click', () => {
     stem = b.dataset.stem;

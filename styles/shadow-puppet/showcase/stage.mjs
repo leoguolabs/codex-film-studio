@@ -7,34 +7,64 @@ const sticky = journey.querySelector('.sticky');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const chapters = [...journey.querySelectorAll('[data-position]')];
 const labels = [...document.querySelectorAll('[data-zh]')].map((el) => [el, el.textContent]);
+const ariaLabels = [...document.querySelectorAll('[data-aria-zh]')].map((el) => [el, el.getAttribute('aria-label')]);
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+
 const films = {
   wheel: {
-    title: 'The Sleeping Wheel',
-    zh: '沉睡的水车',
+    title: {
+      en: 'The Sleeping Wheel',
+      zh: '沉睡的水车',
+      ja: '眠れる水車',
+      hi: 'सोई हुई पनचक्की'
+    },
     score: 'Willow in the Current',
-    foley: ['Wood and water', '木与水'],
-    synopsis: [
-      'Water runs past the village, but the rice field is dry. A miller puts her ear to the wheel.',
-      '溪水绕过村庄，稻田却还是干的。磨坊女工把耳朵贴近水车。'
-    ],
-    note: [
-      'Listen for the wood giving way, then the first scoop of water landing in the trough.',
-      '先听木头松开，再听第一勺水落进槽里。'
-    ]
+    foley: {
+      en: 'Wood and water',
+      zh: '木与水',
+      ja: '木と水',
+      hi: 'लकड़ी और पानी'
+    },
+    synopsis: {
+      en: 'Water runs past the village, but the rice field is dry. A miller puts her ear to the wheel.',
+      zh: '溪水绕过村庄，稻田却还是干的。磨坊女工把耳朵贴近水车。',
+      ja: '小川は村のそばを流れているのに、田んぼは乾いたまま。粉ひきの娘が水車に耳を寄せる。',
+      hi: 'पानी गाँव के पास से बहता है, पर धान का खेत सूखा है। चक्की चलाने वाली महिला पनचक्की पर कान लगाती है।'
+    },
+    note: {
+      en: 'Listen for the wood giving way, then the first scoop of water landing in the trough.',
+      zh: '先听木头松开，再听第一勺水落进槽里。',
+      ja: '木がほどける音、そして最初の一杯の水が樋に落ちる音に耳を澄ませてください。',
+      hi: 'पहले लकड़ी के खुलने की आवाज़ सुनें, फिर नाली में गिरते पानी की पहली धार।'
+    }
   },
   bell: {
-    title: 'The Quiet Bell',
-    zh: '钟响之前',
+    title: {
+      en: 'The Quiet Bell',
+      zh: '钟响之前',
+      ja: '鐘が鳴る前に',
+      hi: 'घंटी बजने से पहले'
+    },
     score: 'A Moth at the Landing',
-    foley: ['Wings, rope and brass', '蛾翼、绳索与铜铃'],
-    synopsis: [
-      'The last ferry waits across the water. A moth is asleep on the bell that Ada must ring.',
-      '末班渡船在对岸等候。一只飞蛾睡在钟沿上，守钟人伸出一根手指。'
-    ],
-    note: [
-      'The moth lands in silence. Then listen for the cord taking weight and a single bell ringing over the water.',
-      '飞蛾落指时，四周安静下来。随后绳索绷紧，一记钟声传过水面。'
-    ]
+    foley: {
+      en: 'Wings, rope and brass',
+      zh: '蛾翼、绳索与铜铃',
+      ja: '翅、綱、真鍮の鐘',
+      hi: 'पंख, रस्सी और पीतल'
+    },
+    synopsis: {
+      en: 'The last ferry waits across the water. A moth is asleep on the bell that Ada must ring.',
+      zh: '末班渡船在对岸等候。一只飞蛾睡在钟沿上，守钟人伸出一根手指。',
+      ja: '最終の渡し舟が対岸で待っている。エイダが鳴らすべき鐘の縁で、一匹の蛾が眠っている。',
+      hi: 'आख़िरी नौका पार इंतज़ार कर रही है। जिस घंटी को एडा को बजाना है, उस पर एक पतंगा सोया हुआ है।'
+    },
+    note: {
+      en: 'The moth lands in silence. Then listen for the cord taking weight and a single bell ringing over the water.',
+      zh: '飞蛾落指时，四周安静下来。随后绳索绷紧，一记钟声传过水面。',
+      ja: '蛾が指に降り立つ瞬間、あたりは静まり返る。続いて綱が張り、鐘の音がひと声、水面を渡っていく。',
+      hi: 'पतंगा ख़ामोशी में उँगली पर उतरता है। फिर रस्सी के खिंचने और पानी के पार गूँजती एक अकेली घंटी को सुनें।'
+    }
   }
 };
 const acts = [
@@ -53,6 +83,20 @@ const acts = [
       '一根柳枝卡住了水车。提起操杆，帮磨坊女工把它取出来。',
       '沉睡的水车'
     ],
+    ja: [
+      '中国の影絵芝居',
+      '灯影の',
+      '影絵座',
+      '柳の小枝が水車に引っかかっています。操作棒を持ち上げて、そっと外してあげましょう。',
+      '眠れる水車'
+    ],
+    hi: [
+      'चीनी छाया कठपुतली कला',
+      'दीपों का',
+      'छाया मंच',
+      'पनचक्की में बेंत की एक टहनी फँस गई है। छड़ उठाएँ और उसे धीरे से छुड़ाएँ।',
+      'सोई हुई पनचक्की'
+    ],
     film: 'wheel'
   },
   {
@@ -69,6 +113,20 @@ const acts = [
       '幕后',
       '绕到幕布背面。一只手托住人物，另一只手牵动她的手腕。',
       '幕后操杆'
+    ],
+    ja: [
+      'スクリーンの裏側',
+      '幕の',
+      '向こうへ',
+      '布の裏側へ回り込みます。片手で人形を支え、もう片方の手で手首を導きます。',
+      '操作棒の手元'
+    ],
+    hi: [
+      'परदे के उस पार',
+      'कपड़े के',
+      'पीछे',
+      'परदे के पीछे आएँ। एक हाथ आकृति को सीधा थामता है, दूसरा उसकी कलाई को दिशा देता है।',
+      'छड़ों के पास'
     ],
     film: 'wheel'
   },
@@ -87,10 +145,42 @@ const acts = [
       '一只飞蛾停在守钟人的指尖。让它先展翅飞走，再拉响铜钟。',
       '钟响之前'
     ],
+    ja: [
+      '渡し場のもう一幕',
+      '鐘が鳴る',
+      'その前に',
+      '鐘守の指先に蛾がとまっています。羽を広げて飛び立ってから、鐘を鳴らしましょう。',
+      '鐘が鳴る前に'
+    ],
+    hi: [
+      'घाट का दूसरा दृश्य',
+      'घंटी बजने',
+      'से पहले',
+      'रखवाले की उँगली पर एक पतंगा टिका है। घंटी बजाने से पहले उसे पंख फैलाकर उड़ जाने दें।',
+      'घंटी बजने से पहले'
+    ],
     film: 'bell'
   }
 ];
-let lang = new URL(location.href).searchParams.get('lang') === 'zh' ? 'zh' : 'en';
+
+function detectLanguage() {
+  const q = (new URL(location.href).searchParams.get('lang') || '').toLowerCase();
+  if (q.startsWith('zh')) return 'zh';
+  if (q.startsWith('ja')) return 'ja';
+  if (q.startsWith('hi')) return 'hi';
+  if (q.startsWith('en')) return 'en';
+  try {
+    const s = localStorage.getItem('codex-film-language') || localStorage.getItem('film-studio-language');
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  const nav = (navigator.language || '').toLowerCase();
+  if (nav.startsWith('zh')) return 'zh';
+  if (nav.startsWith('ja')) return 'ja';
+  if (nav.startsWith('hi')) return 'hi';
+  return 'en';
+}
+
+let lang = detectLanguage();
 let activeFilm = null;
 let manuallySelected = ['#wheel', '#bell', '#screening'].includes(location.hash);
 let act = 0,
@@ -109,16 +199,17 @@ for (const item of media)
   );
 
 function filmLabels() {
-  const f = films[activeFilm],
-    index = Number(lang === 'zh');
-  $('synopsis').textContent = f.synopsis[index];
-  $('sound-note').textContent = f.note[index];
+  const f = films[activeFilm];
+  const localTitle = f.title[lang] ?? f.title.en;
+  const localFoley = f.foley[lang] ?? f.foley.en;
+  $('synopsis').textContent = f.synopsis[lang] ?? f.synopsis.en;
+  $('sound-note').textContent = f.note[lang] ?? f.note.en;
   $('score-name').textContent = f.score;
-  $('foley-name').textContent = f.foley[index];
-  $('print-title').textContent = f.title;
-  $('film').setAttribute('aria-label', f.title);
+  $('foley-name').textContent = localFoley;
+  $('print-title').textContent = localTitle;
+  $('film').setAttribute('aria-label', localTitle);
   $('score').setAttribute('aria-label', f.score);
-  $('foley').setAttribute('aria-label', f.foley[index]);
+  $('foley').setAttribute('aria-label', localFoley);
 }
 function selectFilm(key) {
   if (!Object.hasOwn(films, key)) return;
@@ -140,32 +231,63 @@ function selectFilm(key) {
   }
   filmLabels();
 }
+function ticketText(f) {
+  if (lang === 'zh') return '观看《' + f.title.zh + '》';
+  if (lang === 'ja') return '『' + f.title.ja + '』を見る';
+  if (lang === 'hi') return '‘' + f.title.hi + '’ देखें';
+  return 'Watch ' + f.title.en;
+}
 function stageLabels() {
   const scene = acts[act],
-    strings = scene[lang];
+    strings = scene[lang] ?? scene.en;
   ['kicker', 'line-one', 'line-two', 'action-copy', 'scene-caption'].forEach((id, i) => {
     $(id).textContent = strings[i];
   });
   if (journey.classList.contains('still-edition'))
     journey.querySelector('.fallback').src = scene.film + '.webp';
   const f = films[scene.film];
-  $('ticket-label').textContent = lang === 'zh' ? '观看《' + f.zh + '》' : 'Watch ' + f.title;
+  $('ticket-label').textContent = ticketText(f);
   $('hero-ticket').href = '#' + scene.film;
   chapters.forEach((el, i) => {
     if (i === act) el.setAttribute('aria-current', 'step');
     else el.removeAttribute('aria-current');
   });
 }
-function language() {
-  document.documentElement.lang = lang;
-  for (const link of document.querySelectorAll('[data-library]'))
-    link.href = '../../../?lang=' + lang + '#library';
-  for (const [el, en] of labels) el.textContent = lang === 'zh' ? el.dataset.zh : en;
-  $('language').textContent = lang === 'zh' ? 'English' : '中文';
-  document.title =
-    lang === 'zh'
-      ? '灯下皮影 · Codex Film Studio'
-      : 'The Lamplit Theatre · Shadow Puppetry · Codex Film Studio';
+const pageTitles = {
+  en: 'The Lamplit Theatre · Shadow Puppetry · Codex Film Studio',
+  zh: '灯下皮影 · Codex Film Studio',
+  ja: '灯影の影絵座 · Shadow Puppetry · Codex Film Studio',
+  hi: 'दीपों का छाया मंच · Shadow Puppetry · Codex Film Studio'
+};
+function applyLanguage(next, persist = false) {
+  lang = LANGS.includes(next) ? next : 'en';
+  document.documentElement.lang = HTML_LANG[lang];
+  for (const link of document.querySelectorAll('[data-library]')) {
+    const isBrand = link.classList.contains('brand');
+    link.href = '../../../?lang=' + lang + (isBrand ? '' : '#library');
+  }
+  const creditsLink = $('credits-link');
+  if (creditsLink) creditsLink.href = 'credits.html?lang=' + lang;
+  for (const [el, en] of labels) {
+    el.textContent = lang === 'en' ? en : (el.dataset[lang] ?? en);
+  }
+  for (const [el, en] of ariaLabels) {
+    const key = 'aria' + lang[0].toUpperCase() + lang.slice(1);
+    el.setAttribute('aria-label', lang === 'en' ? en : (el.dataset[key] ?? en));
+  }
+  for (const btn of document.querySelectorAll('[data-lang]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+  }
+  document.title = pageTitles[lang] ?? pageTitles.en;
+  if (persist) {
+    try {
+      localStorage.setItem('codex-film-language', lang);
+      localStorage.setItem('film-studio-language', lang);
+    } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  }
   stageLabels();
   filmLabels();
 }
@@ -191,14 +313,10 @@ function syncLocation() {
 }
 window.addEventListener('hashchange', syncLocation);
 syncLocation();
-language();
-$('language').addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  language();
-  const url = new URL(location.href);
-  url.searchParams.set('lang', lang);
-  history.replaceState(null, '', url);
-});
+applyLanguage(lang, false);
+for (const btn of document.querySelectorAll('[data-lang]')) {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
+}
 function draw() {
   queued = false;
   const rect = journey.getBoundingClientRect(),

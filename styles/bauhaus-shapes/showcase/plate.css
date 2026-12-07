@@ -1,5 +1,5 @@
 @font-face{font-family:Jost;src:url('../starter/fonts/Jost.ttf') format('truetype');font-weight:100 900;font-display:swap}
-:root{--paper:#f8f7f3;--ink:#161c3a;--blue:#2138c8;--green:#0e9f7a;--yellow:#f4e04d;--edge:clamp(20px,5.5vw,100px);font-family:Jost,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+:root{--paper:#f8f7f3;--ink:#161c3a;--blue:#2138c8;--green:#0e9f7a;--yellow:#f4e04d;--edge:clamp(20px,5.5vw,100px);font-family:Jost,"PingFang SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *{box-sizing:border-box}
 body{margin:0}
 body:after{content:"";position:fixed;inset:0;background-image:url(tooth.png);opacity:.45;pointer-events:none;z-index:8}
@@ -14,7 +14,9 @@ header{height:54px;position:sticky;top:0;z-index:6;background:var(--paper);borde
 .studio{font-weight:650;gap:9px}
 .studio-mark{width:14px;height:14px;background:linear-gradient(135deg,var(--green) 50%,var(--blue) 50%);border-radius:50% 0 0 50%}
 nav{gap:clamp(12px,2.2vw,38px)}
-nav button{border-left:1px solid var(--ink);padding:0 0 0 1.2em}
+nav .lang-switch{display:inline-flex;align-items:center;border-left:1px solid var(--ink);padding-left:.8em;gap:2px}
+nav .lang-switch button{border:0;padding:3px 7px;font-size:12px}
+nav .lang-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 a:hover{text-decoration:underline;text-underline-offset:.25em}
 #plate{height:342vh;height:342svh}
 .sheet{height:calc(100vh - 54px);height:calc(100svh - 54px);position:sticky;top:54px;overflow:hidden;isolation:isolate;background:var(--paper)}

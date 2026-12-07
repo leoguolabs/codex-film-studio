@@ -81,7 +81,7 @@ def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
         return None
     elif (parts[0] in ('styles', 'methods', 'catalog')
           or route.startswith('/docs/readme/')
-          or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md')):
+          or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md', '/README.ja.md', '/README.hi.md')):
         if path := contained_file(root, 'index.html' if route == '/' else route.lstrip('/')):
             return path
         # Share only the legacy player's ignored media, never another checkout's

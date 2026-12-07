@@ -1,7 +1,7 @@
 @font-face{font-family:News;src:url("roman.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:News;src:url("italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:Plex;src:url("mono.woff2") format("woff2");font-display:swap}
-:root{color-scheme:dark;--ground:#060d0a;--type:#d9eadb;--mint:#ade1b5;--soft:#acc0af;--rule:#34463b;--amber:#e2bd86;--serif:News,'Songti SC','Noto Serif CJK SC','SimSun',Georgia,serif;--mono:Plex,'PingFang SC',monospace;--edge:clamp(22px,6.1vw,118px)}
+:root{color-scheme:dark;--ground:#060d0a;--type:#d9eadb;--mint:#ade1b5;--soft:#acc0af;--rule:#34463b;--amber:#e2bd86;--serif:News,'Songti SC','Noto Serif CJK SC','SimSun','Hiragino Mincho ProN','Noto Serif JP','Noto Serif Devanagari',Georgia,serif;--mono:Plex,'PingFang SC','Hiragino Sans','Noto Sans JP','Noto Sans Devanagari','Kohinoor Devanagari',monospace;--edge:clamp(22px,6.1vw,118px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--type);font:17px/1.5 var(--serif);-webkit-font-smoothing:antialiased}
 figure,p,h1,h2,h3{margin:0}a,button,select,summary{color:inherit}a{text-decoration:none}a:hover,summary:hover,button:hover{color:#e8fff0}

@@ -1,12 +1,54 @@
 import {paintNight} from './flight.mjs';
 const $=s=>document.querySelector(s);
 const stage=$('.night'),flight=$('#flight'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const languageButton=$('#language'), query=new URL(location.href);
-let zh=query.searchParams.get('lang')==='zh', progress=0, manualProgress=0, lastPhase=-1;
+const LANGS=['en','zh','ja','hi'];
+const HTML_LANG={en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
+const TITLES={en:'Firefly Nocturne',zh:'萤光点彩',ja:'蛍光の点描',hi:'जुगनू बिंदुचित्रण'};
+const KICKERS={en:'Flight study  /  ',zh:'飞行手记  /  ',ja:'飛行ノート  /  ',hi:'उड़ान अध्ययन  /  '};
+const STUDY_ARIA={
+  en:'Enlarged moth wing and flower. Clusters of gold points form the veins.',
+  zh:'飞蛾与花瓣的局部。翅脉由聚在一起的金色光点组成。',
+  ja:'蛾の翅と花びらの拡大図。集まった金色の光点が翅脈を描いている。',
+  hi:'पतंगे के पंख और फूल का बड़ा दृश्य। सुनहरे बिंदुओं के समूह शिराएँ बनाते हैं。',
+};
+const SCRUB_ARIA={
+  en:'Drag or use the arrow keys to follow the pollen',
+  zh:'拖动或用方向键跟随花粉',
+  ja:'ドラッグまたは矢印キーで花粉を追う',
+  hi:'पराग का पीछा करने के लिए खींचें या तीर कुंजियों का उपयोग करें',
+};
+const PLAY_VERB={en:'Play ',zh:'播放',ja:'再生 ',hi:'चलाएँ '};
+const PAUSE_VERB={en:'Pause ',zh:'暂停',ja:'一時停止 ',hi:'रोकें '};
+const AUDIO_ERR={
+  en:'This excerpt could not load. Select it again to retry.',
+  zh:'这段声音未能载入，再点一次即可重试。',
+  ja:'この抜粋を読み込めませんでした。もう一度選んで再試行してください。',
+  hi:'यह अंश लोड नहीं हो सका। पुनः प्रयास करने के लिए इसे फिर से चुनें।',
+};
+const query=new URL(location.href);
+function resolveLang(){
+  const p=query.searchParams.get('lang');
+  if(LANGS.includes(p))return p;
+  try{const s=localStorage.getItem('codex-film-studio.lang');if(LANGS.includes(s))return s;}catch{}
+  return 'en';
+}
+let lang=resolveLang(), progress=0, manualProgress=0, lastPhase=-1;
 const phrases=[
-  ['Approach','靠近','The approach','抵达花前','At the far edge of the flower, an anther holds a single grain.','花朵边缘的花药上，停着一粒花粉。'],
-  ['Contact','相触','A touch of gold','沾上一点金','The anther brushes the moth. For an instant, the two lights meet.','花药擦过蛾肩。有一瞬间，两处微光合在一起。'],
-  ['Departure','离开','Across the water','越过水面','The wing rises. The moth lifts the grain over the water.','翅膀抬起，花粉跟着飞蛾离开了花。']
+  {
+    name:{en:'Approach',zh:'靠近',ja:'接近',hi:'निकट आना'},
+    title:{en:'The approach',zh:'抵达花前',ja:'花へ近づく',hi:'फूल के पास'},
+    note:{en:'At the far edge of the flower, an anther holds a single grain.',zh:'花朵边缘的花药上，停着一粒花粉。',ja:'花の縁の葯に、ひと粒の花粉が留まっている。',hi:'फूल के दूर किनारे पर एक परागकोष में एक कण ठहरा है।'},
+  },
+  {
+    name:{en:'Contact',zh:'相触',ja:'接触',hi:'स्पर्श'},
+    title:{en:'A touch of gold',zh:'沾上一点金',ja:'金色のひと触れ',hi:'सुनहरा स्पर्श'},
+    note:{en:'The anther brushes the moth. For an instant, the two lights meet.',zh:'花药擦过蛾肩。有一瞬间，两处微光合在一起。',ja:'葯が蛾の肩をかすめる。一瞬だけ、ふたつの光が重なる。',hi:'परागकोष पतंगे को छूता है। एक पल के लिए दोनों प्रकाश मिलते हैं।'},
+  },
+  {
+    name:{en:'Departure',zh:'离开',ja:'旅立ち',hi:'प्रस्थान'},
+    title:{en:'Across the water',zh:'越过水面',ja:'水面を越えて',hi:'पानी के पार'},
+    note:{en:'The wing rises. The moth lifts the grain over the water.',zh:'翅膀抬起，花粉跟着飞蛾离开了花。',ja:'翅が上がり、蛾は花粉を運んで水面の上へと飛び立つ。',hi:'पंख उठते हैं। पतंगा उस कण को पानी के ऊपर ले जाता है।'},
+  }
 ];
 const scrub=$('#scrub');
 const translations=[...document.querySelectorAll('[data-zh]')].map(n=>[n,n.textContent]);
@@ -18,22 +60,26 @@ const program=[
 ];
 let selected=0,activeTrack=null, mediaFailure='';
 function phaseCopy(){
-  const phase=progress<.25?0:progress<.52?1:2, a=phrases[phase], i=zh?1:0;
-  $('#phase-name').textContent=a[i];$('#phase-count').textContent=['I / III','II / III','III / III'][phase];
-  $('#phase-kicker').textContent=(zh?'飞行手记  /  ':'Flight study  /  ')+['I','II','III'][phase];
-  $('#phase-title').textContent=a[2+i];$('#phase-note').textContent=a[4+i];lastPhase=phase;
+  const phase=progress<.25?0:progress<.52?1:2, a=phrases[phase];
+  $('#phase-name').textContent=a.name[lang]||a.name.en;$('#phase-count').textContent=['I / III','II / III','III / III'][phase];
+  $('#phase-kicker').textContent=(KICKERS[lang]||KICKERS.en)+['I','II','III'][phase];
+  $('#phase-title').textContent=a.title[lang]||a.title.en;$('#phase-note').textContent=a.note[lang]||a.note.en;lastPhase=phase;
 }
 function language(){
-  document.documentElement.lang=zh?'zh-CN':'en';document.title=(zh?'萤光点彩':'Firefly Nocturne')+' · Codex Film Studio';
-  translations.forEach(([el,en])=>el.textContent=zh?el.dataset.zh:en);
-  languageButton.textContent=zh?'English':'中文';languageButton.lang=zh?'en':'zh-CN';
-  languageButton.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
-  $('.library').href='../../../?lang='+(zh?'zh':'en')+'#library';$('.studio').href='../../../?lang='+(zh?'zh':'en');
-  $('.study-image').setAttribute('aria-label',zh?'飞蛾与花瓣的局部。翅脉由聚在一起的金色光点组成。':'Enlarged moth wing and flower. Clusters of gold points form the veins.');
-  scrub.setAttribute('aria-label',zh?'拖动或用方向键跟随花粉':'Drag or use the arrow keys to follow the pollen');
+  document.documentElement.lang=HTML_LANG[lang]||'en';document.title=(TITLES[lang]||TITLES.en)+' · Codex Film Studio';
+  translations.forEach(([el,en])=>el.textContent=lang==='en'?en:(el.dataset[lang]||en));
+  for(const btn of document.querySelectorAll('.lang-switch [data-lang]'))btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang));
+  $('.library').href='../../../?lang='+lang+'#library';$('.studio').href='../../../?lang='+lang;
+  $('.study-image').setAttribute('aria-label',STUDY_ARIA[lang]||STUDY_ARIA.en);
+  scrub.setAttribute('aria-label',SCRUB_ARIA[lang]||SCRUB_ARIA.en);
   phaseCopy(); soundLabels();if(mediaFailure)failed(mediaFailure);
 }
-languageButton.addEventListener('click',()=>{zh=!zh;const url=new URL(location.href);url.searchParams.set('lang',zh?'zh':'en');history.replaceState(null,'',url);language();});
+for(const btn of document.querySelectorAll('.lang-switch [data-lang]'))btn.addEventListener('click',()=>{
+  lang=btn.dataset.lang;
+  const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
+  try{localStorage.setItem('codex-film-studio.lang',lang);}catch{}
+  language();
+});
 let scheduled=false;
 function compose(){
   scheduled=false;const rect=flight.getBoundingClientRect();
@@ -72,12 +118,12 @@ function soundLabels(){
   for(const b of document.querySelectorAll('[data-track]')){
     const playing=b===activeTrack&&!audio.paused;
     b.setAttribute('aria-pressed',String(playing));
-    b.setAttribute('aria-label',(zh?(playing?'暂停':'播放'):(playing?'Pause ':'Play '))+b.querySelector('b').textContent);
+    b.setAttribute('aria-label',(playing?(PAUSE_VERB[lang]||PAUSE_VERB.en):(PLAY_VERB[lang]||PLAY_VERB.en))+b.querySelector('b').textContent);
     b.style.setProperty('--played',b===activeTrack&&audio.duration?(100*audio.currentTime/audio.duration)+'%':'0%');
   }
 }
 function failed(type){
-  mediaFailure=type;$('#audio-state').textContent=zh?'这段声音未能载入，再点一次即可重试。':'This excerpt could not load. Select it again to retry.';
+  mediaFailure=type;$('#audio-state').textContent=AUDIO_ERR[lang]||AUDIO_ERR.en;
 }
 for(const btn of document.querySelectorAll('[data-track]'))btn.addEventListener('click',async()=>{
   if(btn===activeTrack&&!audio.paused){audio.pause();return;}

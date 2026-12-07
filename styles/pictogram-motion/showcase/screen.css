@@ -5,14 +5,14 @@
 :root{
   --paper:#faf3dd;--ink:#172a3c;--gold:#ffcf47;--mast:55px;
   --side:clamp(22px,5.1vw,92px);--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
-  font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);
+  font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;color:var(--ink);background:var(--paper);
 }
 *{box-sizing:border-box}body{margin:0}h1,h2,h3,h4,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ee9b14;outline-offset:4px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mast{position:sticky;top:0;z-index:5;height:var(--mast);padding:0 var(--side);display:flex;align-items:center;gap:18px;background:var(--paper);border-bottom:1px solid #203746}
 .mast a{text-decoration:none}.studio{display:inline-flex;align-items:center;gap:8px;font-weight:750;font-size:15px;letter-spacing:-.045em}
 .mast-rule{height:18px;width:1px;background:#a8a38e}.style-name{font:12px var(--mono)}.mast nav{display:flex;align-items:center;gap:clamp(14px,2.8vw,46px);margin-left:auto;font-size:13px;font-weight:600}
-.mast nav a:hover,.master:hover{text-decoration:underline}.quick b{margin-left:4px}#language{border-left:1px solid #b2ac9e;padding-left:16px}
+.mast nav a:hover,.master:hover{text-decoration:underline}.quick b{margin-left:4px}.lang-switch{display:inline-flex;gap:2px;border-left:1px solid #b2ac9e;padding-left:12px}.lang-switch button{border:0;background:none;padding:2px 7px;font-size:12px;line-height:1.5;white-space:nowrap}.lang-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .journey{position:relative;scroll-margin-top:var(--mast)}
 .plate{height:calc(100vh - var(--mast));height:calc(100svh - var(--mast));min-height:490px;position:relative;overflow:hidden;isolation:isolate;background:#107568;color:var(--paper);--accent:#ffd44f}
 .is-ready .journey{height:calc(365vh - var(--mast));height:calc(365svh - var(--mast))}

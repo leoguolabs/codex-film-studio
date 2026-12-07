@@ -9,47 +9,60 @@ const stops = all('[data-stop]');
 const players = all('audio,video');
 const translated = all('[data-zh]').map(node => [node, node.textContent]);
 const verses = [
-  ['A shorebird reaches for the moon. A kingfisher follows a penny under a bridge.', '一只蛎鹬向月亮伸出喙。一只翠鸟追着铜币，潜入桥下。'],
-  ['At the touch of Pip’s bill, the moon comes apart in seven pieces.', '蛎鹬的喙轻轻一点，月影碎成七片。'],
-  ['The kingfisher leaves the penny in the river. Its copper comes home on her breast.', '铜币留在河底。翠鸟带回的那一抹铜色，在胸前的羽毛上。'],
-  ['Look down. There, between the joints in the stone, the windows shine again.', '低头看。石板的接缝之间，三扇彩窗又亮了起来。'],
+  { en: 'A shorebird reaches for the moon. A kingfisher follows a penny under a bridge.', zh: '一只蛎鹬向月亮伸出喙。一只翠鸟追着铜币，潜入桥下。', ja: 'ミヤコドリが月に嘴を伸ばす。カワセミが銅貨を追って橋の下へ潜る。', hi: 'एक तटीय पक्षी चाँद की ओर चोंच बढ़ाता है। एक किंगफ़िशर पुल के नीचे सिक्के का पीछा करता है।' },
+  { en: 'At the touch of Pip’s bill, the moon comes apart in seven pieces.', zh: '蛎鹬的喙轻轻一点，月影碎成七片。', ja: 'ピップの嘴が触れると、月は七つのかけらに分かれます。', hi: 'पिप की चोंच छूते ही चाँद सात चमकते टुकड़ों में बिखर जाता है।' },
+  { en: 'The kingfisher leaves the penny in the river. Its copper comes home on her breast.', zh: '铜币留在河底。翠鸟带回的那一抹铜色，在胸前的羽毛上。', ja: 'カワセミは銅貨を川に残します。その銅色は胸の羽に宿って帰ります。', hi: 'किंगफ़िशर सिक्के को नदी में छोड़ देती है। उसका ताँबाई रंग उसकी छाती के पंखों पर लौट आता है।' },
+  { en: 'Look down. There, between the joints in the stone, the windows shine again.', zh: '低头看。石板的接缝之间，三扇彩窗又亮了起来。', ja: '足元を見てください。石畳の目地のあいだに、窓が再び輝いています。', hi: 'नीचे देखें। पत्थरों की दरारों के बीच, खिड़कियाँ फिर से चमक उठती हैं।' },
 ];
-let chinese = new URL(location.href).searchParams.get('lang') === 'zh';
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+function initialLang() {
+  const q = new URL(location.href).searchParams.get('lang');
+  if (['en', 'zh', 'ja', 'hi'].includes(q)) return q;
+  try { const s = localStorage.getItem('film-studio-language'); if (['en', 'zh', 'ja', 'hi'].includes(s)) return s; } catch {}
+  return 'en';
+}
+let lang = initialLang();
 let progress = 0, cue = -1, drawLight, scheduled = false;
 function updateCue(force = false) {
   const index = progress < .18 ? 0 : progress < .53 ? 1 : progress < .86 ? 2 : 3;
   if (cue !== index || force) {
     cue = index;
-    one('#verse').textContent = verses[index][Number(chinese)];
+    one('#verse').textContent = verses[index][lang] ?? verses[index].en;
     stops.forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
   }
   sun.value = String(Math.round(progress * Number(sun.max)));
   sun.setAttribute('aria-valuetext', stops[index].textContent.trim() + ' · ' + Math.round(progress * 100) + '%');
 }
-function localize() {
-  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
-  document.title = chinese ? '窗中双鸟 · 彩色玻璃窗 · Codex Film Studio' : 'Birds in the Glass · Stained Glass · Codex Film Studio';
-  translated.forEach(([node, english]) => {node.textContent = chinese ? node.dataset.zh : english;});
-  const lang = chinese ? 'zh' : 'en';
+function localize(updateURL = false) {
+  document.documentElement.lang = htmlLang[lang];
+  document.title = ({
+    en: 'Birds in the Glass · Stained Glass · Codex Film Studio',
+    zh: '窗中双鸟 · 彩色玻璃窗 · Codex Film Studio',
+    ja: '窓のなかの二羽の鳥 · ステンドグラス · Codex Film Studio',
+    hi: 'काँच में पक्षी · स्टेंड ग्लास · Codex Film Studio'
+  })[lang];
+  translated.forEach(([node, english]) => { node.textContent = lang === 'en' ? english : (node.dataset[lang] ?? english); });
   one('#library').href = '../../../?lang=' + lang + '#library';
   one('.brand').href = '../../../?lang=' + lang;
-  const other = new URL(location.href);
-  other.searchParams.set('lang', chinese ? 'en' : 'zh');
-  const switcher = one('#language');
-  switcher.href = other.href;
-  switcher.lang = chinese ? 'en' : 'zh';
-  switcher.textContent = chinese ? 'English' : '中文';
-  if (reduced.matches) one('#hint').textContent = chinese ? '拖动滑块，移动光束' : 'Move the slider to carry the light';
+  all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  if (reduced.matches) one('#hint').textContent = ({
+    en: 'Move the slider to carry the light',
+    zh: '拖动滑块，移动光束',
+    ja: 'スライダーで光を動かす',
+    hi: 'रोशनी चलाने के लिए स्लाइडर खिसकाएँ'
+  })[lang];
+  try { localStorage.setItem('film-studio-language', lang); } catch {}
+  if (updateURL) {
+    const address = new URL(location.href);
+    address.searchParams.set('lang', lang);
+    history.replaceState(null, '', address);
+  }
   updateCue(true);
 }
-one('#language').addEventListener('click', event => {
-  event.preventDefault();
-  chinese = !chinese;
-  const address = new URL(location.href);
-  address.searchParams.set('lang', chinese ? 'zh' : 'en');
-  history.replaceState(null, '', address);
-  localize();
-});
+all('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  localize(true);
+}));
 function distance() {return Math.max(0, journey.offsetHeight - hall.offsetHeight);}
 function paint(value) {
   progress = clamp(value);

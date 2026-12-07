@@ -3,12 +3,20 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const params = new URLSearchParams(location.search);
 const revision = new URL(import.meta.url).searchParams.get('v');
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'Exploded Teardown — Codex Film Studio',
+  zh: '爆炸拆解 — Codex Film Studio',
+  ja: '分解図ティアダウン — Codex Film Studio',
+  hi: 'एक्सप्लोडेड टियरडाउन — Codex Film Studio',
+};
 let lang = params.get('lang');
-if (!['en','zh'].includes(lang)) {
-  try { lang = localStorage.getItem('codex-film-language'); } catch {}
-  if (!['en','zh'].includes(lang)) lang = 'en';
+if (!LANGS.includes(lang)) {
+  try { lang = localStorage.getItem('codex-film-studio.lang') || localStorage.getItem('codex-film-language'); } catch {}
+  if (!LANGS.includes(lang)) lang = 'en';
 }
-const tr = (en, zh) => lang === 'zh' ? zh : en;
+const tr = (map) => map[lang] || map.en;
 const localized = value => typeof value === 'string' ? value : value?.[lang] ?? value?.en ?? '';
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 const video = $('#film');
@@ -20,12 +28,13 @@ function media(path) {
   return url.href;
 }
 function setLanguage(next) {
-  lang = next; document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.title = lang === 'zh' ? '爆炸拆解 — Codex Film Studio' : 'Exploded Teardown — Codex Film Studio';
-  $$('[data-en]').forEach(el => { el.innerHTML = el.dataset[lang]; });
+  lang = LANGS.includes(next) ? next : 'en';
+  document.documentElement.lang = HTML_LANG[lang] || 'en';
+  document.title = TITLES[lang] || TITLES.en;
+  $$('[data-en]').forEach(el => { el.innerHTML = el.dataset[lang] || el.dataset.en; });
   $$('[data-lang]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.lang === lang)));
   $$('[data-home]').forEach(a => { const u = new URL(a.href); u.searchParams.set('lang',lang); a.href = u.href; });
-  try { localStorage.setItem('codex-film-language',lang); } catch {}
+  try { localStorage.setItem('codex-film-studio.lang',lang); localStorage.setItem('codex-film-language',lang); } catch {}
   const u = new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u);
   renderFilm(); playLabel(); renderError();
 }
@@ -77,10 +86,19 @@ function choose(index) {
   const url = new URL(location.href); url.searchParams.set('film',film.id); history.replaceState(null,'',url);
   renderFilm(); renderError();
 }
-function playLabel() { $('#film-play').textContent = video.paused ? tr('▶ Play film','▶ 播放影片') : tr('Ⅱ Pause film','Ⅱ 暂停影片'); }
+function playLabel() {
+  $('#film-play').textContent = video.paused
+    ? tr({ en: '▶ Play film', zh: '▶ 播放影片', ja: '▶ 映画を再生', hi: '▶ फ़िल्म चलाएँ' })
+    : tr({ en: 'Ⅱ Pause film', zh: 'Ⅱ 暂停影片', ja: 'Ⅱ 一時停止', hi: 'Ⅱ रोकें' });
+}
 function renderError() {
   $('#film-error').hidden = !failed;
-  $('#film-error').textContent = tr('The film could not load. Retry playback or open Download MP4.','影片未能加载，请重试播放，或使用“下载 MP4”链接。');
+  $('#film-error').textContent = tr({
+    en: 'The film could not load. Retry playback or open Download MP4.',
+    zh: '影片未能加载，请重试播放，或使用“下载 MP4”链接。',
+    ja: '動画を読み込めませんでした。再生をやり直すか、MP4 ダウンロードをお試しください。',
+    hi: 'फ़िल्म लोड नहीं हो सकी। पुनः प्रयास करें या Download MP4 खोलें।',
+  });
 }
 $('#film-play').addEventListener('click',async () => {
   if (!video.paused) { video.pause(); return; }

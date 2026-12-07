@@ -13,6 +13,26 @@ const records = [];
 const sheets = new Map();
 let selected = 162;
 let scheduled = false;
+const LANGS = ["en", "zh", "ja", "hi"];
+const HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+const TITLES = {
+  en: "Before the Bounce · Sports Telestrator · Codex Film Studio",
+  zh: "落地之前 · 体育战术板 · Codex Film Studio",
+  ja: "バウンドの前に · スポーツ・テレストレーター · Codex Film Studio",
+  hi: "टप्पे से पहले · स्पोर्ट्स टेलीस्ट्रेटर · Codex Film Studio",
+};
+const CANVAS_ARIA = {
+  en: "Practice camera with the measured ball trajectory",
+  zh: "练习录像与按原片位置绘制的球路",
+  ja: "計測したボール軌跡を重ねた練習カメラ映像",
+  hi: "मापे गए गेंद के पथ के साथ अभ्यास कैमरा फ़ुटेज",
+};
+const UNAVAILABLE = {
+  en: "Frame images are unavailable. The full film is below.",
+  zh: "逐帧图像暂时无法载入。完整影片在下方。",
+  ja: "コマ送り画像を読み込めません。本編映像は下にあります。",
+  hi: "फ़्रेम चित्र उपलब्ध नहीं हैं। पूरी फ़िल्म नीचे है।",
+};
 const phases = [
   {
     frame: 164,
@@ -24,6 +44,14 @@ const phases = [
       "转肩",
       "球仍在下落。看画面左侧，德约科维奇已经转肩，球拍也抬起来了。",
     ],
+    ja: [
+      "肩のひねり",
+      "ボールはまだ落下中。左側のジョコビッチの肩と上がり始めたラケットに注目してください。",
+    ],
+    hi: [
+      "कंधों का घुमाव",
+      "गेंद अभी गिर रही है। बाईं ओर जोकोविच के कंधों और उठते रैकेट को देखें।",
+    ],
   },
   {
     frame: 168,
@@ -32,6 +60,14 @@ const phases = [
       "At the bounce, the ball and its shadow almost meet. His racket is already back.",
     ],
     zh: ["落地", "落地时，球与影子几乎重合。此刻他的球拍已经引到身后。"],
+    ja: [
+      "バウンド",
+      "バウンドの瞬間、ボールと影がほぼ重なります。ラケットはすでに引き終えています。",
+    ],
+    hi: [
+      "टप्पा",
+      "टप्पे के पल गेंद और उसकी परछाई लगभग मिल जाती हैं। उनका रैकेट पहले ही पीछे जा चुका है।",
+    ],
   },
   {
     frame: 179,
@@ -43,46 +79,50 @@ const phases = [
       "身前触拍",
       "第 179 帧，球来到身前的拍弦处。距画面记录的落地时刻约 0.46 秒。",
     ],
+    ja: [
+      "前方インパクト",
+      "第179フレームでボールがガットに当たります。バウンドから約0.46秒後です。",
+    ],
+    hi: [
+      "आगे संपर्क",
+      "फ़्रेम 179 में गेंद स्ट्रिंग्स पर दिखती है। टप्पे के लगभग 0.46 सेकंड बाद।",
+    ],
   },
 ];
 const phaseFor = (frame) => phases[frame < 168 ? 0 : frame < 179 ? 1 : 2];
 function language(code) {
-  document.documentElement.lang = document.documentElement.dataset.lang = code;
-  document.title =
-    code === "en"
-      ? "Before the Bounce · Sports Telestrator · Codex Film Studio"
-      : "落地之前 · 体育战术板 · Codex Film Studio";
-  $("#home").href = code === "en" ? "../../../" : "../../../zh/";
-  $("#library").href = $("#home").href + "#library";
-  $("film-agent-start").setAttribute("lang", code);
-  $("#language").setAttribute(
-    "aria-label",
-    code === "en" ? "切换至中文" : "Switch to English",
+  const safe = LANGS.includes(code) ? code : "en";
+  document.documentElement.dataset.lang = safe;
+  document.documentElement.lang = HTML_LANG[safe];
+  document.title = TITLES[safe];
+  $("#home").href = "../../../?lang=" + safe;
+  $("#library").href = "../../../?lang=" + safe + "#library";
+  $("film-agent-start").setAttribute("lang", safe);
+  all(".lang-switch [data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === safe)),
   );
-  canvas.setAttribute(
-    "aria-label",
-    code === "en"
-      ? "Practice camera with the measured ball trajectory"
-      : "练习录像与按原片位置绘制的球路",
-  );
+  canvas.setAttribute("aria-label", CANVAS_ARIA[safe]);
   draw(selected);
 }
-$("#language").addEventListener("click", () => {
-  const code = document.documentElement.lang === "en" ? "zh" : "en";
-  const url = new URL(location.href);
-  url.searchParams.set("lang", code);
-  history.replaceState(null, "", url);
-  try {
-    localStorage.setItem("film-studio-language", code);
-  } catch {}
-  language(code);
-});
+all(".lang-switch [data-lang]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const code = b.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", code);
+    history.replaceState(null, "", url);
+    try {
+      localStorage.setItem("film-studio-language", code);
+    } catch {}
+    language(code);
+  }),
+);
 function draw(frame) {
   selected = frame;
   const phase = phaseFor(frame);
-  const lang = document.documentElement.lang;
-  $("#phase-title").textContent = phase[lang][0];
-  $("#phase-copy").textContent = phase[lang][1];
+  const lang = document.documentElement.dataset.lang || "en";
+  const pair = phase[lang] || phase.en;
+  $("#phase-title").textContent = pair[0];
+  $("#phase-copy").textContent = pair[1];
   $("#phase").textContent = "0" + (phases.indexOf(phase) + 1) + " / 03";
   stops.forEach((b) =>
     b.setAttribute(
@@ -201,7 +241,5 @@ init().catch(() => {
   $("#scrub").disabled = true;
   stops.forEach((b) => (b.disabled = true));
   $(".wheel-hint").textContent =
-    document.documentElement.lang === "zh"
-      ? "逐帧图像暂时无法载入。完整影片在下方。"
-      : "Frame images are unavailable. The full film is below.";
+    UNAVAILABLE[document.documentElement.dataset.lang] || UNAVAILABLE.en;
 });

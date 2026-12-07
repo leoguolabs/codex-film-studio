@@ -3,18 +3,36 @@ import {mountPlate} from './plate.mjs';
 const posters={book:'book-still.webp',sparrows:'sparrows-still.webp'};
 const byId=id=>document.getElementById(id);
 const all=sel=>[...document.querySelectorAll(sel)];
+const LANGS=['en','zh','ja','hi'];
+const HTML_LANG={en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
+const TITLES={
+  en:'The Last Piece · Foldout Manual · Codex Film Studio',
+  zh:'最后一件 · 折页装配说明书 · Codex Film Studio',
+  ja:'最後の一片 · 折りたたみ組立説明書 · Codex Film Studio',
+  hi:'आख़िरी टुकड़ा · फ़ोल्डआउट मैनुअल · Codex Film Studio',
+};
 const params=new URL(location.href).searchParams;
-let lang=params.get('lang')==='zh'?'zh':'en';
+function resolveLang(){
+  const p=params.get('lang');
+  if(LANGS.includes(p))return p;
+  try{const s=localStorage.getItem('codex-film-studio.lang');if(LANGS.includes(s))return s;}catch{}
+  return 'en';
+}
+let lang=resolveLang();
 let selection=params.get('film')==='sparrows'?'sparrows':'book';
 let soundFilm=selection, stem='score', films=[], progress=0, currentStep=-1;
 const textNodes=all('[data-zh]').map(el=>[el,el.textContent]);
 const ariaNodes=all('[data-alt-zh]').map(el=>[el,el.getAttribute('aria-label')]);
-const captions=[['Lower the roof.','让屋顶落位。'],['Slide the shelf into its grooves.','沿着凹槽，把层板推到底。'],['Leave a book for the next reader.','给下一位读者留一本书。']];
+const captions=[
+  {en:'Lower the roof.',zh:'让屋顶落位。',ja:'屋根を下ろす。',hi:'छत को नीचे रखें।'},
+  {en:'Slide the shelf into its grooves.',zh:'沿着凹槽，把层板推到底。',ja:'棚板を溝に沿って奥まで差し込む。',hi:'शेल्फ़ को उसके खाँचों में खिसकाएँ।'},
+  {en:'Leave a book for the next reader.',zh:'给下一位读者留一本书。',ja:'次の読者のために本を一冊残す。',hi:'अगले पाठक के लिए एक किताब छोड़ें।'},
+];
 const positions=[0,.5,.98];
 const video=byId('film'),audio=byId('audio');
-const tr=(en,zh)=>lang==='zh'?zh:en;
+const tr=(map)=>map[lang]||map.en;
 const findFilm=id=>films.find(f=>f.id===id);
-const title=f=>tr(f.title,f.titleZh);
+const title=f=>lang==='zh'?(f.titleZh||f.title):f.title;
 function updateQuery(key,value) {
   const url=new URL(location.href);url.searchParams.set(key,value);history.replaceState(null,'',url);
 }
@@ -24,7 +42,7 @@ function buttons(selector,key,value) {
 function showStep(p,force=false) {
   progress=p;const i=p<.37?0:p<.675?1:2;
   if(i===currentStep&&!force)return;
-  currentStep=i;byId('fig-no').textContent='0'+(i+1);byId('plate-caption').textContent=tr(...captions[i]);
+  currentStep=i;byId('fig-no').textContent='0'+(i+1);byId('plate-caption').textContent=tr(captions[i]);
   buttons('[data-step]','step',String(i));
 }
 const journey=byId('journey'),leaf=journey.querySelector('.leaf');
@@ -63,9 +81,9 @@ function seekButton(seconds,label){
 function filmText(){
   const f=findFilm(selection);if(!f)return;
   byId('film-name').textContent=title(f);video.setAttribute('aria-label',title(f));
-  byId('synopsis').textContent=tr(f.synopsis,f.synopsisZh);byId('film-meta').textContent=(f.id==='book'?'A　/　00:54.4':'B　/　00:54')+'　·　1080p';
+  byId('synopsis').textContent=lang==='zh'?(f.synopsisZh||f.synopsis):f.synopsis;byId('film-meta').textContent=(f.id==='book'?'A　/　00:54.4':'B　/　00:54')+'　·　1080p';
   byId('direct').href=f.src;
-  byId('chapters').replaceChildren(...f.chapters.map(([t,en,zh])=>seekButton(t,tr(en,zh))));
+  byId('chapters').replaceChildren(...f.chapters.map(([t,en,zh])=>seekButton(t,lang==='zh'?(zh||en):en)));
   byId('cues').replaceChildren(...f.cues.map(c=>{const li=document.createElement('li');li.append(seekButton(c.start,c.text));return li;}));
   buttons('[data-film]','film',selection);
 }
@@ -83,20 +101,28 @@ function selectFilm(id,initial=false){
 function sound(){
   const f=findFilm(soundFilm);if(!f)return;
   byId('sound-film').value=soundFilm;buttons('[data-track]','track',stem);
-  byId('track-title').textContent=stem==='score'?f.scoreTitle:tr('Recorded material sounds','材料接触录音');
-  audio.setAttribute('aria-label',title(f)+' · '+(stem==='score'?tr('Gemini score','Gemini 配乐'):tr('Foley','动作拟音')));
+  byId('track-title').textContent=stem==='score'?f.scoreTitle:tr({en:'Recorded material sounds',zh:'材料接触录音',ja:'素材の接触録音',hi:'सामग्री संपर्क रिकॉर्डिंग'});
+  audio.setAttribute('aria-label',title(f)+' · '+(stem==='score'?tr({en:'Gemini score',zh:'Gemini 配乐',ja:'Gemini スコア',hi:'Gemini संगीत'}):tr({en:'Foley',zh:'动作拟音',ja:'フォーリー',hi:'फ़ॉली'})));
   if(audio.getAttribute('src')!==f[stem]){audio.pause();audio.src=f[stem];audio.load();}
 }
 function language() {
-  document.documentElement.lang=tr('en','zh-CN');
-  document.title=tr('The Last Piece · Foldout Manual · Codex Film Studio','最后一件 · 折页装配说明书 · Codex Film Studio');
-  textNodes.forEach(([e,en])=>e.textContent=tr(en,e.dataset.zh));
-  ariaNodes.forEach(([e,en])=>e.setAttribute('aria-label',tr(en,e.dataset.altZh)));
-  const toggle=byId('language');toggle.textContent=tr('中文','EN');toggle.lang=tr('zh-CN','en');
+  document.documentElement.lang=HTML_LANG[lang]||'en';
+  document.title=TITLES[lang]||TITLES.en;
+  textNodes.forEach(([e,en])=>e.textContent=lang==='en'?en:(e.dataset[lang]||en));
+  ariaNodes.forEach(([e,en])=>{
+    const key='alt'+lang[0].toUpperCase()+lang.slice(1);
+    e.setAttribute('aria-label',lang==='en'?en:(e.dataset[key]||en));
+  });
+  buttons('.lang-switch [data-lang]','lang',lang);
   all('[data-home]').forEach(a=>a.href='../../../?lang='+lang+'#library');
   showStep(progress,true);filmText();sound();
 }
-byId('language').addEventListener('click',()=>{lang=tr('zh','en');updateQuery('lang',lang);language();});
+all('.lang-switch [data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  lang=b.dataset.lang;
+  try{localStorage.setItem('codex-film-studio.lang',lang);}catch{}
+  updateQuery('lang',lang);
+  language();
+}));
 all('[data-film]').forEach(b=>b.addEventListener('click',()=>{if(selection!==b.dataset.film){selectFilm(b.dataset.film);soundFilm=selection;sound();}}));
 all('[data-track]').forEach(b=>b.addEventListener('click',()=>{stem=b.dataset.track;sound();}));
 byId('sound-film').addEventListener('change',event=>{soundFilm=event.target.value;sound();});
@@ -109,6 +135,6 @@ try{
   if(!response.ok)throw Error(response.status);
   films=(await response.json()).films;selectFilm(selection,true);sound();
 }catch{
-  byId('direct').textContent=tr('Open the film on GitHub ↗','在 GitHub 打开影片 ↗');
+  byId('direct').textContent=tr({en:'Open the film on GitHub ↗',zh:'在 GitHub 打开影片 ↗',ja:'GitHub で映画を開く ↗',hi:'GitHub पर फ़िल्म खोलें ↗'});
   byId('direct').href='https://github.com/leoguolabs/codex-film-studio/releases/tag/foldout-sound-edition-v2';
 }

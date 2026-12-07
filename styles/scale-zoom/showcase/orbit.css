@@ -32,12 +32,34 @@ body {
     500 16px/1.5 Jost,
     'PingFang SC',
     'Microsoft YaHei',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    'Noto Sans Devanagari',
+    'Kohinoor Devanagari',
     sans-serif;
 }
 button,
 audio,
 select {
   font: inherit;
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.lang-switch button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--mist);
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed='true'] {
+  color: var(--night);
+  background: var(--gold);
+  border-color: var(--gold);
 }
 button,
 a,

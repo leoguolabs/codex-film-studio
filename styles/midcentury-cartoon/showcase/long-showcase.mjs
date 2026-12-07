@@ -3,13 +3,19 @@ const $$ = selector => [...document.querySelectorAll(selector)]
 const film = $('#film-player')
 const originals = new Map($$('[data-zh]').map(element => [element, [...element.childNodes].map(node => node.cloneNode(true))]))
 const attributes = ['aria-label', 'alt'].flatMap(attribute => {
-  const data = attribute === 'alt' ? 'data-alt-zh' : 'data-aria-zh'
-  return $$(`[${data}]`).map(element => ({element, attribute, english: element.getAttribute(attribute), chinese: element.getAttribute(data)}))
+  const prefix = attribute === 'alt' ? 'alt' : 'aria'
+  return $$(`[data-${prefix}-zh]`).map(element => ({element, attribute, prefix, english: element.getAttribute(attribute)}))
 })
+const langs = ['en', 'zh', 'ja', 'hi']
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' }
 let language = 'en', timeline, mapping, frame = 0, sources = [], mediaReady = false, mediaFailed = false
 let timelineFailed = false, comparisonFailed = false, sourcesFailed = false
-const chapterNames = ['完成的作业', '研究测量了什么', '为什么顺畅不等于学会', 'Ada 自己掌握的一课', '迁移与隔一段时间再试', '数学之外：写作与代码', '下一次学习']
-const text = (en, zh) => language === 'zh' ? zh : en
+const chapterNames = {
+  zh: ['完成的作业', '研究测量了什么', '为什么顺畅不等于学会', 'Ada 自己掌握的一课', '迁移与隔一段时间再试', '数学之外：写作与代码', '下一次学习'],
+  ja: ['終わった課題', '研究が測ったもの', 'スムーズさは学びではない', 'Ada が自分の力で掴んだ一課', '転移と時間を置いた再テスト', '数学の外側で：文章とコード', '次の学びへ'],
+  hi: ['पूरा हुआ काम', 'शोध ने क्या मापा', 'आसानी सीखने के बराबर क्यों नहीं', 'अदा का अपना सीखा हुआ पाठ', 'अंतरण और समय के बाद परीक्षा', 'गणित से परे: लेखन और कोड', 'अगली बार सीखते समय']
+}
+const text = (en, zh, ja = en, hi = en) => ({ en, zh, ja, hi })[language] ?? en
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 const sourceCopy = [
   ['bjorklab', 'Learning, retrieval and desirable difficulties', '学习、提取与合意困难', '区分有帮助时的表现、独立表现、延迟记忆与迁移。片中的实践顺序是结合研究的教学建议。'],
@@ -28,10 +34,10 @@ function updateLinks() {
 function renderStatus() {
   const status = $('#status')
   status.textContent = mediaFailed
-    ? text('Film unavailable. Check the retained local project.', '影片不可用，请检查保留的本地制作项目。')
+    ? text('Film unavailable. Check the retained local project.', '影片不可用，请检查保留的本地制作项目。', '映像を利用できません。ローカル制作プロジェクトを確認してください。', 'फ़िल्म उपलब्ध नहीं है। लोकल प्रोजेक्ट जाँचें।')
     : mediaReady
-      ? `${clock(film.currentTime)} / ${clock(film.duration)} · ${film.paused ? text('paused', '已暂停') : text('playing', '播放中')}`
-      : text('Loading film…', '正在读取影片…')
+      ? `${clock(film.currentTime)} / ${clock(film.duration)} · ${film.paused ? text('paused', '已暂停', '一時停止', 'रुकी हुई') : text('playing', '播放中', '再生中', 'चल रही है')}`
+      : text('Loading film…', '正在读取影片…', '映像を読み込み中…', 'फ़िल्म लोड हो रही है…')
 }
 
 function markChapter() {
@@ -55,7 +61,7 @@ function renderChapters() {
     const time = document.createElement('time')
     time.textContent = clock(chapter.seconds)
     const title = document.createElement('strong')
-    title.textContent = language === 'zh' ? `${String(index + 1).padStart(2, '0')} · ${chapterNames[index]}` : chapter.title
+    title.textContent = chapterNames[language] ? `${String(index + 1).padStart(2, '0')} · ${chapterNames[language][index]}` : chapter.title
     button.append(time, title)
     button.addEventListener('click', () => playFrom(chapter.seconds, true))
     container.append(button)
@@ -112,16 +118,28 @@ function renderComparison() {
 }
 
 function setLanguage(next, remember = false) {
-  language = next === 'zh' ? 'zh' : 'en'
-  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
+  language = langs.includes(next) ? next : 'en'
+  document.documentElement.lang = htmlLang[language]
+  document.title = text(
+    'Does AI Help You Learn—or Just Finish? · Mid-century Cartoon',
+    'AI 帮你学会了，还是只帮你做完了？ · 50 年代平涂卡通',
+    'AI は学びを助けるのか、それとも片付けるだけか？ · ミッドセンチュリー・カートゥーン',
+    'क्या AI आपको सीखने में मदद करता है—या बस काम निपटाता है? · मिड-सेंचुरी कार्टून'
+  )
+  const cap = language[0].toUpperCase() + language.slice(1)
   for (const [element, nodes] of originals) {
-    if (language === 'zh') element.textContent = element.dataset.zh
-    else element.replaceChildren(...nodes.map(node => node.cloneNode(true)))
+    if (language === 'en') element.replaceChildren(...nodes.map(node => node.cloneNode(true)))
+    else element.textContent = element.dataset[language] ?? element.textContent
   }
-  attributes.forEach(({element, attribute, english, chinese}) => element.setAttribute(attribute, language === 'zh' ? chinese : english))
+  attributes.forEach(({element, attribute, prefix, english}) => {
+    element.setAttribute(attribute, language === 'en' ? english : (element.dataset[prefix + cap] ?? english))
+  })
   $$('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)))
   if (remember) {
-    try { localStorage.setItem('midcentury-showcase-language', language) } catch {}
+    try {
+      localStorage.setItem('film-studio-language', language)
+      localStorage.setItem('midcentury-showcase-language', language)
+    } catch {}
     const url = new URL(location.href)
     url.searchParams.set('lang', language)
     history.replaceState(null, '', url)
@@ -192,8 +210,8 @@ $('#seek').addEventListener('click', () => playFrom((frame + .1) / timeline.fps,
 for (const id of ['ref', 'new']) $(`#${id}`).addEventListener('error', () => { $('#purpose').textContent = text('This indexed image is unavailable in the local project.', '本地项目中缺少此索引图像。') })
 
 let initialLanguage = new URL(location.href).searchParams.get('lang')
-if (!['en', 'zh'].includes(initialLanguage)) {
-  try { initialLanguage = localStorage.getItem('midcentury-showcase-language') } catch {}
+if (!langs.includes(initialLanguage)) {
+  try { initialLanguage = localStorage.getItem('film-studio-language') || localStorage.getItem('midcentury-showcase-language') } catch {}
 }
 setLanguage(initialLanguage)
 if (film.readyState >= 1) onMetadata()

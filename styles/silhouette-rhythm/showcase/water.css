@@ -28,6 +28,10 @@ body {
     16px/1.5 'Helvetica Neue',
     'PingFang SC',
     'Microsoft YaHei',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    'Kohinoor Devanagari',
+    'Noto Sans Devanagari',
     sans-serif;
 }
 a {
@@ -105,8 +109,34 @@ button {
 .mast nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.6vw, 2.8rem);
+  gap: clamp(0.75rem, 2.2vw, 2.2rem);
   font-size: 0.85rem;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 0.6rem;
+  border-left: 1px solid #ffeacf4d;
+}
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: #f6d7c9;
+  padding: 3px 6px;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-shadow: inherit;
+}
+.lang-switch button:hover {
+  color: #fff;
+}
+.lang-switch button[aria-pressed='true'] {
+  color: #271420;
+  background: var(--cream);
+  text-shadow: none;
+  font-weight: 600;
 }
 .mast a:hover,
 .ledger a:hover {
@@ -538,27 +568,34 @@ footer p {
 .back {
   white-space: nowrap;
 }
-html:lang(zh-CN) h1 em {
-  font-family: 'Songti SC', 'Noto Serif CJK SC', serif;
-  font-size: clamp(3.2rem, 6.2vw, 6.5rem);
-  letter-spacing: 0.03em;
+html:is(:lang(zh-CN), :lang(ja), :lang(hi)) h1 em {
+  font-family: 'Songti SC', 'Noto Serif CJK SC', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif Devanagari', serif;
+  font-size: clamp(2.8rem, 5.6vw, 5.8rem);
+  letter-spacing: 0.02em;
+  font-style: normal;
 }
-html:lang(zh-CN) h1 strong {
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+html:is(:lang(zh-CN), :lang(ja), :lang(hi)) h1 strong {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans', 'Noto Sans JP', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
   font-weight: 850;
-  font-size: clamp(5.2rem, 10.8vw, 12rem);
-  letter-spacing: -0.06em;
+  font-size: clamp(4.4rem, 9.6vw, 10.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
-html:lang(zh-CN) :is(.section-intro h2, .deck, .passage > p:last-child) {
-  font-family: 'Songti SC', 'Noto Serif CJK SC', serif;
+html:is(:lang(zh-CN), :lang(ja), :lang(hi)) :is(.section-intro h2, .deck, .passage > p:last-child, .programme-note > p:not(.kicker), .sound-story p) {
+  font-family: 'Songti SC', 'Noto Serif CJK SC', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif Devanagari', Georgia, serif;
 }
-html:lang(zh-CN) :is(.passage h2, .programme-note h3, .sound-story h3) {
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+html:is(:lang(zh-CN), :lang(ja), :lang(hi)) :is(.passage h2, .programme-note h3, .sound-story h3, .film-menu a) {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans', 'Noto Sans JP', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
   font-weight: 800;
 }
-html:lang(zh-CN) .section-intro h2 {
+html:is(:lang(zh-CN), :lang(ja), :lang(hi)) .section-intro h2 {
   font-style: normal;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+html:lang(hi) :is(.kicker, .scroll-cue, .stops) {
+  letter-spacing: 0.05em;
+  text-transform: none;
 }
 @media (min-width: 1600px) {
   .overprint {
@@ -573,8 +610,16 @@ html:lang(zh-CN) .section-intro h2 {
     font-size: 1rem;
   }
   .mast nav {
-    gap: 1rem;
-    font-size: 0.77rem;
+    gap: 0.55rem;
+    font-size: 0.74rem;
+  }
+  .lang-switch {
+    padding-left: 0.4rem;
+    gap: 1px;
+  }
+  .lang-switch button {
+    padding: 2px 4px;
+    font-size: 0.7rem;
   }
   .pinned {
     min-height: 480px;
@@ -595,11 +640,11 @@ html:lang(zh-CN) .section-intro h2 {
   .opening-copy h1 strong {
     font-size: clamp(4.3rem, 17.5vw, 7rem);
   }
-  html:lang(zh-CN) h1 em {
-    font-size: clamp(2.5rem, 9.5vw, 4rem);
+  html:is(:lang(zh-CN), :lang(ja), :lang(hi)) h1 em {
+    font-size: clamp(2.2rem, 8.8vw, 3.8rem);
   }
-  html:lang(zh-CN) h1 strong {
-    font-size: clamp(3.5rem, 15vw, 6rem);
+  html:is(:lang(zh-CN), :lang(ja), :lang(hi)) h1 strong {
+    font-size: clamp(3.1rem, 13.5vw, 5.5rem);
   }
   .kicker {
     font-size: 0.78rem;

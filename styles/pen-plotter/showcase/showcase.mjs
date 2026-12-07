@@ -2,25 +2,42 @@ import { waves } from "./waves.mjs?v=sound-v2";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
-let zh = (
-  new URLSearchParams(location.search).get("lang") || navigator.language
-).startsWith("zh");
-const word = (pair) => pair[zh ? 1 : 0];
+const LANGS = ["en", "zh", "ja", "hi"];
+const htmlLang = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+function initialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) return q;
+  try {
+    const s = localStorage.getItem("film-studio-language");
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  if (navigator.language.startsWith("zh")) return "zh";
+  if (navigator.language.startsWith("ja")) return "ja";
+  if (navigator.language.startsWith("hi")) return "hi";
+  return "en";
+}
+let lang = initialLang();
+const word = (item) =>
+  Array.isArray(item) ? item[lang === "zh" ? 1 : 0] : (item[lang] ?? item.en);
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const plates = [
   {
-    name: ["Pen on paper", "笔尖落纸"],
+    name: { en: "Pen on paper", zh: "笔尖落纸", ja: "紙の上のペン先", hi: "काग़ज़ पर पेन" },
     source: "The Seventh Lap",
-    specimen: ["Offset pen", "偏心笔尖"],
+    specimen: { en: "Offset pen", zh: "偏心笔尖", ja: "オフセットペン", hi: "ऑफ़सेट पेन" },
     unit: "60 / 21 T",
-    alt: [
-      "A red plotting pen moves across loops of sepia ink.",
-      "红色绘图笔滑过棕墨画出的回环。",
-    ],
-    note: [
-      "A red nib touches the paper. A flower takes shape, one loop at a time.",
-      "红色笔尖落在纸上。一圈，又一圈，一朵花慢慢成形。",
-    ],
+    alt: {
+      en: "A red plotting pen moves across loops of sepia ink.",
+      zh: "红色绘图笔滑过棕墨画出的回环。",
+      ja: "セピアインクの輪の上を赤いプロッターペンが滑る。",
+      hi: "लाल प्लॉटिंग पेन सेपिया स्याही के छल्लों पर चलता है।",
+    },
+    note: {
+      en: "A red nib touches the paper. A flower takes shape, one loop at a time.",
+      zh: "红色笔尖落在纸上。一圈，又一圈，一朵花慢慢成形。",
+      ja: "赤いペン先が紙に触れる。ひと回りずつ、花の形が現れる。",
+      hi: "लाल निब काग़ज़ को छूती है। एक-एक घेरे के साथ एक फूल आकार लेता है।",
+    },
     art: [
       "art/nib-0.webp",
       "art/nib-1.webp",
@@ -29,18 +46,22 @@ const plates = [
     ],
   },
   {
-    name: ["Ink in relief", "墨线隆起"],
+    name: { en: "Ink in relief", zh: "墨线隆起", ja: "浮かび上がるインク", hi: "उभरी हुई स्याही" },
     source: "The Quiet Between Two Ripples",
-    specimen: ["Wave profile", "波的剖面"],
+    specimen: { en: "Wave profile", zh: "波的剖面", ja: "波形プロファイル", hi: "तरंग प्रोफ़ाइल" },
     unit: "λ = 30 mm",
-    alt: [
-      "Sepia ripple contours lift off the page into overlapping crests.",
-      "纸上的棕色等高线隆起，变成彼此交叠的波峰。",
-    ],
-    note: [
-      "Look along the sheet. The ink lifts into two sets of ripples, with a quiet line between them.",
-      "贴着纸面看。两组墨线隆起成波峰，中间藏着一条平静的线。",
-    ],
+    alt: {
+      en: "Sepia ripple contours lift off the page into overlapping crests.",
+      zh: "纸上的棕色等高线隆起，变成彼此交叠的波峰。",
+      ja: "紙面からセピアの波紋線が立体的に立ち上がり、重なり合う波頭を描く。",
+      hi: "सेपिया लहरों की रेखाएँ काग़ज़ से उभरकर आपस में मिलती शिखरों में बदलती हैं।",
+    },
+    note: {
+      en: "Look along the sheet. The ink lifts into two sets of ripples, with a quiet line between them.",
+      zh: "贴着纸面看。两组墨线隆起成波峰，中间藏着一条平静的线。",
+      ja: "紙面に沿って覗く。インクが二組の波紋として立ち上がり、そのあいだに静かな線が現れる。",
+      hi: "काग़ज़ के साथ देखें। स्याही दो लहरों में उभरती है, और उनके बीच एक शांत रेखा बनती है।",
+    },
     art: [
       "art/lift-0.webp",
       "art/lift-1.webp",
@@ -49,18 +70,22 @@ const plates = [
     ],
   },
   {
-    name: ["The return mark", "回到起点"],
+    name: { en: "The return mark", zh: "回到起点", ja: "帰還の印", hi: "वापसी का निशान" },
     source: "The Seventh Lap",
-    specimen: ["Return path", "回归曲线"],
+    specimen: { en: "Return path", zh: "回归曲线", ja: "回帰軌道", hi: "वापसी पथ" },
     unit: "7 LAPS",
-    alt: [
-      "The red pen follows a gear curve back to the point marked HOME.",
-      "红笔沿齿轮曲线走回图纸上标着 HOME 的起点。",
-    ],
-    note: [
-      "Six laps leave a gap. On the seventh, the red line meets its first mark and the flower closes.",
-      "前六圈，笔尖都错过了起点。第七圈，红线首尾相接，纸上的花终于合拢。",
-    ],
+    alt: {
+      en: "The red pen follows a gear curve back to the point marked HOME.",
+      zh: "红笔沿齿轮曲线走回图纸上标着 HOME 的起点。",
+      ja: "赤いペンが歯車曲線をたどり、HOME と記された起点へ戻る。",
+      hi: "लाल पेन गियर वक्र पर चलते हुए HOME चिह्नित बिंदु पर लौटता है।",
+    },
+    note: {
+      en: "Six laps leave a gap. On the seventh, the red line meets its first mark and the flower closes.",
+      zh: "前六圈，笔尖都错过了起点。第七圈，红线首尾相接，纸上的花终于合拢。",
+      ja: "6周目までは隙間が残る。7周目、赤い線が最初の印と出会い、花が閉じる。",
+      hi: "छह चक्करों में अंतर रह जाता है। सातवें चक्कर पर लाल रेखा अपने पहले निशान से मिलती है और फूल पूरा होता है।",
+    },
     art: [
       "art/home-0.webp",
       "art/home-1.webp",
@@ -147,15 +172,17 @@ function updatePlateText() {
   $("#lede").textContent =
     phase === 0 &&
     (motion.matches || getComputedStyle($(".sticky")).position !== "sticky")
-      ? word([
-          "A red nib touches the paper. Use the arrow below the frame to follow its mark.",
-          "红色笔尖落在纸上。点画面下方的箭头，跟着它留下的线走。",
-        ])
+      ? word({
+          en: "A red nib touches the paper. Use the arrow below the frame to follow its mark.",
+          zh: "红色笔尖落在纸上。点画面下方的箭头，跟着它留下的线走。",
+          ja: "赤いペン先が紙に触れる。下の矢印でその軌跡をたどってください。",
+          hi: "लाल निब काग़ज़ को छूती है। इसके निशान का अनुसरण करने के लिए नीचे तीर का उपयोग करें।",
+        })
       : word(p.note);
   $("#opening").alt = word(p.alt);
   $("#next").setAttribute(
     "aria-label",
-    word(["Next exposure", "切换到下一幅"]),
+    word({ en: "Next exposure", zh: "切换到下一幅", ja: "次のカットへ", hi: "अगला दृश्य" }),
   );
 }
 function refreshScroll() {
@@ -168,9 +195,9 @@ function refreshScroll() {
           Math.max(1, journey.offsetHeight - $(".sticky").offsetHeight),
       )
     : staticPhase / 3;
-  let gesture = ["Scroll with the pen", "滚动，跟着笔尖走"];
-  if (!fixed) gesture = ["Use the arrow to change views", "点箭头切换镜头"];
-  else if (matchMedia("(pointer: coarse)").matches) gesture = ["Swipe up to follow the pen", "向上轻扫，跟着笔尖走"];
+  let gesture = { en: "Scroll with the pen", zh: "滚动，跟着笔尖走", ja: "スクロールしてペン先を追う", hi: "पेन के साथ स्क्रॉल करें" };
+  if (!fixed) gesture = { en: "Use the arrow to change views", zh: "点箭头切换镜头", ja: "矢印でカットを切り替え", hi: "दृश्य बदलने के लिए तीर दबाएँ" };
+  else if (matchMedia("(pointer: coarse)").matches) gesture = { en: "Swipe up to follow the pen", zh: "向上轻扫，跟着笔尖走", ja: "上へスワイプしてペン先を追う", hi: "पेन के साथ ऊपर स्वाइप करें" };
   const instruction = word(gesture);
   if ($("#gesture").textContent !== instruction) $("#gesture").textContent = instruction;
   const position = Math.min(2.999999, progress * 3);
@@ -238,39 +265,41 @@ $("#next").onclick = () => {
 
 const editions = {
   water: {
-    en: "The Quiet Between Two Ripples",
-    cn: "两道水波之间",
+    title: { en: "The Quiet Between Two Ripples", zh: "两道水波之间", ja: "ふたつの波紋のあいだの静けさ", hi: "दो लहरों के बीच की शांति" },
     duration: 48.4,
     poster: "art/water.webp",
     master: "The-Quiet-Between-Two-Ripples.mp4",
     scoreTitle: "Still Water, Red Ink",
-    synopsis: [
-      "Two needles tap the water together. Where one crest meets an equal trough, the red pen finds a line of still water.",
-      "两根针同时轻点水面。一道波峰遇上同样深的波谷，红笔在两者之间找到了一线静水。",
-    ],
+    synopsis: {
+      en: "Two needles tap the water together. Where one crest meets an equal trough, the red pen finds a line of still water.",
+      zh: "两根针同时轻点水面。一道波峰遇上同样深的波谷，红笔在两者之间找到了一线静水。",
+      ja: "2本の針が同時に水面を叩く。山と谷が等しく出会う場所に、赤いペンが静かな水の線を見つける。",
+      hi: "दो सुइयाँ एक साथ पानी को छूती हैं। जहाँ एक शिखर समान गर्त से मिलता है, लाल पेन शांत जल की रेखा खोजता है।",
+    },
     scenes: [
-      [0, "Two needles", "两根针"],
-      [10.95, "Lift the ink", "墨线隆起"],
-      [25.15, "Crest meets trough", "波峰遇上波谷"],
-      [38.4, "Half a wavelength", "半个波长"],
+      [0, { en: "Two needles", zh: "两根针", ja: "2本の針", hi: "दो सुइयाँ" }],
+      [10.95, { en: "Lift the ink", zh: "墨线隆起", ja: "インクを立ち上げる", hi: "स्याही का उभार" }],
+      [25.15, { en: "Crest meets trough", zh: "波峰遇上波谷", ja: "山と谷の出会い", hi: "शिखर और गर्त का मिलन" }],
+      [38.4, { en: "Half a wavelength", zh: "半个波长", ja: "半波長", hi: "आधी तरंगदैर्घ्य" }],
     ],
   },
   gear: {
-    en: "The Seventh Lap",
-    cn: "第七圈",
+    title: { en: "The Seventh Lap", zh: "第七圈", ja: "7周目", hi: "सातवाँ चक्कर" },
     duration: 50.5,
     poster: "art/gear.webp",
     master: "The-Seventh-Lap.mp4",
     scoreTitle: "Seven Turns Home",
-    synopsis: [
-      "A 21-tooth wheel rolls inside a ring of 60. Its centre comes home on every lap. Its off-centre pen takes seven.",
-      "21 齿的小轮沿着 60 齿的大环滚动。每转一圈，轮心都回到原位。偏心的笔尖却要走完七圈。",
-    ],
+    synopsis: {
+      en: "A 21-tooth wheel rolls inside a ring of 60. Its centre comes home on every lap. Its off-centre pen takes seven.",
+      zh: "21 齿的小轮沿着 60 齿的大环滚动。每转一圈，轮心都回到原位。偏心的笔尖却要走完七圈。",
+      ja: "60歯の環の内側を21歯の歯車が転がる。中心は毎周戻るが、偏心したペン先が戻るには7周かかる。",
+      hi: "21 दाँतों वाला पहिया 60 दाँतों के घेरे के भीतर घूमता है। उसका केंद्र हर चक्कर पर घर लौटता है, पर ऑफ़सेट पेन को सात चक्कर लगते हैं।",
+    },
     scenes: [
-      [0, "The first mark", "第一笔"],
-      [12.62, "A family of curves", "一组曲线"],
-      [27.31, "Distance from home", "离起点有多远"],
-      [42.48, "The flower closes", "花形合拢"],
+      [0, { en: "The first mark", zh: "第一笔", ja: "最初の一筆", hi: "पहला निशान" }],
+      [12.62, { en: "A family of curves", zh: "一组曲线", ja: "曲線群", hi: "वक्रों का परिवार" }],
+      [27.31, { en: "Distance from home", zh: "离起点有多远", ja: "起点からの距離", hi: "घर से दूरी" }],
+      [42.48, { en: "The flower closes", zh: "花形合拢", ja: "花が閉じる", hi: "फूल का पूरा होना" }],
     ],
   },
 };
@@ -280,20 +309,21 @@ let activeFilm = "water",
   track = "machine",
   soundFilm = "water",
   manifest = [];
-const localTitle = (e) => (zh ? e.cn : e.en);
+const localTitle = (e) => word(e.title);
 function renderFilmText() {
   const e = editions[activeFilm];
   $("#film-title").textContent = localTitle(e);
-  $("#runtime").textContent = e.duration + (zh ? " 秒" : " s") + " · EN / CC";
+  $("#runtime").textContent =
+    e.duration + word({ en: " s", zh: " 秒", ja: " 秒", hi: " से." }) + " · EN / CC";
   $("#synopsis").textContent = word(e.synopsis);
   film.setAttribute("aria-label", localTitle(e));
   const chapterBox = $("#chapters");
   chapterBox.replaceChildren();
-  for (const [time, en, cn] of e.scenes) {
+  for (const [time, label] of e.scenes) {
     const button = document.createElement("button"),
       mark = document.createElement("time");
     mark.textContent = "0:" + String(Math.floor(time)).padStart(2, "0");
-    button.append(mark, zh ? cn : en);
+    button.append(mark, word(label));
     button.onclick = () => {
       film.currentTime = time;
       film.play().catch(() => {});
@@ -342,7 +372,12 @@ function drawWave() {
 function labelSound() {
   const title = track === "score"
     ? editions[soundFilm].scoreTitle
-    : word(["Carriage, clamp and paper", "滑架、夹爪与纸面"]);
+    : word({
+        en: "Carriage, clamp and paper",
+        zh: "滑架、夹爪与纸面",
+        ja: "キャリッジ、クランプ、紙面",
+        hi: "कैरिज, क्लैंप और काग़ज़",
+      });
   $("#track-label").textContent = title;
   audio.setAttribute("aria-label", localTitle(editions[soundFilm]) + " · " + title);
 }
@@ -370,32 +405,43 @@ all("[data-track]").forEach(
 audio.addEventListener("timeupdate", drawWave);
 audio.onplay = () => film.pause();
 film.onplay = () => audio.pause();
-function language() {
-  document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = zh
-    ? "循着红线 · 灯下绘图仪 | Codex Film Studio"
-    : "Follow the Red Line · Lamplit Plotter | Codex Film Studio";
+function language(update = false) {
+  document.documentElement.lang = htmlLang[lang] ?? "en";
+  document.title = word({
+    en: "Follow the Red Line · Lamplit Plotter | Codex Film Studio",
+    zh: "循着红线 · 灯下绘图仪 | Codex Film Studio",
+    ja: "赤い線をたどる · ランプ下プロッター | Codex Film Studio",
+    hi: "लाल रेखा का अनुसरण करें · लैंपलाइट प्लॉटर | Codex Film Studio",
+  });
   all("[data-zh]").forEach((n) => {
     if (!n.dataset.en) n.dataset.en = n.textContent;
-    n.textContent = zh ? n.dataset.zh : n.dataset.en;
+    n.textContent = n.dataset[lang] ?? n.dataset.en;
   });
-  $("#language").textContent = zh ? "English" : "中文";
-  $("#language").lang = zh ? "en" : "zh";
-  all(".all,.brand").forEach(
-    (a) => (a.href = "../../../?lang=" + (zh ? "zh" : "en") + "#library"),
+  all("[data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
   );
+  all(".all,.brand").forEach(
+    (a) => (a.href = "../../../?lang=" + lang + "#library"),
+  );
+  try {
+    localStorage.setItem("film-studio-language", lang);
+  } catch {}
+  if (update) {
+    const url = new URL(location);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+  }
   labelSound();
   updatePlateText();
   renderFilmText();
   queueScroll();
 }
-$("#language").onclick = () => {
-  zh = !zh;
-  const url = new URL(location);
-  url.searchParams.set("lang", zh ? "zh" : "en");
-  history.replaceState(null, "", url);
-  language();
-};
+all("[data-lang]").forEach((b) => {
+  b.onclick = () => {
+    lang = LANGS.includes(b.dataset.lang) ? b.dataset.lang : "en";
+    language(true);
+  };
+});
 language();
 refreshScroll();
 drawWave();

@@ -1,5 +1,5 @@
 @font-face{font-family:Coast;src:url("coast-serif.woff2") format("woff2");font-display:swap}
-:root{--ink:#163b40;--night:#102e34;--ivory:#f3e9d2;--gold:#e8b772;--rust:#934a35;--serif:Coast,Georgia,"Songti SC","Noto Serif CJK SC",serif;--sans:"Avenir Next","Helvetica Neue","PingFang SC",sans-serif}
+:root{--ink:#163b40;--night:#102e34;--ivory:#f3e9d2;--gold:#e8b772;--rust:#934a35;--serif:Coast,Georgia,"Songti SC","Noto Serif CJK SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",serif;--sans:"Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:#f4ecdc;color:var(--ink);font-family:var(--sans);font-size:16px}

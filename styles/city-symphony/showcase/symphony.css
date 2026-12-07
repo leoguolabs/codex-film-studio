@@ -1,5 +1,5 @@
 @font-face{font-family:Instrument Serif;src:url(../../impasto/showcase/fonts/instrument.woff2) format("woff2");font-display:swap}
-:root{--ink:#152321;--dark:#101918;--muted:#afbab3;--cream:#f2ebd9;--paper:#eee7d5;--orange:#e9a160;--rule:#43504b;--serif:"Instrument Serif",Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
+:root{--ink:#152321;--dark:#101918;--muted:#afbab3;--cream:#f2ebd9;--paper:#eee7d5;--orange:#e9a160;--rule:#43504b;--serif:"Instrument Serif",Georgia,"Songti SC","STSong","Noto Serif CJK SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft Yahei","Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--dark);color:var(--cream);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}button,summary,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible,audio:focus-visible,video:focus-visible{outline:3px solid #e65a32;outline-offset:5px}.wrap{width:min(89%,1320px);margin-inline:auto}p,h1,h2,h3,h4,figure,blockquote{margin:0}.skip{position:fixed;top:5px;left:8px;z-index:10;background:var(--cream);color:var(--ink);padding:9px;transform:translateY(-160%)}.skip:focus{transform:none}
 @font-face {
   font-family: Michroma;
@@ -7,7 +7,7 @@
   font-display: swap;
 }
 :root {
-  --display: Michroma, "Helvetica Neue", "PingFang SC", sans-serif;
+  --display: Michroma, "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
   --amber: #edac65;
 }
 .overture {position:relative;background:#0b0e0e;height:100vh;height:100svh}
@@ -16,6 +16,9 @@
 .mast,footer .wrap {display:flex;align-items:center;justify-content:space-between}
 .mast {height:clamp(48px,7.3vh,70px);position:relative;z-index:2}
 .mast nav {display:flex;align-items:center;gap:20px;font-size:13px}
+.mast .lang-switch {display:inline-flex;gap:8px;align-items:center}
+.mast .lang-switch button {background:none;border:0;padding:2px 4px;opacity:.68;font-size:12px}
+.mast .lang-switch button[aria-pressed=true] {opacity:1;border-bottom:1px solid var(--amber)}
 .mast a,footer a {text-decoration:none}
 .mast a:hover,footer a:hover {text-decoration:underline;text-underline-offset:4px}
 .brand {display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:620;letter-spacing:-.035em}

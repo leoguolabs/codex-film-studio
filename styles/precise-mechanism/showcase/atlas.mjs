@@ -1,17 +1,49 @@
 const $ = (selector) => document.querySelector(selector);
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = {en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi'};
 const params = new URLSearchParams(location.search);
-let lang = params.get('lang') === 'zh' || (!params.has('lang') && navigator.language.startsWith('zh')) ? 'zh' : 'en';
-const bilingual = (en, zh) => lang === 'zh' ? zh : en;
+function resolveLang(){
+ const q=params.get('lang');
+ if(LANGS.includes(q))return q;
+ try{const s=localStorage.getItem('codex-film-lang');if(LANGS.includes(s))return s;}catch{}
+ return 'en';
+}
+let lang = resolveLang();
+const say = map => map[lang] || map.en;
 const words = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const film = $('#film'), audio = $('#audio'), record = $('#record'), chapters = $('#chapters');
 const sources = 'https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/';
 const films = {
- picture: {title:['One Picture at Rest','静止的一格'], format:'35 mm · 00:49 · EN',poster:'picture-poster.webp',
-  desc:['A four-slot Geneva wheel advances the film by exactly four perforations. For the rest of the turn, the picture waits in the gate.','四槽槽轮每次带动胶片走过四个齿孔。手柄转完余下的角度时，这一格画面稳稳地留在片门里。'],
-  stops:[[12.05,'The brass driver','黄铜主动轮'],[22,'Four perforations','四个齿孔'],[35.43,'The instant of release','拨销离槽的瞬间']]},
- note: {title:['Where Does a Note Begin?','音符从哪里开始？'], format:'C · E · G / 00:40 · EN',poster:'note-poster.webp',
-  desc:['Three pins take different paths around a cylinder. Each lifts a steel tooth. The note begins at the instant the pin lets go.','三根拨针分布在圆筒的不同位置。每一根都抬起一片钢簧，拨针松开的那一刻，音符才响起。'],
-  stops:[[11,'Pins and teeth','拨针与簧齿'],[24,'The fixed end','簧梳的固定端'],[31.165,'The first vibration','第一次振动']]}
+ picture: {
+  title:{en:'One Picture at Rest',zh:'静止的一格',ja:'静止する一コマ',hi:'ठहरी हुई एक तस्वीर'},
+  format:'35 mm · 00:49 · EN',poster:'picture-poster.webp',
+  desc:{
+   en:'A four-slot Geneva wheel advances the film by exactly four perforations. For the rest of the turn, the picture waits in the gate.',
+   zh:'四槽槽轮每次带动胶片走过四个齿孔。手柄转完余下的角度时，这一格画面稳稳地留在片门里。',
+   ja:'4溝のゼネバ機構がフィルムを正確に4パーフォレーションだけ送る。残りの回転のあいだ、一コマはゲートの中で静かに待つ。',
+   hi:'चार खाँचों वाला जिनेवा पहिया फ़िल्म को ठीक चार छिद्र आगे बढ़ाता है। शेष घुमाव के दौरान तस्वीर गेट में स्थिर रहती है।'
+  },
+  stops:[
+   [12.05,{en:'The brass driver',zh:'黄铜主动轮',ja:'真鍮の駆動輪',hi:'पीतल का ड्राइवर'}],
+   [22,{en:'Four perforations',zh:'四个齿孔',ja:'4つのパーフォレーション',hi:'चार छिद्र'}],
+   [35.43,{en:'The instant of release',zh:'拨销离槽的瞬间',ja:'ピンが離れる瞬間',hi:'छूटने का पल'}]
+  ]
+ },
+ note: {
+  title:{en:'Where Does a Note Begin?',zh:'音符从哪里开始？',ja:'音はどこから始まるのか？',hi:'सुर कहाँ से शुरू होता है?'},
+  format:'C · E · G / 00:40 · EN',poster:'note-poster.webp',
+  desc:{
+   en:'Three pins take different paths around a cylinder. Each lifts a steel tooth. The note begins at the instant the pin lets go.',
+   zh:'三根拨针分布在圆筒的不同位置。每一根都抬起一片钢簧，拨针松开的那一刻，音符才响起。',
+   ja:'シリンダー上の3本のピンがそれぞれ鋼の櫛歯を持ち上げる。ピンが離れた瞬間に、音符が始まる。',
+   hi:'सिलेंडर पर तीन पिन अलग-अलग पथ लेती हैं। प्रत्येक स्टील के दाँत को उठाती है। पिन छूटते ही सुर शुरू होता है।'
+  },
+  stops:[
+   [11,{en:'Pins and teeth',zh:'拨针与簧齿',ja:'ピンと櫛歯',hi:'पिन और दाँत'}],
+   [24,{en:'The fixed end',zh:'簧梳的固定端',ja:'固定された根元',hi:'स्थिर सिरा'}],
+   [31.165,{en:'The first vibration',zh:'第一次振动',ja:'最初の振動',hi:'पहला कंपन'}]
+  ]
+ }
 };
 let selected = Object.hasOwn(films,params.get('film')) ? params.get('film') : 'picture';
 const stamp = x => '00:'+String(Math.floor(x)).padStart(2,'0');
@@ -33,11 +65,11 @@ function programme(load=false){
   film.pause();film.replaceChildren();film.poster=item.poster;film.src=sources+selected+'.mp4';
   const track=document.createElement('track');Object.assign(track,{kind:'captions',srclang:'en',label:'English',src:'media/'+selected+'.vtt'});film.append(track);film.load();
  }
- $('#metadata').textContent=item.format;$('#film-title').textContent=bilingual(...item.title);film.setAttribute('aria-label',bilingual(...item.title));$('#synopsis').textContent=bilingual(...item.desc);
+ $('#metadata').textContent=item.format;$('#film-title').textContent=say(item.title);film.setAttribute('aria-label',say(item.title));$('#synopsis').textContent=say(item.desc);
  $('#download').href=sources+selected+'.mp4';chapters.replaceChildren();
- for(const [time,en,zh] of item.stops){
+ for(const [time,label] of item.stops){
   const btn=document.createElement('button'), clock=document.createElement('time');
-  clock.textContent=stamp(time);btn.append(clock,bilingual(en,zh));btn.addEventListener('click',()=>{changeUrl({film:selected,t:time});cue(time,true)});chapters.append(btn);
+  clock.textContent=stamp(time);btn.append(clock,say(label));btn.addEventListener('click',()=>{changeUrl({film:selected,t:time});cue(time,true)});chapters.append(btn);
  }
 }
 const plate = $('#plate'), pen=plate.getContext('2d'), crank=$('#crank'), journey=$('.journey'), pinned=$('.pinned');
@@ -57,8 +89,12 @@ function fetchSheet(index){
 }
 function arm(frame){
  position=Math.min(64,Math.max(0,Math.round(frame)));crank.value=position;
- const angle=Math.round(position/64*360),phase=position<8?['Pin approaching','拨销靠近']:position<=24?['Film advancing','胶片前进']:['Picture held','画面停住'];
- $('#phase').textContent=bilingual(...phase);$('#angle').textContent=String(angle).padStart(3,'0')+'°';crank.setAttribute('aria-valuetext',angle+'° · '+bilingual(...phase));
+ const angle=Math.round(position/64*360),phase=position<8
+  ? {en:'Pin approaching',zh:'拨销靠近',ja:'ピン接近中',hi:'पिन पास आ रही है'}
+  : position<=24
+   ? {en:'Film advancing',zh:'胶片前进',ja:'フィルム送り中',hi:'फ़िल्म आगे बढ़ रही है'}
+   : {en:'Picture held',zh:'画面停住',ja:'コマ静止中',hi:'तस्वीर स्थिर है'};
+ $('#phase').textContent=say(phase);$('#angle').textContent=String(angle).padStart(3,'0')+'°';crank.setAttribute('aria-valuetext',angle+'° · '+say(phase));
  const index=Math.floor(position/16);fetchSheet(index);render();fetchSheet(index+1);
 }
 function startTop(){return parseFloat(getComputedStyle(pinned).top)||0}
@@ -75,16 +111,16 @@ crank.addEventListener('input',()=>{
  if(!reduced.matches && travel())scrollTo(0,window.scrollY+journey.getBoundingClientRect().top-startTop()+travel()*position/64);
 });
 function language(){
- document.documentElement.lang=lang==='zh'?'zh-CN':'en';
- document.title=bilingual('Mechanism Atlas · A turn, a pause','分色机械图谱 · 一转，一停')+' | Codex Film Studio';
- for(const [node,en] of words)node.textContent=bilingual(en,node.dataset.zh);
- $('#language').textContent=bilingual('中文','English');$('#language').lang=bilingual('zh-CN','en');
+ document.documentElement.lang=HTML_LANG[lang]||'en';
+ document.title=say({en:'Mechanism Atlas · A turn, a pause',zh:'分色机械图谱 · 一转，一停',ja:'精密機構アトラス · ひと回し、ひと休み',hi:'मैकेनिज़्म एटलस · एक घुमाव, एक ठहराव'})+' | Codex Film Studio';
+ for(const [node,en] of words)node.textContent=lang==='en'?en:(node.dataset[lang]||en);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  $('.brand').href='../../../?lang='+lang;document.querySelectorAll('.library').forEach(a=>a.href='../../../?lang='+lang+'#library');
- $('#guide').href=bilingual('../','../../../zh/styles/precise-mechanism/');
- plate.setAttribute('aria-label',bilingual('Cutaway of a film transport with a brass driver, green Geneva wheel and violet sprocket','胶片输送装置剖面，黄铜主动轮、绿色槽轮和紫色链轮随手柄转动'));
+ $('#guide').href=lang==='zh'?'../../../zh/styles/precise-mechanism/':'../';
+ plate.setAttribute('aria-label',say({en:'Cutaway of a film transport with a brass driver, green Geneva wheel and violet sprocket',zh:'胶片输送装置剖面，黄铜主动轮、绿色槽轮和紫色链轮随手柄转动',ja:'真鍮の駆動輪、緑のゼネバ車、紫のスプロケットを備えたフィルム送り機構の断面図',hi:'पीतल के ड्राइवर, हरे जिनेवा पहिये और बैंगनी स्प्रॉकेट वाले फ़िल्म ट्रांसपोर्ट का कटअवे'}));
  arm(position);programme();contactLabel();
 }
-$('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';changeUrl({lang});language()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('codex-film-lang',lang);}catch{}changeUrl({lang});language()}));
 document.querySelectorAll('[data-film]').forEach(b=>b.addEventListener('click',()=>{
  const id=b.dataset.film;if(selected===id)return;selected=id;changeUrl({film:id,t:null});programme(true);
  record.value=id+'-'+record.value.split('-')[1];loadSound();
@@ -100,7 +136,9 @@ function drawWave(){
 }
 function contactLabel(){
  const isPin=record.value.startsWith('picture-');
- $('#hear-contact').textContent=isPin?bilingual('Hear the pin leave · 00:35','试听拨销离槽 · 00:35'):bilingual('Hear the tooth release · 00:31','试听钢簧释放 · 00:31');
+ $('#hear-contact').textContent=isPin
+  ? say({en:'Hear the pin leave · 00:35',zh:'试听拨销离槽 · 00:35',ja:'ピン離脱を聴く · 00:35',hi:'पिन छूटने की आवाज़ सुनें · 00:35'})
+  : say({en:'Hear the tooth release · 00:31',zh:'试听钢簧释放 · 00:31',ja:'櫛歯の解放を聴く · 00:31',hi:'दाँत छूटने की आवाज़ सुनें · 00:31'});
 }
 function loadSound(){contactLabel();audio.pause();audio.src=sources+record.value+'.m4a';audio.load();drawWave()}
 $('#hear-contact').addEventListener('click',()=>{

@@ -28,17 +28,25 @@ let stem = "",
 const release =
   "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/";
 
+const htmlLang = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+const pick = (map) => map[language] ?? map.en;
 function localisation() {
   const requested = new URL(location.href).searchParams.get("lang");
-  language =
-    requested === "zh" || (!requested && navigator.language.startsWith("zh"))
-      ? "zh"
-      : "en";
-  document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-  document.title =
-    language === "zh"
-      ? "风眼与潮汐 · 流线图志"
-      : "Wind & Water · Streamline Atlas";
+  if (["en", "zh", "ja", "hi"].includes(requested)) {
+    language = requested;
+  } else {
+    let saved = null;
+    try { saved = localStorage.getItem("film-studio-language"); } catch {}
+    language = ["en", "zh", "ja", "hi"].includes(saved) ? saved : "en";
+  }
+  document.documentElement.lang = htmlLang[language];
+  document.title = pick({
+    en: "Wind & Water · Streamline Atlas",
+    zh: "风眼与潮汐 · 流线图志",
+    ja: "風と潮流 · 流線図誌",
+    hi: "हवा और जल · स्ट्रीमलाइन एटलस",
+  });
+  try { localStorage.setItem("film-studio-language", language); } catch {}
   all("[data-language]").forEach((a) => {
     const u = new URL(location.href);
     u.searchParams.set("lang", a.dataset.language);
@@ -75,25 +83,36 @@ function changeLeaf() {
     button.setAttribute("aria-pressed", String(i === chapter));
     button.setAttribute(
       "aria-label",
-      (language === "zh"
-        ? ["风场全图", "风眼定位", "潮过狭口"]
-        : ["Wide chart", "Eye fixes", "Tidal sound"])[i],
+      pick({
+        en: ["Wide chart", "Eye fixes", "Tidal sound"],
+        zh: ["风场全图", "风眼定位", "潮过狭口"],
+        ja: ["広域風場図", "目の位置", "潮流の海峡"],
+        hi: ["विस्तृत चार्ट", "आँख के बिंदु", "ज्वारीय खाड़ी"],
+      })[i],
     );
   });
-  const tide = chapter === 2,
-    zh = language === "zh";
+  const tide = chapter === 2;
   $("#plateTag").textContent = tide
     ? "SELKIE SOUND · Q = 1,200 m³/s"
-    : zh
-      ? "多里安 · 9月2日 18 UTC"
-      : "DORIAN · 02 SEP 2019 / 18 UTC";
+    : pick({
+        en: "DORIAN · 02 SEP 2019 / 18 UTC",
+        zh: "多里安 · 9月2日 18 UTC",
+        ja: "ドリアン · 2019年9月2日 18 UTC",
+        hi: "डोरियन · 02 सित॰ 2019 / 18 UTC",
+      });
   $("#plateName").textContent = tide
-    ? zh
-      ? "图版二 · 潮道"
-      : "Plate II · The tidal sound"
-    : zh
-      ? "图版一 · 风场"
-      : "Plate I · The wind field";
+    ? pick({
+        en: "Plate II · The tidal sound",
+        zh: "图版二 · 潮道",
+        ja: "図版II · 潮流の海峡",
+        hi: "प्लेट II · ज्वारीय खाड़ी",
+      })
+    : pick({
+        en: "Plate I · The wind field",
+        zh: "图版一 · 风场",
+        ja: "図版I · 風場",
+        hi: "प्लेट I · पवन क्षेत्र",
+      });
   const stops = tide
     ? ["0", ".56", ".70", ".87", "1.06", "1.30+"]
     : ["0", "34", "64", "83", "96", "137+"];
@@ -102,24 +121,41 @@ function changeLeaf() {
   );
   $(".inks").setAttribute(
     "aria-label",
-    (zh ? "各档速度下限 " : "Speed thresholds ") + stops.join(", "),
+    pick({
+      en: "Speed thresholds ",
+      zh: "各档速度下限 ",
+      ja: "速度のしきい値 ",
+      hi: "गति सीमाएँ ",
+    }) + stops.join(", "),
   );
   $("#units").textContent = tide
-    ? zh
-      ? "流速 / 米每秒"
-      : "Current / m·s⁻¹"
-    : zh
-      ? "风速 / 节"
-      : "Wind / kt";
+    ? pick({
+        en: "Current / m·s⁻¹",
+        zh: "流速 / 米每秒",
+        ja: "流速 / m·s⁻¹",
+        hi: "धारा / m·s⁻¹",
+      })
+    : pick({
+        en: "Wind / kt",
+        zh: "风速 / 节",
+        ja: "風速 / kt",
+        hi: "हवा / kt",
+      });
   paper.setAttribute(
     "aria-label",
     tide
-      ? zh
-        ? "理想化潮道的流线图"
-        : "Streamlines through an idealised tidal channel"
-      : zh
-        ? "多里安风眼周围的风场与历史定位点"
-        : "Dorian’s wind field and historical centre fixes",
+      ? pick({
+          en: "Streamlines through an idealised tidal channel",
+          zh: "理想化潮道的流线图",
+          ja: "理想化した潮流水路の流線図",
+          hi: "आदर्श ज्वारीय जलमार्ग से गुज़रती धारा रेखाएँ",
+        })
+      : pick({
+          en: "Dorian’s wind field and historical centre fixes",
+          zh: "多里安风眼周围的风场与历史定位点",
+          ja: "ドリアンの風場と中心位置の記録",
+          hi: "डोरियन का पवन क्षेत्र और ऐतिहासिक केंद्र बिंदु",
+        }),
   );
 }
 function scrollPosition() {

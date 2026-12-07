@@ -30,8 +30,8 @@
   --red: #a4432c;
   --hair: #b7ac92;
   --river: #397c9e;
-  --serif: Impression, Georgia, serif;
-  --song: WaterSong, "Songti SC", "Noto Serif CJK SC", STSong, serif;
+  --serif: Impression, Georgia, "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
+  --song: WaterSong, "Songti SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK SC", "Noto Serif Devanagari", STSong, serif;
 }
 * {
   box-sizing: border-box;
@@ -46,6 +46,10 @@ body {
   font:
     500 17px/1.52 Jost,
     "PingFang SC",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Noto Sans Devanagari",
+    "Kohinoor Devanagari",
     "Microsoft YaHei",
     sans-serif;
 }
@@ -183,10 +187,24 @@ p {
   text-underline-offset: 4px;
 }
 #language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   border-left: 1px solid var(--hair);
   padding-left: clamp(13px, 1.9vw, 27px);
   font-size: 14px;
   min-height: 34px;
+}
+#language button {
+  padding: 2px 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--faint);
+}
+#language button[aria-pressed="true"] {
+  color: var(--red);
+  border-bottom: 1px solid var(--red);
 }
 .hero-spread {
   display: grid;

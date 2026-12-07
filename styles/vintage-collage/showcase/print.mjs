@@ -23,21 +23,37 @@ atlas.addEventListener('load', () => {
 });
 atlas.src =
   'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/gallop.webp';
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const LANG_INDEX = { en: 0, zh: 1, ja: 2, hi: 3 };
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
 const titles = {
-  horse: ['Four Hooves in the Air', '四蹄腾空'],
-  flea: ['The Flea and the Folding Rule', '跳蚤与折尺'],
+  horse: ['Four Hooves in the Air', '四蹄腾空', '四蹄、宙に浮く', 'चारों खुर हवा में'],
+  flea: ['The Flea and the Folding Rule', '跳蚤与折尺', 'ノミと折り尺', 'पिस्सू और मुड़ने वाला पैमाना'],
 };
 const descriptions = {
   horse: [
     'Twelve cameras catch Sallie Gardner in mid-stride. One exposure settles the question of her hooves.',
     '十二台相机拍下萨莉·加德纳的一个步幅。只要看清其中一张，就知道马蹄何时离地。',
+    '12台のカメラが駆けるサリー・ガードナーを捉えます。1枚の露光が蹄の謎に答えを出します。',
+    'बारह कैमरे दौड़ती सैली गार्डनर को क़ैद करते हैं। एक फ़्रेम उसके खुरों के सवाल का जवाब देता है।',
   ],
   flea: [
     'Robert Hooke gave his flea a foldout. Follow the long hind leg to see what it shares with a folding rule.',
     '胡克为一只跳蚤留出一张折页。顺着后腿看下去，它竟跟一把折尺有相似之处。',
+    'ロバート・フックはノミに折り込み図を与えました。長い後ろ脚をたどり、折り尺との共通点を見ます。',
+    'रॉबर्ट हुक ने अपने पिस्सू को एक फ़ोल्डआउट दिया। उसकी लंबी पिछली टाँग को देखें कि वह मुड़ने वाले पैमाने जैसी कैसे है।',
   ],
 };
-let zh = new URL(location.href).searchParams.get('lang') === 'zh';
+function initialLang() {
+  const q = new URL(location.href).searchParams.get('lang');
+  if (LANGS.includes(q)) return q;
+  try {
+    const s = localStorage.getItem('film-studio-language');
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  return 'en';
+}
+let lang = initialLang();
 let selected = 'horse',
   stem = 'score',
   edition = new Map(),
@@ -45,7 +61,7 @@ let selected = 'horse',
   queued = false;
 let frameShown = 1,
   captionState = '';
-const choose = (en, cn) => (zh ? cn : en);
+const choose = (...vals) => vals[LANG_INDEX[lang]] ?? vals[0];
 const unit = (n) => Math.max(0, Math.min(1, n));
 const ramp = (p, begin, end) => unit((p - begin) / (end - begin));
 function smooth(p, begin, end) {
@@ -101,24 +117,28 @@ function paintPress() {
   css.setProperty('--rule-x', (1 - smooth(p, 0.79, 0.92)) * 330 + '%');
   css.setProperty('--rule-angle', -155 + 127 * smooth(p, 0.85, 1) + 'deg');
   $('.rule-prop').style.opacity = smooth(p, 0.79, 0.9);
-  const state = (showFlea ? 'flea' : p >= 0.43 ? 'hold' : 'horse') + (zh ? '-zh' : '-en');
+  const state = (showFlea ? 'flea' : p >= 0.43 ? 'hold' : 'horse') + '-' + lang;
   if (state === captionState) return;
   captionState = state;
   $('#art-label').textContent = showFlea ? 'Pulex' : 'Sallie Gardner';
   $('#art-date').textContent = showFlea
-    ? choose('London · 1665', '伦敦 · 1665')
-    : choose('Palo Alto · 1878', '帕洛阿尔托 · 1878');
+    ? choose('London · 1665', '伦敦 · 1665', 'ロンドン · 1665', 'लंदन · 1665')
+    : choose('Palo Alto · 1878', '帕洛阿尔托 · 1878', 'パロアルト · 1878', 'पालो ऑल्टो · 1878');
   $('#blurb').textContent = showFlea
     ? choose(
         'A flea fills a foldout in Micrographia. Follow its hind leg as the paper rule opens.',
         '一只跳蚤占满《显微图谱》的一张折页。顺着它的后腿，看纸上的折尺慢慢打开。',
+        '1匹のノミが『ミクログラフィア』の折り込み図を満たします。紙の折り尺が開くにつれ、後ろ脚をたどってください。',
+        'माइक्रोग्राफ़िया के फ़ोल्डआउट में एक पिस्सू फैला है। काग़ज़ का पैमाना खुलते समय उसकी पिछली टाँग देखें।',
       )
     : p >= 0.43
       ? choose(
           'Hold the third exposure. Her legs tuck beneath her belly. There is daylight under every hoof.',
           '停在第三张。马腿收在腹下，每只蹄子和地面之间，都有一道空隙。',
+          '3枚目の露光で止めます。脚が腹の下に収まり、すべての蹄の下に光が見えます。',
+          'तीसरे फ़्रेम पर रुकें। पैर पेट के नीचे सिमटे हैं और हर खुर के नीचे रोशनी दिखती है।',
         )
-      : choose(english.get($('#blurb')), $('#blurb').dataset.zh);
+      : (lang === 'en' ? english.get($('#blurb')) : ($('#blurb').dataset[lang] || english.get($('#blurb'))));
   $$('.stops button').forEach((b) =>
     b.setAttribute('aria-pressed', String((b.dataset.stop === '1') === showFlea)),
   );
@@ -205,34 +225,41 @@ for (const b of $$('.stem-tabs button'))
 film.addEventListener('play', () => audio.pause());
 audio.addEventListener('play', () => film.pause());
 function translate() {
-  document.documentElement.lang = zh ? 'zh' : 'en';
+  document.documentElement.lang = HTML_LANG[lang] || 'en';
   document.title =
-    choose('The Moving Plate · Vintage Engraving Collage', '会动的版画 · 复古版画拼贴') +
-    ' · Codex Film Studio';
-  for (const [node, en] of english) node.textContent = choose(en, node.dataset.zh);
-  for (const [node, en] of englishAria) node.setAttribute('aria-label', choose(en, node.dataset.ariaZh));
-  const other = zh ? 'en' : 'zh',
-    a = $('#language'),
-    url = new URL(location.href);
-  url.searchParams.set('lang', other);
-  a.href = url.href;
-  a.hreflang = a.lang = other;
-  a.textContent = choose('中文', 'English');
-  for (const link of $$('.library'))
-    link.href = '../../../?lang=' + document.documentElement.lang + '#library';
+    choose(
+      'The Moving Plate · Vintage Engraving Collage',
+      '会动的版画 · 复古版画拼贴',
+      '動く銅版画 · ヴィンテージ銅版コラージュ',
+      'चलती हुई प्लेट · विंटेज उत्कीर्णन कोलाज',
+    ) + ' · Codex Film Studio';
+  for (const [node, en] of english) node.textContent = lang === 'en' ? en : (node.dataset[lang] || en);
+  const ariaKey = `aria${lang[0].toUpperCase()}${lang.slice(1)}`;
+  for (const [node, en] of englishAria)
+    node.setAttribute('aria-label', lang === 'en' ? en : (node.dataset[ariaKey] || en));
+  $$('.lang-switch [data-lang]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang)),
+  );
+  for (const link of $$('.library')) link.href = '../../../?lang=' + lang + '#library';
   const cabinetHome = $('#cabinet-home');
-  if (cabinetHome) cabinetHome.href = 'index.html?lang=' + document.documentElement.lang;
+  if (cabinetHome) cabinetHome.href = 'index.html?lang=' + lang;
+  try {
+    localStorage.setItem('film-studio-language', lang);
+  } catch {}
   captionState = '';
   paintPress();
   program();
 }
-$('#language').addEventListener('click', (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  zh = !zh;
-  history.replaceState(history.state, '', $('#language').href);
-  translate();
-});
+$$('.lang-switch [data-lang]').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (!LANGS.includes(b.dataset.lang)) return;
+    lang = b.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', url);
+    translate();
+  }),
+);
 selectTrack();
 translate();
 fetch('media/films.json')

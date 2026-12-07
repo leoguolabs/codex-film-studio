@@ -19,16 +19,16 @@
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
   </head>
   <body>
-    <a href="#screening" class="skip" data-zh="跳到正片">Skip to the films</a>
+    <a href="#screening" class="skip" data-zh="跳到正片" data-ja="作品へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <header class="mast">
       <a class="wordmark" href="../../../" data-home
         ><span class="logo-ring" aria-hidden="true">✳</span> Codex Film
         Studio</a
       >
       <nav>
-        <a href="../../../#library" data-library data-zh="全部风格"
+        <a href="../../../#library" data-library data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ"
           >All styles</a
-        ><button type="button" id="language">中文</button>
+        ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
       </nav>
     </header>
     <main>
@@ -41,24 +41,26 @@
               <div class="billing">
                 <p class="overline">
                   <i></i
-                  ><span data-zh="两部连映 · 有声卡通"
+                  ><span data-zh="两部连映 · 有声卡通" data-ja="二本立て · トーキー漫画映画" data-hi="दो बोलती कार्टून फ़िल्में"
                     >Two talking cartoons</span
                   ><i></i>
                 </p>
                 <h1 id="title">
-                  <span data-zh="橡皮管">Rubber Hose</span
-                  ><em data-zh="小剧场">Matinee</em>
+                  <span data-zh="橡皮管" data-ja="ラバーホース" data-hi="रबर होज़">Rubber Hose</span
+                  ><em data-zh="小剧场" data-ja="マチネ" data-hi="मैटिनी">Matinee</em>
                 </h1>
                 <p
                   class="lead"
                   data-zh="印章追着一个标点满屋跑，汽水瓶指挥起爵士乐队。今天的两位主演，平时都站在柜台上。"
+                  data-ja="スタンプが句読点を追いかけ回し、ソーダサイフォンがバンドを指揮する。カウンターの向こうから飛び出した、ちょっと意外な二人の主役。"
+                  data-hi="एक मुहर विराम चिह्न के पीछे दौड़ती है। एक सोडा साइफ़न बैंड शुरू करता है। काउंटर के पीछे से आए दो अनोखे सितारे।"
                 >
                   A stamp chases a punctuation mark. A soda siphon strikes up
                   the band. Two unlikely stars from behind the counter.
                 </p>
                 <a class="ticket" href="#screening"
                   ><b aria-hidden="true">▶</b
-                  ><span data-zh="看双片连映">Watch the double bill</span></a
+                  ><span data-zh="看双片连映" data-ja="二本立てを見る" data-hi="दोनों फ़िल्में देखें">Watch the double bill</span></a
                 >
               </div>
               <div class="cast" aria-hidden="true">
@@ -94,31 +96,33 @@
             <img src="flywheel.webp" class="flywheel" alt="" /><span
               class="scroll-hint"
               data-zh="滚动，摇起放映机"
+              data-ja="スクロールで映写機を回す"
+              data-hi="प्रोजेक्टर घुमाने के लिए स्क्रॉल करें"
               >Scroll to crank the projector</span
             >
             <div class="strip" aria-hidden="true"><i></i></div>
             <span id="counter">00 / 96</span
-            ><a href="#screening" data-zh="正片 ↓">Films ↓</a>
+            ><a href="#screening" data-zh="正片 ↓" data-ja="本編 ↓" data-hi="फ़िल्में ↓">Films ↓</a>
           </div>
         </div>
       </section>
       <section id="screening" class="screening">
         <div class="wrap">
           <p class="eyebrow">
-            <span data-zh="今日节目单">Today's programme</span>
+            <span data-zh="今日节目单" data-ja="本日のプログラム" data-hi="आज का कार्यक्रम">Today's programme</span>
           </p>
           <div class="screen-head">
-            <h2 data-zh="双片连映">The double bill</h2>
-            <p data-zh="英文原声 · 可选英文字幕">
+            <h2 data-zh="双片连映" data-ja="二本立て上映" data-hi="डबल बिल">The double bill</h2>
+            <p data-zh="英文原声 · 可选英文字幕" data-ja="英語音声 · 英語字幕あり" data-hi="अंग्रेज़ी ऑडियो · वैकल्पिक अंग्रेज़ी उपशीर्षक">
               English audio · Optional English captions
             </p>
           </div>
           <div class="bill-switch" role="group" aria-label="Films">
             <button type="button" data-film="dot" aria-pressed="true">
               <small>I</small
-              ><span data-zh="当心那颗点！">Mind the Dot!</span></button
+              ><span data-zh="当心那颗点！" data-ja="その点に気をつけて！" data-hi="उस बिंदु से सावधान!">Mind the Dot!</span></button
             ><button type="button" data-film="soda" aria-pressed="false">
-              <small>II</small><span data-zh="汽水小夜曲">Soda Serenade</span>
+              <small>II</small><span data-zh="汽水小夜曲" data-ja="ソーダ・セレナーデ" data-hi="सोडा सेरेनेड">Soda Serenade</span>
             </button>
           </div>
           <div class="screen-layout">
@@ -151,12 +155,14 @@
                 id="print-file"
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4"
                 data-zh="打开影片文件 ↗"
+                data-ja="映像ファイルを開く ↗"
+                data-hi="फ़िल्म फ़ाइल खोलें ↗"
                 >Open the film file ↗</a
               >
             </div>
           </div>
           <details class="transcript">
-            <summary data-zh="电台报幕词 · 英文">
+            <summary data-zh="电台报幕词 · 英文" data-ja="アナウンサーの台本 · 英語" data-hi="उद्घोषक की पटकथा · अंग्रेज़ी">
               The announcer’s script · English
             </summary>
             <ol id="lines" lang="en"></ol>
@@ -171,18 +177,20 @@
             </div>
           </div>
           <div class="listen">
-            <p class="eyebrow"><span data-zh="乐池">Orchestra pit</span></p>
-            <h2 data-zh="乐队起拍！">Strike up<br />the band!</h2>
+            <p class="eyebrow"><span data-zh="乐池" data-ja="オーケストラピット" data-hi="ऑर्केस्ट्रा पिट">Orchestra pit</span></p>
+            <h2 data-zh="乐队起拍！" data-ja="バンド演奏開始！" data-hi="बैंड शुरू हो!">Strike up<br />the band!</h2>
             <p
               data-zh="为两位主演各听一遍伴奏，再单独听听是什么声音让动作落在拍上。"
+              data-ja="まずバンドの演奏を聴き、次にギャグを拍に決める小さな効果音だけを聴いてみてください。"
+              data-hi="पहले बैंड की धुन सुनें, फिर उन छोटी आवाज़ों को सुनें जो हर मज़ाक़ को ताल पर जमाती हैं।"
             >
               Give the band a solo, then listen for the little sounds that land
               each gag on the beat.
             </p>
-            <label for="record-film" data-zh="选一部片">Pick a film</label
+            <label for="record-film" data-zh="选一部片" data-ja="作品を選ぶ" data-hi="फ़िल्म चुनें">Pick a film</label
             ><select id="record-film">
-              <option value="dot" data-zh="当心那颗点！">Mind the Dot!</option>
-              <option value="soda" data-zh="汽水小夜曲">Soda Serenade</option>
+              <option value="dot" data-zh="当心那颗点！" data-ja="その点に気をつけて！" data-hi="उस बिंदु से सावधान!">Mind the Dot!</option>
+              <option value="soda" data-zh="汽水小夜曲" data-ja="ソーダ・セレナーデ" data-hi="सोडा सेरेनेड">Soda Serenade</option>
             </select>
             <div class="stems" role="group" aria-label="Sound">
               <button
@@ -190,6 +198,8 @@
                 data-stem="score"
                 aria-pressed="true"
                 data-zh="乐队配乐"
+                data-ja="バンド演奏"
+                data-hi="बैंड संगीत"
               >
                 Band score</button
               ><button
@@ -197,6 +207,8 @@
                 data-stem="foley"
                 aria-pressed="false"
                 data-zh="动作拟音"
+                data-ja="フォーリー効果音"
+                data-hi="फ़ोली प्रभाव"
               >
                 Foley effects
               </button>
@@ -207,13 +219,15 @@
       </section>
       <section class="backstage">
         <div class="wrap">
-          <p class="eyebrow"><span data-zh="幕后手记">Drawn backstage</span></p>
-          <h2 data-zh="笑点藏在哪一格？">Anatomy of a gag</h2>
+          <p class="eyebrow"><span data-zh="幕后手记" data-ja="舞台裏の作画ノート" data-hi="नेपथ्य की कला">Drawn backstage</span></p>
+          <h2 data-zh="笑点藏在哪一格？" data-ja="ギャグの仕組み" data-hi="एक गॉग की संरचना">Anatomy of a gag</h2>
           <div class="notes">
             <article>
-              <h3 data-zh="先看眼睛">Eyes first</h3>
+              <h3 data-zh="先看眼睛" data-ja="まず目線が動く" data-hi="पहले आँखें">Eyes first</h3>
               <p
                 data-zh="盯住印章的眼睛。它先瞥见圆点，身子才扑过去。白手套始终连在弯弯的手臂上，让你一眼看清它到底想抓什么。"
+                data-ja="スタンプの瞳を見てください。体が飛び出す前に、まず点を見つけます。白い手袋が一本の長い曲線につながっているので、狙う先がひと目で追えます。"
+                data-hi="मुहर की पुतलियों को देखें। शरीर के झपटने से पहले वह बिंदु को ताड़ लेती है। सफ़ेद दस्ताना एक लंबी वक्र रेखा से जुड़ा रहता है, जिससे लक्ष्य साफ़ दिखता है।"
               >
                 Watch the stamp’s pupils. He spots the dot before his body
                 commits. The white glove stays attached to one long curve, so
@@ -221,9 +235,11 @@
               </p>
             </article>
             <article>
-              <h3 data-zh="十格一拍">Ten frames to a beat</h3>
+              <h3 data-zh="十格一拍" data-ja="10コマで1拍" data-hi="एक ताल में दस फ़्रेम">Ten frames to a beat</h3>
               <p
                 data-zh="《汽水小夜曲》以每秒 24 格放映。乐队每十格打一个四分音符，糖罐、吸管架和麦芽罐就在这个拍点上落脚。"
+                data-ja="『ソーダ・セレナーデ』は毎秒24コマ。バンドは10コマごとに四分音符を刻み、砂糖壺・ストロー立て・モルト缶が揃って拍に着地します。"
+                data-hi="सोडा सेरेनेड 24 फ़्रेम प्रति सेकंड पर चलता है। बैंड हर दस फ़्रेम पर एक बीट बजाता है, और चीनी का डिब्बा, स्ट्रॉ स्टैंड व माल्ट टिन उसी ताल पर कदम मिलाते हैं।"
               >
                 Soda Serenade runs at 24 frames a second. The band gets ten
                 frames to each quarter note. Watch the sugar bowl, straw caddy
@@ -231,9 +247,11 @@
               </p>
             </article>
             <article>
-              <h3 data-zh="收在喇叭口">Follow the iris</h3>
+              <h3 data-zh="收在喇叭口" data-ja="アイリスを追う" data-hi="आइरिस का पीछा करें">Follow the iris</h3>
               <p
                 data-zh="乐句结束，圆形片门慢慢合拢，把整家汽水铺收进一朵喇叭花里。"
+                data-ja="最後のフレーズが決まると、丸いアイリスがトランペットの花に閉じていきます。ソーダファウンテン全体がその花びらの中へ吸い込まれます。"
+                data-hi="अंतिम धुन के साथ गोल आइरिस तुरही के फूल पर बंद हो जाता है। पूरा सोडा फ़ाउंटेन उसकी घंटी में समा जाता है।"
               >
                 As the final phrase lands, the circular iris closes on the
                 trumpet flower. A whole soda fountain disappears into its bell.
@@ -241,13 +259,15 @@
             </article>
           </div>
           <details class="make">
-            <summary data-zh="用这个风格拍一部短片">
+            <summary data-zh="用这个风格拍一部短片" data-ja="ラバーホース漫画映画を作る" data-hi="रबर-होज़ कार्टून बनाएँ">
               Make a rubber-hose cartoon
             </summary>
             <film-agent-start style-id="rubber-hose"></film-agent-start
             ><a
               href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/rubber-hose/STYLE.md"
               data-zh="阅读风格手册 ↗"
+              data-ja="スタイルガイドを読む ↗"
+              data-hi="स्टाइल गाइड पढ़ें ↗"
               >Read the style guide ↗</a
             >
           </details>
@@ -256,7 +276,7 @@
     </main>
     <footer>
       <span>Codex Film Studio</span
-      ><a href="../../../#library" data-library data-zh="返回全部风格 ↑"
+      ><a href="../../../#library" data-library data-zh="返回全部风格 ↑" data-ja="すべてのスタイルへ戻る ↑" data-hi="सभी शैलियों पर लौटें ↑"
         >Back to all styles ↑</a
       >
     </footer>

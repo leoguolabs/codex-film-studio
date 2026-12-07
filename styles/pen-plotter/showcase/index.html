@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="showcase.css" />
   </head>
   <body>
-    <a href="#screening" class="skip" data-zh="跳到放映区">Skip to the films</a>
+    <a href="#screening" class="skip" data-zh="跳到放映区" data-ja="上映室へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <main>
       <section id="journey" class="journey" aria-labelledby="title">
         <div class="sticky">
@@ -21,21 +21,21 @@
               ><i class="brand-mark" aria-hidden="true"></i>Codex Film Studio</a
             >
             <nav>
-              <a class="all" href="../../../?lang=en#library" data-zh="全部风格"
+              <a class="all" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ"
                 >All styles</a
-              ><a href="#screening" data-zh="放映">Screening</a
-              ><a href="#sound" data-zh="声音">Sound</a
-              ><button id="language" type="button" lang="zh">中文</button>
+              ><a href="#screening" data-zh="放映" data-ja="上映" data-hi="स्क्रीनिंग">Screening</a
+              ><a href="#sound" data-zh="声音" data-ja="音響" data-hi="ध्वनि">Sound</a
+              ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </nav>
           </header>
           <div class="spread">
             <div class="story">
               <p class="series">
-                <i></i><span data-zh="灯下绘图仪">Lamplit Plotter</span>
+                <i></i><span data-zh="灯下绘图仪" data-ja="ランプ下プロッター" data-hi="लैंपलाइट प्लॉटर">Lamplit Plotter</span>
               </p>
               <h1 id="title">
-                <span data-zh="循着">Follow the</span
-                ><em data-zh="红线">red line.</em>
+                <span data-zh="循着" data-ja="赤い線を" data-hi="लाल रेखा का">Follow the</span
+                ><em data-zh="红线" data-ja="たどる。" data-hi="अनुसरण करें।">red line.</em>
               </h1>
               <p class="lede" id="lede">
                 A red nib touches the paper. A flower takes shape, one loop at a time.
@@ -49,9 +49,9 @@
               </div>
               <div class="story-foot">
                 <span class="arrow" aria-hidden="true">↓</span
-                ><span id="gesture" data-zh="滚动，跟着笔尖走"
+                ><span id="gesture" data-zh="滚动，跟着笔尖走" data-ja="スクロールしてペン先を追う" data-hi="पेन के साथ स्क्रॉल करें"
                   >Scroll with the pen</span
-                ><a href="#screening" data-zh="直接看片 ↗"
+                ><a href="#screening" data-zh="直接看片 ↗" data-ja="映像を見る ↗" data-hi="फ़िल्में देखें ↗"
                   >Watch the films ↗</a
                 >
               </div>
@@ -98,16 +98,16 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="kicker" data-zh="灯下放映">The screening room</p>
-              <h2 id="screen-heading" data-zh="两张图纸">
+              <p class="kicker" data-zh="灯下放映" data-ja="試写室" data-hi="स्क्रीनिंग रूम">The screening room</p>
+              <h2 id="screen-heading" data-zh="两张图纸" data-ja="2枚の図面。" data-hi="काग़ज़ के दो पन्ने।">
                 Two sheets of paper.
               </h2>
             </div>
             <div class="film-switch" role="group" aria-label="Films">
               <button data-film="water" aria-pressed="true">
-                <i>01</i><span data-zh="两道水波之间">Two Ripples</span></button
+                <i>01</i><span data-zh="两道水波之间" data-ja="ふたつの波紋" data-hi="दो लहरें">Two Ripples</span></button
               ><button data-film="gear" aria-pressed="false">
-                <i>02</i><span data-zh="第七圈">The Seventh Lap</span>
+                <i>02</i><span data-zh="第七圈" data-ja="7周目" data-hi="सातवाँ चक्कर">The Seventh Lap</span>
               </button>
             </div>
           </div>
@@ -141,17 +141,17 @@
             <a
               id="mp4"
               href="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
-              data-zh="打开 MP4 ↗"
+              data-zh="打开 MP4 ↗" data-ja="MP4 を開く ↗" data-hi="MP4 खोलें ↗"
               >Open MP4 ↗</a
             >
           </div>
           <div class="extras">
             <details>
-              <summary data-zh="选看一幕">Jump to a scene</summary>
+              <summary data-zh="选看一幕" data-ja="場面へジャンプ" data-hi="दृश्य पर जाएँ">Jump to a scene</summary>
               <div id="chapters"></div>
             </details>
             <details>
-              <summary data-zh="读英文旁白">Read the English narration</summary>
+              <summary data-zh="读英文旁白" data-ja="英語ナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">Read the English narration</summary>
               <div id="transcript" lang="en"></div>
             </details>
           </div>
@@ -160,14 +160,16 @@
       <section class="listening" id="sound" aria-labelledby="sound-heading">
         <div class="wrap sound-grid">
           <div>
-            <p class="kicker" data-zh="绘图台原声">At the drafting table</p>
+            <p class="kicker" data-zh="绘图台原声" data-ja="製図台から" data-hi="ड्राफ्टिंग मेज़ से">At the drafting table</p>
             <h2 id="sound-heading">
-              <span data-zh="听，笔在">Listen to</span
-              ><em data-zh="纸上走。">the carriage.</em>
+              <span data-zh="听，笔在" data-ja="キャリッジの" data-hi="कैरिज की आवाज़">Listen to</span
+              ><em data-zh="纸上走。" data-ja="音を聴く。" data-hi="सुनें।">the carriage.</em>
             </h2>
             <p
               class="sound-copy"
               data-zh="先听夹爪合拢的轻响。笔尖悬空时，只有滑架在走；一落到纸上，就多了一层细细的摩擦声。切换到配乐，可以单独听 Gemini 为这张图纸写的曲子。"
+              data-ja="ペンを掴む爪の音を聴いてみてください。ペン先が浮いている間はキャリッジだけが動き、紙に触れた瞬間に繊細な擦過音が加わります。トラックを切り替えれば、各図面のための Gemini 音楽も聴けます。"
+              data-hi="पेन को पकड़ने वाले जबड़ों की आवाज़ सुनें। जब तक निब काग़ज़ को नहीं छूती, केवल कैरिज चलता है; छूते ही काग़ज़ की हल्की सरसराहट जुड़ जाती है। हर रेखाचित्र का Gemini संगीत सुनने के लिए ट्रैक बदलें।"
             >
               Listen for the jaws catching the pen. The carriage runs alone until the nib
               touches down and the paper starts to rasp. Switch tracks to hear
@@ -175,21 +177,21 @@
             </p>
           </div>
           <div class="audition">
-            <label for="sound-film" data-zh="选一张图纸">Choose a sheet</label
+            <label for="sound-film" data-zh="选一张图纸" data-ja="図面を選ぶ" data-hi="शीट चुनें">Choose a sheet</label
             ><select id="sound-film">
-              <option value="water" data-zh="两道水波之间">
+              <option value="water" data-zh="两道水波之间" data-ja="ふたつの波紋のあいだの静けさ" data-hi="दो लहरों के बीच की शांति">
                 The Quiet Between Two Ripples
               </option>
-              <option value="gear" data-zh="第七圈">The Seventh Lap</option>
+              <option value="gear" data-zh="第七圈" data-ja="7周目" data-hi="सातवाँ चक्कर">The Seventh Lap</option>
             </select>
             <div class="tracks">
               <button
                 data-track="machine"
                 aria-pressed="true"
-                data-zh="电机与笔尖"
+                data-zh="电机与笔尖" data-ja="モーターとペン先" data-hi="मोटर और निब"
               >
                 Motors &amp; nib</button
-              ><button data-track="score" aria-pressed="false" data-zh="配乐">
+              ><button data-track="score" aria-pressed="false" data-zh="配乐" data-ja="映画音楽" data-hi="फ़िल्म संगीत">
                 Film score
               </button>
             </div>
@@ -212,22 +214,22 @@
       </section>
       <footer>
         <details class="make wrap">
-          <summary data-zh="用灯下绘图仪拍一部短片">
+          <summary data-zh="用灯下绘图仪拍一部短片" data-ja="ランプ下プロッターで短編を作る" data-hi="लैंपलाइट प्लॉटर फ़िल्म बनाएँ">
             Make a Lamplit Plotter film
           </summary>
           <film-agent-start style-id="pen-plotter"></film-agent-start>
         </details>
         <div class="wrap">
-          <span class="foot-name" data-zh="灯下绘图仪">Lamplit Plotter</span
+          <span class="foot-name" data-zh="灯下绘图仪" data-ja="ランプ下プロッター" data-hi="लैंपलाइट प्लॉटर">Lamplit Plotter</span
           ><a
             href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/pen-plotter/STYLE.md"
-            data-zh="绘图手记 ↗"
+            data-zh="绘图手记 ↗" data-ja="プロット手記 ↗" data-hi="प्लॉटिंग नोट्स ↗"
             >Plotting notes ↗</a
           ><a
             href="https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter"
-            data-zh="绘图机原作 · LemoLab ↗"
+            data-zh="绘图机原作 · LemoLab ↗" data-ja="オリジナルプロッター · LemoLab ↗" data-hi="मूल प्लॉटर · LemoLab ↗"
             >Original plotter · LemoLab ↗</a
-          ><a class="all" href="../../../?lang=en#library" data-zh="全部风格 ↗"
+          ><a class="all" href="../../../?lang=en#library" data-zh="全部风格 ↗" data-ja="すべてのスタイル ↗" data-hi="सभी शैलियाँ ↗"
             >All styles ↗</a
           >
         </div>

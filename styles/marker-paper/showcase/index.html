@@ -23,17 +23,21 @@
     <link rel="stylesheet" href="paper.css" />
     <link rel="stylesheet" href="ink-journey.css" />
     <script>
-      document.documentElement.lang =
-        new URLSearchParams(location.search).get("lang") === "zh"
-          ? "zh-CN"
-          : "en";
+      (function () {
+        var q = new URLSearchParams(location.search).get("lang");
+        var map = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+        if (!map[q]) {
+          try { q = localStorage.getItem("film-studio-language"); } catch (e) {}
+        }
+        document.documentElement.lang = map[q] || "en";
+      })();
     </script>
   </head>
   <body>
-    <a class="skip" href="#screening" data-skip-drawing data-zh="跳至放映">Skip to the films</a>
+    <a class="skip" href="#screening" data-skip-drawing data-zh="跳至放映" data-ja="上映室へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <main>
       <section class="paper-journey" id="desk" aria-labelledby="cover-title" aria-describedby="drawing-description">
-        <p class="drawing-description" id="drawing-description" data-zh="蓝色马克笔横过十二英寸的纸披萨，再沿半径回到圆心。纸张翻过，露出播放器。">A blue marker crosses a twelve-inch paper pizza and returns along its radius to the centre. The sheet turns over to reveal the film player.</p>
+        <p class="drawing-description" id="drawing-description" data-zh="蓝色马克笔横过十二英寸的纸披萨，再沿半径回到圆心。纸张翻过，露出播放器。" data-ja="青いマーカーが12インチの紙ピザを横切り、半径をたどって中心へ戻ります。紙がめくれるとプレーヤーが現れます。" data-hi="नीला मार्कर बारह इंच के कागज़ी पिज़्ज़ा को पार करता है और त्रिज्या के सहारे केंद्र तक लौटता है। पन्ना पलटते ही फ़िल्म प्लेयर खुल जाता है।">A blue marker crosses a twelve-inch paper pizza and returns along its radius to the centre. The sheet turns over to reveal the film player.</p>
         <div class="desk-window">
           <div class="sheet-face">
             <div class="sheet-stock" aria-hidden="true"><i></i><i></i></div>
@@ -51,7 +55,9 @@
               <span class="measurement half" aria-hidden="true">6 in</span>
               <a href="#screening" class="pen-tool" data-follow-ink
                  aria-label="Follow the marker from the rim to the centre"
-                 data-label-zh="跟随马克笔，从披萨边缘画到圆心">
+                 data-label-zh="跟随马克笔，从披萨边缘画到圆心"
+                 data-label-ja="縁から中心へマーカーを追う"
+                 data-label-hi="किनारे से केंद्र तक मार्कर का पीछा करें">
                 <img src="felt-tip.webp" width="640" height="70" alt="" draggable="false" />
               </a>
             </div>
@@ -60,40 +66,33 @@
                 ><span class="press-mark" aria-hidden="true"><i></i><i></i><i></i></span
                 >Codex Film Studio</a
               >
-              <nav aria-label="Sections" data-label-zh="页面导航">
-                <a href="#screening" data-skip-drawing data-zh="放映">Screening</a
-                ><a href="#experiment" data-zh="动手试试">Paper experiment</a
-                ><a href="#sound" data-zh="听声音">Sound</a>
+              <nav aria-label="Sections" data-label-zh="页面导航" data-label-ja="セクション" data-label-hi="अनुभाग">
+                <a href="#screening" data-skip-drawing data-zh="放映" data-ja="上映" data-hi="स्क्रीनिंग">Screening</a
+                ><a href="#experiment" data-zh="动手试试" data-ja="紙の実験" data-hi="काग़ज़ का प्रयोग">Paper experiment</a
+                ><a href="#sound" data-zh="听声音" data-ja="音" data-hi="ध्वनि">Sound</a>
               </nav>
               <div class="mast-end">
                 <a class="library" href="../../../?lang=en#library" data-home
                   ><span aria-hidden="true">↖</span>
-                  <span data-zh="全部风格">All styles</span></a
-                ><button
-                  type="button"
-                  id="language"
-                  lang="zh-CN"
-                  aria-label="切换为中文"
-                >
-                  中文
-                </button>
+                  <span data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</span></a
+                ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
               </div>
             </header>
             <div class="opening-copy">
-              <p class="handline"><span data-zh="马克笔白纸速写">Marker on Paper</span></p>
-              <h1 id="cover-title"><span data-zh="纸上">Paper</span> <em data-zh="有数">Math.</em></h1>
-              <p class="opening-question" data-zh="两个小披萨，还是一个大披萨？">Two small pizzas or one large?</p>
+              <p class="handline"><span data-zh="马克笔白纸速写" data-ja="紙の上のマーカー" data-hi="काग़ज़ पर मार्कर">Marker on Paper</span></p>
+              <h1 id="cover-title"><span data-zh="纸上" data-ja="紙の" data-hi="काग़ज़ी">Paper</span> <em data-zh="有数" data-ja="算数。" data-hi="गणित।">Math.</em></h1>
+              <p class="opening-question" data-zh="两个小披萨，还是一个大披萨？" data-ja="小さいピザ2枚と、大きいピザ1枚、どちらが多い？" data-hi="दो छोटे पिज़्ज़ा या एक बड़ा पिज़्ज़ा?">Two small pizzas or one large?</p>
             </div>
             <div class="margin-words" aria-hidden="true">
-              <p class="diameter-note"><span data-zh="从一侧边缘，">Edge to edge.</span><em data-zh="量到另一侧。">Twelve inches across.</em></p>
-              <p class="radius-note"><span data-zh="从边缘回到圆心，">Back to the centre.</span><em data-zh="刚好是六英寸。">Six inches this time.</em></p>
+              <p class="diameter-note"><span data-zh="从一侧边缘，" data-ja="端から端へ。" data-hi="एक सिरे से दूसरे सिरे तक।">Edge to edge.</span><em data-zh="量到另一侧。" data-ja="直径12インチ。" data-hi="बारह इंच चौड़ा।">Twelve inches across.</em></p>
+              <p class="radius-note"><span data-zh="从边缘回到圆心，" data-ja="中心へ戻る。" data-hi="वापस केंद्र की ओर।">Back to the centre.</span><em data-zh="刚好是六英寸。" data-ja="今度は6インチ。" data-hi="इस बार छह इंच।">Six inches this time.</em></p>
             </div>
             <div class="desk-actions">
-              <a class="follow-ink" href="#screening" data-follow-ink><i aria-hidden="true">↓</i><span class="motion-label" data-zh="跟着笔尖走">Follow the marker</span><span class="still-label" data-zh="看片">Watch the films</span></a>
-              <span class="wheel-hint" data-zh="也可向下滚动">or scroll to draw</span>
-              <span class="swipe-hint" data-zh="也可向上轻扫">or swipe up to draw</span>
+              <a class="follow-ink" href="#screening" data-follow-ink><i aria-hidden="true">↓</i><span class="motion-label" data-zh="跟着笔尖走" data-ja="ペン先を追う" data-hi="मार्कर के साथ चलें">Follow the marker</span><span class="still-label" data-zh="看片" data-ja="映画を見る" data-hi="फ़िल्में देखें">Watch the films</span></a>
+              <span class="wheel-hint" data-zh="也可向下滚动" data-ja="スクロールでも描けます" data-hi="या खींचने के लिए स्क्रॉल करें">or scroll to draw</span>
+              <span class="swipe-hint" data-zh="也可向上轻扫" data-ja="上スワイプでも描けます" data-hi="या खींचने के लिए ऊपर स्वाइप करें">or swipe up to draw</span>
             </div>
-            <a class="skip-drawing" href="#screening" data-skip-drawing data-zh="直接看片 ↘">Straight to the films ↘</a>
+            <a class="skip-drawing" href="#screening" data-skip-drawing data-zh="直接看片 ↘" data-ja="すぐ上映へ ↘" data-hi="सीधे फ़िल्मों पर जाएँ ↘">Straight to the films ↘</a>
           </div>
           <canvas class="fold-back" aria-hidden="true"></canvas>
         </div>
@@ -106,7 +105,7 @@
       >
         <div class="section-line">
           <span class="folio" aria-hidden="true">1</span>
-          <h2 id="screen-title" data-zh="纸上放映">On the sheet</h2>
+          <h2 id="screen-title" data-zh="纸上放映" data-ja="紙の上の上映" data-hi="काग़ज़ पर प्रदर्शन">On the sheet</h2>
           <span class="rule"></span>
         </div>
         <div
@@ -114,15 +113,17 @@
           role="group"
           aria-label="Choose a film"
           data-label-zh="选择影片"
+          data-label-ja="作品を選ぶ"
+          data-label-hi="फ़िल्म चुनें"
         >
           <button type="button" data-film="pizza" aria-pressed="true">
             <span class="choice-icon pizza-icon" aria-hidden="true">◔</span
-            ><span data-zh="哪份披萨更多？">Which Pizza Wins?</span
+            ><span data-zh="哪份披萨更多？" data-ja="どちらのピザが多い？" data-hi="कौन-सा पिज़्ज़ा ज़्यादा है?">Which Pizza Wins?</span
             ><small>0:56</small>
           </button>
           <button type="button" data-film="tape" aria-pressed="false">
             <span class="choice-icon" aria-hidden="true">◎</span
-            ><span data-zh="胶带还剩一半吗？">Half a Roll Left?</span
+            ><span data-zh="胶带还剩一半吗？" data-ja="テープは半分残っている？" data-hi="क्या आधा रोल बचा है?">Half a Roll Left?</span
             ><small>1:29.5</small>
           </button>
         </div>
@@ -146,7 +147,7 @@
             </video>
           </div>
           <div class="program">
-            <p class="handline small" data-zh="本场短片">Now showing</p>
+            <p class="handline small" data-zh="本场短片" data-ja="上映中" data-hi="अभी चल रही है">Now showing</p>
             <h3 id="film-title">Which Pizza Wins?</h3>
             <p id="synopsis">
               The shop offers two eight-inch pizzas or one twelve-inch pizza.
@@ -156,18 +157,20 @@
               id="chapters"
               aria-label="Film chapters"
               data-label-zh="影片章节"
+              data-label-ja="チャプター"
+              data-label-hi="फ़िल्म अध्याय"
             ></ol>
             <a
               id="original-film"
               class="text-link"
               href="https://github.com/leoguolabs/codex-film-studio/releases/download/marker-paper-paper-math-v1/pizza-1080p.mp4"
-              data-zh="下载 1080p 原片 ↗"
+              data-zh="下载 1080p 原片 ↗" data-ja="1080p 本編をダウンロード ↗" data-hi="1080p फ़िल्म डाउनलोड करें ↗"
               >Download the 1080p film ↗</a
             >
           </div>
         </div>
         <details class="transcript">
-          <summary data-zh="英文旁白与字幕">
+          <summary data-zh="英文旁白与字幕" data-ja="英語ナレーションと字幕" data-hi="अंग्रेज़ी नैरेशन और कैप्शन">
             English narration &amp; captions
           </summary>
           <div>
@@ -175,7 +178,7 @@
               id="caption-file"
               href="media/pizza.vtt"
               download
-              data-zh="下载英文字幕"
+              data-zh="下载英文字幕" data-ja="英語字幕をダウンロード" data-hi="अंग्रेज़ी कैप्शन डाउनलोड करें"
               >Download English captions</a
             >
             <p id="transcript"></p>
@@ -191,20 +194,22 @@
       >
         <div class="section-line">
           <span class="folio" aria-hidden="true">2</span>
-          <h2 id="try-title" data-zh="把胶带拉开">Unwind the roll</h2>
+          <h2 id="try-title" data-zh="把胶带拉开" data-ja="テープをほどく" data-hi="रोल खोलकर देखें">Unwind the roll</h2>
           <span class="rule"></span>
         </div>
         <div class="workbench">
           <div class="experiment-notes">
-            <h3 data-zh="薄了一半，长度呢？">Half as thick. Half as long?</h3>
+            <h3 data-zh="薄了一半，长度呢？" data-ja="厚みが半分なら、長さも半分？" data-hi="आधी मोटाई, क्या आधी लंबाई?">Half as thick. Half as long?</h3>
             <p
               data-zh="最外面的一圈最长。拖动蓝色滑块，看看胶带从满卷退向纸芯时，红色的长度条怎么变。"
+              data-ja="いちばん外側のひと巻きが一番長いのです。青いスライダーを芯の方向へ動かして、赤い残量バーの変化を確かめてください。"
+              data-hi="सबसे बाहरी चक्कर सबसे लंबा होता है। पूरे रोल से गत्ते की कोर की ओर स्लाइडर खिसकाएँ और देखें कि लाल पट्टी बची लंबाई कैसे दिखाती है।"
             >
               The outer turn is the longest. Slide from a full roll toward its
               cardboard core and watch the red strip measure the length left.
             </p>
             <label for="radius" class="slider-label"
-              ><span data-zh="当前半径">Outside radius</span
+              ><span data-zh="当前半径" data-ja="外半径" data-hi="बाहरी त्रिज्या">Outside radius</span
               ><output id="radius-value" for="radius">3 cm</output></label
             >
             <input
@@ -217,12 +222,12 @@
               aria-describedby="roll-result"
             />
             <div class="limits">
-              <span data-zh="纸芯 · 1 cm">Core · 1 cm</span
-              ><span data-zh="满卷 · 5 cm">Full · 5 cm</span>
+              <span data-zh="纸芯 · 1 cm" data-ja="芯 · 1 cm" data-hi="कोर · 1 cm">Core · 1 cm</span
+              ><span data-zh="满卷 · 5 cm" data-ja="満巻 · 5 cm" data-hi="पूरा रोल · 5 cm">Full · 5 cm</span>
             </div>
             <p id="roll-result" class="answer">
               <strong>⅓</strong>
-              <span data-zh="的胶带还卷在纸芯上">of the tape is left</span>
+              <span data-zh="的胶带还卷在纸芯上" data-ja="のテープが残っています" data-hi="टेप अभी बचा है">of the tape is left</span>
             </p>
           </div>
           <figure class="roll-sheet">
@@ -233,7 +238,7 @@
               role="img"
               aria-label="Top view of the tape and a strip showing how much length remains"
             ></canvas>
-            <figcaption data-zh="厚度相同，截面面积之比就是长度之比。">
+            <figcaption data-zh="厚度相同，截面面积之比就是长度之比。" data-ja="厚みが一定なら、断面積の比がそのまま長さの比になります。" data-hi="समान मोटाई पर, क्षेत्रफल का अनुपात ही लंबाई का अनुपात होता है।">
               At a constant thickness, the ratio of areas gives the ratio of
               lengths.
             </figcaption>
@@ -245,22 +250,22 @@
         <div class="sound-inner">
           <div class="section-line">
             <span class="folio" aria-hidden="true">3</span>
-            <h2 id="sound-title" data-zh="纸张的声音">The sound of paper</h2>
+            <h2 id="sound-title" data-zh="纸张的声音" data-ja="紙の音" data-hi="काग़ज़ की आवाज़">The sound of paper</h2>
             <span class="rule"></span>
           </div>
           <div class="sound-grid">
             <div class="sound-intro">
-              <p class="handline small" data-zh="两支短片的配乐">
+              <p class="handline small" data-zh="两支短片的配乐" data-ja="2つのオリジナルスコア" data-hi="दो मूल संगीत रचनाएँ">
                 Two original scores
               </p>
               <h3 id="song-title">At the Corner Table</h3>
               <p id="sound-note"></p>
-              <label for="sound-film" data-zh="选择影片">Choose a film</label
+              <label for="sound-film" data-zh="选择影片" data-ja="作品を選ぶ" data-hi="फ़िल्म चुनें">Choose a film</label
               ><select id="sound-film">
-                <option value="pizza" data-zh="哪份披萨更多？">
+                <option value="pizza" data-zh="哪份披萨更多？" data-ja="どちらのピザが多い？" data-hi="कौन-सा पिज़्ज़ा ज़्यादा है?">
                   Which Pizza Wins?
                 </option>
-                <option value="tape" data-zh="胶带还剩一半吗？">
+                <option value="tape" data-zh="胶带还剩一半吗？" data-ja="テープは半分残っている？" data-hi="क्या आधा रोल बचा है?">
                   Half a Roll Left?
                 </option>
               </select>
@@ -271,33 +276,35 @@
                 role="group"
                 aria-label="Listening tracks"
                 data-label-zh="选择试听音轨"
+                data-label-ja="試聴トラック"
+                data-label-hi="सुनने के ट्रैक"
               >
                 <button
                   type="button"
                   data-take="original"
                   aria-pressed="true"
-                  data-zh="Gemini 原曲"
+                  data-zh="Gemini 原曲" data-ja="Gemini 原曲" data-hi="Gemini मूल रचना"
                 >
                   Gemini original</button
                 ><button
                   type="button"
                   data-take="score"
                   aria-pressed="false"
-                  data-zh="片中配乐"
+                  data-zh="片中配乐" data-ja="劇中スコア" data-hi="फ़िल्म स्कोर"
                 >
                   Film score</button
                 ><button
                   type="button"
                   data-take="paper"
                   aria-pressed="false"
-                  data-zh="笔和翻页"
+                  data-zh="笔和翻页" data-ja="ペンと紙" data-hi="पेन और पन्ना"
                 >
                   Pen &amp; page</button
                 ><button
                   type="button"
                   data-take="mix"
                   aria-pressed="false"
-                  data-zh="成片混音"
+                  data-zh="成片混音" data-ja="最終ミックス" data-hi="अंतिम मिक्स"
                 >
                   Final mix
                 </button>
@@ -311,7 +318,7 @@
                 aria-label="At the Corner Table"
               ></audio>
               <details class="sound-detail">
-                <summary data-zh="配乐如何跟着翻页走">
+                <summary data-zh="配乐如何跟着翻页走" data-ja="ページめくりに沿うスコア" data-hi="पन्ना पलटने के साथ संगीत">
                   How the score follows the fold
                 </summary>
                 <p id="music-cut"></p>
@@ -324,14 +331,16 @@
 
       <section id="make" class="make section" aria-labelledby="make-title">
         <div class="make-head">
-          <p class="handline small" data-zh="再翻一张白纸">One more sheet</p>
-          <h2 id="make-title" data-zh="下一个问题，你来画。">
+          <p class="handline small" data-zh="再翻一张白纸" data-ja="もう一枚の紙へ" data-hi="एक और पन्ना">One more sheet</p>
+          <h2 id="make-title" data-zh="下一个问题，你来画。" data-ja="次の問いを、自分で描く。" data-hi="अपना सवाल ख़ुद बनाएँ।">
             Draw your own question.
           </h2>
         </div>
         <div class="make-body">
           <p
             data-zh="黑笔画物体，蓝笔标已知长度，红笔留给答案。从一个能拿在手里的东西开始。"
+            data-ja="黒で輪郭を描き、青で既知の長さを示し、赤は答えのために残します。手に取れる身近なものから始めましょう。"
+            data-hi="काली स्याही से वस्तु की रूपरेखा बनाएँ, नीली से ज्ञात माप लिखें और लाल रंग उत्तर के लिए बचाकर रखें। किसी ऐसी चीज़ से शुरू करें जिसे आप हाथ में थाम सकें।"
           >
             Outline the object in black. Mark the given lengths in blue. Save
             red for the answer. Start with something you can hold in your hand.
@@ -339,32 +348,36 @@
           <blockquote
             id="prompt"
             data-zh="用马克笔白纸速写拍一支英文短片。把同一个三明治沿对角或横向切开，证明两种切法怎样分出等量的面包。"
+            data-ja="英語の Marker on Paper 短編を作ってください。同じサンドイッチを対角線と水平にそれぞれ切り、どちらの切り方でも面積が等しい半分になる理由を描いて説明してください。"
+            data-hi="अंग्रेज़ी में एक Marker on Paper लघु फ़िल्म बनाएँ। एक ही सैंडविच को तिरछा और सीधा काटें, और चित्र बनाकर दिखाएँ कि दोनों तरीक़ों से बराबर आधे हिस्से क्यों मिलते हैं।"
           >
             Make an English Marker on Paper short. Cut the same sandwich
             diagonally and straight across. Draw why both cuts give equal
             halves.
           </blockquote>
           <div class="make-links">
-            <button type="button" id="copy" data-zh="复制这个题目">
+            <button type="button" id="copy" data-zh="复制这个题目" data-ja="お題をコピー" data-hi="प्रॉम्प्ट कॉपी करें">
               Copy the brief</button
             ><a
               href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/marker-paper"
-              data-zh="风格与制作包 ↗"
+              data-zh="风格与制作包 ↗" data-ja="スタイルと制作キット ↗" data-hi="शैली और ड्रॉइंग किट ↗"
               >Style &amp; drawing kit ↗</a
             ><span class="copy-status" id="copy-status" role="status"></span>
           </div>
-          <details class="studio-note"><summary data-zh="在 Codex 中开始制作">Start a film in Codex</summary><film-agent-start style-id="marker-paper"></film-agent-start></details>
+          <details class="studio-note"><summary data-zh="在 Codex 中开始制作" data-ja="Codex で制作を始める" data-hi="Codex में फ़िल्म शुरू करें">Start a film in Codex</summary><film-agent-start style-id="marker-paper"></film-agent-start></details>
         </div>
       </section>
     </main>
     <footer>
-      <a href="../../../?lang=en#library" data-home data-zh="↖ 回到全部风格"
+      <a href="../../../?lang=en#library" data-home data-zh="↖ 回到全部风格" data-ja="↖ すべてのスタイルへ戻る" data-hi="↖ सभी शैलियों पर लौटें"
         >↖ Back to all styles</a
       >
       <details>
-        <summary data-zh="制作署名">Colophon</summary>
+        <summary data-zh="制作署名" data-ja="奥付・クレジット" data-hi="निर्माण विवरण">Colophon</summary>
         <p
           data-zh="影片与展映由 Codex Film Studio 制作。笔迹与纸张材质改编自 LemoLab 的 MIT 实现。Kalam 与霞鹜文楷用于页面手写字。开场的纸披萨和蓝色马克笔由 ImageGen 创作。笔尖沿着画面里的测量线移动。放映海报取自成片。英文声线为 Kokoro，配乐由 Google Gemini 创作。"
+          data-ja="映像と展示は Codex Film Studio 制作。インクと紙の表現は LemoLab の MIT ライセンス実装を基にしています。手書き書体には Kalam と LXGW WenKai を使用。冒頭の紙ピザと青いマーカーは ImageGen で制作し、ペン先が紙面の測定線に沿って動きます。ポスターは本編フレームより。英語音声は Kokoro、音楽は Google Gemini 制作です。"
+          data-hi="फ़िल्में और प्रदर्शनी Codex Film Studio द्वारा निर्मित। स्याही और काग़ज़ की बनावट LemoLab के MIT-लाइसेंस कोड से रूपांतरित है। हस्तलेखन के लिए Kalam और LXGW WenKai फ़ॉन्ट प्रयुक्त हैं। कागज़ी पिज़्ज़ा और नीला मार्कर ImageGen से बनाए गए हैं। निब काग़ज़ पर बनी माप रेखा का अनुसरण करती है। पोस्टर फ़िल्मों के फ़्रेम से हैं। अंग्रेज़ी स्वर Kokoro का और मूल संगीत Google Gemini का है।"
         >
           Films and exhibition by Codex Film Studio. The ink and paper adapt
           LemoLab’s MIT-licensed material. Hand lettering uses Kalam and LXGW

@@ -30,8 +30,26 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--cream);
-  font-family: Barlow, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: Barlow, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lang-switch button {
+  background: none;
+  border: 1px solid #45474a;
+  color: var(--cream);
+  padding: 2px 7px;
+  font: 12px/1.2 var(--mono);
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: var(--red);
+  color: var(--ink);
+  border-color: var(--red);
 }
 a {
   color: inherit;

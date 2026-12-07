@@ -24,8 +24,8 @@
   --paper: #f2e9d6;
   --rule: #8e846c;
   --cream: #f8eed8;
-  --serif: Fell, Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
-  --mono: CourierPrint, 'Courier New', 'PingFang SC', monospace;
+  --serif: Fell, Georgia, 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif Devanagari', 'Noto Serif CJK SC', serif;
+  --mono: CourierPrint, 'Courier New', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari', 'Kohinoor Devanagari', monospace;
   --mast: 58px;
   --edge: clamp(20px, 4.7vw, 90px);
   color-scheme: light;
@@ -38,6 +38,23 @@ body {
   color: var(--ink);
   background: var(--paper) url(art/table.webp);
   font: 19px/1.45 var(--serif);
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lang-switch button {
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 2px 7px;
+  font: 12px/1.2 var(--mono);
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
 }
 h1,
 h2,

@@ -5,11 +5,11 @@ const journey = document.querySelector('#overture');
 const pin = journey.querySelector('.pin');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const stops = [
-  {at:0, x:2000,y:290, width:3010,height:3480, en:['One turn.','A tune.','One brass key, six tiny workshops. Turn it and a dancer rises onto her toes.','Wind-up music box'],zh:['一转，','成曲。','一把黄铜钥匙，六个小工位。齿轮在盒子里接过发条的力气，舞者踮起了脚尖。','发条八音盒']},
-  {at:.25,x:1290,y:265,width:940,height:660,en:['Wind the','spring.','The key winds a ribbon of steel. Watch how much spring fits inside one brass barrel.','Spring barrel'],zh:['把力气','卷起来。','钥匙拧紧一条薄钢带。一圈贴着一圈，刚才那一转就存在这个小桶里。','发条盒']},
-  {at:.49,x:2095,y:255,width:890,height:665,en:['Pass the','turn.','One wheel catches the next. Two neighbours always turn in opposite directions.','Gear train'],zh:['齿轮','接班。','大轮咬住小轮，一只顺时针，下一只就逆时针。看它们把这一转传下去。','传动齿轮组']},
-  {at:.73,x:2802,y:970,width:870,height:690,en:['Pluck a','note.','A pin lifts one steel tooth. The music starts when the pin lets go.','Pin and steel comb'],zh:['拨响','钢齿。','销钉托起一枚钢齿，又从齿尖滑过。声音就从松手的那一刻冒出来。','销钉与音梳']},
-  {at:1,x:2010,y:270,width:2950,height:3480,en:['Let her','dance.','The little jobs add up. Step back and listen to the whole music box.','The clockwork orchestra'],zh:['舞者','登场。','工位还在忙，盒盖前的小舞者已经转起圈来。放映室里，可以听见整只八音盒。','发条乐团']}
+  {at:0, x:2000,y:290, width:3010,height:3480, en:['One turn.','A tune.','One brass key, six tiny workshops. Turn it and a dancer rises onto her toes.','Wind-up music box'],zh:['一转，','成曲。','一把黄铜钥匙，六个小工位。齿轮在盒子里接过发条的力气，舞者踮起了脚尖。','发条八音盒'],ja:['ひと巻きで、','旋律へ。','真鍮の鍵ひとつ、6つの小さな作業場。回せば踊り子が爪先で立ち上がります。','ぜんまいオルゴール'],hi:['एक घुमाव,','एक धुन।','एक पीतल की चाबी, छह छोटी कार्यशालाएँ। घुमाते ही नर्तकी अपने पंजों पर उठ खड़ी होती है।','चाबी वाला म्यूज़िक बॉक्स']},
+  {at:.25,x:1290,y:265,width:940,height:660,en:['Wind the','spring.','The key winds a ribbon of steel. Watch how much spring fits inside one brass barrel.','Spring barrel'],zh:['把力气','卷起来。','钥匙拧紧一条薄钢带。一圈贴着一圈，刚才那一转就存在这个小桶里。','发条盒'],ja:['ぜんまいを','巻き上げる。','鍵が薄い鋼の帯を巻き締めます。真鍮の香箱にどれだけの力が収まるか見てください。','香箱（ぜんまい）'],hi:['स्प्रिंग को','कसें।','चाबी स्टील की एक पतली पट्टी को लपेटती है। देखें पीतल के डिब्बे में कितनी ऊर्जा समाती है।','स्प्रिंग बैरल']},
+  {at:.49,x:2095,y:255,width:890,height:665,en:['Pass the','turn.','One wheel catches the next. Two neighbours always turn in opposite directions.','Gear train'],zh:['齿轮','接班。','大轮咬住小轮，一只顺时针，下一只就逆时针。看它们把这一转传下去。','传动齿轮组'],ja:['回転を','受け渡す。','歯車が次とかみ合います。隣り合う2つは必ず逆向きに回り、力を伝えます。','輪列（ギア）'],hi:['गति को','आगे बढ़ाएँ।','एक पहिया अगले को थामता है। साथ लगे दो पहिये हमेशा उल्टी दिशा में घूमते हैं।','गियर श्रृंखला']},
+  {at:.73,x:2802,y:970,width:870,height:690,en:['Pluck a','note.','A pin lifts one steel tooth. The music starts when the pin lets go.','Pin and steel comb'],zh:['拨响','钢齿。','销钉托起一枚钢齿，又从齿尖滑过。声音就从松手的那一刻冒出来。','销钉与音梳'],ja:['音を','弾く。','ピンが鋼の歯を1本持ち上げ、離した瞬間に音楽が始まります。','ピンと櫛歯'],hi:['सुर को','छेड़ें।','एक पिन स्टील के दाँत को उठाती है। पिन के छूटते ही संगीत शुरू होता है।','पिन और स्टील कंघी']},
+  {at:1,x:2010,y:270,width:2950,height:3480,en:['Let her','dance.','The little jobs add up. Step back and listen to the whole music box.','The clockwork orchestra'],zh:['舞者','登场。','工位还在忙，盒盖前的小舞者已经转起圈来。放映室里，可以听见整只八音盒。','发条乐团'],ja:['踊り子が','舞う。','小さな仕事が重なり合います。一歩引いて、オルゴール全体の響きを聴いてください。','ぜんまいオーケストラ'],hi:['नर्तकी को','नाचने दें।','सारे छोटे काम जुड़ जाते हैं। पीछे हटें और पूरे म्यूज़िक बॉक्स को सुनें।','क्लॉकवर्क ऑर्केस्ट्रा']}
 ];
 const wheels=[['brass',1884,287,250,1],['coral',2075,287,230,-24/22],['pinion',2245,304,192,24/18],['teal',2373,296,140,-2]];
 const plateFiles={cabinet:'cabinet.webp',dancer:'dancer.webp',key:'key.webp',comb:'comb-cycle.webp',brass:'gear-brass.webp',coral:'gear-coral.webp',pinion:'gear-pinion.webp',teal:'gear-teal.webp'};
@@ -61,9 +61,11 @@ function paint(){
 function requestPaint(){if(!scheduled){scheduled=true;requestAnimationFrame(paint);}}
 const buttons=stops.map(s=>{const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>{const rect=journey.getBoundingClientRect();window.scrollTo({top:scrollY+rect.top+s.at*(rect.height-pin.clientHeight),behavior:'instant'});});document.querySelector('#stops').append(b);return b;});
 export function setStageLanguage(lang){
-  language=lang;
-  canvas.setAttribute('aria-label',lang==='en'?'A cutaway music box with a spring barrel, meshing gears, a steel comb and a dancer.':'剖开的八音盒里，微型工人照看发条、齿轮和音梳。');
-  document.querySelector('#stops').setAttribute('aria-label',lang==='en'?'Stations inside the box':'剖面中的工位');describe(Math.max(index,0));
+  language=stops[0][lang]?lang:'en';
+  const stageLabels={en:'A cutaway music box with a spring barrel, meshing gears, a steel comb and a dancer.',zh:'剖开的八音盒里，微型工人照看发条、齿轮和音梳。',ja:'ぜんまい箱、かみ合う歯車、鋼の櫛歯、踊り子が見えるオルゴールの断面図。',hi:'स्प्रिंग बैरल, घूमते गियर, स्टील कंघी और नर्तकी के साथ म्यूज़िक बॉक्स का काट-चित्र।'};
+  const stopLabels={en:'Stations inside the box',zh:'剖面中的工位',ja:'箱の中の作業場',hi:'बॉक्स के अंदर के स्टेशन'};
+  canvas.setAttribute('aria-label',stageLabels[language]||stageLabels.en);
+  document.querySelector('#stops').setAttribute('aria-label',stopLabels[language]||stopLabels.en);describe(Math.max(index,0));
 }
 window.addEventListener('scroll',requestPaint,{passive:true});new ResizeObserver(requestPaint).observe(art);reduced.addEventListener('change',requestPaint);
 Promise.all(Object.entries(plateFiles).map(async([key,url])=>{images[key]=await loadPlate(url);})).then(()=>{ready=true;paint();art.classList.add('ready');}).catch(()=>art.classList.add('static'));

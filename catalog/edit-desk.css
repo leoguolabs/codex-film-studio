@@ -94,6 +94,18 @@
   line-height: 1.13;
   letter-spacing: -.055em;
 }
+[lang="ja"] .desk-title {
+  font-family: "Hiragino Mincho ProN", "YuMincho", "Noto Serif JP", "Source Han Serif JP", var(--serif);
+  font-size: clamp(36px, 4.3vw, 72px);
+  line-height: 1.16;
+  letter-spacing: -.03em;
+}
+[lang="hi"] .desk-title {
+  font-family: "Kohinoor Devanagari", "Noto Serif Devanagari", var(--serif);
+  font-size: clamp(36px, 4.4vw, 74px);
+  line-height: 1.18;
+  letter-spacing: -.015em;
+}
 .desk-watch, .desk-library, .desk-expand {
   display: inline-flex;
   align-items: center;
@@ -141,7 +153,7 @@
 .desk-screen[data-picture="video"] .desk-video { opacity: 1; }
 .desk-slate { min-height: 43px; }
 .desk-film { font: italic 16px/1.25 var(--serif); letter-spacing: -.015em; }
-[lang="zh-CN"] .desk-film { font: 500 12px/1.45 var(--sans); }
+[lang="zh-CN"] .desk-film, [lang="ja"] .desk-film, [lang="hi"] .desk-film { font: 500 12px/1.45 var(--sans); }
 .desk-expand { flex: none; padding: 0 1px; background: none; color: var(--desk-subtle); font-size: 11px; gap: 7px; }
 .desk-expand:hover { color: var(--desk-accent); }
 .desk-expand i {

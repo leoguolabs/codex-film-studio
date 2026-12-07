@@ -13,8 +13,41 @@ const zh = {
   notesOver:'04 / 工具包里有什么',notesTitle:'先构造材质。<br>再让动作发生。',status:'材质工具包',note1Title:'从这里，开始编写。',note1:'包含独立绘制、角色、动作和材质工具，以及空白输入约定。每部影片独立创作场景渲染器、旁白与配乐。',note2Title:'不同材质，不同构造。',note2:'索引像素缓冲、由字符搭起的终端、细线技术图、蜡质笔触与干湿墨迹。材质要改变绘画本身，不能只叠一层纹理。',note3Title:'一条时间轴，每一次接触。',note3:'镜头、命令和声音对齐整数帧。按交付尺寸检查手与工具的接触、回放取景和细节，再完整观看与聆听成片。',engine:'查看材质工具包 ↗',director:'导演指南 ↗',technique:'制作指南 ↗',
   sourcesOver:'05 / 参考与来源',sourcesTitle:'研究风格，独立构造。',sourcesText:'风格说明参考了 Lemomo 的 Microgame 影片与 lemo-opuscar。仓库保留的工具与本页交互演示均独立编写。',reference:'查看风格参考 ↗',referenceFilm:'原始参考影片 ↗',madeFor:'为',inspiration:'风格灵感：',top:'回到顶部 ↑',mainNav:'主导航',language:'页面语言',materials:'选择材质',sceneAria:'原创风格演示：小角色按动杠杆，使方块在四种材质中受压变形。',press:'按下',rule:'一次接触，一个结果。',success:'完成！',return:'下一关',live:'动作示意',study:'材质示意',swissName:'瑞士平面',pixelName:'索引像素',terminalName:'琥珀色终端',blueprintName:'技术蓝图'
 };
+const ja = {
+  fontLicense:'手描きフォントライセンス ↗',skip:'本文へスキップ',all:'↖ すべてのスタイル',make:'映像を作る',notes:'制作ノート',eyebrow:'スタイル 007 / マイクロゲーム・フレンジー',title1:'小さなゲーム。',title2:'大きな熱量。',
+  intro:'ひとつの命令、一瞬の判断、手触りのある結果。手作りの世界を次々と渡り歩き、賑やかないつものステージへ戻ってきます。',explore:'完成本編を見る',studyTitle:'ひとつの動作、4つの世界。',studyMeta:'無音モーション習作 / 16 秒',marquee:'命令 → 動作 → 結果',lives:'ライフ',threeLives:'残りライフ3',timer:'残り時間',play:'▶ 習作を再生',pause:'Ⅱ 一時停止',replay:'↻ 最初から',timeline:'習作タイムライン（秒）',swiss:'スイス印刷',pixel:'インデックスピクセル',terminal:'アンバー端末',blueprint:'青写真',
+  caption:'このスタイルの視覚文法を示すオリジナル・インタラクティブ習作です。最初は一時停止しています。素材を選ぶか任意のフレームへ移動してください。これは無音のデモであり、完成本編ではありません。',
+  grammarOver:'01 / この世界の仕組み',grammarTitle:'素材を変えても、<br>賭けは変えない。',grammarIntro:'各ラウンドは新しく作られた手触りを持ち、キャラクター・時計・結果が全体を一本の映画につなぎます。',
+  rule1Title:'命令を言い切る。',rule1:'大きな文字が飛び込み、落ち着いてから隅へ引く。動作が始まる前にバーストを消し、動く手元をはっきり見せます。',rule2Title:'接触に語らせる。',rule2:'手が道具に触れ、道具が物体を変える。結果が読み取れるだけの一拍を残します。飾りの動きでは成立しません。',rule3Title:'何かを持ち帰る。',rule3:'見覚えのあるステージと有限のライフへ戻る。失敗には物理的な結果が残り、後の挑戦で学びを活かします。',
+  rhythmOver:'02 / 映画の鼓動',rhythmTitle:'より速く。<br>それでも明快に。',rhythmText:'命令・動作・ステージ復帰をまとめて引き締めます。素材ごとに楽器とフォーリーを変え、最後の衝撃の前に本物の静寂を置きます。',commandLabel:'命令',actionLabel:'動作',resultLabel:'結果',scoreNote:'制作のためのタイミング設計図。映像・声・音楽・効果音がひとつのフレーム軸に従います。',
+  createOver:'03 / あなたの作品へ',createTitle:'あなたの物語、<br>まったく新しいゲーム。',createIntro:'テーマ、対象視聴者、尺を持ち寄り、それぞれの考えを結果の明確な小さな課題へと変えましょう。',repoLabel:'GITHUB でプロジェクトを見る',repoText:'視覚ルール、素材ツール、独立して始められる制作環境。',copy:'コピー',copied:'コマンドをコピーしました。',copyFailed:'上のコマンドを選択してコピーしてください。',guide:'スタイルガイドを読む ↗',
+  promptOver:'CODEX で試す',promptText:'私のテーマ、対象視聴者、尺に合わせてオリジナルのマイクロゲーム映像を制作してください。各ラウンドに短い命令、1つの物理的な動作、明確な結果を与え、キャラクターの識別性を保ちながらラウンドごとに素材を切り替えてください。映像・声・音を同一タイムラインに揃え、エンコード後の映像を確認・改善してから納品してください。',promptLink:'再利用プロンプトを見る ↗',
+  notesOver:'04 / ツールキットの中身',notesTitle:'素材を組み上げ、<br>それから動かす。',status:'素材ツールキット',note1Title:'制作のための土台。',note1:'独立した描画・キャラクター・動作・素材ヘルパーと空の入力契約を含みます。シーンレンダラー、ナレーション、音楽は作品ごとに制作します。',note2Title:'異なる構造。',note2:'インデックスピクセル、文字だけで組む端末、細い技術図面、ワックス顔料、乾湿インク。素材は単なる重ねテクスチャではなく描画構造そのものを変えます。',note3Title:'ひとつの時計、すべての接触。',note3:'カメラ・命令・音を整数フレームに揃えます。納品サイズで手と道具の接触やリプレイ構図を確認し、最終ファイルを視聴して仕上げます。',engine:'ツールキットを見る ↗',director:'ディレクターズガイド ↗',technique:'制作ガイド ↗',
+  sourcesOver:'05 / 参考と出典',sourcesTitle:'研究されたスタイル、独立した実装。',sourcesText:'スタイルガイドは Lemomo の Microgame 映像と lemo-opuscar を参考にしています。収録ヘルパーとこのインタラクティブページは独自に書かれています。',reference:'スタイル参考を見る ↗',referenceFilm:'オリジナル参考映像 ↗',madeFor:'制作先:',inspiration:'スタイル着想:',top:'先頭へ戻る ↑',mainNav:'メイン',language:'ページの言語',materials:'素材を選ぶ',sceneAria:'オリジナルスタイル習作：小さな演者がレバーを押し、4つの素材でブロックを圧縮します。',press:'押す',rule:'ひと押し、ひとつの結果。',success:'完了！',return:'次のラウンド',live:'動作習作',study:'素材習作',swissName:'スイス印刷',pixelName:'インデックスピクセル',terminalName:'アンバー端末',blueprintName:'青写真'
+};
+const hi = {
+  fontLicense:'ड्रॉइंग फ़ॉन्ट लाइसेंस ↗',skip:'मुख्य सामग्री पर जाएँ',all:'↖ सभी शैलियाँ',make:'फ़िल्म बनाएँ',notes:'निर्माण नोट्स',eyebrow:'शैली 007 / माइक्रोगेम फ़्रेंज़ी',title1:'छोटे खेल।',title2:'बड़ी ऊर्जा।',
+  intro:'एक आदेश। पलक झपकते निर्णय। एकदम ठोस परिणाम। हस्तनिर्मित दुनियाओं में कूदें और फिर उसी जोशीले मंच पर लौट आएँ।',explore:'पूरी फ़िल्में देखें',studyTitle:'एक क्रिया। चार दुनियाएँ।',studyMeta:'मूक गति अध्ययन / 16 सेकंड',marquee:'आदेश → क्रिया → परिणाम',lives:'जीवन',threeLives:'तीन जीवन',timer:'शेष समय',play:'▶ अध्ययन चलाएँ',pause:'Ⅱ रोकें',replay:'↻ फिर शुरू करें',timeline:'अध्ययन टाइमलाइन (सेकंड)',swiss:'स्विस प्रिंट',pixel:'इंडेक्स्ड पिक्सेल',terminal:'अंबर टर्मिनल',blueprint:'ब्लूप्रिंट',
+  caption:'इस शैली के दृश्य व्याकरण का मौलिक इंटरैक्टिव अध्ययन। शुरुआत में रुका हुआ; कोई भी सामग्री चुनें या फ़्रेम स्क्रब करें। यह मूक प्रदर्शन है, पूरी फ़िल्म नहीं।',
+  grammarOver:'01 / यह दुनिया कैसे चलती है',grammarTitle:'माध्यम बदलें।<br>दाँव वही रखें।',grammarIntro:'हर चुनौती नई महसूस होनी चाहिए। किरदार, घड़ी और परिणाम पूरी फ़िल्म को एक साथ बाँधे रखते हैं।',
+  rule1Title:'आदेश को असरदार बनाएँ।',rule1:'बड़ा शब्द झटके से आए, ठहरे और कोने में सिमट जाए। क्रिया शुरू होने से पहले बर्स्ट हटाएँ और काम करते हाथ साफ़ दिखाएँ।',rule2Title:'संपर्क को बोलने दें।',rule2:'हाथ औज़ार से मिले, औज़ार वस्तु को बदले। परिणाम पढ़ने लायक ठहराव दें; सजावटी इशारे क्रिया का बोझ नहीं उठा सकते।',rule3Title:'कुछ वापस लेकर आएँ।',rule3:'पहचाने हुए मंच और सीमित जीवन काउंटर पर लौटें। असफलता का ठोस असर दिखे और बाद की चुनौती में सीखी हुई बात काम आए।',
+  rhythmOver:'02 / फ़िल्म की धड़कन',rhythmTitle:'और तेज़।<br>फिर भी स्पष्ट।',rhythmText:'आदेश, क्रिया और मंच पर वापसी को एक साथ कसें। हर माध्यम को अपने वाद्य और फ़ॉली दें। अंतिम आघात से पहले सच्ची खामोशी छोड़ें।',commandLabel:'आदेश',actionLabel:'क्रिया',resultLabel:'परिणाम',scoreNote:'आपकी फ़िल्म के लिए टाइमिंग स्केच। चित्र, स्वर, संगीत और प्रभाव एक ही फ़्रेम टाइमलाइन पर चलते हैं।',
+  createOver:'03 / अपनी फ़िल्म बनाएँ',createTitle:'आपकी कहानी।<br>एकदम नया खेल।',createIntro:'अपना विषय, दर्शक और अवधि लाएँ। हर विचार को स्पष्ट परिणाम वाले छोटे दृश्य कार्य में बदलें।',repoLabel:'GITHUB पर प्रोजेक्ट प्राप्त करें',repoText:'दृश्य नियम, सामग्री उपकरण और स्वतंत्र शुरुआत का स्थान।',copy:'कॉपी करें',copied:'कमांड कॉपी हो गया।',copyFailed:'ऊपर दिया कमांड चुनकर कॉपी करें।',guide:'शैली गाइड पढ़ें ↗',
+  promptOver:'CODEX में आज़माएँ',promptText:'मेरे विषय, दर्शक और अवधि से एक मौलिक माइक्रोगेम फ़िल्म बनाएँ। हर राउंड को छोटा आदेश, एक भौतिक क्रिया और स्पष्ट परिणाम दें। किरदार की पहचान बनाए रखते हुए राउंड के बीच सामग्री बदलें। चित्र, स्वर और ध्वनि के लिए एक ही टाइमलाइन रखें। डिलीवरी से पहले एनकोड की गई फ़िल्म की जाँच कर सुधारें।',promptLink:'पुनः उपयोग योग्य प्रॉम्प्ट लें ↗',
+  notesOver:'04 / टूलकिट के भीतर',notesTitle:'सामग्री गढ़ें।<br>फिर उसे चलाएँ।',status:'सामग्री टूलकिट',note1Title:'लेखन की नींव।',note1:'इसमें स्वतंत्र ड्रॉइंग, किरदार, क्रिया और सामग्री हेल्पर तथा खाली इनपुट अनुबंध शामिल हैं। हर निर्माण के लिए सीन रेंडरर, नैरेशन और संगीत अलग से बनाए जाते हैं।',note2Title:'अलग-अलग रचनाएँ।',note2:'इंडेक्स्ड पिक्सेल बफ़र, कैरेक्टर से बने टर्मिनल, बारीक तकनीकी आरेख, वैक्स पिगमेंट और गीली/सूखी स्याही। सामग्री केवल ऊपरी परत नहीं, पूरी ड्रॉइंग बदलती है।',note3Title:'एक घड़ी। हर संपर्क।',note3:'कैमरा, आदेश और ध्वनि को पूर्णांक फ़्रेम पर रखें। डिलीवरी आकार पर हाथ-औज़ार संपर्क और रीप्ले फ़्रेमिंग जाँचें, फिर अंतिम फ़ाइल देखें और सुनें।',engine:'टूलकिट देखें ↗',director:'निर्देशक गाइड ↗',technique:'निर्माण गाइड ↗',
+  sourcesOver:'05 / संदर्भ और स्रोत',sourcesTitle:'अध्ययन की गई शैली। मौलिक रचना।',sourcesText:'शैली गाइड Lemomo की Microgame फ़िल्म और lemo-opuscar से प्रेरित है। इसमें रखे हेल्पर और यह इंटरैक्टिव पृष्ठ स्वतंत्र रूप से लिखे गए हैं।',reference:'शैली संदर्भ देखें ↗',referenceFilm:'मूल संदर्भ फ़िल्म ↗',madeFor:'के लिए निर्मित:',inspiration:'शैली प्रेरणा:',top:'ऊपर जाएँ ↑',mainNav:'मुख्य',language:'पृष्ठ की भाषा',materials:'सामग्री चुनें',sceneAria:'मौलिक शैली अध्ययन: एक छोटा कलाकार लीवर दबाकर चार अलग सामग्रियों में ब्लॉक को संपीड़ित करता है।',press:'दबाएँ',rule:'एक स्पर्श। एक परिणाम।',success:'हो गया!',return:'अगला राउंड',live:'क्रिया अध्ययन',study:'सामग्री अध्ययन',swissName:'स्विस प्रिंट',pixelName:'इंडेक्स्ड पिक्सेल',terminalName:'अंबर टर्मिनल',blueprintName:'ब्लूप्रिंट'
+};
+const dicts = { en, zh, ja, hi };
+const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const pageTitles = {
+  en: 'Microgame Frenzy — Codex Film Studio',
+  zh: '极速微游戏 — Codex Film Studio',
+  ja: 'マイクロゲーム・フレンジー — Codex Film Studio',
+  hi: 'माइक्रोगेम फ़्रेंज़ी — Codex Film Studio',
+};
+const secWord = { en: 'seconds', zh: '秒', ja: '秒', hi: 'सेकंड' };
 const state={language:'en',time:1.15,playing:false,raf:0,previous:0};
-const t = key => (state.language==='zh'?zh[key]:en[key]) ?? en[key] ?? key;
+const t = key => (dicts[state.language]?.[key]) ?? en[key] ?? key;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
 const canvas=$('#scene'),ctx=canvas.getContext('2d');
@@ -88,7 +121,7 @@ function render(){
   const index=Math.min(3,Math.floor(state.time/4)),local=state.time-index*4;
   const pressure=smooth((local-.9)/1.4);ctx.clearRect(0,0,960,480);[swiss,pixels,terminal,blueprint][index](pressure);
   if(local<.7){
-    const hold=smooth(local/.16),scale=1.24-.24*hold;ctx.save();ctx.translate(480,245);ctx.scale(scale,scale);rect(-230,-65,460,130,'#ffe249',ink,6);label(t('press').toUpperCase()+'!',0,25,state.language==='zh'?65:77,ink,'Arial','center');ctx.restore();
+    const hold=smooth(local/.16),scale=1.24-.24*hold;ctx.save();ctx.translate(480,245);ctx.scale(scale,scale);rect(-230,-65,460,130,'#ffe249',ink,6);label(t('press').toUpperCase()+'!',0,25,state.language==='en'?77:65,ink,'Arial','center');ctx.restore();
   }
   if(local>2.4&&local<=3.55){const c=index===1?'#ffe249':index===2?'#ffc369':index===3?'#d4e9ff':'#d84225';label(t('success'),index===3?365:55,index===3?335:213,32,c,index===2?'Courier New':'Arial');}
   if(local>3.55){
@@ -97,7 +130,7 @@ function render(){
   $('#material-name').textContent=`0${index+1} / ${t(['swissName','pixelName','terminalName','blueprintName'][index])}`;
   $('#round-label').textContent=`0${index+1} / 04`;
   $('#fuse-fill').style.transform=`scaleX(${1-clamp(local/4)})`;
-  $('#timeline').value=state.time;$('#timeline').setAttribute('aria-valuetext',`${state.time.toFixed(1)} / 16 ${state.language==='zh'?'秒':'seconds'}`);
+  $('#timeline').value=state.time;$('#timeline').setAttribute('aria-valuetext',`${state.time.toFixed(1)} / 16 ${secWord[state.language]}`);
   $('#time').textContent=`${state.time.toFixed(2).padStart(5,'0')} / 16.00`;
   $('#play').textContent=t(state.playing?'pause':'play');$('#play').setAttribute('aria-pressed',String(state.playing));
   document.querySelectorAll('button[data-material]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -113,18 +146,19 @@ document.querySelectorAll('button[data-material]').forEach(b=>b.addEventListener
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');reducedMotion.addEventListener('change',e=>{if(e.matches)pause();});
 function setLanguage(language){
-  state.language=language;document.documentElement.lang=language;
-  document.title=`${language==='zh'?'极速微游戏':'Microgame Frenzy'} — Codex Film Studio`;
+  state.language=['en','zh','ja','hi'].includes(language)?language:'en';
+  document.documentElement.lang=htmlLang[state.language];
+  document.title=pageTitles[state.language];
   document.querySelectorAll('[data-i18n]').forEach(n=>{n.innerHTML=t(n.dataset.i18n);});
   document.querySelectorAll('[data-aria]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.aria)));
-  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
-  document.querySelectorAll('[data-home]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('lang',language);a.href=url.href;});
-  const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);
-  try{localStorage.setItem('film-studio-language',language);}catch{/* Language also persists in the URL. */}
+  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===state.language)));
+  document.querySelectorAll('[data-home]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('lang',state.language);a.href=url.href;});
+  const url=new URL(location.href);url.searchParams.set('lang',state.language);history.replaceState(null,'',url);
+  try{localStorage.setItem('film-studio-language',state.language);}catch{/* Language also persists in the URL. */}
   render();
 }
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language)));
 let saved='en';try{saved=localStorage.getItem('film-studio-language')??'en';}catch{/* Storage is optional. */}
-const requested=new URLSearchParams(location.search).get('lang');setLanguage((requested??saved)==='zh'?'zh':'en');
+const requested=new URLSearchParams(location.search).get('lang');setLanguage(['en','zh','ja','hi'].includes(requested)?requested:['en','zh','ja','hi'].includes(saved)?saved:'en');
 
 document.fonts.load('18px "Architects Daughter"').then(()=>render()).catch(()=>{});

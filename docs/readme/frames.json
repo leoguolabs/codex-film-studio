@@ -17,7 +17,9 @@
       ],
       "image": "docs/readme/frames/whiteboard.jpg",
       "image_sha256": "dc3a87f7ba4e48f010306c0c74536994419c14f4395da6f8f44aaf74a357c0bb",
-      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image."
+      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image.",
+      "title_ja": "AI は学びを助けるのか、終わらせるだけか？",
+      "title_hi": "क्या AI सीखने में मदद करता है—या बस काम निपटाता है?"
     },
     {
       "style": "art-collage",
@@ -34,7 +36,9 @@
       ],
       "image": "docs/readme/frames/art-collage.jpg",
       "image_sha256": "ea64844806b8bb968b35665eca4cf318286e97381cd50dc8bc0fe88337ae6b3b",
-      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image."
+      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image.",
+      "title_ja": "AI と学び・アートコラージュ V11",
+      "title_hi": "AI और सीखना · आर्ट कोलाज V11"
     },
     {
       "style": "midcentury-cartoon",
@@ -51,7 +55,9 @@
       ],
       "image": "docs/readme/frames/midcentury-cartoon.jpg",
       "image_sha256": "7b5370067cc472dee6f36b5a5001b268e3336a41b1b7340f52993f7d8711b672",
-      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image."
+      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image.",
+      "title_ja": "AI と学び・ミッドセンチュリー・カートゥーン",
+      "title_hi": "AI और सीखना · मिड-सेंचुरी कार्टून"
     },
     {
       "style": "satellite-briefing",
@@ -68,7 +74,9 @@
       ],
       "image": "docs/readme/frames/satellite-briefing.jpg",
       "image_sha256": "8126bf6b82fbb1c833f9d9ce53deb91f165e40bd535a35ee3d68f22a0e3cdc8e",
-      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image."
+      "treatment": "Decoded source frame; full composition retained and resized. Localized labels are outside the image.",
+      "title_ja": "シンガポール・3日間、3つのルート",
+      "title_hi": "सिंगापुर · तीन दिन, तीन मार्ग"
     },
     {
       "style": "scifi-sitcom",
@@ -85,7 +93,9 @@
       ],
       "image": "docs/readme/frames/scifi-sitcom.jpg",
       "image_sha256": "54e11abbcb2b046c5591bbdcc4dcac7e86ae3636740244a0f33c95aae8ce635e",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "ハウス・ゲッツ・コーヒー・安定版 V10",
+      "title_hi": "द हाउस गेट्स कॉफ़ी · स्टेबल V10"
     },
     {
       "style": "microgame",
@@ -102,7 +112,9 @@
       ],
       "image": "docs/readme/frames/microgame.jpg",
       "image_sha256": "2af6ac04d7a9f51d000630cb10fd89b23289662b5ebc7c2133eefee25a3bffc0",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "ミッドナイト・ベーカリー",
+      "title_hi": "मिडनाइट बेकरी"
     },
     {
       "style": "art-deco",
@@ -133,7 +145,9 @@
       ],
       "image": "docs/readme/frames/art-deco.jpg",
       "image_sha256": "6f5909e3a99b6a2a84a737603a2c59d7eb499afdfd1299963cadaeabae03c437",
-      "treatment": "Three decoded frames from the current published portrait film, arranged side by side. Each complete portrait frame is uniformly resized and separated by plain dark padding. No text, artwork or decoration added."
+      "treatment": "Three decoded frames from the current published portrait film, arranged side by side. Each complete portrait frame is uniformly resized and separated by plain dark padding. No text, artwork or decoration added.",
+      "title_ja": "最後の周波数",
+      "title_hi": "आख़िरी फ़्रीक्वेंसी"
     },
     {
       "style": "caption-news",
@@ -164,7 +178,9 @@
       ],
       "image": "docs/readme/frames/caption-news.jpg",
       "image_sha256": "d96e7c9b0c19cd677f6821dd846109015eab3fa6c2ea9d1438170d6023b7156f",
-      "treatment": "Three decoded frames arranged side by side. Each full portrait composition is retained, uniformly resized and separated by narrow dark padding. No captions or picture regions are repainted."
+      "treatment": "Three decoded frames arranged side by side. Each full portrait composition is retained, uniformly resized and separated by narrow dark padding. No captions or picture regions are repainted.",
+      "title_ja": "字幕ニュース・本編プレビュー",
+      "title_hi": "कैप्शन न्यूज़ · पूर्ण फ़िल्म प्रीव्यू"
     },
     {
       "style": "line-chart-comedy",
@@ -181,7 +197,9 @@
       ],
       "image": "docs/readme/frames/line-chart-comedy.jpg",
       "image_sha256": "5ac2cd391da5f25a8aefb1de7e0c391bafabaa9e416aefc04f1ab1d00b9640ed",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "8つの経済圏、1950–2026",
+      "title_hi": "आठ अर्थव्यवस्थाएँ, 1950–2026"
     },
     {
       "style": "lidar-survey",
@@ -198,7 +216,9 @@
       ],
       "image": "docs/readme/frames/lidar-survey.jpg",
       "image_sha256": "88d1e7f9bd18a055b74e434e953be09c1c08f86029b4c1f47f80283636b7a8e7",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "森の高さを測る",
+      "title_hi": "एक जंगल की ऊँचाई"
     },
     {
       "style": "newsreel",
@@ -215,7 +235,9 @@
       ],
       "image": "styles/newsreel/showcase/preview.jpg",
       "image_sha256": "8f3255726ad8b71fd71510e4ebcbdc9dfae5d85dc120ba81bee1e2e08714ed58",
-      "treatment": "Actual decoded web-film frame, full composition retained; no text or decoration added."
+      "treatment": "Actual decoded web-film frame, full composition retained; no text or decoration added.",
+      "title_ja": "都市の地下・ニュース映画英語版 v3",
+      "title_hi": "शहर के नीचे · न्यूज़रील अंग्रेज़ी संस्करण v3"
     },
     {
       "style": "exploded-teardown",
@@ -232,7 +254,9 @@
       ],
       "image": "styles/exploded-teardown/showcase/preview.jpg",
       "image_sha256": "e42442525e68cb5a5883872311a2b5f1489cfa341f05eef538d1380998526942",
-      "treatment": "Unaltered native-resolution encoded frame, showing the functional layer overview."
+      "treatment": "Unaltered native-resolution encoded frame, showing the functional layer overview.",
+      "title_ja": "地球観測衛星の内部を開く",
+      "title_hi": "एक इमेजिंग सैटेलाइट के भीतर"
     },
     {
       "style": "halftone-dossier",
@@ -249,7 +273,9 @@
       ],
       "image": "docs/readme/frames/halftone-dossier.jpg",
       "image_sha256": "cd4fd780f6c5605d18bf83c98697b28dd026b1388766ccaf2575ef360cf30b9d",
-      "treatment": "Decoded web-video frame at 1.8 seconds; full composition retained."
+      "treatment": "Decoded web-video frame at 1.8 seconds; full composition retained.",
+      "title_ja": "消えたコーヒー時間の事件簿",
+      "title_hi": "द कॉफ़ी केस"
     },
     {
       "style": "prismatic-atlas",
@@ -266,7 +292,9 @@
       ],
       "image": "docs/readme/frames/prismatic-atlas.jpg",
       "image_sha256": "6863227813d4a0e600d94c692501f0a9cf47873d8168bdc05e151643b0b8ab1d",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "雪の結晶のひそやかな一生",
+      "title_hi": "एक हिमकण का गुप्त जीवन"
     },
     {
       "style": "hologram-hud",
@@ -283,7 +311,9 @@
       ],
       "image": "styles/hologram-hud/showcase/preview.jpg",
       "image_sha256": "e607bb86a1d19283c90f2c96b61e06fb91eac4f388698498ff83f36f20bd7e76",
-      "treatment": "Retained decoded V60 frame 4200; full composition and original image preserved."
+      "treatment": "Retained decoded V60 frame 4200; full composition and original image preserved.",
+      "title_ja": "LYRA・宇宙のシステム",
+      "title_hi": "LYRA · अंतरिक्ष में प्रणालियाँ"
     },
     {
       "style": "luminous-worlds",
@@ -300,7 +330,9 @@
       ],
       "image": "docs/readme/frames/luminous-worlds.jpg",
       "image_sha256": "743f3d79cda7491fe5375da3c31c62393d209b1594ada456d264784f58ea018a",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "眠れる世界",
+      "title_hi": "सोती हुई दुनिया"
     },
     {
       "style": "vivid-science",
@@ -317,7 +349,9 @@
       ],
       "image": "docs/readme/frames/vivid-science.jpg",
       "image_sha256": "57a12c95cd70c4ad355c8e6f0a8efeb650fb5edb36337f28bdc5873bf885778f",
-      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added."
+      "treatment": "Decoded frame from the current published sample; full composition retained and resized to 1440×810. No text, artwork or decoration added.",
+      "title_ja": "海のナイトシフト（夜間移動）",
+      "title_hi": "महासागर की नाइट शिफ़्ट"
     },
     {
       "style": "ukiyoe",
@@ -334,7 +368,9 @@
       ],
       "image": "docs/readme/frames/ukiyoe.jpg",
       "image_sha256": "47d92b2deb62dddce76f279207b7db5597eab2fbdfb2ab12ecefbacccbe38554",
-      "treatment": "Decoded from the code-drawn final master. Full frame resized to 1440 × 810."
+      "treatment": "Decoded from the code-drawn final master. Full frame resized to 1440 × 810.",
+      "title_ja": "風にはしっぽがある",
+      "title_hi": "हवा की एक पूँछ है"
     },
     {
       "style": "impasto",
@@ -351,7 +387,9 @@
       ],
       "image": "docs/readme/frames/impasto.jpg",
       "image_sha256": "fc20db37349fd984187e46e71e72a61bcd71fdf823ef08c773391fd3198e0751",
-      "treatment": "Full frame from the final master at frame 3058, encoded as a JPEG for the style gallery."
+      "treatment": "Full frame from the final master at frame 3058, encoded as a JPEG for the style gallery.",
+      "title_ja": "最終フェリー",
+      "title_hi": "आख़िरी नौका"
     },
     {
       "style": "colored-pencil",
@@ -368,7 +406,9 @@
       ],
       "image": "docs/readme/frames/colored-pencil.jpg",
       "image_sha256": "c24de12d1d5e0939b6ef57b57bfae127e3fee2cc69847e79af48d58773153f6f",
-      "treatment": "Full frame from the revised master at frame 600, resized for the style gallery."
+      "treatment": "Full frame from the revised master at frame 600, resized for the style gallery.",
+      "title_ja": "小川のゆくえ",
+      "title_hi": "जलधारा कहाँ जाती है"
     },
     {
       "style": "workbench-clay",
@@ -385,7 +425,9 @@
       ],
       "image": "docs/readme/frames/workbench-clay.jpg",
       "image_sha256": "9144ef465815dc3538e3b14094b5fbdcff5958429451d24c8cf41c9d6fb2c020",
-      "treatment": "Full encoded frame at frame 438, preserved at its native size for the style gallery."
+      "treatment": "Full encoded frame at frame 438, preserved at its native size for the style gallery.",
+      "title_ja": "そっとベルを鳴らして",
+      "title_hi": "धीरे से घंटी बजाएँ"
     },
     {
       "style": "marker-paper",
@@ -402,7 +444,9 @@
       ],
       "image": "docs/readme/frames/marker-paper.jpg",
       "image_sha256": "0940381908acb4817b1d88998220599fff800bf723765480c9b2cd46b6e8c157",
-      "treatment": "The complete encoded frame, resized for the gallery."
+      "treatment": "The complete encoded frame, resized for the gallery.",
+      "title_ja": "どっちのピザが大きい？",
+      "title_hi": "कौन-सा पिज़्ज़ा जीता?"
     },
     {
       "style": "ipad-sketch",
@@ -419,7 +463,9 @@
       ],
       "image": "docs/readme/frames/ipad-sketch.jpg",
       "image_sha256": "952514213690722d019cbc638036a2173963c1194569239dc682ca3a2a078335",
-      "treatment": "Full encoded frame at 17 seconds, resized to 960 × 540 for the style gallery."
+      "treatment": "Full encoded frame at 17 seconds, resized to 960 × 540 for the style gallery.",
+      "title_ja": "ゆっくり舞い降りる種",
+      "title_hi": "नीचे आने का लंबा रास्ता"
     },
     {
       "style": "city-symphony",
@@ -436,7 +482,9 @@
       ],
       "image": "docs/readme/frames/city-symphony.jpg",
       "image_sha256": "c2b4bb737dddf19c3c64590a4c3728a0b3ebcaff90e4980488bf68600339d6b9",
-      "treatment": "Complete sixteen-window frame from the delivered film, resized to 480 × 270 for the catalog."
+      "treatment": "Complete sixteen-window frame from the delivered film, resized to 480 × 270 for the catalog.",
+      "title_ja": "街が階を変える場所",
+      "title_hi": "जहाँ सड़क मंज़िल बदलती है"
     },
     {
       "style": "ink-wash",
@@ -453,7 +501,9 @@
       ],
       "image": "docs/readme/frames/ink-wash.jpg",
       "image_sha256": "308c80cf66a9306e414d5f89be11568f6347227c74e8e5cabfc950adc7025d2a",
-      "treatment": "Complete frame at the opening of the ink wave, resized to 960 × 540."
+      "treatment": "Complete frame at the opening of the ink wave, resized to 960 × 540.",
+      "title_ja": "ひとくちの月光",
+      "title_hi": "चोंच भर चाँदनी"
     },
     {
       "style": "papercut-red",
@@ -470,7 +520,9 @@
       ],
       "image": "docs/readme/frames/papercut-red.jpg",
       "image_sha256": "2f7a3fb3ef7e1cae1559608acfb05d232ef153cce1f561ffb5dc5889ed6c7108",
-      "treatment": "Complete encoded frame of the paper turn, resized to 1280 × 720."
+      "treatment": "Complete encoded frame of the paper turn, resized to 1280 × 720.",
+      "title_ja": "風の二つの尾",
+      "title_hi": "हवा की दो पूँछें"
     },
     {
       "style": "paper-lantern",
@@ -487,7 +539,9 @@
       ],
       "image": "docs/readme/frames/paper-lantern.jpg",
       "image_sha256": "4e12ccbcd87b91d00d3b6f64e88eecfd56b3990cfcc67627106ecfae2bc96dc5",
-      "treatment": "Complete harbour frame, resized to 960 × 540."
+      "treatment": "Complete harbour frame, resized to 960 × 540.",
+      "title_ja": "霧のなかの鐘",
+      "title_hi": "कोहरे में घंटी"
     },
     {
       "style": "popup-storybook",
@@ -504,7 +558,9 @@
       ],
       "image": "docs/readme/frames/popup-storybook.jpg",
       "image_sha256": "6e54cd1a0489daca8006e5aea8ae94c5b22775beb1229a025ca6a549e3713b65",
-      "treatment": "Full encoded frame at Lighthouse Point, resized to 960 × 540."
+      "treatment": "Full encoded frame at Lighthouse Point, resized to 960 × 540.",
+      "title_ja": "最後の青い手紙",
+      "title_hi": "आख़िरी नीली चिट्ठी"
     },
     {
       "style": "line-cutaway",
@@ -521,7 +577,9 @@
       ],
       "image": "docs/readme/frames/line-cutaway.jpg",
       "image_sha256": "630ac8c13f42b5cbc5d250f51934234d938cf99f985979fcad7faf9fd3a93f48",
-      "treatment": "Complete winding shot resized to 1280 × 720."
+      "treatment": "Complete winding shot resized to 1280 × 720.",
+      "title_ja": "声のなかの電圧",
+      "title_hi": "आपकी आवाज़ में वोल्टेज"
     },
     {
       "style": "sketchnote",
@@ -538,7 +596,9 @@
       ],
       "image": "docs/readme/frames/sketchnote.jpg",
       "image_sha256": "ebeacbeeafd3b503c1289afb82a609a433963d60fe75601fa839e252334d430f",
-      "treatment": "Complete final poster at frame 1060, resized to 960 × 540."
+      "treatment": "Complete final poster at frame 1060, resized to 960 × 540.",
+      "title_ja": "逆さまの炎",
+      "title_hi": "उल्टी लौ"
     },
     {
       "style": "woodcut",
@@ -555,7 +615,9 @@
       ],
       "image": "docs/readme/frames/woodcut.jpg",
       "image_sha256": "329483bbfa4f5b0a084e8545f1e9e3fa1748ea7a4e7423e88dbf25881dee2d50",
-      "treatment": "Complete lighthouse beam at frame 980, resized to 1280 × 720 from the production render."
+      "treatment": "Complete lighthouse beam at frame 980, resized to 1280 × 720 from the production render.",
+      "title_ja": "海に抗う灯芯",
+      "title_hi": "समुद्र के सामने एक बाती"
     },
     {
       "style": "risograph",
@@ -572,7 +634,9 @@
       ],
       "image": "docs/readme/frames/risograph.jpg",
       "image_sha256": "1259425f76617b6903a11970be514353fa6d280da82770c6684bc09bc8626790",
-      "treatment": "Full carousel reaction shot at frame 540, resized to 768 × 432."
+      "treatment": "Full carousel reaction shot at frame 540, resized to 768 × 432.",
+      "title_ja": "もう一周だけ",
+      "title_hi": "एक चक्कर और"
     },
     {
       "style": "scale-zoom",
@@ -589,7 +653,9 @@
       ],
       "image": "docs/readme/frames/scale-zoom.jpg",
       "image_sha256": "6991567890373bbeb1f950c80c71a9f6610084b8bbb14d0e8a283655918bdf4b",
-      "treatment": "Full opening view of Saturn at frame 96, resized to 960 × 540."
+      "treatment": "Full opening view of Saturn at frame 96, resized to 960 × 540.",
+      "title_ja": "砕けた環のかけら",
+      "title_hi": "टुकड़ों में एक वलय"
     },
     {
       "style": "vintage-collage",
@@ -606,7 +672,9 @@
       ],
       "image": "docs/readme/frames/vintage-collage.jpg",
       "image_sha256": "2b46874ae29c3a077e2cf39d59756fd6a1e0061f1e607ba292d04f4dbae5c9fb",
-      "treatment": "Complete shell-lift shot from frame 76, resized to 768 × 432."
+      "treatment": "Complete shell-lift shot from frame 76, resized to 768 × 432.",
+      "title_ja": "最後の部屋",
+      "title_hi": "आख़िरी कमरा"
     },
     {
       "style": "bauhaus-shapes",
@@ -623,7 +691,9 @@
       ],
       "image": "docs/readme/frames/bauhaus-shapes.jpg",
       "image_sha256": "860d53abcf2d9f041633558a85dc45f86f7d735ff882bd364b35bd30e17dee2f",
-      "treatment": "Complete frame 265, resized to 768 × 432."
+      "treatment": "Complete frame 265, resized to 768 × 432.",
+      "title_ja": "ひと転がり",
+      "title_hi": "एक पूरा चक्कर"
     },
     {
       "style": "shadow-puppet",
@@ -640,7 +710,9 @@
       ],
       "image": "docs/readme/frames/shadow-puppet.jpg",
       "image_sha256": "b0f01676cbb89eb81524304bb264501f6e5cd4739d547360682a807fa20fddc5",
-      "treatment": "Complete frame 552, resized to 768 × 432."
+      "treatment": "Complete frame 552, resized to 768 × 432.",
+      "title_ja": "眠れる水車",
+      "title_hi": "सोती हुई पनचक्की"
     },
     {
       "style": "stained-glass",
@@ -657,7 +729,9 @@
       ],
       "image": "docs/readme/frames/stained-glass.jpg",
       "image_sha256": "0e6d4d3473fb8acefa9b9db140a8c5db7aea07a93d56b9f8c6392cf0c6889e6d",
-      "treatment": "Complete frame 1060, resized to 768 × 432."
+      "treatment": "Complete frame 1060, resized to 768 × 432.",
+      "title_ja": "潮のなかの月",
+      "title_hi": "ज्वार में चाँद"
     },
     {
       "style": "pop-art",
@@ -674,7 +748,9 @@
       ],
       "image": "docs/readme/frames/pop-art.jpg",
       "image_sha256": "b0ab24b2f3a20a667f468eb8f5bc96fff9b00a3d589d1580ac62be5439b2fed1",
-      "treatment": "Decoded film frame, full composition resized."
+      "treatment": "Decoded film frame, full composition resized.",
+      "title_ja": "跳ねるコーン粒",
+      "title_hi": "उछलता मक्के का दाना"
     },
     {
       "style": "pictogram-motion",
@@ -691,7 +767,9 @@
       ],
       "image": "docs/readme/frames/pictogram-motion.jpg",
       "image_sha256": "1f077d9d1b8e37f71e88d64cec5ca21d36a2f6f94b5d1ddb6ef2bbac3da47ac2",
-      "treatment": "Full title frame, resized to 768 × 432."
+      "treatment": "Full title frame, resized to 768 × 432.",
+      "title_ja": "最終郵便",
+      "title_hi": "आख़िरी डाक"
     },
     {
       "style": "silhouette-rhythm",
@@ -708,7 +786,9 @@
       ],
       "image": "docs/readme/frames/silhouette-rhythm.jpg",
       "image_sha256": "74b78c8b806e31adefbf6e8bb0157cb504320d780d700fecaafd53fb2f3c628c",
-      "treatment": "Complete frame 837, resized to 768 × 432."
+      "treatment": "Complete frame 837, resized to 768 × 432.",
+      "title_ja": "水上特別便",
+      "title_hi": "विशेष डिलीवरी"
     },
     {
       "style": "visual-investigation",
@@ -725,7 +805,9 @@
       ],
       "image": "docs/readme/frames/visual-investigation.jpg",
       "image_sha256": "5244cf9f22f0e0d4ae3c3e0d9fc9fb36e8f9e6e5a33230542edca446d557cca7",
-      "treatment": "Full picture at frame 1036, resized for the gallery."
+      "treatment": "Full picture at frame 1036, resized for the gallery.",
+      "title_ja": "39秒の記録",
+      "title_hi": "उनतालीस सेकंड"
     },
     {
       "style": "molecular-stage",
@@ -742,7 +824,9 @@
       ],
       "image": "docs/readme/frames/molecular-stage.jpg",
       "image_sha256": "27a5349f347fdd253ee5747580cccbb7c05fb7dea8067648941cbda0869fd149",
-      "treatment": "Complete film frame, resized to 768 × 432."
+      "treatment": "Complete film frame, resized to 768 × 432.",
+      "title_ja": "折りたたみ室",
+      "title_hi": "द फ़ोल्डिंग चैम्बर"
     },
     {
       "style": "telestrator",
@@ -759,7 +843,9 @@
       ],
       "image": "docs/readme/frames/telestrator.jpg",
       "image_sha256": "499b83e55126a6cc1f9fbe16291d122a06dcd653dbb0e94f1330c171d68581fc",
-      "treatment": "Full encoded picture at frame 739, sampled without cropping."
+      "treatment": "Full encoded picture at frame 739, sampled without cropping.",
+      "title_ja": "バウンドの直前",
+      "title_hi": "बाउंस से पहले"
     },
     {
       "style": "one-bit-inquiry",
@@ -776,7 +862,9 @@
       ],
       "image": "docs/readme/frames/one-bit-inquiry.jpg",
       "image_sha256": "383a5d3ca199a3dab987d4c7a89cea3a1beadfd6a1a5e8802acecd6c61e57fe4",
-      "treatment": "Complete frame at the brake, resized to 768 × 432."
+      "treatment": "Complete frame at the brake, resized to 768 × 432.",
+      "title_ja": "ブラック・フェルの消えた1分",
+      "title_hi": "ब्लैक फ़ेल का गायब एक मिनट"
     },
     {
       "style": "urban-sketch",
@@ -793,7 +881,9 @@
       ],
       "image": "docs/readme/frames/urban-sketch.jpg",
       "image_sha256": "f63cd2c9f0c546574d2c6b14d3a17485f41cc10d639f763c6bd14493a1fb62f1",
-      "treatment": "Complete harbour frame, resized to 768 × 432."
+      "treatment": "Complete harbour frame, resized to 768 × 432.",
+      "title_ja": "朝の係留ロープ",
+      "title_hi": "सुबह की रस्सी"
     },
     {
       "style": "score-track",
@@ -810,7 +900,9 @@
       ],
       "image": "docs/readme/frames/score-track.jpg",
       "image_sha256": "e1c858bef758ede1e1eedcbf110d25395aa7154429aac72d1d90f75655323bec",
-      "treatment": "Full decoded frame at the final climb, resized to 768 × 432."
+      "treatment": "Full decoded frame at the final climb, resized to 768 × 432.",
+      "title_ja": "時計職人の疾走",
+      "title_hi": "घड़ीसाज़ की दौड़"
     },
     {
       "style": "watercolor",
@@ -827,7 +919,9 @@
       ],
       "image": "docs/readme/frames/watercolor.jpg",
       "image_sha256": "7357ca9140d6b2eca4a807135e8d6103b318a47fa99e6e1762d6a108d3b05eac",
-      "treatment": "Full encoded picture at frame 2814, sampled without cropping."
+      "treatment": "Full encoded picture at frame 2814, sampled without cropping.",
+      "title_ja": "砂丘が歩く場所",
+      "title_hi": "जहाँ टीला चलता है"
     },
     {
       "style": "illuminated-folktale",
@@ -844,7 +938,9 @@
       ],
       "image": "docs/readme/frames/illuminated-folktale.jpg",
       "image_sha256": "8aaa11bfe5573efa7a3b40f01b2a0ed392cf60d77d782256022593a029774d03",
-      "treatment": "Complete frame of the heron taking flight, resized to 768 × 432."
+      "treatment": "Complete frame of the heron taking flight, resized to 768 × 432.",
+      "title_ja": "潮の下の鐘",
+      "title_hi": "ज्वार के नीचे की घंटी"
     },
     {
       "style": "silkscreen-poster",
@@ -861,7 +957,9 @@
       ],
       "image": "docs/readme/frames/silkscreen-poster.jpg",
       "image_sha256": "206ec06983b18029c8f34b1fde273f0c6ae8ad637ce54d37b2769b0fc374262b",
-      "treatment": "Uncropped film frame, resized to 768 × 432."
+      "treatment": "Uncropped film frame, resized to 768 × 432.",
+      "title_ja": "塩田が白く染まる前に",
+      "title_hi": "नमक के मैदान सफ़ेद होने से पहले"
     },
     {
       "style": "gilded-miniature",
@@ -878,7 +976,9 @@
       ],
       "image": "docs/readme/frames/gilded-miniature.jpg",
       "image_sha256": "16ca976468c0cba2b0fe7ea8d4d49439d39337da0d0c6180b2142b10c2169a5e",
-      "treatment": "Full frame from the final render sequence, resized to 768 × 432."
+      "treatment": "Full frame from the final render sequence, resized to 768 × 432.",
+      "title_ja": "鐘に贈る星",
+      "title_hi": "घंटी के लिए एक तारा"
     },
     {
       "style": "spy-titles",
@@ -895,7 +995,9 @@
       ],
       "image": "docs/readme/frames/spy-titles.jpg",
       "image_sha256": "ae8eb7dc1ec9595f37e4450e2a010efecd239c45d80f13f25095d1e779c0e576",
-      "treatment": "Complete frame of the stage manager inside the credit, resized to 768 × 432."
+      "treatment": "Complete frame of the stage manager inside the credit, resized to 768 × 432.",
+      "title_ja": "消えたダウンビート",
+      "title_hi": "खोई हुई पहली बीट"
     },
     {
       "style": "stick-explainer",
@@ -912,7 +1014,9 @@
       ],
       "image": "docs/readme/frames/stick-explainer.jpg",
       "image_sha256": "24c173f017904f5a5e7c5c4707a6ed62e444ef4b80b81ce2c7145724e4002060",
-      "treatment": "Full encoded frame of the two lines, resized to 768 × 432."
+      "treatment": "Full encoded frame of the two lines, resized to 768 × 432.",
+      "title_ja": "真ん中はだれ？",
+      "title_hi": "बीच में कौन है?"
     },
     {
       "style": "copperplate",
@@ -929,7 +1033,9 @@
       ],
       "image": "docs/readme/frames/copperplate.jpg",
       "image_sha256": "6448ac9a67f9600d9ee9c8cf01c75d8fb91061433c8a103db47f4263ce63a473",
-      "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432."
+      "treatment": "Full decoded frame of the washed shell with three engraved roundels, resized to 768 × 432.",
+      "title_ja": "二通りに読める貝殻",
+      "title_hi": "दो तरह से लिखने वाली सीप"
     },
     {
       "style": "isometric-route",
@@ -946,7 +1052,9 @@
       ],
       "image": "docs/readme/frames/isometric-route.jpg",
       "image_sha256": "4d217f22b47d1d5de085394c7ae5ba7ff5ecddbf5047d4ce87851e60f474c905",
-      "treatment": "Full decoded frame of the mail ferry crossing the strait, resized to 768 × 432."
+      "treatment": "Full decoded frame of the mail ferry crossing the strait, resized to 768 × 432.",
+      "title_ja": "赤い切手",
+      "title_hi": "लाल डाक-टिकट"
     },
     {
       "style": "precise-mechanism",
@@ -963,7 +1071,9 @@
       ],
       "image": "docs/readme/frames/precise-mechanism.jpg",
       "image_sha256": "1916000c2d399ebeb6fc442137665b5cc270f2bfbcb69177ba1dbaa08587e872",
-      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained."
+      "treatment": "Decoded frame resized to 960 × 540, with the complete composition retained.",
+      "title_ja": "静止するひとコマ",
+      "title_hi": "ठहरा हुआ एक चित्र"
     },
     {
       "style": "iso-infographic",
@@ -980,7 +1090,9 @@
       ],
       "image": "docs/readme/frames/iso-infographic.jpg",
       "image_sha256": "03ad7b6ec203ecef978a8e7b833e5bfa9d2a0102edb651c00efa4fdfffce4ca0",
-      "treatment": "Native frame of the narrowboat and circular water gauge, reduced to 768 × 432."
+      "treatment": "Native frame of the narrowboat and circular water gauge, reduced to 768 × 432.",
+      "title_ja": "水の階段",
+      "title_hi": "पानी की सीढ़ी"
     },
     {
       "style": "blueprint",
@@ -997,7 +1109,9 @@
       ],
       "image": "docs/readme/frames/blueprint.jpg",
       "image_sha256": "4882b2d13088edf227f79126b3fc9a1432815ff59ebf3a66b741b691a874b760",
-      "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery."
+      "treatment": "Decoded full-composition frame of the paper boat lifting over the tide recorder, resized for the gallery.",
+      "title_ja": "潮汐記録器",
+      "title_hi": "ज्वार-लेखी"
     },
     {
       "style": "pen-plotter",
@@ -1014,7 +1128,9 @@
       ],
       "image": "docs/readme/frames/pen-plotter.jpg",
       "image_sha256": "4536ba6566230251950fc32e58b08b65efde3064f877fa5d98fb3ef05765af51",
-      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained."
+      "treatment": "Full frame at the HOME mark. The red return line and its gear construction share the gallery crop; the full composition is retained.",
+      "title_ja": "七周目",
+      "title_hi": "सातवाँ चक्कर"
     },
     {
       "style": "assembly-line-diagram",
@@ -1031,7 +1147,9 @@
       ],
       "image": "docs/readme/frames/assembly-line-diagram.jpg",
       "image_sha256": "0b27cf4b7c821b41b2270ef7a2b4c9306304ccbf1fb153eb079af9c82f06d2e1",
-      "treatment": "Decoded gear-train shot from the English master, reduced to 768 × 432."
+      "treatment": "Decoded gear-train shot from the English master, reduced to 768 × 432.",
+      "title_ja": "ぜんまいオーケストラ",
+      "title_hi": "क्लॉकवर्क ऑर्केस्ट्रा"
     },
     {
       "style": "rubber-hose",
@@ -1048,7 +1166,9 @@
       ],
       "image": "docs/readme/frames/rubber-hose.jpg",
       "image_sha256": "dc48e96d5a269071c2eb823abcb0b1a1373615b5d906becd9225ef163e2f9253",
-      "treatment": "Decoded frame from the release print with the full picture and side mattes."
+      "treatment": "Decoded frame from the release print with the full picture and side mattes.",
+      "title_ja": "ドットにご用心！",
+      "title_hi": "उस बिंदु से सावधान!"
     },
     {
       "style": "foldout-manual",
@@ -1065,7 +1185,9 @@
       ],
       "image": "docs/readme/frames/foldout-manual.jpg",
       "image_sha256": "d2243b2a3bb8f92b2db1318a6d0c2dfc6bbde51df56bc116a957ed754b6f9b53",
-      "treatment": "Full decoded master frame showing the hand turning the shelf fastener and its circular detail. Resized for the gallery."
+      "treatment": "Full decoded master frame showing the hand turning the shelf fastener and its circular detail. Resized for the gallery.",
+      "title_ja": "最初の本",
+      "title_hi": "पहली किताब"
     },
     {
       "style": "manga-panels",
@@ -1082,7 +1204,9 @@
       ],
       "image": "docs/readme/frames/manga-panels.jpg",
       "image_sha256": "38b30564605da4dc072ead073c42e4842e76b7b7c7b409b2e87d1c91a6c7823c",
-      "treatment": "Complete frame of the projectionist, resized for the gallery."
+      "treatment": "Complete frame of the projectionist, resized for the gallery.",
+      "title_ja": "最後の良質な1コマ",
+      "title_hi": "आख़िरी अच्छा फ़्रेम"
     },
     {
       "style": "night-shift-cels",
@@ -1099,7 +1223,9 @@
       ],
       "image": "docs/readme/frames/night-shift-cels.jpg",
       "image_sha256": "f9ee7d75bc566658b784870a1a33c7347589e597dd8820704e7c1e33689117f5",
-      "treatment": "Complete film frame of the keeper at the hand crank, resized for the gallery."
+      "treatment": "Complete film frame of the keeper at the hand crank, resized for the gallery.",
+      "title_ja": "借りものの光",
+      "title_hi": "उधार की रोशनी"
     },
     {
       "style": "comic-history",
@@ -1116,7 +1242,9 @@
       ],
       "image": "docs/readme/frames/comic-history.jpg",
       "image_sha256": "952f3791b0b5d6543856cd8bfb639f95f647b54257d68a33ce9da7b30d335089",
-      "treatment": "Complete Schokland film frame, resized for the gallery."
+      "treatment": "Complete Schokland film frame, resized for the gallery.",
+      "title_ja": "干し草のなかの港",
+      "title_hi": "सूखी घास में बंदरगाह"
     },
     {
       "style": "double-exposure",
@@ -1133,7 +1261,9 @@
       ],
       "image": "docs/readme/frames/double-exposure.jpg",
       "image_sha256": "7a5f9f56e5ef770557b78940f908adcf2da89cdde495c191d7b989a2c2b49314",
-      "treatment": "Complete picture frame resized for the gallery."
+      "treatment": "Complete picture frame resized for the gallery.",
+      "title_ja": "いちばん短い海",
+      "title_hi": "सबसे छोटा समुद्र"
     },
     {
       "style": "dark-keynote",
@@ -1150,7 +1280,9 @@
       ],
       "image": "docs/readme/frames/dark-keynote.jpg",
       "image_sha256": "d2bbd9873b50ceb7b23a1437f8a28013ac0b3d4fe1e30b8ca870e5c2950fcf95",
-      "treatment": "Complete frame of the synchronized harbor sequence, resized for the gallery."
+      "treatment": "Complete frame of the synchronized harbor sequence, resized for the gallery.",
+      "title_ja": "Slatefold",
+      "title_hi": "Slatefold"
     },
     {
       "style": "scratch-film",
@@ -1167,7 +1299,9 @@
       ],
       "image": "docs/readme/frames/scratch-film.jpg",
       "image_sha256": "649b222a7a8470e5aa153303588fddbc220fb6ae9429c8b689c9ea169f8c4c14",
-      "treatment": "Decoded film frame, resized with its full composition."
+      "treatment": "Decoded film frame, resized with its full composition.",
+      "title_ja": "静かな水面",
+      "title_hi": "शांत सतह"
     },
     {
       "style": "sunlit-relay",
@@ -1184,7 +1318,9 @@
       ],
       "image": "docs/readme/frames/sunlit-relay.jpg",
       "image_sha256": "10fe0b9cbf65e5b4f1f158e02dbc53c3986fc36b91c060f5c5e1c237b271e4b8",
-      "treatment": "Full decoded frame of the library holds queue, resized for the gallery."
+      "treatment": "Full decoded frame of the library holds queue, resized for the gallery.",
+      "title_ja": "一番乗り",
+      "title_hi": "कतार में सबसे आगे"
     },
     {
       "style": "desktop-pixel",
@@ -1201,7 +1337,9 @@
       ],
       "image": "docs/readme/frames/desktop-pixel.jpg",
       "image_sha256": "76b0f2618c4d79acd4a46411b87f533e0ac1dc7ad38f22aa6129be938ccc5793",
-      "treatment": "Full decoded frame of the beetle arranging the outer sheet of Low Tide."
+      "treatment": "Full decoded frame of the beetle arranging the outer sheet of Low Tide.",
+      "title_ja": "8ページ、2枚の紙",
+      "title_hi": "आठ पन्ने, दो शीट"
     },
     {
       "style": "phosphor-scope",
@@ -1218,7 +1356,9 @@
       ],
       "image": "docs/readme/frames/phosphor-scope.jpg",
       "image_sha256": "2a7a0e1c49c95a8d64902ff160ae9a85bd88f67216862d7cd47dba540c4112c5",
-      "treatment": "Complete decoded frame, resized."
+      "treatment": "Complete decoded frame, resized.",
+      "title_ja": "直線を描く円",
+      "title_hi": "सीधी रेखा खींचता वृत्त"
     },
     {
       "style": "streamline-atlas",
@@ -1235,7 +1375,9 @@
       ],
       "image": "docs/readme/frames/streamline-atlas.jpg",
       "image_sha256": "3e10378a2775764b3c3caa91b2c4db8615d1b358df6561efa95384e88f7b11f9",
-      "treatment": "A full decoded frame with the wind legend and six-hour fixes."
+      "treatment": "A full decoded frame with the wind legend and six-hour fixes.",
+      "title_ja": "静かな台風の目",
+      "title_hi": "शांत तूफ़ानी आँख"
     },
     {
       "style": "firefly-pointillism",
@@ -1252,7 +1394,9 @@
       ],
       "image": "docs/readme/frames/firefly-pointillism.jpg",
       "image_sha256": "6f56cb454bc1e3770db2eca6da08954f51eab935acd46b0f158c830efc872c59",
-      "treatment": "Full decoded film frame, resized for the gallery."
+      "treatment": "Full decoded film frame, resized for the gallery.",
+      "title_ja": "金色の乗客",
+      "title_hi": "सुनहरा यात्री"
     },
     {
       "style": "countdown",
@@ -1269,7 +1413,9 @@
       ],
       "image": "docs/readme/frames/countdown.jpg",
       "image_sha256": "d2eff97eef6a626c52bbc9e4d027b17450a411a5fd778a4b036d481cdddd17e2",
-      "treatment": "Full decoded screening frame, resized for the gallery."
+      "treatment": "Full decoded screening frame, resized for the gallery.",
+      "title_ja": "最後の滑走路",
+      "title_hi": "आख़िरी रनवे"
     },
     {
       "style": "pixel-rpg",
@@ -1286,7 +1432,9 @@
       ],
       "image": "docs/readme/frames/pixel-rpg.jpg",
       "image_sha256": "744ab9231f9f6dbee3870446bc505f98995ca4ca13461b890159587480bface8",
-      "treatment": "Full decoded screening frame, resized for the gallery."
+      "treatment": "Full decoded screening frame, resized for the gallery.",
+      "title_ja": "霧の鐘",
+      "title_hi": "कोहरे की घंटी"
     },
     {
       "style": "neon-tubes",
@@ -1303,7 +1451,9 @@
       ],
       "image": "docs/readme/frames/neon-tubes.jpg",
       "image_sha256": "27ea5b50e440e83f6855cd937ce56581fdfaf2ac28875f23165d5882d963c30c",
-      "treatment": "Full decoded screening frame, resized for the gallery."
+      "treatment": "Full decoded screening frame, resized for the gallery.",
+      "title_ja": "最終フェリー",
+      "title_hi": "आख़िरी नौका"
     }
   ]
 }

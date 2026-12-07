@@ -10,8 +10,8 @@
   --ink: #1b1a17;
   --red: #a62f1d;
   --fine: #ada79a;
-  --sans: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft YaHei", sans-serif;
+  --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
   --display: "Barlow Print", Impact, var(--sans);
   color: var(--ink);
   background: var(--paper);
@@ -57,6 +57,9 @@ summary:focus-visible {
   outline: 3px solid #cc442d;
   outline-offset: 3px;
 }
+.lang-switch { display: inline-flex; gap: 8px; align-items: center; }
+.lang-switch button { font: 600 12px/1 var(--sans); padding: 3px 0; opacity: .65; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; color: var(--red); border-bottom: 1.5px solid var(--red); }
 .skip-link {
   position: fixed;
   z-index: 5;

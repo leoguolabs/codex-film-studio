@@ -1,41 +1,50 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
+const LANGS = ["en", "zh", "ja", "hi"];
+const HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+const TITLES = {
+  en: "Visual Investigation · Codex Film Studio",
+  zh: "视觉调查 · Codex Film Studio",
+  ja: "ビジュアル調査報道 · Codex Film Studio",
+  hi: "दृश्य जाँच · Codex Film Studio",
+};
 const entries = all("[data-zh]").map((element) => [element, element.textContent]);
-const langButton = $("#language");
 const root = document.documentElement;
 const query = new URL(location.href);
 let language = query.searchParams.get("lang");
-if (!["zh", "en"].includes(language)) {
+if (!LANGS.includes(language)) {
   try {
     language = localStorage.getItem("film-studio-language");
   } catch {}
 }
 function translate(lang) {
-  language = lang === "zh" ? "zh" : "en";
-  const chinese = language === "zh";
-  root.lang = language;
+  language = LANGS.includes(lang) ? lang : "en";
+  root.lang = HTML_LANG[language];
   entries.forEach(([el, english]) => {
-    el.textContent = chinese ? el.dataset.zh : english;
+    el.textContent = language === "en" ? english : (el.dataset[language] || english);
   });
-  langButton.textContent = chinese ? "EN" : "中文";
-  langButton.setAttribute("aria-label", chinese ? "Switch to English" : "切换到中文");
-  document.title = (chinese ? "视觉调查" : "Visual Investigation") + " · Codex Film Studio";
+  all(".lang-switch [data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === language)),
+  );
+  document.title = TITLES[language];
   all("[data-all]").forEach((el) => {
-    el.href = "../../../" + (chinese ? "zh/" : "") + "#library";
+    el.href = "../../../?lang=" + language + "#library";
   });
-  $("[data-home]").href = "../../../" + (chinese ? "zh/" : "");
+  $("[data-home]").href = "../../../?lang=" + language;
   $("film-agent-start").setAttribute("lang", language);
 }
 translate(language);
-langButton.addEventListener("click", () => {
-  translate(language === "en" ? "zh" : "en");
-  const next = new URL(location.href);
-  next.searchParams.set("lang", language);
-  history.replaceState(null, "", next);
-  try {
-    localStorage.setItem("film-studio-language", language);
-  } catch {}
-});
+all(".lang-switch [data-lang]").forEach((b) =>
+  b.addEventListener("click", () => {
+    translate(b.dataset.lang);
+    const next = new URL(location.href);
+    next.searchParams.set("lang", language);
+    history.replaceState(null, "", next);
+    try {
+      localStorage.setItem("film-studio-language", language);
+    } catch {}
+  }),
+);
 
 const journey = $("#journey");
 const stage = $(".stage");

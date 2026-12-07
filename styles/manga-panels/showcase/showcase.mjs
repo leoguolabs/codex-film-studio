@@ -3,17 +3,31 @@ const audio = document.querySelector("audio");
 const film = document.querySelector("#film");
 const stem = document.querySelector("#stem");
 const trackName = document.querySelector("#track-name");
-const languageButton = document.querySelector("#lang");
+const langButtons = [...document.querySelectorAll("[data-lang]")];
 const translations = [...document.querySelectorAll("[data-zh]")];
+const langs = ["en", "zh", "ja", "hi"];
+const htmlLang = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+let currentLang = "en";
 const tracks = {
-  reel: { score: "The Final Frame", effects: ["Projection booth", "放映室的声音"] },
-  window: { score: "The Ticket Clerk’s Waltz", effects: ["The ticket window", "售票窗的声音"] },
+  reel: {
+    score: "The Final Frame",
+    effects: { en: "Projection booth", zh: "放映室的声音", ja: "映写室の音", hi: "प्रोजेक्शन बूथ की ध्वनि" },
+  },
+  window: {
+    score: "The Ticket Clerk’s Waltz",
+    effects: { en: "The ticket window", zh: "售票窗的声音", ja: "切符売り場の音", hi: "टिकट खिड़की की ध्वनि" },
+  },
+};
+const pageTitles = {
+  en: "Between the Panels · Moving Manga Panels",
+  zh: "格间一瞬 · 黑白漫画分格",
+  ja: "コマのあいだ · 動く漫画コマ",
+  hi: "पैनलों के बीच · चलते मंगा पैनल",
 };
 function nameTrack() {
   const current = tracks[film.value];
-  const chinese = document.documentElement.lang.startsWith("zh");
-  trackName.textContent = stem.value === "score" ? current.score : current.effects[Number(chinese)];
-  trackName.lang = stem.value === "score" || !chinese ? "en" : "zh-CN";
+  trackName.textContent = stem.value === "score" ? current.score : (current.effects[currentLang] || current.effects.en);
+  trackName.lang = stem.value === "score" ? "en" : htmlLang[currentLang];
   audio.setAttribute("aria-label", trackName.textContent);
 }
 function selectStem() {
@@ -50,32 +64,43 @@ const narratedImages = [...document.querySelectorAll("[data-alt-zh]")];
 narratedImages.forEach((el) => {
   el.dataset.altEn = el.alt;
 });
-function language(zh) {
+function language(next, updateUrl = false) {
+  currentLang = langs.includes(next) ? next : "en";
+  const cap = currentLang[0].toUpperCase() + currentLang.slice(1);
   translations.forEach((el) => {
-    el.textContent = zh ? el.dataset.zh : el.dataset.en;
+    el.textContent = el.dataset[currentLang] ?? el.dataset.en;
   });
-  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.documentElement.lang = htmlLang[currentLang];
   narratedImages.forEach((el) => {
-    el.alt = zh ? el.dataset.altZh : el.dataset.altEn;
+    el.alt = el.dataset["alt" + cap] ?? el.dataset.altEn;
   });
+  const joiner = currentLang === "zh" || currentLang === "ja" ? "" : " ";
   for (const heading of document.querySelectorAll(".leaf-copy h1,.leaf-copy h2")) {
-    heading.setAttribute("aria-label", [...heading.children].map((el) => el.textContent).join(zh ? "" : " "));
+    heading.setAttribute("aria-label", [...heading.children].map((el) => el.textContent).join(joiner));
   }
-  document.title = zh ? "格间一瞬 · 黑白漫画分格" : "Between the Panels · Moving Manga Panels";
-  languageButton.textContent = zh ? "English" : "中文";
-  languageButton.lang = zh ? "en" : "zh-CN";
+  document.title = pageTitles[currentLang];
+  langButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang)));
   document.querySelectorAll(".library").forEach((el) => {
-    el.href = "../../../?lang=" + (zh ? "zh" : "en") + "#library";
+    el.href = "../../../?lang=" + currentLang + "#library";
   });
+  try { localStorage.setItem("film-studio-language", currentLang); } catch {}
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", currentLang);
+    history.replaceState(null, "", url);
+  }
   nameTrack();
 }
-language(new URL(location.href).searchParams.get("lang") === "zh" || location.pathname.includes("/zh/"));
-languageButton.addEventListener("click", () => {
-  const zh = document.documentElement.lang === "en";
-  const url = new URL(location.href);
-  url.searchParams.set("lang", zh ? "zh" : "en");
-  history.replaceState(null, "", url);
-  language(zh);
+const initialLang = (() => {
+  const q = new URL(location.href).searchParams.get("lang");
+  if (langs.includes(q)) return q;
+  if (location.pathname.includes("/zh/")) return "zh";
+  try { const s = localStorage.getItem("film-studio-language"); if (langs.includes(s)) return s; } catch {}
+  return "en";
+})();
+language(initialLang, false);
+langButtons.forEach((button) => {
+  button.addEventListener("click", () => language(button.dataset.lang, true));
 });
 
 const folio = document.querySelector(".folio");

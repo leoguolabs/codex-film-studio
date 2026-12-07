@@ -17,9 +17,46 @@ const manifestURL = new URL(section.dataset.filmScreening, location.href);
 if (revision) manifestURL.searchParams.set('v', revision);
 const mediaRoot = new URL('./', manifestURL);
 let films = [], selected = 0, failed = '', manifestFailed = false, loading = false, request = 0;
-const language = () => document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+
+const UI = {
+  choose: { en: 'Choose a film', zh: '选择影片', ja: '映像を選択', hi: 'फ़िल्म चुनें' },
+  pause: { en: 'Ⅱ Pause film', zh: 'Ⅱ 暂停影片', ja: 'Ⅱ 一時停止', hi: 'Ⅱ फ़िल्म रोकें' },
+  replay: { en: '↻ Replay film', zh: '↻ 重新播放', ja: '↻ もう一度再生', hi: '↻ फिर से चलाएँ' },
+  retryPlay: { en: '↻ Retry playback', zh: '↻ 重试播放', ja: '↻ 再生を再試行', hi: '↻ प्लेबैक पुनः प्रयास करें' },
+  play: { en: '▶ Play film', zh: '▶ 播放影片', ja: '▶ 映像を再生', hi: '▶ फ़िल्म चलाएँ' },
+  openMp4: { en: 'Open MP4 ↗', zh: '打开 MP4 ↗', ja: 'MP4 を開く ↗', hi: 'MP4 खोलें ↗' },
+  downloadMp4: { en: 'Download MP4 ↓', zh: '下载 MP4 ↓', ja: 'MP4 をダウンロード ↓', hi: 'MP4 डाउनलोड करें ↓' },
+  loading: { en: 'Loading films…', zh: '正在加载影片…', ja: '映像を読み込み中…', hi: 'फ़िल्में लोड हो रही हैं…' },
+  retryLoad: { en: 'Retry loading films', zh: '重新加载影片', ja: '映像を再読み込み', hi: 'फ़िल्में फिर से लोड करें' },
+  errPerm: {
+    en: 'Playback did not start. Press Play again or use the video controls.',
+    zh: '播放尚未开始，请再次点击播放，或使用视频控件。',
+    ja: '再生を開始できませんでした。もう一度再生を押すか、動画コントロールを使用してください。',
+    hi: 'प्लेबैक शुरू नहीं हुआ। फिर से Play दबाएँ या वीडियो कंट्रोल का उपयोग करें।',
+  },
+  errMedia: {
+    en: 'The film could not load. Retry playback or open the MP4 below.',
+    zh: '影片未能加载，请重试播放或打开下方 MP4。',
+    ja: '映像を読み込めませんでした。再生を再試行するか、下の MP4 を開いてください。',
+    hi: 'फ़िल्म लोड नहीं हो सकी। प्लेबैक का पुनः प्रयास करें या नीचे MP4 खोलें।',
+  },
+  errManifest: {
+    en: 'Film details could not load. Retry loading the films; any available video can still be played.',
+    zh: '影片信息未能加载，请重新加载；已显示的视频仍可播放。',
+    ja: '映像情報を読み込めませんでした。再読み込みをお試しください（表示中の動画はそのまま再生できます）。',
+    hi: 'फ़िल्म विवरण लोड नहीं हो सका। पुनः लोड करने का प्रयास करें; उपलब्ध वीडियो अभी भी चलाया जा सकता है।',
+  },
+};
+
+const language = () => {
+  const docLang = (document.documentElement.lang || '').toLowerCase();
+  if (docLang.startsWith('zh')) return 'zh';
+  if (docLang.startsWith('ja')) return 'ja';
+  if (docLang.startsWith('hi')) return 'hi';
+  return 'en';
+};
 const localized = value => typeof value === 'string' ? value : value?.[language()] ?? value?.en ?? '';
-const copy = (en, zh) => language() === 'zh' ? zh : en;
+const copy = key => UI[key]?.[language()] ?? UI[key]?.en ?? key;
 const hasSource = () => Boolean(player.getAttribute('src') || player.querySelector('source[src]'));
 function asset(path, remoteFilm = false) {
   const url = new URL(path, mediaRoot);
@@ -31,8 +68,10 @@ function asset(path, remoteFilm = false) {
   return url.href;
 }
 function renderLanguage() {
+  const lang = language();
+  const attrMap = { en: 'filmEn', zh: 'filmZh', ja: 'filmJa', hi: 'filmHi' };
   section.querySelectorAll('[data-film-en]').forEach(node => {
-    node.textContent = language() === 'zh' ? node.dataset.filmZh : node.dataset.filmEn;
+    node.textContent = node.dataset[attrMap[lang]] ?? node.dataset.filmEn;
   });
   const film = films[selected];
   if (film) {
@@ -46,12 +85,12 @@ function renderLanguage() {
       button.setAttribute('aria-pressed', String(index === selected));
     });
   }
-  choices.setAttribute('aria-label', copy('Choose a film', '选择影片'));
+  choices.setAttribute('aria-label', copy('choose'));
   play.disabled = !hasSource();
   play.textContent = !player.paused && !player.ended
-    ? copy('Ⅱ Pause film', 'Ⅱ 暂停影片')
-    : player.ended ? copy('↻ Replay film', '↻ 重新播放')
-      : failed ? copy('↻ Retry playback', '↻ 重试播放') : copy('▶ Play film', '▶ 播放影片');
+    ? copy('pause')
+    : player.ended ? copy('replay')
+      : failed ? copy('retryPlay') : copy('play');
   // Cross-origin anchors open a file; browsers do not honor their download attribute.
   const file = new URL(download.href, location.href);
   download.hidden = !/\.(mp4|webm|mov)$/i.test(file.pathname);
@@ -60,17 +99,17 @@ function renderLanguage() {
     download.toggleAttribute('download', !remote);
     download.target = remote ? '_blank' : '';
     download.rel = remote ? 'noopener noreferrer' : '';
-    download.textContent = remote ? copy('Open MP4 ↗', '打开 MP4 ↗') : copy('Download MP4 ↓', '下载 MP4 ↓');
+    download.textContent = remote ? copy('openMp4') : copy('downloadMp4');
   }
   retry.hidden = !manifestFailed;
   retry.disabled = loading;
-  retry.textContent = loading ? copy('Loading films…', '正在加载影片…') : copy('Retry loading films', '重新加载影片');
+  retry.textContent = loading ? copy('loading') : copy('retryLoad');
   status.hidden = !failed && !manifestFailed && !(loading && !hasSource());
   status.textContent = failed === 'permission'
-    ? copy('Playback did not start. Press Play again or use the video controls.', '播放尚未开始，请再次点击播放，或使用视频控件。')
-    : failed ? copy('The film could not load. Retry playback or open the MP4 below.', '影片未能加载，请重试播放或打开下方 MP4。')
-      : manifestFailed ? copy('Film details could not load. Retry loading the films; any available video can still be played.', '影片信息未能加载，请重新加载；已显示的视频仍可播放。')
-        : loading && !hasSource() ? copy('Loading films…', '正在加载影片…') : '';
+    ? copy('errPerm')
+    : failed ? copy('errMedia')
+      : manifestFailed ? copy('errManifest')
+        : loading && !hasSource() ? copy('loading') : '';
 }
 function choose(index) {
   const film = films[index];

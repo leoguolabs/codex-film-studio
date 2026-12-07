@@ -58,6 +58,8 @@
       "film": "horse",
       "title": "Four Hooves in the Air",
       "title_zh": "四蹄腾空",
+      "title_ja": "宙に浮く四つの蹄",
+      "title_hi": "हवा में चारों खुर",
       "anchor": "screening",
       "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/4ae370a0280dff7ce971d3a398eeaabbbd30dcea/docs/readme/frames/vintage-collage.jpg"
     },
@@ -374,9 +376,13 @@
       "in": 0,
       "title": "One Last Runway",
       "title_zh": "最后一次着陆",
+      "title_ja": "最後の滑走路",
+      "title_hi": "आख़िरी रनवे",
       "stylePreview": {
         "name": "Live Countdown Split-screen",
         "name_zh": "实时倒计时分屏",
+        "name_ja": "リアルタイム・カウントダウン分割画面",
+        "name_hi": "लाइव काउंटडाउन स्प्लिट-स्क्रीन",
         "preview": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-countdown-ad3593d9db83.jpg"
       }
     },
@@ -386,9 +392,13 @@
       "in": 0,
       "title": "The Fog Bell",
       "title_zh": "雾钟",
+      "title_ja": "霧の鐘",
+      "title_hi": "कोहरे की घंटी",
       "stylePreview": {
         "name": "Cartridge Theatre",
         "name_zh": "像素卡带剧场",
+        "name_ja": "カートリッジ・シアター",
+        "name_hi": "कार्ट्रिज थिएटर",
         "preview": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/desk-pixel-rpg-356703ac9f28.jpg"
       }
     }

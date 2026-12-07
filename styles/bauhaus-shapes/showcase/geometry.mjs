@@ -5,7 +5,7 @@ const between = (v, a, b) => clamp((v - a) / (b - a));
 const smooth = x => x * x * (3 - 2 * x);
 const mix = (a, b, t) => a + (b - a) * t;
 
-export function mountGeometry(isChinese) {
+export function mountGeometry(getLang) {
   const section = document.querySelector('#plate'), canvas = document.querySelector('#geometry');
   const ctx = canvas.getContext('2d'), mast = document.querySelector('.mast'), proof = document.querySelector('.proof');
   const reading = document.querySelector('#reading'), legend = document.querySelector('#legend');
@@ -105,7 +105,10 @@ export function mountGeometry(isChinese) {
     mast.style.transform = 'translateY(' + ((1-title)*-22) + 'px)';
     proof.style.opacity = Math.max(first, second);
     reading.textContent = p < .65 ? 'π × d' : '2 × A';
-    legend.textContent = p < .65 ? (isChinese() ? '一圈的距离' : 'The length of one turn') : (isChinese() ? '四块三角形，两个正方形' : 'Four triangles, two squares');
+    const l = getLang();
+    const leg1 = {en:'The length of one turn',zh:'一圈的距离',ja:'1回転の距離',hi:'एक चक्कर की लंबाई'};
+    const leg2 = {en:'Four triangles, two squares',zh:'四块三角形，两个正方形',ja:'4つの三角形、2つの正方形',hi:'चार त्रिभुज, दो वर्ग'};
+    legend.textContent = p < .65 ? (leg1[l] || leg1.en) : (leg2[l] || leg2.en);
     dot.style.left = (p * 100) + '%';
   }
   function request() { if (!scheduled) { scheduled = true; requestAnimationFrame(frame); } }

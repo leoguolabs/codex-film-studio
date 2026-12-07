@@ -4,38 +4,34 @@
       "id": "nautilus",
       "title": "The Last Room",
       "titleZh": "最后一间房",
+      "titleJa": "最後の部屋",
+      "titleHi": "आख़िरी कमरा",
       "duration": "00:49.5",
       "poster": "art/cabinet-nautilus.webp",
       "vtt": "cabinet-nautilus.vtt",
       "score": "Rooms Under the Tide",
       "summary": [
         "A nautilus lives in the last room it built. The old rooms still have work to do.",
-        "鹦鹉螺住在新造的一间房里。身后的旧房间也有自己的用处。"
+        "鹦鹉螺住在新造的一间房里。身后的旧房间也有自己的用处。",
+        "オウムガイは最後に作った部屋に暮らします。古い部屋にも、まだ役目があります。",
+        "नॉटिलस अपने बनाए आख़िरी कमरे में रहता है। पुराने कमरों का काम अब भी बाकी है।"
       ],
       "chapters": [
-        [
-          9.5,
-          "Turn the shell",
-          "翻转贝壳"
-        ],
-        [
-          25.12,
-          "Lift three chambers",
-          "揭起三个壳腔"
-        ],
-        [
-          33.1,
-          "Drain a chamber",
-          "排出腔液"
-        ]
+        [9.5, "Turn the shell", "翻转贝壳", "貝殻を裏返す", "शंख पलटें"],
+        [25.12, "Lift three chambers", "揭起三个壳腔", "3つの殻室をめくる", "तीन कक्ष उठाएँ"],
+        [33.1, "Drain a chamber", "排出腔液", "殻室の水を抜く", "कक्ष खाली करें"]
       ],
       "heard": [
         "At 25 seconds, three pieces lift from the printed shell. Each has its own little paper rustle.",
-        "在第 25 秒，三个壳腔从图版上揭起，每一片都有各自的纸声。"
+        "在第 25 秒，三个壳腔从图版上揭起，每一片都有各自的纸声。",
+        "25秒で3つの断片が銅版から浮き上がり、それぞれに小さな紙擦れの音が響きます。",
+        "25 सेकंड पर छपे शंख से तीन टुकड़े उठते हैं, हर एक की अपनी हल्की काग़ज़ी सरसराहट है।"
       ],
       "foley": [
         "Thin paper lifting",
-        "薄纸揭起"
+        "薄纸揭起",
+        "薄紙をめくる音",
+        "पतले काग़ज़ का उठना"
       ],
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus.mp4",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus-score.m4a",
@@ -58,38 +54,34 @@
       "id": "pin",
       "title": "A Place for the Point",
       "titleZh": "针尖的归处",
+      "titleJa": "針先の居場所",
+      "titleHi": "नोक का ठिकाना",
       "duration": "01:04",
       "poster": "art/cabinet-pin.webp",
       "vtt": "cabinet-pin.vtt",
       "score": "A Spring in One Wire",
       "summary": [
         "Follow one length of wire through Walter Hunt’s 1849 dress-pin, from its coil to the catch that shelters the point.",
-        "顺着亨特 1849 年专利图上的金属丝，从弹簧走到藏住针尖的扣槽。"
+        "顺着亨特 1849 年专利图上的金属丝，从弹簧走到藏住针尖的扣槽。",
+        "ウォルター・ハントの1849年特許図の1本の針金を、ばねから針先を隠す留め具までたどります。",
+        "वॉल्टर हंट के 1849 पेटेंट के एक ही तार को स्प्रिंग से लेकर नोक छिपाने वाले हुक तक देखें।"
       ],
       "chapters": [
-        [
-          13.92,
-          "Lift the patent drawing",
-          "揭下专利图"
-        ],
-        [
-          34.75,
-          "Draw the cloth through",
-          "穿过布料"
-        ],
-        [
-          40.82,
-          "Close the catch",
-          "落入针扣"
-        ]
+        [13.92, "Lift the patent drawing", "揭下专利图", "特許図をめくる", "पेटेंट चित्र उठाएँ"],
+        [34.75, "Draw the cloth through", "穿过布料", "布を通す", "कपड़े से गुजारें"],
+        [40.82, "Close the catch", "落入针扣", "留め具を閉じる", "हुक बंद करें"]
       ],
       "heard": [
         "The fabric drags against the wire. At 41 seconds, a short metal click places the tip inside its catch.",
-        "布料擦过金属丝。第 41 秒的一声轻响，是针尖落进了扣槽。"
+        "布料擦过金属丝。第 41 秒的一声轻响，是针尖落进了扣槽。",
+        "布が針金をこすり、41秒の短い金属音で針先が留め具に収まります。",
+        "कपड़ा तार से रगड़ता है। 41 सेकंड पर एक छोटी धातु की क्लिक नोक को हुक में टिकाती है।"
       ],
       "foley": [
         "Cloth and the metal catch",
-        "布料与金属针扣"
+        "布料与金属针扣",
+        "布と金属の留め具",
+        "कपड़ा और धातु का हुक"
       ],
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin.mp4",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/pin-score.m4a",
@@ -113,38 +105,34 @@
       "id": "horse",
       "title": "Four Hooves in the Air",
       "titleZh": "四蹄腾空",
+      "titleJa": "四蹄、宙に浮く",
+      "titleHi": "चारों खुर हवा में",
       "duration": "00:48.5",
       "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/horse-poster.webp",
       "vtt": "media/horse.vtt",
       "score": "Daylight Under Every Hoof",
       "summary": [
         "Twelve cameras catch Sallie Gardner in mid-stride. One exposure settles the question of her hooves.",
-        "十二台相机拍下萨莉·加德纳的一个步幅。第三次曝光留下了马蹄离地的瞬间。"
+        "十二台相机拍下萨莉·加德纳的一个步幅。第三次曝光留下了马蹄离地的瞬间。",
+        "12台のカメラが駆けるサリー・ガードナーを捉えます。1枚の露光が蹄の謎に答えを出します。",
+        "बारह कैमरे दौड़ती सैली गार्डनर को क़ैद करते हैं। एक फ़्रेम उसके खुरों के सवाल का जवाब देता है।"
       ],
       "chapters": [
-        [
-          0,
-          "Watch the hooves",
-          "盯住马蹄"
-        ],
-        [
-          6.45,
-          "Twelve cameras",
-          "十二台相机"
-        ],
-        [
-          23.1,
-          "The third exposure",
-          "第三次曝光"
-        ]
+        [0, "Watch the hooves", "盯住马蹄", "蹄を見る", "खुरों को देखें"],
+        [6.45, "Twelve cameras", "十二台相机", "12台のカメラ", "बारह कैमरे"],
+        [23.1, "The third exposure", "第三次曝光", "3枚目の露光", "तीसरा फ़्रेम"]
       ],
       "heard": [
         "Listen for the gap in the music as the third exposure holds the horse above the track.",
-        "第三次曝光定住奔马时，听配乐在四蹄离地处留出的一拍。"
+        "第三次曝光定住奔马时，听配乐在四蹄离地处留出的一拍。",
+        "3枚目の露光が馬を宙に留める瞬間、音楽に空くわずかな間を聴いてください。",
+        "तीसरे फ़्रेम में जब घोड़ा हवा में ठहरता है, संगीत के उस छोटे विराम को सुनें।"
       ],
       "foley": [
         "The photographic plates",
-        "摄影图版"
+        "摄影图版",
+        "写真乾板",
+        "फ़ोटोग्राफ़िक प्लेटें"
       ],
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse.mp4",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/horse-score.m4a",
@@ -166,38 +154,34 @@
       "id": "flea",
       "title": "The Flea and the Folding Rule",
       "titleZh": "跳蚤与折尺",
+      "titleJa": "ノミと折り尺",
+      "titleHi": "पिस्सू और मुड़ने वाला पैमाना",
       "duration": "00:54",
       "poster": "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/flea-poster.webp",
       "vtt": "media/flea.vtt",
       "score": "The Little Hinges",
       "summary": [
         "Robert Hooke gave his flea a foldout. Follow the long hind leg to see what it shares with a folding rule.",
-        "胡克用一张折页容下一只跳蚤。顺着后腿，看看它与折尺有何相似。"
+        "胡克用一张折页容下一只跳蚤。顺着后腿，看看它与折尺有何相似。",
+        "ロバート・フックはノミに折り込み図を与えました。長い後ろ脚をたどり、折り尺との共通点を見ます。",
+        "रॉबर्ट हुक ने अपने पिस्सू को एक फ़ोल्डआउट दिया। उसकी लंबी पिछली टाँग को देखें कि वह मुड़ने वाले पैमाने जैसी कैसे है।"
       ],
       "chapters": [
-        [
-          0,
-          "A flea in a book",
-          "书里的一只跳蚤"
-        ],
-        [
-          11.65,
-          "Open the sheet",
-          "展开折页"
-        ],
-        [
-          30.08,
-          "The folding rule",
-          "纸上的折尺"
-        ]
+        [0, "A flea in a book", "书里的一只跳蚤", "本の中のノミ", "किताब में एक पिस्सू"],
+        [11.65, "Open the sheet", "展开折页", "折り込みを開く", "पन्ना खोलें"],
+        [30.08, "The folding rule", "纸上的折尺", "紙の折り尺", "मुड़ने वाला पैमाना"]
       ],
       "heard": [
         "The engraved hind leg holds still while the jointed paper rule unfolds beside it.",
-        "版画中的跳蚤后腿停住，身旁的纸折尺一节节展开。"
+        "版画中的跳蚤后腿停住，身旁的纸折尺一节节展开。",
+        "銅版画の後ろ脚が静止する隣で、節のある紙の折り尺が順に開きます。",
+        "उकेरी गई पिछली टाँग स्थिर रहती है जबकि उसके बगल में काग़ज़ का पैमाना खुलता है।"
       ],
       "foley": [
         "The paper foldout",
-        "纸张折页"
+        "纸张折页",
+        "紙の折り込み",
+        "काग़ज़ का फ़ोल्डआउट"
       ],
       "file": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea.mp4",
       "music": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-engraving-gemini-v2/flea-score.m4a",

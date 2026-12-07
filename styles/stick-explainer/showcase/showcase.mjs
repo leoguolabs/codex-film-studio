@@ -1,11 +1,11 @@
 import {waves} from './waveforms.mjs?v=gemini-v2';
 
 const study = [
-  {names:['Unfold the circle','把圆环展开'], start:51.12, end:46.68, open:'art/ring-open.webp',
+  {names:{en:'Unfold the circle',zh:'把圆环展开',ja:'輪をひらく',hi:'घेरा खोलें'}, start:51.12, end:46.68, open:'art/ring-open.webp',
     plates:['art/ring-0.webp','art/ring-1.webp','art/ring-2.webp','art/ring-3.webp']},
-  {names:['Meet in a handshake','在握手处相遇'], start:28.55, end:35.095, open:'art/clasp-open.webp',
+  {names:{en:'Meet in a handshake',zh:'在握手处相遇',ja:'握手で出会う',hi:'हाथ मिलाने पर मिलन'}, start:28.55, end:35.095, open:'art/clasp-open.webp',
     plates:['art/clasp-0.webp','art/clasp-1.webp','art/clasp-2.webp','art/clasp-3.webp']},
-  {names:['Follow the empty place','跟着空位走'], start:22.85, end:34, open:'art/step-open.webp',
+  {names:{en:'Follow the empty place',zh:'跟着空位走',ja:'空いた場所を追う',hi:'खाली जगह का पीछा करें'}, start:22.85, end:34, open:'art/step-open.webp',
     plates:['art/step-0.webp','art/step-1.webp','art/step-2.webp','art/step-3.webp']}
 ];
 const $ = selector => document.querySelector(selector);
@@ -45,7 +45,7 @@ function display(value,force=false) {
   frame = index;
   if (change || force) {
     still.src = plate.open;
-    $('#plate-name').textContent = plate.names[language==='zh'?1:0];
+    $('#plate-name').textContent = plate.names[language] ?? plate.names.en;
     $('#plate-count').textContent = nums[chapter]+' / III';
     $$('.stops button').forEach((b,i)=>b.setAttribute('aria-current',String(i===chapter)));
   }
@@ -83,19 +83,36 @@ reduce.addEventListener('change',requestDisplay);
 slider.addEventListener('input',()=>seek(Number(slider.value)));
 $$('[data-stop]').forEach(b=>b.onclick=()=>seek(Number(b.dataset.stop)));
 
-const words=$$('[data-zh]').map(el=>({el,en:el.textContent,zh:el.dataset.zh}));
+const words=$$('[data-zh]').map(el=>({el,en:el.textContent}));
+const htmlLang={en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
 function setLanguage(lang){
-  language=lang==='zh'?'zh':'en';
-  document.documentElement.lang=language==='zh'?'zh-CN':'en';
-  document.title = (language==='zh'?'手与手之间 · 火柴人讲解':'Between Hands · Stick-figure Explainer')+' · Codex Film Studio';
-  words.forEach(({el,en,zh})=>{el.textContent=language==='zh'?zh:en;});
+  language=['en','zh','ja','hi'].includes(lang)?lang:'en';
+  document.documentElement.lang=htmlLang[language];
+  document.title=({
+    en:'Between Hands · Stick-figure Explainer',
+    zh:'手与手之间 · 火柴人讲解',
+    ja:'手と手のあいだに · 棒人間エクスプレイナー',
+    hi:'हाथों के बीच · स्टिक-फ़िगर व्याख्या'
+  })[language]+' · Codex Film Studio';
+  words.forEach(({el,en})=>{el.textContent=language==='en'?en:(el.dataset[language]??en);});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
   $$('[data-home]').forEach(a=>{a.href='../../../?lang='+language+(a.classList.contains('brand')?'':'#library');});
-  slider.setAttribute('aria-label',language==='zh'?'选择动作画格':'Choose a motion frame');
+  slider.setAttribute('aria-label',({
+    en:'Choose a motion frame',
+    zh:'选择动作画格',
+    ja:'モーションフレームを選択',
+    hi:'गति फ़्रेम चुनें'
+  })[language]);
+  try{localStorage.setItem('film-studio-language',language);}catch{}
   const agent=$('film-agent-start'); if (typeof agent.render==='function') {agent.language=language;agent.render();}
   display(Math.max(frame,0),true);
 }
-function urlLanguage() {return new URL(location.href).searchParams.get('lang')||(/^(zh)/i.test(navigator.language)?'zh':'en');}
+function urlLanguage() {
+  const q=new URL(location.href).searchParams.get('lang');
+  if(['en','zh','ja','hi'].includes(q)) return q;
+  try{const s=localStorage.getItem('film-studio-language');if(['en','zh','ja','hi'].includes(s))return s;}catch{}
+  return 'en';
+}
 $$('[data-lang]').forEach(b=>b.onclick=()=>{
   const url=new URL(location.href);url.searchParams.set('lang',b.dataset.lang);
   history.replaceState(null,'',url);setLanguage(b.dataset.lang);

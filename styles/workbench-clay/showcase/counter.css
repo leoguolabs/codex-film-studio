@@ -9,9 +9,9 @@
   --red: #923320;
   --green: #244b43;
   --rule: #b6a581;
-  --serif: Young, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  --sans: "Avenir Next", "Helvetica Neue", "PingFang SC", sans-serif;
-  --mono: "Courier New", "PingFang SC", monospace;
+  --serif: Young, Georgia, "Songti SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", "Noto Serif CJK SC", serif;
+  --sans: "Avenir Next", "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  --mono: "Courier New", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", monospace;
 }
 * {
   box-sizing: border-box;

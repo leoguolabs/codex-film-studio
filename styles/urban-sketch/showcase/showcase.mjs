@@ -4,11 +4,13 @@ const release =
   "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/";
 const films = {
   morning: {
-    title: ["The Morning Line", "清晨的缆绳"],
+    title: ["The Morning Line", "清晨的缆绳", "朝のもやい綱", "सुबह की रस्सी"],
     time: "00:31.5",
     synopsis: [
       "A deckhand throws a loop past the harbour clock. Across the water, a second pair of hands is waiting.",
       "船员把绳圈抛向钟楼。水的另一边，已经有人伸手等着了。",
+      "船員が港の時計塔を越えて縄の輪を投げます。水の向こう側では、もう一組の手が待っています。",
+      "नाविक बंदरगाह की घड़ी के पास से रस्सी का फंदा फेंकती है। पानी के उस पार दूसरे हाथ इंतज़ार कर रहे हैं।",
     ],
     cues: [
       [0.55, "Watch her left hand."],
@@ -20,11 +22,13 @@ const films = {
     ],
   },
   bread: {
-    title: ["The Bread Lift", "升上楼的面包"],
+    title: ["The Bread Lift", "升上楼的面包", "窓へ上がるパン", "ऊपर जाती रोटी"],
     time: "00:36",
     synopsis: [
       "June takes the first loaf to the blue door. Upstairs, Mister Vale lowers a basket for his breakfast.",
       "琼把出炉的第一条面包送到蓝门前。楼上的韦尔先生放下篮子，等着接他的早餐。",
+      "ジューンは焼き上がった最初のパンを青い扉へ運びます。2階からヴェール氏が朝食用の籠を下ろします。",
+      "जून पहली रोटी नीले दरवाज़े तक लाती है। ऊपर से मिस्टर वेल नाश्ते के लिए टोकरी नीचे उतारते हैं।",
     ],
     cues: [
       [1.45, "The first loaf out of June's oven has a standing order."],
@@ -38,42 +42,52 @@ const films = {
 const quayNotes = [
   {
     at: 0,
-    note: ["North Quay, 7:08 a.m.", "北岸，早上七点零八分。"],
+    note: ["North Quay, 7:08 a.m.", "北岸，早上七点零八分。", "北波止場、午前7時08分。", "नॉर्थ क्वे, सुबह 7:08 बजे।"],
     caption: [
       "At eight past seven, the deckhand keeps one end of the line. The other goes flying.",
       "早上七点零八分。船员留住缆绳的一头，另一头飞过了码头。",
+      "午前7時08分、船員は縄の片端を握り、もう片端を波止場へ放ります。",
+      "सात बजकर आठ मिनट पर नाविक रस्सी का एक सिरा थामती है। दूसरा सिरा हवा में उड़ता है।",
     ],
   },
   {
     at: 0.14,
-    note: ["Keep hold of the standing end.", "手里留住绳尾。"],
+    note: ["Keep hold of the standing end.", "手里留住绳尾。", "手元の端を離さずに。", "रस्सी का सिरा थामे रखें।"],
     caption: [
       "She leans back on the deck. The weight of the coil shifts into her right hand.",
       "她在甲板上往后一仰，绳圈的重量落在右手上。",
+      "甲板で体を後ろに傾け、束ねた縄の重みを右手へ移します。",
+      "वह डेक पर पीछे झुकती है। रस्सी का भार उसके दाएँ हाथ में आ जाता है।",
     ],
   },
   {
     at: 0.31,
-    note: ["A loop as high as the clock.", "绳圈飞到了钟面那么高。"],
+    note: ["A loop as high as the clock.", "绳圈飞到了钟面那么高。", "時計台の高さまで舞う輪。", "घड़ी जितना ऊँचा फंदा।"],
     caption: [
       "The loop climbs past the North Quay clock. Its long shadow of ink trails down towards the launch.",
       "绳圈从北岸的钟面前飞过，一根细墨线从半空垂回船头。",
+      "輪は北波止場の時計を越えて上がり、細い墨の線が小艇へと垂れます。",
+      "फंदा नॉर्थ क्वे की घड़ी के पार उठता है। उसकी लंबी स्याही की रेखा नाव तक खिंचती है।",
     ],
   },
   {
     at: 0.51,
-    note: ["Over the iron.", "稳稳地套住铁桩。"],
+    note: ["Over the iron.", "稳稳地套住铁桩。", "鉄柱にかかる瞬間。", "लोहे के खंभे पर।"],
     caption: [
       "The quay worker is already bending. For an instant the near edge of the rope and the far edge of the post disappear into one line.",
       "岸上的工人弯下腰。绳圈落下的一瞬间，绳边与铁桩的轮廓叠成了一笔。",
+      "岸の作業員はすでに身をかがめています。縄の縁と鉄柱が一本の線に重なります。",
+      "घाट का कर्मचारी पहले ही झुक चुका है। एक पल के लिए रस्सी और खंभे की रेखा एक हो जाती है।",
     ],
   },
   {
     at: 0.76,
-    note: ["One loop. A whole boat at rest.", "一个绳圈，一艘停稳的小艇。"],
+    note: ["One loop. A whole boat at rest.", "一个绳圈，一艘停稳的小艇。", "ひとつの輪で、船が静まる。", "एक फंदा, और पूरी नाव थम गई।"],
     caption: [
       "The launch drifts back. The last curve comes out of the rope, and the two figures fit on the same page again.",
       "小艇轻轻回摆，松弛的缆绳渐渐绷直。两个人又回到了同一张画页上。",
+      "小艇が少し戻り、縄のたるみが伸びると、二人の姿がふたたび同じ紙面に収まります。",
+      "नाव हल्के से पीछे हटती है। रस्सी तन जाती है और दोनों आकृतियाँ फिर एक ही पन्ने पर आ जाती हैं।",
     ],
   },
 ];
@@ -88,10 +102,10 @@ const leaves = [
       "art/turn-15.avif", "art/turn-16.avif", "art/turn-17.avif",
       "art/turn-18.avif"
     ], last: 150, cover: "quay", swatch: "pigments",
-    title: [["Quayside", "北岸"], ["Sketchbook", "速写簿"]], place: ["North Quay", "北岸码头"],
-    alt: ["A line stretches between a launch and the quay below the harbour clock.", "钟楼下，一条绳索连接小艇与码头。"],
-    palette: ["viridian · olive · raw sienna", "翠绿 · 橄榄绿 · 生赭"],
-    gesture: ["Scroll to cast the line", "滚动，抛出缆绳"], notes: quayNotes,
+    title: [["Quayside", "北岸", "波止場の", "घाट की"], ["Sketchbook", "速写簿", "スケッチブック", "स्केचबुक"]], place: ["North Quay", "北岸码头", "北波止場", "नॉर्थ क्वे"],
+    alt: ["A line stretches between a launch and the quay below the harbour clock.", "钟楼下，一条绳索连接小艇与码头。", "時計台の下、小艇と波止場を一本の縄がつなぐ。", "बंदरगाह की घड़ी के नीचे नाव और घाट के बीच रस्सी खिंची है।"],
+    palette: ["viridian · olive · raw sienna", "翠绿 · 橄榄绿 · 生赭", "ビリジアン · オリーブ · ローシェンナ", "विरिडियन · ऑलिव · रॉ सिएना"],
+    gesture: ["Scroll to cast the line", "滚动，抛出缆绳", "スクロールで縄を投げる", "रस्सी फेंकने के लिए स्क्रॉल करें"], notes: quayNotes,
     fallback: ["quay","line","morning","contact","quay"],
   },
   {
@@ -103,24 +117,40 @@ const leaves = [
       "art/lift-12.avif", "art/lift-13.avif", "art/lift-14.avif",
       "art/lift-15.avif", "art/lift-16.avif", "art/lift-17.avif"
     ], last: 143, cover: "bread", swatch: "bakery-pigments",
-    title: [["The blue", "蓝门"], ["window", "楼上的窗"]], place: ["The bakery", "街角面包店"],
-    alt: ["The bakery shares a pavement with a blue door and a shuttered upstairs window.", "街角面包店旁是一扇蓝门，楼上是一对蓝色百叶窗。"],
-    palette: ["blue-green · ochre · terracotta", "蓝绿 · 赭黄 · 陶土红"],
-    gesture: ["Scroll to lift the basket", "滚动，升起藤篮"],
+    title: [["The blue", "蓝门", "青い扉の", "नीले दरवाज़े"], ["window", "楼上的窗", "上の窓", "की खिड़की"]], place: ["The bakery", "街角面包店", "角のパン屋", "बेकरी"],
+    alt: ["The bakery shares a pavement with a blue door and a shuttered upstairs window.", "街角面包店旁是一扇蓝门，楼上是一对蓝色百叶窗。", "パン屋の隣に青い扉、2階には鎧戸の窓がある。", "बेकरी के बगल में नीला दरवाज़ा और ऊपर खिड़की है।"],
+    palette: ["blue-green · ochre · terracotta", "蓝绿 · 赭黄 · 陶土红", "青緑 · 黄土 · テラコッタ", "नीला-हरा · गेरुआ · टेराकोटा"],
+    gesture: ["Scroll to lift the basket", "滚动，升起藤篮", "スクロールで籠を引き上げる", "टोकरी उठाने के लिए स्क्रॉल करें"],
     notes: [
-      {at:0, note:["Fresh from the oven.", "第一炉面包。"], caption:["June saves the first loaf for the window over the blue door.", "每天第一条出炉的面包，琼都留给蓝门楼上的邻居。"]},
-      {at:.23, note:["Past the shop window.", "经过面包橱窗。"], caption:["The glass fills with colour as June walks past. A basket waits just beyond the awning.", "琼走过橱窗，玻璃染上了颜色。遮阳篷的另一头，一只吊篮等着她。"]},
-      {at:.46, note:["Two taps on wicker.", "轻敲两下篮沿。"], caption:["She puts the loaf in the basket and taps the rim twice. The man upstairs takes hold of the line.", "她把面包放进藤篮，轻敲两下篮沿。楼上的人握住了绳子。"]},
-      {at:.58, note:["Above the blue door.", "越过蓝门。"], caption:["The basket slips past the fanlight. Follow its thin cord up to the open shutters.", "藤篮升过半圆形门窗。沿着那根细绳抬起目光，百叶窗已经打开。"]},
-      {at:.78, note:["Still warm.", "面包还是热的。"], caption:["Mister Vale brings the crust to his cheek. Below him, June is already on her way back.", "韦尔先生把面包贴在脸颊上。窗下，琼已经转身往回走了。"]},
+      {at:0, note:["Fresh from the oven.", "第一炉面包。", "焼き立ての最初のパン。", "ओवन से ताज़ा।"], caption:["June saves the first loaf for the window over the blue door.", "每天第一条出炉的面包，琼都留给蓝门楼上的邻居。", "ジューンは最初のひと塊を青い扉の上の窓のために取っておきます。", "जून पहली रोटी नीले दरवाज़े के ऊपर वाली खिड़की के लिए रखती है।"]},
+      {at:.23, note:["Past the shop window.", "经过面包橱窗。", "店の窓辺を通る。", "दुकान की खिड़की के पास से।"], caption:["The glass fills with colour as June walks past. A basket waits just beyond the awning.", "琼走过橱窗，玻璃染上了颜色。遮阳篷的另一头，一只吊篮等着她。", "ジューンが通り過ぎるとガラスに色が宿り、日よけの先で籠が待っています。", "जून के गुजरते ही शीशे में रंग भर जाते हैं। छज्जे के पास टोकरी इंतज़ार कर रही है।"]},
+      {at:.46, note:["Two taps on wicker.", "轻敲两下篮沿。", "籐籠を2回叩く。", "टोकरी पर दो थपकियाँ।"], caption:["She puts the loaf in the basket and taps the rim twice. The man upstairs takes hold of the line.", "她把面包放进藤篮，轻敲两下篮沿。楼上的人握住了绳子。", "パンを籠に入れて縁を2回叩くと、2階の住人が紐を握ります。", "वह रोटी टोकरी में रखकर किनारे पर दो बार थपथपाती है। ऊपर से रस्सी थाम ली जाती है।"]},
+      {at:.58, note:["Above the blue door.", "越过蓝门。", "青い扉を越えて。", "नीले दरवाज़े के ऊपर।"], caption:["The basket slips past the fanlight. Follow its thin cord up to the open shutters.", "藤篮升过半圆形门窗。沿着那根细绳抬起目光，百叶窗已经打开。", "籠は欄間を通り過ぎます。細い紐をたどると、開いた鎧戸が見えます。", "टोकरी रोशनदान के पास से ऊपर जाती है। पतली डोर खुली खिड़की तक ले जाती है।"]},
+      {at:.78, note:["Still warm.", "面包还是热的。", "まだ温かい。", "अब भी गरम।"], caption:["Mister Vale brings the crust to his cheek. Below him, June is already on her way back.", "韦尔先生把面包贴在脸颊上。窗下，琼已经转身往回走了。", "ヴェール氏は温かいパンを頬に当てます。下ではジューンがもう帰り道についています。", "मिस्टर वेल गरम रोटी गाल से लगाते हैं। नीचे जून वापस लौट रही है।"]},
     ],
     fallback: ["bread","wash","basket-rim","basket-flight","bread"],
   },
 ];
+const LANGS = ["en", "zh", "ja", "hi"];
+const LANG_INDEX = { en: 0, zh: 1, ja: 2, hi: 3 };
+const HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+const TITLES = {
+  en: "Quayside Sketchbook · Urban Sketch",
+  zh: "北岸速写簿 · 城市速写",
+  ja: "波止場のスケッチブック · アーバンスケッチ",
+  hi: "घाट की स्केचबुक · अर्बन स्केच",
+};
 const params = new URL(location.href).searchParams;
-let zh = (params.get("lang") || navigator.language)
-  .toLowerCase()
-  .startsWith("zh");
+function initialLang() {
+  const q = params.get("lang");
+  if (LANGS.includes(q)) return q;
+  try {
+    const s = localStorage.getItem("film-studio-language");
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  return "en";
+}
+let lang = initialLang();
 let selected = location.hash === "#bread" ? "bread" : "morning";
 let soundFilm = selected,
   stem = "score",
@@ -129,17 +159,14 @@ const video = $("#film"),
   audio = $("#audio");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const landscape = matchMedia("(orientation:landscape) and (max-height:545px)");
-const translations = all("[data-zh]").map((el) => [
-  el,
-  el.textContent,
-  el.dataset.zh,
-]);
-const pick = (pair) => pair[zh ? 1 : 0];
+const translations = all("[data-zh]").map((el) => [el, el.textContent]);
+const pick = (arr) => arr[LANG_INDEX[lang]] ?? arr[0];
 const time = (seconds) => "0:" + String(Math.floor(seconds)).padStart(2, "0");
 function refreshFilm() {
   const film = films[selected];
   $("#film-title").textContent = pick(film.title);
-  $("#runtime").textContent = film.time + (zh ? " · 英文原声" : " · English");
+  $("#runtime").textContent =
+    film.time + pick([" · English", " · 英文原声", " · 英語音声", " · अंग्रेज़ी"]);
   $("#synopsis").textContent = pick(film.synopsis);
   video.setAttribute("aria-label", pick(film.title));
   all("[data-film]").forEach((el) =>
@@ -184,13 +211,13 @@ function chooseFilm(id) {
 }
 const scoreTitles = { morning: "Slack Water", bread: "Up to the Blue Window" };
 const foleyTitles = {
-  morning: ["The cast and the catch", "甩绳与套桩"],
-  bread: ["Two knocks on wicker", "藤篮上的两下轻敲"],
+  morning: ["The cast and the catch", "甩绳与套桩", "投げる縄と受ける手", "रस्सी फेंकना और थामना"],
+  bread: ["Two knocks on wicker", "藤篮上的两下轻敲", "籐籠の2回のノック", "टोकरी पर दो थपकियाँ"],
 };
 const stemLabels = {
-  score: ["Film score", "片中配乐"],
-  foley: ["Foley", "片中拟音"],
-  original: ["Full Gemini take", "Gemini 完整原曲"],
+  score: ["Film score", "片中配乐", "本編スコア", "फ़िल्म संगीत"],
+  foley: ["Foley", "片中拟音", "フォーリー", "फ़ोली"],
+  original: ["Full Gemini take", "Gemini 完整原曲", "Gemini 原曲フル", "पूरा Gemini ट्रैक"],
 };
 function updateAudio() {
   const src = release + soundFilm + "-" + stem + ".m4a";
@@ -208,40 +235,51 @@ function updateAudio() {
   audio.setAttribute("aria-label", [pick(films[soundFilm].title), title, pick(stemLabels[stem])].join(" · "));
 }
 function localize() {
-  document.documentElement.lang = zh ? "zh-CN" : "en";
-  document.title = zh
-    ? "北岸速写簿 · 城市速写"
-    : "Quayside Sketchbook · Urban Sketch";
-  translations.forEach(([el, en, cn]) => {
-    el.textContent = zh ? cn : en;
+  document.documentElement.lang = HTML_LANG[lang] || "en";
+  document.title = TITLES[lang] || TITLES.en;
+  translations.forEach(([el, en]) => {
+    el.textContent = lang === "en" ? en : (el.dataset[lang] || en);
   });
-  const toggle = $("#lang");
-  toggle.textContent = zh ? "English" : "中文";
-  toggle.lang = zh ? "en" : "zh";
+  all(".lang-switch [data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
+  );
   all(".library").forEach((el) => {
-    el.href = "../../../?lang=" + (zh ? "zh" : "en") + "#library";
+    el.href = "../../../?lang=" + lang + "#library";
   });
-  $(".bookmarks").setAttribute("aria-label", zh ? "速写簿画页" : "Sketchbook leaves");
-  washControl.setAttribute("aria-label", zh ? "水彩覆盖面积" : "Watercolour coverage");
+  $(".bookmarks").setAttribute(
+    "aria-label",
+    pick(["Sketchbook leaves", "速写簿画页", "スケッチブックの頁", "स्केचबुक के पन्ने"]),
+  );
+  washControl.setAttribute(
+    "aria-label",
+    pick(["Watercolour coverage", "水彩覆盖面积", "水彩の広がり", "जलरंग का फैलाव"]),
+  );
   applyWash(Number(washControl.value));
   openLeaf = -1;
   const group = $(".film-tabs");
+  const labelKey = `label${lang[0].toUpperCase()}${lang.slice(1)}`;
   group.setAttribute(
     "aria-label",
-    zh ? group.dataset.labelZh : "Choose a film",
+    lang === "en" ? "Choose a film" : (group.dataset[labelKey] || "Choose a film"),
   );
+  try {
+    localStorage.setItem("film-studio-language", lang);
+  } catch {}
   currentStage = -1;
   refreshFilm();
   updateAudio();
   schedule();
 }
-$("#lang").addEventListener("click", () => {
-  zh = !zh;
-  const url = new URL(location.href);
-  url.searchParams.set("lang", zh ? "zh" : "en");
-  history.replaceState(null, "", url);
-  localize();
-});
+all(".lang-switch [data-lang]").forEach((b) =>
+  b.addEventListener("click", () => {
+    if (!LANGS.includes(b.dataset.lang)) return;
+    lang = b.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    localize();
+  }),
+);
 all("[data-film]").forEach((el) =>
   el.addEventListener("click", () => {
     chooseFilm(el.dataset.film);
@@ -344,8 +382,8 @@ function draw() {
     fold.style.setProperty("--turn-angle", (-180 * turn).toFixed(2) + "deg");
     fold.style.opacity = String(Math.min(1, turn * 7, (1 - turn) * 7));
   }
-  $("#scroll-label").textContent = position >= .985 ? pick(["Open the cinema", "去放映处"]) :
-    moving ? pick(book.gesture) : pick(["Next drawing", "看下一幅"]);
+  $("#scroll-label").textContent = position >= .985 ? pick(["Open the cinema", "去放映处", "上映室を開く", "सिनेमा खोलें"]) :
+    moving ? pick(book.gesture) : pick(["Next drawing", "看下一幅", "次の絵へ", "अगला चित्र"]);
   const frame = Math.round(clamp((local - .09) / .90) * book.last);
   if (!ctx || local < .012) {
     canvas.style.opacity = "0";
@@ -405,7 +443,15 @@ const washFigure = $(".wash-plate");
 let manualWash = false, visibleWash = false;
 function applyWash(value) {
   washControl.value = String(value);
-  washControl.setAttribute("aria-valuetext", zh ? "水彩覆盖 " + value + "%" : value + "% watercolour");
+  washControl.setAttribute(
+    "aria-valuetext",
+    pick([
+      value + "% watercolour",
+      "水彩覆盖 " + value + "%",
+      "水彩 " + value + "%",
+      value + "% जलरंग",
+    ]),
+  );
   washFigure.style.setProperty("--mask-position", (100-value) + "%");
 }
 function updateWashFromScroll() {

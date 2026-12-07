@@ -6,11 +6,39 @@ const sheets = new Map();
 const remoteArt = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/8df6161990ab13ecadeda041a1103d4ba4c712f2/styles/watercolor/showcase/';
 const onPages = location.hostname.endsWith('.github.io');
 const stops = [0, .34, .59, .98];
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'Watercolor Field Journal · Codex Film Studio',
+  zh: '水彩田野手记 · Codex Film Studio',
+  ja: '水彩フィールドノート · Codex Film Studio',
+  hi: 'जलरंग फ़ील्ड जर्नल · Codex Film Studio',
+};
 const notes = [
-  ['Assateague Island · Atlantic shore', '阿萨蒂格岛 · 大西洋岸', 'The strandline', '潮线', 'Sea rocket takes root above the wash.', '潮水退去，海芥在潮线上方扎根。'],
-  ['Assateague Island · sheltered interior', '阿萨蒂格岛 · 背风处', 'Into the pines', '走进松林', 'Behind the dunes, the salt wind eases.', '沙丘挡住海风，松林在背风处生长。'],
-  ['Cyathus · on fallen wood', '鸟巢菌属 · 朽木上', 'Inside the cup', '看进菌杯', 'Each little “egg” is a packet of spores.', '每一枚小小的“蛋”，都是一个孢子包。'],
-  ['Cyathus · splash dispersal', '鸟巢菌属 · 雨滴传播', 'Splash & catch', '弹射与悬挂', 'A drop lifts the packet. Its cord catches a twig.', '雨滴弹起孢子包，细索随即缠上树枝。']
+  {
+    en: ['Assateague Island · Atlantic shore', 'The strandline', 'Sea rocket takes root above the wash.'],
+    zh: ['阿萨蒂格岛 · 大西洋岸', '潮线', '潮水退去，海芥在潮线上方扎根。'],
+    ja: ['アサティーグ島 · 大西洋岸', '汀線', '潮が引いたあと、ハマダイコンが根を下ろします。'],
+    hi: ['एसाटीग द्वीप · अटलांटिक तट', 'ज्वार रेखा', 'लहरों की रेखा से ऊपर समुद्री पौधे जड़ पकड़ते हैं।'],
+  },
+  {
+    en: ['Assateague Island · sheltered interior', 'Into the pines', 'Behind the dunes, the salt wind eases.'],
+    zh: ['阿萨蒂格岛 · 背风处', '走进松林', '沙丘挡住海风，松林在背风处生长。'],
+    ja: ['アサティーグ島 · 内陸の風下', '松林へ', '砂丘の陰で潮風が和らぎます。'],
+    hi: ['एसाटीग द्वीप · सुरक्षित भीतर', 'चीड़ के जंगल में', 'टीलों के पीछे खारी हवा धीमी पड़ जाती है।'],
+  },
+  {
+    en: ['Cyathus · on fallen wood', 'Inside the cup', 'Each little “egg” is a packet of spores.'],
+    zh: ['鸟巢菌属 · 朽木上', '看进菌杯', '每一枚小小的“蛋”，都是一个孢子包。'],
+    ja: ['チャダイゴケ属 · 倒木の上', '杯の中', '小さな「卵」の一つひとつが胞子塊です。'],
+    hi: ['साइथस · गिरी लकड़ी पर', 'प्याले के भीतर', 'हर छोटा “अंडा” बीजाणुओं का पैकेट है।'],
+  },
+  {
+    en: ['Cyathus · splash dispersal', 'Splash & catch', 'A drop lifts the packet. Its cord catches a twig.'],
+    zh: ['鸟巢菌属 · 雨滴传播', '弹射与悬挂', '雨滴弹起孢子包，细索随即缠上树枝。'],
+    ja: ['チャダイゴケ属 · 雨滴散布', '飛沫と捕捉', '雨粒が胞子塊を弾き上げ、細い糸が小枝に絡みます。'],
+    hi: ['साइथस · बूँद प्रकीर्णन', 'छींटा और पकड़', 'एक बूँद पैकेट को उछालती है और उसकी डोर टहनी पकड़ लेती है।'],
+  },
 ];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let progress = 0;
@@ -71,12 +99,13 @@ function redraw() {
 function update(p) {
   progress = clamp(p);
   const chapter = progress<.25?0:progress<.5?1:progress<.76?2:3;
-  const lang = document.documentElement.lang.startsWith('zh')?1:0;
-  const note = notes[chapter];
-  document.querySelector('#study').textContent = note[lang];
-  document.querySelector('#caption').textContent = note[2+lang];
-  document.querySelector('#observation').textContent = note[4+lang];
-  canvas.setAttribute('aria-label',note[2+lang]+'. '+note[4+lang]);
+  const raw = document.documentElement.lang;
+  const code = raw.startsWith('zh') ? 'zh' : LANGS.includes(raw) ? raw : 'en';
+  const note = notes[chapter][code] || notes[chapter].en;
+  document.querySelector('#study').textContent = note[0];
+  document.querySelector('#caption').textContent = note[1];
+  document.querySelector('#observation').textContent = note[2];
+  canvas.setAttribute('aria-label',note[1]+'. '+note[2]);
   document.querySelector('#progress').style.transform = 'scaleX('+progress+')';
   buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===chapter)));
   redraw();
@@ -111,21 +140,25 @@ window.addEventListener('scroll',()=>{if(visible) scrollPosition();},{passive:tr
 window.addEventListener('resize',scrollPosition);
 reduce.addEventListener('change',scrollPosition);
 
-function language(zh) {
-  document.documentElement.lang=zh?'zh-CN':'en';
-  document.title=(zh?'水彩田野手记':'Watercolor Field Journal')+' · Codex Film Studio';
-  document.querySelectorAll('[data-home]').forEach(a=>a.href=zh?'../../../zh/#library':'../../../#library');
+function language(code) {
+  const safe = LANGS.includes(code) ? code : 'en';
+  document.documentElement.lang = HTML_LANG[safe];
+  document.title = TITLES[safe];
+  document.querySelectorAll('[data-home]').forEach(a=>a.href='../../../?lang='+safe+'#library');
+  document.querySelectorAll('.lang-switch [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===safe)));
+  try { localStorage.setItem('film-studio-language', safe); } catch {}
   update(progress);
 }
-document.querySelector('#lang').addEventListener('click',()=>{
+document.querySelectorAll('.lang-switch [data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  const code = b.dataset.lang;
   const url = new URL(location.href);
-  url.searchParams.set('lang',document.documentElement.lang.startsWith('zh')?'en':'zh');
+  url.searchParams.set('lang',code);
   history.replaceState(null,'',url);
-  language(url.searchParams.get('lang')==='zh');
+  language(code);
   // The shared prompt widget reads the requested language when connected.
   const widget=document.querySelector('film-agent-start');
   if(widget) widget.replaceWith(widget.cloneNode());
-});
+}));
 document.querySelectorAll('.record').forEach(record=>{
   const player=record.querySelector('audio');
   const choices=[...record.querySelectorAll('[data-audio]')];
@@ -142,5 +175,7 @@ document.addEventListener('play',event=>{
   if (!event.target.matches('video,audio')) return;
   document.querySelectorAll('video,audio').forEach(el=>{if(el!==event.target) el.pause()});
 },true);
-language(new URL(location.href).searchParams.get('lang')==='zh');
+const req = new URL(location.href).searchParams.get('lang');
+let savedLang; try { savedLang = localStorage.getItem('film-studio-language'); } catch {}
+language(LANGS.includes(req) ? req : LANGS.includes(savedLang) ? savedLang : 'en');
 scrollPosition();

@@ -17,8 +17,8 @@
   --gold: #e7bb74;
   --muted: #b8b1a3;
   --hair: rgba(205, 192, 166, 0.26);
-  --serif: Instrument, "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-  --sans: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --serif: Instrument, "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", Georgia, serif;
+  --sans: "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
   --gutter: clamp(24px, 5.8vw, 108px);
   color-scheme: dark;
 }
@@ -44,6 +44,9 @@ button {
   color: inherit;
   cursor: pointer;
 }
+.lang-switch { display: inline-flex; gap: 6px; align-items: center; }
+.lang-switch button { background: transparent; border: 0; padding: 2px 4px; font-size: 12px; opacity: .65; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; color: var(--gold); border-bottom: 1.5px solid var(--gold); }
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible {

@@ -14,7 +14,7 @@
     <script type="module" src="gallery.mjs"></script>
   </head>
   <body>
-    <a class="skip" href="#screening" data-zh="直接观看短片"
+    <a class="skip" href="#screening" data-zh="直接观看短片" data-ja="本編へスキップ" data-hi="फ़िल्म पर जाएँ"
       >Skip to the film</a
     >
     <main>
@@ -29,24 +29,18 @@
               ><span class="rosette" aria-hidden="true">✺</span> Codex Film
               Studio</a
             >
-            <span class="mast-name" data-zh="分子剧场">Molecular Stage</span>
+            <span class="mast-name" data-zh="分子剧场" data-ja="分子ステージ" data-hi="आणविक मंच">Molecular Stage</span>
             <nav>
-              <a href="#screening" data-zh="放映">Screening</a
-              ><a href="#score" data-zh="配乐">Score</a
-              ><button
-                class="switch"
-                type="button"
-                aria-label="Switch language"
-              >
-                中文
-              </button>
+              <a href="#screening" data-zh="放映" data-ja="上映" data-hi="स्क्रीनिंग">Screening</a
+              ><a href="#score" data-zh="配乐" data-ja="スコア" data-hi="संगीत">Score</a
+              ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </nav>
           </header>
           <div class="exhibit">
             <div class="headline">
               <p class="overline">
-                <b></b><span data-zh="分子剧场">Molecular Stage</span><i>/</i
-                ><span data-zh="结构生物学">Structural biology</span>
+                <b></b><span data-zh="分子剧场" data-ja="分子ステージ" data-hi="आणविक मंच">Molecular Stage</span><i>/</i
+                ><span data-zh="结构生物学" data-ja="構造生物学" data-hi="संरचनात्मक जीवविज्ञान">Structural biology</span>
               </p>
               <h1>
                 <span id="title1">The Folding</span><em id="title2">Chamber</em>
@@ -57,7 +51,7 @@
               </p>
               <a class="watch" href="#screening"
                 ><span class="play-icon" aria-hidden="true">▶</span
-                ><span data-zh="观看短片">Watch the film</span
+                ><span data-zh="观看短片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</span
                 ><small>01:24</small></a
               >
             </div>
@@ -88,20 +82,20 @@
           <div class="transport">
             <div class="hint">
               <span aria-hidden="true">↓</span
-              ><span data-zh="滚动观察结构">Scroll to turn the specimen</span>
+              ><span data-zh="滚动观察结构" data-ja="スクロールして標本を回す" data-hi="नमूना घुमाने के लिए स्क्रॉल करें">Scroll to turn the specimen</span>
             </div>
             <div class="stops" role="group" aria-label="Specimen views">
               <button data-stop="0" aria-pressed="true">
-                <i></i><span data-zh="开口">Open</span>
+                <i></i><span data-zh="开口" data-ja="開放" data-hi="खुला">Open</span>
               </button>
               <button data-stop="0.50" aria-pressed="false">
-                <i></i><span data-zh="合盖">Seal</span>
+                <i></i><span data-zh="合盖" data-ja="密閉" data-hi="बंद">Seal</span>
               </button>
               <button data-stop="0.74" aria-pressed="false">
-                <i></i><span data-zh="剖面">Section</span>
+                <i></i><span data-zh="剖面" data-ja="断面" data-hi="अनुभाग">Section</span>
               </button>
               <button data-stop="0.97" aria-pressed="false">
-                <i></i><span data-zh="释放">Release</span>
+                <i></i><span data-zh="释放" data-ja="放出" data-hi="मुक्ति">Release</span>
               </button>
             </div>
           </div>
@@ -112,11 +106,11 @@
         <div class="section-head">
           <div>
             <p class="overline">
-              <b></b><span data-zh="放映室">The screening room</span>
+              <b></b><span data-zh="放映室" data-ja="試写室" data-hi="स्क्रीनिंग रूम">The screening room</span>
             </p>
-            <h2 data-zh="折叠室">The Folding Chamber</h2>
+            <h2 data-zh="折叠室" data-ja="折り畳み室" data-hi="फ़ोल्डिंग कक्ष">The Folding Chamber</h2>
           </div>
-          <p class="meta" data-zh="英文原声 · 英文字幕 · 1 分 24 秒">
+          <p class="meta" data-zh="英文原声 · 英文字幕 · 1 分 24 秒" data-ja="英語音声 · 英語字幕 · 1分24秒" data-hi="अंग्रेज़ी स्वर · अंग्रेज़ी CC · 1 मि 24 से">
             English voice · English CC · 1 min 24 sec
           </p>
         </div>
@@ -137,11 +131,11 @@
           />
         </video>
         <div class="caption-row">
-          <span data-zh="GroEL 与 GroES 的一个折叠周期"
+          <span data-zh="GroEL 与 GroES 的一个折叠周期" data-ja="GroEL と GroES の1回の折り畳み周期" data-hi="GroEL और GroES का एक फ़ोल्डिंग चक्र"
             >One folding cycle with GroEL and GroES</span
           ><a
             href="https://github.com/leoguolabs/codex-film-studio/releases/download/molecular-stage-screening-v1/folding-chamber-1080p.mp4"
-            data-zh="下载 1080p 原片 ↓"
+            data-zh="下载 1080p 原片 ↓" data-ja="1080p マスターをダウンロード ↓" data-hi="1080p मास्टर डाउनलोड करें ↓"
             >Download the 1080p master ↓</a
           >
         </div>
@@ -150,13 +144,15 @@
         <div class="section-head">
           <div>
             <p class="overline">
-              <b></b><span data-zh="结构图版">Structural plates</span>
+              <b></b><span data-zh="结构图版" data-ja="構造図版" data-hi="संरचनात्मक पट्टिकाएँ">Structural plates</span>
             </p>
-            <h2 data-zh="腔壁之内">Beneath the surface</h2>
+            <h2 data-zh="腔壁之内" data-ja="表面の内側" data-hi="सतह के भीतर">Beneath the surface</h2>
           </div>
           <p
             class="aside"
             data-zh="看住金色的上环。无论视角怎样转动，同一组亚基始终保持同一种颜色。"
+            data-ja="金色の上リングに注目してください。カメラが回っても、同じサブユニットは同じ色を保ちます。"
+            data-hi="सुनहरे ऊपरी वलय पर नज़र रखें। कैमरा घूमने पर भी इसकी उप-इकाइयाँ अपना रंग बनाए रखती हैं।"
           >
             Keep your eye on the gold ring. Its subunits keep their colours even
             as the camera turns.
@@ -175,9 +171,11 @@
             </div>
             <figcaption>
               <span class="key gold">GroEL</span>
-              <h3 data-zh="七个亚基围成一环">Seven around an opening</h3>
+              <h3 data-zh="七个亚基围成一环" data-ja="開口を囲む7つのサブユニット" data-hi="मुख के चारों ओर सात उप-इकाइयाँ">Seven around an opening</h3>
               <p
                 data-zh="一个环由七个亚基组成。转到侧面，就能看到第二个环与它背靠背相接。"
+                data-ja="7つのサブユニットが1つのリングを作ります。横へ回すと、背中合わせに接するもう1つのリングが現れます。"
+                data-hi="सात उप-इकाइयाँ मिलकर एक वलय बनाती हैं। इसे बगल से घुमाएँ तो दूसरा वलय पहले से पीठ सटाए दिखाई देता है।"
               >
                 Seven subunits form one ring. Turn it on its side and the second
                 ring appears, back to back with the first.
@@ -196,9 +194,11 @@
             </div>
             <figcaption>
               <span class="key moss">GroES</span>
-              <h3 data-zh="合拢的盖">A lid settles</h3>
+              <h3 data-zh="合拢的盖" data-ja="蓋が収まる" data-hi="ढक्कन का बैठना">A lid settles</h3>
               <p
                 data-zh="绿色的小环扣住开口。下方的腔室变宽，蛋白链获得独处的空间。"
+                data-ja="小さな緑のリングが開口部に蓋をします。その下の腔室が広がり、タンパク質鎖に専用の空間が生まれます。"
+                data-hi="छोटा हरा वलय मुख को ढक लेता है। इसके नीचे का कक्ष चौड़ा हो जाता है, जिससे प्रोटीन शृंखला को अकेले मुड़ने की जगह मिलती है।"
               >
                 The smaller green ring caps the opening. Below it the chamber
                 widens, giving the client chain room of its own.
@@ -216,10 +216,12 @@
               />
             </div>
             <figcaption>
-              <span class="key rust" data-zh="客户蛋白">Client protein</span>
-              <h3 data-zh="移开半面腔壁">A section through the wall</h3>
+              <span class="key rust" data-zh="客户蛋白" data-ja="基質タンパク質" data-hi="क्लाइंट प्रोटीन">Client protein</span>
+              <h3 data-zh="移开半面腔壁" data-ja="壁の断面" data-hi="दीवार का अनुभाग">A section through the wall</h3>
               <p
                 data-zh="移开前壁才能看清红色蛋白链。它的形态变化是示意动画，环的结构来自实验坐标。"
+                data-ja="手前の壁を取り除くと赤い鎖が現れます。鎖の変形は解説用の動きで、周囲のリングは実験座標に基づいています。"
+                data-hi="सामने की दीवार हटाने पर लाल शृंखला दिखती है। इसका बदलता आकार उदाहरणात्मक है, जबकि चारों ओर के वलय प्रयोगात्मक निर्देशांकों से बने हैं।"
               >
                 Removing the near wall reveals the red chain. Its changing shape
                 is illustrative. The surrounding rings are built from
@@ -231,6 +233,8 @@
         <div class="sources">
           <p
             data-zh="两个实验结构给出了未加盖与加盖的构象。镜头在两者之间插值，展示一种可能的变化过程。"
+            data-ja="2つの実験構造が開いた状態と蓋をした状態を与えます。映像はその間を補間して遷移を描いています。"
+            data-hi="दो प्रयोगात्मक संरचनाएँ खुली और ढकी अवस्थाएँ देती हैं। फ़िल्म संक्रमण दिखाने के लिए दोनों के बीच प्रक्षेप करती है।"
           >
             Two experimental structures supply the open and capped poses. The
             film interpolates between them to illustrate the transition.
@@ -244,12 +248,14 @@
       <section class="sound dark" id="score">
         <div class="sound-copy">
           <p class="overline">
-            <b></b><span data-zh="原声配乐">Original score</span>
+            <b></b><span data-zh="原声配乐" data-ja="オリジナルスコア" data-hi="मूल संगीत">Original score</span>
           </p>
           <h2>A Measured<br /><em>Response</em></h2>
           <p
             class="body-copy"
             data-zh="这段由 Gemini 生成的室内乐伴着蛋白链走完一个折叠周期。在这里可以单听成片所用的器乐轨。"
+            data-ja="Gemini で生成した室内楽が、タンパク質鎖の1回の折り畳み周期に寄り添います。本編に合わせて整えた器楽トラックを単独で聴けます。"
+            data-hi="Gemini द्वारा निर्मित यह चैंबर स्कोर प्रोटीन शृंखला के एक फ़ोल्डिंग चक्र का साथ देता है। फ़िल्म के अनुसार संपादित वाद्य ट्रैक अलग से सुनें।"
           >
             This Gemini chamber score follows the chain through one folding
             cycle. Listen to the instrumental track as timed for the film.
@@ -258,7 +264,7 @@
         <div class="listening">
           <div class="wave" id="wave" aria-hidden="true"></div>
           <p class="sound-label">
-            <span data-zh="独立配乐音轨">Isolated music track</span
+            <span data-zh="独立配乐音轨" data-ja="独立スコアトラック" data-hi="अलग संगीत ट्रैक">Isolated music track</span
             ><span>01:24</span>
           </p>
           <audio
@@ -273,13 +279,15 @@
       <section class="studio-note paper" id="make">
         <div>
           <p class="overline">
-            <b></b><span data-zh="拍摄手记">Production notes</span>
+            <b></b><span data-zh="拍摄手记" data-ja="制作ノート" data-hi="निर्माण नोट्स">Production notes</span>
           </p>
-          <h2 data-zh="搭一座分子舞台">Stage a molecule</h2>
+          <h2 data-zh="搭一座分子舞台" data-ja="分子を舞台に据える" data-hi="अणु को मंच पर लाएँ">Stage a molecule</h2>
         </div>
         <div class="notes">
           <p
             data-zh="选一个能从两个结构中辨认的动作。为同一个亚基保留同一种颜色，把标注固定到原子坐标上，再让光线照出表面的凹凸。"
+            data-ja="2つの構造から見分けられる動きを選びます。同じサブユニットには同じ色を保ち、ラベルを分子座標に固定し、光で表面の立体感を浮かび上がらせます。"
+            data-hi="दो संरचनाओं में पहचानी जा सकने वाली क्रिया चुनें। हर उप-इकाई को स्थायी रंग दें, लेबल को आणविक निर्देशांकों से जोड़ें और प्रकाश से सतह की उभार उजागर करें।"
           >
             Choose an action you can identify in two structures. Give each
             subunit a persistent colour, pin labels to molecular coordinates,
@@ -287,11 +295,11 @@
           </p>
           <a
             href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/molecular-stage/STYLE.md"
-            data-zh="阅读风格手册 ↗"
+            data-zh="阅读风格手册 ↗" data-ja="スタイルガイドを読む ↗" data-hi="शैली गाइड पढ़ें ↗"
             >Read the style guide ↗</a
           >
           <details>
-            <summary data-zh="用这个风格制作短片">
+            <summary data-zh="用这个风格制作短片" data-ja="このスタイルで短編を作る" data-hi="इस शैली में फ़िल्म बनाएँ">
               Make a film in this style
             </summary>
             <film-agent-start style-id="molecular-stage"></film-agent-start>
@@ -300,9 +308,9 @@
       </section>
     </main>
     <footer>
-      <a class="all" href="../../../?lang=en#library" data-zh="← 全部风格"
+      <a class="all" href="../../../?lang=en#library" data-zh="← 全部风格" data-ja="← すべてのスタイル" data-hi="← सभी शैलियाँ"
         >← All styles</a
-      ><a href="#specimen" data-zh="回到分子舞台 ↑">Back to the specimen ↑</a>
+      ><a href="#specimen" data-zh="回到分子舞台 ↑" data-ja="標本へ戻る ↑" data-hi="नमूने पर लौटें ↑">Back to the specimen ↑</a>
     </footer>
   </body>
 </html>

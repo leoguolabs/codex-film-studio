@@ -14,8 +14,8 @@
   --subtle: #b9c5b7;
   --sea: #97bab0;
   --rule: rgba(101, 75, 45, 0.34);
-  --serif: Folio, 'Baskerville', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
-  --body: 'Avenir Next', Avenir, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --serif: Folio, 'Baskerville', Georgia, 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif CJK SC', 'Noto Serif Devanagari', serif;
+  --body: 'Avenir Next', Avenir, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Microsoft YaHei', sans-serif;
   color-scheme: light;
   scroll-behavior: smooth;
 }
@@ -220,9 +220,20 @@ footer a:hover {
   color: var(--gold);
 }
 .language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   border-left: 1px solid #c3ae795c;
   padding-left: clamp(16px, 2.2vw, 35px);
+  color: var(--subtle);
+}
+.language button {
+  padding: 0.15em 0.2em;
+  color: inherit;
+}
+.language button[aria-pressed='true'] {
   color: var(--gold);
+  border-bottom: 1px solid var(--gold);
 }
 .spread {
   flex: 1;

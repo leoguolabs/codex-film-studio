@@ -9,55 +9,55 @@
 <script type="module" src="../../../catalog/agent-start.mjs"></script><script type="module" src="showcase.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#screening" data-zh="跳至放映">Skip to the films</a>
+<a class="skip" href="#screening" data-zh="跳至放映" data-ja="映画へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
 <main>
 <section class="journey" id="journey" aria-labelledby="edition-title">
  <div class="leaf">
   <header class="mast">
    <a class="imprint" data-home href="../../../?lang=en#library"><span class="foldmark" aria-hidden="true"><i></i><i></i><i></i></span><b>Codex Film Studio</b></a>
-   <nav><a data-home href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="双片放映">Screening</a><a href="#sound" data-zh="听原声">Sound</a></nav>
-   <button id="language" type="button" lang="zh-CN">中文</button>
+   <nav><a data-home href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a><a href="#screening" data-zh="双片放映" data-ja="上映" data-hi="स्क्रीनिंग">Screening</a><a href="#sound" data-zh="听原声" data-ja="音響" data-hi="ध्वनि">Sound</a></nav>
+   <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
   </header>
   <div class="spread">
    <div class="lead">
-    <p class="overline"><i></i><span data-zh="折页装配说明书">Foldout Manual</span></p>
-    <h1 id="edition-title"><span data-zh="最后">The last</span><em data-zh="一件。">piece.</em></h1>
-    <p class="deck" data-zh="一座书柜等来了第一本书，十二张午餐便条飞出了一只麻雀。">A street library waits for its first book. Twelve lunchbox notes give a sparrow its wings.</p>
-    <a class="ticket" href="#screening"><span aria-hidden="true">▶</span><strong data-zh="看两部短片">Watch the films</strong></a>
+    <p class="overline"><i></i><span data-zh="折页装配说明书" data-ja="折りたたみ組立説明書" data-hi="फ़ोल्डआउट मैनुअल">Foldout Manual</span></p>
+    <h1 id="edition-title"><span data-zh="最后" data-ja="最後の" data-hi="आख़िरी">The last</span><em data-zh="一件。" data-ja="一片。" data-hi="टुकड़ा।">piece.</em></h1>
+    <p class="deck" data-zh="一座书柜等来了第一本书，十二张午餐便条飞出了一只麻雀。" data-ja="街角の本箱は最初の一冊を待ち、12枚のランチメモがスズメに翼を与える。" data-hi="एक सड़क पुस्तकालय अपनी पहली किताब का इंतज़ार करता है। बारह लंचबॉक्स नोट्स एक गौरैया को पंख देते हैं।">A street library waits for its first book. Twelve lunchbox notes give a sparrow its wings.</p>
+    <a class="ticket" href="#screening"><span aria-hidden="true">▶</span><strong data-zh="看两部短片" data-ja="映画を見る" data-hi="फ़िल्में देखें">Watch the films</strong></a>
    </div>
    <figure class="plate">
-    <div class="plate-head"><span data-zh="图 1　街角书柜">Fig. 1　The street library</span><span aria-hidden="true">A—A</span></div>
-    <div class="drawing"><img class="base-plate" src="opening.webp" alt="" fetchpriority="high"><canvas id="assembly" role="img" data-alt-zh="黄色屋顶落位，层板滑入，一个孩子把第一本书送到书柜。" aria-label="An exploded street library. The yellow roof settles, the shelf slides home, and a child delivers a book."></canvas></div>
+    <div class="plate-head"><span data-zh="图 1　街角书柜" data-ja="図1　街角の本箱" data-hi="चित्र 1　सड़क पुस्तकालय">Fig. 1　The street library</span><span aria-hidden="true">A—A</span></div>
+    <div class="drawing"><img class="base-plate" src="opening.webp" alt="" fetchpriority="high"><canvas id="assembly" role="img" data-alt-zh="黄色屋顶落位，层板滑入，一个孩子把第一本书送到书柜。" data-alt-ja="分解された街角の本箱。黄色い屋根が収まり、棚板が滑り込み、子どもが本を届ける。" data-alt-hi="एक खुला सड़क पुस्तकालय। पीली छत बैठती है, शेल्फ़ भीतर खिसकता है, और एक बच्चा किताब रखता है।" aria-label="An exploded street library. The yellow roof settles, the shelf slides home, and a child delivers a book."></canvas></div>
     <figcaption><span class="fig-no" id="fig-no">01</span><span id="plate-caption">Lower the roof.</span><span class="crosshair" aria-hidden="true"></span></figcaption>
    </figure>
   </div>
-  <div class="fold-edge"><div class="gesture"><b aria-hidden="true">↓</b><span data-zh="滚动装配，回滚拆开">Scroll to assemble · reverse to unfold</span></div>
-   <div class="positions" role="group" aria-label="Assembly positions" data-alt-zh="装配步骤">
-    <button type="button" data-step="0" aria-pressed="true"><span>01</span><i data-zh="屋顶">Roof</i></button><button type="button" data-step="1" aria-pressed="false"><span>02</span><i data-zh="层板">Shelf</i></button><button type="button" data-step="2" aria-pressed="false"><span>03</span><i data-zh="书">Book</i></button>
+  <div class="fold-edge"><div class="gesture"><b aria-hidden="true">↓</b><span data-zh="滚动装配，回滚拆开" data-ja="スクロールで組立 · 逆スクロールで展開" data-hi="जोड़ने के लिए स्क्रॉल करें · खोलने के लिए उल्टा स्क्रॉल करें">Scroll to assemble · reverse to unfold</span></div>
+   <div class="positions" role="group" aria-label="Assembly positions" data-alt-zh="装配步骤" data-alt-ja="組立ステップ" data-alt-hi="असेंबली चरण">
+    <button type="button" data-step="0" aria-pressed="true"><span>01</span><i data-zh="屋顶" data-ja="屋根" data-hi="छत">Roof</i></button><button type="button" data-step="1" aria-pressed="false"><span>02</span><i data-zh="层板" data-ja="棚板" data-hi="शेल्फ़">Shelf</i></button><button type="button" data-step="2" aria-pressed="false"><span>03</span><i data-zh="书" data-ja="本" data-hi="किताब">Book</i></button>
    </div>
   </div>
  </div>
 </section>
 <section class="cinema" id="screening" aria-labelledby="screen-title">
  <div class="section-inner">
-  <div class="section-head"><div><p class="overline"><i></i><span data-zh="双片放映">The double bill</span></p><h2 id="screen-title" data-zh="纸上放映。">On the sheet.</h2></div><span class="tech" data-zh="英文配音 ／ 英文字幕">English audio / captions</span></div>
-  <div class="bill" role="group" aria-label="Films" data-alt-zh="选择影片"><button type="button" data-film="book" aria-pressed="true"><small>A</small><span data-zh="第一本书">The First Book</span></button><button type="button" data-film="sparrows" aria-pressed="false"><small>B</small><span data-zh="午餐盒里的麻雀">Lunchbox Sparrows</span></button></div>
+  <div class="section-head"><div><p class="overline"><i></i><span data-zh="双片放映" data-ja="二本立て上映" data-hi="डबल बिल">The double bill</span></p><h2 id="screen-title" data-zh="纸上放映。" data-ja="紙面の上映。" data-hi="कागज़ पर।">On the sheet.</h2></div><span class="tech" data-zh="英文配音 ／ 英文字幕" data-ja="英語音声 ／ 英語字幕" data-hi="अंग्रेज़ी ऑडियो / कैप्शन">English audio / captions</span></div>
+  <div class="bill" role="group" aria-label="Films" data-alt-zh="选择影片" data-alt-ja="作品を選ぶ" data-alt-hi="फ़िल्म चुनें"><button type="button" data-film="book" aria-pressed="true"><small>A</small><span data-zh="第一本书" data-ja="最初の一冊" data-hi="पहली किताब">The First Book</span></button><button type="button" data-film="sparrows" aria-pressed="false"><small>B</small><span data-zh="午餐盒里的麻雀" data-ja="お弁当箱のスズメ" data-hi="लंचबॉक्स गौरैया">Lunchbox Sparrows</span></button></div>
   <div class="screen-grid"><div class="screen-art"><video id="film" controls playsinline preload="none" poster="book-still.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4"><track kind="subtitles" label="English" srclang="en" src="media/book.vtt"></video></div>
    <div class="programme"><p class="film-meta" id="film-meta">A　/　00:54.4</p><h3 id="film-name">The First Book</h3><p id="synopsis">A street library arrives flat. Its keeper fits the shelf, turns the roof and waits for someone to bring the last piece.</p>
-    <div class="chapters" id="chapters" aria-label="Chapters" data-alt-zh="影片章节"></div><a class="direct" id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4" data-zh="打开 MP4 ↗">Open MP4 ↗</a>
+    <div class="chapters" id="chapters" aria-label="Chapters" data-alt-zh="影片章节" data-alt-ja="チャプター" data-alt-hi="अध्याय"></div><a class="direct" id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4" data-zh="打开 MP4 ↗" data-ja="MP4を開く ↗" data-hi="MP4 खोलें ↗">Open MP4 ↗</a>
    </div></div>
-  <details class="transcript"><summary data-zh="英文旁白">English narration</summary><ol id="cues" lang="en"></ol></details>
+  <details class="transcript"><summary data-zh="英文旁白" data-ja="英語ナレーション" data-hi="अंग्रेज़ी नैरेशन">English narration</summary><ol id="cues" lang="en"></ol></details>
  </div>
 </section>
 <section class="sound" id="sound" aria-labelledby="sound-title"><div class="section-inner sound-grid">
- <div><p class="overline"><i></i><span data-zh="片中原声">Sound on paper</span></p><h2 id="sound-title" data-zh="听，装好了。">Hear it click.</h2>
- <p class="sound-note" data-zh="层板滑进凹槽，纸舌穿过狭缝。选一部片，可以单听 Gemini 配乐，也可以只听手里的木头、纸和转轴。">A wooden shelf slides home. A paper tab catches. Hear the Gemini score on its own, or listen just to the wood, paper and spindle.</p></div>
- <div class="sound-slip"><div class="slip-head"><img src="sparrow.webp" width="77" height="54" alt=""><label for="sound-film" data-zh="选片试听">Listen to</label><select id="sound-film"><option value="book" data-zh="第一本书">The First Book</option><option value="sparrows" data-zh="午餐盒里的麻雀">Lunchbox Sparrows</option></select></div>
- <div class="sound-choices"><button type="button" data-track="score" aria-pressed="true" data-zh="Gemini 配乐">Gemini score</button><button type="button" data-track="foley" aria-pressed="false" data-zh="动作拟音">Foley</button></div><p id="track-title" class="track-title" aria-live="polite"></p><audio id="audio" controls preload="none" aria-label="Soundtrack"></audio></div>
+ <div><p class="overline"><i></i><span data-zh="片中原声" data-ja="紙の上の音" data-hi="कागज़ पर ध्वनि">Sound on paper</span></p><h2 id="sound-title" data-zh="听，装好了。" data-ja="はまる音を聴く。" data-hi="क्लिक की आवाज़ सुनें।">Hear it click.</h2>
+ <p class="sound-note" data-zh="层板滑进凹槽，纸舌穿过狭缝。选一部片，可以单听 Gemini 配乐，也可以只听手里的木头、纸和转轴。" data-ja="木の棚が収まり、紙のツメが引っかかる。Gemini のスコア単体でも、木や紙、軸のフォーリーだけでも聴けます。" data-hi="लकड़ी का शेल्फ़ अपनी जगह बैठता है। कागज़ की टैब फँसती है। Gemini संगीत अकेले सुनें, या केवल लकड़ी, कागज़ और धुरी की आवाज़ें सुनें।">A wooden shelf slides home. A paper tab catches. Hear the Gemini score on its own, or listen just to the wood, paper and spindle.</p></div>
+ <div class="sound-slip"><div class="slip-head"><img src="sparrow.webp" width="77" height="54" alt=""><label for="sound-film" data-zh="选片试听" data-ja="作品を選ぶ" data-hi="सुनें">Listen to</label><select id="sound-film"><option value="book" data-zh="第一本书" data-ja="最初の一冊" data-hi="पहली किताब">The First Book</option><option value="sparrows" data-zh="午餐盒里的麻雀" data-ja="お弁当箱のスズメ" data-hi="लंचबॉक्स गौरैया">Lunchbox Sparrows</option></select></div>
+ <div class="sound-choices"><button type="button" data-track="score" aria-pressed="true" data-zh="Gemini 配乐" data-ja="Gemini スコア" data-hi="Gemini संगीत">Gemini score</button><button type="button" data-track="foley" aria-pressed="false" data-zh="动作拟音" data-ja="フォーリー" data-hi="फ़ॉली">Foley</button></div><p id="track-title" class="track-title" aria-live="polite"></p><audio id="audio" controls preload="none" aria-label="Soundtrack"></audio></div>
  </div></section>
-<footer class="section-inner"><details id="make"><summary data-zh="用这个风格拍一部片">Make a foldout film</summary><film-agent-start style-id="foldout-manual"></film-agent-start></details>
- <p class="credit"><span data-zh="等轴投影、人物与手部画法改编自 LemoLab 的 Instruction Manual。两片配乐由 Google Gemini 生成，拟音使用木头、纸张、金属和水的录音。">The isometric projection, figures and hands adapt LemoLab’s Instruction Manual. Google Gemini generated both scores. The Foley uses recordings of wood, paper, metal and water.</span> <a href="https://lemomo-ai.github.io/lemo-opuscar/styles/instruction-manual/" data-zh="风格原作 ↗">Style reference ↗</a> · <a href="media/sound-credits.html" data-zh="拟音录音署名 ↗">Foley recording credits ↗</a></p>
- <div class="colophon"><a data-home href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a><a href="#journey" data-zh="回到折页 ↑">Back to the fold ↑</a></div>
+<footer class="section-inner"><details id="make"><summary data-zh="用这个风格拍一部片" data-ja="このスタイルで映画を作る" data-hi="इस शैली में फ़िल्म बनाएँ">Make a foldout film</summary><film-agent-start style-id="foldout-manual"></film-agent-start></details>
+ <p class="credit"><span data-zh="等轴投影、人物与手部画法改编自 LemoLab 的 Instruction Manual。两片配乐由 Google Gemini 生成，拟音使用木头、纸张、金属和水的录音。" data-ja="等角投影、人物と手の作画は LemoLab の Instruction Manual を翻案。両作品の音楽は Google Gemini で生成し、フォーリーには木・紙・金属・水の録音を使用しています。" data-hi="आइसोमेट्रिक प्रोजेक्शन, आकृतियाँ और हाथ LemoLab के Instruction Manual से रूपांतरित हैं। दोनों संगीत Google Gemini से बने हैं। फ़ॉली में लकड़ी, कागज़, धातु और पानी की रिकॉर्डिंग हैं।">The isometric projection, figures and hands adapt LemoLab’s Instruction Manual. Google Gemini generated both scores. The Foley uses recordings of wood, paper, metal and water.</span> <a href="https://lemomo-ai.github.io/lemo-opuscar/styles/instruction-manual/" data-zh="风格原作 ↗" data-ja="スタイル参考 ↗" data-hi="शैली संदर्भ ↗">Style reference ↗</a> · <a href="media/sound-credits.html" data-zh="拟音录音署名 ↗" data-ja="フォーリー録音クレジット ↗" data-hi="फ़ॉली रिकॉर्डिंग श्रेय ↗">Foley recording credits ↗</a></p>
+ <div class="colophon"><a data-home href="../../../?lang=en#library" data-zh="← 全部风格" data-ja="← すべてのスタイル" data-hi="← सभी शैलियाँ">← All styles</a><a href="#journey" data-zh="回到折页 ↑" data-ja="折り返しへ戻る ↑" data-hi="तह पर लौटें ↑">Back to the fold ↑</a></div>
 </footer>
 </main>
 </body></html>

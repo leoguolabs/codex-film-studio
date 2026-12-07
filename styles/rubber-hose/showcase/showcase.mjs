@@ -1,7 +1,18 @@
 const byId = (id) => document.getElementById(id);
 const all = (query) => [...document.querySelectorAll(query)];
 const url = new URL(location.href);
-let language = url.searchParams.get("lang") === "zh" ? "zh" : "en";
+const LANGS = ["en", "zh", "ja", "hi"];
+const HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", hi: "hi" };
+function resolveLang() {
+  const q = url.searchParams.get("lang");
+  if (LANGS.includes(q)) return q;
+  try {
+    const s = localStorage.getItem("codex-film-lang");
+    if (LANGS.includes(s)) return s;
+  } catch {}
+  return "en";
+}
+let language = resolveLang();
 let filmId = url.searchParams.get("film") === "soda" ? "soda" : "dot";
 let audioId = filmId,
   stem = "score",
@@ -17,7 +28,7 @@ const translations = all("[data-zh]").map((element) => [
   element,
   element.innerHTML,
 ]);
-const choose = (en, zh) => (language === "zh" ? zh : en);
+const choose = (map) => map[language] || map.en;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const sheets = ["dot-0.webp", "dot-1.webp", "soda-0.webp", "soda-1.webp"].map(
@@ -34,31 +45,51 @@ const sheets = ["dot-0.webp", "dot-1.webp", "soda-0.webp", "soda-1.webp"].map(
 );
 const posters = { dot: "dot-screen.webp", soda: "soda-screen.webp" };
 const acts = [
-  [
-    "Act I",
-    "第一幕",
-    "Mind the Dot!",
-    "当心那颗点！",
-    "Keep an eye on the glove. How far can one arm stretch?",
-    "看住白手套。这条胳膊究竟能伸多长？",
-  ],
-  [
-    "Act II",
-    "第二幕",
-    "Soda Serenade",
-    "汽水小夜曲",
-    "The trumpet vine takes the tune. Down front, three pairs of feet answer.",
-    "喇叭花吹起曲子。看柜台前排，三双脚怎样接上它的拍子。",
-  ],
+  {
+    number: { en: "Act I", zh: "第一幕", ja: "第一幕", hi: "अंक I" },
+    title: { en: "Mind the Dot!", zh: "当心那颗点！", ja: "その点に気をつけて！", hi: "उस बिंदु से सावधान!" },
+    gag: {
+      en: "Keep an eye on the glove. How far can one arm stretch?",
+      zh: "看住白手套。这条胳膊究竟能伸多长？",
+      ja: "白い手袋から目を離さないで。腕はどこまで伸びるでしょう？",
+      hi: "दस्ताने पर नज़र रखें। एक बाँह कितनी दूर तक खिंच सकती है?",
+    },
+  },
+  {
+    number: { en: "Act II", zh: "第二幕", ja: "第二幕", hi: "अंक II" },
+    title: { en: "Soda Serenade", zh: "汽水小夜曲", ja: "ソーダ・セレナーデ", hi: "सोडा सेरेनेड" },
+    gag: {
+      en: "The trumpet vine takes the tune. Down front, three pairs of feet answer.",
+      zh: "喇叭花吹起曲子。看柜台前排，三双脚怎样接上它的拍子。",
+      ja: "トランペットの花がメロディを吹くと、前列の3組の足が拍子で応えます。",
+      hi: "तुरही की बेल धुन छेड़ती है। सामने तीन जोड़ी पैर ताल में जवाब देते हैं।",
+    },
+  },
 ];
+const filmI18n = {
+  dot: {
+    title: { ja: "その点に気をつけて！", hi: "उस बिंदु से सावधान!" },
+    synopsis: {
+      ja: "いたずらな句読点がページから逃げ出し、事務用スタンプが白い手袋を伸ばして部屋じゅうを追いかけます。",
+      hi: "एक शरारती बिंदु पन्ने से भाग निकलता है और दफ़्तर की मुहर पूरे कमरे में उसका पीछा करती है।",
+    },
+  },
+  soda: {
+    title: { ja: "ソーダ・セレナーデ", hi: "सोडा सेरेनेड" },
+    synopsis: {
+      ja: "閉店後のソーダファウンテンで、サイフォン瓶がタクトを振ると、カウンターの道具たちがスウィングを奏で始めます。",
+      hi: "बंद होने के बाद सोडा फ़ाउंटेन में साइफ़न की बोतल बैंड शुरू करती है और काउंटर की हर चीज़ झूम उठती है।",
+    },
+  },
+};
 let drawn = -1,
   act = -1,
   scheduled = false;
 function drawAct(number) {
   const words = acts[number];
-  byId("act-number").textContent = choose(words[0], words[1]);
-  byId("act-title").textContent = choose(words[2], words[3]);
-  byId("act-gag").textContent = choose(words[4], words[5]);
+  byId("act-number").textContent = choose(words.number);
+  byId("act-title").textContent = choose(words.title);
+  byId("act-gag").textContent = choose(words.gag);
 }
 function project() {
   scheduled = false;
@@ -130,12 +161,21 @@ function setParam(key, value) {
 function filmText() {
   const f = films.find((item) => item.id === filmId);
   if (!f) return;
-  byId("film-title").textContent = choose(f.title, f.titleZh);
-  byId("synopsis").textContent = choose(f.synopsis, f.synopsisZh);
+  const extra = filmI18n[f.id] || {};
+  const titleText =
+    language === "zh"
+      ? f.titleZh
+      : (extra.title && extra.title[language]) || f.title;
+  const synopsisText =
+    language === "zh"
+      ? f.synopsisZh
+      : (extra.synopsis && extra.synopsis[language]) || f.synopsis;
+  byId("film-title").textContent = titleText;
+  byId("synopsis").textContent = synopsisText;
   byId("runtime").textContent =
     timestamp(f.seconds) + (f.seconds % 1 ? ".5" : "") + " · 24 FPS";
   byId("print-file").href = f.video;
-  video.setAttribute("aria-label", choose(f.title, f.titleZh));
+  video.setAttribute("aria-label", titleText);
   all("[data-film]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.film === f.id)),
   );
@@ -146,7 +186,7 @@ function filmText() {
         time = document.createElement("time");
       button.type = "button";
       time.textContent = timestamp(seconds);
-      button.append(time, choose(en, zh));
+      button.append(time, language === "zh" ? zh : en);
       button.onclick = () => {
         if (video.readyState >= 1) video.currentTime = seconds;
         else pendingSeek = seconds;
@@ -197,36 +237,51 @@ function changeFilm() {
   filmText();
 }
 function translate() {
-  document.documentElement.lang = choose("en", "zh-CN");
-  document.title = choose(
-    "Rubber Hose Matinee · Codex Film Studio",
-    "橡皮管动画小剧场 · Codex Film Studio",
-  );
-  translations.forEach(([el, en]) => {
-    if (language === "zh") el.textContent = el.dataset.zh;
-    else el.innerHTML = en;
+  document.documentElement.lang = HTML_LANG[language] || "en";
+  document.title = choose({
+    en: "Rubber Hose Matinee · Codex Film Studio",
+    zh: "橡皮管动画小剧场 · Codex Film Studio",
+    ja: "ラバーホース・マチネ · Codex Film Studio",
+    hi: "रबर होज़ मैटिनी · Codex Film Studio",
   });
-  byId("language").textContent = choose("中文", "English");
-  byId("language").lang = choose("zh-CN", "en");
+  translations.forEach(([el, en]) => {
+    if (language === "en") el.innerHTML = en;
+    else el.textContent = el.dataset[language] || el.textContent;
+  });
+  all("[data-lang]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === language)),
+  );
   all("[data-library]").forEach(
     (a) => (a.href = "../../../?lang=" + language + "#library"),
   );
   document.querySelector("[data-home]").href = "../../../?lang=" + language;
   document
     .querySelector(".bill-switch")
-    .setAttribute("aria-label", choose("Films", "选择影片"));
+    .setAttribute(
+      "aria-label",
+      choose({ en: "Films", zh: "选择影片", ja: "作品を選ぶ", hi: "फ़िल्में" }),
+    );
   document
     .querySelector(".stems")
-    .setAttribute("aria-label", choose("Sound tracks", "选择音轨"));
+    .setAttribute(
+      "aria-label",
+      choose({ en: "Sound tracks", zh: "选择音轨", ja: "音声トラック", hi: "ऑडियो ट्रैक" }),
+    );
   byId("record-film").value = audioId;
   filmText();
   drawAct(Math.max(act, 0));
 }
-byId("language").onclick = () => {
-  language = choose("zh", "en");
-  setParam("lang", language);
-  translate();
-};
+all("[data-lang]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      language = b.dataset.lang;
+      try {
+        localStorage.setItem("codex-film-lang", language);
+      } catch {}
+      setParam("lang", language);
+      translate();
+    }),
+);
 all("[data-film]").forEach(
   (b) =>
     (b.onclick = () => {
@@ -271,9 +326,11 @@ try {
   changeFilm();
 } catch {
   const link = byId("print-file");
-  byId("synopsis").textContent = choose(
-    "The programme could not load. The film file is available below.",
-    "节目单暂时无法载入，可通过下方链接打开影片。",
-  );
+  byId("synopsis").textContent = choose({
+    en: "The programme could not load. The film file is available below.",
+    zh: "节目单暂时无法载入，可通过下方链接打开影片。",
+    ja: "プログラムを読み込めませんでした。下のリンクから映像ファイルを開けます。",
+    hi: "कार्यक्रम लोड नहीं हो सका। फ़िल्म फ़ाइल नीचे उपलब्ध है।",
+  });
   link.hidden = false;
 }

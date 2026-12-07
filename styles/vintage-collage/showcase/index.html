@@ -15,16 +15,16 @@
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
   </head>
   <body>
-    <a class="skip" href="#screening" data-zh="跳至放映室">Skip to the films</a>
+    <a class="skip" href="#screening" data-zh="跳至放映室" data-ja="作品へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <nav class="mast" aria-label="Navigation">
       <a class="studio" href="../../../?lang=en#library"
         ><img src="../../../catalog/brand/studio-logo.svg" width="34" height="34" alt="" />Codex Film
         Studio</a
       >
       <div>
-        <a class="library" href="../../../?lang=en#library" data-zh="全部风格">All styles</a
-        ><a href="#screening" data-zh="放映室">Screening room</a
-        ><a id="language" href="?lang=zh" lang="zh">中文</a>
+        <a class="library" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a
+        ><a href="#screening" data-zh="放映室" data-ja="試写室" data-hi="स्क्रीनिंग रूम">Screening room</a
+        ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
       </div>
     </nav>
     <main>
@@ -34,22 +34,22 @@
             <div class="spread">
               <header class="opening">
                 <p class="medium">
-                  <i aria-hidden="true"></i><span data-zh="复古版画拼贴">Vintage engraving collage</span>
+                  <i aria-hidden="true"></i><span data-zh="复古版画拼贴" data-ja="ヴィンテージ銅版コラージュ" data-hi="विंटेज उत्कीर्णन कोलाज">Vintage engraving collage</span>
                 </p>
                 <h1 id="cover-title">
-                  <span data-zh="版画">The Engraver’s</span><em data-zh="珍奇柜">Cabinet</em>
+                  <span data-zh="版画" data-ja="銅版画家の" data-hi="उत्कीर्णक की">The Engraver’s</span><em data-zh="珍奇柜" data-ja="珍品棚" data-hi="अलमारी">Cabinet</em>
                 </h1>
                 <div class="specimen-copy">
                   <p class="folio-line">
                     <span id="roman">PL. I</span><i></i
-                    ><span id="chapter-name" data-zh="贝壳">The shell</span>
+                    ><span id="chapter-name" data-zh="贝壳" data-ja="貝殻" data-hi="शंख">The shell</span>
                   </p>
-                  <p id="caption" data-zh="贝壳从书页上揭起，原处留下一枚淡淡的印迹。">
+                  <p id="caption" data-zh="贝壳从书页上揭起，原处留下一枚淡淡的印迹。" data-ja="紙面から貝殻をめくると、淡い刷り跡が残ります。" data-hi="पन्ने से शंख उठाएँ। पीछे एक हल्की छाप रह जाती है।">
                     Lift the shell from its page. A pale impression stays behind.
                   </p>
                 </div>
                 <a class="watch" href="#screening"
-                  ><span aria-hidden="true">▶</span><span data-zh="看四部短片">Watch the four films</span></a
+                  ><span aria-hidden="true">▶</span><span data-zh="看四部短片" data-ja="4本の短編を見る" data-hi="चारों फ़िल्में देखें">Watch the four films</span></a
                 >
               </header>
               <figure class="plate-window" aria-labelledby="plate-caption">
@@ -61,26 +61,28 @@
                     height="600"
                     role="img"
                     data-aria-zh="鹦鹉螺图版翻转，三个壳腔揭起；专利图里的别针臂穿过布料，落入针扣。"
+                    data-aria-ja="オウムガイの銅版が裏返り3つの房が浮き上がる。特許図の安全ピンが布を通り留め具に収まる。"
+                    data-aria-hi="नॉटिलस उत्कीर्णन पलटता है और तीन कक्ष उठते हैं। फिर पेटेंट चित्र में पिन कपड़े से गुजरकर हुक में टिकती है।"
                     aria-label="A nautilus engraving turns to reveal three loose chambers. A patent drawing then shows the pin passing through cloth and settling inside its catch."
                   ></canvas>
                 </div>
                 <figcaption id="plate-caption">
                   <span id="specimen-name" lang="la">Nautilus pompilius</span
-                  ><span id="specimen-source" data-zh="贝瓦莱 · 1868">Bevalet · 1868</span>
+                  ><span id="specimen-source" data-zh="贝瓦莱 · 1868" data-ja="ベヴァレ · 1868" data-hi="बेवालेट · 1868">Bevalet · 1868</span>
                 </figcaption>
               </figure>
             </div>
             <div class="folio-foot">
               <div class="scroll-hint">
-                <b aria-hidden="true">↓</b><span data-zh="滚动翻动图版">Scroll to turn the plates</span>
+                <b aria-hidden="true">↓</b><span data-zh="滚动翻动图版" data-ja="スクロールで図版をめくる" data-hi="प्लेटें पलटने के लिए स्क्रॉल करें">Scroll to turn the plates</span>
               </div>
-              <div class="indexes" role="group" aria-label="Go to a plate" data-aria-zh="选择图版">
-                <button data-stop="0" aria-pressed="true"><i>I</i><span data-zh="揭壳">Lift</span></button>
+              <div class="indexes" role="group" aria-label="Go to a plate" data-aria-zh="选择图版" data-aria-ja="図版を選ぶ" data-aria-hi="प्लेट चुनें">
+                <button data-stop="0" aria-pressed="true"><i>I</i><span data-zh="揭壳" data-ja="めくる" data-hi="उठाना">Lift</span></button>
                 <button data-stop="0.57" aria-pressed="false">
-                  <i>II</i><span data-zh="剖面">Section</span>
+                  <i>II</i><span data-zh="剖面" data-ja="断面" data-hi="अनुभाग">Section</span>
                 </button>
                 <button data-stop="0.97" aria-pressed="false">
-                  <i>III</i><span data-zh="合扣">Catch</span>
+                  <i>III</i><span data-zh="合扣" data-ja="留め具" data-hi="हुक">Catch</span>
                 </button>
               </div>
             </div>
@@ -94,10 +96,10 @@
         <div class="inside">
           <header class="screen-head">
             <div>
-              <p class="smalltype" data-zh="馆藏影片">The film collection</p>
-              <h2 id="screen-title" data-zh="纸上放映室">The screening room</h2>
+              <p class="smalltype" data-zh="馆藏影片" data-ja="収蔵作品" data-hi="फ़िल्म संग्रह">The film collection</p>
+              <h2 id="screen-title" data-zh="纸上放映室" data-ja="試写室" data-hi="स्क्रीनिंग रूम">The screening room</h2>
             </div>
-            <p data-zh="四部短片 · 英文旁白与字幕">Four films · English voice &amp; captions</p>
+            <p data-zh="四部短片 · 英文旁白与字幕" data-ja="4本の短編 · 英語音声・字幕" data-hi="चार फ़िल्में · अंग्रेज़ी स्वर व उपशीर्षक">Four films · English voice &amp; captions</p>
           </header>
           <div class="projection">
             <div class="projector">
@@ -121,17 +123,19 @@
                   id="download"
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus.mp4"
                   data-zh="下载成片 ↓"
+                  data-ja="映像をダウンロード ↓"
+                  data-hi="फ़िल्म डाउनलोड करें ↓"
                   >Download film ↓</a
                 >
               </div>
             </div>
             <div class="programme">
-              <div id="films" role="group" aria-label="Select a film" data-aria-zh="选择一部影片"></div>
+              <div id="films" role="group" aria-label="Select a film" data-aria-zh="选择一部影片" data-aria-ja="作品を選ぶ" data-aria-hi="फ़िल्म चुनें"></div>
               <p id="synopsis"></p>
             </div>
           </div>
           <div class="chapters">
-            <span class="smalltype" data-zh="跳到这一幕">Find a scene</span>
+            <span class="smalltype" data-zh="跳到这一幕" data-ja="場面を選ぶ" data-hi="दृश्य चुनें">Find a scene</span>
             <div id="chapters"></div>
           </div>
           <noscript
@@ -149,25 +153,25 @@
         <div class="inside listening-grid">
           <div class="listening-copy">
             <p class="medium">
-              <i aria-hidden="true"></i><span data-zh="原声与拟音">Music &amp; Foley</span>
+              <i aria-hidden="true"></i><span data-zh="原声与拟音" data-ja="音楽とフォーリー" data-hi="संगीत और फ़ोली">Music &amp; Foley</span>
             </p>
             <h2 id="sound-title">
-              <span data-zh="听纸的">Listen to</span><br />
-              <em data-zh="声音">the paper.</em>
+              <span data-zh="听纸的" data-ja="紙の音を" data-hi="सुनें">Listen to</span><br />
+              <em data-zh="声音" data-ja="聴く。" data-hi="काग़ज़ की आवाज़।">the paper.</em>
             </h2>
             <p id="sound-note"></p>
             <div class="sound-links">
-              <a href="#screening" data-zh="另选一部片 ↑">Choose another film ↑</a>
+              <a href="#screening" data-zh="另选一部片 ↑" data-ja="別の作品を選ぶ ↑" data-hi="दूसरी फ़िल्म चुनें ↑">Choose another film ↑</a>
             </div>
           </div>
           <div class="sound-slip">
             <div class="smalltype">
-              <span data-zh="当前影片">On the turntable</span><i aria-hidden="true"></i>
+              <span data-zh="当前影片" data-ja="再生中の作品" data-hi="वर्तमान फ़िल्म">On the turntable</span><i aria-hidden="true"></i>
             </div>
             <h3 id="sound-film-title">The Last Room</h3>
-            <div class="tracks" role="group" aria-label="Sound track" data-aria-zh="选择声轨">
-              <button type="button" data-stem="score" aria-pressed="true" data-zh="配乐">Score</button>
-              <button type="button" data-stem="foley" aria-pressed="false" data-zh="拟音">Foley</button>
+            <div class="tracks" role="group" aria-label="Sound track" data-aria-zh="选择声轨" data-aria-ja="トラック選択" data-aria-hi="ऑडियो ट्रैक">
+              <button type="button" data-stem="score" aria-pressed="true" data-zh="配乐" data-ja="音楽" data-hi="संगीत">Score</button>
+              <button type="button" data-stem="foley" aria-pressed="false" data-zh="拟音" data-ja="フォーリー" data-hi="फ़ोली">Foley</button>
             </div>
             <p id="track-name"></p>
             <audio id="audio" controls preload="none" aria-label="Selected soundtrack"></audio>
@@ -177,9 +181,11 @@
       <footer class="colophon">
         <div class="inside">
           <details>
-            <summary data-zh="原始图版与制作手记">Prints &amp; production notes</summary>
+            <summary data-zh="原始图版与制作手记" data-ja="原版図と制作ノート" data-hi="मूल प्लेटें और निर्माण नोट्स">Prints &amp; production notes</summary>
             <p
               data-zh="贝壳外观出自查尔斯·贝瓦莱 1868 年为《海洋世界》刻制的插图。翻过纸片，露出金斯利《通俗自然史》中的鹦鹉螺剖面。别针的弹簧、针臂和针扣则来自沃尔特·亨特 1849 年美国专利中的同一根金属丝。"
+              data-ja="貝殻の外観はシャルル・ベヴァレが1868年の『The Ocean World』のために彫った銅版画。裏返すとキングズリー『Popular Natural History』の断面図が現れます。安全ピンのばね・針・留め具はウォルター・ハントの1849年米国特許の1本の針金に由来します。"
+              data-hi="चार्ल्स बेवालेट ने 1868 में 'द ओशन वर्ल्ड' के लिए शंख उकेरा था। इसे पलटने पर किंग्सले की 'पॉपुलर नेचुरल हिस्ट्री' का अनुभाग दिखता है। पिन का स्प्रिंग, भुजा और हुक वॉल्टर हंट के 1849 अमेरिकी पेटेंट के एक ही तार से बने हैं।"
             >
               Charles Bevalet engraved the shell for The Ocean World in 1868. Turn it over to find the section
               from Kingsley’s Popular Natural History. The pin’s spring, arm and catch belong to the same wire
@@ -189,46 +195,52 @@
               <a
                 href="https://commons.wikimedia.org/wiki/File:FMIB_50406_Shell_of_Nautilus_pompilius_(Linnaeus).jpeg"
                 data-zh="贝壳原图 ↗"
+                data-ja="貝殻の銅版画 ↗"
+                data-hi="शंख उत्कीर्णन ↗"
                 >Shell engraving ↗</a
-              ><a href="https://commons.wikimedia.org/wiki/File:Nautilus-pompilius.svg" data-zh="剖面原图 ↗"
+              ><a href="https://commons.wikimedia.org/wiki/File:Nautilus-pompilius.svg" data-zh="剖面原图 ↗" data-ja="断面図 ↗" data-hi="शंख अनुभाग ↗"
                 >Shell section ↗</a
-              ><a href="https://patents.google.com/patent/US6281A/en" data-zh="别针专利 ↗"
+              ><a href="https://patents.google.com/patent/US6281A/en" data-zh="别针专利 ↗" data-ja="安全ピン特許 ↗" data-hi="पिन पेटेंट ↗"
                 >Dress-pin patent ↗</a
-              ><a href="https://www.loc.gov/item/97502309/" data-zh="奔马图版 ↗">Horse plates ↗</a
-              ><a href="https://digital.sciencehistory.org/works/bk128c17q" data-zh="跳蚤折页 ↗"
+              ><a href="https://www.loc.gov/item/97502309/" data-zh="奔马图版 ↗" data-ja="奔馬の図版 ↗" data-hi="घोड़े की प्लेटें ↗">Horse plates ↗</a
+              ><a href="https://digital.sciencehistory.org/works/bk128c17q" data-zh="跳蚤折页 ↗" data-ja="ノミの折り込み図 ↗" data-hi="पिस्सू फ़ोल्डआउट ↗"
                 >Flea foldout ↗</a
               >
             </p>
             <p
               data-zh="四部影片的配乐由 Google Gemini 生成。鹦鹉螺和别针的拟音取自 OwlishMedia、OwlStorm 和 rubberduck 的纸张、布料及金属录音。"
+              data-ja="4作品の音楽は Google Gemini で生成。貝殻と安全ピンのフォーリーには OwlishMedia、OwlStorm、rubberduck による紙・布・金属の録音を使用しています。"
+              data-hi="चारों फ़िल्मों का संगीत Google Gemini ने बनाया है। शंख और पिन की फ़िल्मों में OwlishMedia, OwlStorm और rubberduck की काग़ज़, कपड़े व धातु की रिकॉर्डिंग हैं।"
             >
               Google Gemini generated the four scores. The shell and pin films use recordings of paper, cloth
               and metal from OwlishMedia, OwlStorm and rubberduck.
             </p>
             <p class="sources">
-              <a href="https://opengameart.org/content/sound-effects-pack" data-zh="纸张与布料录音 ↗"
+              <a href="https://opengameart.org/content/sound-effects-pack" data-zh="纸张与布料录音 ↗" data-ja="紙と布の録音 ↗" data-hi="काग़ज़ व कपड़े की रिकॉर्डिंग ↗"
                 >Paper and cloth recordings ↗</a
-              ><a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx" data-zh="金属录音 ↗"
+              ><a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx" data-zh="金属录音 ↗" data-ja="金属音の録音 ↗" data-hi="धातु की रिकॉर्डिंग ↗"
                 >Metal recordings ↗</a
               ><a
                 href="https://lemomo-ai.github.io/lemo-opuscar/styles/vintage-collage/"
                 data-zh="LemoLab 风格原作 ↗"
+                data-ja="LemoLab スタイル参照 ↗"
+                data-hi="LemoLab शैली संदर्भ ↗"
                 >LemoLab style reference ↗</a
               >
             </p>
           </details>
           <details>
-            <summary data-zh="英文旁白全文">Read the selected film’s narration</summary>
+            <summary data-zh="英文旁白全文" data-ja="選択中作品の英語ナレーション" data-hi="चयनित फ़िल्म का नैरेशन पढ़ें">Read the selected film’s narration</summary>
             <div id="transcript"></div>
           </details>
           <details>
-            <summary data-zh="制作一部复古版画拼贴短片">Make a vintage engraving collage film</summary>
+            <summary data-zh="制作一部复古版画拼贴短片" data-ja="ヴィンテージ銅版コラージュ作品を作る" data-hi="विंटेज उत्कीर्णन कोलाज फ़िल्म बनाएँ">Make a vintage engraving collage film</summary>
             <film-agent-start style-id="vintage-collage"></film-agent-start>
           </details>
           <div class="foot-links">
-            <a id="legacy" href="moving-plate.html?lang=en" data-zh="拨动旧图版：奔马与跳蚤 ↗"
+            <a id="legacy" href="moving-plate.html?lang=en" data-zh="拨动旧图版：奔马与跳蚤 ↗" data-ja="旧図版を開く：奔馬とノミ ↗" data-hi="घोड़े की प्लेटें व पिस्सू फ़ोल्डआउट देखें ↗"
               >Turn the horse plates &amp; flea foldout ↗</a
-            ><a href="#press" data-zh="回到珍奇柜 ↑">Return to the cabinet ↑</a>
+            ><a href="#press" data-zh="回到珍奇柜 ↑" data-ja="珍品棚へ戻る ↑" data-hi="अलमारी पर लौटें ↑">Return to the cabinet ↑</a>
           </div>
         </div>
       </footer>

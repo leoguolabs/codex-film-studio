@@ -22,8 +22,25 @@
   --light: #f7efd9;
   --teal: #2c6967;
   --line: #675d4b;
-  --serif: Fell, Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
-  --mono: CourierPrint, 'Courier New', 'PingFang SC', monospace;
+  --serif: Fell, Georgia, 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif Devanagari', 'Noto Serif CJK SC', serif;
+  --mono: CourierPrint, 'Courier New', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari', 'Kohinoor Devanagari', monospace;
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lang-switch button {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  font: 12px/1.2 var(--mono);
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--light);
+  border-color: var(--ink);
 }
 * {
   box-sizing: border-box;

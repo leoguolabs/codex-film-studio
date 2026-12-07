@@ -31,6 +31,73 @@ const zh = {
   footer:'为下一个故事，找到自己的视觉语言。'
 };
 Object.assign(en,{pause:'Pause Ⅱ',replay:'Replay ↺',copied:'Command copied',copyFailed:'Select and copy the command above.'});
+const ja = {
+  skip:'映画へスキップ', navigation:'メインナビゲーション', language:'表示言語', navStudy:'スタイル習作', navMake:'映画を作る', allStyles:'すべてのスタイル ↗',
+  styleName:'LiDAR Survey · 点群測量', discipline:'点群 → 地表 → 根拠', title:'隠された地表を<br><em>読み解く。</em>',
+  intro:'ひとつの反射点から空間へ入る。樹冠をはぎ取り、斜光のもとで地形を浮かび上がらせ、そのかたちを明らかにする。', explore:'完成映像を見る ↓',
+  studyTitle:'測量ウィンドウ', studyType:'合成スタイル習作 / 20秒 / 無音', instrument:'LIDAR / マテリアルラボ', dataLabel:'データ種別', synthetic:'合成データ',
+  viewportNote:'造形と動きの習作 · 実測データではありません', canvas:'合成地形の習作：点群、樹冠除去、地表の出現、断面。下の操作で探索できます。',
+  play:'習作を再生 ▷', pause:'一時停止 Ⅱ', replay:'もう一度再生 ↺', restart:'最初から再生', timeline:'習作タイムライン', chapters:'習作チャプター',
+  chapter0:'点群へ入る',chapter1:'樹冠をはぐ',chapter2:'地表を現す',chapter3:'断面をとる',chapter4:'文脈を戻す',
+  studyNote:'本スタイルのオリジナル手続き型習作です。地形と植生は合成であり、実在の場所の測量ではありません。',
+  grammarEyebrow:'01 / 視覚言語',grammarTitle:'静かな場。<br>精密な顕現。',grammarIntro:'カメラが空間を発見し、切断面が層を分ける。ひとつの確かな読み取りが、画面に留まる理由を与える。',
+  rule1Title:'反射点の位置を誠実に保つ。',rule1:'測量映画では、すべての点を測定位置のまま保つ。疎な領域や欠落も根拠の一部となる。',
+  rule2Title:'層の変化で語る。',rule2:'走査前線、下降する樹冠カット、斜光に浮かぶ地表。各遷移が空間関係を説明する。',
+  rule3Title:'ひとつの読み取りを保つ。',rule3:'細い断面線と固定ラベルを用いる。数値のそばに出典と手法を残し、誇張表示があれば明記する。',
+  swatch0:'背景',swatch1:'反射点',swatch2:'地表',swatch3:'前線',swatch4:'読取値',
+  makeEyebrow:'02 / 自分の作品を作る',makeTitle:'あなたの場所。<br>新しい視点。',makeIntro:'場所、問い、測量データを持ち込み、データが実際に示せるものを軸に映画を組み立てる。',
+  repoLabel:'GITHUBでプロジェクトを取得',guide:'スタイルガイドを読む ↗',copy:'コマンドをコピー',copied:'コピーしました',copyFailed:'上のコマンドを選択してコピーしてください。',
+  promptEyebrow:'CODEXで試す',prompt:'提供する場所と測量データをもとにLiDAR Survey映画を作成してください。実測点群、意図的な樹冠除去、斜光の地表、明快な断面を用い、根拠が支える内容を説明してください。カメラ・ナレーション・音をひとつのタイムラインに揃え、検証と改善を行ってください。',
+  fullPrompt:'再利用プロンプトを開く ↗',packageNote:'スタイルガイド、空白の測量・タイムライン仕様、共通制作手法を収録。新しい作品には独自のデータ、レンダラー、音声が必要です。',
+  notesEyebrow:'03 / スタジオノート',notesTitle:'ひとつの反射点から<br>ひとつの根拠へ。',
+  note1Title:'まず地盤を確かめる。',note1:'出典、測量日、許諾、分類、単位、座標系を記録し、実測と解釈を分ける。',
+  note2Title:'ひとつの共通クロック。',note2:'周回、切断面、ラベル、静かな間、地表の出現を同時に計画する。微細な刻みと掃引音が空間変化に寄り添う。',
+  note3Title:'出力サイズで確認する。',note3:'エンコード済み映像で点の明瞭さ、遮蔽、ラベル保持、カメラワークを点検し、ナレーションとミックスを別に聴く。',
+  starter:'スターターを見る ↗',director:'演出ガイド ↗',production:'制作ガイド ↗',
+  creditsEyebrow:'04 / 参考資料とクレジット',creditsTitle:'近づいて見るための言語。',
+  creditsBody:'LemoLab / Lemomo の lemo-opuscar における LiDAR Survey の視覚文法（固定反射点、分類除去、連続カメラ、精密測定）に着想を得ています。本ページのインタラクティブ習作と地形は独自に制作しました。',
+  reference:'オリジナルスタイルと映像を見る ↗',provenance:'出典とライセンス ↗',
+  fontNote:'Barlow Project Authors の Barlow Condensed および IBM の IBM Plex Mono を SIL Open Font License のもとでセルフホストしています。',
+  footer:'次の物語のための視覚言語。'
+};
+const hi = {
+  skip:'फ़िल्मों पर जाएँ', navigation:'मुख्य नेविगेशन', language:'पृष्ठ भाषा', navStudy:'शैली अध्ययन', navMake:'फ़िल्म बनाएँ', allStyles:'सभी शैलियाँ ↗',
+  styleName:'LiDAR Survey · लिडार सर्वेक्षण', discipline:'बिंदु → सतह → प्रमाण', title:'छिपी हुई ज़मीन को<br><em>पढ़ें।</em>',
+  intro:'एक-एक रिटर्न से भूदृश्य उभरता है। पेड़ों की छतरी हटाएँ, तिरछी रोशनी में सतह देखें और स्थान का आकार समझें।', explore:'फ़िल्में देखें ↓',
+  studyTitle:'सर्वेक्षण विंडो', studyType:'सिंथेटिक शैली अध्ययन / 20 सेकंड / मूक', instrument:'LIDAR / मटेरियल लैब', dataLabel:'डेटा प्रकार', synthetic:'सिंथेटिक',
+  viewportNote:'केवल रूप व गति · कोई वास्तविक माप नहीं', canvas:'सिंथेटिक भूभाग अध्ययन: पॉइंट क्लाउड, कैनोपी हटाना, सतह और सेक्शन। नीचे के नियंत्रणों से देखें।',
+  play:'अध्ययन चलाएँ ▷', pause:'रोकें Ⅱ', replay:'फिर चलाएँ ↺', restart:'पुनः आरंभ', timeline:'अध्ययन समयरेखा', chapters:'अध्ययन अध्याय',
+  chapter0:'रिटर्न में प्रवेश',chapter1:'छतरी हटाएँ',chapter2:'सतह उभारें',chapter3:'सेक्शन लें',chapter4:'संदर्भ लौटाएँ',
+  studyNote:'यह इस शैली का मूल प्रक्रियात्मक अध्ययन है। भूभाग और वनस्पति सिंथेटिक हैं; यह किसी वास्तविक स्थान का सर्वेक्षण नहीं है।',
+  grammarEyebrow:'01 / दृश्य भाषा',grammarTitle:'शांत पृष्ठभूमि।<br>सटीक अनावरण।',grammarIntro:'कैमरा स्थान खोजता है। एक तल परतों को अलग करता है। एक स्पष्ट माप चित्र को ठहरने का कारण देता है।',
+  rule1Title:'रिटर्न को ईमानदार रखें।',rule1:'सर्वेक्षण फ़िल्म में हर बिंदु अपनी मापी गई स्थिति पर रहता है। विरल क्षेत्र और छूटे बिंदु भी प्रमाण का हिस्सा हैं।',
+  rule2Title:'परतों से व्याख्या करें।',rule2:'स्कैन फ़्रंट, नीचे उतरता कैनोपी कट, तिरछी रोशनी में सतह—हर परिवर्तन एक स्थानिक संबंध समझाता है।',
+  rule3Title:'एक माप पर टिके रहें।',rule3:'बारीक सेक्शन रेखा और स्थिर लेबल का उपयोग करें। संख्या के पास स्रोत व विधि रखें और किसी भी पैमाना-वृद्धि को स्पष्ट लिखें।',
+  swatch0:'पृष्ठभूमि',swatch1:'रिटर्न',swatch2:'सतह',swatch3:'अग्रभाग',swatch4:'माप',
+  makeEyebrow:'02 / अपनी फ़िल्म बनाएँ',makeTitle:'आपका स्थान।<br>नया दृष्टिकोण।',makeIntro:'एक स्थल, एक प्रश्न और एक सर्वेक्षण लाएँ। डेटा जो वास्तव में दिखा सकता है, उसी के इर्द-गिर्द फ़िल्म गढ़ें।',
+  repoLabel:'GITHUB पर प्रोजेक्ट प्राप्त करें',guide:'शैली मार्गदर्शिका पढ़ें ↗',copy:'कमांड कॉपी करें',copied:'कमांड कॉपी हो गया',copyFailed:'ऊपर का कमांड चुनकर कॉपी करें।',
+  promptEyebrow:'CODEX में इसे आज़माएँ',prompt:'मेरे दिए गए स्थान और सर्वेक्षण डेटासेट पर एक LiDAR Survey फ़िल्म बनाएँ। मापे गए बिंदु, स्पष्ट कैनोपी पील, तिरछी रोशनी वाली सतह और एक स्पष्ट सेक्शन का उपयोग करें। कैमरा, नैरेशन और ध्वनि को एक समयरेखा पर रखें और परिणाम की जाँच करें।',
+  fullPrompt:'पुनः उपयोग योग्य प्रॉम्प्ट खोलें ↗',packageNote:'शामिल: शैली मार्गदर्शिका, खाली सर्वेक्षण-व-समयरेखा अनुबंध और साझा निर्माण विधियाँ। हर नई फ़िल्म को अपना डेटासेट, रेंडरर और ध्वनि चाहिए।',
+  notesEyebrow:'03 / स्टूडियो के भीतर',notesTitle:'एक रिटर्न से<br>एक तर्क तक।',
+  note1Title:'ज़मीन स्थापित करें।',note1:'स्रोत, सर्वेक्षण तिथि, अनुमति, वर्गीकरण, इकाइयाँ और निर्देशांक प्रणाली दर्ज करें। माप और व्याख्या को अलग रखें।',
+  note2Title:'एक साझा घड़ी।',note2:'ऑर्बिट, कटिंग प्लेन, लेबल, शांत विराम और अनावरण की योजना साथ बनाएँ। सूक्ष्म टिक और स्वीप स्थानिक बदलाव को ध्वनि देते हैं।',
+  note3Title:'आउटपुट आकार पर जाँचें।',note3:'एन्कोड की गई फ़िल्म में बिंदु स्पष्टता, अवरोध, लेबल ठहराव और कैमरा गति जाँचें। नैरेशन और मिक्स अलग-अलग सुनें।',
+  starter:'स्टार्टर देखें ↗',director:'निर्देशक मार्गदर्शिका ↗',production:'निर्माण मार्गदर्शिका ↗',
+  creditsEyebrow:'04 / संदर्भ और श्रेय',creditsTitle:'क़रीब से देखने की भाषा।',
+  creditsBody:'LemoLab / Lemomo के lemo-opuscar में LiDAR Survey की दृश्य व्याकरण से प्रेरित। इस पृष्ठ का इंटरैक्टिव अध्ययन और भूभाग स्वतंत्र रूप से निर्मित हैं।',
+  reference:'मूल शैली व फ़िल्म देखें ↗',provenance:'स्रोत व लाइसेंस ↗',
+  fontNote:'Barlow Project Authors का Barlow Condensed और IBM का IBM Plex Mono, SIL Open Font License के अंतर्गत।',
+  footer:'आपकी अगली फ़िल्म के लिए एक दृश्य भाषा।'
+};
+const dict = { en, zh, ja, hi };
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const DOC_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const TITLES = {
+  en: 'LiDAR Survey — Codex Film Studio',
+  zh: 'LiDAR Survey 点云测绘 — Codex Film Studio',
+  ja: 'LiDAR Survey 点群測量 — Codex Film Studio',
+  hi: 'LiDAR Survey लिडार सर्वेक्षण — Codex Film Studio',
+};
 const descriptions = {
  en:[
   'Fixed points and a moving camera make volume legible. Colour separates the ground from the canopy.',
@@ -45,36 +112,62 @@ const descriptions = {
   '同一道前缘显现石色地表，低角度侧光让细小起伏可见。',
   '琥珀色剖面线沿地形展开，插图展示同一条合成剖面，不使用测绘单位。',
   '树冠作为淡淡的背景回归，地表与环境的关系依然清楚。'
+ ],
+ ja:[
+  '固定された点と動くカメラが立体感を伝える。色が地表と樹冠を分ける。',
+  '下降する平面が樹冠を層ごとに取り除き、地表の点は元の位置に留まる。',
+  'ひとつの前線が石色の地表を現し、斜光が細かな起伏を浮かび上がらせる。',
+  'アンバーの断面線が地形に沿い、枠内に単位なしの合成断面を示す。',
+  '樹冠が淡い輪郭として戻り、文脈の下でも地表が読み取れる。'
+ ],
+ hi:[
+  'स्थिर बिंदु और चलता कैमरा आयतन को स्पष्ट बनाते हैं। रंग ज़मीन और छतरी को अलग करता है।',
+  'नीचे उतरता तल परतों में छतरी हटाता है। ज़मीन के बिंदु अपनी जगह बने रहते हैं।',
+  'एक अग्रभाग पत्थर-रंग की सतह उभारता है। तिरछी रोशनी छोटे उतार-चढ़ाव दिखाती है।',
+  'एम्बर सेक्शन भूभाग का अनुसरण करता है। इनसेट बिना सर्वेक्षण इकाई के वही सिंथेटिक प्रोफ़ाइल दिखाता है।',
+  'छतरी हल्की छाया बनकर लौटती है। अपने संदर्भ के नीचे सतह स्पष्ट दिखती रहती है।'
  ]
 };
-const phaseNames = {en:['RETURNS','CANOPY PEEL','SURFACE','SECTION','CONTEXT'],zh:['点云回波','树冠剥离','地表显现','剖面','环境回归']};
+const phaseNames = {
+ en:['RETURNS','CANOPY PEEL','SURFACE','SECTION','CONTEXT'],
+ zh:['点云回波','树冠剥离','地表显现','剖面','环境回归'],
+ ja:['点群反射','樹冠除去','地表出現','断面','文脈復帰'],
+ hi:['रिटर्न','छतरी हटाना','सतह','सेक्शन','संदर्भ']
+};
 let language='en', time=3.5, playing=false, lastStamp=0, request=0, visible=true;
 const duration=20;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-function t(key){return (language==='zh'?zh[key]:en[key])??en[key]??key;}
+function t(key){return dict[language]?.[key]??en[key]??key;}
 function sync(){
  const phase=Math.min(4,Math.floor(time/4));
- $('#phase-label').textContent=`0${phase+1} / ${phaseNames[language][phase]}`;
- $('#phase-description').textContent=descriptions[language][phase];
+ $('#phase-label').textContent=`0${phase+1} / ${(phaseNames[language]||phaseNames.en)[phase]}`;
+ $('#phase-description').textContent=(descriptions[language]||descriptions.en)[phase];
  document.querySelectorAll('[data-chapter]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.chapter)===phase)));
  $('#seek').value=time;
- $('#seek').setAttribute('aria-valuetext',language==='zh'?`${time.toFixed(1)} 秒，共 20 秒`:`${time.toFixed(1)} of 20 seconds`);
+ const seekText={en:`${time.toFixed(1)} of 20 seconds`,zh:`${time.toFixed(1)} 秒，共 20 秒`,ja:`20秒中 ${time.toFixed(1)}秒`,hi:`20 में से ${time.toFixed(1)} सेकंड`};
+ $('#seek').setAttribute('aria-valuetext',seekText[language]||seekText.en);
  $('#time').value=`00:${String(Math.floor(time)).padStart(2,'0')} / 00:20`;
  $('#play').textContent=t(playing?'pause':time>=duration?'replay':'play');
  $('#play').setAttribute('aria-label',t(playing?'pause':time>=duration?'replay':'play'));
 }
 function setLanguage(value){
- language=value;
- document.documentElement.lang=value==='zh'?'zh-CN':'en';
- document.title=value==='zh'?'LiDAR Survey 点云测绘 — Codex Film Studio':'LiDAR Survey — Codex Film Studio';
+ language=LANGS.includes(value)?value:'en';
+ document.documentElement.lang=DOC_LANG[language];
+ document.title=TITLES[language]||TITLES.en;
  document.querySelectorAll('[data-i18n]').forEach(node=>node.innerHTML=t(node.dataset.i18n));
- document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',value==='zh'?zh[node.dataset.aria]:enAria[node.dataset.aria]));
- document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===value)));
- document.querySelectorAll('[data-home]').forEach(link=>{const url=new URL(link.href);url.searchParams.set('lang',value);link.href=url.href;});
- const preview=$('[data-preview]');preview.src=`preview.${value}.svg`;
- preview.alt=value==='zh'?'合成地形的点云示意与琥珀色剖面线':'Synthetic terrain illustrated with muted green points and an amber section';
- const url=new URL(location.href);url.searchParams.set('lang',value);history.replaceState(null,'',url);
- try{localStorage.setItem('film-studio-language',value);}catch{}
+ document.querySelectorAll('[data-aria]').forEach(node=>node.setAttribute('aria-label',language==='en'?enAria[node.dataset.aria]:(dict[language]?.[node.dataset.aria]||enAria[node.dataset.aria])));
+ document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
+ document.querySelectorAll('[data-home]').forEach(link=>{const url=new URL(link.href);url.searchParams.set('lang',language);link.href=url.href;});
+ const preview=$('[data-preview]');preview.src=language==='zh'?'preview.zh.svg':'preview.en.svg';
+ const previewAlt={
+  en:'Synthetic terrain illustrated with muted green points and an amber section',
+  zh:'合成地形的点云示意与琥珀色剖面线',
+  ja:'落ち着いた緑の点群とアンバーの断面で描いた合成地形',
+  hi:'हल्के हरे बिंदुओं और एम्बर सेक्शन से दर्शाया गया सिंथेटिक भूभाग'
+ };
+ preview.alt=previewAlt[language]||previewAlt.en;
+ const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);
+ try{localStorage.setItem('film-studio-language',language);}catch{}
  sync();draw();
 }
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.language)));
@@ -173,7 +266,8 @@ function draw(){
   const boxW=Math.min(width*.29,260),boxH=height*.20,bx=width-boxW-24,by=height*.19;
   ctx.globalAlpha=smooth((time-12.3)/.8);ctx.fillStyle='#080f12e8';ctx.fillRect(bx-10,by-15,boxW+18,boxH+38);
   ctx.font=`${Math.max(7,Math.min(10,width/120))}px Plex, monospace`;ctx.fillStyle='#c3d4c9';
-  ctx.fillText(language==='zh'?'合成剖面 / 无量纲':'SYNTHETIC SECTION / UNITLESS',bx,by);
+  const sectionLabel={en:'SYNTHETIC SECTION / UNITLESS',zh:'合成剖面 / 无量纲',ja:'合成断面 / 単位なし',hi:'सिंथेटिक सेक्शन / इकाई-रहित'};
+  ctx.fillText(sectionLabel[language]||sectionLabel.en,bx,by);
   const profile=[];for(let x=-92;x<=92;x+=2)profile.push([bx+(x+92)/184*boxW,by+boxH-terrain(x,8)/32*(boxH-12)]);
   line([[bx,by+boxH],[bx+boxW,by+boxH]],'#52605b',.7);line(profile,'#ffb347',1.3);
   ctx.globalAlpha=1;
@@ -207,5 +301,5 @@ reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)stop();});
 new ResizeObserver(resize).observe(canvas);
 let saved='en';try{saved=localStorage.getItem('film-studio-language')||'en';}catch{}
 const initial=new URLSearchParams(location.search).get('lang');
-resize();setLanguage(['en','zh'].includes(initial)?initial:saved==='zh'?'zh':'en');
+resize();setLanguage(LANGS.includes(initial)?initial:LANGS.includes(saved)?saved:'en');
 if(!ctx){$('#play').disabled=true;$('#restart').disabled=true;$('#seek').disabled=true;document.querySelectorAll('[data-chapter]').forEach(button=>button.disabled=true);}

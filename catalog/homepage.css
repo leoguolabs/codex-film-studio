@@ -401,7 +401,7 @@ html:has(.all-styles) { scroll-padding-top: 22px; scrollbar-gutter: stable; }
   .all-styles .studio-library-header .header-tools { gap: 5px; }
   .all-styles .studio-library-header .appearance-tools { gap: 4px; }
   .all-styles .studio-library-header .language-switch { gap: 1px; padding: 2px; }
-  .all-styles .studio-library-header .language-switch :is(a, button) { min-width: 36px; padding-inline: 3px; font-size: 12px; }
+  .all-styles .studio-library-header .language-switch :is(a, button) { min-width: 30px; min-height: 32px; padding: 4px 5px; font-size: 11px; }
   .all-styles .studio-library-header .studio-x-link { display: none; }
   .all-styles .studio-library-header .repository { padding-inline: 2px; gap: 4px; }
   .all-styles .studio-library-header .repository > span { display: none; }

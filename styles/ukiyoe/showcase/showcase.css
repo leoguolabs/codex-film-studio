@@ -18,10 +18,10 @@
   --muted: #655f50;
   --line: #c8baa0;
   --serif:
-    Shippori, "Songti SC", "Hiragino Mincho ProN", "Noto Serif CJK SC", Georgia,
+    Shippori, "Songti SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", "Noto Serif CJK SC", Georgia,
     serif;
   --roman: Georgia, "Times New Roman", serif;
-  --sans: "Avenir Next", "PingFang SC", system-ui, sans-serif;
+  --sans: "Avenir Next", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, sans-serif;
 }
 *,
 *::before,

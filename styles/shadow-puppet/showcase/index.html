@@ -10,11 +10,11 @@
   <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#screening" data-zh="跳到放映">Skip to the films</a>
+<a class="skip" href="#screening" data-zh="跳到放映" data-ja="上映へスキップ" data-hi="स्क्रीनिंग पर जाएँ">Skip to the films</a>
 <main>
 <section class="journey" id="theatre" aria-labelledby="play-title">
   <div class="sticky">
-    <header class="housebar"><a class="brand" href="../../../"><i class="coin" aria-hidden="true"></i>Codex Film Studio</a><nav><a data-library href="../../../?lang=en#library" data-zh="全部风格">All styles</a><a href="#screening" data-zh="双片放映">Screenings</a><button type="button" id="language" aria-label="Change language">中文</button></nav></header>
+    <header class="housebar"><a class="brand" data-library href="../../../?lang=en"><i class="coin" aria-hidden="true"></i>Codex Film Studio</a><nav aria-label="Main navigation" data-aria-zh="主导航" data-aria-ja="メインナビゲーション" data-aria-hi="मुख्य नेविगेशन"><a data-library href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a><a href="#screening" data-zh="双片放映" data-ja="二本立て上映" data-hi="फ़िल्में">Screenings</a><div class="lang-switch" role="group" aria-label="Page language" data-aria-zh="页面语言" data-aria-ja="ページの言語" data-aria-hi="पृष्ठ की भाषा"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div></nav></header>
     <div class="proscenium"><div class="cloth">
       <div class="beam" aria-hidden="true"></div>
       <div class="stagecopy"><p class="overtitle" id="kicker">Chinese shadow puppetry</p>
@@ -26,25 +26,25 @@
       <div class="drawing" aria-hidden="true"><img class="fallback" src="wheel.webp" alt=""><canvas id="stage-canvas"></canvas></div>
       <div class="cue-caption" aria-hidden="true"><span class="stage-line"></span><span id="scene-caption">The Sleeping Wheel</span></div>
     </div></div>
-    <div class="rigbar"><div class="scroll-hint"><i aria-hidden="true">↕</i><span data-zh="上下滚动，提落操杆">Scroll to work the rods</span></div>
-      <nav class="marks" aria-label="Stage scenes"><a href="#theatre" data-position="0" aria-current="step"><i></i><span data-zh="水车">Mill wheel</span></a><a href="#theatre" data-position=".475"><i></i><span data-zh="幕后">Backstage</span></a><a href="#theatre" data-position=".86"><i></i><span data-zh="飞蛾">Moth</span></a></nav>
+    <div class="rigbar"><div class="scroll-hint"><i aria-hidden="true">↕</i><span data-zh="上下滚动，提落操杆" data-ja="スクロールして操作棒を動かす" data-hi="छड़ें चलाने के लिए स्क्रॉल करें">Scroll to work the rods</span></div>
+      <nav class="marks" aria-label="Stage scenes" data-aria-zh="影窗场景" data-aria-ja="舞台シーン" data-aria-hi="मंच के दृश्य"><a href="#theatre" data-position="0" aria-current="step"><i></i><span data-zh="水车" data-ja="水車" data-hi="पनचक्की">Mill wheel</span></a><a href="#theatre" data-position=".475"><i></i><span data-zh="幕后" data-ja="舞台裏" data-hi="परदे के पीछे">Backstage</span></a><a href="#theatre" data-position=".86"><i></i><span data-zh="飞蛾" data-ja="蛾" data-hi="पतंगा">Moth</span></a></nav>
     </div>
   </div>
 </section>
 
 <section id="screening" class="screening" aria-labelledby="screen-title">
-  <div class="programme-head"><div><p class="eyebrow" data-zh="双片放映">A double bill</p><h2 id="screen-title" data-zh="今夜两出戏">The evening bill</h2></div><a class="backstage-link" href="#theatre" data-zh="回到影窗 ↑">Return to the stage ↑</a></div>
+  <div class="programme-head"><div><p class="eyebrow" data-zh="双片放映" data-ja="二本立て上映" data-hi="दोहरी प्रस्तुति">A double bill</p><h2 id="screen-title" data-zh="今夜两出戏" data-ja="今宵の二幕" data-hi="आज शाम के दो नाटक">The evening bill</h2></div><a class="backstage-link" href="#theatre" data-zh="回到影窗 ↑" data-ja="影絵舞台へ戻る ↑" data-hi="मंच पर लौटें ↑">Return to the stage ↑</a></div>
   <div class="programme"><div class="playbill">
-    <nav class="bill-list" aria-label="Choose a film">
-      <a href="#wheel" id="wheel" aria-current="true"><span class="film-mark" aria-hidden="true">◉</span><span><strong data-zh="沉睡的水车">The Sleeping Wheel</strong><small data-zh="53.5 秒 · 英文旁白">53.5 sec · English narration</small></span><span aria-hidden="true">↗</span></a>
-      <a href="#bell" id="bell"><span class="film-mark" aria-hidden="true">◉</span><span><strong data-zh="钟响之前">The Quiet Bell</strong><small data-zh="55 秒 · 英文旁白">55 sec · English narration</small></span><span aria-hidden="true">↗</span></a>
+    <nav class="bill-list" aria-label="Choose a film" data-aria-zh="选择影片" data-aria-ja="映像を選ぶ" data-aria-hi="फ़िल्म चुनें">
+      <a href="#wheel" id="wheel" aria-current="true"><span class="film-mark" aria-hidden="true">◉</span><span><strong data-zh="沉睡的水车" data-ja="眠れる水車" data-hi="सोई हुई पनचक्की">The Sleeping Wheel</strong><small data-zh="53.5 秒 · 英文旁白" data-ja="53.5 秒 · 英語ナレーション" data-hi="53.5 सेकंड · अंग्रेज़ी नैरेशन">53.5 sec · English narration</small></span><span aria-hidden="true">↗</span></a>
+      <a href="#bell" id="bell"><span class="film-mark" aria-hidden="true">◉</span><span><strong data-zh="钟响之前" data-ja="鐘が鳴る前に" data-hi="घंटी बजने से पहले">The Quiet Bell</strong><small data-zh="55 秒 · 英文旁白" data-ja="55 秒 · 英語ナレーション" data-hi="55 सेकंड · अंग्रेज़ी नैरेशन">55 sec · English narration</small></span><span aria-hidden="true">↗</span></a>
     </nav><p id="synopsis">Water runs past the village, but the rice field is dry. A miller puts her ear to the wheel.</p>
-    <a class="hd" id="download" href="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-hd.mp4" data-zh="下载 1080p 成片 ↓">Download the film in 1080p ↓</a>
-  </div><figure class="projection"><video id="film" controls playsinline preload="none" poster="wheel.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel.mp4" aria-label="The Sleeping Wheel"></video><figcaption><span id="print-title">The Sleeping Wheel</span><span data-zh="英文配音与字幕">English voice &amp; captions</span></figcaption></figure></div>
-  <div class="sounddesk"><div><p class="eyebrow" data-zh="乐与声">Music &amp; Foley</p><h3 data-zh="听一场影戏">The sound of the stage</h3><p id="sound-note">Listen for the wood giving way, then the first scoop of water landing in the trough.</p></div>
+    <a class="hd" id="download" href="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-hd.mp4" data-zh="下载 1080p 成片 ↓" data-ja="1080p 本編をダウンロード ↓" data-hi="1080p में फ़िल्म डाउनलोड करें ↓">Download the film in 1080p ↓</a>
+  </div><figure class="projection"><video id="film" controls playsinline preload="none" poster="wheel.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel.mp4" aria-label="The Sleeping Wheel"></video><figcaption><span id="print-title">The Sleeping Wheel</span><span data-zh="英文配音与字幕" data-ja="英語音声・字幕" data-hi="अंग्रेज़ी आवाज़ और कैप्शन">English voice &amp; captions</span></figcaption></figure></div>
+  <div class="sounddesk"><div><p class="eyebrow" data-zh="乐与声" data-ja="音楽とフォーリー" data-hi="संगीत और फ़ोली">Music &amp; Foley</p><h3 data-zh="听一场影戏" data-ja="影絵舞台の音を聴く" data-hi="मंच की ध्वनियाँ सुनें">The sound of the stage</h3><p id="sound-note">Listen for the wood giving way, then the first scoop of water landing in the trough.</p></div>
     <div class="auditions"><div><small>Google Gemini</small><p id="score-name">Willow in the Current</p><audio id="score" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-score.m4a" aria-label="Isolated music"></audio></div>
-    <div><small data-zh="实录拟音">Field recordings</small><p id="foley-name">Wood and water</p><audio id="foley" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-foley.m4a" aria-label="Isolated Foley"></audio></div></div>
+    <div><small data-zh="实录拟音" data-ja="フィールド録音" data-hi="फ़ील्ड रिकॉर्डिंग">Field recordings</small><p id="foley-name">Wood and water</p><audio id="foley" controls preload="none" src="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-foley.m4a" aria-label="Isolated Foley"></audio></div></div>
   </div>
-  <footer><a href="credits.html" data-zh="配乐与录音署名 ↗">Music &amp; recording credits ↗</a><a data-library href="../../../?lang=en#library" data-zh="返回全部风格 ↗">All film styles ↗</a></footer>
+  <footer><a id="credits-link" href="credits.html" data-zh="配乐与录音署名 ↗" data-ja="音楽・録音クレジット ↗" data-hi="संगीत और रिकॉर्डिंग श्रेय ↗">Music &amp; recording credits ↗</a><a data-library href="../../../?lang=en#library" data-zh="返回全部风格 ↗" data-ja="すべてのスタイルへ ↗" data-hi="सभी फ़िल्म शैलियाँ ↗">All film styles ↗</a></footer>
   <noscript><p><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell.mp4">Play The Quiet Bell</a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell-score.m4a">A Moth at the Landing</a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/bell-foley.m4a">The Quiet Bell Foley</a></p></noscript>
 </section></main><film-agent-start style-id="shadow-puppet"></film-agent-start></body></html>

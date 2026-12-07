@@ -11,14 +11,17 @@
     />
     <script>
       try {
-        document.documentElement.dataset.lang = document.documentElement.lang =
-          (
-            new URLSearchParams(location.search).get("lang") ||
-            localStorage.getItem("film-studio-language") ||
-            "en"
-          ).startsWith("zh")
-            ? "zh"
+        var raw =
+          new URLSearchParams(location.search).get("lang") ||
+          localStorage.getItem("film-studio-language") ||
+          "en";
+        var code = raw.startsWith("zh")
+          ? "zh"
+          : raw === "ja" || raw === "hi"
+            ? raw
             : "en";
+        document.documentElement.dataset.lang = code;
+        document.documentElement.lang = code === "zh" ? "zh-CN" : code;
       } catch {}
     </script>
     <link rel="stylesheet" href="showcase.css" />
@@ -38,14 +41,12 @@
       >
       <nav>
         <a href="#replay"
-          ><span lang="en">Replay</span><span lang="zh">逐帧回放</span></a
+          ><span lang="en">Replay</span><span lang="zh">逐帧回放</span><span lang="ja">コマ送り</span><span lang="hi">रीप्ले</span></a
         ><a href="#screening"
-          ><span lang="en">Films</span><span lang="zh">影片</span></a
+          ><span lang="en">Films</span><span lang="zh">影片</span><span lang="ja">作品</span><span lang="hi">फ़िल्में</span></a
         ><a href="#sound"
-          ><span lang="en">Scores</span><span lang="zh">配乐</span></a
-        ><button id="language" aria-label="Switch language">
-          <span lang="en">中文</span><span lang="zh">EN</span>
-        </button>
+          ><span lang="en">Scores</span><span lang="zh">配乐</span><span lang="ja">音楽</span><span lang="hi">संगीत</span></a
+        ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
       </nav>
     </header>
     <main>
@@ -53,11 +54,15 @@
         <div class="cover-copy">
           <p class="kicker station">
             <i></i><span lang="en">Sports Telestrator</span
-            ><span lang="zh">体育战术板</span>
+            ><span lang="zh">体育战术板</span
+            ><span lang="ja">スポーツ・テレストレーター</span
+            ><span lang="hi">स्पोर्ट्स टेलीस्ट्रेटर</span>
           </p>
           <h1 id="cover-title">
             <span lang="en">Before <br />the <em>bounce.</em></span
-            ><span lang="zh">落地<br /><em>之前。</em></span>
+            ><span lang="zh">落地<br /><em>之前。</em></span
+            ><span lang="ja">バウンド<br /><em>の前に。</em></span
+            ><span lang="hi">टप्पे से<br /><em>पहले।</em></span>
           </h1>
           <p class="standfirst">
             <span lang="en"
@@ -65,12 +70,18 @@
               ball hits the court.</span
             ><span lang="zh"
               >盯住德约科维奇的双肩。网球还在下落，他的正手准备已经开始。</span
+            ><span lang="ja"
+              >肩の動きを見てください。ボールがコートに着く前に、ジョコビッチのフォアハンドはすでに始まっています。</span
+            ><span lang="hi"
+              >कंधों को देखिए। गेंद के कोर्ट छूने से पहले ही जोकोविच ने अपना फ़ोरहैंड शुरू कर दिया है।</span
             >
           </p>
           <a class="go" href="#replay"
             ><b aria-hidden="true">↓</b
             ><span lang="en">Scroll the forehand</span
-            ><span lang="zh">滚动拆解这一拍</span></a
+            ><span lang="zh">滚动拆解这一拍</span
+            ><span lang="ja">スクロールで一打を分解</span
+            ><span lang="hi">फ़ोरहैंड को स्क्रॉल करें</span></a
           >
         </div>
         <figure class="cover-plate">
@@ -101,7 +112,9 @@
           <figcaption>
             <span
               ><i></i><span lang="en">COURT CAMERA</span
-              ><span lang="zh">场边机位</span></span
+              ><span lang="zh">场边机位</span
+              ><span lang="ja">コートサイドカメラ</span
+              ><span lang="hi">कोर्ट कैमरा</span></span
             ><span>US OPEN · 2012</span>
           </figcaption>
         </figure>
@@ -109,7 +122,9 @@
           <span>DJOKOVIC <b>/</b> USA 2012</span
           ><span
             ><span lang="en">FOREHAND STUDY</span
-            ><span lang="zh">正手研究</span></span
+            ><span lang="zh">正手研究</span
+            ><span lang="ja">フォアハンド分析</span
+            ><span lang="hi">फ़ोरहैंड अध्ययन</span></span
           >
         </div>
       </section>
@@ -119,17 +134,23 @@
             <div>
               <p class="kicker">
                 <i></i><span lang="en">The replay</span
-                ><span lang="zh">慢动作回放</span>
+                ><span lang="zh">慢动作回放</span
+                ><span lang="ja">スローリプレイ</span
+                ><span lang="hi">स्लो रीप्ले</span>
               </p>
               <h2 id="replay-title">
                 <span lang="en">Read the <em>bounce.</em></span
-                ><span lang="zh">看清<em>落点。</em></span>
+                ><span lang="zh">看清<em>落点。</em></span
+                ><span lang="ja">バウンドを<em>読む。</em></span
+                ><span lang="hi">टप्पे को <em>पढ़ें।</em></span>
               </h2>
             </div>
             <p class="wheel-hint">
               <span lang="en"
                 >Scroll down to advance the camera. Scroll back to rewind.</span
-              ><span lang="zh">向下滚动逐帧前进，向上滚动倒放。</span>
+              ><span lang="zh">向下滚动逐帧前进，向上滚动倒放。</span
+              ><span lang="ja">下へスクロールでコマ送り、上へ戻すと巻き戻し。</span
+              ><span lang="hi">आगे बढ़ने के लिए नीचे स्क्रॉल करें, पीछे जाने के लिए ऊपर।</span>
             </p>
           </div>
           <div class="replay-grid">
@@ -148,35 +169,39 @@
               <div class="readout">
                 <span class="kicker"
                   ><span lang="en">From the bounce</span
-                  ><span lang="zh">距落地时刻</span></span
+                  ><span lang="zh">距落地时刻</span
+                  ><span lang="ja">バウンド基準</span
+                  ><span lang="hi">टप्पे से समय</span></span
                 ><strong id="clock">−0.25</strong><small>SEC</small>
               </div>
               <div class="observation">
                 <p class="kicker" id="phase">01 / 03</p>
                 <h3 id="phase-title">
-                  <span lang="en">The turn</span><span lang="zh">转肩</span>
+                  <span lang="en">The turn</span><span lang="zh">转肩</span><span lang="ja">肩のひねり</span><span lang="hi">कंधों का घुमाव</span>
                 </h3>
                 <p id="phase-copy">
                   <span lang="en"
                     >Follow the shoulders while the ball is still falling.</span
-                  ><span lang="zh">球仍在下落。留意他何时开始转肩。</span>
+                  ><span lang="zh">球仍在下落。留意他何时开始转肩。</span
+                  ><span lang="ja">ボールがまだ落ちている間の肩の動きを追ってください。</span
+                  ><span lang="hi">गेंद गिरते समय कंधों की गति पर ध्यान दें।</span>
                 </p>
               </div>
               <div class="stops" aria-label="Replay landmarks">
                 <button data-frame="164">
-                  <span lang="en">Turn</span><span lang="zh">转肩</span></button
+                  <span lang="en">Turn</span><span lang="zh">转肩</span><span lang="ja">ひねり</span><span lang="hi">घुमाव</span></button
                 ><button data-frame="168">
                   <span lang="en">Bounce</span
-                  ><span lang="zh">落地</span></button
+                  ><span lang="zh">落地</span><span lang="ja">バウンド</span><span lang="hi">टप्पा</span></button
                 ><button data-frame="179">
-                  <span lang="en">Contact</span><span lang="zh">触拍</span>
+                  <span lang="en">Contact</span><span lang="zh">触拍</span><span lang="ja">インパクト</span><span lang="hi">संपर्क</span>
                 </button>
               </div>
             </div>
           </div>
           <div class="shuttle">
             <label for="scrub"
-              ><span lang="en">Frame</span><span lang="zh">逐帧</span></label
+              ><span lang="en">Frame</span><span lang="zh">逐帧</span><span lang="ja">フレーム</span><span lang="hi">फ़्रेम</span></label
             ><input
               type="range"
               id="scrub"
@@ -193,6 +218,10 @@
             ><span lang="zh"
               >第 162–183 帧 · JC / CaliTennis.com · 摄像机约每 42
               毫秒记录一帧。</span
+            ><span lang="ja"
+              >第162〜183フレーム · JC / CaliTennis.com · カメラは約42ミリ秒ごとに記録。</span
+            ><span lang="hi"
+              >फ़्रेम 162–183 · JC / CaliTennis.com · कैमरा लगभग हर 42 मिलीसेकंड पर फ़्रेम दर्ज करता है।</span
             >
           </p>
         </div>
@@ -201,11 +230,15 @@
         <div class="chapter">
           <p class="kicker">
             <i></i><span lang="en">The screening room</span
-            ><span lang="zh">放映室</span>
+            ><span lang="zh">放映室</span
+            ><span lang="ja">試写室</span
+            ><span lang="hi">स्क्रीनिंग रूम</span>
           </p>
           <h2>
             <span lang="en">Two <em>plays.</em></span
-            ><span lang="zh">两个<em>瞬间。</em></span>
+            ><span lang="zh">两个<em>瞬间。</em></span
+            ><span lang="ja">ふたつの<em>プレー。</em></span
+            ><span lang="hi">दो <em>पल।</em></span>
           </h2>
         </div>
         <div class="double">
@@ -213,11 +246,15 @@
             <div class="film-head">
               <p class="kicker">
                 <span lang="en">TENNIS / 00:55</span
-                ><span lang="zh">网球 / 00:55</span>
+                ><span lang="zh">网球 / 00:55</span
+                ><span lang="ja">テニス / 00:55</span
+                ><span lang="hi">टेनिस / 00:55</span>
               </p>
               <h3>
                 <span lang="en">Before the Bounce</span
-                ><span lang="zh">落地之前</span>
+                ><span lang="zh">落地之前</span
+                ><span lang="ja">バウンドの前に</span
+                ><span lang="hi">टप्पे से पहले</span>
               </h3>
             </div>
             <video
@@ -242,17 +279,25 @@
               ><span lang="zh"
                 >2012
                 年，纽约练习场。两幅同步特写把球员和球放在一起，看清德约科维奇如何提前准备。</span
+              ><span lang="ja"
+                >2012年、ニューヨークの練習コート。同期した2つのクローズアップで、ジョコビッチとボールを同じ瞬間に見比べます。</span
+              ><span lang="hi"
+                >2012, न्यूयॉर्क का अभ्यास कोर्ट। दो समकालिक क्लोज़-अप एक ही पल में जोकोविच और गेंद दोनों को दिखाते हैं।</span
               >
             </p>
             <div class="links">
               <a
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4"
                 ><span lang="en">Download film ↓</span
-                ><span lang="zh">下载影片 ↓</span></a
+                ><span lang="zh">下载影片 ↓</span
+                ><span lang="ja">映像をダウンロード ↓</span
+                ><span lang="hi">फ़िल्म डाउनलोड करें ↓</span></a
               ><a
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce-editable.zip"
                 ><span lang="en">Editable project ↗</span
-                ><span lang="zh">可编辑工程 ↗</span></a
+                ><span lang="zh">可编辑工程 ↗</span
+                ><span lang="ja">編集可能なプロジェクト ↗</span
+                ><span lang="hi">संपादन योग्य प्रोजेक्ट ↗</span></a
               >
             </div>
           </article>
@@ -260,11 +305,15 @@
             <div class="film-head">
               <p class="kicker">
                 <span lang="en">FOOTBALL / 00:56</span
-                ><span lang="zh">足球 / 00:56</span>
+                ><span lang="zh">足球 / 00:56</span
+                ><span lang="ja">サッカー / 00:56</span
+                ><span lang="hi">फ़ुटबॉल / 00:56</span>
               </p>
               <h3>
                 <span lang="en">Wrong Foot</span
-                ><span lang="zh">扑向另一侧</span>
+                ><span lang="zh">扑向另一侧</span
+                ><span lang="ja">逆を突く</span
+                ><span lang="hi">ग़लत दिशा</span>
               </h3>
             </div>
             <video
@@ -290,17 +339,25 @@
               ><span lang="zh"
                 >2022 年，卡塔尔对厄瓜多尔。从恩纳·瓦伦西亚起脚到球抵达门线，约
                 0.56 秒。</span
+              ><span lang="ja"
+                >2022年、カタール対エクアドル。エネル・バレンシアのPKを蹴り足からゴールラインまで約0.56秒で追います。</span
+              ><span lang="hi"
+                >2022, क़तर बनाम इक्वाडोर। एनर वालेंसिया की पेनल्टी को किक से गोल लाइन तक लगभग 0.56 सेकंड में देखें।</span
               >
             </p>
             <div class="links">
               <a
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot.mp4"
                 ><span lang="en">Download film ↓</span
-                ><span lang="zh">下载影片 ↓</span></a
+                ><span lang="zh">下载影片 ↓</span
+                ><span lang="ja">映像をダウンロード ↓</span
+                ><span lang="hi">फ़िल्म डाउनलोड करें ↓</span></a
               ><a
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/wrong-foot-editable.zip"
                 ><span lang="en">Editable project ↗</span
-                ><span lang="zh">可编辑工程 ↗</span></a
+                ><span lang="zh">可编辑工程 ↗</span
+                ><span lang="ja">編集可能なプロジェクト ↗</span
+                ><span lang="hi">संपादन योग्य प्रोजेक्ट ↗</span></a
               >
             </div>
           </article>
@@ -310,11 +367,15 @@
         <div class="chapter">
           <p class="kicker">
             <i></i><span lang="en">Original scores / Google Gemini</span
-            ><span lang="zh">原创配乐 / Google Gemini</span>
+            ><span lang="zh">原创配乐 / Google Gemini</span
+            ><span lang="ja">オリジナル音楽 / Google Gemini</span
+            ><span lang="hi">मूल संगीत / Google Gemini</span>
           </p>
           <h2>
             <span lang="en">Off <em>mic.</em></span
-            ><span lang="zh">只听<em>配乐。</em></span>
+            ><span lang="zh">只听<em>配乐。</em></span
+            ><span lang="ja">音楽だけ<em>聴く。</em></span
+            ><span lang="hi">सिर्फ़ <em>संगीत।</em></span>
           </h2>
         </div>
         <div class="cues">
@@ -323,14 +384,16 @@
               <b class="disc" aria-hidden="true"></b>
               <div>
                 <p class="kicker">
-                  <span lang="en">CUE A</span><span lang="zh">曲目 A</span>
+                  <span lang="en">CUE A</span><span lang="zh">曲目 A</span><span lang="ja">トラック A</span><span lang="hi">ट्रैक A</span>
                 </p>
                 <h3>Between the Lines</h3>
               </div>
             </div>
             <p>
               <span lang="en">The tennis cut · 55 seconds.</span
-              ><span lang="zh">网球篇 · 55 秒。</span>
+              ><span lang="zh">网球篇 · 55 秒。</span
+              ><span lang="ja">テニス編 · 55秒。</span
+              ><span lang="hi">टेनिस कट · 55 सेकंड।</span>
             </p>
             <audio
               controls
@@ -344,14 +407,16 @@
               <b class="disc" aria-hidden="true"></b>
               <div>
                 <p class="kicker">
-                  <span lang="en">CUE B</span><span lang="zh">曲目 B</span>
+                  <span lang="en">CUE B</span><span lang="zh">曲目 B</span><span lang="ja">トラック B</span><span lang="hi">ट्रैक B</span>
                 </p>
                 <h3>Wrong Foot</h3>
               </div>
             </div>
             <p>
               <span lang="en">The penalty cut · 56 seconds.</span
-              ><span lang="zh">点球篇 · 56 秒。</span>
+              ><span lang="zh">点球篇 · 56 秒。</span
+              ><span lang="ja">PK編 · 56秒。</span
+              ><span lang="hi">पेनल्टी कट · 56 सेकंड।</span>
             </p>
             <audio
               controls
@@ -366,11 +431,15 @@
         <div>
           <p class="kicker">
             <span lang="en">From the touchline</span
-            ><span lang="zh">场边手记</span>
+            ><span lang="zh">场边手记</span
+            ><span lang="ja">タッチラインから</span
+            ><span lang="hi">मैदान के किनारे से</span>
           </p>
           <h2>
             <span lang="en">Make a <em>replay.</em></span
-            ><span lang="zh">做一次<em>回放。</em></span>
+            ><span lang="zh">做一次<em>回放。</em></span
+            ><span lang="ja">リプレイを<em>作る。</em></span
+            ><span lang="hi">अपना <em>रीप्ले बनाएँ।</em></span>
           </h2>
           <p>
             <span lang="en"
@@ -378,17 +447,25 @@
               answer in frames.</span
             ><span lang="zh"
               >选一个比赛瞬间、一个机位，问一个能用画面回答的问题。</span
+            ><span lang="ja"
+              >試合の一瞬とカメラアングル、そしてフレームで答えられる問いを持ち寄ってください。</span
+            ><span lang="hi"
+              >खेल का एक निर्णायक पल, एक कैमरा कोण और ऐसा सवाल लाएँ जिसका जवाब फ़्रेम में मिल सके।</span
             >
           </p>
           <div class="links">
             <a
               href="https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/sports-telestrator-skill.zip"
               ><span lang="en">Download the skill ↓</span
-              ><span lang="zh">下载风格技能 ↓</span></a
+              ><span lang="zh">下载风格技能 ↓</span
+              ><span lang="ja">スキルをダウンロード ↓</span
+              ><span lang="hi">स्किल डाउनलोड करें ↓</span></a
             ><a
               href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/telestrator/STYLE.md"
               ><span lang="en">Style guide ↗</span
-              ><span lang="zh">风格指南 ↗</span></a
+              ><span lang="zh">风格指南 ↗</span
+              ><span lang="ja">スタイルガイド ↗</span
+              ><span lang="hi">शैली मार्गदर्शिका ↗</span></a
             >
           </div>
           <film-agent-start style-id="telestrator"></film-agent-start>
@@ -396,7 +473,9 @@
         <div class="credit-list">
           <h3>
             <span lang="en">Camera & credits</span
-            ><span lang="zh">摄影与来源</span>
+            ><span lang="zh">摄影与来源</span
+            ><span lang="ja">撮影とクレジット</span
+            ><span lang="hi">कैमरा और श्रेय</span>
           </h3>
           <p>
             <span lang="en"
@@ -407,6 +486,10 @@
               >纽约训练影像由 JC / CaliTennis.com 拍摄，印第安维尔斯肖像由
               Christian Mesiano 拍摄。裁切、画线与回放改编沿用 CC BY-SA
               2.0。</span
+            ><span lang="ja"
+              >ニューヨークの練習映像は JC / CaliTennis.com、インディアンウェルズの肖像写真は Christian Mesiano によるもの。トリミング・描画・タイミング調整は CC BY-SA 2.0 に準拠。</span
+            ><span lang="hi"
+              >न्यूयॉर्क अभ्यास फ़ुटेज JC / CaliTennis.com द्वारा, और इंडियन वेल्स पोर्ट्रेट Christian Mesiano द्वारा। क्रॉप, रेखाएँ और टाइमिंग CC BY-SA 2.0 के अंतर्गत।</span
             >
             <a href="https://www.flickr.com/photos/demiace/7863451406/">JC</a> ·
             <a href="https://www.flickr.com/photos/30256598@N08/6980940325/"
@@ -425,6 +508,10 @@
             ><span lang="zh"
               >点球镜头由 Mehdi Mortazavian / Mehr 拍摄，比赛照片来自 Hossein
               Zohrevand / Tasnim，档案肖像来自 César Muñoz / ANDES。</span
+            ><span lang="ja"
+              >PK映像は Mehdi Mortazavian / Mehr、試合写真は Hossein Zohrevand / Tasnim、アーカイブ肖像は César Muñoz / ANDES。</span
+            ><span lang="hi"
+              >पेनल्टी फ़ुटेज Mehdi Mortazavian / Mehr द्वारा, मैच स्टिल्स Hossein Zohrevand / Tasnim द्वारा, और अभिलेखीय पोर्ट्रेट César Muñoz / ANDES द्वारा।</span
             >
             <a
               href="https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup%27s_first_goal_by_Enner_Valencia_of_Ecuador_against_Qatar.webm"
@@ -448,6 +535,10 @@
             ><span lang="zh"
               >英文旁白由 OpenAI 生成，器乐配乐由 Google Gemini
               生成。战术板图形改编自 Lemo-Opuscar。</span
+            ><span lang="ja"
+              >英語音声は OpenAI、器楽スコアは Google Gemini。テレストレーター表現は Lemo-Opuscar をもとに構成。</span
+            ><span lang="hi"
+              >अंग्रेज़ी स्वर OpenAI द्वारा, वाद्य संगीत Google Gemini द्वारा। टेलीस्ट्रेटर ग्राफ़िक्स Lemo-Opuscar से रूपांतरित।</span
             >
             <a href="https://github.com/lemomo-ai/lemo-opuscar"
               >Lemo-Opuscar ↗</a
@@ -457,11 +548,13 @@
       </section>
     </main>
     <footer>
-      <a id="library" href="../../../#library"
-        >← <span lang="en">All Styles</span><span lang="zh">全部风格</span></a
+      <a id="library" href="../../../?lang=en#library"
+        >← <span lang="en">All Styles</span><span lang="zh">全部风格</span><span lang="ja">すべてのスタイル</span><span lang="hi">सभी शैलियाँ</span></a
       ><a href="#top" id="to-top"
         ><span lang="en">Back to the baseline ↑</span
-        ><span lang="zh">回到开场 ↑</span></a
+        ><span lang="zh">回到开场 ↑</span
+        ><span lang="ja">ベースラインへ戻る ↑</span
+        ><span lang="hi">शुरुआत पर लौटें ↑</span></a
       >
     </footer>
   </body>

@@ -1,26 +1,44 @@
 const $ = (id) => document.getElementById(id);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
+const LANGS = ['en', 'zh', 'ja', 'hi'];
+const DOC_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
 const requested = new URLSearchParams(location.search).get('lang');
-const zh = requested
-  ? requested.startsWith('zh')
-  : navigator.language.startsWith('zh');
-const tr = (chinese, english) => (zh ? chinese : english);
-document.documentElement.lang = tr('zh-CN', 'en');
+let storedLang = null;
+try { storedLang = localStorage.getItem('film-studio-language'); } catch {}
+const navLang = navigator.language.toLowerCase();
+const language = LANGS.includes(requested)
+  ? requested
+  : LANGS.includes(storedLang)
+    ? storedLang
+    : navLang.startsWith('zh')
+      ? 'zh'
+      : navLang.startsWith('ja')
+        ? 'ja'
+        : navLang.startsWith('hi')
+          ? 'hi'
+          : 'en';
+try { localStorage.setItem('film-studio-language', language); } catch {}
+const tr = (chinese, english, japanese = english, hindi = english) =>
+  ({ zh: chinese, en: english, ja: japanese, hi: hindi }[language] || english);
+document.documentElement.lang = DOC_LANG[language];
 document.title =
-  tr('一笔之间 · 宣纸写意水墨', 'Between Strokes · Xuan Ink Wash') +
-  ' | Codex Film Studio';
-if (!zh)
+  tr(
+    '一笔之间 · 宣纸写意水墨',
+    'Between Strokes · Xuan Ink Wash',
+    '一筆のあいだ · 宣紙水墨',
+    'तूलिका के बीच · शुआन स्याही चित्रकला',
+  ) + ' | Codex Film Studio';
+if (language !== 'zh')
   all('[data-en]').forEach((node) => {
-    node.textContent = node.dataset.en;
+    node.textContent = node.dataset[language] || node.dataset.en;
   });
-const language = tr('zh', 'en');
 all('[data-lang]').forEach((link) => {
   const url = new URL(location.href);
   url.searchParams.set('lang', link.dataset.lang);
   link.href = url;
   if (link.dataset.lang === language) link.setAttribute('aria-current', 'page');
 });
-$('catalog').href = zh ? '../../../zh/#library' : '../../../#library';
+$('catalog').href = `../../../?lang=${language}#library`;
 const streamRoot = 'https://github.com/leoguolabs/codex-film-studio/releases/download/ink-wash-handscroll-v1/';
 const films = {
   moon: {
@@ -31,12 +49,14 @@ const films = {
     synopsis: tr(
       '苍鹭盯着芦苇间的一轮月。它等了许久，终于向水里啄了一口。',
       'A heron watches a moon caught among the reeds. He waits, then takes a beakful of water.',
+      '葦のあいだに映る月をアオサギが見つめる。じっと待った末、水面へひとくち嘴を落とす。',
+      'एक बगुला सरकंडों के बीच टिके चाँद को देखता रहता है। वह प्रतीक्षा करता है, और फिर पानी में चोंच मारता है।',
     ),
     score: 'Water Under the Bill',
     chapters: [
-      [0, tr('芦间见月', 'Moon in the reeds')],
-      [29.25, tr('喙尖破水', 'The beak breaks water')],
-      [37.5, tr('月复圆', 'The moon returns')],
+      [0, tr('芦间见月', 'Moon in the reeds', '葦間の月', 'सरकंडों में चाँद')],
+      [29.25, tr('喙尖破水', 'The beak breaks water', '水面を破る嘴', 'पानी तोड़ती चोंच')],
+      [37.5, tr('月复圆', 'The moon returns', '戻る月', 'लौटता चाँद')],
     ],
   },
   fox: {
@@ -47,12 +67,14 @@ const films = {
     synopsis: tr(
       '雪地只剩一枚橙红色的柿子。一只狐狸向后坐了坐，把全身的力气借给了这一跃。',
       'One orange persimmon hangs above the snow. A fox folds her back legs and puts everything she has into one leap.',
+      '雪の上に橙色の柿がひとつだけ残っている。キツネは後ろ脚を折り、全身の力を一跳びに託す。',
+      'बर्फ़ के ऊपर एक नारंगी तेंदूफल लटका है। एक लोमड़ी अपने पिछले पैर समेटकर पूरी ताक़त से छलाँग लगाती है।',
     ),
     score: 'The Branch Gives',
     chapters: [
-      [0, tr('枝头一柿', 'The last persimmon')],
-      [20.92, tr('蹬雪跃起', 'Pushing off the snow')],
-      [28.2, tr('早餐落地', 'Breakfast comes down')],
+      [0, tr('枝头一柿', 'The last persimmon', '枝先の最後の柿', 'आख़िरी तेंदूफल')],
+      [20.92, tr('蹬雪跃起', 'Pushing off the snow', '雪を蹴る跳躍', 'बर्फ़ से छलाँग')],
+      [28.2, tr('早餐落地', 'Breakfast comes down', '落ちる朝食', 'नाश्ता नीचे गिरा')],
     ],
   },
 };
@@ -127,18 +149,18 @@ function showFrame(value) {
     'F. ' + String(info.first + frame).padStart(4, '0');
   $('phase').textContent =
     frame < 10
-      ? tr('蓄势', 'Gather')
+      ? tr('蓄势', 'Gather', '溜め', 'संकलन')
       : frame < 21
         ? film === 'moon'
-          ? tr('落喙', 'Strike')
-          : tr('起跃', 'Spring')
-        : tr('收锋', 'Release');
+          ? tr('落喙', 'Strike', '一撃', 'प्रहार')
+          : tr('起跃', 'Spring', '跳躍', 'छलाँग')
+        : tr('收锋', 'Release', '余韻', 'मुक्ति');
   $('plate').textContent = info.number;
   $('legend').textContent = info.title;
   $('poem').textContent =
     film === 'moon'
-      ? tr('一喙破月，一跃惊雪。', 'One beak breaks the moon.')
-      : tr('枝头一柿，雪上一跃。', 'One leap disturbs the snow.');
+      ? tr('一喙破月，一跃惊雪。', 'One beak breaks the moon.', 'ひとくちが月を砕く。', 'एक चोंच चाँद को तोड़ती है।')
+      : tr('枝头一柿，雪上一跃。', 'One leap disturbs the snow.', 'ひと跳びが雪を揺らす。', 'एक छलाँग बर्फ़ को हिलाती है।');
   pressed(
     '[data-jump]',
     (b) => Number(b.dataset.jump) === (film === 'moon' ? 0 : 42),
@@ -157,7 +179,7 @@ function stopPlayback() {
   clearTimeout(playback);
   playback = null;
   $('gestureIcon').textContent = '▶';
-  $('gestureLabel').textContent = tr('播放笔势', 'Play the brushstroke');
+  $('gestureLabel').textContent = tr('播放笔势', 'Play the brushstroke', '筆勢を再生', 'ब्रशस्ट्रोक चलाएँ');
 }
 
 gesturePlay.onclick = () => {
@@ -168,7 +190,7 @@ gesturePlay.onclick = () => {
   const last = Number($('scrub').max);
   if (position === last) jump(42);
   $('gestureIcon').textContent = 'Ⅱ';
-  $('gestureLabel').textContent = tr('暂停笔势', 'Pause the brushstroke');
+  $('gestureLabel').textContent = tr('暂停笔势', 'Pause the brushstroke', '筆勢を一時停止', 'ब्रशस्ट्रोक रोकें');
 
   const interval = 1000 / 24;
   let due = performance.now() + interval;
@@ -229,7 +251,7 @@ function manualJump(value) {
 $('scrub').addEventListener('input', (e) => manualJump(Number(e.target.value)));
 $('scrub').setAttribute(
   'aria-label',
-  tr('逐帧展卷', 'Unroll the brushwork frame by frame'),
+  tr('逐帧展卷', 'Unroll the brushwork frame by frame', '筆勢を1コマずつひらく', 'फ़्रेम-दर-फ़्रेम ब्रशवर्क खोलें'),
 );
 all('[data-jump]').forEach(
   (b) => (b.onclick = () => manualJump(Number(b.dataset.jump))),
@@ -237,8 +259,8 @@ all('[data-jump]').forEach(
 function motionMode() {
   stopPlayback();
   $('wheelHint').textContent = reduced.matches
-    ? tr('拖动看画', 'Scrub the ink')
-    : tr('滚动展卷', 'Scroll to unroll');
+    ? tr('拖动看画', 'Scrub the ink', 'ドラッグして見る', 'स्याही देखने के लिए खींचें')
+    : tr('滚动展卷', 'Scroll to unroll', 'スクロールして巻物をひらく', 'स्क्रॉल करके खोलें');
   schedule();
 }
 window.addEventListener('wheel', stopPlayback, { passive: true });
@@ -358,8 +380,8 @@ function setSound(key, type) {
   $('scoreTitle').textContent =
     layer === 'foley'
       ? key === 'moon'
-        ? tr('喙下的水', 'Water at the beak')
-        : tr('爪下的雪', 'Snow underfoot')
+        ? tr('喙下的水', 'Water at the beak', '嘴先の水音', 'चोंच के नीचे पानी')
+        : tr('爪下的雪', 'Snow underfoot', '足元の雪音', 'पंजों के नीचे बर्फ़')
       : films[key].score;
   pressed('[data-soundfilm]', (b) => b.dataset.soundfilm === key);
   pressed('[data-layer]', (b) => b.dataset.layer === type);
@@ -384,7 +406,7 @@ audio.ontimeupdate = waveform;
 audio.onloadedmetadata = waveform;
 $('listenSeek').setAttribute(
   'aria-label',
-  tr('音轨位置', 'Position in the listening track'),
+  tr('音轨位置', 'Position in the listening track', '再生トラックの位置', 'श्रवण ट्रैक की स्थिति'),
 );
 $('listenSeek').oninput = (e) => {
   if (Number.isFinite(audio.duration))
@@ -413,7 +435,7 @@ fetch('listening.json')
   });
 
 const framePlay = $('framePlay');
-framePlay.title = tr('从这一帧放映', 'Play from this frame');
+framePlay.title = tr('从这一帧放映', 'Play from this frame', 'このフレームから再生', 'इस फ़्रेम से चलाएँ');
 framePlay.setAttribute('aria-label', framePlay.title);
 framePlay.onclick = () => {
   stopPlayback();

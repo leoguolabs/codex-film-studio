@@ -19,17 +19,17 @@
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
   </head>
   <body>
-    <a class="skip" href="#screening" data-zh="跳到放映">Skip to the films</a>
+    <a class="skip" href="#screening" data-zh="跳到放映" data-ja="作品へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <header class="mast">
       <a class="library" href="../../../?lang=en#library"
         ><span class="book-icon" aria-hidden="true"></span>
         <span>Codex Film Studio</span></a
       >
       <nav aria-label="Page">
-        <a href="#screening" data-zh="看短片">Films</a
-        ><a href="#wash-study" data-zh="调水色">Pigment</a
-        ><a href="#sound" data-zh="听原声">Sound</a
-        ><button id="lang" type="button" lang="zh">中文</button>
+        <a href="#screening" data-zh="看短片" data-ja="作品" data-hi="फ़िल्में">Films</a
+        ><a href="#wash-study" data-zh="调水色" data-ja="水彩" data-hi="रंग">Pigment</a
+        ><a href="#sound" data-zh="听原声" data-ja="音楽" data-hi="ध्वनि">Sound</a
+        ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
       </nav>
     </header>
     <main>
@@ -38,14 +38,14 @@
           <div class="binding">
             <div class="leaf">
               <div class="running">
-                <span data-zh="城市速写">Urban Sketch</span><i></i><span id="location-note">North Quay</span>
+                <span data-zh="城市速写" data-ja="アーバンスケッチ" data-hi="अर्बन स्केच">Urban Sketch</span><i></i><span id="location-note">North Quay</span>
               </div>
               <nav class="bookmarks" aria-label="Sketchbook leaves">
-                <button type="button" data-leaf="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="码头">The quay</span></button>
-                <button type="button" data-leaf="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="蓝门">The blue door</span></button>
+                <button type="button" data-leaf="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="码头" data-ja="波止場" data-hi="घाट">The quay</span></button>
+                <button type="button" data-leaf="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="蓝门" data-ja="青い扉" data-hi="नीला दरवाज़ा">The blue door</span></button>
               </nav>
               <div class="opening">
-                <p class="medium" data-zh="钢笔 · 透明水彩">
+                <p class="medium" data-zh="钢笔 · 透明水彩" data-ja="ペン · 透明水彩" data-hi="पेन · जलरंग">
                   PEN &amp; WATERCOLOUR
                 </p>
                 <h1 id="book-title">
@@ -91,7 +91,7 @@
                   <span class="wheel" aria-hidden="true"></span><span id="scroll-label">Scroll to follow the line</span>
                 </button>
                 <div class="trace" aria-hidden="true"><span></span><i></i></div>
-                <a class="screen-link" href="#screening" data-zh="直接看短片"
+                <a class="screen-link" href="#screening" data-zh="直接看短片" data-ja="作品へスキップ" data-hi="फ़िल्मों पर जाएँ"
                   >Skip to the films</a
                 >
               </div>
@@ -103,8 +103,8 @@
         <div class="section-wrap">
           <div class="section-heading">
             <div>
-              <p class="eyebrow" data-zh="速写簿放映">Sketchbook cinema</p>
-              <h2 id="films-heading" data-zh="两则街头小事">
+              <p class="eyebrow" data-zh="速写簿放映" data-ja="スケッチブック上映室" data-hi="स्केचबुक सिनेमा">Sketchbook cinema</p>
+              <h2 id="films-heading" data-zh="两则街头小事" data-ja="街角の2つの物語" data-hi="गली की दो कहानियाँ">
                 Two street stories
               </h2>
             </div>
@@ -113,6 +113,8 @@
               role="group"
               aria-label="Choose a film"
               data-label-zh="选择影片"
+              data-label-ja="作品を選ぶ"
+              data-label-hi="फ़िल्म चुनें"
             >
               <button
                 id="morning"
@@ -120,6 +122,8 @@
                 type="button"
                 aria-pressed="true"
                 data-zh="清晨的缆绳"
+                data-ja="朝のもやい綱"
+                data-hi="सुबह की रस्सी"
               >
                 The Morning Line</button
               ><button
@@ -128,6 +132,8 @@
                 type="button"
                 aria-pressed="false"
                 data-zh="升上楼的面包"
+                data-ja="窓へ上がるパン"
+                data-hi="ऊपर जाती रोटी"
               >
                 The Bread Lift
               </button>
@@ -166,6 +172,8 @@
                 id="master"
                 href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-1080p.mp4"
                 data-zh="下载 1080p 成片"
+                data-ja="1080p 本編をダウンロード"
+                data-hi="1080p फ़िल्म डाउनलोड करें"
                 >Download the 1080p film</a
               >
               <p id="media-error" hidden>
@@ -173,13 +181,15 @@
                   id="direct"
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning.mp4"
                   data-zh="直接打开影片"
+                  data-ja="映像を直接開く"
+                  data-hi="फ़िल्म सीधे खोलें"
                   >Open the film directly</a
                 >
               </p>
             </aside>
           </div>
           <details class="lines">
-            <summary data-zh="读英文旁白，点一句看那一幕">
+            <summary data-zh="读英文旁白，点一句看那一幕" data-ja="英語ナレーションを読んで場面へ移動" data-hi="नैरेशन पढ़ें और दृश्य पर जाएँ">
               Read the narration &amp; jump to a scene
             </summary>
             <ol id="transcript" lang="en"></ol>
@@ -188,14 +198,14 @@
       </section>
       <section class="studies" aria-labelledby="study-heading">
         <div class="section-wrap">
-          <p class="eyebrow" data-zh="画在纸上的动作">Drawing the gesture</p>
-          <h2 id="study-heading" data-zh="看一笔怎样落下">
+          <p class="eyebrow" data-zh="画在纸上的动作" data-ja="紙の上の所作" data-hi="मुद्रा का रेखांकन">Drawing the gesture</p>
+          <h2 id="study-heading" data-zh="看一笔怎样落下" data-ja="余白の筆致" data-hi="हाशिये के निशान">
             Marks in the margin
           </h2>
           <div class="pigment-study" id="wash-study">
             <div class="pigment-copy">
-              <h3 data-zh="给蓝门铺一层水色">A wash for the blue door</h3>
-              <p data-zh="这条街原先只有褐色钢笔线。拖动笔杆，看蓝绿渗进窗板，赭石落在灰泥上；玻璃上的反光仍是纸白。">The street begins in sepia ink. Slide the brush to wash the shutters blue-green and the plaster ochre. The glints in the glass stay paper-white.</p>
+              <h3 data-zh="给蓝门铺一层水色" data-ja="青い扉に水彩を置く" data-hi="नीले दरवाज़े पर जलरंग की परत">A wash for the blue door</h3>
+              <p data-zh="这条街原先只有褐色钢笔线。拖动笔杆，看蓝绿渗进窗板，赭石落在灰泥上；玻璃上的反光仍是纸白。" data-ja="街並みはセピア色のペン線から始まります。スライダーを動かすと、鎧戸に青緑、漆喰に黄土がにじみ、ガラスの反射は紙の白を残します。" data-hi="गली की शुरुआत सेपिया स्याही की रेखाओं से होती है। स्लाइडर खिसकाएँ और देखें कैसे खिड़कियों पर नीला-हरा और प्लास्टर पर गेरुआ फैलता है; शीशे की चमक काग़ज़ जैसी सफ़ेद रहती है।">The street begins in sepia ink. Slide the brush to wash the shutters blue-green and the plaster ochre. The glints in the glass stay paper-white.</p>
             </div>
             <figure class="wash-plate">
               <div class="wash-window">
@@ -203,9 +213,9 @@
                 <img class="pigment-layer" src="art/bakery-colour.webp" width="1440" height="720" alt="" loading="lazy">
               </div>
               <figcaption>
-                <label for="wash-amount" data-zh="钢笔线">Pen line</label>
+                <label for="wash-amount" data-zh="钢笔线" data-ja="ペン線" data-hi="पेन रेखा">Pen line</label>
                 <input id="wash-amount" type="range" min="0" max="100" value="50" aria-label="Watercolour coverage">
-                <span data-zh="透明水彩">Watercolour</span>
+                <span data-zh="透明水彩" data-ja="透明水彩" data-hi="जलरंग">Watercolour</span>
               </figcaption>
             </figure>
           </div>
@@ -219,14 +229,16 @@
                 height="383"
               />
               <figcaption>
-                <h3 data-zh="起笔">The first line</h3>
+                <h3 data-zh="起笔" data-ja="最初の一線" data-hi="पहली रेखा">The first line</h3>
                 <p
                   data-zh="船员脚下的甲板还留着纸白，线已先勾出了她手里的绳圈。"
+                  data-ja="甲板はまだ素紙のままですが、船員の手の中の縄の輪が先に描かれます。"
+                  data-hi="डेक अभी सादा काग़ज़ है, लेकिन नाविक के हाथों में रस्सी का फंदा आकार ले चुका है।"
                 >
                   The deck is still bare paper when the loop takes shape in the
                   deckhand’s hands.
                 </p>
-                <a class="study-link" href="#screening" data-scene="morning" data-at="4.19" data-zh="看她手中的绳圈 ↗">See the coil in her hand ↗</a>
+                <a class="study-link" href="#screening" data-scene="morning" data-at="4.19" data-zh="看她手中的绳圈 ↗" data-ja="手の中の縄を見る ↗" data-hi="उसके हाथ की रस्सी देखें ↗">See the coil in her hand ↗</a>
               </figcaption>
             </figure>
             <figure>
@@ -238,14 +250,16 @@
                 height="383"
               />
               <figcaption>
-                <h3 data-zh="水色">The wet edge</h3>
+                <h3 data-zh="水色" data-ja="にじみの縁" data-hi="गीला किनारा">The wet edge</h3>
                 <p
                   data-zh="面包师走过橱窗时，蓝绿色漫过窗框，玻璃上留着几笔白光。"
+                  data-ja="パン屋の窓辺に青緑が溜まり、ガラスには素紙の白が光として残ります。"
+                  data-hi="बेकरी की खिड़की के चारों ओर नीला-हरा रंग फैलता है, और शीशे पर सादे काग़ज़ की हल्की चमक रह जाती है।"
                 >
                   Blue-green pools around the bakery window. A few flecks of
                   bare paper catch the light on the glass.
                 </p>
-                <a class="study-link" href="#screening" data-scene="bread" data-at="7.45" data-zh="走过面包店的橱窗 ↗">Walk past the shop window ↗</a>
+                <a class="study-link" href="#screening" data-scene="bread" data-at="7.45" data-zh="走过面包店的橱窗 ↗" data-ja="パン屋の窓辺を歩く ↗" data-hi="दुकान की खिड़की के पास से गुजरें ↗">Walk past the shop window ↗</a>
               </figcaption>
             </figure>
             <figure>
@@ -257,14 +271,16 @@
                 height="383"
               />
               <figcaption>
-                <h3 data-zh="落点">Where it lands</h3>
+                <h3 data-zh="落点" data-ja="着地の瞬間" data-hi="जहाँ रस्सी टिकती है">Where it lands</h3>
                 <p
                   data-zh="留意铁桩和绳圈交叠的地方。工人弯腰接住绳子，小艇才慢慢停下。"
+                  data-ja="縄と鉄柱が交わる点に注目。岸の作業員が身をかがめて受け止め、船が静かに止まります。"
+                  data-hi="देखें जहाँ रस्सी लोहे के खंभे से मिलती है। नाव रुकने से पहले घाट का कर्मचारी झुककर फंदा थामता है।"
                 >
                   Watch where the rope crosses the iron. The quay worker bends
                   to catch the loop before the launch eases to a stop.
                 </p>
-                <a class="study-link" href="#screening" data-scene="morning" data-at="16.83" data-zh="看缆绳套住铁桩 ↗">See the line meet the post ↗</a>
+                <a class="study-link" href="#screening" data-scene="morning" data-at="16.83" data-zh="看缆绳套住铁桩 ↗" data-ja="縄が鉄柱にかかる瞬間 ↗" data-hi="रस्सी का खंभे पर टिकना देखें ↗">See the line meet the post ↗</a>
               </figcaption>
             </figure>
           </div>
@@ -273,12 +289,14 @@
       <section class="sound" id="sound" aria-labelledby="sound-heading">
         <div class="section-wrap listening">
           <div>
-            <p class="eyebrow" data-zh="原声分轨">From the soundtrack</p>
-            <h2 id="sound-heading" data-zh="闭上眼，听街声">
+            <p class="eyebrow" data-zh="原声分轨" data-ja="サウンドトラック" data-hi="साउंडट्रैक से">From the soundtrack</p>
+            <h2 id="sound-heading" data-zh="闭上眼，听街声" data-ja="目を閉じて聴く" data-hi="आँखें बंद करके सुनें">
               With your eyes closed
             </h2>
             <p
               data-zh="在码头，听绳圈离手、擦过铁桩，再慢慢绷紧。蓝门前，琼轻敲两下篮沿，藤条随之作响。这里可以单听动作声，也可以比较片中的配乐与 Gemini 原曲。"
+              data-ja="波止場では縄が手を離れ、鉄柱をこすり、船の重みを受ける音。青い扉の前では籠を2回叩く音。フォーリー単体や、本編スコアと Gemini 原曲の聴き比べができます。"
+              data-hi="घाट पर रस्सी के हाथ से छूटने, खंभे पर फिसलने और नाव का भार थामने की आवाज़ सुनें। नीले दरवाज़े पर दो थपकियाँ टोकरी को कंपाती हैं। फ़ोली अलग सुनें या फ़िल्म स्कोर की तुलना Gemini मूल धुन से करें।"
             >
               At the quay, listen for the line leaving the hand, slipping over
               the post and taking the boat’s weight. At the blue door, two knocks
@@ -287,13 +305,13 @@
             </p>
           </div>
           <div class="sound-sheet">
-            <label for="sound-film" class="eyebrow" data-zh="选择影片原声"
+            <label for="sound-film" class="eyebrow" data-zh="选择影片原声" data-ja="作品の音を選ぶ" data-hi="फ़िल्म की ध्वनि चुनें"
               >Listen to a film</label
             ><select id="sound-film">
-              <option value="morning" data-zh="清晨的缆绳">
+              <option value="morning" data-zh="清晨的缆绳" data-ja="朝のもやい綱" data-hi="सुबह की रस्सी">
                 The Morning Line
               </option>
-              <option value="bread" data-zh="升上楼的面包">
+              <option value="bread" data-zh="升上楼的面包" data-ja="窓へ上がるパン" data-hi="ऊपर जाती रोटी">
                 The Bread Lift
               </option>
             </select>
@@ -303,6 +321,8 @@
                 type="button"
                 aria-pressed="true"
                 data-zh="片中配乐"
+                data-ja="本編スコア"
+                data-hi="फ़िल्म संगीत"
               >
                 Film score</button
               ><button
@@ -310,9 +330,11 @@
                 type="button"
                 aria-pressed="false"
                 data-zh="片中拟音"
+                data-ja="フォーリー"
+                data-hi="फ़ोली"
               >
                 Foley
-              </button><button data-stem="original" type="button" aria-pressed="false" data-zh="Gemini 完整原曲">Full Gemini take</button>
+              </button><button data-stem="original" type="button" aria-pressed="false" data-zh="Gemini 完整原曲" data-ja="Gemini 原曲フル" data-hi="पूरा Gemini ट्रैक">Full Gemini take</button>
             </div>
             <p id="track-name" aria-live="polite">Slack Water</p>
             <audio
@@ -329,43 +351,49 @@
     <footer>
       <div class="section-wrap">
         <div class="endlinks">
-          <a class="library" href="../../../?lang=en#library" data-zh="全部风格"
+          <a class="library" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ"
             >All styles</a
-          ><a href="#quay" data-zh="回到速写簿">Back to the sketchbook</a>
+          ><a href="#quay" data-zh="回到速写簿" data-ja="スケッチブックへ戻る" data-hi="स्केचबुक पर लौटें">Back to the sketchbook</a>
         </div>
         <details>
-          <summary data-zh="制作手记、工程与署名">
+          <summary data-zh="制作手记、工程与署名" data-ja="制作ノート・プロジェクト・クレジット" data-hi="स्टूडियो नोट्स, प्रोजेक्ट और श्रेय">
             Studio notes, projects &amp; credits
           </summary>
-          <p data-zh="Google Gemini 为两片分别创作了《Slack Water》和《Up to the Blue Window》。Kokoro 提供英文旁白。两页滚动序幕取自成片。蓝门水彩习作由面包店的原始建筑图层分别输出线稿和彩稿。">
+          <p data-zh="Google Gemini 为两片分别创作了《Slack Water》和《Up to the Blue Window》。Kokoro 提供英文旁白。两页滚动序幕取自成片。蓝门水彩习作由面包店的原始建筑图层分别输出线稿和彩稿。" data-ja="Google Gemini が両作品のために『Slack Water』と『Up to the Blue Window』を作曲。英語ナレーションは Kokoro。2枚のスクロール見開きは本編フレームを使用。青い扉の水彩習作はパン屋の線画と彩色レイヤーから書き出しています。" data-hi="Google Gemini ने इन फ़िल्मों के लिए 'Slack Water' और 'Up to the Blue Window' रचे। अंग्रेज़ी नैरेशन Kokoro से है। दोनों स्क्रॉल पृष्ठ अंतिम फ़िल्मों के फ़्रेम हैं और नीले दरवाज़े का अध्ययन बेकरी की स्याही व रंग परतों से बना है।">
             Google Gemini composed “Slack Water” and “Up to the Blue Window” for these films.
             Kokoro voices the English narration. The two scrolling leaves use frames from the finished pictures. The blue-door study uses matching ink and colour passes from the bakery drawing.
           </p>
           <p>
-            <span data-zh="拟音剪取并混合了以下实录">The Foley edits and layers these recordings</span> ·
+            <span data-zh="拟音剪取并混合了以下实录" data-ja="フォーリーは以下の録音を編集・重ね合わせ" data-hi="फ़ोली इन रिकॉर्डिंग्स से संपादित है">The Foley edits and layers these recordings</span> ·
             <a href="https://freesound.org/people/pfranzen/sounds/326351/">pfranzen · Bundle falling to ground</a> ·
             <a href="https://freesound.org/people/matucha/sounds/439442/">matucha · basket_wicker_creak_01</a>
             (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
-            <span data-zh="完整录音署名随可编辑工程提供。">The editable projects include the full recording credits.</span>
+            <span data-zh="完整录音署名随可编辑工程提供。" data-ja="詳細な録音クレジットは編集可能プロジェクトに収録しています。" data-hi="पूर्ण रिकॉर्डिंग श्रेय संपादन योग्य प्रोजेक्ट में शामिल हैं।">The editable projects include the full recording credits.</span>
           </p>
           <p>
             <a
               href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-projects.zip"
               data-zh="下载两部可编辑工程"
+              data-ja="編集可能プロジェクトを両方ダウンロード"
+              data-hi="दोनों संपादन योग्य प्रोजेक्ट डाउनलोड करें"
               >Download both editable projects</a
             >
             ·
-            <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-skill.zip" data-zh="下载城市速写 Skill">Download the Urban Sketch skill</a>
+            <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/urban-sketch-skill.zip" data-zh="下载城市速写 Skill" data-ja="Urban Sketch スキルをダウンロード" data-hi="Urban Sketch स्किल डाउनलोड करें">Download the Urban Sketch skill</a>
             ·
             <a
               href="https://lemomo-ai.github.io/lemo-opuscar/zh/styles/urban-sketch/"
               data-zh="LemoLab 城市速写风格原作"
+              data-ja="LemoLab アーバンスケッチ参照作"
+              data-hi="LemoLab अर्बन स्केच संदर्भ"
               >Urban Sketch reference by LemoLab</a
             >
             ·
             <a
               href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/urban-sketch"
               data-zh="绘制方法与授权"
+              data-ja="描画手法とライセンス"
+              data-hi="ड्राइंग विधि और लाइसेंस"
               >Drawing method &amp; licences</a
             >
           </p>

@@ -1,5 +1,5 @@
 import {comparisonBeats} from './src/comparison.mjs'
-import {messages, chineseSources, resolveLanguage} from './showcase-i18n.mjs?v=notebook-1'
+import {messages, localizedSources, resolveLanguage} from './showcase-i18n.mjs?v=notebook-1'
 import {mountMarkerJourney} from './marker-journey.mjs?v=notebook-2'
 
 const $ = id => document.getElementById(id)
@@ -13,6 +13,8 @@ const read = async path => {
   return response.json()
 }
 
+const langTags = {en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi'}
+const siteRoot = new URL('../../../', location.href)
 let storedLanguage
 try { storedLanguage = localStorage.getItem('codex-film-language') } catch {}
 let language = resolveLanguage(location.search, storedLanguage, navigator.language)
@@ -26,8 +28,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let fullFilm = false, inView = false, allowPreview = !reduced.matches, previewEnded = false
 
 function labelPreview() {
+  const copy = messages[language] || messages.en
   const key = previewEnded ? 'replayPreview' : main.paused ? 'resumePreview' : 'pausePreview'
-  $('toggle-preview').textContent = messages[language][key]
+  $('toggle-preview').textContent = copy[key] ?? messages.en[key]
 }
 
 function syncPreview() {
@@ -73,15 +76,17 @@ function renderChapters() {
     ? ['hook', 'study', 'counter', 'practice', 'closing']
     : ['hook', 'turkey', 'delay', 'guidance', 'example', 'closing']
   const container = $('chapters')
+  const chapterCopy = messages[language]?.chapters || messages.en.chapters
   container.replaceChildren()
   for (const id of ids) {
     const beat = beats.find(item => item.id === id)
     if (!beat) continue
     const button = document.createElement('button'), stamp = document.createElement('small')
+    const label = chapterCopy[id] ?? messages.en.chapters[id] ?? beat.label ?? id
     button.type = 'button'
     button.dataset.start = beat.start
     stamp.textContent = time(beat.start)
-    button.append(stamp, document.createTextNode(messages[language].chapters[id]))
+    button.append(stamp, document.createTextNode(label))
     button.onclick = () => {
       playFilm(beat.start)
       main.scrollIntoView({block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth'})
@@ -93,13 +98,14 @@ function renderChapters() {
 
 function renderSources() {
   const container = $('source-list'), seen = new Set()
+  const sourceMap = localizedSources[language]
   container.replaceChildren()
   for (const claim of claims) {
     if (seen.has(claim.source)) continue
     seen.add(claim.source)
     const item = document.createElement('article'), id = document.createElement('b')
     const body = document.createElement('div'), link = document.createElement('a'), kind = document.createElement('p')
-    const translated = language === 'zh' ? chineseSources[claim.id] : null
+    const translated = sourceMap?.[claim.id]
     item.className = 'source'
     id.textContent = claim.id
     link.href = claim.source
@@ -111,20 +117,37 @@ function renderSources() {
   }
 }
 
+function syncHomeLinks() {
+  const home = new URL('./', siteRoot)
+  home.searchParams.set('lang', language)
+  for (const selector of ['.brand', '.footer-home']) {
+    const link = document.querySelector(selector)
+    if (link) link.href = home.href
+  }
+  const rebuildLink = document.querySelector('[data-i18n="rebuild"]')
+  if (rebuildLink && !/^https?:/i.test(rebuildLink.getAttribute('href') || '')) {
+    const prefix = language === 'en' ? '' : language + '/'
+    rebuildLink.href = new URL(prefix + 'cases/whiteboard-rebuild/', siteRoot).href
+  }
+}
+
 function applyLanguage() {
-  const copy = messages[language]
-  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
-  document.title = copy.title
-  document.querySelector('meta[name="description"]').content = copy.description
+  const copy = messages[language] || messages.en
+  document.documentElement.lang = langTags[language] || 'en'
+  document.title = copy.title ?? messages.en.title
+  document.querySelector('meta[name="description"]').content = copy.description ?? messages.en.description
   for (const element of document.querySelectorAll('[data-i18n]')) {
-    element.textContent = copy[element.dataset.i18n]
+    const key = element.dataset.i18n
+    element.textContent = copy[key] ?? messages.en[key] ?? ''
   }
   // The translated markup is fixed, repository-owned copy.
   for (const element of document.querySelectorAll('[data-i18n-html]')) {
-    element.innerHTML = copy[element.dataset.i18nHtml]
+    const key = element.dataset.i18nHtml
+    element.innerHTML = copy[key] ?? messages.en[key] ?? ''
   }
   for (const element of document.querySelectorAll('[data-i18n-aria]')) {
-    element.setAttribute('aria-label', copy[element.dataset.i18nAria])
+    const key = element.dataset.i18nAria
+    element.setAttribute('aria-label', copy[key] ?? messages.en[key] ?? '')
   }
   for (const button of document.querySelectorAll('[data-language]')) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language))
@@ -138,6 +161,7 @@ function applyLanguage() {
     if (choice.dataset.edition === edition) choice.setAttribute('aria-current', 'page')
     else choice.removeAttribute('aria-current')
   }
+  syncHomeLinks()
   labelPreview()
   renderChapters()
   renderSources()
@@ -145,7 +169,7 @@ function applyLanguage() {
 
 for (const button of document.querySelectorAll('[data-language]')) {
   button.onclick = () => {
-    language = button.dataset.language
+    language = resolveLanguage('?lang=' + button.dataset.language)
     const url = new URL(location.href)
     url.searchParams.set('lang', language)
     history.replaceState(null, '', url)

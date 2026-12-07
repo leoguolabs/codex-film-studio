@@ -36,10 +36,10 @@
   --red: #b93427;
   --blue: #244caa;
   --line: #cfcbbc;
-  --display: PaperSerif, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
-  --hand: Kalam, PaperHand, "Kaiti SC", cursive;
+  --display: PaperSerif, Georgia, "Songti SC", "Noto Serif CJK SC", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
+  --hand: Kalam, PaperHand, "Kaiti SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", cursive;
   --ui:
-    PaperSans, "Helvetica Neue", "PingFang SC", "Microsoft Yahei", Arial,
+    PaperSans, "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft Yahei", Arial,
     sans-serif;
   --page: min(88vw, 1380px);
   font-family: var(--ui);
@@ -50,6 +50,9 @@
 * {
   box-sizing: border-box;
 }
+.lang-switch { display: inline-flex; gap: 6px; align-items: center; }
+.lang-switch button { background: transparent; border: 0; padding: 2px 4px; font-size: 12px; opacity: .65; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; color: var(--red); border-bottom: 1.5px solid var(--red); }
 body {
   margin: 0;
   font-size: 16px;

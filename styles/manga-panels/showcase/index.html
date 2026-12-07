@@ -15,44 +15,44 @@
     <script type="module" src="showcase.mjs"></script>
   </head>
   <body>
-    <a class="skip-link" href="#screening" data-zh="跳至双片放映">Skip to the films</a>
+    <a class="skip-link" href="#screening" data-zh="跳至双片放映" data-ja="二本立て上映へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
     <main>
       <section class="folio" id="cover" aria-labelledby="style-name">
         <div class="sticky">
           <div class="cover-sheet">
             <header class="mast">
               <a class="library" href="../../../?lang=en#library"
-                ><i aria-hidden="true">←</i> <span data-zh="全部风格">All styles</span></a
+                ><i aria-hidden="true">←</i> <span data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</span></a
               >
               <span class="publisher"><b aria-hidden="true">▰</b> CODEX FILM STUDIO</span>
-              <button id="lang" lang="zh-CN" type="button">中文</button>
+              <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </header>
             <div class="spread">
               <div class="editorial">
                 <div class="kicker">
                   <span class="lozenge"></span
-                  ><span id="style-name" data-zh="黑白漫画分格">Moving Manga Panels</span>
+                  ><span id="style-name" data-zh="黑白漫画分格" data-ja="動く漫画コマ" data-hi="चलते मंगा पैनल">Moving Manga Panels</span>
                 </div>
                 <div class="titles">
                   <div class="leaf-copy current">
                     <h1 id="issue-title">
-                      <span data-zh="格间">Between</span><em data-zh="一瞬">the panels.</em>
+                      <span data-zh="格间" data-ja="コマの" data-hi="पैनलों के">Between</span><em data-zh="一瞬" data-ja="あいだ。" data-hi="बीच।">the panels.</em>
                     </h1>
-                    <p data-zh="楼上，放映员举起一截断片。楼下，男孩还在银幕上骑车。">
+                    <p data-zh="楼上，放映员举起一截断片。楼下，男孩还在银幕上骑车。" data-ja="階上では映写技師がちぎれたフィルムを掲げる。階下では、スクリーンの少年がまだ自転車を漕いでいる。" data-hi="ऊपर प्रोजेक्शनिस्ट फटी हुई फ़िल्म की पट्टी थामे है। नीचे पर्दे पर लड़का अब भी साइकिल चला रहा है।">
                       Upstairs, a projectionist holds a torn strip of film. Downstairs, the boy on the screen
                       is still riding.
                     </p>
                   </div>
                   <div class="leaf-copy" hidden>
-                    <h2><span data-zh="午夜">Midnight</span><em data-zh="窗口">window.</em></h2>
-                    <p data-zh="米娜就要关上售票窗。有人递来一张旧车票，想再听一次她的检票钳。">
+                    <h2><span data-zh="午夜" data-ja="真夜中の" data-hi="आधी रात की">Midnight</span><em data-zh="窗口" data-ja="窓口。" data-hi="खिड़की।">window.</em></h2>
+                    <p data-zh="米娜就要关上售票窗。有人递来一张旧车票，想再听一次她的检票钳。" data-ja="ミナが切符売り場を閉じようとしたとき、誰かが古い切符を差し出した。もう一度だけ改札鋏の音を聴くために。" data-hi="मीना टिकट खिड़की बंद करने ही वाली है। कोई एक पुराना टिकट लेकर आया है, ताकि उसकी पंच की आवाज़ एक बार फिर सुन सके।">
                       Mina is about to close the ticket window. Someone has brought an old ticket to hear her
                       punch it once more.
                     </p>
                   </div>
                   <div class="leaf-copy" hidden>
-                    <h2><span data-zh="再响">One more</span><em data-zh="一声">click.</em></h2>
-                    <p data-zh="纸片碰到钳口。电话那端，一位退休司机正等着那声熟悉的发车信号。">
+                    <h2><span data-zh="再响" data-ja="もう" data-hi="एक और">One more</span><em data-zh="一声" data-ja="ひと鳴り。" data-hi="खटक।">click.</em></h2>
+                    <p data-zh="纸片碰到钳口。电话那端，一位退休司机正等着那声熟悉的发车信号。" data-ja="紙が鋼の刃に触れる。電話の向こうでは、退職した運転士が懐かしい発車の合図を待っている。" data-hi="काग़ज़ इस्पात से मिलता है। फ़ोन के दूसरे छोर पर एक सेवानिवृत्त ड्राइवर अपने पुराने प्रस्थान संकेत का इंतज़ार कर रहा है।">
                       Paper meets steel. On the other end of the line, a retired driver is listening for his
                       old departure signal.
                     </p>
@@ -60,7 +60,7 @@
                 </div>
                 <a class="screen-link" href="#screening"
                   ><span class="play-mark" aria-hidden="true">▶</span>
-                  <span data-zh="双片放映">Watch the double feature</span></a
+                  <span data-zh="双片放映" data-ja="二本立てを見る" data-hi="दोनों फ़िल्में देखें">Watch the double feature</span></a
                 >
               </div>
               <div class="print" aria-hidden="true">
@@ -87,12 +87,12 @@
             </div>
             <div class="margin">
               <div class="wheel">
-                <i aria-hidden="true">↓</i><span data-zh="向下滚动翻页">Scroll to turn the page</span>
+                <i aria-hidden="true">↓</i><span data-zh="向下滚动翻页" data-ja="スクロールしてページをめくる" data-hi="पन्ना पलटने के लिए स्क्रॉल करें">Scroll to turn the page</span>
               </div>
               <div class="leaf-list" role="group" aria-label="Pages / 分格">
-                <button type="button" data-leaf="0" aria-pressed="true" data-zh="放映室">Booth</button
-                ><button type="button" data-leaf="1" aria-pressed="false" data-zh="售票窗">Window</button
-                ><button type="button" data-leaf="2" aria-pressed="false" data-zh="检票钳">Punch</button>
+                <button type="button" data-leaf="0" aria-pressed="true" data-zh="放映室" data-ja="映写室" data-hi="प्रोजेक्शन बूथ">Booth</button
+                ><button type="button" data-leaf="1" aria-pressed="false" data-zh="售票窗" data-ja="窓口" data-hi="खिड़की">Window</button
+                ><button type="button" data-leaf="2" aria-pressed="false" data-zh="检票钳" data-ja="改札鋏" data-hi="पंच">Punch</button>
               </div>
             </div>
           </div>
@@ -103,11 +103,11 @@
           <div class="section-head">
             <div>
               <div class="kicker">
-                <span class="lozenge"></span><span data-zh="银幕上的两篇故事">Two stories on screen</span>
+                <span class="lozenge"></span><span data-zh="银幕上的两篇故事" data-ja="スクリーンに映る2つの物語" data-hi="पर्दे पर दो कहानियाँ">Two stories on screen</span>
               </div>
-              <h2 id="bill-title" data-zh="双片放映">Double feature.</h2>
+              <h2 id="bill-title" data-zh="双片放映" data-ja="二本立て上映。" data-hi="दो फ़िल्मों का प्रदर्शन।">Double feature.</h2>
             </div>
-            <a href="#sound" data-zh="听听分轨 ↓">Listen to the tracks ↓</a>
+            <a href="#sound" data-zh="听听分轨 ↓" data-ja="トラックを聴く ↓" data-hi="ट्रैक सुनें ↓">Listen to the tracks ↓</a>
           </div>
 
           <article class="screen-spread" id="reel">
@@ -129,25 +129,25 @@
             </div>
             <div class="film-copy">
               <div class="running">
-                <span data-zh="放映室">Projection booth</span> <span>00:48 · EN</span>
+                <span data-zh="放映室" data-ja="映写室" data-hi="प्रोजेक्शन बूथ">Projection booth</span> <span>00:48 · EN</span>
               </div>
               <h3 lang="en">The Last Good Frame</h3>
-              <p data-zh="楼下的男孩还在银幕上骑车，楼上的胶片却断了。放映员只剩一次接片的机会。">
+              <p data-zh="楼下的男孩还在银幕上骑车，楼上的胶片却断了。放映员只剩一次接片的机会。" data-ja="階下では少年がスクリーンを走り抜けている。階上ではフィルムが切れた。映写技師に残された継ぎ合わせの機会は一度きり。" data-hi="नीचे पर्दे पर लड़का साइकिल चला रहा है। ऊपर फ़िल्म टूट जाती है। प्रोजेक्शनिस्ट के पास इसे जोड़ने का केवल एक मौका है।">
                 Downstairs, a boy is riding across the cinema screen. Upstairs, the print breaks. The
                 projectionist has one chance to make the join.
               </p>
               <button class="watch-scene" type="button" data-jump="21">
-                <span aria-hidden="true">▷</span> <span data-zh="看放映员接片">Play the splice</span>
+                <span aria-hidden="true">▷</span> <span data-zh="看放映员接片" data-ja="継ぎ合わせの場面を見る" data-hi="फ़िल्म जोड़ने का दृश्य चलाएँ">Play the splice</span>
               </button>
               <div class="film-links">
                 <a
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4"
-                  data-zh="下载 1080p ↗"
+                  data-zh="下载 1080p ↗" data-ja="1080p をダウンロード ↗" data-hi="1080p डाउनलोड करें ↗"
                   >Download 1080p ↗</a
                 >
               </div>
               <details>
-                <summary data-zh="英文台词">English dialogue</summary>
+                <summary data-zh="英文台词" data-ja="英語の台詞" data-hi="अंग्रेज़ी संवाद">English dialogue</summary>
                 <div class="dialogue" lang="en">
                   <p>Up here, light makes a sound.</p>
                   <p>I heard the picture tear before the screen went white.</p>
@@ -182,24 +182,24 @@
               </video>
             </div>
             <div class="film-copy">
-              <div class="running"><span data-zh="售票窗">Ticket window</span> <span>01:10.5 · EN</span></div>
+              <div class="running"><span data-zh="售票窗" data-ja="切符売り場" data-hi="टिकट खिड़की">Ticket window</span> <span>01:10.5 · EN</span></div>
               <h3 lang="en">One More Click</h3>
-              <p data-zh="售票窗午夜就要永久关闭。一位退休司机打来电话，想再听一次当年载大家回家的发车信号。">
+              <p data-zh="售票窗午夜就要永久关闭。一位退休司机打来电话，想再听一次当年载大家回家的发车信号。" data-ja="切符売り場は今夜零時で完全に閉じる。退職した運転士が電話をかけ、かつて皆を家へ送り届けた発車の合図をもう一度聴こうとする。" data-hi="टिकट खिड़की आधी रात को हमेशा के लिए बंद हो जाएगी। एक सेवानिवृत्त ड्राइवर उस संकेत को फिर सुनने के लिए फ़ोन करता है, जो कभी सबको घर ले जाने की अनुमति देता था।">
                 The ticket window closes for good at midnight. A retired driver calls to hear the signal that
                 used to tell him he could take everyone home.
               </p>
               <button class="watch-scene" type="button" data-jump="41.7">
-                <span aria-hidden="true">▷</span> <span data-zh="听两声检票钳">Play the double punch</span>
+                <span aria-hidden="true">▷</span> <span data-zh="听两声检票钳" data-ja="二度の鋏音を聴く" data-hi="दोहरा पंच चलाएँ">Play the double punch</span>
               </button>
               <div class="film-links">
                 <a
                   href="https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/one-more-click.mp4"
-                  data-zh="下载 1080p ↗"
+                  data-zh="下载 1080p ↗" data-ja="1080p をダウンロード ↗" data-hi="1080p डाउनलोड करें ↗"
                   >Download 1080p ↗</a
                 >
               </div>
               <details>
-                <summary data-zh="英文台词">English dialogue</summary>
+                <summary data-zh="英文台词" data-ja="英語の台詞" data-hi="अंग्रेज़ी संवाद">English dialogue</summary>
                 <div class="dialogue" lang="en">
                   <p>At midnight, they closed my ticket window for good.</p>
                   <p>Forty years. I thought I&#x27;d heard my last fare.</p>
@@ -223,14 +223,14 @@
         <div class="content sound-layout">
           <div>
             <div class="kicker">
-              <span class="lozenge"></span><span data-zh="片中原声">From the soundtrack</span>
+              <span class="lozenge"></span><span data-zh="片中原声" data-ja="サウンドトラックより" data-hi="साउंडट्रैक से">From the soundtrack</span>
             </div>
-            <h2 id="sound-title" data-zh="纸与钢之声">Paper &amp; steel.</h2>
-            <p data-zh="单听音效，能听见接片时刀刃落下，或两声检票之间车票挪动的细响。换到配乐，就只剩旋律。">
+            <h2 id="sound-title" data-zh="纸与钢之声" data-ja="紙と鋼の音。" data-hi="काग़ज़ और इस्पात।">Paper &amp; steel.</h2>
+            <p data-zh="单听音效，能听见接片时刀刃落下，或两声检票之间车票挪动的细响。换到配乐，就只剩旋律。" data-ja="効果音トラックでは、スプライサーの刃が落ちる音や、二度の改札の合間に切符が動く微かな音が聴こえます。スコアに切り替えると旋律だけが残ります。" data-hi="इफ़ेक्ट्स ट्रैक में आप स्प्लाइस ब्लेड के गिरने या दो पंच के बीच टिकट के खिसकने की बारीक आवाज़ सुन सकते हैं। केवल धुन सुनने के लिए स्कोर पर स्विच करें।">
               In the effects track you can hear the splice blade drop, or the ticket shift between two
               punches. Switch to the score to hear the melody on its own.
             </p>
-            <a href="art/credits.html" data-zh="录音与配乐署名 ↗">Recording and music credits ↗</a>
+            <a href="art/credits.html" data-zh="录音与配乐署名 ↗" data-ja="録音・音楽クレジット ↗" data-hi="रिकॉर्डिंग और संगीत श्रेय ↗">Recording and music credits ↗</a>
           </div>
           <div class="sound-slip">
             <div class="slip-line">
@@ -238,17 +238,17 @@
             </div>
             <div class="choices">
               <label
-                ><span data-zh="影片">Film</span
+                ><span data-zh="影片" data-ja="作品" data-hi="फ़िल्म">Film</span
                 ><select id="film">
                   <option value="reel">The Last Good Frame</option>
                   <option value="window">One More Click</option>
                 </select></label
               >
               <label
-                ><span data-zh="声部">Track</span
+                ><span data-zh="声部" data-ja="トラック" data-hi="ट्रैक">Track</span
                 ><select id="stem">
-                  <option value="effects" data-zh="现场与拟音">Recorded effects</option>
-                  <option value="score" data-zh="配乐">Score</option>
+                  <option value="effects" data-zh="现场与拟音" data-ja="録音効果音" data-hi="रिकॉर्डेड इफ़ेक्ट्स">Recorded effects</option>
+                  <option value="score" data-zh="配乐" data-ja="スコア" data-hi="स्कोर">Score</option>
                 </select></label
               >
             </div>
@@ -259,9 +259,9 @@
       <section class="notes" aria-labelledby="notes-title">
         <div class="content">
           <div class="kicker">
-            <span class="lozenge"></span><span data-zh="画稿边上">In the margins</span>
+            <span class="lozenge"></span><span data-zh="画稿边上" data-ja="余白のメモ" data-hi="हाशिये पर">In the margins</span>
           </div>
-          <h2 id="notes-title" data-zh="为什么只用一抹红？">Why just one red?</h2>
+          <h2 id="notes-title" data-zh="为什么只用一抹红？" data-ja="なぜ、赤は一色だけなのか？" data-hi="सिर्फ़ एक ही लाल रंग क्यों?">Why just one red?</h2>
           <div class="studies">
             <figure>
               <img
@@ -269,8 +269,10 @@
                 src="art/registration.webp"
                 alt="Two hands fit the film onto the splicer's registration pins."
                 data-alt-zh="两只手将胶片的齿孔套在接片器的定位销上。"
+                data-alt-ja="両手でフィルムの穴をスプライサーの位置決めピンに合わせる。"
+                data-alt-hi="दो हाथ फ़िल्म को स्प्लाइसर की रजिस्ट्रेशन पिनों पर बैठाते हैं।"
               />
-              <figcaption data-zh="看接片器。画里铺满钢铁的线条，红把视线引到即将按下的手柄上。">
+              <figcaption data-zh="看接片器。画里铺满钢铁的线条，红把视线引到即将按下的手柄上。" data-ja="スプライサーを見てください。鋼の線が密集するなかで、赤がこれから押し下げるハンドルへと視線を導きます。" data-hi="स्प्लाइसर को देखें। इस्पात की रेखाओं के बीच, लाल रंग नज़र को उस हैंडल तक ले जाता है जो अभी नीचे दबने वाला है।">
                 Look at the splicer. In a thicket of steel lines, red leads the eye to the handle about to
                 come down.
               </figcaption>
@@ -281,23 +283,25 @@
                 src="art/crescent.webp"
                 alt="The used red ticket lies beside its steel punch."
                 data-alt-zh="带月牙缺口的红色车票放在钢制检票钳旁。"
+                data-alt-ja="三日月形の切り欠きが入った赤い切符が鋼の改札鋏の横に置かれている。"
+                data-alt-hi="इस्तेमाल किया गया लाल टिकट अपने इस्पाती पंच के पास रखा है।"
               />
-              <figcaption data-zh="看车票的边。检票钳收走了，朱红色的纸上还留着月牙形的缺口。">
+              <figcaption data-zh="看车票的边。检票钳收走了，朱红色的纸上还留着月牙形的缺口。" data-ja="切符の縁を見てください。改札鋏は静かに置かれ、朱色の紙に三日月形の切り欠きだけが残っています。" data-hi="टिकट का किनारा देखें। इस्पाती पंच शांत रखा है। लाल काग़ज़ पर उसके अर्धचंद्राकार निशान अब भी बने हैं।">
                 Look at the ticket’s edge. The steel punch is at rest. Its crescent bites are still there in
                 the red paper.
               </figcaption>
             </figure>
           </div>
           <details class="make">
-            <summary data-zh="用这个风格做一部短片">Make a film in this style</summary>
+            <summary data-zh="用这个风格做一部短片" data-ja="このスタイルで短編を作る" data-hi="इस शैली में फ़िल्म बनाएँ">Make a film in this style</summary>
             <film-agent-start style-id="manga-panels" compact></film-agent-start>
           </details>
         </div>
       </section>
     </main>
     <footer class="content">
-      <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格">← All styles</a
-      ><span>CODEX FILM STUDIO</span><a href="#cover" data-zh="回到封面 ↑">Back to cover ↑</a>
+      <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格" data-ja="← すべてのスタイル" data-hi="← सभी शैलियाँ">← All styles</a
+      ><span>CODEX FILM STUDIO</span><a href="#cover" data-zh="回到封面 ↑" data-ja="表紙へ戻る ↑" data-hi="कवर पर लौटें ↑">Back to cover ↑</a>
     </footer>
   </body>
 </html>

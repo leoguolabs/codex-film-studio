@@ -98,10 +98,13 @@ const state = {
   detail: null,
   comparison: [],
 };
-const t = key => copy[state.language][key] ?? copy.en[key] ?? key;
+const LANGUAGES = ['en', 'zh', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const LANG_PATH = { en: './', zh: 'zh/', ja: 'ja/', hi: 'hi/' };
+const t = key => copy[state.language]?.[key] ?? copy.en[key] ?? key;
 const format = (key, values) => t(key).replace(/\{(\w+)\}/g, (_, name) => values[name]);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const localized = (entry, field) => state.language === 'zh' ? entry[`${field}_zh`] ?? entry[field] : entry[field];
+const localized = (entry, field) => state.language === 'en' ? entry[field] : entry[`${field}_${state.language}`] ?? entry[field];
 const repoLink = path => `${REPO}/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 const isAvailable = page => page.access === 'release' || state.availability.pages[page.id] === true;
 const stylePage = entry => entry.landing ?? entry.showcases?.find(page => page.access === 'release') ?? entry.showcases?.[0];
@@ -136,16 +139,20 @@ function samplePage(entry) {
   return entry.showcases?.find(page => page.access === 'release');
 }
 function readPreference() {
-  if (PAGE_LANGUAGE) return PAGE_LANGUAGE;
+  if (PAGE_LANGUAGE && LANGUAGES.includes(PAGE_LANGUAGE)) return PAGE_LANGUAGE;
   const query = new URLSearchParams(location.search).get('lang');
-  if (['en','zh'].includes(query)) return query;
-  try { return localStorage.getItem('film-studio-language') === 'zh' ? 'zh' : 'en'; } catch { return 'en'; }
+  if (LANGUAGES.includes(query)) return query;
+  try {
+    const stored = localStorage.getItem('film-studio-language');
+    return LANGUAGES.includes(stored) ? stored : 'en';
+  } catch { return 'en'; }
 }
 async function setLanguage(language) {
+  if (!LANGUAGES.includes(language)) language = 'en';
   const request = ++languageRequest;
   const position = window.scrollY;
   if (PAGE_LANGUAGE && language !== PAGE_LANGUAGE) {
-    const url = new URL(language === 'zh' ? 'zh/' : './', SITE_ROOT);
+    const url = new URL(LANG_PATH[language] ?? './', SITE_ROOT);
     url.search = location.search; url.searchParams.delete('lang');
     url.hash = location.hash;
     try {
@@ -159,11 +166,14 @@ async function setLanguage(language) {
       const metadata = 'link[rel="canonical"],link[rel="alternate"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]';
       document.head.querySelectorAll(metadata).forEach(node => node.remove());
       translated.head.querySelectorAll(metadata).forEach(node => document.head.append(node.cloneNode(true)));
-      for (const selector of ['.search-answers', '.capability-overview', '.style-selection-link', '.film-tutorial-link']) {
+      for (const selector of ['.search-answers', '.capability-overview', '.style-selection-link']) {
         const source = translated.querySelector(selector), target = $(selector);
         if (source && target) target.replaceWith(source.cloneNode(true));
       }
-      const previousHome = new URL(PAGE_LANGUAGE === 'zh' ? 'zh/' : './', SITE_ROOT);
+      const sourceTutorials = [...translated.querySelectorAll('.film-tutorial-link')];
+      const targetTutorials = [...document.querySelectorAll('.film-tutorial-link')];
+      targetTutorials.forEach((target, idx) => { if (sourceTutorials[idx]) target.replaceWith(sourceTutorials[idx].cloneNode(true)); });
+      const previousHome = new URL(LANG_PATH[PAGE_LANGUAGE] ?? './', SITE_ROOT);
       document.querySelectorAll('a[href]:not([data-language], [href^="#"])').forEach(link => {
         const target = new URL(link.href);
         if (target.origin === previousHome.origin && target.pathname === previousHome.pathname) {
@@ -184,7 +194,7 @@ async function setLanguage(language) {
     }
   }
   state.language = language;
-  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  document.documentElement.lang = HTML_LANG[language] ?? 'en';
   document.title = t('pageTitle');
   for (const [selector, key] of [
     ['meta[name="description"]', 'pageDescription'],
@@ -216,7 +226,8 @@ async function setLanguage(language) {
   window.scrollTo({top: position, behavior: 'instant'});
 }
 function guideURL(entry) {
-  return new URL(`${state.language === 'zh' ? 'zh/' : ''}styles/${entry.id}/`, SITE_ROOT).href;
+  const prefix = state.language === 'en' ? '' : `${state.language}/`;
+  return new URL(`${prefix}styles/${entry.id}/`, SITE_ROOT).href;
 }
 function guideLink(entry, compact = false) {
   if (!PAGE_LANGUAGE) return '';
@@ -294,9 +305,9 @@ function renderStyles() {
       matches.push({ entry, score: 0 });
       continue;
     }
-    const names = normalizeSearch([entry.name, entry.name_zh, entry.id].join(' '));
-    const descriptions = normalizeSearch([entry.description, entry.description_zh].join(' '));
-    const labels = tags.flatMap(tag => [copy.en[tag], copy.zh[tag]]);
+    const names = normalizeSearch([entry.name, entry.name_zh, entry.name_ja, entry.name_hi, entry.id].filter(Boolean).join(' '));
+    const descriptions = normalizeSearch([entry.description, entry.description_zh, entry.description_ja, entry.description_hi].filter(Boolean).join(' '));
+    const labels = tags.flatMap(tag => LANGUAGES.map(l => copy[l]?.[tag]).filter(Boolean));
     const haystack = [names, descriptions, normalizeSearch(labels.join(' '))].join(' ');
     if (!terms.every(term => haystack.includes(term))) continue;
     const titleMatches = terms.filter(term => names.includes(term)).length;
@@ -516,11 +527,17 @@ $('#style-dialog').addEventListener('click',event => {
   const bounds = event.target.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeStyle();
 });
+function pathLanguage() {
+  for (const lang of ['zh', 'ja', 'hi']) {
+    if (location.pathname === new URL(`${lang}/`, SITE_ROOT).pathname) return lang;
+  }
+  return 'en';
+}
 window.addEventListener('popstate', () => {
   const previousFilter = state.filter, previousQuery = state.query;
   readCollectionLocation();
   const collectionChanged = previousFilter !== state.filter || previousQuery !== state.query;
-  const language = PAGE_LANGUAGE && (location.pathname === new URL('zh/', SITE_ROOT).pathname ? 'zh' : 'en');
+  const language = PAGE_LANGUAGE && pathLanguage();
   if (language && language !== state.language) {
     // Translation renders the collection itself. Only render here if it fails
     // and this history entry also changed the search or category.
@@ -536,8 +553,8 @@ const navObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
 // Old language-query links resolve to the same crawlable language URLs as the switcher.
 const legacyLanguage = new URLSearchParams(location.search).get('lang');
-if (PAGE_LANGUAGE && ['en','zh'].includes(legacyLanguage)) {
-  const target = new URL(legacyLanguage === 'zh' ? 'zh/' : './', SITE_ROOT);
+if (PAGE_LANGUAGE && LANGUAGES.includes(legacyLanguage)) {
+  const target = new URL(LANG_PATH[legacyLanguage] ?? './', SITE_ROOT);
   target.search = location.search; target.searchParams.delete('lang'); target.hash = location.hash;
   location.replace(target.href);
 }

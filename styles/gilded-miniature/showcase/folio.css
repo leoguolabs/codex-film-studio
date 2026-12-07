@@ -1,6 +1,6 @@
 @font-face{font-family:Fell;src:url(fell.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Uncial;src:url(uncial.woff2) format("woff2");font-display:swap}
-:root{--night:#101c30;--ink:#302720;--parchment:#eee3c9;--gold:#d6b374;--muted:#b8b4aa;--red:#854837;--serif:Fell,"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;--ui:system-ui,sans-serif;--pad:clamp(22px,6vw,104px);--max:1560px;color-scheme:dark;}
+:root{--night:#101c30;--ink:#302720;--parchment:#eee3c9;--gold:#d6b374;--muted:#b8b4aa;--red:#854837;--serif:Fell,"Songti SC","STSong","Noto Serif CJK SC","Hiragino Mincho ProN","Noto Serif JP","Noto Serif Devanagari",Georgia,serif;--ui:system-ui,"Hiragino Sans","Noto Sans JP","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;--pad:clamp(22px,6vw,104px);--max:1560px;color-scheme:dark;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--night);color:#f3e8d2;font:1rem/1.55 var(--ui)}
@@ -12,7 +12,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .seal{display:inline-grid;place-items:center;color:var(--gold);font:2rem/1 Georgia,serif}
 nav{display:flex;align-items:center;gap:clamp(15px,2.8vw,48px);font-size:.9rem;color:#e2d7bd}
 nav a:hover,.all:hover,.text-link:hover{color:#b18140}
-.lang{padding-left:20px;border-left:1px solid #665b47;color:var(--gold);font:1.04rem var(--serif)}
+.lang-switch{display:inline-flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid #665b47}.lang-switch button{background:none;border:0;padding:2px 4px;font:.88rem var(--serif);color:var(--muted)}.lang-switch button:hover,.lang-switch button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .journey{height:335svh;position:relative}.pinned{height:100svh;min-height:520px;position:sticky;top:0;isolation:isolate;overflow:hidden;background:var(--night)}
 .stars{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,40,.15),transparent 42%,rgba(37,52,85,.28)),url("night.webp") repeat;background-size:auto,650px 439px}
 .stars::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 43%,rgba(41,62,107,.34),transparent 59%),linear-gradient(0deg,rgba(8,18,31,.78),transparent 27%)}

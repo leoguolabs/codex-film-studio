@@ -36,26 +36,63 @@ const copy = {
     createEyebrow:'03 / 你的下一个故事',createTitle:'带上新闻。<br>说清观点。',createText:'从选题、观众与表达角度出发，在独立项目中编排一部新影片。',
     starter:'创作起步包',starterText:'包含视觉规则、空白输入与字幕动效工具。为自己的故事编写场景、渲染与音频。',
     copy:'复制',copied:'命令已复制。',copyFailed:'请选择并复制上方命令。',guide:'风格说明 ↗',prompt:'创作提示词 ↗',influence:'视觉语法灵感来自',independent:'独立编写的风格包。',top:'回到顶部 ↑',metadata:'英文旁白与字幕',chapterLabel:'影片章节',specimenLabel:'编辑风格动态字体示意',
+    pageTitle:'字幕新闻 — Caption News · Codex Film Studio',fullPreview:'完整影片预览',unavailable:'影片暂时不可用。',period:'。'
+  },
+  ja: {
+    skip:'本文へスキップ',back:'↖ すべてのスタイル',eyebrow:'エディトリアル・シリーズ / 09',subtitle:'明快な視点。<br>力強い印象。',
+    intro:'映像が語り、言葉が届く。大きな字幕、要所の黄色い強調、意図のある動きで論点を際立たせます。',
+    watch:'映画を見る <span>↘</span>',explore:'視覚言語を探る ↓',study:'タイポグラフィの動き / スタイル研究',studyNote:'再生して動きを確かめられるオリジナル習作。',replay:'↻ 動きを再生',
+    strap1:'映像が先。',strap2:'言葉が届く。',strap3:'意図のある動き。',screenEyebrow:'01 / 上映室',screenTitle:'動きで見る。',screenIntro:'映像、字幕、音声。<br>途切れないエディトリアルのリズム。',
+    loading:'映画プレビューを読み込み中…',localTitle:'ローカルで全編を上映。',localDescription:'本編は独立した制作プロジェクトに保存されています。ローカルスタジオ経由でこのページを開いてご覧ください。',
+    missing:'この端末に保存済み映画が見つかりません。styles.json に登録されたプロジェクトを復元して再読み込みしてください。',openLocal:'ローカル上映室を開く ↗',localCopy:'ローカル上映版',chaptersTitle:'1本の映画。<br>すべての章。',chapterHelp:'章を選んで再生位置へ移動します。',
+    download:'MP4をダウンロード ↗',captions:'英語字幕 ↗',sourceNotes:'出典と素材ノート ↗',playError:'再生できませんでした。ページを再読み込みするかMP4をダウンロードしてください。',
+    grammarEyebrow:'02 / 視覚言語',grammarTitle:'すべての言葉に役割を。',grammarIntro:'ひとつの主題、明快な階層。<br>考えが定着する間を残す。',
+    typeTitle:'視線を導く書体。',typeText:'太く引き締まった字幕を短い意味の単位で組む。論点を動かす語句だけに黄色を置きます。',
+    paperTitle:'文脈をフレームに残す。',paperText:'資料は温かみのある紙面で、比較は罫線入りの台帳で。出典・単位・余白を保ちます。',
+    motionTitle:'動き、止まり、読ませる。',motionText:'強い登場とハイライトの掃き出しのあと、安定した静止時間をおきます。物語に合う強度を選びます。',
+    createEyebrow:'03 / 次の物語へ',createTitle:'ニュースを運び、<br>論点を立てる。',createText:'主題・観客・視点から始め、独立したプロジェクトで新しい映画を組み立てます。',
+    starter:'制作スターター',starterText:'視覚ルール、空の入力、字幕モーション補助を収録。自分の物語のシーン・描画・音声を制作できます。',
+    copy:'コピー',copied:'コマンドをコピーしました。',copyFailed:'上のコマンドを選択してコピーしてください。',guide:'スタイルガイド ↗',prompt:'制作プロンプト ↗',influence:'視覚文法の着想元：',independent:'独自に制作されたスタイルパッケージ。',top:'先頭へ戻る ↑',metadata:'英語ナレーション・字幕',chapterLabel:'映画の章',specimenLabel:'エディトリアル・タイポグラフィの動き習作',
+    pageTitle:'字幕ニュース — Caption News · Codex Film Studio',fullPreview:'全編プレビュー',unavailable:'現在この映画は利用できません。',period:'。'
+  },
+  hi: {
+    skip:'मुख्य सामग्री पर जाएँ',back:'↖ सभी शैलियाँ',eyebrow:'संपादकीय शृंखला / 09',subtitle:'स्पष्ट विचार।<br>दमदार प्रभाव।',
+    intro:'तस्वीर कहानी कहे और शब्द सीधे असर करें। बड़े कैप्शन, चुनिंदा पीला उभार और उद्देश्यपूर्ण गति।',
+    watch:'फ़िल्म देखें <span>↘</span>',explore:'दृश्य भाषा देखें ↓',study:'गति में टाइप / शैली अध्ययन',studyNote:'मूल टाइपोग्राफ़ी अध्ययन, फिर से चलाने के लिए तैयार।',replay:'↻ गति फिर चलाएँ',
+    strap1:'तस्वीर पहले।',strap2:'असरदार शब्द।',strap3:'उद्देश्यपूर्ण गति।',screenEyebrow:'01 / स्क्रीनिंग रूम',screenTitle:'इसे चलते हुए देखें।',screenIntro:'तस्वीर, कैप्शन और ध्वनि।<br>एक निरंतर संपादकीय लय।',
+    loading:'फ़िल्म प्रीव्यू लोड हो रहा है…',localTitle:'फ़िल्म को लोकल में देखें।',localDescription:'पूरी फ़िल्म प्रोजेक्ट फ़ोल्डर में है। इसे देखने के लिए लोकल स्टूडियो के ज़रिये यह पेज खोलें।',
+    missing:'इस मशीन पर फ़िल्म उपलब्ध नहीं है। styles.json में दर्ज प्रोजेक्ट को बहाल करें और पेज रीलोड करें।',openLocal:'लोकल स्क्रीनिंग रूम खोलें ↗',localCopy:'लोकल स्क्रीनिंग कॉपी',chaptersTitle:'एक फ़िल्म।<br>हर अध्याय।',chapterHelp:'फ़िल्म के किसी हिस्से पर जाने के लिए अध्याय चुनें।',
+    download:'MP4 डाउनलोड करें ↗',captions:'अंग्रेज़ी कैप्शन ↗',sourceNotes:'स्रोत और फ़ुटेज नोट्स ↗',playError:'फ़िल्म नहीं चल सकी। पेज रीलोड करें या MP4 डाउनलोड करें।',
+    grammarEyebrow:'02 / दृश्य भाषा',grammarTitle:'हर शब्द को एक काम दें।',grammarIntro:'एक विषय। स्पष्ट क्रम।<br>विचार को ठहरने की जगह।',
+    typeTitle:'आगे रहने वाला टाइप।',typeText:'भारी और सघन कैप्शन, छोटे विचार खंड। केवल मुख्य तर्क वाले वाक्यांश को पीले से उभारें।',
+    paperTitle:'संदर्भ को फ़्रेम में रखें।',paperText:'दस्तावेज़ों के लिए गर्म कागज़ और तुलना के लिए रेखाबद्ध तालिका। स्रोत, इकाइयाँ और विषय का स्थान बचाए रखें।',
+    motionTitle:'चलें। ठहरें। पढ़ने दें।',motionText:'टाइप का प्रवेश, हाइलाइट वाइप और फिर स्थिर ठहराव। कहानी के अनुसार गति की तीव्रता तय करें।',
+    createEyebrow:'03 / आपकी अगली कहानी',createTitle:'ख़बर लाएँ।<br>अपनी बात रखें।',createText:'विषय, दर्शक और दृष्टिकोण से शुरू करें। अपने स्वतंत्र प्रोजेक्ट में नई फ़िल्म बनाएँ।',
+    starter:'निर्माण स्टार्टर',starterText:'दृश्य नियम, खाली इनपुट और कैप्शन मोशन टूल्स। अपनी कहानी के दृश्य, रेंडरर और ऑडियो तैयार करें।',
+    copy:'कॉपी करें',copied:'कमांड कॉपी हो गया।',copyFailed:'ऊपर दिया कमांड चुनकर कॉपी करें।',guide:'शैली मार्गदर्शिका ↗',prompt:'रचनात्मक प्रॉम्प्ट ↗',influence:'दृश्य व्याकरण की प्रेरणा:',independent:'एक स्वतंत्र रूप से निर्मित शैली पैकेज।',top:'ऊपर लौटें ↑',metadata:'अंग्रेज़ी नैरेशन + कैप्शन',chapterLabel:'फ़िल्म के अध्याय',specimenLabel:'एनिमेटेड संपादकीय टाइपोग्राफ़ी अध्ययन',
+    pageTitle:'कैप्शन न्यूज़ — Caption News · Codex Film Studio',fullPreview:'पूर्ण फ़िल्म प्रीव्यू',unavailable:'फ़िल्म अस्थायी रूप से उपलब्ध नहीं है।',period:'।'
   },
 };
+const LANGS = ['en','zh','ja','hi'];
+const LANG_ATTR = {en:'en',zh:'zh-CN',ja:'ja',hi:'hi'};
 let language = 'en', manifest = null, missing = false, publicFilm = false;
-const t = key => copy[language][key] ?? copy.en[key] ?? key;
+const t = key => copy[language]?.[key] ?? copy.en[key] ?? key;
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 
 function setLanguage(value) {
-  language = value;
-  document.documentElement.lang = value === 'zh' ? 'zh-CN' : 'en';
-  document.title = value === 'zh' ? '字幕新闻 — Caption News · Codex Film Studio' : 'Caption News — Codex Film Studio';
+  language = LANGS.includes(value) ? value : 'en';
+  document.documentElement.lang = LANG_ATTR[language] || 'en';
+  document.title = copy[language]?.pageTitle || 'Caption News — Codex Film Studio';
   document.querySelectorAll('[data-i18n]').forEach(node => { node.innerHTML = t(node.dataset.i18n); });
-  document.querySelectorAll('[data-language]').forEach(node => node.setAttribute('aria-pressed',node.dataset.language === value));
-  document.querySelectorAll('[data-home]').forEach(node => { const url = new URL(node.getAttribute('href'),location.href); url.searchParams.set('lang',value); node.href = url.href; });
-  const local = new URL($('#local-link').href); local.searchParams.set('lang',value); $('#local-link').href = local.href;
-  const url = new URL(location.href); url.searchParams.set('lang',value); history.replaceState(null,'',url);
-  try { localStorage.setItem('film-studio-language',value); } catch { /* Optional preference. */ }
+  document.querySelectorAll('[data-language]').forEach(node => node.setAttribute('aria-pressed',node.dataset.language === language));
+  document.querySelectorAll('[data-home]').forEach(node => { const url = new URL(node.getAttribute('href'),location.href); url.searchParams.set('lang',language); node.href = url.href; });
+  const local = new URL($('#local-link').href); local.searchParams.set('lang',language); $('#local-link').href = local.href;
+  const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url);
+  try { localStorage.setItem('film-studio-language',language); } catch { /* Optional preference. */ }
   $('#chapters').setAttribute('aria-label',t('chapterLabel'));
   $('#specimen').setAttribute('aria-label',t('specimenLabel'));
   if (missing) showMissing();
-  if (publicFilm) $('[data-i18n="localCopy"]').textContent = value === 'zh' ? '完整影片预览' : 'FULL FILM PREVIEW';
+  if (publicFilm) $('[data-i18n="localCopy"]').textContent = copy[language]?.fullPreview || 'FULL FILM PREVIEW';
   if (manifest) renderMetadata();
 }
 
@@ -85,13 +122,13 @@ document.addEventListener('visibilitychange',() => { if (document.hidden) { canc
 
 function renderMetadata() {
   $('#film-meta').textContent = `${clock(manifest.durationSeconds)} · ${manifest.format.width} × ${manifest.format.height} · ${manifest.format.fps} fps`;
-  $('#film-description').textContent = `${t('chapterHelp')} ${t('metadata')}${language === 'zh' ? '。' : '.'}`;
+  $('#film-description').textContent = `${t('chapterHelp')} ${t('metadata')}${copy[language]?.period || '.'}`;
 }
 
 function showMissing() {
   $('#availability-message').textContent = publicFilm ? t('playError') : t('missing');
   if (publicFilm) {
-    $('[data-i18n="localTitle"]').textContent = language === 'zh' ? '影片暂时不可用。' : 'The film is temporarily unavailable.';
+    $('[data-i18n="localTitle"]').textContent = copy[language]?.unavailable || 'The film is temporarily unavailable.';
     $('#film-empty code').hidden = true;
     $('#local-link').hidden = true;
   }
@@ -141,7 +178,7 @@ async function loadFilm() {
     film.addEventListener('error',() => { $('#film-error').hidden = false; });
     film.addEventListener('loadedmetadata',highlight);
     renderMetadata(); highlight(); $('#film-layout').hidden = false;
-    if (publicFilm) $('[data-i18n="localCopy"]').textContent = language === 'zh' ? '完整影片预览' : 'FULL FILM PREVIEW';
+    if (publicFilm) $('[data-i18n="localCopy"]').textContent = copy[language]?.fullPreview || 'FULL FILM PREVIEW';
   } catch {
     missing = true;
     $('#film-layout').hidden = true; $('#film-empty').hidden = false;
@@ -153,6 +190,6 @@ async function loadFilm() {
 document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click',() => setLanguage(button.dataset.language)));
 const requested = new URLSearchParams(location.search).get('lang');
 let saved = 'en'; try { saved = localStorage.getItem('film-studio-language'); } catch { /* Optional preference. */ }
-setLanguage(['en','zh'].includes(requested) ? requested : saved === 'zh' ? 'zh' : 'en');
+setLanguage(LANGS.includes(requested) ? requested : LANGS.includes(saved) ? saved : 'en');
 replay();
 await loadFilm();
