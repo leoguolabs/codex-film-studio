@@ -17,7 +17,7 @@ books, laptops, pages, flags and calendars with the same marker engine.
 
 Keep visible ink fixed in board coordinates. Place each chapter on the same
 surface. Move the camera to a relationship, hold while it is explained, and
-revisit earlier drawings when useful. Leave room for subtitles. End with a
+revisit earlier drawings when useful. Hold the writing in frame until the last letter is complete and has had time to read. Check the title, contact and final wide shot in the encoded film. Leave room for subtitles. End with a
 wide view that reveals how the board connects; detailed reading happens in
 the closer shots.
 

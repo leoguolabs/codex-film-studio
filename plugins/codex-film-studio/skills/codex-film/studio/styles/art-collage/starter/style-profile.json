@@ -6,5 +6,6 @@
   "ink": "#272321",
   "accent": "#c45a3b",
   "secondary": "#d7b555",
-  "font": "Jost"
+  "font": "Jost",
+  "captionStyle": {"backing": "slip", "sizeFraction": 0.029, "paper": "#f4efdfeb", "ink": "#292522"}
 }

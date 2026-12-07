@@ -64,8 +64,9 @@ Do not use decorative arm motion as a substitute for performing the action.
 
 `engine/widescreen.mjs` supplies an independent 16:9 layout vocabulary: uniform
 action cameras, a wide fuse and replay strip, viewport-sized material passes,
-technical annotations and a printed climax background. The portrait helpers
-remain the default. Story-specific stage furniture, shot layout and action
+technical annotations and a printed climax background. New projects start in the 16:9 showcase format. Game shots use the
+landscape action camera, materials, command and fuse automatically. For a
+portrait production, set the plan to 9:16 to use the original portrait layout. Story-specific stage furniture, shot layout and action
 selection belong to the production.
 
 `drawGame` accepts optional `camera`, `background`, `groundBounds`, `finish`,

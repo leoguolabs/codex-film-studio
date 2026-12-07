@@ -1,0 +1,97 @@
+{
+  "release": "three-screening-rooms-v1",
+  "archive": {
+    "name": "pixel-rpg-programme.tar.gz",
+    "bytes": 71746,
+    "sha256": "e89684622bcbaf911d47df05d6230fabbff6b718647670fa333c449f1ee2534e",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/pixel-rpg-programme.tar.gz"
+  },
+  "files": [
+    "media/bell-still-1.webp",
+    "media/bell-still-2.webp",
+    "media/bell-still-3.webp",
+    "media/bell-still-4.webp",
+    "media/bell.vtt",
+    "media/bell.webp",
+    "media/films.json",
+    "media/handbell.png",
+    "media/hermit.vtt",
+    "media/hermit.webp"
+  ],
+  "videos": [
+    {
+      "name": "bell.mp4",
+      "bytes": 9642899,
+      "sha256": "e3b0e8ad7493161024c09bd7eeb079cc8febb10bd74e7a2163e9a5baa1ae86a5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell.mp4"
+    },
+    {
+      "name": "hermit.mp4",
+      "bytes": 10338285,
+      "sha256": "62207bd158611f245684368037503b8bf4ca433b3a5a86ad3775716f753805b3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit.mp4"
+    }
+  ],
+  "streams": [
+    {
+      "name": "bell-score.m4a",
+      "bytes": 1073330,
+      "sha256": "41c4ba09956038cd77cce31cf8ab696b8243b9f4a46ff43de2aaa8f83cdfba83",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-score.m4a"
+    },
+    {
+      "name": "bell-effects.m4a",
+      "bytes": 325102,
+      "sha256": "1273e4948cfa59db9add9f79e35895a4ce1f7fae823b2846c5d6f3c0bf6050b5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-effects.m4a"
+    },
+    {
+      "name": "bell-excerpt.mp4",
+      "bytes": 105681,
+      "sha256": "b81e391e36292f5dd42b7e4252c0c2469b10ea768e1aa8c2ce7817d52a0f3373",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-excerpt.mp4"
+    },
+    {
+      "name": "bell-cut-1.webp",
+      "bytes": 230092,
+      "sha256": "f90c92728e4455bf0402334d6ae7f22ed75f8cec94207e8a3fbb399bc8172e95",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-1.webp"
+    },
+    {
+      "name": "bell-cut-2.webp",
+      "bytes": 227662,
+      "sha256": "4f639a158828bafe73f6c88f01966b4ec384724d6250bb19bad5771fa4cd21ca",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-2.webp"
+    },
+    {
+      "name": "bell-cut-3.webp",
+      "bytes": 203958,
+      "sha256": "719077e0d0e51230d21bab67fef1984d5a0f6ee36b867a5067c304b86e337f57",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-3.webp"
+    },
+    {
+      "name": "bell-cut-4.webp",
+      "bytes": 276990,
+      "sha256": "a5ce7be75b4a0362cce4d0b63aba134b4e6e1f89c4ae98cb1fb5990f81e87658",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-4.webp"
+    },
+    {
+      "name": "hermit-score.m4a",
+      "bytes": 1737200,
+      "sha256": "6063e628b6551acf5e6d9ba11f841f4aa467eeafacbb7fa466ecd66ea746856a",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit-score.m4a"
+    },
+    {
+      "name": "hermit-effects.m4a",
+      "bytes": 437389,
+      "sha256": "ea00ea9c7dac3a17f0cd858edece231f4d68fabcaf7f7d2210c416648920e0ff",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit-effects.m4a"
+    },
+    {
+      "name": "hermit-excerpt.mp4",
+      "bytes": 81816,
+      "sha256": "df36ee151dd1a40898dd5e87c599139ed47410370837ee8af7f0fd7ac378f83e",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit-excerpt.mp4"
+    }
+  ]
+}

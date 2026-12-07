@@ -2,7 +2,7 @@
   "schema_version": 1,
   "width": 1920,
   "height": 1080,
-  "fps": 24,
+  "fps": 60,
   "duration_frames": 0,
   "silent": false,
   "assets": [],

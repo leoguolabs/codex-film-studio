@@ -1,0 +1,18 @@
+{
+  "id": "prismatic-atlas",
+  "width": 1920,
+  "height": 1080,
+  "background": "#100c46",
+  "ink": "#adf7e9",
+  "accent": "#39dcdf",
+  "secondary": "#f27460",
+  "font": "Jost",
+  "captionStyle": {
+    "backing": "outlined",
+    "fill": "#e0f8f3",
+    "outline": "rgba(23,11,62,.85)",
+    "outlineWidthFraction": 0.0021,
+    "sizeFraction": 0.023,
+    "bottomFraction": 0.955
+  }
+}

@@ -16,4 +16,6 @@ file. A proof is a diagnostic, not an original-sample reconstruction. Restore
 a sealed external source bundle for the latter; see
 [reproduction](../../methods/reproduction.md).
 
-Use `npm run doctor`, `npm run preview -- --start 0 --end 96 --width 640`, `npm run build`, `npm run verify -- media/film.mp4` and `npm run serve` in the independent project. Frame ranges use the production FPS. Original-source availability and rebuild scope are listed independently in [the capability table](https://github.com/visiontrail/codex-film-studio/blob/main/styles/README.md#capabilities--能力与网页).
+Use `npm run doctor`, `npm run preview -- --start 0 --end 96 --width 640`, `npm run build`, `npm run verify -- media/film.mp4` and `npm run serve` in the independent project. Frame ranges use the production FPS. Original-source availability and rebuild scope are listed independently in [the capability table](https://github.com/leoguolabs/codex-film-studio/blob/main/styles/README.md#capabilities--能力与网页).
+
+For custom footage scenes, apply `finishNewsreel(context, frame, width, height)` to the picture, then set clean captions and source labels within the gate. A shot may disable the bottom subtitle band with `captionBand: false`. A paper turn can supply `underFile` for the page underneath and `backFile` for the printed reverse. The headline spins about its own centre and the first dealt card travels into the flipbook.

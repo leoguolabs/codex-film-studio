@@ -1,0 +1,17 @@
+# Making a live countdown
+
+Author content/film.json in a copy of this kit. Run Python 3.11+ with the packages in requirements.txt. Run `python scripts/render.py --still 27 --out preview.jpg` to inspect a point in the programme. Run `python scripts/render.py --out film.mp4` to encode a complete soundtrack and picture. The render waits for other FFmpeg processes. Use independent source media and keep them inside the production. All paths in the contract are relative to the project root. The default programme runs 59.5 s with the event 32.5 s from the start. Set lengths in seconds; the editable layout beats are scaled about the chosen event. The default output is 1920×1080 at 30 fps.
+
+Required fields in content/film.json:
+
+- title, deck, location, credit: English strings for the opening and end. deck is a short descriptive subtitle.
+- views: object with keys main, side, photo, detail, alternate, wide, hero, after, final. Each has path (real JPG/PNG or video), code (e.g. CAM 1), label (e.g. SHORE CAMERA), sync (e.g. LIVE SYNC / FILE PHOTO / DETAIL), offset (source second at film start, default 0). The same source can be reused with an honest DETAIL badge. Optionally supply focus [x,y] in normalized source coordinates, zoom (>=1) and crop [left,top,right,bottom] in normalized source coordinates. Supply a time-varying crop with focus_keys [[filmSecond,x,y,zoom],...]. Use crop_keys [[filmSecond,[left,top,right,bottom]],…] for a source aperture that changes across archive camera cuts. On a group portrait, optional people [[horizontalFraction,name],…] attaches staggered name tags. An optional source_mark references a small transparent credit or emblem PNG to place alongside that panel’s source ID. A "contain" true fits the whole image inside the box. For technical or documentary stills use explicit labels.
+- comparison: title, rows (two arrays [label, numeric value, unit]); measurements must be comparable.
+- checklist: list of [event-relative seconds, short label]. Show only documented or visible facts.
+- document: image (path to an archive page or newly authored fact plate), label, notes (array of two short English strings).
+- next: title, target (seconds after zero for the next event), label, rows (array of [event-relative seconds, short label]). Use a sourced number, or clearly label an estimate.
+- phases: three short labels. phase_times: three film seconds at which the active phase changes.
+- flags: list of [film start,film end,short label], attached to the main view.
+- cues: list of objects {start,end,speaker,text,caption,words}. words is a list of [word, absolute film second] for the spoken line. caption is a short, legible English interpretation of the action. Use distinct words and let silence read as silence. Use the actually audible lines. Optional hold (film second) retains a caption after speech stops, and caption_edits [[filmSecond,newCaption],…] updates the editorial line on an event.
+- audio: path to a stereo 48 kHz programme WAV at least as long as the film. Keep editable stems and a build script for the mix. The renderer muxes this approved audio.
+- zero and duration: seconds, defaults 32.5 and 59.5. For 1:1 calibration use these defaults. Optional beats object overwrites individual film-second anchors: split, photo, data, evidence, detail, grid, feed1, feed2, feed3, cut1, cut2, reopen, swap, close. Use event-specific short titles so large text fits.

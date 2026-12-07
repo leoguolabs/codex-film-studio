@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-film-studio",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Produce editable animated films from a brief using the Codex Film Studio style library.",
-  "author": {"name": "LeoGuoLabs", "url": "https://github.com/visiontrail"},
-  "homepage": "https://visiontrail.github.io/codex-film-studio/",
-  "repository": "https://github.com/visiontrail/codex-film-studio",
+  "author": {"name": "LeoGuoLabs", "url": "https://github.com/leoguolabs"},
+  "homepage": "https://leoguolabs.github.io/codex-film-studio/",
+  "repository": "https://github.com/leoguolabs/codex-film-studio",
   "license": "MIT",
   "keywords": ["video", "animation", "film", "captions", "storyboard"],
   "extensions": {
@@ -18,15 +18,15 @@
         "developerName": "LeoGuoLabs",
         "category": "Productivity",
         "capabilities": ["Create film projects", "Render and inspect video"],
-        "websiteURL": "https://visiontrail.github.io/codex-film-studio/",
-        "privacyPolicyURL": "https://github.com/visiontrail/codex-film-studio/blob/main/docs/plugin-privacy.md",
-        "supportURL": "https://github.com/visiontrail/codex-film-studio/issues",
+        "websiteURL": "https://leoguolabs.github.io/codex-film-studio/",
+        "privacyPolicyURL": "https://github.com/leoguolabs/codex-film-studio/blob/main/docs/plugin-privacy.md",
+        "supportURL": "https://github.com/leoguolabs/codex-film-studio/issues",
         "defaultPrompt": ["Make a short whiteboard film explaining how a pulley works.", "用字幕新闻风格做一支短片，交付 MP4 和可编辑工程。"],
         "logo": "./assets/studio-logo.svg",
         "composerIcon": "./assets/studio-logo.svg"
       },
       "publication": {
-        "release_notes": "First packaged release of the complete Film Studio style catalog, production tools and review workflow.",
+        "release_notes": "Adds 12 built-in styles, bringing the catalog to 76. Each style includes an editable project template and production guide.",
         "translations": {"zh-CN": {"subtitle": "用自然语言制作可编辑的动画短片", "description": "描述主题、风格和时长，在本机制作影片并交付 MP4 与可编辑工程。各风格保留原有成熟度，部分风格需要另外编写场景和渲染程序。"}}
       }
     }

@@ -1,0 +1,96 @@
+{
+  "release": "three-screening-rooms-v1",
+  "archive": {
+    "name": "countdown-programme.tar.gz",
+    "bytes": 209533,
+    "sha256": "b667d51a505a1cfa7eef8a362d84878284948cf538f66e06d52306321589e021",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/countdown-programme.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/mars.vtt",
+    "media/mars.webp",
+    "media/runway-still-1.webp",
+    "media/runway-still-2.webp",
+    "media/runway-still-3.webp",
+    "media/runway-still-4.webp",
+    "media/runway.vtt",
+    "media/runway.webp"
+  ],
+  "videos": [
+    {
+      "name": "runway.mp4",
+      "bytes": 13215686,
+      "sha256": "bb3a937db30dbd1d1ddf1d5151204b33dab8da7fb220eac5bb167f32f6492764",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway.mp4"
+    },
+    {
+      "name": "mars.mp4",
+      "bytes": 17647163,
+      "sha256": "1e677c63ed7bbf92800a8e67174dd34c509a30afd841a69c81a7dbf1f6d44962",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars.mp4"
+    }
+  ],
+  "streams": [
+    {
+      "name": "runway-score.m4a",
+      "bytes": 1231751,
+      "sha256": "1ca767a0ecdf69f49589799dfed7b95cd54e9e878a652b70036e8d00d7075167",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-score.m4a"
+    },
+    {
+      "name": "runway-effects.m4a",
+      "bytes": 1206012,
+      "sha256": "29080490b1c1902de022638ac7251ae2e5a8fdd5dd1c48e6d4ddd475fb71d451",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-effects.m4a"
+    },
+    {
+      "name": "runway-excerpt.mp4",
+      "bytes": 93266,
+      "sha256": "63b0d07d5a451e23b54ed4081094f850bedcb6368e0c211f6dabf0b0d4e481aa",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-excerpt.mp4"
+    },
+    {
+      "name": "runway-cut-1.webp",
+      "bytes": 477774,
+      "sha256": "11f15aeaee33ff57a0c70b76157fb4d9d2d9b929717730e6842e7de88f935fb3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-cut-1.webp"
+    },
+    {
+      "name": "runway-cut-2.webp",
+      "bytes": 506256,
+      "sha256": "afd6ddfc64ec95bf74e33ce3b338cbfa5062ac53052395edd73365a098e8241d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-cut-2.webp"
+    },
+    {
+      "name": "runway-cut-3.webp",
+      "bytes": 387650,
+      "sha256": "15fc6db4ff3f4b81916a74809f10e70b3deab7cd8a3a4c1b3acd2b4ef6ab0dca",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-cut-3.webp"
+    },
+    {
+      "name": "runway-cut-4.webp",
+      "bytes": 274202,
+      "sha256": "bf3c3510db0531a2be01b522235bd1e7f1d50fbd9a2452ffbc5aacbdc4411c4d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway-cut-4.webp"
+    },
+    {
+      "name": "mars-score.m4a",
+      "bytes": 1201438,
+      "sha256": "3159c701eca920d11556baf7abc6084f573c85aeeb44f2332843da2931e58867",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars-score.m4a"
+    },
+    {
+      "name": "mars-effects.m4a",
+      "bytes": 1206269,
+      "sha256": "b2e344409a225a49fa2db920497f81963f2f5244369294504bc2235e916faec0",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars-effects.m4a"
+    },
+    {
+      "name": "mars-excerpt.mp4",
+      "bytes": 184559,
+      "sha256": "fc256622d73d5cde5ef080842c736e6103793618e884cc7fef80c309c94dde52",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars-excerpt.mp4"
+    }
+  ]
+}

@@ -31,6 +31,15 @@ the common methods supplement them. Production facts and acceptance records do
 not enter these shared copies. Existing projects are preserved and are not
 silently updated when the library changes.
 
+When an illustrated cast recurs, keep its master drawings, registered expression
+cels and environmental artwork in the production. A painted room can supply the
+light and paper texture while animated hands, feet and props share contact
+coordinates. Draw the head as a rigid unit on its neck pivot, including mirrored
+views. Compare actual encoded face crops at rest, in the strongest action and
+where a hand crosses the face. The shared runtime documents the face layer in
+`PRODUCTION.md`; `tools/frame_review/face_crops.py` can pair those crops with
+their masters using the final camera placement.
+
 ## Whiteboard sample implementation
 
 The commands and paths below apply to the whiteboard studio.
@@ -54,9 +63,16 @@ templates. Codex must adapt scene IDs, geometry, timing and narration together.
 The default lettering supports English; a new script needs appropriate font
 paths and subtitle typography before non-Latin text can render correctly.
 
+For a scene transition, choose whether the score carries or stops on its own musical grounds. For a continuous bed, a repeated phrase or dialogue ducking, follow [music continuity](methods/music-continuity.md).
+
 ## Voice
 
-New projects include the optional [Edge TTS narration workflow](methods/narration.md). It sends the requested narration to the online voice service. Keep accepted WAV files with the project. Imported recordings and the Chatterbox integration are also supported.
+New projects include the optional [Edge TTS client](methods/narration.md) in
+`tools/tts/`. It sends narration to the online voice service. For English,
+`en-US-AvaNeural` at `+12%` is one option. The client can export the provider MP3,
+measured PCM WAVs, timing and hashes, and bind voice and captions to the
+shared frame timeline. Keep accepted WAVs with the project for replay.
+Imported recordings and the Chatterbox integration are also supported.
 
 The released demo inputs let you rebuild the examples without a TTS service.
 For a new story, choose one of these paths:

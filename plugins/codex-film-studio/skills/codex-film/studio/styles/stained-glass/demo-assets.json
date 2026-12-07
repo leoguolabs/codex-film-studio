@@ -1,0 +1,64 @@
+{
+  "release": "stained-glass-gemini-v1",
+  "archive": {
+    "name": "glass-programme.tar.gz",
+    "bytes": 1268,
+    "sha256": "8359ab3a079095eb8de3cac999f8c0cd822dd5071f9db2201afa5d9d026f82f9",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/glass-programme.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/moon.vtt",
+    "media/penny.vtt"
+  ],
+  "streams": [
+    {
+      "name": "moon-score.m4a",
+      "bytes": 1322176,
+      "sha256": "7692fcc576cbbaeb9a0ad0dd5412fc9299896105570236c30e3307c40f2d436d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon-score.m4a"
+    },
+    {
+      "name": "moon.mp4",
+      "bytes": 59941560,
+      "sha256": "ed2458ba5135767d57e23c50925a0af11a35ed3ac376a526d0880c653f3e06b6",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon.mp4"
+    },
+    {
+      "name": "penny-score.m4a",
+      "bytes": 1105037,
+      "sha256": "2e54e5807f5e97da598f71e2199f08acdf9f36f57a5c5254ce8be3a5914cae24",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/penny-score.m4a"
+    },
+    {
+      "name": "penny.mp4",
+      "bytes": 52867310,
+      "sha256": "d49938e4c45c80d3245ab79fdc8fd3ce36e582138e414b6a574a63bfa3cf6dbd",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/penny.mp4"
+    },
+    {
+      "name": "moon-contact.m4a",
+      "bytes": 45034,
+      "sha256": "f1ed9675b0cf9ac5c52a9f0963e42d7dd112f658b99ae9fab235f206c7c3bfdd",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon-contact.m4a"
+    },
+    {
+      "name": "moon-gemini-original.m4a",
+      "bytes": 1388260,
+      "sha256": "e31ab46eaac45d0218230c599dded8225a405cc94350af9016b771b2e9cc02b1",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon-gemini-original.m4a"
+    },
+    {
+      "name": "penny-contact.m4a",
+      "bytes": 43219,
+      "sha256": "daed4a9f339834db3806694ff3685df09966ce186fc5213f6147073631fb9ef5",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/penny-contact.m4a"
+    },
+    {
+      "name": "penny-gemini-original.m4a",
+      "bytes": 1118769,
+      "sha256": "f026a62b30f456eddf0bebe6c3d0a3c6d97bdae2108ff53282b702b3f39d86d9",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/penny-gemini-original.m4a"
+    }
+  ]
+}

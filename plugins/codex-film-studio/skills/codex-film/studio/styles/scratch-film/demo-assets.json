@@ -1,0 +1,78 @@
+{
+  "release": "emulsion-needle-sound-v1",
+  "archive": {
+    "name": "screening-web.tar.gz",
+    "bytes": 54293,
+    "sha256": "81febdb84f0ed9136fc725af77c8ced2a47cb48b3e68986b668617e7d7b69479",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/screening-web.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/quiet-credits.json",
+    "media/quiet.webp",
+    "media/wing-credits.json",
+    "media/wing.webp"
+  ],
+  "streams": [
+    {
+      "name": "quiet-foley.m4a",
+      "bytes": 383900,
+      "sha256": "d05351da03af4f85714781bd97445847ca238c2cf1c5c89a2ccdae4218e564ab",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet-foley.m4a"
+    },
+    {
+      "name": "quiet-score.m4a",
+      "bytes": 1137415,
+      "sha256": "e07c54404fd859331d9315b5260d07c0d19dfa5d4fedd5622b8f35e0ab11e12c",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet-score.m4a"
+    },
+    {
+      "name": "quiet-source.zip",
+      "bytes": 51983836,
+      "sha256": "280b058bd09178f31cd2752ee3727d569210aac74ca0b9e05fbcf37cd1f9b551",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet-source.zip"
+    },
+    {
+      "name": "quiet.mp4",
+      "bytes": 154745510,
+      "sha256": "b6da54e9b6680b9fe121a83c0eada2661c1e2109b00e1cc631294bf2a3e3aa85",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet.mp4"
+    },
+    {
+      "name": "wing-foley.m4a",
+      "bytes": 722143,
+      "sha256": "728151388ef8a1a85e4f07ac7f6bce294a18f485fd24213edad8a3651a18baaf",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing-foley.m4a"
+    },
+    {
+      "name": "wing-score.m4a",
+      "bytes": 1090873,
+      "sha256": "1466dc17c1258c917ee26932734f9c49c54312f81ab771a0a7e6137f93089065",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing-score.m4a"
+    },
+    {
+      "name": "wing-source.zip",
+      "bytes": 51868226,
+      "sha256": "4987162f6d016e793ed7ee4d5c2b63c057cd27471345abeda8277e36249b9c50",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing-source.zip"
+    },
+    {
+      "name": "wing.mp4",
+      "bytes": 141987140,
+      "sha256": "2883efd9dc4a63f52f78171d9d5cca5e6597e78a84d6f1673ec5376c86a6d7d0",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing.mp4"
+    },
+    {
+      "name": "quiet-screen.mp4",
+      "bytes": 10740546,
+      "sha256": "830cefca919ec6523c7d31fc5276722380fa41c3dcb652512bd9f8e415c2c892",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet-screen.mp4"
+    },
+    {
+      "name": "wing-screen.mp4",
+      "bytes": 10097522,
+      "sha256": "f5895280eba84ea33557f74b88cac3f36c852bab38847213f4a415f6e1b9a5f8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/wing-screen.mp4"
+    }
+  ]
+}

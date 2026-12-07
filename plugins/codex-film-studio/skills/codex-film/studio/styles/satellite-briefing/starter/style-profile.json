@@ -6,5 +6,9 @@
   "ink": "#edf0e9",
   "accent": "#ddba76",
   "secondary": "#627c89",
-  "font": "Barlow Condensed"
+  "font": "Barlow Condensed",
+  "captionStyle": {
+    "backing": "briefing",
+    "sizeFraction": 0.028
+  }
 }

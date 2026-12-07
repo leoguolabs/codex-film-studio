@@ -3,8 +3,8 @@
 A reusable vocabulary for saturated vector science films: inhabited environments,
 isometric volumes, clear mechanisms and purposeful changes of scale.
 
-- [Independent style page](https://visiontrail.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en) · [中文独立页面](https://visiontrail.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh)
-- [Watch the complete sample](https://visiontrail.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en#screening)
+- [Independent style page](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en) · [中文独立页面](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh)
+- [Watch the complete sample](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en#screening)
 - [Style guide](STYLE.md)
 - [Generic geometry and timing helpers](starter/lib/atlas.mjs)
 - [Generic motion and attachment helpers](starter/lib/motion.mjs)
@@ -12,7 +12,7 @@ isometric volumes, clear mechanisms and purposeful changes of scale.
 - [Full-frame scanning tool](starter/tools/README.md)
 - [Provenance](PROVENANCE.md)
 
-Authoring toolkit. The library contains no production narration, subject-specific
+Status: **renderer-ready**. The [scene renderer](starter/lib/scene.mjs) draws isometric tile arrays and faceted prisms. The library contains no production narration, subject-specific
 scene code, films, provider jobs or acceptance records. Each film is an independent
 external project. The helpers do not create a finished story automatically.
 

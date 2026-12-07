@@ -1,0 +1,93 @@
+{
+  "release": "paper-coast-gemini-v2",
+  "archive": {
+    "name": "paper-coast-gemini-pages-v2.tar.gz",
+    "bytes": 531000,
+    "sha256": "6c2975ad285808f2cbdbc8ff228742e06fa5dc8cccf208d3a3dbfe955682cf40",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/paper-coast-gemini-pages-v2.tar.gz"
+  },
+  "files": [
+    "media/beetle.webp",
+    "media/book-cover.webp",
+    "media/buoy.webp",
+    "media/button-poster.webp",
+    "media/button-transcript.txt",
+    "media/button.vtt",
+    "media/button.webp",
+    "media/cutter.webp",
+    "media/envelope.webp",
+    "media/fence.webp",
+    "media/films.json",
+    "media/ground-4.webp",
+    "media/gull.webp",
+    "media/gutter-floor.webp",
+    "media/home.webp",
+    "media/keeper.webp",
+    "media/letter-poster.webp",
+    "media/letter-transcript.txt",
+    "media/letter.vtt",
+    "media/lighthouse.webp",
+    "media/mushrooms.webp",
+    "media/nell.webp",
+    "media/offering.webp",
+    "media/pier.webp",
+    "media/pine.webp",
+    "media/pinks.webp",
+    "media/pip-pull.webp",
+    "media/reed.webp",
+    "media/rock.webp",
+    "media/spool.webp",
+    "media/tree.webp",
+    "media/village.webp"
+  ],
+  "streams": [
+    {
+      "name": "the-last-blue-letter.mp4",
+      "bytes": 62524917,
+      "sha256": "38fc91d8550490b9eb0cd39b42d949b04f820b241caf7ee2afed8ce486044382",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-last-blue-letter.mp4"
+    },
+    {
+      "name": "the-button-ferry.mp4",
+      "bytes": 96764152,
+      "sha256": "a68052f1ffb65186a23dcb1e9ffe65ff325b119f02672a4af6b02b9ead40529b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-button-ferry.mp4"
+    },
+    {
+      "name": "letter-web.mp4",
+      "bytes": 10437074,
+      "sha256": "aeaf118256c4b490ad179f5a034c7db7af5e68bcbc9413d049397a3cb6cac423",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-web.mp4"
+    },
+    {
+      "name": "button-web.mp4",
+      "bytes": 16520215,
+      "sha256": "6599e4dcdbbd34d727ae65d2f870168706458cd1f31c87e8a5232e2cafced1ba",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/button-web.mp4"
+    },
+    {
+      "name": "button-paper.m4a",
+      "bytes": 125631,
+      "sha256": "66837e7d01530e77d152a644fc1bd50cc9c76d3ba8b68b350a5ea4b15c9e6b84",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/button-paper.m4a"
+    },
+    {
+      "name": "button-score.m4a",
+      "bytes": 1224158,
+      "sha256": "f1100bf7cd454775b3c59a11203e85bb4183f659ed38122d130ad64237f23755",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/button-score.m4a"
+    },
+    {
+      "name": "letter-paper.m4a",
+      "bytes": 68382,
+      "sha256": "756e920031e00a99e1682ad0b08364a7368a32cecee7e444e0ab79db869bb844",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-paper.m4a"
+    },
+    {
+      "name": "letter-score.m4a",
+      "bytes": 1063099,
+      "sha256": "52bf622a64c8381ab004eb173ff8805ba0e2ef3d778320ba10313243a7cfd8d8",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-score.m4a"
+    }
+  ]
+}

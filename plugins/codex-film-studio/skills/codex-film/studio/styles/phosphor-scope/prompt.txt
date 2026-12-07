@@ -1,0 +1,1 @@
+Draw a new mathematical measurement on an analogue vector screen.

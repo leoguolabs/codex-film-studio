@@ -1,0 +1,52 @@
+{
+  "release": "factory-cutaway-sound-edition-v2",
+  "archive": {
+    "name": "factory-sound-programme.tar.gz",
+    "sha256": "87df6f2a6a00f5a2794e71bce1d3faee8a91293feb27e0efe1c9e0492ae29a99",
+    "bytes": 2094,
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/factory-sound-programme.tar.gz"
+  },
+  "files": [
+    "media/clockwork.vtt",
+    "media/films.json",
+    "media/point.vtt"
+  ],
+  "streams": [
+    {
+      "name": "clockwork.mp4",
+      "sha256": "51a03f7695314daafada657483fcae3626839af3161852515b0c2ee05d3e3b34",
+      "bytes": 41094698,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4"
+    },
+    {
+      "name": "clockwork-score.m4a",
+      "sha256": "354fad64ca0cc66dc75a7b46491164c13c2a0a29b22403dca462093c23742d52",
+      "bytes": 1200026,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork-score.m4a"
+    },
+    {
+      "name": "clockwork-foley.m4a",
+      "sha256": "c3eed6ef030bebdc7fda6c17f21debf95d9af03a7c9b74b6f5d12c617b1e466c",
+      "bytes": 872756,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork-foley.m4a"
+    },
+    {
+      "name": "point.mp4",
+      "sha256": "6f510b51c26e69e5c03ceee4ef1efbbe9238ecc6ce401310eb6419b21facff63",
+      "bytes": 46031851,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point.mp4"
+    },
+    {
+      "name": "point-score.m4a",
+      "sha256": "b04a37bef099f84de9ffe70353141b8cebbfd5c1eb2a9cd2c1e2167d7803e060",
+      "bytes": 1189369,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point-score.m4a"
+    },
+    {
+      "name": "point-foley.m4a",
+      "sha256": "37079f99b7bd8231faedd72302dcf2a7708ca9c02d8e7c1a224ab558ebc984d2",
+      "bytes": 733579,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/point-foley.m4a"
+    }
+  ]
+}

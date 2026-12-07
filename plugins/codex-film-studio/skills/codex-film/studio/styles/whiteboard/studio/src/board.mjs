@@ -140,7 +140,7 @@ function boundsOf(shapes){
   return [Math.min(...shapes.map(s=>s.bounds[0])),Math.min(...shapes.map(s=>s.bounds[1])),
     Math.max(...shapes.map(s=>s.bounds[2])),Math.max(...shapes.map(s=>s.bounds[3]))]
 }
-function pointAt(stroke,u){
+export function pointAt(stroke,u){
   const length=clamp(u)*stroke.length
   let i=1
   while(i<stroke.lengths.length-1&&stroke.lengths[i]<length)i++
@@ -162,7 +162,7 @@ export function eraserState(e,t){
     x:mix(reverse?right:left,reverse?left:right,smooth(u)),y:e.y+rowHeight*(row+.5)}
   return {x:reverse?left:right,y:e.y+rowHeight*(row+.5+smooth((u-1)/.25))}
 }
-function paintStroke(ctx,s,progress=1){
+export function paintStroke(ctx,s,progress=1){
   if(progress<=0)return
   const limit=s.length*clamp(progress)
   let n=1
@@ -264,18 +264,20 @@ export class BoardRenderer {
     const g=ctx.createLinearGradient(0,0,width,height)
     g.addColorStop(0,'#f7f6f3');g.addColorStop(1,'#eae9e5')
     ctx.fillStyle=g;ctx.fillRect(0,0,width,height)
-    for(let i=0;i<12000;i++){
+    // Keep erased ink and surface grain equally sparse on smaller production boards.
+    const areaRatio=this.boardWidth*this.boardHeight/(BOARD_W*BOARD_H)
+    for(let i=0;i<Math.round(12000*areaRatio);i++){
       const x=hash(i+21)*width,y=hash(i+36)*height
       ctx.strokeStyle=`rgba(110,116,120,${.012+hash(i+90)*.012})`;ctx.lineWidth=.2+hash(i+81)*.5
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+hash(i+8)*17,y+(hash(i+12)-.5)*4);ctx.stroke()
     }
-    for(let i=0;i<190;i++){
+    for(let i=0;i<Math.round(190*areaRatio);i++){
       const x=hash(i*4+2)*width,y=hash(i*4+3)*height
       ctx.strokeStyle='rgba(135,142,146,.034)';ctx.lineWidth=2+hash(i+88)*4;ctx.lineCap='round'
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+50+hash(i+48)*80,y+(hash(i+62)-.5)*28);ctx.stroke()
     }
     ctx.save();ctx.scale(.25,.25)
-    for(let i=0;i<35;i++){
+    for(let i=0;i<Math.round(35*areaRatio);i++){
       const x=hash(i*7+13)*this.boardWidth,y=hash(i*7+29)*this.boardHeight
       const color=i%3?'#9aa0a8':'#8aa0c8'
       const shapes=i%4===0?this.lettering.text(['x + y','pH 7','f(x)','E = mc2','a = b'][i%5],x,y,{h:80,color})

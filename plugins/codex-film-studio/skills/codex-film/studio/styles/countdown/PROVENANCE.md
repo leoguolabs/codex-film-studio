@@ -1,0 +1,3 @@
+# Style origin
+
+Lemomo's *Counting Itself Down* is the visual and editorial reference. The Python compositor reimplements the frame geometry, clock behaviour and editing grammar for independently sourced events. Documentary stories, voice recordings, music, actors and event inputs belong to each production. The empty production kit includes OFL fonts with the corresponding licence notices. [LemoLab reference](https://lemomo-ai.github.io/lemo-opuscar/styles/countdown/) · [Upstream demo implementation and credits](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/countdown/demo) · [Upstream licence](https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE)

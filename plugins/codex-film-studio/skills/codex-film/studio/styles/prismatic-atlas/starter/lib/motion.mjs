@@ -7,15 +7,28 @@ export function composePose(parent,child){
  return {position:[px+k*(x*Math.cos(a)-y*Math.sin(a)),py+k*(x*Math.sin(a)+y*Math.cos(a))],rotation,scale};
 }
 
-export function pathPoint(points,progress){
- if(points.length<2)throw new RangeError('A path needs at least two points');
- const lengths=points.slice(1).map((p,i)=>Math.hypot(p[0]-points[i][0],p[1]-points[i][1]));
- const total=lengths.reduce((a,b)=>a+b,0);if(total===0)return [...points[0]];
- let remaining=clamp(progress)*total;
- for(let i=0;i<lengths.length;i++){
-  if(remaining<=lengths[i]||i===lengths.length-1){const q=lengths[i]===0?0:remaining/lengths[i];return [points[i][0]+q*(points[i+1][0]-points[i][0]),points[i][1]+q*(points[i+1][1]-points[i][1])];}
-  remaining-=lengths[i];
- }
+// Retain every crossed corner so a moving front and its trail occupy the same route.
+export function pathPrefix(points, progress) {
+  if (!Array.isArray(points) || points.length < 2 || !Number.isFinite(progress) ||
+      !points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
+    throw new RangeError('A route needs two or more finite 2D points and finite progress');
+  if (progress >= 1) return points.map(p => [...p]);
+  const lengths = points.slice(1).map((p,i) => Math.hypot(p[0]-points[i][0],p[1]-points[i][1]));
+  let remaining = clamp(progress) * lengths.reduce((sum,length) => sum + length,0);
+  const result = [[...points[0]]];
+  for (let i=0; i<lengths.length && remaining>0; i++) {
+    const length = lengths[i];
+    if (!length) continue;
+    const [x,y] = points[i], [nextX,nextY] = points[i+1];
+    const t = Math.min(1,remaining/length);
+    result.push(t === 1 ? [nextX,nextY] : [x+t*(nextX-x),y+t*(nextY-y)]);
+    remaining -= length;
+  }
+  return result;
+}
+
+export function pathPoint(points, progress) {
+  return pathPrefix(points, progress).at(-1);
 }
 
 export function blink(time,{period=4.2,duration=.12,phase=0}={}){

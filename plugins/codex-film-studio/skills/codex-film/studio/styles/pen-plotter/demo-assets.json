@@ -1,0 +1,52 @@
+{
+  "release": "lamplit-plotter-sound-v2",
+  "archive": {
+    "name": "lamplit-screening-v2.tar.gz",
+    "bytes": 1693,
+    "sha256": "4442f290c4edca154a357f61694dfaabbb926fe15d56af380abc0887bc74d193",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/lamplit-screening-v2.tar.gz"
+  },
+  "files": [
+    "media/films.json",
+    "media/gear.vtt",
+    "media/water.vtt"
+  ],
+  "streams": [
+    {
+      "name": "The-Quiet-Between-Two-Ripples.mp4",
+      "bytes": 133988682,
+      "sha256": "e5352141d5b526b4c102018c80ee7d8ae058b3e7551163a09771d85b946585a1",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
+    },
+    {
+      "name": "water-score.m4a",
+      "bytes": 1168968,
+      "sha256": "04c92cadf9edc304f949204f910f52c934efe5a2b9577fa186112d8703937c6d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/water-score.m4a"
+    },
+    {
+      "name": "water-machine.m4a",
+      "bytes": 942894,
+      "sha256": "01ba55c847b047fedcbaec7ed26235a985e4be0e315a4bdf86b6a9e88ebe4c6b",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/water-machine.m4a"
+    },
+    {
+      "name": "The-Seventh-Lap.mp4",
+      "bytes": 106349952,
+      "sha256": "3635dd5f3c77bd15bb1d0517ac68f5712f578426bd9fd576e7a1406f1b27f346",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4"
+    },
+    {
+      "name": "gear-score.m4a",
+      "bytes": 1215826,
+      "sha256": "94e9481ea9d6225d9671aceb186a4be74434295b2ba539283b001b630bfb7d7f",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/gear-score.m4a"
+    },
+    {
+      "name": "gear-machine.m4a",
+      "bytes": 952161,
+      "sha256": "e820f69c8abaf8792980545e54ed20eef8195b187b9af084b4eefdefd6b703d3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/gear-machine.m4a"
+    }
+  ]
+}

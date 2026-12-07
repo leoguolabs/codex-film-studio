@@ -1,0 +1,3 @@
+# Material engine attribution
+
+The starter adapts the procedural glass, surface shading, light pyramid, wet-street reflection, polyline helpers, tube-profile painting and Latin stroke skeletons from Lemomo (LemoLab). The source revision is [Lemo-Opuscar 439b98a](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes/demo). Those code contributions carry the MIT licence in the starter. The Rainlit Glass package adds a blank authoring API, additional Latin characters, an independent recorder, shop and camera controls, and exposure and review guidance. Each production supplies its own story and artwork.
