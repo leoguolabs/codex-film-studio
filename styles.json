@@ -69,7 +69,6 @@
       ],
       "description_zh": "一块持续保留内容的白板，用手写文字、移动马克笔和线条人物逐步解释想法。",
       "preview": "docs/readme/frames/whiteboard.jpg",
-      "preview_video": "styles/whiteboard/studio/media/does-ai-help-you-learn-3min.mp4#t=105",
       "preview_kind": "frame",
       "preview_zh": "docs/readme/frames/whiteboard.jpg",
       "name_ja": "ホワイトボード解説",
@@ -121,7 +120,6 @@
       ],
       "description_zh": "纸张剪贴、错落字体与层叠构图，让信息通过进入、遮挡和替换形成关系。",
       "preview": "docs/readme/frames/art-collage.jpg",
-      "preview_video": "styles/art-collage/showcase/media/film.mp4#t=6",
       "preview_kind": "frame",
       "preview_zh": "docs/readme/frames/art-collage.jpg",
       "landing": {
@@ -204,7 +202,6 @@
       ],
       "description_zh": "柔和套色、微微错位的墨线与停格姿态，配合清楚的教学表演和爵士节奏。",
       "preview": "docs/readme/frames/midcentury-cartoon.jpg",
-      "preview_video": "styles/midcentury-cartoon/showcase/_assets/media/Does-AI-Help-You-Learn-Midcentury.mp4#t=13",
       "preview_kind": "frame",
       "preview_zh": "docs/readme/frames/midcentury-cartoon.jpg",
       "landing": {
@@ -309,7 +306,6 @@
       ],
       "description_zh": "以地理镜头连接真实卫星影像，用克制的标注解释位置、尺度与空间关系。",
       "preview": "docs/readme/frames/satellite-briefing.jpg",
-      "preview_video": "styles/satellite-briefing/showcase/_assets/media/final.mp4#t=6",
       "preview_kind": "frame",
       "preview_zh": "docs/readme/frames/satellite-briefing.jpg",
       "landing": {
@@ -394,7 +390,6 @@
       ],
       "description_zh": "粗墨线、平涂阴影与反差表演，用反应镜头和空间变化组织喜剧节奏。",
       "preview": "docs/readme/frames/scifi-sitcom.jpg",
-      "preview_video": "styles/scifi-sitcom/showcase/_assets/media/the-house-gets-coffee-stable-v10.mp4#t=20",
       "preview_kind": "frame",
       "preview_zh": "docs/readme/frames/scifi-sitcom.jpg",
       "landing": {
@@ -476,7 +471,6 @@
         ]
       },
       "preview": "docs/readme/frames/microgame.jpg",
-      "preview_video": "styles/microgame/showcase/media/film-01.mp4#t=6",
       "preview_zh": "docs/readme/frames/microgame.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/microgame/demo-assets.json",
@@ -541,7 +535,6 @@
         }
       ],
       "preview": "docs/readme/frames/art-deco.jpg",
-      "preview_video": "styles/art-deco/showcase/media/film-01.mp4#t=45",
       "preview_zh": "docs/readme/frames/art-deco.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -624,7 +617,6 @@
         }
       ],
       "preview": "docs/readme/frames/caption-news.jpg",
-      "preview_video": "styles/caption-news/showcase/media/film.mp4#t=6",
       "preview_zh": "docs/readme/frames/caption-news.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -692,7 +684,6 @@
         }
       ],
       "preview": "docs/readme/frames/line-chart-comedy.jpg",
-      "preview_video": "styles/line-chart-comedy/showcase/media/film-01.mp4#t=35",
       "preview_zh": "docs/readme/frames/line-chart-comedy.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -756,7 +747,6 @@
         }
       ],
       "preview": "docs/readme/frames/lidar-survey.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/lidar-survey-film-01.mp4#t=40",
       "preview_zh": "docs/readme/frames/lidar-survey.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -814,7 +804,6 @@
         "new_film_scope": "style-tools-and-authored-scenes"
       },
       "preview": "styles/newsreel/showcase/preview.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/newsreel-english-v3/subway.mp4#t=54.792",
       "preview_zh": "styles/newsreel/showcase/preview.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -882,7 +871,6 @@
         "source_bundle_restore": true
       },
       "preview": "styles/exploded-teardown/showcase/preview.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/exploded-teardown-films-v1/inside-an-imaging-satellite.mp4#t=18",
       "preview_zh": "styles/exploded-teardown/showcase/preview.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -963,7 +951,6 @@
         }
       ],
       "preview": "docs/readme/frames/halftone-dossier.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/halftone-dossier-preview-v1/coffee-case-en.mp4#t=1.8",
       "preview_zh": "docs/readme/frames/halftone-dossier.jpg",
       "preview_kind": "frame",
       "preview_showcase": "halftone-dossier-film",
@@ -1027,7 +1014,6 @@
         }
       ],
       "preview": "docs/readme/frames/prismatic-atlas.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/prismatic-atlas-v16/prismatic-atlas-film.mp4#t=150",
       "preview_zh": "docs/readme/frames/prismatic-atlas.jpg",
       "preview_kind": "frame",
       "preview_showcase": "prismatic-atlas-film",
@@ -1091,7 +1077,6 @@
         }
       ],
       "preview": "styles/hologram-hud/showcase/preview.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/hologram-hud-v60/lyra-v60-web-1080p.mp4#t=175",
       "preview_zh": "styles/hologram-hud/showcase/preview.jpg",
       "preview_kind": "frame",
       "preview_showcase": "hologram-hud-film",
@@ -1163,7 +1148,6 @@
         }
       ],
       "preview": "docs/readme/frames/luminous-worlds.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/luminous-worlds-v51/luminous-worlds-film.mp4#t=140",
       "preview_zh": "docs/readme/frames/luminous-worlds.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -1230,7 +1214,6 @@
         }
       ],
       "preview": "docs/readme/frames/vivid-science.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/vivid-science-v32/vivid-science-film.mp4#t=25",
       "preview_zh": "docs/readme/frames/vivid-science.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -1297,7 +1280,6 @@
       ],
       "uses_shared_runtime": false,
       "preview": "docs/readme/frames/ukiyoe.jpg",
-      "preview_video": "styles/ukiyoe/showcase/media/wind.mp4#t=162",
       "preview_zh": "docs/readme/frames/ukiyoe.jpg",
       "preview_kind": "frame",
       "preview_showcase": "ukiyoe-films",
@@ -1376,7 +1358,6 @@
       ],
       "public_assets": "styles/impasto/demo-assets.json",
       "preview": "docs/readme/frames/impasto.jpg",
-      "preview_video": "styles/impasto/showcase/media/ferry.mp4#t=127.417",
       "preview_zh": "docs/readme/frames/impasto.jpg",
       "preview_kind": "frame",
       "preview_showcase": "impasto-films",
@@ -1453,7 +1434,6 @@
       "uses_shared_runtime": false,
       "renderer_entry": "engine/pencil.js",
       "preview": "docs/readme/frames/colored-pencil.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/colored-pencil-field-notes-v1/creek.mp4#t=25",
       "preview_zh": "docs/readme/frames/colored-pencil.jpg",
       "preview_kind": "frame",
       "preview_showcase": "colored-pencil-double-bill",
@@ -1500,7 +1480,6 @@
       "renderer_entry": "engine/stage.metal",
       "render_script": "scripts/render.py",
       "preview": "docs/readme/frames/workbench-clay.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/workbench-clay-ring-quietly-v1/ring-quietly.mp4#t=17.52",
       "preview_zh": "docs/readme/frames/workbench-clay.jpg",
       "preview_kind": "frame",
       "capabilities": {
@@ -1590,7 +1569,6 @@
         }
       ],
       "preview": "docs/readme/frames/marker-paper.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/marker-paper-paper-math-v1/pizza-1080p.mp4#t=8.333",
       "preview_zh": "docs/readme/frames/marker-paper.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/marker-paper/demo-assets.json",
@@ -1669,7 +1647,6 @@
         }
       ],
       "preview": "docs/readme/frames/ipad-sketch.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/maple-hd.mp4#t=17",
       "preview_zh": "docs/readme/frames/ipad-sketch.jpg",
       "preview_kind": "frame",
       "preview_showcase": "ipad-sketch-films",
@@ -1743,7 +1720,6 @@
       "render_script": "scripts/assemble.py",
       "renderer_entry": "scripts/print_look.py",
       "preview": "docs/readme/frames/city-symphony.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/city-symphony-screenings-v1/chongqing.mp4#t=19.1",
       "preview_zh": "docs/readme/frames/city-symphony.jpg",
       "preview_kind": "frame",
       "preview_showcase": "city-symphony-films",
@@ -1811,7 +1787,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/comp.js",
       "preview": "docs/readme/frames/ink-wash.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/ink-wash-handscroll-v1/moon.mp4#t=30.208",
       "preview_zh": "docs/readme/frames/ink-wash.jpg",
       "preview_kind": "frame",
       "preview_showcase": "ink-wash-double-bill",
@@ -1880,7 +1855,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/paper.mjs",
       "preview": "docs/readme/frames/papercut-red.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/wind.mp4#t=40.833",
       "preview_zh": "docs/readme/frames/papercut-red.jpg",
       "preview_kind": "frame",
       "preview_showcase": "vermilion-paper-screening",
@@ -1946,7 +1920,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/box.js",
       "preview": "docs/readme/frames/paper-lantern.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-lightbox-night-windows-v1/bell.mp4#t=3.833",
       "preview_zh": "docs/readme/frames/paper-lantern.jpg",
       "preview_kind": "frame",
       "preview_showcase": "paper-lightbox-night-windows",
@@ -2011,7 +1984,6 @@
       "render_script": "render.py",
       "renderer_entry": "engine/book.py",
       "preview": "docs/readme/frames/popup-storybook.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-last-blue-letter.mp4#t=34.733",
       "preview_zh": "docs/readme/frames/popup-storybook.jpg",
       "preview_kind": "frame",
       "preview_showcase": "paper-coast-double-bill",
@@ -2078,7 +2050,6 @@
       "renderer_entry": "engine/plate.py",
       "public_assets": "styles/line-cutaway/demo-assets.json",
       "preview": "docs/readme/frames/line-cutaway.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/line-cutaway-gemini-sound-v2/coil.mp4#t=21.75",
       "preview_zh": "docs/readme/frames/line-cutaway.jpg",
       "preview_kind": "frame",
       "preview_showcase": "anatomy-of-a-voice",
@@ -2145,7 +2116,6 @@
         "bundled_fonts": true
       },
       "preview": "docs/readme/frames/sketchnote.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/sketchnote-screenings-v1/pinhole.mp4#t=38",
       "preview_zh": "docs/readme/frames/sketchnote.jpg",
       "preview_kind": "frame",
       "preview_showcase": "sketchnote-double-bill",
@@ -2215,7 +2185,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/studio.js",
       "preview": "docs/readme/frames/woodcut.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/wick.mp4#t=40.833",
       "preview_zh": "docs/readme/frames/woodcut.jpg",
       "preview_kind": "frame",
       "preview_showcase": "woodcut-double-bill",
@@ -2286,7 +2255,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/studio.js",
       "preview": "docs/readme/frames/risograph.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-gemini-scores-v1/turn.mp4#t=22.5",
       "preview_zh": "docs/readme/frames/risograph.jpg",
       "preview_kind": "frame",
       "preview_showcase": "midway-press",
@@ -2361,7 +2329,6 @@
         }
       ],
       "preview": "docs/readme/frames/scale-zoom.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4#t=4",
       "preview_zh": "docs/readme/frames/scale-zoom.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/scale-zoom/demo-assets.json",
@@ -2440,7 +2407,6 @@
         }
       ],
       "preview": "docs/readme/frames/vintage-collage.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/vintage-cabinet-sound-v1/nautilus.mp4#t=3.167",
       "preview_zh": "docs/readme/frames/vintage-collage.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/vintage-collage/demo-assets.json",
@@ -2518,7 +2484,6 @@
         }
       ],
       "preview": "docs/readme/frames/bauhaus-shapes.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/rolling.mp4#t=8.833",
       "preview_zh": "docs/readme/frames/bauhaus-shapes.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/bauhaus-shapes/demo-assets.json",
@@ -2590,7 +2555,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "engine/theatre.js",
       "preview": "docs/readme/frames/shadow-puppet.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/shadow-puppet-sound-v1/wheel-hd.mp4#t=23",
       "preview_zh": "docs/readme/frames/shadow-puppet.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/shadow-puppet/demo-assets.json",
@@ -2668,7 +2632,6 @@
         }
       ],
       "preview": "docs/readme/frames/stained-glass.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/stained-glass-gemini-v1/moon.mp4#t=44.167",
       "preview_zh": "docs/readme/frames/stained-glass.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/stained-glass/demo-assets.json",
@@ -2755,7 +2718,6 @@
         }
       ],
       "preview": "docs/readme/frames/pop-art.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/pop-art-sound-v1/kernel.mp4#t=4",
       "preview_zh": "docs/readme/frames/pop-art.jpg",
       "preview_kind": "frame",
       "preview_showcase": "pop-art-picture-sound",
@@ -2829,7 +2791,6 @@
         }
       ],
       "preview": "docs/readme/frames/pictogram-motion.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last.mp4#t=7.708",
       "preview_zh": "docs/readme/frames/pictogram-motion.jpg",
       "preview_kind": "frame",
       "public_assets": "styles/pictogram-motion/demo-assets.json",
@@ -2907,7 +2868,6 @@
       ],
       "public_assets": "styles/silhouette-rhythm/demo-assets.json",
       "preview": "docs/readme/frames/silhouette-rhythm.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery.mp4#t=27.9",
       "preview_zh": "docs/readme/frames/silhouette-rhythm.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -3009,7 +2969,6 @@
       },
       "public_assets": "styles/visual-investigation/demo-assets.json",
       "preview": "docs/readme/frames/visual-investigation.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4#t=34.533",
       "preview_zh": "docs/readme/frames/visual-investigation.jpg",
       "preview_kind": "frame",
       "preview_showcase": "visual-investigation-double-bill",
@@ -3063,7 +3022,6 @@
       ],
       "public_assets": "styles/molecular-stage/demo-assets.json",
       "preview": "docs/readme/frames/molecular-stage.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/molecular-stage-screening-v1/folding-chamber-1080p.mp4#t=42",
       "preview_zh": "docs/readme/frames/molecular-stage.jpg",
       "preview_kind": "frame",
       "preview_showcase": "molecular-stage-screening",
@@ -3181,7 +3139,6 @@
       },
       "public_assets": "styles/telestrator/demo-assets.json",
       "preview": "docs/readme/frames/telestrator.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4#t=24.633",
       "preview_zh": "docs/readme/frames/telestrator.jpg",
       "preview_kind": "frame",
       "preview_showcase": "telestrator-double-bill",
@@ -3264,7 +3221,6 @@
         "readme_action_hi": "जाँच में प्रवेश करें"
       },
       "preview": "docs/readme/frames/one-bit-inquiry.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/one-bit-inquiry-black-fell-v1/black-fell-1080p.mp4#t=59",
       "preview_zh": "docs/readme/frames/one-bit-inquiry.jpg",
       "preview_kind": "frame",
       "preview_showcase": "black-fell-inquiry",
@@ -3393,7 +3349,6 @@
         "readme_action_hi": "घाट से नीले दरवाज़े तक स्क्रॉल करें"
       },
       "preview": "docs/readme/frames/urban-sketch.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/urban-sketch-quayside-sound-v2/morning-1080p.mp4#t=26.208",
       "preview_zh": "docs/readme/frames/urban-sketch.jpg",
       "preview_kind": "frame",
       "preview_showcase": "quayside-short-films",
@@ -3468,7 +3423,6 @@
         "readme_action_hi": "संगीत की पटरी पर चलें"
       },
       "preview": "docs/readme/frames/score-track.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/score-track-clockmakers-run-v1/the-clockmakers-run-steep-cut.mp4#t=58.792",
       "preview_zh": "docs/readme/frames/score-track.jpg",
       "preview_kind": "frame",
       "preview_showcase": "clockmakers-run",
@@ -3544,7 +3498,6 @@
       },
       "public_assets": "styles/watercolor/demo-assets.json",
       "preview": "docs/readme/frames/watercolor.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/watercolor-field-journal-v1/dune.mp4#t=46.9",
       "preview_zh": "docs/readme/frames/watercolor.jpg",
       "preview_kind": "frame",
       "preview_showcase": "watercolor-field-journal",
@@ -3627,7 +3580,6 @@
         "readme_action_hi": "चित्रित तट में प्रवेश करें"
       },
       "preview": "docs/readme/frames/illuminated-folktale.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/illuminated-folktale-tide-v1/the-bell-under-the-tide.mp4#t=38",
       "preview_zh": "docs/readme/frames/illuminated-folktale.jpg",
       "preview_kind": "frame",
       "preview_showcase": "the-bell-under-the-tide",
@@ -3717,7 +3669,6 @@
         "readme_action_hi": "सॉल्ट एंड वॉटर प्रिंट रूम खोलें"
       },
       "preview": "docs/readme/frames/silkscreen-poster.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/silkscreen-salt-and-water-sound-v2/salt-road.mp4#t=9",
       "preview_zh": "docs/readme/frames/silkscreen-poster.jpg",
       "preview_kind": "frame",
       "preview_showcase": "salt-and-water",
@@ -3810,7 +3761,6 @@
       },
       "public_assets": "styles/gilded-miniature/demo-assets.json",
       "preview": "docs/readme/frames/gilded-miniature.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/gilded-folios-sound-v2/bell.mp4#t=32.5",
       "preview_zh": "docs/readme/frames/gilded-miniature.jpg",
       "preview_kind": "frame",
       "preview_showcase": "gilded-folios",
@@ -3866,7 +3816,6 @@
       ],
       "public_assets": "styles/spy-titles/demo-assets.json",
       "preview": "docs/readme/frames/spy-titles.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4#t=14.167",
       "preview_zh": "docs/readme/frames/spy-titles.jpg",
       "preview_kind": "frame",
       "preview_showcase": "spy-titles-double-bill",
@@ -3956,7 +3905,6 @@
       ],
       "public_assets": "styles/stick-explainer/demo-assets.json",
       "preview": "docs/readme/frames/stick-explainer.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/middle.mp4#t=38.45",
       "preview_zh": "docs/readme/frames/stick-explainer.jpg",
       "preview_kind": "frame",
       "preview_showcase": "between-hands",
@@ -4080,7 +4028,6 @@
         "readme_action_hi": "प्रिंट कैबिनेट खोलें"
       },
       "preview": "docs/readme/frames/copperplate.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/shell-1080p.mp4#t=39.25",
       "preview_zh": "docs/readme/frames/copperplate.jpg",
       "preview_kind": "frame",
       "preview_showcase": "copperplate-double-bill",
@@ -4169,7 +4116,6 @@
         "readme_action_hi": "आइलैंड पोस्ट खोलें"
       },
       "preview": "docs/readme/frames/isometric-route.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-postroads-screening-v1/red-stamp.mp4#t=35.625",
       "preview_zh": "docs/readme/frames/isometric-route.jpg",
       "preview_kind": "frame",
       "preview_showcase": "isometric-postroads",
@@ -4224,7 +4170,6 @@
         }
       ],
       "preview": "docs/readme/frames/precise-mechanism.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/mechanism-atlas-sound-v2/picture.mp4#t=22.833",
       "preview_zh": "docs/readme/frames/precise-mechanism.jpg",
       "preview_kind": "frame",
       "preview_showcase": "mechanism-atlas-double-bill",
@@ -4355,7 +4300,6 @@
         "readme_action_hi": "'वॉटर एट वर्क' में प्रवेश करें"
       },
       "preview": "docs/readme/frames/iso-infographic.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/isometric-field-guide-v1/the-water-stair.mp4#t=41.625",
       "preview_zh": "docs/readme/frames/iso-infographic.jpg",
       "preview_kind": "frame",
       "preview_showcase": "water-at-work",
@@ -4411,7 +4355,6 @@
       ],
       "public_assets": "styles/blueprint/demo-assets.json",
       "preview": "docs/readme/frames/blueprint.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4#t=30.75",
       "preview_zh": "docs/readme/frames/blueprint.jpg",
       "preview_kind": "frame",
       "preview_showcase": "drawing-office-double-bill",
@@ -4497,7 +4440,6 @@
         }
       ],
       "preview": "docs/readme/frames/pen-plotter.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Seventh-Lap.mp4#t=25",
       "preview_zh": "docs/readme/frames/pen-plotter.jpg",
       "preview_kind": "frame",
       "preview_showcase": "lamplit-red-line",
@@ -4586,7 +4528,6 @@
       ],
       "public_assets": "styles/assembly-line-diagram/demo-assets.json",
       "preview": "docs/readme/frames/assembly-line-diagram.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/factory-cutaway-sound-edition-v2/clockwork.mp4#t=12.833",
       "preview_zh": "docs/readme/frames/assembly-line-diagram.jpg",
       "preview_kind": "frame",
       "preview_showcase": "factory-cutaway-double-bill",
@@ -4672,7 +4613,6 @@
       "renderer_entry": "lib/gate.mjs",
       "public_assets": "styles/rubber-hose/demo-assets.json",
       "preview": "docs/readme/frames/rubber-hose.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/rubber-hose-matinee-v1/dot.mp4#t=28.542",
       "preview_zh": "docs/readme/frames/rubber-hose.jpg",
       "preview_kind": "frame",
       "preview_showcase": "rubber-hose-double-bill",
@@ -4783,7 +4723,6 @@
       },
       "public_assets": "styles/foldout-manual/demo-assets.json",
       "preview": "docs/readme/frames/foldout-manual.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/foldout-sound-edition-v2/book.mp4#t=22.933",
       "preview_zh": "docs/readme/frames/foldout-manual.jpg",
       "preview_kind": "frame",
       "preview_showcase": "foldout-manual-double-bill",
@@ -4838,7 +4777,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "lib/page.mjs",
       "preview": "docs/readme/frames/manga-panels.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/manga-panels-sound-v1/the-last-good-frame.mp4#t=34.467",
       "preview_zh": "docs/readme/frames/manga-panels.jpg",
       "preview_kind": "frame",
       "preview_showcase": "moving-manga-double-feature",
@@ -4929,7 +4867,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "lib/expose.js",
       "preview": "docs/readme/frames/night-shift-cels.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/night-shift-cels-screening-v1/borrowed-light.mp4#t=22.958",
       "preview_zh": "docs/readme/frames/night-shift-cels.jpg",
       "preview_kind": "frame",
       "preview_showcase": "night-shift-double-feature",
@@ -5022,7 +4959,6 @@
       "render_script": "scripts/render.mjs",
       "renderer_entry": "lib/paper.mjs",
       "preview": "docs/readme/frames/comic-history.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/brass-pin-atlas-theatre-v1/harbour-1080p.mp4#t=11",
       "preview_zh": "docs/readme/frames/comic-history.jpg",
       "preview_kind": "frame",
       "preview_showcase": "brass-pin-double-feature",
@@ -5137,7 +5073,6 @@
       },
       "public_assets": "styles/countdown/demo-assets.json",
       "preview": "docs/readme/frames/countdown.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway.mp4#t=37.5",
       "preview_zh": "docs/readme/frames/countdown.jpg",
       "preview_kind": "frame",
       "preview_showcase": "countdown-double-bill",
@@ -5212,7 +5147,6 @@
       },
       "public_assets": "styles/pixel-rpg/demo-assets.json",
       "preview": "docs/readme/frames/pixel-rpg.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell.mp4#t=45.5",
       "preview_zh": "docs/readme/frames/pixel-rpg.jpg",
       "preview_kind": "frame",
       "preview_showcase": "pixel-rpg-double-bill",
@@ -5266,7 +5200,6 @@
       ],
       "renderer_entry": "lib/stage.mjs",
       "preview": "docs/readme/frames/dark-keynote.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/midnight-keynote-sound-v1/Slatefold.mp4#t=22.292",
       "preview_zh": "docs/readme/frames/dark-keynote.jpg",
       "preview_kind": "frame",
       "preview_showcase": "midnight-keynote-sound-edition",
@@ -5355,7 +5288,6 @@
       "render_script": "render.py",
       "renderer_entry": "emulsion.py",
       "preview": "docs/readme/frames/scratch-film.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/emulsion-needle-sound-v1/quiet.mp4#t=32.8",
       "preview_zh": "docs/readme/frames/scratch-film.jpg",
       "preview_kind": "frame",
       "preview_showcase": "emulsion-needle-double-bill",
@@ -5436,7 +5368,6 @@
         }
       ],
       "preview": "docs/readme/frames/double-exposure.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/silver-window-sound-v1/the-shortest-sea.mp4#t=26.7",
       "preview_zh": "docs/readme/frames/double-exposure.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -5518,7 +5449,6 @@
       ],
       "renderer_entry": "scene.mjs",
       "preview": "docs/readme/frames/desktop-pixel.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/desktop-pixel-theatre-screening-v1/foldline.mp4#t=28.067",
       "preview_zh": "docs/readme/frames/desktop-pixel.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -5619,7 +5549,6 @@
         }
       ],
       "preview": "docs/readme/frames/sunlit-relay.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/sunlit-card-relay-screening-v1/first-in-line.mp4#t=21.667",
       "preview_zh": "docs/readme/frames/sunlit-relay.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -5755,7 +5684,6 @@
       ],
       "public_assets": "styles/copper-signal/demo-assets.json",
       "preview": "docs/readme/frames/copper-signal.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4#t=47",
       "preview_zh": "docs/readme/frames/copper-signal.jpg",
       "preview_kind": "frame",
       "preview_showcase": "copper-signal-double-bill"
@@ -5787,7 +5715,6 @@
       "render_script": "render.py",
       "renderer_entry": "nocturne.py",
       "preview": "docs/readme/frames/firefly-pointillism.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4#t=16.35",
       "preview_zh": "docs/readme/frames/firefly-pointillism.jpg",
       "preview_kind": "frame",
       "preview_showcase": "firefly-nocturne-films",
@@ -5870,7 +5797,6 @@
         "project_creation": true
       },
       "preview": "docs/readme/frames/streamline-atlas.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/streamline-atlas-screening-v1/the-still-eye.mp4#t=25.9",
       "preview_zh": "docs/readme/frames/streamline-atlas.jpg",
       "preview_kind": "frame",
       "preview_showcase": "streamline-double-bill",
@@ -5964,7 +5890,6 @@
         "project_creation": true
       },
       "preview": "docs/readme/frames/phosphor-scope.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/phosphor-scope-studies-v1/the-circle-that-draws-a-line.mp4#t=6.083",
       "preview_zh": "docs/readme/frames/phosphor-scope.jpg",
       "preview_kind": "frame",
       "landing": {
@@ -6078,7 +6003,6 @@
         }
       ],
       "preview": "docs/readme/frames/neon-tubes.jpg",
-      "preview_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry.mp4#t=22.9",
       "preview_zh": "docs/readme/frames/neon-tubes.jpg",
       "preview_kind": "frame",
       "preview_showcase": "neon-tubes-double-bill",

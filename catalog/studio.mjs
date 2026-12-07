@@ -290,51 +290,8 @@ function cardPageLinks(entry) {
   return pageLink(primaryURL, sample ? t('compareWatch') : stylePageLabel(primary));
 }
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let previewTimer;
-let previewVideo;
-
-function stopCardPreview() {
-  clearTimeout(previewTimer);
-  if (!previewVideo) return;
-  previewVideo.pause();
-  previewVideo.remove();
-  previewVideo.removeAttribute('src');
-  previewVideo.load();
-  previewVideo = null;
-}
-
-styleGrid.addEventListener('pointerover', event => {
-  const card = event.target.closest('[data-preview-video]');
-  if (!card || card.contains(event.relatedTarget) || event.pointerType !== 'mouse' || reducedMotion.matches) return;
-  stopCardPreview();
-  // Pass over intervening cards without opening several full-resolution films.
-  previewTimer = setTimeout(() => {
-    const video = document.createElement('video');
-    previewVideo = video;
-    video.muted = true;
-    video.playsInline = true;
-    video.loop = true;
-    video.setAttribute('aria-hidden', 'true');
-    video.addEventListener('playing', () => video.classList.add('playing'), {once: true});
-    const failed = () => { if (previewVideo === video) stopCardPreview(); };
-    video.addEventListener('error', failed, {once: true});
-    video.src = new URL(card.dataset.previewVideo, SITE_ROOT).href;
-    card.querySelector('.card-art').append(video);
-    video.play().catch(failed);
-  }, 150);
-});
-styleGrid.addEventListener('pointerout', event => {
-  const card = event.target.closest('[data-preview-video]');
-  if (card && !card.contains(event.relatedTarget)) stopCardPreview();
-});
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopCardPreview(); });
-window.addEventListener('pagehide', stopCardPreview);
-reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stopCardPreview(); });
-
 function renderStyles() {
   if (!state.catalog) return;
-  stopCardPreview();
   const query = normalizeSearch(state.query);
   const terms = query ? query.split(' ') : [];
   const matches = [];
@@ -362,8 +319,7 @@ function renderStyles() {
   styleGrid.innerHTML = entries.map(entry => {
     const name = localized(entry, 'name');
     const kind = entry.preview_kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
-    const motion = entry.preview_video ? ` data-preview-video="${escape(entry.preview_video)}"` : '';
-    return `<article class="style-card"${motion}>
+    return `<article class="style-card">
       <div class="card-content">
         <div class="card-art">${preview(entry)}${kind}</div>
         <div class="card-heading"><h3><button type="button" class="card-open" data-style="${escape(entry.id)}" aria-haspopup="dialog" aria-controls="style-dialog">
@@ -405,7 +361,6 @@ function renderDetail() {
 }
 function showStyle(id) {
   if (!state.catalog?.styles.some(entry => entry.id === id)) return;
-  stopCardPreview();
   state.detail = id; renderDetail();
   $('#create film-agent-start').setAttribute('style-id',id);
   if (!$('#style-dialog').open) $('#style-dialog').showModal();
@@ -540,7 +495,6 @@ document.addEventListener('click',event => {
   }
 });
 compareButton.addEventListener('click', () => {
-  stopCardPreview();
   renderComparison();
   compareDialog.showModal();
   compareDialog.scrollTop = 0;
