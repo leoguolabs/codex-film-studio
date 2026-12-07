@@ -951,18 +951,21 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     image = f'{base}docs/readme/frames/line-cutaway.jpg'
     library = ui['library']
     style_items = []
-    group_options = [f'<option value="all">{escape(c["all_groups"])}</option>']
+    group_pills = [f'<button type="button" class="sf-pill active" data-group="all">{escape(c["all_groups"])}</button>']
     for idx, group in enumerate(groups):
         gtitle = loc(group, 'heading', lang)
         gid = f'g{idx}'
-        group_options.append(f'<option value="{gid}">{escape(gtitle)} ({len(group["styles"])})</option>')
+        group_pills.append(f'<button type="button" class="sf-pill" data-group="{gid}">{escape(gtitle)} <span>{len(group["styles"])}</span></button>')
         for s in group['styles']:
+            preview = s.get('preview') or f'docs/readme/frames/{s["id"]}.jpg'
+            img_url = prefix + preview if not preview.startswith(('http://', 'https://', '/')) else preview
             style_items.append({
                 'id': s['id'],
                 'name': loc(s, 'name', lang),
                 'desc': loc(s, 'description', lang),
                 'group': gid,
                 'groupName': gtitle,
+                'img': img_url,
                 'url': base + route(s, lang),
             })
     items_json = json.dumps(style_items, ensure_ascii=False).replace('<', '\\u003c')
@@ -973,68 +976,152 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
         'defaultTopic': c['topic_placeholder'],
         'lang': lang,
     }, ensure_ascii=False).replace('<', '\\u003c')
-    tool_html = f"""<section class="sf-tool" aria-label="{escape(c['heading'])}">
-<style>
-.sf-tool{{margin:24px 0;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}}
-.sf-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}}
-.sf-grid label{{display:flex;flex-direction:column;gap:6px;font-size:.9rem}}
-.sf-grid input,.sf-grid select,.sf-prompt textarea{{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:inherit;font:14px/1.5 inherit}}
-.sf-cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-height:320px;overflow-y:auto;padding:4px 0;margin:12px 0}}
-.sf-card{{text-align:left;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}}
-.sf-card.active{{border-color:#e0c36e;background:rgba(224,195,110,.12)}}
-.sf-card strong{{display:block;margin-bottom:4px;font-size:.95rem}}
-.sf-card small{{display:block;opacity:.8;font-size:.82rem;line-height:1.4}}
-.sf-card a{{display:inline-block;margin-top:6px;font-size:.82rem;color:#e0c36e}}
-.sf-prompt textarea{{min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}}
-.sf-actions{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}}
-.sf-actions button{{padding:9px 16px;border-radius:8px;border:1px solid #e0c36e;background:#e0c36e;color:#141715;font-weight:600;cursor:pointer}}
+    tool_html = f"""<style>
+.tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
+.tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
+.tool-hero h1{{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;max-width:26ch}}
+.tool-hero .tool-intro{{font-size:16px;line-height:1.7;color:var(--muted);max-width:74ch;margin:0 0 12px}}
+.sf-workbench{{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,460px);gap:28px;align-items:start;margin-bottom:56px}}
+.sf-browser{{min-width:0}}
+.sf-toolbar{{background:var(--panel);border:1px solid #b5c7a038;border-radius:10px;padding:16px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px}}
+.sf-search-row{{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}}
+.sf-search-box{{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#09110d;border:1px solid #b5c7a055;border-radius:6px;padding:9px 13px}}
+.sf-search-box:focus-within{{border-color:var(--accent)}}
+.sf-search-box input{{width:100%;background:none;border:0;color:var(--ink);font-size:14px;outline:none}}
+.sf-search-box input::placeholder{{color:var(--muted)}}
+.sf-count{{font-size:12px;color:var(--green);font-weight:600;margin:0;white-space:nowrap}}
+.sf-pills{{display:flex;flex-wrap:wrap;gap:7px}}
+.sf-pill{{background:#223028;border:1px solid #b5c7a038;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted);line-height:1.35;transition:background .15s,border-color .15s,color .15s}}
+.sf-pill span{{opacity:.65;margin-left:3px;font-variant-numeric:tabular-nums}}
+.sf-pill:hover{{color:var(--ink);border-color:var(--green)}}
+.sf-pill.active{{background:#d2ddc5;border-color:#d2ddc5;color:#142119;font-weight:600}}
+.sf-cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+.sf-card{{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}}
+.sf-card:hover{{transform:translateY(-2px);border-color:#b5c7a070}}
+.sf-card.active{{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 28px #00000055}}
+.sf-thumb{{position:relative;aspect-ratio:16/9;background:#0c1411;overflow:hidden}}
+.sf-thumb img{{width:100%;height:100%;object-fit:cover;transition:transform .35s}}
+.sf-card:hover .sf-thumb img{{transform:scale(1.04)}}
+.sf-badge{{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--accent);color:#141a17;opacity:0;transform:scale(.9);transition:opacity .15s,transform .15s}}
+.sf-card.active .sf-badge{{opacity:1;transform:none}}
+.sf-card-body{{padding:12px 13px 13px;display:flex;flex-direction:column;gap:6px;flex:1}}
+.sf-card-head{{display:flex;align-items:baseline;justify-content:space-between;gap:8px}}
+.sf-card-head strong{{font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}}
+.sf-card-id{{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);opacity:.85}}
+.sf-card-desc{{margin:0;font-size:12px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.sf-card-foot{{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between}}
+.sf-card-foot a{{font-size:12px;color:var(--accent);text-decoration:none}}
+.sf-card-foot a:hover{{text-decoration:underline;text-underline-offset:3px}}
+.sf-composer{{position:sticky;top:24px;background:var(--panel);border:1px solid #b5c7a047;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px #00000040}}
+.sf-preview-bar{{position:relative;aspect-ratio:16/9;background:#09110d;overflow:hidden;border-bottom:1px solid var(--line)}}
+.sf-preview-bar img{{width:100%;height:100%;object-fit:cover}}
+.sf-preview-overlay{{position:absolute;inset:auto 0 0;padding:28px 16px 12px;background:linear-gradient(transparent,#09110de8);display:flex;align-items:end;justify-content:space-between;gap:12px}}
+.sf-preview-overlay h2{{font-family:var(--serif);font-size:22px;line-height:1.15;margin:0;color:var(--ink)}}
+.sf-preview-overlay a{{font-size:12px;color:var(--accent);white-space:nowrap}}
+.sf-composer-body{{padding:18px;display:flex;flex-direction:column;gap:14px}}
+.sf-field-label{{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}}
+.sf-chips{{display:flex;flex-wrap:wrap;gap:6px}}
+.sf-chip{{background:#223028;border:1px solid #ffffff1c;border-radius:6px;padding:6px 10px;font-size:12px;color:var(--ink);transition:all .15s}}
+.sf-chip:hover{{border-color:var(--green)}}
+.sf-chip.active{{background:var(--accent);border-color:var(--accent);color:#141a17;font-weight:650}}
+.sf-form-row{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.sf-composer input,.sf-composer select{{width:100%;padding:9px 11px;border-radius:6px;border:1px solid #b5c7a047;background:#09110d;color:var(--ink);font-size:13px}}
+.sf-composer input:focus,.sf-composer select:focus{{outline:none;border-color:var(--accent)}}
+.sf-prompt-box{{background:#09110d;border:1px solid var(--line);border-radius:8px;padding:12px;width:100%;min-height:165px;resize:vertical;color:#dce6d5;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}}
+.sf-copy-btn{{width:100%;min-height:44px;border-radius:6px;background:var(--accent);color:#141a17;font-size:14px;font-weight:700;letter-spacing:.02em;transition:background .15s,transform .15s}}
+.sf-copy-btn:hover{{background:#f4b098;transform:translateY(-1px)}}
+.sf-status{{min-height:18px;font-size:12px;color:var(--green);margin:0;text-align:center}}
+.tool-notes{{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;padding:36px 0 64px;border-top:1px solid var(--line)}}
+.tool-notes h2{{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);margin:0 0 12px}}
+.tool-notes p{{color:var(--muted);font-size:15px;line-height:1.8;margin:0}}
+.tool-notes ul{{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}}
+.tool-notes li a{{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;transition:border-color .15s,color .15s}}
+.tool-notes li a:hover{{border-color:var(--accent);color:var(--accent)}}
+@media(max-width:1024px){{.sf-workbench{{grid-template-columns:1fr}}.sf-composer{{position:static}}.tool-notes{{grid-template-columns:1fr}}}}
+@media(max-width:600px){{.sf-cards{{grid-template-columns:1fr 1fr;gap:10px}}.sf-form-row{{grid-template-columns:1fr}}}}
 </style>
-<div class="sf-grid">
-  <label>{escape(c['agent_label'])}
-    <select id="sf-agent">
-      <option value="Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)">Any Coding Agent</option>
-      <option value="OpenAI Codex">OpenAI Codex</option>
-      <option value="Claude Code">Claude Code</option>
-      <option value="Cursor">Cursor</option>
-      <option value="Gemini CLI">Gemini CLI</option>
-      <option value="Windsurf">Windsurf</option>
-    </select>
-  </label>
-  <label>{escape(c['group_label'])}<select id="sf-group">{"".join(group_options)}</select></label>
-  <label>{escape(c['search_label'])}<input id="sf-q" type="search" autocomplete="off"></label>
-</div>
-<div class="sf-grid">
-  <label>{escape(c['topic_label'])}<input id="sf-topic" type="text" placeholder="{escape(c['topic_placeholder'])}"></label>
-  <label>{escape(c['duration_label'])}<input id="sf-dur" type="number" min="10" max="600" value="90"></label>
-  <label>{escape(c['ratio_label'])}
-    <select id="sf-ratio"><option value="16:9 (1920x1080)">16:9 (1920×1080)</option><option value="9:16 (1080x1920)">9:16 (1080×1920)</option><option value="1:1 (1080x1080)">1:1 (1080×1080)</option></select>
-  </label>
-  <label>{escape(c['lang_label'])}
-    <select id="sf-lang"><option value="English">English</option><option value="Simplified Chinese">简体中文</option><option value="Traditional Chinese">繁體中文</option><option value="Japanese">日本語</option><option value="Hindi">हिन्दी</option></select>
-  </label>
-</div>
-<p id="sf-count" role="status" style="font-size:.9rem;opacity:.85"></p>
-<div id="sf-cards" class="sf-cards" role="listbox" aria-label="{escape(c['selected_label'])}"></div>
-<div class="sf-prompt">
-  <label>{escape(c['prompt_label'])}<textarea id="sf-out" readonly></textarea></label>
-  <div class="sf-actions">
-    <button type="button" id="sf-copy">{escape(c['copy'])}</button>
-    <span id="sf-status" role="status" style="font-size:.9rem;opacity:.85"></span>
+<section class="sf-workbench" aria-label="{escape(c['heading'])}">
+  <div class="sf-browser">
+    <div class="sf-toolbar">
+      <div class="sf-search-row">
+        <label class="sf-search-box" aria-label="{escape(c['search_label'])}">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <input id="sf-q" type="search" placeholder="{escape(c['search_label'])}" autocomplete="off">
+        </label>
+        <p id="sf-count" class="sf-count" role="status"></p>
+      </div>
+      <div id="sf-pills" class="sf-pills" role="group" aria-label="{escape(c['group_label'])}">{"".join(group_pills)}</div>
+    </div>
+    <div id="sf-cards" class="sf-cards" role="listbox" aria-label="{escape(c['selected_label'])}"></div>
   </div>
-</div>
+  <aside class="sf-composer" aria-label="{escape(c['prompt_label'])}">
+    <div class="sf-preview-bar">
+      <img id="sf-preview-img" src="{escape(image)}" alt="">
+      <div class="sf-preview-overlay">
+        <h2 id="sf-preview-name"></h2>
+        <a id="sf-preview-link" href="{home}">{escape(c['open_guide'])}</a>
+      </div>
+    </div>
+    <div class="sf-composer-body">
+      <div>
+        <span class="sf-field-label">{escape(c['agent_label'])}</span>
+        <div id="sf-agents" class="sf-chips" role="group">
+          <button type="button" class="sf-chip active" data-agent="Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)">Any Agent</button>
+          <button type="button" class="sf-chip" data-agent="OpenAI Codex">Codex</button>
+          <button type="button" class="sf-chip" data-agent="Claude Code">Claude Code</button>
+          <button type="button" class="sf-chip" data-agent="Cursor">Cursor</button>
+          <button type="button" class="sf-chip" data-agent="Gemini CLI">Gemini CLI</button>
+          <button type="button" class="sf-chip" data-agent="Windsurf">Windsurf</button>
+        </div>
+      </div>
+      <div>
+        <label class="sf-field-label" for="sf-topic">{escape(c['topic_label'])}</label>
+        <input id="sf-topic" type="text" placeholder="{escape(c['topic_placeholder'])}">
+      </div>
+      <div class="sf-form-row">
+        <div>
+          <label class="sf-field-label" for="sf-dur">{escape(c['duration_label'])}</label>
+          <input id="sf-dur" type="number" min="10" max="600" value="90">
+        </div>
+        <div>
+          <label class="sf-field-label" for="sf-lang">{escape(c['lang_label'])}</label>
+          <select id="sf-lang"><option value="English">English</option><option value="Simplified Chinese">简体中文</option><option value="Traditional Chinese">繁體中文</option><option value="Japanese">日本語</option><option value="Hindi">हिन्दी</option></select>
+        </div>
+      </div>
+      <div>
+        <span class="sf-field-label">{escape(c['ratio_label'])}</span>
+        <div id="sf-ratios" class="sf-chips" role="group">
+          <button type="button" class="sf-chip active" data-ratio="16:9 (1920x1080)">16:9 Landscape</button>
+          <button type="button" class="sf-chip" data-ratio="9:16 (1080x1920)">9:16 Vertical</button>
+          <button type="button" class="sf-chip" data-ratio="1:1 (1080x1080)">1:1 Square</button>
+        </div>
+      </div>
+      <div>
+        <label class="sf-field-label" for="sf-out">{escape(c['prompt_label'])}</label>
+        <textarea id="sf-out" class="sf-prompt-box" readonly></textarea>
+      </div>
+      <button type="button" id="sf-copy" class="sf-copy-btn">{escape(c['copy'])}</button>
+      <p id="sf-status" class="sf-status" role="status"></p>
+    </div>
+  </aside>
 </section>
-<section><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></section>
-<section><ul>
-  <li><a href="{home}{SRT_TOOL_PATH}">{escape(c['next_srt'])} →</a></li>
-  <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/">{escape(c['next_compare'])} →</a></li>
-  <li><a href="{home}guides/make-a-film-with-codex/">{escape(c['next_make'])} →</a></li>
-</ul></section>
+<section class="tool-notes">
+  <div><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></div>
+  <ul>
+    <li><a href="{home}{SRT_TOOL_PATH}"><span>{escape(c['next_srt'])}</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/"><span>{escape(c['next_compare'])}</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}guides/make-a-film-with-codex/"><span>{escape(c['next_make'])}</span><span aria-hidden="true">→</span></a></li>
+  </ul>
+</section>
 <script>
 (() => {{
   const items = {items_json};
   const cfg = {copy_json};
   const $ = id => document.getElementById(id);
   let selectedId = items[0] ? items[0].id : 'whiteboard';
+  let activeGroup = 'all';
+  let activeAgent = 'Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)';
+  let activeRatio = '16:9 (1920x1080)';
   if (cfg.lang === 'zh') $('sf-lang').value = 'Simplified Chinese';
   else if (cfg.lang === 'zh-Hant') $('sf-lang').value = 'Traditional Chinese';
   else if (cfg.lang === 'ja') $('sf-lang').value = 'Japanese';
@@ -1042,17 +1129,18 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   const updatePrompt = () => {{
     const st = items.find(x => x.id === selectedId) || items[0];
     if (!st) return;
+    $('sf-preview-img').src = st.img;
+    $('sf-preview-img').alt = st.name;
+    $('sf-preview-name').textContent = st.name;
+    $('sf-preview-link').href = st.url;
     const topic = ($('sf-topic').value || '').trim() || cfg.defaultTopic;
     const dur = $('sf-dur').value || '90';
-    const ratio = $('sf-ratio').value;
     const outLang = $('sf-lang').value;
-    const agent = $('sf-agent').value;
-    $('sf-out').value = `Using ${{agent}}, open this Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/${{st.id}}/STYLE.md.\\n\\nMake a ${{dur}}-second ${{outLang}} film in the "${{st.id}}" (${{st.name}}) style about: ${{topic}}.\\n- Aspect ratio: ${{ratio}}\\n- Create an independent project outside the repo via scripts/new_film.py\\n- Write original narration and drawings, align captions to real audio duration\\n- Inspect rendered stills, motion and audio sync, then deliver the final MP4 and editable project with the actual review scope.`;
+    $('sf-out').value = `Using ${{activeAgent}}, open this Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/${{st.id}}/STYLE.md.\\n\\nMake a ${{dur}}-second ${{outLang}} film in the "${{st.id}}" (${{st.name}}) style about: ${{topic}}.\\n- Aspect ratio: ${{activeRatio}}\\n- Create an independent project outside the repo via scripts/new_film.py\\n- Write original narration and drawings, align captions to real audio duration\\n- Inspect rendered stills, motion and audio sync, then deliver the final MP4 and editable project with the actual review scope.`;
   }};
   const render = () => {{
-    const grp = $('sf-group').value;
     const q = ($('sf-q').value || '').trim().toLowerCase();
-    const filtered = items.filter(it => (grp === 'all' || it.group === grp) && (!q || (it.name + ' ' + it.id + ' ' + it.desc + ' ' + it.groupName).toLowerCase().includes(q)));
+    const filtered = items.filter(it => (activeGroup === 'all' || it.group === activeGroup) && (!q || (it.name + ' ' + it.id + ' ' + it.desc + ' ' + it.groupName).toLowerCase().includes(q)));
     $('sf-count').textContent = cfg.count.replace('{{n}}', filtered.length);
     if (filtered.length && !filtered.some(x => x.id === selectedId)) selectedId = filtered[0].id;
     const host = $('sf-cards');
@@ -1063,20 +1151,42 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
       card.setAttribute('role', 'option');
       card.setAttribute('aria-selected', it.id === selectedId ? 'true' : 'false');
       card.tabIndex = 0;
-      card.innerHTML = `<strong>${{it.name}}</strong><small>${{it.desc.slice(0, 95)}}</small><a href="${{it.url}}">${{cfg.openGuide}}</a>`;
+      card.innerHTML = `<div class="sf-thumb"><img src="${{it.img}}" alt="" loading="lazy"><span class="sf-badge">Selected</span></div><div class="sf-card-body"><div class="sf-card-head"><strong>${{it.name}}</strong></div><p class="sf-card-desc">${{it.desc}}</p><div class="sf-card-foot"><span class="sf-card-id">${{it.id}}</span><a href="${{it.url}}">${{cfg.openGuide}}</a></div></div>`;
       card.addEventListener('click', e => {{ if (e.target.tagName === 'A') return; selectedId = it.id; render(); }});
       card.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); selectedId = it.id; render(); }} }});
       host.appendChild(card);
     }}
     updatePrompt();
   }};
-  ['sf-agent','sf-group','sf-q','sf-topic','sf-dur','sf-ratio','sf-lang'].forEach(id => {{
-    $(id).addEventListener('input', render);
-    $(id).addEventListener('change', render);
+  $('sf-pills').addEventListener('click', e => {{
+    const btn = e.target.closest('button[data-group]');
+    if (!btn) return;
+    activeGroup = btn.dataset.group;
+    $('sf-pills').querySelectorAll('.sf-pill').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  }});
+  $('sf-agents').addEventListener('click', e => {{
+    const btn = e.target.closest('button[data-agent]');
+    if (!btn) return;
+    activeAgent = btn.dataset.agent;
+    $('sf-agents').querySelectorAll('.sf-chip').forEach(b => b.classList.toggle('active', b === btn));
+    updatePrompt();
+  }});
+  $('sf-ratios').addEventListener('click', e => {{
+    const btn = e.target.closest('button[data-ratio]');
+    if (!btn) return;
+    activeRatio = btn.dataset.ratio;
+    $('sf-ratios').querySelectorAll('.sf-chip').forEach(b => b.classList.toggle('active', b === btn));
+    updatePrompt();
+  }});
+  ['sf-q','sf-topic','sf-dur','sf-lang'].forEach(id => {{
+    $(id).addEventListener('input', id === 'sf-q' ? render : updatePrompt);
+    $(id).addEventListener('change', id === 'sf-q' ? render : updatePrompt);
   }});
   $('sf-copy').addEventListener('click', async () => {{
     await navigator.clipboard.writeText($('sf-out').value);
     $('sf-status').textContent = cfg.copied;
+    setTimeout(() => {{ $('sf-status').textContent = ''; }}, 2500);
   }});
   render();
 }})();
@@ -1089,9 +1199,9 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 <header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="guide-hero"><div><h1>{escape(c['heading'])}</h1><p class="guide-description">{escape(c['intro'])}</p>
-{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</div></section>
-<article class="case-body">{tool_html}</article></main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
+<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>INTERACTIVE STUDIO TOOL · 76 STYLES</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
+{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
+{tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
     graph = schema(base, url, title, c['description'], lang, date)
     graph.append({
         '@type': 'WebApplication',
@@ -1214,43 +1324,89 @@ def render_srt_retimer(base, prefix, lang, date, revision):
     library = ui['library']
     stats_tpl = json.dumps(c['stats'], ensure_ascii=False)
     copied_msg = json.dumps(c['copied'], ensure_ascii=False)
-    tool_html = f"""<section class="srt-tool" aria-label="{escape(c['heading'])}">
-<style>
-.srt-tool{{margin:24px 0;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}}
-.srt-controls{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}}
-.srt-controls label{{display:flex;flex-direction:column;gap:6px;font-size:.92rem}}
-.srt-controls input[type=number],.srt-io textarea{{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}
-.srt-actions{{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}}
-.srt-actions button,.srt-upload{{padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;cursor:pointer;font-size:.9rem}}
-.srt-actions button.primary{{background:#e0c36e;color:#141715;border-color:#e0c36e;font-weight:600}}
-.srt-io{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}}
-.srt-io textarea{{min-height:240px;resize:vertical}}
-.srt-stats{{font-size:.9rem;opacity:.85;margin:10px 0}}
+    tool_html = f"""<style>
+.tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
+.tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
+.tool-hero h1{{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;max-width:26ch}}
+.tool-hero .tool-intro{{font-size:16px;line-height:1.7;color:var(--muted);max-width:74ch;margin:0 0 12px}}
+.srt-workbench{{background:var(--panel);border:1px solid #b5c7a038;border-radius:10px;padding:20px;margin-bottom:48px;display:flex;flex-direction:column;gap:18px}}
+.srt-bar{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}}
+.srt-btn-group{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
+.srt-btn,.srt-upload{{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;border:1px solid #b5c7a047;background:#223028;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;transition:border-color .15s,background .15s}}
+.srt-btn:hover,.srt-upload:hover{{border-color:var(--green);background:#2d3f34}}
+.srt-btn.primary{{background:var(--accent);border-color:var(--accent);color:#141a17;font-weight:700}}
+.srt-btn.primary:hover{{background:#f4b098}}
+.srt-presets{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
+.srt-preset{{padding:5px 10px;border-radius:999px;border:1px solid #ffffff1c;background:#09110d;color:var(--muted);font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}}
+.srt-preset:hover{{border-color:var(--accent);color:var(--ink)}}
+.srt-controls{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}}
+.srt-controls label{{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}}
+.srt-controls input[type=number]{{width:100%;padding:10px 12px;border-radius:6px;border:1px solid #b5c7a047;background:#09110d;color:var(--ink);font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}}
+.srt-controls input[type=number]:focus{{outline:none;border-color:var(--accent)}}
+.srt-check-row{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}}
+.srt-check{{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);cursor:pointer}}
+.srt-stats{{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);margin:0}}
+.srt-io{{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+.srt-pane{{display:flex;flex-direction:column;background:#09110d;border:1px solid var(--line);border-radius:8px;overflow:hidden}}
+.srt-pane-head{{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:#0e1713;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}}
+.srt-pane textarea{{width:100%;min-height:320px;padding:14px;border:0;background:transparent;color:#e6eee0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;outline:none}}
+.tool-notes{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:28px;padding:36px 0 64px;border-top:1px solid var(--line)}}
+.tool-notes h2{{font-family:var(--serif);font-size:clamp(20px,2vw,26px);margin:0 0 10px}}
+.tool-notes p{{color:var(--muted);font-size:14px;line-height:1.8;margin:0}}
+.tool-notes ul{{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}}
+.tool-notes li a{{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;transition:border-color .15s,color .15s}}
+.tool-notes li a:hover{{border-color:var(--accent);color:var(--accent)}}
+@media(max-width:900px){{.srt-io,.tool-notes{{grid-template-columns:1fr}}}}
 </style>
-<div class="srt-actions">
-  <label class="srt-upload">{escape(c['upload'])}<input id="srt-file" type="file" accept=".srt,text/plain" hidden></label>
-  <button type="button" id="srt-sample">{escape(c['sample'])}</button>
-  <button type="button" id="srt-copy" class="primary">{escape(c['copy'])}</button>
-  <button type="button" id="srt-download">{escape(c['download'])}</button>
-</div>
-<div class="srt-controls">
-  <label>{escape(c['shift_label'])}<input id="srt-shift" type="number" step="0.05" value="-3.000"></label>
-  <label>{escape(c['scale_label'])}<input id="srt-scale" type="number" step="0.001" min="0.1" max="10" value="1.000"></label>
-</div>
-<label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:.92rem"><input id="srt-drop" type="checkbox" checked><span>{escape(c['drop_label'])}</span></label>
-<p id="srt-stats" class="srt-stats" role="status"></p>
-<div class="srt-io">
-  <label>{escape(c['input_label'])}<textarea id="srt-in" spellcheck="false" placeholder="1&#10;00:00:03,200 --> 00:00:06,400&#10;Hello world"></textarea></label>
-  <label>{escape(c['output_label'])}<textarea id="srt-out" spellcheck="false" readonly></textarea></label>
-</div>
+<section class="srt-workbench" aria-label="{escape(c['heading'])}">
+  <div class="srt-bar">
+    <div class="srt-btn-group">
+      <label class="srt-upload">{escape(c['upload'])}<input id="srt-file" type="file" accept=".srt,text/plain" hidden></label>
+      <button type="button" id="srt-sample" class="srt-btn">{escape(c['sample'])}</button>
+    </div>
+    <div class="srt-presets" id="srt-presets" aria-label="Quick presets">
+      <button type="button" class="srt-preset" data-shift="-3.000" data-scale="1.000">-3.0s</button>
+      <button type="button" class="srt-preset" data-shift="-1.000" data-scale="1.000">-1.0s</button>
+      <button type="button" class="srt-preset" data-shift="1.000" data-scale="1.000">+1.0s</button>
+      <button type="button" class="srt-preset" data-shift="0.000" data-scale="0.999">23.976→24fps</button>
+      <button type="button" class="srt-preset" data-shift="0.000" data-scale="1.04167">25→24fps</button>
+    </div>
+  </div>
+  <div class="srt-controls">
+    <label>{escape(c['shift_label'])}<input id="srt-shift" type="number" step="0.05" value="-3.000"></label>
+    <label>{escape(c['scale_label'])}<input id="srt-scale" type="number" step="0.001" min="0.1" max="10" value="1.000"></label>
+  </div>
+  <div class="srt-check-row">
+    <label class="srt-check"><input id="srt-drop" type="checkbox" checked><span>{escape(c['drop_label'])}</span></label>
+    <p id="srt-stats" class="srt-stats" role="status"></p>
+  </div>
+  <div class="srt-io">
+    <div class="srt-pane">
+      <div class="srt-pane-head"><span>{escape(c['input_label'])}</span></div>
+      <textarea id="srt-in" spellcheck="false" aria-label="{escape(c['input_label'])}" placeholder="1&#10;00:00:03,200 --> 00:00:06,400&#10;Hello world"></textarea>
+    </div>
+    <div class="srt-pane">
+      <div class="srt-pane-head">
+        <span>{escape(c['output_label'])}</span>
+        <div class="srt-btn-group">
+          <button type="button" id="srt-copy" class="srt-btn primary">{escape(c['copy'])}</button>
+          <button type="button" id="srt-download" class="srt-btn">{escape(c['download'])}</button>
+        </div>
+      </div>
+      <textarea id="srt-out" spellcheck="false" aria-label="{escape(c['output_label'])}" readonly></textarea>
+    </div>
+  </div>
 </section>
-<section><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></section>
-<section><h2>{escape(c['fps_h'])}</h2><p>{escape(c['fps_p'])}</p></section>
-<section><ul>
-  <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/">{escape(c['next_compare'])} →</a></li>
-  <li><a href="{home}{EDIT_PATH}">{escape(c['next_edit'])} →</a></li>
-  <li><a href="{home}guides/make-a-film-with-codex/">{escape(c['next_make'])} →</a></li>
-</ul></section>
+<section class="tool-notes">
+  <div><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></div>
+  <div><h2>{escape(c['fps_h'])}</h2><p>{escape(c['fps_p'])}</p></div>
+  <ul>
+    <li><a href="{home}{STYLE_FINDER_PATH}"><span>76-Style Finder &amp; Prompt Generator</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/"><span>{escape(c['next_compare'])}</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}{EDIT_PATH}"><span>{escape(c['next_edit'])}</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}guides/make-a-film-with-codex/"><span>{escape(c['next_make'])}</span><span aria-hidden="true">→</span></a></li>
+  </ul>
+</section>
 <script>
 (() => {{
   const statsTpl = {stats_tpl};
@@ -1301,6 +1457,14 @@ def render_srt_retimer(base, prefix, lang, date, revision):
       .replace('{{shift}}', shiftSec.toFixed(3))
       .replace('{{scale}}', scale.toFixed(3));
   }};
+  $('srt-presets').addEventListener('click', e => {{
+    const btn = e.target.closest('button[data-shift]');
+    if (!btn) return;
+    $('srt-shift').value = btn.dataset.shift;
+    $('srt-scale').value = btn.dataset.scale;
+    if (!$('srt-in').value.trim()) $('srt-in').value = sample;
+    run();
+  }});
   ['srt-in','srt-shift','srt-scale','srt-drop'].forEach(id => $(id).addEventListener('input', run));
   $('srt-drop').addEventListener('change', run);
   $('srt-sample').addEventListener('click', () => {{ $('srt-in').value = sample; run(); }});
@@ -1335,9 +1499,9 @@ def render_srt_retimer(base, prefix, lang, date, revision):
 <header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="guide-hero"><div><h1>{escape(c['heading'])}</h1><p class="guide-description">{escape(c['intro'])}</p>
-{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</div></section>
-<article class="case-body">{tool_html}</article></main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
+<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>INTERACTIVE STUDIO TOOL · 100% LOCAL</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
+{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
+{tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
     graph = schema(base, url, title, c['description'], lang, date)
     graph.append({
         '@type': 'WebApplication',
