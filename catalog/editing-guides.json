@@ -614,5 +614,329 @@
         }
       ]
     }
+  },
+  {
+    "path": "guides/codex-vs-remotion-manim-ai-video/",
+    "frame": "whiteboard",
+    "en": {
+      "heading": "Codex Film Studio vs Remotion, Manim and AI Video Generators",
+      "description": "Compare Codex Film Studio with Remotion, Manim, VideoScribe and black-box AI video generators like Runway or Sora. Choose the best workflow for editable animated explainers.",
+      "intro": "Not every video needs the same toolchain. If you want an editable MP4 with accurate diagrams, locked narration-to-caption timing and reusable visual styles, choosing between a coding-agent film studio, a code-first animation framework and a black-box video model saves days of rework.",
+      "caption": "Editable whiteboard explainer rendered from local project files",
+      "sections": [
+        {
+          "id": "quick-answer",
+          "heading": "Quick answer: which tool fits your video?",
+          "paragraphs": [
+            "Choose Codex Film Studio when you want to describe a film in natural language and receive both a reviewed MP4 and an editable local project across 76 pre-engineered visual styles—without writing rendering boilerplate from scratch.",
+            "Choose Remotion if your team already builds custom React web UIs and wants full programmatic control inside a TypeScript app. Choose Manim for pure mathematical proofs and symbolic equations. Choose black-box generative models (Runway, Sora, Kling) only for short photorealistic B-roll where exact text, diagrams and frame-accurate subtitle sync are not required."
+          ],
+          "links": [
+            {
+              "label": "How to make a film with Codex (step-by-step)",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "Browse all 76 styles by subject",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        },
+        {
+          "id": "vs-remotion",
+          "heading": "Codex Film Studio vs Remotion",
+          "paragraphs": [
+            "Remotion is a powerful React framework for programmatic video, ideal when you are building a SaaS video renderer or data-driven templates in TypeScript. However, you still have to design the visual language, camera grammar, audio-sync workflow and QA process yourself.",
+            "Codex Film Studio is a style and direction library built specifically for coding agents. Each style ships with tested framing rules, typography, sound spotting and verification scripts, so your agent turns a plain-English brief into a finished, editable project in one session—and you can still edit every timing or scene file locally afterwards."
+          ],
+          "links": [
+            {
+              "label": "Whiteboard Explainer style guide",
+              "href": "{home}styles/whiteboard/"
+            },
+            {
+              "label": "Explore the open-source repository on GitHub",
+              "href": "{repo}"
+            }
+          ]
+        },
+        {
+          "id": "vs-manim",
+          "heading": "Codex Film Studio vs Manim and VideoScribe",
+          "paragraphs": [
+            "Manim excels at vector mathematics and 3Blue1Brown-style proofs, but stepping outside math visuals into ukiyo-e prints, Chinese shadow puppetry, engineering cutaways or news graphics requires heavy custom Python code. Commercial whiteboard apps like VideoScribe or Doodly lock your project inside proprietary subscriptions and fixed clip-art libraries.",
+            "Codex Film Studio is MIT-licensed and open source, covering hand-drawn explainers, paper theatre, maps, retro pixel art and broadcast graphics on a unified local timeline. Narration duration drives camera pacing and subtitles automatically, and you own every source file."
+          ],
+          "links": [
+            {
+              "label": "Chinese Shadow Puppet animation style",
+              "href": "{home}styles/shadow-puppet/"
+            },
+            {
+              "label": "Whiteboard sample production walkthrough",
+              "href": "{home}cases/whiteboard-rebuild/"
+            }
+          ]
+        },
+        {
+          "id": "vs-blackbox-ai",
+          "heading": "Codex Film Studio vs black-box AI video generators (Runway, Sora, Kling)",
+          "paragraphs": [
+            "Diffusion video models generate impressive 5–10 second cinematic clips, yet they struggle with crisp on-screen text, factual diagrams, consistent pacing across a 90-second script, and surgical revisions. Changing one word in the voiceover usually means regenerating the whole shot.",
+            "With Codex Film Studio, every title, chart, puppet joint and subtitle cue is deterministic and editable. Need to trim 3 seconds off the intro, adjust a diagram label or switch from 16:9 to 9:16 vertical? Update the local project and re-render—or use our free SRT Subtitle Retimer to re-sync captions instantly."
+          ],
+          "links": [
+            {
+              "label": "Free SRT Subtitle Retimer & Sync Tool",
+              "href": "{home}tools/srt-retimer/"
+            },
+            {
+              "label": "How to edit a video with Codex, subtitles and music",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            }
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "Codex Film Studio 对比 Remotion、Manim 与 AI 视频生成工具",
+      "description": "深度对比 Codex Film Studio 与 Remotion、Manim、VideoScribe 及 Runway/Sora 等黑盒 AI 视频工具，帮你按题材、可编辑性与交付成本选出最佳动画制作工作流。",
+      "intro": "不同视频需求对应完全不同的工具链。如果你需要画面文字精准、旁白与字幕严丝合缝、且成片后还能随时修改单句台词的可编辑 MP4，选对“Coding Agent 制片库 / 代码动画框架 / 黑盒生成模型”能省下数天返工。",
+      "caption": "由本地可编辑工程渲染的白板解说样片帧",
+      "sections": [
+        {
+          "id": "quick-answer",
+          "heading": "一句话选型结论",
+          "paragraphs": [
+            "想用自然语言直接描述需求，并同时拿到可复查 MP4 和可编辑本地工程（覆盖 76 种现成视觉风格），首选 Codex Film Studio。",
+            "如果你已在 TypeScript/React 项目里自建自动化视频 SaaS 模板，选 Remotion；专注纯数学公式推导动画，选 Manim；只需要 5–10 秒写实空镜且不要求精准文字与字幕对齐，再考虑 Runway / Sora / 可灵等黑盒生成模型。"
+          ],
+          "links": [
+            {
+              "label": "如何用 Codex 制作动画视频（完整教程）",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "按题材对比全部 76 种视觉风格",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        },
+        {
+          "id": "vs-remotion",
+          "heading": "Codex Film Studio 对比 Remotion",
+          "paragraphs": [
+            "Remotion 是优秀的 React 编程视频框架，但你仍需要从零设计镜头语法、美术风格、配音时间轴对齐以及视听质检流程。",
+            "Codex Film Studio 专为 Coding Agent 打造：每种风格内置经过验证的构图规范、渲染器与校验脚本，让 Agent 一次交付完整成片与可编辑工程，后续仍可按代码或自然语言精细修改任意一帧。"
+          ],
+          "links": [
+            {
+              "label": "白板解说（Whiteboard）风格指南",
+              "href": "{home}styles/whiteboard/"
+            },
+            {
+              "label": "在 GitHub 查看开源仓库",
+              "href": "{repo}"
+            }
+          ]
+        },
+        {
+          "id": "vs-manim",
+          "heading": "Codex Film Studio 对比 Manim 与 VideoScribe",
+          "paragraphs": [
+            "Manim 擅长数学公式与几何证明，但要做浮世绘、中国皮影、工程剖面或新闻字幕片就需要写大量底层代码；而 VideoScribe、Doodly 等商业白板软件将工程锁死在付费订阅与固定素材库中。",
+            "Codex Film Studio 采用 MIT 开源协议，覆盖手绘科普、纸艺皮影、地理信息、像素剧场等 76 种风格，以真实旁白时长驱动镜头与字幕，全部源码与资产完全归你所有。"
+          ],
+          "links": [
+            {
+              "label": "中国皮影动画风格指南",
+              "href": "{home}styles/shadow-puppet/"
+            },
+            {
+              "label": "查看真实白板样片制作案例",
+              "href": "{home}cases/whiteboard-rebuild/"
+            }
+          ]
+        },
+        {
+          "id": "vs-blackbox-ai",
+          "heading": "Codex Film Studio 对比黑盒 AI 视频工具（Runway / Sora / 可灵）",
+          "paragraphs": [
+            "黑盒扩散模型擅长生成短时视觉奇观，但在 60–120 秒的知识讲解、准确图表文字、多镜头角色一致性和局部修改上痛点明显——改一句旁白往往得整段抽卡重生成。",
+            "在 Codex Film Studio 中，标题、图表、影人关节与字幕时间轴全部确定可控。剪掉片头 3 秒或修改字幕只需在本地工程微调重渲染，也可以直接使用本站免费 SRT 字幕时间轴重对齐工具秒级完成字幕平移。"
+          ],
+          "links": [
+            {
+              "label": "免费在线 SRT 字幕重对齐工具",
+              "href": "{home}tools/srt-retimer/"
+            },
+            {
+              "label": "用已有素材剪片、加字幕和配乐指南",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            }
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "heading": "Codex Film Studio と Remotion・Manim・AI動画生成ツールの比較",
+      "description": "Codex Film Studio と Remotion、Manim、Runway/Sora などのブラックボックス型 AI 動画生成ツールを比較。編集可能な解説動画に最適なワークフローの選び方。",
+      "intro": "すべての動画に同じツールが向くわけではありません。正確な図解、ナレーションと完全に同期した字幕、そして後から部分修正できる MP4 が欲しい場合、コーディング Agent 制作庫・コード動画フレームワーク・ブラックボックス生成モデルの使い分けが重要です。",
+      "caption": "ローカルの編集可能プロジェクトから書き出したホワイトボード解説フレーム",
+      "sections": [
+        {
+          "id": "quick-answer",
+          "heading": "結論：どのツールを選ぶべきか",
+          "paragraphs": [
+            "自然言語で指示して 76 種類のスタイルから MP4 と編集可能なローカルプロジェクトを同時に得たいなら Codex Film Studio が最適です。",
+            "既存の React アプリ内でテンプレート動画を量産するなら Remotion、数式証明なら Manim、短い実写風 B ロールだけなら Runway や Sora を選ぶのが合理的です。"
+          ],
+          "links": [
+            {
+              "label": "Codex でアニメーション動画を制作する手順",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "76 種類のスタイルをテーマ別に比較する",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        },
+        {
+          "id": "vs-remotion",
+          "heading": "Codex Film Studio と Remotion の違い",
+          "paragraphs": [
+            "Remotion は React によるプログラマティック動画に強い一方、映像スタイル・カメラワーク・音声同期・品質チェック体制は自前で構築する必要があります。",
+            "Codex Film Studio はコーディング Agent 専用に設計された 76 種のスタイルと検証手順を備え、1 セッションで編集可能なプロジェクトと検証済み MP4 を納品します。"
+          ],
+          "links": [
+            {
+              "label": "ホワイトボード解説スタイルガイド",
+              "href": "{home}styles/whiteboard/"
+            },
+            {
+              "label": "GitHub でオープンソースリポジトリを見る",
+              "href": "{repo}"
+            }
+          ]
+        },
+        {
+          "id": "vs-manim",
+          "heading": "Manim・VideoScribe との比較",
+          "paragraphs": [
+            "Manim は数学アニメーションに特化しており、影絵芝居や浮世絵・断面図解説へ広げるには多大なコードが必要です。VideoScribe などの商用ツールは独自形式に縛られます。",
+            "Codex Film Studio は MIT ライセンスで、ナレーション尺に同期した単一タイムラインと完全なローカルソースを提供します。"
+          ],
+          "links": [
+            {
+              "label": "影絵芝居（Shadow Puppet）スタイルガイド",
+              "href": "{home}styles/shadow-puppet/"
+            },
+            {
+              "label": "ホワイトボード制作ウォークスルー",
+              "href": "{home}cases/whiteboard-rebuild/"
+            }
+          ]
+        },
+        {
+          "id": "vs-blackbox-ai",
+          "heading": "ブラックボックス型 AI 動画生成ツール（Runway / Sora）との比較",
+          "paragraphs": [
+            "拡散型動画モデルは短い映像表現に優れますが、正確な文字・図解・90 秒規模の一貫性・1 カットだけの修正には不向きです。",
+            "Codex Film Studio ならタイトルも字幕も確定的に編集でき、冒頭カット後の字幕ずれも無料の SRT 字幕タイミング調整ツールで即座に再同期できます。"
+          ],
+          "links": [
+            {
+              "label": "無料 SRT 字幕タイミング調整ツールを使う",
+              "href": "{home}tools/srt-retimer/"
+            },
+            {
+              "label": "既存映像の編集・字幕・BGM ガイド",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            }
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "heading": "Codex Film Studio बनाम Remotion, Manim और AI वीडियो जनरेटर",
+      "description": "Codex Film Studio की तुलना Remotion, Manim, VideoScribe और Runway/Sora जैसे ब्लैक-बॉक्स AI वीडियो टूल्स से करें और संपादन-योग्य एनिमेटेड वीडियो के लिए सही वर्कफ़्लो चुनें।",
+      "intro": "हर वीडियो के लिए एक ही टूल सही नहीं होता। यदि आपको सटीक आरेख, वॉइसओवर के साथ बिल्कुल सिंक किए गए सबटाइटल और बाद में संपादन-योग्य MP4 चाहिए, तो सही टूलचेन चुनना आपका बहुत समय बचाता है।",
+      "caption": "लोकल संपादन-योग्य प्रोजेक्ट से रेंडर किया गया व्हाइटबोर्ड फ़्रेम",
+      "sections": [
+        {
+          "id": "quick-answer",
+          "heading": "संक्षिप्त उत्तर: कौन-सा टूल कब चुनें?",
+          "paragraphs": [
+            "यदि आप सहज भाषा में ब्रीफ़ लिखकर 76 पूर्व-निर्मित शैलियों में MP4 और संपादन-योग्य लोकल प्रोजेक्ट पाना चाहते हैं, तो Codex Film Studio चुनें।",
+            "कस्टम React वीडियो ऐप के लिए Remotion, गणितीय प्रूफ़ के लिए Manim और छोटे सिनेमैटिक B-roll क्लिप के लिए Runway या Sora चुनें।"
+          ],
+          "links": [
+            {
+              "label": "Codex के साथ फ़िल्म कैसे बनाएँ (पूरी गाइड)",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "विषय के अनुसार सभी 76 शैलियाँ देखें",
+              "href": "{home}guides/choose-a-film-style/"
+            }
+          ]
+        },
+        {
+          "id": "vs-remotion",
+          "heading": "Codex Film Studio बनाम Remotion",
+          "paragraphs": [
+            "Remotion React डेवलपर्स के लिए शानदार है, लेकिन विज़ुअल स्टाइल, कैमरा नियम और ऑडियो-सिंक QA आपको ख़ुद बनाना पड़ता है।",
+            "Codex Film Studio कोडिंग एजेंट्स के लिए तैयार 76 शैलियों और QA वर्कफ़्लो के साथ आता है ताकि आप सीधे संपादन-योग्य प्रोजेक्ट और MP4 प्राप्त करें।"
+          ],
+          "links": [
+            {
+              "label": "व्हाइटबोर्ड एक्सप्लेनर स्टाइल गाइड",
+              "href": "{home}styles/whiteboard/"
+            },
+            {
+              "label": "GitHub पर ओपन-सोर्स रिपॉज़िटरी देखें",
+              "href": "{repo}"
+            }
+          ]
+        },
+        {
+          "id": "vs-manim",
+          "heading": "Manim और VideoScribe से तुलना",
+          "paragraphs": [
+            "Manim गणितीय एनिमेशन के लिए बेहतरीन है, लेकिन शैडो पपेट, कटअवे या समाचार शैलियों के लिए भारी कस्टम कोड चाहिए। VideoScribe जैसे पेड टूल आपकी फ़ाइलों को बंद प्रारूप में लॉक रखते हैं।",
+            "Codex Film Studio MIT-लाइसेंस प्राप्त ओपन-सोर्स टूलकिट है जिसमें सभी सोर्स फ़ाइलें आपके नियंत्रण में रहती हैं।"
+          ],
+          "links": [
+            {
+              "label": "शैडो पपेट एनिमेशन स्टाइल गाइड",
+              "href": "{home}styles/shadow-puppet/"
+            },
+            {
+              "label": "व्हाइटबोर्ड प्रोडक्शन वॉकथ्रू",
+              "href": "{home}cases/whiteboard-rebuild/"
+            }
+          ]
+        },
+        {
+          "id": "vs-blackbox-ai",
+          "heading": "ब्लैक-बॉक्स AI वीडियो टूल्स (Runway, Sora) से तुलना",
+          "paragraphs": [
+            "ब्लैक-बॉक्स मॉडल छोटे विज़ुअल क्लिप तो बना देते हैं, लेकिन सटीक टेक्स्ट, आरेख और एक ही सीन में छोटे बदलाव करना कठिन होता है।",
+            "Codex Film Studio में हर सीन और सबटाइटल नियंत्रित व संपादन-योग्य होता है — और वीडियो ट्रिम करने के बाद आप हमारे मुफ़्त SRT सबटाइटल रीटाइमर टूल से तुरंत कैप्शन सिंक कर सकते हैं।"
+          ],
+          "links": [
+            {
+              "label": "मुफ़्त SRT सबटाइटल रीटाइमर और सिंक टूल",
+              "href": "{home}tools/srt-retimer/"
+            },
+            {
+              "label": "मौजूदा वीडियो एडिट और सबटाइटल सिंक गाइड",
+              "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
