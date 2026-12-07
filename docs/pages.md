@@ -149,6 +149,9 @@ python3 scripts/serve_styles.py --port 8249
 Open **http://127.0.0.1:8249/** for the homepage. The server's
 `catalog-availability.json` checks the actual entry file for each retained local
 project. Local page links use the current local server, including a custom port.
+Install `scripts/pages-requirements.txt` for the Traditional Chinese showcase
+preview. The Pages build publishes the equivalent catalog at `/zh-hant/` and
+prepares the player copy from the Simplified Chinese interface with OpenCC.
 Published players also work online. Mid-century Cartoon, Satellite Briefing and
 Sci-Fi Sitcom expose their showcase entrances in both modes:
 the catalog server reads retained originals, while Pages uses checksum-pinned

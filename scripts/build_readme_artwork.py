@@ -14,6 +14,7 @@ import shutil
 import subprocess
 
 from PIL import Image, ImageDraw, ImageFont, features
+from traditional_chinese import LANGUAGE, traditional_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'docs/readme'
@@ -226,10 +227,10 @@ def cover(sources, language, fonts):
         if language == 'hi' and not features.check('raqm'):
             raise SystemExit('Hindi cover shaping requires @napi-rs/canvas or Pillow built with libraqm.')
 
-    copy = COVER_COPY[language]
+    copy = traditional_copy(COVER_COPY['zh']) if language == LANGUAGE else COVER_COPY[language]
     image = Image.new('RGB', (1440, 450), INK)
     draw = ImageDraw.Draw(image)
-    font_key = {'en': 'latin', 'zh': 'cjk', 'ja': 'ja', 'hi': 'hi'}[language]
+    font_key = {'en': 'latin', 'zh': 'cjk', LANGUAGE: 'cjk', 'ja': 'ja', 'hi': 'hi'}[language]
     small_path = fonts.get(font_key) or fonts['cjk']
     disp_path = fonts['display'] if language == 'en' else small_path
     small = ImageFont.truetype(small_path, 18)
@@ -258,7 +259,7 @@ def main():
     parser.add_argument('--ja-font', type=Path)
     parser.add_argument('--hi-font', type=Path)
     parser.add_argument('--style', help='Regenerate one style preview without changing the covers.')
-    parser.add_argument('--covers', nargs='*', choices=('en', 'zh', 'ja', 'hi'),
+    parser.add_argument('--covers', nargs='*', choices=('en', 'zh', LANGUAGE, 'ja', 'hi'),
                         help='Regenerate only the selected README covers without touching previews.')
     args = parser.parse_args()
     fonts = {
@@ -275,7 +276,7 @@ def main():
     if args.style and not entries:
         raise ValueError(f'No retained film frame for style: {args.style}')
     if args.covers is not None:
-        cover_langs = args.covers or ['en', 'zh', 'ja', 'hi']
+        cover_langs = args.covers or ['en', 'zh', LANGUAGE, 'ja', 'hi']
         sources = []
         for _, entry in entries[:6]:
             with Image.open(ROOT / records[entry['id']]['image']) as decoded:
@@ -301,7 +302,7 @@ def main():
             preview(source, entry, ordinal, language, fonts).save(ART/f'previews/{entry["id"]}.{language}.jpg', quality=94, subsampling=0)
     if not args.style:
         # Keep the existing six-slot covers; additional styles join the atlas.
-        for language in ('en', 'zh', 'ja', 'hi'):
+        for language in ('en', 'zh', LANGUAGE, 'ja', 'hi'):
             cover(sources[:6], language, fonts).save(ART/f'cover-{language}.png', optimize=True)
     print('Updated film-frame previews' + (' and covers.' if not args.style else '.'))
 

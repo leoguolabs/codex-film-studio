@@ -4,7 +4,7 @@
 
 # Codex Film Studio
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **हिन्दी**
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | **हिन्दी**
 
 [![शैली संग्रह](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/hi/)
 [![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)

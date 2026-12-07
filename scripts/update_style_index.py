@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import unicodedata
 from urllib.parse import urlencode
+from traditional_chinese import LANGUAGE, traditional
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://leoguolabs.github.io/codex-film-studio/'
@@ -121,6 +122,8 @@ def page_actions(entry, language='en'):
 
 
 def production_kit_summary(catalog, language):
+    if language == LANGUAGE:
+        return traditional(production_kit_summary(catalog, 'zh'))
     kits = [entry for entry in catalog['styles'] if entry['capabilities']['project_creation']
             and entry['capabilities']['scene_renderer']]
     samples = [entry for entry in kits if entry['template_kind'] == 'demo']
@@ -152,6 +155,8 @@ def production_kit_summary(catalog, language):
 
 
 def render_summary(catalog, language):
+    if language == LANGUAGE:
+        return traditional(render_summary(catalog, 'zh'))
     count = len(catalog['styles'])
     labels = {'en': 'styles', 'zh': '种风格', 'ja': '種類のスタイル', 'hi': 'शैलियाँ'}
     label = labels.get(language, 'styles')
@@ -187,6 +192,8 @@ def gallery_preview(entry, language, prefix='', width=320, readme_card=False):
 
 def render_readme_gallery(catalog, language):
     """Render the same category navigation and compact cards across all READMEs."""
+    if language == LANGUAGE:
+        return traditional(render_readme_gallery(catalog, 'zh')).replace('lang=zh', 'lang=zh-Hant')
     entries = {entry['id']: entry for entry in catalog['styles']}
     assigned = set()
     for _, _, _, _, style_ids in README_CATEGORIES:
@@ -368,6 +375,7 @@ def render(catalog):
 READMES = [
     ('README.md', 'en'),
     ('README.zh-CN.md', 'zh'),
+    ('README.zh-Hant.md', LANGUAGE),
     ('README.ja.md', 'ja'),
     ('README.hi.md', 'hi'),
 ]
@@ -397,7 +405,7 @@ def main():
     if stale:
         raise SystemExit(f'Style documentation is stale ({", ".join(stale)}). Run python3 scripts/update_style_index.py')
     if args.check:
-        print('Style catalog and all four README galleries match styles.json.')
+        print('Style catalog and all README galleries match styles.json.')
 
 
 if __name__ == '__main__':

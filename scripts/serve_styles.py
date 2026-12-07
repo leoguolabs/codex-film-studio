@@ -10,6 +10,9 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer
 import subprocess
 from urllib.parse import unquote, urlsplit
+from showcase_languages import (LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
+                                localized_document, localized_source)
+from traditional_chinese import with_traditional_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTERNAL_MEDIA = 'codex-film-studio-projects/style-page-media'
@@ -81,7 +84,8 @@ def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
         return None
     elif (parts[0] in ('styles', 'methods', 'catalog')
           or route.startswith('/docs/readme/')
-          or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md', '/README.ja.md', '/README.hi.md')):
+          or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md',
+                       '/README.zh-Hant.md', '/README.ja.md', '/README.hi.md')):
         if path := contained_file(root, 'index.html' if route == '/' else route.lstrip('/')):
             return path
         # Share only the legacy player's ignored media, never another checkout's
@@ -177,32 +181,69 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
     class Handler(media_server.MediaHandler):
         def send_head(self):
             self.catalog = json.loads((root / 'styles.json').read_text())
-            if urlsplit(self.path).path == '/catalog-availability.json':
-                body = json.dumps(catalog_availability(root, self.catalog, media_root, retained_root)).encode('utf-8')
-                self.byte_count = None
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
-                self.send_header('Content-Length', str(len(body)))
-                self.end_headers()
-                return io.BytesIO(body)
-            self.resource = local_videos.get(urlsplit(self.path).path) or resolve_resource(
-                self.path, root, self.catalog, media_root, retained_root)
+            route = urlsplit(self.path).path
+            if route == '/catalog-availability.json':
+                return self.send_content(
+                    json.dumps(catalog_availability(root, self.catalog, media_root, retained_root)),
+                    'application/json; charset=utf-8')
+            if route == '/styles.json':
+                try:
+                    catalog_copy = with_traditional_copy(self.catalog)
+                except ModuleNotFoundError:
+                    catalog_copy = self.catalog
+                return self.send_content(json.dumps(catalog_copy, ensure_ascii=False), 'application/json; charset=utf-8')
+            variant = Path(route).stem.endswith(SUFFIX)
+            if variant:
+                route = str(Path(route).with_name(Path(route).stem.removesuffix(SUFFIX) + Path(route).suffix))
+            self.resource = local_videos.get(route) or resolve_resource(
+                route, root, self.catalog, media_root, retained_root)
             if self.resource is None:
                 self.send_error(404, 'Page or retained project asset is unavailable')
                 return None
-            if replacements and self.resource.suffix in {'.html', '.json'}:
+            is_showcase = route.startswith('/styles/') and ('/showcase/' in route or '/whiteboard/studio/' in route)
+            if variant or (is_showcase and self.resource.suffix == '.html') or (
+                replacements and self.resource.suffix in {'.html', '.json'}
+            ):
                 source = self.resource.read_bytes()
                 body = source
-                for remote, local in replacements.items():
-                    body = body.replace(remote.encode(), local.encode())
+                if self.resource.suffix in {'.html', '.json'}:
+                    for remote, local in replacements.items():
+                        body = body.replace(remote.encode(), local.encode())
+                if variant or is_showcase:
+                    document = body.decode('utf-8')
+                    is_page = self.resource.suffix == '.html' and LANGUAGE_CONTROL.search(document)
+                    shared = route.startswith('/catalog/') and self.resource.name in SHARED_ASSETS
+                    if variant and not (is_page or ((is_showcase or shared) and self.resource.suffix in TEXT_ASSETS)):
+                        self.send_error(404, 'Traditional Chinese edition is unavailable')
+                        return None
+                    if variant:
+                        relative = route.lstrip('/')
+                        folder = Path(relative).parent
+                        candidates = {str(folder / path.name) for path in (root / folder).glob('*')
+                                      if path.is_file() and path.suffix in TEXT_ASSETS}
+                        candidates.update(f'catalog/{name}' for name in SHARED_ASSETS)
+                        try:
+                            document = localized_source(document, relative, '/', candidates)
+                        except ModuleNotFoundError:
+                            self.send_error(503, 'Install scripts/pages-requirements.txt to preview Traditional Chinese')
+                            return None
+                    if is_page:
+                        document = localized_document(document, route.lstrip('/'), '/', edition=variant,
+                                                      library='/?lang=zh-Hant')
+                    body = document.encode('utf-8')
                 if body != source:
-                    self.byte_count = None
-                    self.send_response(200)
-                    self.send_header('Content-Type', self.guess_type(str(self.resource)))
-                    self.send_header('Content-Length', str(len(body)))
-                    self.end_headers()
-                    return io.BytesIO(body)
+                    return self.send_content(body, self.guess_type(str(self.resource)))
             return super().send_head()
+
+        def send_content(self, body, content_type):
+            if isinstance(body, str):
+                body = body.encode('utf-8')
+            self.byte_count = None
+            self.send_response(200)
+            self.send_header('Content-Type', content_type)
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            return io.BytesIO(body)
 
         def translate_path(self, path):
             return str(self.resource)

@@ -190,6 +190,20 @@ class PortalTests(unittest.TestCase):
                 for asset in desk_assets:
                     self.assertIn(f'"/codex-film-studio/{asset}?v=portal-test"', html)
             self.assertTrue((output / 'catalog/agent-start.mjs').is_file())
+            traditional_home = (output / 'zh-hant/index.html').read_text()
+            self.assertIn('<html lang="zh-Hant"', traditional_home)
+            self.assertIn('繁體中文', traditional_home)
+            for relative in ['styles/whiteboard/studio/index.html',
+                             *[s['landing']['page'] for s in catalog['styles'] if s.get('landing')]]:
+                original = output / relative
+                translated = original.with_suffix('.zh-hant.html')
+                self.assertIn('data-traditional-language', original.read_text(), relative)
+                document = translated.read_text()
+                self.assertIn('<html lang="zh-Hant"', document, relative)
+                self.assertIn('data-traditional-edition', document, relative)
+            whiteboard = output / 'styles/whiteboard/studio'
+            self.assertIn('showcase.zh-hant.mjs', (whiteboard / 'index.zh-hant.html').read_text())
+            self.assertIn('./showcase-i18n.zh-hant.mjs', (whiteboard / 'showcase.zh-hant.mjs').read_text())
             # A <base> from a retained film must not redirect the shared entry
             # module into that production's media directory on GitHub Pages.
             for relative in ['index.html', 'styles/whiteboard/studio/index.html',
@@ -263,7 +277,8 @@ class PortalTests(unittest.TestCase):
                 self.assertEqual((output / legacy_preview).read_bytes(), (ROOT / legacy_preview).read_bytes())
             for frame in json.loads((output / 'docs/readme/frames.json').read_text())['frames']:
                 self.assertTrue((output / frame['image']).is_file())
-                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh', 'title_ja', 'title_hi'})
+                self.assertEqual(set(frame), {'style', 'image', 'title', 'title_zh',
+                                              'title_zh-Hant', 'title_ja', 'title_hi'})
             with self.assertRaises(FileExistsError):
                 build_site(demo, output)
 

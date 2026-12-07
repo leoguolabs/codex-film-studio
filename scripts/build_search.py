@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from update_style_index import production_kit_summary
 
 ROOT = Path(__file__).resolve().parents[1]
+from traditional_chinese import DIRECTORY, LANGUAGE, traditional, with_traditional_copy
+
 DEFAULT_ORIGIN = 'https://leoguolabs.github.io'
 REPO = 'https://github.com/leoguolabs/codex-film-studio'
 AUTHOR = 'https://x.com/LeoGuoLabs'
@@ -18,11 +20,11 @@ SELECTION_PATH = 'guides/choose-a-film-style/'
 EDITOR_PATH = 'guides/choose-video-editing-software/'
 EDIT_PATH = 'guides/how-to-edit-a-video-with-codex/'
 
-LANGUAGES = ('en', 'zh', 'ja', 'hi')
-HTML_LANG = {'en': 'en', 'zh': 'zh-CN', 'ja': 'ja', 'hi': 'hi'}
-OG_LOCALE = {'en': 'en_US', 'zh': 'zh_CN', 'ja': 'ja_JP', 'hi': 'hi_IN'}
-LANG_PREFIX = {'en': '', 'zh': 'zh/', 'ja': 'ja/', 'hi': 'hi/'}
-LANG_LABELS = {'en': 'EN', 'zh': '中文', 'ja': '日本語', 'hi': 'हिन्दी'}
+LANGUAGES = ('en', 'zh', LANGUAGE, 'ja', 'hi')
+HTML_LANG = {'en': 'en', 'zh': 'zh-CN', LANGUAGE: LANGUAGE, 'ja': 'ja', 'hi': 'hi'}
+OG_LOCALE = {'en': 'en_US', 'zh': 'zh_CN', LANGUAGE: 'zh_TW', 'ja': 'ja_JP', 'hi': 'hi_IN'}
+LANG_PREFIX = {'en': '', 'zh': 'zh/', LANGUAGE: DIRECTORY, 'ja': 'ja/', 'hi': 'hi/'}
+LANG_LABELS = {'en': 'EN', 'zh': '简体中文', LANGUAGE: '繁體中文', 'ja': '日本語', 'hi': 'हिन्दी'}
 
 AUTHOR_PROFILES = [AUTHOR, 'https://github.com/leoguolabs']
 SITE_IMAGE = 'catalog/social-card.jpg'
@@ -61,13 +63,8 @@ def route(style, lang):
 
 
 def all_alternates(base, relative=''):
-    return {
-        'en': base + relative,
-        'zh-CN': base + 'zh/' + relative,
-        'ja': base + 'ja/' + relative,
-        'hi': base + 'hi/' + relative,
-        'x-default': base + relative,
-    }
+    return {**{HTML_LANG[lang]: base + LANG_PREFIX[lang] + relative for lang in LANGUAGES},
+            'x-default': base + relative}
 
 
 def lang_nav(alternatives, current_lang, separator=''):
@@ -201,6 +198,8 @@ def credit(lang, date, source):
         'ja': 'ソースと改訂履歴',
         'hi': 'सोर्स और संशोधन इतिहास',
     }
+    updated_labels[LANGUAGE] = '文件更新'
+    source_labels[LANGUAGE] = '原始碼與修訂記錄'
     label = updated_labels.get(lang, 'Documentation updated')
     time = f' · {label} <time datetime="{date}">{date}</time>' if date else ''
     return f'<p class="search-credit"><a href="{AUTHOR}">LeoGuoLabs</a>{time} · <a href="{source}">{source_labels.get(lang, "Source & revision history")} ↗</a></p>'
@@ -219,9 +218,10 @@ def capability_facts(style, strings):
 def renderer_summary(catalog, lang):
     total = len(catalog['styles'])
     included = sum(s['capabilities']['scene_renderer'] for s in catalog['styles'])
-    if lang == 'zh':
-        return (f'{total} 种风格均提供场景渲染器' if included == total
+    if lang in ('zh', LANGUAGE):
+        copy = (f'{total} 种风格均提供场景渲染器' if included == total
                 else f'{total} 种风格，{included} 种提供场景渲染器')
+        return traditional(copy) if lang == LANGUAGE else copy
     if lang == 'ja':
         return (f'全 {total} スタイルにシーンレンダラーを同梱' if included == total
                 else f'{total} スタイル中 {included} 種にシーンレンダラーを同梱')
@@ -235,7 +235,7 @@ def renderer_summary(catalog, lang):
 def capability_overview(catalog, lang):
     title = renderer_summary(catalog, lang)
     summary = escape(production_kit_summary(catalog, lang))
-    if lang == 'zh':
+    if lang in ('zh', LANGUAGE):
         note = '制作包状态描述可复用工具。新题材仍需创作场景；公开样片、本地原工程与完整重建验证分别记录。'
         link = '比较原工程获取与重建范围'
     elif lang == 'ja':
@@ -247,13 +247,15 @@ def capability_overview(catalog, lang):
     else:
         note = 'Readiness describes reusable tools. New subjects still need authored scenes. Public films, local source bundles and full rebuild verification are separate.'
         link = 'Compare source access and rebuild scope'
+    if lang == LANGUAGE:
+        note, link = traditional(note), traditional(link)
     return f'<section class="capability-overview" aria-labelledby="capability-title"><h3 id="capability-title">{title}</h3><p>{summary}</p><p>{note} <a href="{REPO}/blob/main/styles/README.md#capabilities--能力与网页">{link} →</a></p></section>'
 
 
 def home_answers(lang, date, catalog, base):
     home = base + LANG_PREFIX.get(lang, '')
     case = home + 'cases/whiteboard-rebuild/'
-    if lang == 'zh':
+    if lang in ('zh', LANGUAGE):
         heading = '如何用 Codex Film Studio 制作视频？'
         intro = '从选风格、编写场景到检查交付，先确认所选制作包和样片的实际范围。'
         qa = [
@@ -293,6 +295,9 @@ def home_answers(lang, date, catalog, base):
             ('What dependencies and inputs do I need?', 'Use the full checkout, including root scripts, styles and shared methods; copying the Skill directory alone is insufficient. Dependencies vary by style. Whiteboard uses Node, Python and FFmpeg. New subjects need a script, usable assets, recordings or access to a voice service.', case+'#inputs', 'Dependencies and public inputs'),
             ('How do narration and TTS work?', 'You can import an existing recording or have the Agent generate narration with the included Edge TTS tools, which require internet access but no personal API key. A configured Chatterbox service is another option. Specify the language, voice and speaking rate, then align pictures and captions to the actual audio duration and review pronunciation, pauses and synchronization. For sample replays, reuse the original narration when available.', REPO+'/blob/main/methods/narration.md', 'Narration & TTS guide'),
             ('Can I install it in another Agent?', 'In principle, yes. A coding Agent that can read and write project files, run commands and prepare the required dependencies can use the studio. Clone the complete repository and have the Agent read AGENTS.md and the chosen style’s production guide. If it supports Skills, load the repo-local codex-film Skill using that Agent’s conventions. The production and review steps it can perform depend on its tools, permissions and runtime environment.', REPO+'#make-your-film', 'Getting started')]
+    if lang == LANGUAGE:
+        heading, intro = traditional(heading), traditional(intro)
+        qa = [(traditional(q), traditional(answer), url, traditional(label)) for q, answer, url, label in qa]
     articles = ''.join(f'<article><h3>{escape(q)}</h3><p>{escape(a)} <a href="{escape(url, quote=True)}">{escape(label)} →</a></p></article>' for q, a, url, label in qa)
     return f'<section class="search-answers section-wrap" aria-labelledby="answers-title"><p class="eyebrow">CODEX FILM STUDIO / FIELD GUIDE</p><h2 id="answers-title">{heading}</h2><p class="search-intro">{intro}</p><div class="answer-grid">{articles}</div>{credit(lang,date,REPO+"/commits/main/scripts/build_search.py")}</section>'
 
@@ -352,7 +357,7 @@ def translate_home(source, strings):
 
 
 def agent_entry(style, lang):
-    if lang == 'zh':
+    if lang in ('zh', LANGUAGE):
         intro = '在 Agent 中打开已克隆的仓库，复制提示词并替换方括号内容。'
         prompt = f'请用 {style} 风格，为[观众]制作关于[主题]的[时长]视频，使用[语言]配音和字幕。请你自动创建项目、准备环境、完成制作与检查，交付 MP4 和可编辑工程。'
     elif lang == 'ja':
@@ -364,6 +369,8 @@ def agent_entry(style, lang):
     else:
         intro = 'Open the cloned repository in your coding Agent. Copy the prompt and replace the brackets.'
         prompt = f'Use the {style} style to make a [duration] film about [subject] for [audience], with narration and captions in [language]. Handle project setup, production and review, then deliver an MP4 and editable project.'
+    if lang == LANGUAGE:
+        intro, prompt = traditional(intro), traditional(prompt)
     return f'<film-agent-start style-id="{escape(style, quote=True)}"><p>{intro}</p><blockquote>{escape(prompt)}</blockquote></film-agent-start>'
 
 
@@ -521,7 +528,7 @@ GUIDE_UI = {
 
 
 def render_guide(style, content, group, base, prefix, lang, date, revision, strings, output=None):
-    ui = GUIDE_UI[lang]
+    ui = with_traditional_copy(GUIDE_UI)[lang]
     name = loc(style, 'name', lang)
     url = base + route(style, lang)
     title = name + ui['title_suffix'] + ' | Codex Film Studio'
@@ -656,7 +663,7 @@ CASE_UI = {
 
 
 def render_case(case, base, prefix, lang, date, revision):
-    ui = CASE_UI[lang]
+    ui = with_traditional_copy(CASE_UI)[lang]
     content = case[lang]
     relative = 'cases/' + case['id'] + '/'
     home = base + LANG_PREFIX.get(lang, '')
@@ -689,7 +696,7 @@ def render_case(case, base, prefix, lang, date, revision):
 def render_make_film(base, prefix, lang, date, revision):
     home = base + LANG_PREFIX.get(lang, '')
     rel = 'guides/make-a-film-with-codex/'
-    if lang == 'zh':
+    if lang in ('zh', LANGUAGE):
         heading = '如何用 Codex 制作动画视频与影片'
         desc = '从制作简报、选择风格和配音，到渲染与检查交付，学习如何用 Codex Film Studio 制作白板解说和动画影片。'
         intro = 'Codex Film Studio 是开源的视频风格与制作流程库。你用自然语言描述影片，Codex 在本地工作区建立独立项目，结合所选风格创作场景、旁白和字幕，再渲染并检查成片。不同风格的样片与原始素材开放范围不同。'
@@ -741,6 +748,9 @@ def render_make_film(base, prefix, lang, date, revision):
             ('Explore a real whiteboard example', f'The <a href="{home}cases/whiteboard-rebuild/">whiteboard production walkthrough</a> identifies the public inputs, available film and rebuild scope. Exact replay still depends on the original editable source, assets and environment being available.')]
         edit_label = 'Edit existing footage, add subtitles and mix music'
         caption = 'Whiteboard sample frame'
+    if lang == LANGUAGE:
+        heading, desc, intro, edit_label, caption = map(traditional, (heading, desc, intro, edit_label, caption))
+        sections = [(traditional(title), traditional(paragraph)) for title, paragraph in sections]
     body = ''.join(f'<section><h2>{escape(h)}</h2><p>{content}</p></section>' for h, content in sections)
     body += f'<p><a href="{home}{EDIT_PATH}">{edit_label} →</a></p>'
     return field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
@@ -784,7 +794,7 @@ SELECTION_UI = {
 
 
 def render_selection(groups, content, base, prefix, lang, date, revision):
-    ui = SELECTION_UI[lang]
+    ui = with_traditional_copy(SELECTION_UI)[lang]
     jump_links = []
     sections = []
     items = []
@@ -828,7 +838,7 @@ def render_editing_guide(guide, base, prefix, lang, date, revision):
 
 def field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, body,
                 frame, caption, source, items=None):
-    ui = GUIDE_UI[lang]
+    ui = with_traditional_copy(GUIDE_UI)[lang]
     home = base + LANG_PREFIX.get(lang, '')
     url = home + rel
     title = heading + ' | Codex Film Studio'
@@ -1102,13 +1112,14 @@ HOME_LINKS_COPY = {
 
 def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-studio/', revision=''):
     base,prefix = site_base(origin,base_path)
-    content = json.loads((ROOT/'catalog/search-content.json').read_text())
+    catalog = with_traditional_copy(catalog)
+    content = with_traditional_copy(json.loads((ROOT/'catalog/search-content.json').read_text()))
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
-    cases = json.loads((ROOT/'catalog/case-studies.json').read_text())
-    reel = json.loads((ROOT/'catalog/desk-reel.json').read_text())
-    editing_guides = json.loads((ROOT / 'catalog/editing-guides.json').read_text())
+    cases = with_traditional_copy(json.loads((ROOT/'catalog/case-studies.json').read_text()))
+    reel = with_traditional_copy(json.loads((ROOT/'catalog/desk-reel.json').read_text()))
+    editing_guides = with_traditional_copy(json.loads((ROOT / 'catalog/editing-guides.json').read_text()))
     editing_date = modified('catalog/editing-guides.json')
-    groups = selection_sections(catalog)
+    groups = with_traditional_copy(selection_sections(catalog))
     group_by_id = {style['id']: group for group in groups for style in group['styles']}
     selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
     public_urls = set()
@@ -1129,7 +1140,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = re.sub(r'(href|src)="((?:catalog/|styles/|docs/readme/frames/)[^"]*)"', lambda m:f'{m[1]}="{prefix}{m[2]}"', page)
         page = page.replace('href="./"', f'href="{url}"')
         page = re.sub(
-            r'<button type="button" data-language="(en|zh|ja|hi)"[^>]*>(.*?)</button>',
+            r'<button type="button" data-language="(en|zh|zh-Hant|ja|hi)"[^>]*>(.*?)</button>',
             lambda m: (
                 f'<a data-language="{m[1]}" href="{base + LANG_PREFIX[m[1]]}" '
                 f'lang="{HTML_LANG[m[1]]}" hreflang="{HTML_LANG[m[1]]}"'
@@ -1146,7 +1157,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('id="style-count" role="status"></p>',
                             f'id="style-count" role="status">{escape(count_label)}</p>')
         page = page.replace('<div class="collection-note">', capability_overview(catalog,lang)+'<div class="collection-note">')
-        hl = HOME_LINKS_COPY[lang]
+        hl = with_traditional_copy(HOME_LINKS_COPY)[lang]
         guide_url = url + 'guides/make-a-film-with-codex/'
         guide_link = f'<p class="film-tutorial-link section-wrap"><a href="{guide_url}">{hl["tutorial"]} →</a></p>'
         guide_link += f'<p class="film-tutorial-link section-wrap"><a href="{url}{EDIT_PATH}">{hl["edit"]} →</a></p>'
@@ -1243,6 +1254,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
                 f'<aside style="padding:20px;font:14px/1.8 system-ui;background:#101816;color:#f0eee3">'
                 f'<a style="color:inherit" href="{base+route(style,"en")}">{escape(style["name"])} — production guide</a> · '
                 f'<a style="color:inherit" href="{base+route(style,"zh")}">{escape(loc(style,"name","zh"))}：制作指南</a> · '
+                f'<a style="color:inherit" href="{base+route(style,LANGUAGE)}">{escape(loc(style,"name",LANGUAGE))}：製作指南</a> · '
                 f'<a style="color:inherit" href="{base+route(style,"ja")}">{escape(loc(style,"name","ja"))}：制作ガイド</a> · '
                 f'<a style="color:inherit" href="{base+route(style,"hi")}">{escape(loc(style,"name","hi"))} — प्रोडक्शन गाइड</a>'
                 + (film_notes(films) if films else '') + '</aside>'

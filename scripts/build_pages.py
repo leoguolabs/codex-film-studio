@@ -14,6 +14,8 @@ import urllib.request
 from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
 from build_search import build_search, DEFAULT_ORIGIN, REPO
+from showcase_languages import publish_showcase_languages
+from traditional_chinese import with_traditional_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIO = ROOT / "styles/whiteboard/studio"
@@ -182,7 +184,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
         "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
-        "catalog/agent-start.mjs",
+        "catalog/agent-start.mjs", "catalog/showcase-language.js",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
     ])
     # Googlebot still requests these former gallery URLs.
@@ -316,11 +318,13 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 html = html.replace(f'catalog/{asset}"', f'catalog/{asset}?{query}"')
             page.write_text(html, encoding='utf-8')
     build_search(output, catalog, site_origin, base_path, revision)
+    prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
+    publish_showcase_languages(output, catalog, prefix, revision)
     (output / ".nojekyll").touch()
-    (output / "styles.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (output / "styles.json").write_text(json.dumps(with_traditional_copy(catalog), ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
     (output / "docs/readme/frames.json").write_text(json.dumps({
-        "frames": [{key: frame[key] for key in ("style", "image", "title", "title_zh", "title_ja", "title_hi") if key in frame}
+        "frames": [with_traditional_copy({key: frame[key] for key in ("style", "image", "title", "title_zh", "title_ja", "title_hi") if key in frame})
                    for frame in frames],
     }, ensure_ascii=False, indent=2) + "\n")
     (output / "catalog-availability.json").write_text(json.dumps({

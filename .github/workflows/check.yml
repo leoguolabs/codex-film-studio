@@ -56,12 +56,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python3 -m pip install -r scripts/pages-requirements.txt
       - name: Test packaging
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Check generated style documentation

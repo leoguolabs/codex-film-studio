@@ -98,9 +98,9 @@ const state = {
   detail: null,
   comparison: [],
 };
-const LANGUAGES = ['en', 'zh', 'ja', 'hi'];
-const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
-const LANG_PATH = { en: './', zh: 'zh/', ja: 'ja/', hi: 'hi/' };
+const LANGUAGES = ['en', 'zh', 'zh-Hant', 'ja', 'hi'];
+const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', hi: 'hi' };
+const LANG_PATH = { en: './', zh: 'zh/', 'zh-Hant': 'zh-hant/', ja: 'ja/', hi: 'hi/' };
 const t = key => copy[state.language]?.[key] ?? copy.en[key] ?? key;
 const format = (key, values) => t(key).replace(/\{(\w+)\}/g, (_, name) => values[name]);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -226,7 +226,7 @@ async function setLanguage(language) {
   window.scrollTo({top: position, behavior: 'instant'});
 }
 function guideURL(entry) {
-  const prefix = state.language === 'en' ? '' : `${state.language}/`;
+  const prefix = LANG_PATH[state.language];
   return new URL(`${prefix}styles/${entry.id}/`, SITE_ROOT).href;
 }
 function guideLink(entry, compact = false) {

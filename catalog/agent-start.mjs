@@ -1,9 +1,10 @@
 // A shared, prompt-first entry point. Production commands belong to the Agent.
 const REPO = 'https://github.com/leoguolabs/codex-film-studio';
-const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
+const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', hi: 'hi' };
 
 function detectLanguage() {
   const docLang = (document.documentElement.lang || '').toLowerCase();
+  if (/^zh-(?:hant|tw|hk|mo)/.test(docLang)) return 'zh-Hant';
   if (docLang.startsWith('zh')) return 'zh';
   if (docLang.startsWith('ja')) return 'ja';
   if (docLang.startsWith('hi')) return 'hi';
@@ -23,6 +24,9 @@ function detectLanguage() {
 
 export function filmPrompt(style, language = 'en', mode = 'new') {
   if (mode === 'replay') {
+    if (language === 'zh-Hant') {
+      return `請用 Codex Film Studio 原樣復刻 ${style} 的樣片：[樣片標題或連結]。請你查詢可用的原始工程、素材和配音，建立獨立製作專案，完成環境準備、渲染與檢查，交付 MP4 和可編輯工程。如果缺少源工程或素材，請明確告訴我缺什麼；不要用新編內容代替原片。`;
+    }
     if (language === 'zh') {
       return `请用 Codex Film Studio 原样复刻 ${style} 的样片：[样片标题或链接]。请你查找可用的原始工程、素材和配音，创建独立制作项目，完成环境准备、渲染与检查，交付 MP4 和可编辑工程。如果缺少源工程或素材，请明确告诉我缺什么；不要用新编内容代替原片。`;
     }
@@ -33,6 +37,9 @@ export function filmPrompt(style, language = 'en', mode = 'new') {
       return `Codex Film Studio के साथ इस ${style} सैंपल को हूबहू रीक्रिएट करें: [सैंपल शीर्षक या लिंक]। उपलब्ध मूल प्रोजेक्ट, एसेट्स और रिकॉर्ड किए गए ऑडियो की जाँच करें, एक स्वतंत्र प्रोडक्शन प्रोजेक्ट बनाएँ, वातावरण तैयार करें, रेंडर व समीक्षा करें, और फिर MP4 व संपादन-योग्य प्रोजेक्ट दें। यदि मूल स्रोत या एसेट्स उपलब्ध न हों, तो नई कहानी से बदलने के बजाय स्पष्ट बताएँ कि क्या आवश्यक है।`;
     }
     return `Recreate this ${style} sample with Codex Film Studio: [sample title or link]. Find the available original project, assets and recorded audio, create an independent production, prepare the environment, render and review it, then deliver an MP4 and editable project. If original sources or assets are missing, tell me exactly what is needed; do not substitute a new story.`;
+  }
+  if (language === 'zh-Hant') {
+    return `請用 Codex Film Studio 的 ${style} 風格，為[目標觀眾]製作一部關於[主題]的[時長]影片，使用[語言]配音和字幕。請你讀取風格與製作指南，自動建立獨立專案、準備環境，完成指令碼、畫面、動畫與聲音。檢查最終畫面、運動和音軌，修復發現的問題，交付 1080p MP4 和可編輯工程，並說明實際檢查範圍。`;
   }
   if (language === 'zh') {
     return `请用 Codex Film Studio 的 ${style} 风格，为[目标观众]制作一部关于[主题]的[时长]视频，使用[语言]配音和字幕。请你读取风格与制作指南，自动创建独立项目、准备环境，完成脚本、画面、动画与声音。检查最终画面、运动和音轨，修复发现的问题，交付 1080p MP4 和可编辑工程，并说明实际检查范围。`;
@@ -68,6 +75,17 @@ const text = {
     setupPrompt: `请将 ${REPO}.git 克隆到新的文件夹，不覆盖已有文件。读取 AGENTS.md 和 codex-film 技能，然后根据我的创作要求制作影片。环境准备和命令执行请你完成。`,
     next: '说出想法 → Agent 完成制作 → 看成片，再提出修改。',
     modeLabel: '创作方式',
+  },
+  'zh-Hant': {
+    eyebrow: '從想法，到影片', title: '說出想法，就能開始。',
+    intro: '在 Codex 或你使用的程式設計 Agent 中開啟已克隆的倉庫。複製下面的提示詞，把方括號換成你的想法；專案建立、環境準備與製作由 Agent 完成。',
+    new: '用這個風格做新片', replay: '復刻原樣片', copy: '複製提示詞',
+    copying: '正在複製…', copied: '提示詞已複製，貼上給 Agent 即可。', failed: '文字已選中，請使用裝置的複製功能。', manual: '這裡無法自動複製，請選中提示詞文字並使用裝置的複製功能。', setupCopy: '複製環境準備提示詞',
+    note: '原樣復刻時，Agent 會先檢查原始工程和素材是否齊全。成片下載包可能不包含這些內容。',
+    setup: '還沒有克隆工作室？',
+    setupPrompt: `請將 ${REPO}.git 克隆到新的資料夾，不覆蓋已有檔案。讀取 AGENTS.md 和 codex-film 技能，然後根據我的創作要求製作影片。環境準備和命令執行請你完成。`,
+    next: '說出想法 → Agent 完成製作 → 看成片，再提出修改。',
+    modeLabel: '創作方式',
   },
   ja: {
     eyebrow: 'アイデアから映像へ', title: '対話から始めましょう。',
@@ -145,7 +163,7 @@ class FilmAgentStart extends HTMLElement {
     const setupOpen = root.querySelector('details')?.open ?? false;
     const renderVersion = this.renderVersion = (this.renderVersion ?? 0) + 1;
     root.innerHTML = `<style>${css}</style><div class="panel" lang="${HTML_LANG[language] ?? 'en'}">
-      <div class="top"><p class="eyebrow">${words.eyebrow}</p>${this.hasAttribute('language-controls') ? '<div class="languages" role="group" aria-label="Language"><button type="button" data-language="en">EN</button><button type="button" data-language="zh">中文</button><button type="button" data-language="ja">日本語</button><button type="button" data-language="hi">हिन्दी</button></div>' : ''}</div>
+      <div class="top"><p class="eyebrow">${words.eyebrow}</p>${this.hasAttribute('language-controls') ? '<div class="languages" role="group" aria-label="Language"><button type="button" data-language="en">EN</button><button type="button" data-language="zh">简体中文</button><button type="button" data-language="zh-Hant">繁體中文</button><button type="button" data-language="ja">日本語</button><button type="button" data-language="hi">हिन्दी</button></div>' : ''}</div>
       <h3>${words.title}</h3><p>${words.intro}</p>
       <div class="modes" role="group" aria-label="${words.modeLabel}"><button type="button" data-mode="new">${words.new}</button><button type="button" data-mode="replay">${words.replay}</button></div>
       <blockquote class="film-prompt" tabindex="0"></blockquote>

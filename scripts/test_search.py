@@ -70,7 +70,7 @@ class SearchTests(unittest.TestCase):
         build_search(output,catalog,base_path=path,revision='test-revision',**options)
         return catalog
 
-    def test_film_guide_is_linked_and_discoverable_in_both_languages(self):
+    def test_film_guide_is_linked_and_discoverable_in_all_languages(self):
         with tempfile.TemporaryDirectory() as directory:
             out=Path(directory)
             self.make_site(out, 'https://films.example', '/studio/')
@@ -78,7 +78,7 @@ class SearchTests(unittest.TestCase):
             urls=[n.text for n in ET.parse(out/'sitemap.xml').findall(
                 '{http://www.sitemaps.org/schemas/sitemap/0.9}url/'
                 '{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-            for prefix in ['', 'zh/', 'ja/', 'hi/']:
+            for prefix in ['', 'zh/', 'zh-hant/', 'ja/', 'hi/']:
                 url=base+prefix+'guides/make-a-film-with-codex/'
                 page=Document((out/prefix/'guides/make-a-film-with-codex/index.html').read_text())
                 home=Document((out/prefix/'index.html').read_text())
@@ -86,7 +86,8 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(url,[a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(page.attrs('h1')),1)
                 self.assertEqual(page.attrs('link',rel='canonical')[0]['href'],url)
-                self.assertEqual({a['hreflang'] for a in page.attrs('link',rel='alternate')},{'en','zh-CN','ja','hi','x-default'})
+                self.assertEqual({a['hreflang'] for a in page.attrs('link',rel='alternate')},
+                                 {'en','zh-CN','zh-Hant','ja','hi','x-default'})
                 self.assertIn(base+prefix+'cases/whiteboard-rebuild/',[a['href'] for a in page.attrs('a')])
                 self.assertTrue(page.json)
 
@@ -131,14 +132,14 @@ class SearchTests(unittest.TestCase):
                             self.assertIn(qa['q'], doc.text)
                             self.assertIn(qa['a'], doc.text)
 
-    def test_editing_guide_links_resolve_in_both_languages(self):
+    def test_editing_guide_links_resolve_in_all_languages(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             base = 'https://films.example/studio/'
             self.make_site(out, 'https://films.example', '/studio/')
             sitemap = set((out / 'sitemap.txt').read_text().splitlines())
             media = base + 'styles/caption-news/showcase/media/'
-            for prefix in ['', 'zh/', 'ja/', 'hi/']:
+            for prefix in ['', 'zh/', 'zh-hant/', 'ja/', 'hi/']:
                 home = base + prefix
                 home_links = {a['href'] for a in Document((out / prefix / 'index.html').read_text()).attrs('a')}
                 for path in ['guides/choose-video-editing-software/', 'guides/how-to-edit-a-video-with-codex/']:
@@ -146,7 +147,9 @@ class SearchTests(unittest.TestCase):
                     self.assertIn(url, sitemap & home_links)
                     doc = Document((out / prefix / path / 'index.html').read_text())
                     self.assertEqual({a['hreflang']: a['href'] for a in doc.attrs('link', rel='alternate')},
-                                     {'en': base + path, 'zh-CN': base + 'zh/' + path, 'ja': base + 'ja/' + path, 'hi': base + 'hi/' + path, 'x-default': base + path})
+                                     {'en': base + path, 'zh-CN': base + 'zh/' + path,
+                                      'zh-Hant': base + 'zh-hant/' + path, 'ja': base + 'ja/' + path,
+                                      'hi': base + 'hi/' + path, 'x-default': base + path})
                     self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], url)
                     for a in doc.attrs('a'):
                         if a['href'].startswith(home + 'guides/') or a['href'].startswith(home + 'cases/'):
@@ -382,13 +385,14 @@ class SearchTests(unittest.TestCase):
             ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
             nodes={n.find('s:loc',ns).text:{l.get('hreflang'):l.get('href') for l in n.findall('x:link',ns)}
                    for n in ET.parse(out/'sitemap.xml').findall('s:url',ns)}
-            self.assertEqual(nodes[base],{'en':base,'zh-CN':base+'zh/','ja':base+'ja/','hi':base+'hi/','x-default':base})
+            self.assertEqual(nodes[base],{'en':base,'zh-CN':base+'zh/','zh-Hant':base+'zh-hant/',
+                                          'ja':base+'ja/','hi':base+'hi/','x-default':base})
             paired=[u for u,links in nodes.items() if links]
             self.assertGreater(len(paired),50)
             for url in paired:
                 links=nodes[url]
-                self.assertEqual(set(links), {'en', 'zh-CN', 'ja', 'hi', 'x-default'})
-                self.assertIn(url, [links[locale] for locale in ('en', 'zh-CN', 'ja', 'hi')])
+                self.assertEqual(set(links), {'en', 'zh-CN', 'zh-Hant', 'ja', 'hi', 'x-default'})
+                self.assertIn(url, [links[locale] for locale in ('en', 'zh-CN', 'zh-Hant', 'ja', 'hi')])
                 for href in links.values():
                     self.assertEqual(nodes[href],links)
                 doc=Document((out/(url[len(base):] or '')/'index.html').read_text())

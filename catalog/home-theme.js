@@ -8,12 +8,14 @@
   const labels = {
     en: { label: 'Light theme', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
     zh: { label: '浅色主题', toDark: '切换到深色主题', toLight: '切换到浅色主题' },
+    'zh-Hant': { label: '淺色主題', toDark: '切換至深色主題', toLight: '切換至淺色主題' },
     ja: { label: 'ライトテーマ', toDark: 'ダークテーマに切り替え', toLight: 'ライトテーマに切り替え' },
     hi: { label: 'लाइट थीम', toDark: 'डार्क थीम पर स्विच करें', toLight: 'लाइट थीम पर स्विच करें' },
   };
 
   function currentLang() {
     const lang = document.documentElement.lang || '';
+    if (/^zh-(?:hant|tw|hk|mo)/.test(lang)) return 'zh-Hant';
     if (lang.startsWith('zh')) return 'zh';
     if (lang.startsWith('ja')) return 'ja';
     if (lang.startsWith('hi')) return 'hi';
