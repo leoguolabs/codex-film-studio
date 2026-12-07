@@ -57,15 +57,12 @@
 请把 https://github.com/leoguolabs/codex-film-studio.git 克隆到新文件夹，阅读 AGENTS.md 和 .agents/skills/codex-film/SKILL.md，然后根据我的需求制作短片。创建项目、配环境和跑命令都由你自动完成。
 ```
 
-### 方式二：打包安装为 Codex 插件
+### 方式二：安装 Codex 插件
 
-在源码仓库根目录打包并安装插件，之后在任意工作区打开新的 Codex 对话都能直接调用：
+从 GitHub 安装包含 76 种风格的插件，然后在工作区打开新的 Codex 对话。
 
 ```bash
-git clone https://github.com/leoguolabs/codex-film-studio.git
-cd codex-film-studio
-python3 scripts/package_plugin.py --output ../film-studio-distribution
-codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
 codex plugin add codex-film-studio@visiontrail
 ```
 

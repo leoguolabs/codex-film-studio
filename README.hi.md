@@ -59,13 +59,10 @@ https://github.com/leoguolabs/codex-film-studio.git को एक नए फ़�
 
 ### विकल्प 2: Codex प्लगइन के रूप में इंस्टॉल करें
 
-रिपॉज़िटरी रूट से लोकल प्लगइन बनाएँ और इंस्टॉल करें, फिर किसी भी वर्कस्पेस में नया Codex चैट खोलें:
+GitHub से सभी 76 शैलियों वाला प्लगइन इंस्टॉल करें, फिर अपने वर्कस्पेस में नई Codex चैट खोलें।
 
 ```bash
-git clone https://github.com/leoguolabs/codex-film-studio.git
-cd codex-film-studio
-python3 scripts/package_plugin.py --output ../film-studio-distribution
-codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
 codex plugin add codex-film-studio@visiontrail
 ```
 

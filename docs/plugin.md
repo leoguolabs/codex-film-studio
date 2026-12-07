@@ -1,10 +1,9 @@
 # Codex Film Studio plugin
 
-From this source checkout, build and install the default plugin with all homepage styles.
+Install version 0.4.0 from GitHub to create editable projects in all 76 catalog styles.
 
 ```sh
-python3 scripts/package_plugin.py --output ../film-studio-distribution
-codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
 codex plugin add codex-film-studio@visiontrail
 ```
 
@@ -24,9 +23,9 @@ Dependency downloads, optional voice synthesis, ASR model downloads and exact sa
 
 ## Distribution
 
-The source manifest selects the version for the built marketplace and ZIP. The Git distribution uses a separate versioned ref such as `plugin-v0.1.0`. The repository's older `v0.1.0` tag belongs to the film kit. Keep published plugin refs immutable. For local upgrades, replace the configured Film Studio marketplace with the newly built marketplace, reinstall the plugin and open a new chat.
+The source manifest selects the version for the built marketplace and ZIP. The Git distribution uses a separate versioned ref such as `plugin-v0.4.0`. The repository's older `v0.1.0` tag belongs to the film kit. Keep published plugin refs immutable. For local upgrades, replace the configured Film Studio marketplace with the newly built marketplace, reinstall the plugin and open a new chat.
 
-From the source checkout run `python3 scripts/package_plugin.py --output /absolute/new/directory`. This builds a standalone marketplace tree and a deterministic plugin ZIP. The installation commands above use the generated local marketplace. Dependency installation remains separate.
+From the source checkout run `python3 scripts/package_plugin.py --output /absolute/new/directory`. This builds a standalone marketplace tree and a deterministic plugin ZIP. To install this build locally, run `codex plugin marketplace add /absolute/new/directory/marketplace` followed by `codex plugin add codex-film-studio@visiontrail`. Dependency installation remains separate.
 
 For a release, update the manifest, marketplace ref, user-facing install examples and release notes together. Build from a reviewed clean source revision, publish the contents of the generated marketplace directory at the matching Git ref and test installation from that ref. Upload the plugin ZIP only when public submission is authorized. Select the skills-only flow for the desktop executor. Verified developer identity, appropriate dashboard access and passing official metadata and skill scans are required. See the [packaging guide](https://developers.openai.com/plugins/build/plugins), [desktop-only requirements](https://developers.openai.com/plugins/deploy/desktop-only) and [submission process](https://developers.openai.com/plugins/deploy/submission).
 

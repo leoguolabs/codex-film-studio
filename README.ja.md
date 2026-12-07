@@ -59,13 +59,10 @@ https://github.com/leoguolabs/codex-film-studio.git を新しいフォルダに�
 
 ### 方法 2：Codex プラグインとしてインストール
 
-リポジトリのルートでローカルプラグインをビルドして登録すると、どのワークスペースの新しい Codex チャットからでも呼び出せます：
+GitHub から全 76 スタイルを含むプラグインをインストールし、作業フォルダーで新しい Codex チャットを開きます。
 
 ```bash
-git clone https://github.com/leoguolabs/codex-film-studio.git
-cd codex-film-studio
-python3 scripts/package_plugin.py --output ../film-studio-distribution
-codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
 codex plugin add codex-film-studio@visiontrail
 ```
 

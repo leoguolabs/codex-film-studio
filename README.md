@@ -59,13 +59,10 @@ Clone https://github.com/leoguolabs/codex-film-studio.git into a new folder, rea
 
 ### Option 2: Install as a Codex plugin
 
-Build and install the local plugin from the repository root, then open a new Codex chat in any workspace:
+Install the plugin with all 76 styles from GitHub, then open a new Codex chat in your workspace.
 
 ```bash
-git clone https://github.com/leoguolabs/codex-film-studio.git
-cd codex-film-studio
-python3 scripts/package_plugin.py --output ../film-studio-distribution
-codex plugin marketplace add "$(cd ../film-studio-distribution/marketplace && pwd)"
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
 codex plugin add codex-film-studio@visiontrail
 ```
 
