@@ -193,7 +193,17 @@ html:has(.all-styles) { scroll-padding-top: 22px; scrollbar-gutter: stable; }
 .all-styles .card-art { border-radius: 12px; border: 1px solid var(--rule); background: var(--panel); }
 .all-styles .card-art::after { content: none; }
 .all-styles .card-content { position: relative; }
-.all-styles .card-content:hover .card-art img { transform: scale(1.045); }
+.all-styles .card-art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101010;
+  opacity: 0;
+  pointer-events: none;
+}
+.all-styles .card-art video.playing { opacity: 1; }
 .all-styles .library .card-heading { margin-top: 12px; }
 .all-styles .library .card-heading h3 { width: 100%; font-size: clamp(16px, 1.65vw, 22px); }
 .card-heading .card-open {

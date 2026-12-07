@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 import subprocess
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from showcase_languages import (LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
                                 localized_document, localized_source)
 from style_pages import add_style_notes, primary_page
@@ -194,6 +194,15 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
                     catalog_copy = with_traditional_copy(self.catalog)
                 except ModuleNotFoundError:
                     catalog_copy = self.catalog
+                # A checkout may have only some of the published showcase bundles.
+                for style in catalog_copy['styles']:
+                    preview = style.get('preview_video', '')
+                    media, separator, fragment = preview.partition('#')
+                    if replacements.get(media) in local_videos:
+                        style['preview_video'] = replacements[media] + separator + fragment
+                    elif media.startswith('styles/') and not resolve_resource(
+                            '/' + media, root, self.catalog, media_root, retained_root):
+                        style['preview_video'] = urljoin('https://leoguolabs.github.io/codex-film-studio/', preview)
                 return self.send_content(json.dumps(catalog_copy, ensure_ascii=False), 'application/json; charset=utf-8')
             variant = Path(route).stem.endswith(SUFFIX)
             if variant:

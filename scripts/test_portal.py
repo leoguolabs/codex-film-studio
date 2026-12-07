@@ -239,6 +239,12 @@ class PortalTests(unittest.TestCase):
             self.assertTrue((output / 'styles/caption-news/showcase/media/manifest.json').is_file())
             public_catalog = json.loads((output / 'styles.json').read_text())
             self.assertEqual([s['id'] for s in catalog['styles']], [s['id'] for s in public_catalog['styles']])
+            for style in public_catalog['styles']:
+                if style['capabilities']['published_film'] and style.get('preview_kind') == 'frame':
+                    preview = urlparse(style['preview_video'])
+                    self.assertTrue(preview.path.endswith('.mp4'), style['id'])
+                    if not preview.netloc:
+                        self.assertTrue((output / preview.path).is_file(), preview.path)
             availability = json.loads((output / 'catalog-availability.json').read_text())
             self.assertEqual(availability['mode'], 'public')
             for style in public_catalog['styles']:
