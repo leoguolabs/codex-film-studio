@@ -642,7 +642,7 @@ Every film is created in its own standalone folder (`../codex-film-studio-projec
 | **Node.js 22+** (24 recommended) & `npm` | Canvas / Three.js scene rendering and per-project scripts |
 | **FFmpeg & FFprobe** | Audio mixing, color-accurate H.264 encoding, frame extraction, and decode checks |
 
-Voiceover can use your own recorded WAVs, a local/configured Chatterbox TTS service, or the optional Edge TTS helper (requires internet).
+You can import your own WAV recordings or specify your preferred TTS tool for narration. The optional Edge TTS helper needs internet access and works without a personal API key. Time shots and captions to the finished audio.
 
 <details>
 <summary><b>Manual commands: rebuild the Whiteboard sample film</b></summary>

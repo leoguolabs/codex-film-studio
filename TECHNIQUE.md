@@ -67,39 +67,18 @@ For a scene transition, choose whether the score carries or stops on its own mus
 
 ## Voice
 
-New projects include the optional [Edge TTS client](methods/narration.md) in
-`tools/tts/`. It sends narration to the online voice service. For English,
-`en-US-AvaNeural` at `+12%` is one option. The client can export the provider MP3,
-measured PCM WAVs, timing and hashes, and bind voice and captions to the
-shared frame timeline. Keep accepted WAVs with the project for replay.
-Imported recordings and the Chatterbox integration are also supported.
+For a new story, use a recording or generate speech with the TTS tool of your
+choice. The optional [Edge TTS helper](methods/narration.md) in `tools/tts/`
+can generate WAVs online without a personal API key and bind the audio and
+captions to the shared frame timeline. Keep the accepted takes. For a sample
+rebuild, use the original audio from the released demo inputs.
 
-The released demo inputs let you rebuild the examples without a TTS service.
-For a new story, choose one of these paths:
+To import a recording or synthesized audio into Whiteboard, put one mono
+16-bit PCM WAV per narration ID in a folder (`01.wav`, `02.wav`, ...).
 
-1. Connect a **Chatterbox service implementing the API below**:
-
-   ```sh
-   export CHATTERBOX_TTS_URL="http://localhost:8000"
-   export CHATTERBOX_TTS_API_KEY="your-service-key"
-   export CHATTERBOX_VOICE="your-voice-id"
-   .venv/bin/python scripts/speech.py
-   ```
-
-   The client expects `GET /v1/capabilities` with `max_chars`, a `fingerprint`
-   and `voices` (each with `id` and `fingerprint`); `POST /v1/jobs` returns an
-   `id`; `GET /v1/jobs/{id}` returns `status` (`completed` or `failed` at the
-   end); `GET /v1/jobs/{id}/audio` returns WAV. Requests use `X-API-Key` and
-   `Idempotency-Key`. This is a specific service contract, not a claim that
-   every Chatterbox installation exposes the same HTTP API. See `speech.py`
-   for the generation fields. Run your own service or adapt this client.
-
-2. Generate Chatterbox WAVs separately, or supply your own recordings. Put one
-   mono 16-bit PCM WAV per narration ID into a folder (`01.wav`, `02.wav`, ...):
-
-   ```sh
-   .venv/bin/python scripts/import_audio.py /path/to/narration-wavs
-   ```
+```sh
+.venv/bin/python scripts/import_audio.py /path/to/narration-wavs
+```
 
 Then obtain independent timing and review:
 

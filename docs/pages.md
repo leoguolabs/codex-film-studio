@@ -419,8 +419,8 @@ The `renderer-ready` package contains an empty object/timeline contract and reus
 
 The bilingual independent page at `styles/halftone-dossier/showcase/index.html`
 follows the Whiteboard page's screening, authoring, build notes and reference
-structure with a paper-and-ink visual treatment. It includes the complete English
-Chatterbox-narrated sample, chapters, English captions and transcript, a generic
+structure with a paper-and-ink visual treatment. It includes the complete sample with English
+narration, chapters, English captions and transcript, a generic
 interactive halftone-and-stamp study and a natural-language creation prompt.
 Film metadata stays in the checksum-pinned `halftone-dossier-preview-v1`
 Release bundle. The MP4 streams directly from the same Release, keeping the

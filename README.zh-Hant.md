@@ -642,7 +642,7 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 | **Node.js 22+**（推薦 24）與 `npm` | 執行各風格的 Canvas / Three.js 畫面渲染器 |
 | **FFmpeg 與 FFprobe** | 音軌混音、BT.709 色彩準確壓制、抽幀質檢與解碼驗證 |
 
-配音方面，既可以直接匯入你錄好的 WAV 人聲，也可以連線本地/自建的 Chatterbox 語音服務，或者使用內建的可選聯網 Edge TTS 工具。
+你可以匯入自己的 WAV 錄音，也可以指定常用的 TTS 工具產生配音。倉庫隨附的 Edge TTS 工具需要連網，無需個人 API 金鑰。鏡頭和字幕按最終配音的實際時長編排。
 
 <details>
 <summary><b>手動執行參考：在本地重現白板講解樣片</b></summary>

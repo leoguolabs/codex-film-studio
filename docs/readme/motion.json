@@ -180,7 +180,8 @@
     {
       "style": "halftone-dossier",
       "title": "The Coffee Case",
-      "source": "the-coffee-case-english-chatterbox.mp4",
+      "source": "The Coffee Case (English production master)",
+      "source_sha256": "0740becad5218fff22410d2c632b729ca119b779cabcdff26654304b0e5f0906",
       "start_seconds": 0.6,
       "duration_seconds": 2.43,
       "fps": 7,

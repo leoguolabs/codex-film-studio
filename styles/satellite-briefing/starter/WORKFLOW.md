@@ -29,12 +29,9 @@ and geographic anchors before inserting long labels or video windows.
 
 ## 3. Generate and review narration
 
-Use stable line IDs and an explicit language. Use Chatterbox through a verified
-local runtime or a documented service; importing original WAV recordings is
-also valid. Check the runtime's supported language and voice before a full run.
-Do not assume every Chatterbox deployment exposes the same HTTP API. The
-library's TECHNIQUE.md documents one service adapter; a different installation
-needs its own inspected contract.
+Use stable line IDs and specify the narration language. Import recordings or
+generate the lines with the user's preferred TTS tool. Check the language,
+voice and pronunciation on a short take before generating all lines.
 
 Preserve source-text, voice/reference and WAV hashes, actual durations, runtime
 identity and generation settings. Keep original provider audio and reviewed

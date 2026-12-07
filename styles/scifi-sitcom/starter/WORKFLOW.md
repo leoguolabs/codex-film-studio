@@ -30,9 +30,8 @@ before committing to the whole film. Repair actual geometry and staging.
 
 ## 3. Accept the voices before locking the edit
 
-Use the user's configured Pocket TTS or Chatterbox service, or import recordings.
-Read that service's real API contract; do not guess an endpoint or assume that
-all deployments implement the same API. Existing credentials stay in environment
+Import recorded dialogue or use the user's preferred TTS tool. If calling a
+service directly, follow its documented API. Existing credentials stay in environment
 variables or external configuration. A voice name working on one deployment is
 not evidence that it exists on another.
 

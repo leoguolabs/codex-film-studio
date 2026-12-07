@@ -57,8 +57,8 @@ discarding the reference's scale, layering, camera behaviour or material quality
 5. Give objects entrances, contact, overlap, exits and replacements that serve
    the narration. Use purposeful camera moves and readable holds. A rigid card,
    a face cutout and a handwritten annotation need different motion behaviour.
-6. Obtain narration before locking timing. For Chatterbox, use the configured
-   service contract, authenticated job polling and preserved provider WAVs.
+6. Obtain narration before locking timing. Import recordings or generate speech
+   with the user's preferred TTS tool. Preserve the accepted WAVs.
    Keep credentials and job evidence in the external project. A repaired line
    invalidates dependent timing, captions and mix; preserve prior evidence.
 7. Render representative native-size frames and motion previews. Check dense

@@ -41,7 +41,7 @@ whole board at the end. Reserve the bottom subtitle region.
 
 ## Sound
 
-Chatterbox at natural speed with verified text and preserved provider jobs.
+Synthesized narration at natural speed with verified text and preserved provider jobs.
 Original quiet marimba/pizzicato/glockenspiel score using CC0 samples; a deliberate silence
 at the reversal. Every pen stroke has a speed-shaped, spatially placed felt
 sound. Magnet clicks, eraser rub, and cap sounds follow the picture's timeline.

@@ -149,7 +149,7 @@ index; `local-source-bundle` does not mean publicly downloadable. Read
 Showcase MP4 archives are not editable source bundles. Verify hashes before restoration;
 follow the bundle's recorded dependency and render commands. Never replace a
 missing original composition with a generic material proof and claim equivalence.
-For new narration use imported recordings, the configured Chatterbox service, or the optional online Edge workflow in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
+For new narration, import recordings or use the TTS tool, language, voice and speaking rate the user requests. The optional online Edge TTS workflow is documented in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
 
 Check representative stills and a motion preview before the complete build.
 Inspect the final MP4, repair observed failures and deliver the file with its
