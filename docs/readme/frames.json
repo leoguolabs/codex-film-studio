@@ -1454,6 +1454,25 @@
       "treatment": "Full decoded screening frame, resized for the gallery.",
       "title_ja": "最終フェリー",
       "title_hi": "आख़िरी नौका"
+    },
+    {
+      "style": "copper-signal",
+      "source_video": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4",
+      "source_sha256": "c3dada8b0394ffde9b7f0f3f753af4c070058ee2aa0c384432293eed4afdf6ee",
+      "title": "The Second Hand",
+      "title_zh": "秒针",
+      "title_ja": "秒針",
+      "title_hi": "सेकंड की सुई",
+      "seconds": 47.0,
+      "frame": 1410,
+      "fps": "30",
+      "native_dimensions": [
+        1920,
+        1080
+      ],
+      "image": "docs/readme/frames/copper-signal.jpg",
+      "image_sha256": "da07414ecd6f04542b3fbc5725ca01cd1260c5c7de3b7e7837fc7fda266c2aa0",
+      "treatment": "Decoded from the 1080p screening master; full frame resized."
     }
   ]
 }

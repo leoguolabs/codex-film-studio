@@ -1,0 +1,72 @@
+{
+  "release": "copper-signal-screening-v1",
+  "archive": {
+    "name": "copper-signal-loupe.tar.gz",
+    "bytes": 436252,
+    "sha256": "6686b6ef1b79eedbe6fbadd346f24871c2ec8313dac745d6174be65d7d7df685",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/copper-signal-loupe.tar.gz"
+  },
+  "files": [
+    "media/die.webp",
+    "media/echo.webp",
+    "media/films-hant.json",
+    "media/films.json",
+    "media/return-path.vtt",
+    "media/return-path.webp",
+    "media/second-hand.vtt",
+    "media/second-hand.webp",
+    "media/watch-plate.webp"
+  ],
+  "videos": [
+    {
+      "name": "second-hand.mp4",
+      "bytes": 98134279,
+      "sha256": "c3dada8b0394ffde9b7f0f3f753af4c070058ee2aa0c384432293eed4afdf6ee",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4"
+    },
+    {
+      "name": "return-path.mp4",
+      "bytes": 76558345,
+      "sha256": "2963993b69866d31f18b6dd4f476a4a4261d23e9f96cae642504caa109c18d06",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/return-path.mp4"
+    }
+  ],
+  "streams": [
+    {
+      "name": "second-hand-score.m4a",
+      "bytes": 956088,
+      "sha256": "88e2a1a3c740c29ec46ed7eba351b55b2ef34d606c0ecacbe90b9fcb06624318",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand-score.m4a"
+    },
+    {
+      "name": "second-hand-effects.m4a",
+      "bytes": 178318,
+      "sha256": "5b40714490a8f9fd706b858fa3169a005079d789c07977b77fcd350d039d6d9d",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand-effects.m4a"
+    },
+    {
+      "name": "second-hand-original.m4a",
+      "bytes": 1060914,
+      "sha256": "3bf6ab15802e95c9f119094e7b4004d8aa20f12db8adcc1d8c55b05ee03998f7",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand-original.m4a"
+    },
+    {
+      "name": "return-path-score.m4a",
+      "bytes": 908326,
+      "sha256": "b35331c3f201ccc8ce6cd44b7ae4c6a9ca72bf511264c165f1666f441f7bf259",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/return-path-score.m4a"
+    },
+    {
+      "name": "return-path-effects.m4a",
+      "bytes": 230923,
+      "sha256": "06aee63e182de2a4c4842e4466826f9b2da8233f83a7a6d12f585f1f1dcf15c3",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/return-path-effects.m4a"
+    },
+    {
+      "name": "return-path-original.m4a",
+      "bytes": 1001675,
+      "sha256": "bba0bee06a2b1ffb9815ff6b1d25d82e0e789889eb2d186f0c5d43b43f6630dd",
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/return-path-original.m4a"
+    }
+  ]
+}

@@ -418,8 +418,9 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=ja#screening">サンプルを見る</a></sub>
 </td>
 <td width="33%" valign="top">
-プレビュー準備中<br>
-<a href="styles/copper-signal/STYLE.md"><strong>カッパー・シグナル（基板回路ドキュメンタリー）</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=ja"><img src="docs/readme/frames/copper-signal.jpg" alt="カッパー・シグナル（基板回路ドキュメンタリー） — 映像フレーム" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=ja"><strong>カッパー・シグナル（基板回路ドキュメンタリー）</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=ja#screening">サンプルを見る</a></sub>
 </td>
 </tr>
 </table>

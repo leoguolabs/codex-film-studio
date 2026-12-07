@@ -5637,7 +5637,7 @@
         "project_creation": true,
         "scene_renderer": true,
         "published_demo": false,
-        "published_film": false,
+        "published_film": true,
         "original_source": "local-source-bundle",
         "sample_rebuild": "not-yet-revalidated",
         "new_film_scope": "style-tools-and-authored-scenes",
@@ -5653,7 +5653,40 @@
       "description_ja": "緑のプリント基板の銅箔パターン、金メッキパッド、部品フットプリントをたどり、信号の変化を追跡します。",
       "description_hi": "हरे सर्किट बोर्ड की ताँबे की रेखाओं, सुनहरे पैड और कंपोनेंट फ़ुटप्रिंट्स के भीतर चलते सिग्नल का पीछा करें।",
       "status_note_ja": "編集可能な PCB 材質エンジン・カメラ・レンダリングキット。作品ごとに回路と音響を作成します。",
-      "status_note_hi": "संपादन-योग्य PCB मटीरियल इंजन, कैमरा और रेंडरिंग किट; प्रत्येक फ़िल्म के लिए सर्किट और ध्वनि लिखें।"
+      "status_note_hi": "संपादन-योग्य PCB मटीरियल इंजन, कैमरा और रेंडरिंग किट; प्रत्येक फ़िल्म के लिए सर्किट और ध्वनि लिखें।",
+      "landing": {
+        "page": "styles/copper-signal/showcase/index.html",
+        "assets": [
+          "styles/copper-signal/showcase/showcase.css",
+          "styles/copper-signal/showcase/showcase.mjs",
+          "styles/copper-signal/showcase/loupe.mjs",
+          "styles/impasto/showcase/fonts/instrument.woff2",
+          "styles/impasto/showcase/fonts/serif-OFL.txt"
+        ],
+        "card_action": "Follow the copper",
+        "card_action_zh": "沿铜线走",
+        "card_action_ja": "銅箔をたどる",
+        "card_action_hi": "ताँबे की राह पर चलें",
+        "readme_cover_to_landing": true
+      },
+      "showcases": [
+        {
+          "id": "copper-signal-double-bill",
+          "title": "The Second Hand / Return Path",
+          "title_zh": "秒针 / 回波之路",
+          "title_ja": "秒針 / 帰り道",
+          "title_hi": "सेकंड की सुई / गूँज की वापसी",
+          "page": "styles/copper-signal/showcase/index.html",
+          "anchor": "screening",
+          "access": "release",
+          "media_manifest": "styles/copper-signal/showcase/media/films.json"
+        }
+      ],
+      "public_assets": "styles/copper-signal/demo-assets.json",
+      "preview": "docs/readme/frames/copper-signal.jpg",
+      "preview_zh": "docs/readme/frames/copper-signal.jpg",
+      "preview_kind": "frame",
+      "preview_showcase": "copper-signal-double-bill"
     },
     {
       "id": "firefly-pointillism",

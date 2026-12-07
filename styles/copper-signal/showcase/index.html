@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b15">
+  <title data-zh="铜迹信号 · Codex Film Studio" data-ja="カッパー・シグナル · Codex Film Studio" data-hi="कॉपर सिग्नल · Codex Film Studio">Copper Signal · Codex Film Studio</title>
+  <meta name="description" content="Move a watchmaker’s loupe along the copper of a quartz movement. Watch The Second Hand and Return Path, two short films told on etched circuit boards.">
+  <link rel="icon" href="../../../catalog/mark.svg">
+  <link rel="preload" as="image" href="media/watch-plate.webp">
+  <link rel="stylesheet" href="showcase.css">
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
+  <script type="module" src="loupe.mjs"></script>
+  <script type="module" src="showcase.mjs"></script>
+  <script type="module" src="../../../catalog/film-screening.mjs"></script>
+</head>
+<body>
+<main>
+  <section class="journey" id="movement" aria-labelledby="style-name">
+    <div class="bench">
+      <img class="fallback" src="media/watch-plate.webp" alt="" fetchpriority="high" width="3100" height="1630">
+      <canvas id="optics" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <header>
+        <a class="brand" href="../../../" aria-label="Codex Film Studio"><i aria-hidden="true"></i>Codex Film Studio</a>
+        <nav>
+          <a class="back" href="../../../?lang=en#library" data-zh="全部风格" data-ja="スタイル一覧" data-hi="सभी शैलियाँ">All styles</a>
+          <a href="#screening" data-zh="放映" data-ja="上映" data-hi="फ़िल्में">Films</a>
+          <details class="languages">
+            <summary aria-label="Language"><span id="locale">EN</span><i aria-hidden="true">⌄</i></summary>
+            <div><button data-lang="en" lang="en">English</button><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="hi" lang="hi">हिन्दी</button></div>
+          </details>
+        </nav>
+      </header>
+      <div class="hero-copy">
+        <div class="cover">
+          <p class="imprint"><i></i><span data-zh="电路板上的微距短片" data-ja="基板の上の短編映画" data-hi="सर्किट बोर्ड पर दो लघु फ़िल्में">Films on etched copper</span></p>
+          <h1 id="style-name"><span data-zh="铜迹" data-ja="カッパー" data-hi="कॉपर">Copper</span> <em data-zh="信号" data-ja="シグナル" data-hi="सिग्नल">Signal</em></h1>
+          <p class="intro" data-zh="把一秒钟拆开，里面有一枚一直在振动的石英叉。" data-ja="時計の一秒をほどくと、小さな水晶の音叉が震えている。" data-hi="एक सेकंड को खोलकर देखें। भीतर क्वार्ट्ज़ का एक नन्हा काँटा थरथरा रहा है।">Take a second apart. Inside it, a sliver of quartz is ringing.</p>
+          <a class="watch-link" href="#screening"><i aria-hidden="true">▶</i><span data-zh="看两部短片" data-ja="短編を2本見る" data-hi="दोनों फ़िल्में देखें">Watch the two films</span></a>
+        </div>
+        <div class="reading">
+          <article aria-hidden="true"><p class="imprint">Y1 · <span data-zh="石英叉" data-ja="水晶振動子" data-hi="क्वार्ट्ज़ का काँटा">Quartz fork</span></p><p class="measure">32,768 <em>Hz</em></p><p data-zh="叉臂每秒往复振动 32,768 次。金属电极把这阵振动接入电路。" data-ja="音叉は毎秒32,768回震える。金属の電極がその振動を回路へ伝える。" data-hi="काँटा हर सेकंड 32,768 बार काँपता है। उसके इलेक्ट्रोड इस कंपन को सर्किट तक पहुँचाते हैं।">The fork vibrates 32,768 times a second. Its metal electrodes feed that rhythm into the circuit.</p></article>
+          <article aria-hidden="true"><p class="imprint">U1 · <span data-zh="分频器" data-ja="分周器" data-hi="विभाजक">Binary divider</span></p><p class="measure">÷ 2<sup>15</sup></p><p data-zh="每经过一级，频率就减半。十五级之后，芯片每秒送出一个脉冲。" data-ja="一段ごとに周波数が半分になる。十五段を過ぎると、一秒に一つのパルスが出る。" data-hi="हर चरण आवृत्ति को आधा करता है। पंद्रह चरणों के बाद हर सेकंड एक पल्स निकलती है।">Each stage halves the frequency. Fifteen stages later, a single pulse comes through each second.</p></article>
+          <article aria-hidden="true"><p class="imprint">L1 · <span data-zh="步进电机" data-ja="ステップモーター" data-hi="स्टेप मोटर">Step motor</span></p><p class="measure">1 <em>Hz</em></p><p data-zh="线圈通电，转子拨动齿轮。数到这里，秒针刚好走过一格。" data-ja="コイルに電流が流れ、ローターが歯車を送る。秒針が一目盛り進む。" data-hi="कॉइल को करंट मिलता है। रोटर घूमता है और गियर सेकंड की सुई को एक निशान आगे बढ़ाते हैं।">The coil nudges a rotor. The gears turn, and the second hand advances by one mark.</p></article>
+        </div>
+      </div>
+      <div class="bench-foot"><div class="scroll-hint"><i aria-hidden="true">↓</i><span data-zh="滚动，沿铜线走" data-ja="スクロールして銅箔をたどる" data-hi="स्क्रॉल करके ताँबे की राह पर चलें">Scroll along the copper</span></div>
+        <div class="stops" role="group" aria-label="Loupe positions" data-aria-zh="选择放大镜位置" data-aria-ja="ルーペの位置" data-aria-hi="लेंस की स्थिति">
+          <button data-stop="0" aria-pressed="true" data-zh="全貌" data-ja="全景" data-hi="पूरी घड़ी">Movement</button><button data-stop="1" aria-pressed="false" data-zh="振动" data-ja="振動" data-hi="कंपन">Oscillate</button><button data-stop="2" aria-pressed="false" data-zh="分频" data-ja="分周" data-hi="विभाजन">Divide</button><button data-stop="3" aria-pressed="false" data-zh="走针" data-ja="運針" data-hi="टिक">Tick</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="programme" id="screening" tabindex="-1" data-film-screening="media/films.json" aria-labelledby="screening-title">
+    <div class="section-head"><h2 id="screening-title" data-zh="双片放映" data-ja="二本立て上映" data-hi="दो फ़िल्मों का प्रदर्शन">Double feature</h2><div data-film-choices></div></div>
+    <div class="projector">
+      <div class="picture"><video controls playsinline preload="none" poster="media/second-hand.webp" src="https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4"><track kind="subtitles" label="English" srclang="en" src="media/second-hand.vtt"></video></div>
+      <div class="film-note">
+        <p class="spec" data-film-meta>1:00 · 1920 × 1080 · 30 FPS</p>
+        <h3 data-film-title>The Second Hand</h3><p class="synopsis" id="synopsis"></p>
+        <div class="controls"><button data-film-play type="button">▶ Play film</button><a data-film-download href="https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4">MP4 ↗</a></div>
+        <p data-film-status role="status" hidden></p>
+        <details class="notes"><summary data-zh="选看一幕" data-ja="場面を選ぶ" data-hi="दृश्य चुनें">Select a scene</summary><div id="chapters"></div></details>
+        <details class="notes"><summary data-zh="读英文旁白" data-ja="英語のナレーション" data-hi="अंग्रेज़ी नैरेशन पढ़ें">Read the English narration</summary><ol id="transcript" lang="en"></ol></details>
+      </div>
+    </div>
+    <section class="sound" aria-labelledby="sound-title">
+      <div><p class="imprint"><i></i><span data-zh="片中原声" data-ja="映画の音" data-hi="फ़िल्म की ध्वनि">From the soundtrack</span></p><h3 id="sound-title" lang="en">The Space Between Ticks</h3><p id="sound-note"></p></div>
+      <div class="listen"><div id="tracks" role="group" aria-label="Sound tracks" data-aria-zh="选择声轨" data-aria-ja="音声トラック" data-aria-hi="ध्वनि ट्रैक"></div><audio controls preload="none"></audio></div>
+    </section>
+  </section>
+  <section class="colophon" aria-labelledby="craft-title">
+    <figure><img loading="lazy" src="media/echo.webp" alt="" width="960" height="540"><figcaption lang="en">Return Path</figcaption></figure>
+    <div><h2 id="craft-title" data-zh="把海床蚀在铜上" data-ja="銅箔に海底を刻む" data-hi="ताँबे पर उकेरा समुद्र तल">A seabed etched in copper</h2>
+      <p data-zh="在《回波之路》里，船底的一片陶瓷先把电脉冲送进水里，又把海床送回的压力变成电压。镜头贴着绿色板面走，亮点经过哪里，哪里才从暗处浮出来。" data-ja="『帰り道』では船底のセラミックが電気パルスを水に伝え、海底から返る圧力を電圧に変える。緑の基板に沿って光の点が走り、その行く先が暗がりから現れる。" data-hi="Return Path में नाव के नीचे लगा सिरेमिक पहले विद्युत पल्स को पानी में भेजता है। समुद्र तल से लौटता दबाव उसी सिरेमिक में वोल्टेज बन जाता है। हरे बोर्ड पर उस सफ़र को एक चलती रोशनी दिखाती है।">In Return Path, a ceramic sliver under the hull sends a pulse into the water. The pressure that comes back from the seabed makes a voltage in the very same sliver. A moving light picks out each part against the dark green board.</p>
+      <details><summary data-zh="用铜迹信号拍片" data-ja="このスタイルで映画を作る" data-hi="इस शैली में फ़िल्म बनाएँ">Make a Copper Signal film</summary><film-agent-start style-id="copper-signal"></film-agent-start></details>
+      <details><summary data-zh="制作与署名" data-ja="制作とクレジット" data-hi="निर्माण और श्रेय">Production credits</summary>
+        <p data-zh="放大镜下的表板取自《秒针》的可编辑工程。两部影片的英文旁白均由 Kokoro 配音，配乐由 Google Gemini 生成。《秒针》的金属敲击采样来自 rubberduck，《回波之路》的回声与记录声由合成器制作。" data-ja="ルーペの時計基板は『秒針』の制作データから描き出した。英語音声はKokoro、音楽はGoogle Gemini。『秒針』の金属音はrubberduckの録音、『帰り道』の反響音と記録音は合成による。" data-hi="लेंस के नीचे का बोर्ड The Second Hand के मूल प्रोजेक्ट से है। अंग्रेज़ी आवाज़ें Kokoro की हैं और दोनों धुनें Google Gemini में बनीं। घड़ी के धातु वाले नमूने rubberduck के हैं। Return Path की गूँज और रिकॉर्डर की आवाज़ें संश्लेषित हैं।">The plate under the loupe comes from the editable watch film. Both films use English Kokoro voices and scores made with Google Gemini. The watch includes metal recordings by rubberduck. The echo and recorder in Return Path are synthesized.</p>
+        <p><a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/circuit-board">Lemomo (LemoLab) · PCB engine ↗</a><br><a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx">rubberduck · CC0 metal &amp; wood ↗</a></p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><a class="back" href="../../../?lang=en#library">← <span data-zh="全部风格" data-ja="スタイル一覧" data-hi="सभी शैलियाँ">All styles</span></a><a href="#movement" data-zh="回到放大镜 ↑" data-ja="ルーペに戻る ↑" data-hi="लेंस पर वापस जाएँ ↑">Back to the loupe ↑</a></footer>
+</body>
+</html>

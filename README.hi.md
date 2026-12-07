@@ -418,8 +418,9 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=hi#screening">सैंपल देखें</a></sub>
 </td>
 <td width="33%" valign="top">
-प्रीव्यू जल्द ही<br>
-<a href="styles/copper-signal/STYLE.md"><strong>कॉपर सिग्नल (सर्किट बोर्ड)</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=hi"><img src="docs/readme/frames/copper-signal.jpg" alt="कॉपर सिग्नल (सर्किट बोर्ड) — फ़िल्म फ़्रेम" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=hi"><strong>कॉपर सिग्नल (सर्किट बोर्ड)</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=hi#screening">सैंपल देखें</a></sub>
 </td>
 </tr>
 </table>

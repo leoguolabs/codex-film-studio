@@ -418,8 +418,9 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
-Preview to come<br>
-<a href="styles/copper-signal/STYLE.md"><strong>Copper Signal</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en"><img src="docs/readme/frames/copper-signal.jpg" alt="Copper Signal — film frame" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en"><strong>Copper Signal</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 </tr>
 </table>

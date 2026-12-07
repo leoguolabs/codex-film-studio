@@ -800,14 +800,14 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle">Preview to come</td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en"><img src="../docs/readme/frames/copper-signal.jpg" alt="Copper Signal — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>72 / <code>copper-signal</code></sub>
 <h3>Copper Signal</h3>
 <sub>铜迹信号</sub>
 <p>Follow a moving signal through nested green circuit boards, gold pads and etched component footprints.</p>
-<p><b>Executable production kit</b> · No sample yet</p>
-<sub><a href="../styles/copper-signal/STYLE.md">Style guide</a> · <a href="../styles/copper-signal/prompt.txt">Prompt</a> · <a href="../styles/copper-signal/starter">Project files</a></sub>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
+<sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en#screening">The Second Hand / Return Path</a> · <a href="../styles/copper-signal/STYLE.md">Style guide</a> · <a href="../styles/copper-signal/prompt.txt">Prompt</a> · <a href="../styles/copper-signal/starter">Project files</a></sub>
 </td>
 </tr>
 <tr>
@@ -931,7 +931,7 @@ Ask your Agent to open local showcases and check their retained project files.
 | [银盐双重曝光 / Silver Window Double Exposure](double-exposure/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) · [Silver Window · Double bill](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening) | `local-source-bundle` | `full` |
 | [像素桌面剧场 / Desktop Pixel Theatre](desktop-pixel/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en) · [The little night shift · two short films](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [日光纸卡接力 / Sunlit Card Relay](sunlit-relay/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [Two films, one desk](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
-| [铜迹信号 / Copper Signal](copper-signal/README.md) | `renderer-ready` | Included / 已有 | Not published / 未发布 | `local-source-bundle` | `not-yet-revalidated` |
+| [铜迹信号 / Copper Signal](copper-signal/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en) · [The Second Hand / Return Path](https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [萤光点彩 / Firefly Nocturne](firefly-pointillism/README.md) | `renderer-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en) · [Two films after dark](https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [流线图志 / Streamline Atlas](streamline-atlas/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [Wind & Water · Two chart films](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening) | `local-source-bundle` | `not-yet-revalidated` |
 | [荧光示波器 / Phosphor Scope](phosphor-scope/README.md) | `toolkit-ready` | Included / 已有 | [Style page](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en) · [Two studies on glass](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening) | `not-audited` | `not-yet-revalidated` |

@@ -418,8 +418,9 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-预览待补充<br>
-<a href="styles/copper-signal/STYLE.md"><strong>铜迹信号</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=zh"><img src="docs/readme/frames/copper-signal.jpg" alt="铜迹信号 — 影片截图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=zh"><strong>铜迹信号</strong></a>
+<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 </tr>
 </table>
