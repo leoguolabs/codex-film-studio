@@ -107,8 +107,7 @@ seeking and chapter selection, and pauses offscreen or when hidden. All geometry
 is labelled synthetic; no measurements or observations of a real place are implied.
 The package is now `renderer-ready`; published films are registered separately from the synthetic study. Its sample source remains local and rebuild scope is an excerpt.
 All Styles (including Geography), both root README galleries and the style index
-link to the page. Bilingual search summaries also supply its generated guide
-pages and sitemap entries. The generic page, preview SVGs, self-hosted OFL fonts and licence
+link to the page, which includes production notes and appears in the sitemap. The generic page, preview SVGs, self-hosted OFL fonts and licence
 notices are included through the registry. No upstream film or survey is republished.
 
 Sci-Fi Sitcom Toon has a bilingual independent page at
@@ -260,24 +259,25 @@ copy a retained production directory into the Pages output.
 
 ## Search discovery (SEO and AI search)
 
-The Pages build renders the catalog and production guides into HTML before
+The Pages build renders the catalog and style-specific production notes into HTML before
 uploading the artifact. Search engines and readers without JavaScript receive
 real text and links. The interactive catalog then enhances that same content.
 
 - English catalog: `/`; Chinese catalog: `/zh/` (relative to the site prefix).
-- English guides: `/styles/<id>/`; Chinese guides: `/zh/styles/<id>/`.
-- Existing showcase/player URLs remain available. Their public entrypoints have
-  their own canonical metadata and links back to the new production guides.
-- Each language page has a self-canonical URL and reciprocal `en`, `zh-CN` and
-  `x-default` alternate links. `?lang=zh` catalog links resolve to `/zh/`.
+- Each style opens its registered landing page or released showcase. Its expandable
+  production notes cover suitable subjects, picture and motion, and delivery checks.
+- Former guide URLs such as `/zh/styles/<id>/` redirect to the corresponding
+  showcase in that language. Only the showcase appears in the sitemap.
+- Catalogs and shared tutorials have self-canonical URLs and reciprocal language
+  alternates. Showcases use their existing language controls.
 - Titles, descriptions, Open Graph, Twitter cards and a 1200×630 JPEG preview
   are present in initial HTML. `catalog/social-card.html` is the editable source
   for that card; render at 1200×630 and export the screenshot as JPEG.
 - Homepages use WebSite, CollectionPage and ItemList structured data. Guides use
   WebPage and BreadcrumbList. Markup describes visible content; it does not
   promise rich results, AI recommendations or video eligibility.
-- The guide copy in `catalog/search-content.json` summarizes the owning
-  `STYLE.md` files. Add both languages when registering a style. Keep methods
+- The production notes in `catalog/search-content.json` summarize the owning
+  `STYLE.md` files. Maintain the English, Chinese, Japanese and Hindi copy when registering a style. Keep methods
   generic, source-linked and honest about reusable package capabilities.
 - `catalog/strings.mjs` is a JSON object exported as an ES module, shared by the
   build and the interactive catalog. Keep the object valid JSON.
@@ -336,7 +336,7 @@ after verification.
 
 After a successful deployment, verify that property and submit
 `https://leoguolabs.github.io/codex-film-studio/sitemap.xml`. Use URL Inspection
-for the English/Chinese homepages and representative style guides. Check Page
+for the English/Chinese homepages and representative style pages. Check Page
 indexing and the Search results performance report after Google processes data.
 Track impressions, clicks, queries and landing pages; do not infer ranking or
 AI citations from deployment success. No Analytics tracker is added.
@@ -412,7 +412,7 @@ The satellite and keyboard films are unchanged 1080p masters hosted in the
 budget. The checksum-pinned page bundle contains posters, captions, chapters,
 English transcripts, research/credit links and explicit review scope. Page
 language switching preserves film choice and playback position. All Styles,
-both README galleries and the generated search guides use the registry entry.
+both README galleries and the style finder use the registry entry.
 The `renderer-ready` package contains an empty object/timeline contract and reusable scene tools. Sample content stays external; the registry records local source and an excerpt rebuild.
 
 ## Halftone Dossier
@@ -440,7 +440,7 @@ The verified small media archive supplies the poster, captions, chapters,
 English transcript and credits. The original MP4 is published without transcoding;
 its byte count and SHA-256 hash are recorded under `external_media`.
 All Styles (including Animation), both root README galleries, the style index,
-bilingual search guides and the sitemap resolve through the registry entry.
+the style finder and the sitemap resolve through the registry entry.
 The package includes isometric tile and prism rendering. Film content stays in Release assets and the independent production.
 
 ## Sci-fi Hologram HUD
@@ -467,7 +467,7 @@ counts, readiness and capability facts; both README summaries and the detailed
 catalog are generated by `scripts/update_style_index.py`.
 
 `build_search.py` emits expandable capability facts in the static homepage cards
-and the style guides, plus linked bilingual FAQ answers. `catalog/case-studies.json` describes
+and adds production notes to each primary style page. `catalog/case-studies.json` describes
 an existing public whiteboard sample; the builder adds `/cases/whiteboard-rebuild/`
 and `/zh/cases/whiteboard-rebuild/` to navigation and the sitemap. Its links pin
 code and released inputs, and its media measurements identify the actual playback
@@ -477,7 +477,7 @@ and generator; deployment time is not a content update.
 
 Run `python3 scripts/update_style_index.py --check` and the search tests for both
 `/` and `/codex-film-studio/`. Check the raw HTML, JavaScript startup and EN → 中文
-→ EN metadata; no-JavaScript visitors retain real language and guide links.
+→ EN metadata; no-JavaScript visitors retain language and style-page links.
 
 Search Console ownership, sitemap submission, indexing and AI referrals must be
 checked independently. A verification file or HTTP 200 does not establish them.
@@ -514,8 +514,7 @@ The wheel moves through Ingenuity’s shadow photograph and a measured HMI solar
 
 Carry a postcard from North Quay to East Light with the wheel, then watch The Red Stamp and The Round Trip. The page includes scene selections, English transcripts, isolated scores and effects. [English](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en) · [中文](https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=zh)
 
-- Public showcase pages get WebPage and BreadcrumbList data (library → guide →
-  page). When the page's verified bundle has `media/films.json` or
+- Public showcase pages get WebPage and BreadcrumbList data (library → style page, plus a screening if it has a separate URL). When the page's verified bundle has `media/films.json` or
   `media/manifest.json` (Whiteboard: `demo-assets.json` editions and
   `timeline.json`), each film with a title, an available poster and an MP4 also gets
   a VideoObject, `og:video`, a `video:video` sitemap entry, and a collapsed,

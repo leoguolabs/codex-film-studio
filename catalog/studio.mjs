@@ -225,16 +225,6 @@ async function setLanguage(language) {
   }
   window.scrollTo({top: position, behavior: 'instant'});
 }
-function guideURL(entry) {
-  const prefix = LANG_PATH[state.language];
-  return new URL(`${prefix}styles/${entry.id}/`, SITE_ROOT).href;
-}
-function guideLink(entry, compact = false) {
-  if (!PAGE_LANGUAGE) return '';
-  const label = t('styleGuidePage');
-  const title = compact ? t('guide') : label;
-  return `<a class="card-page" href="${escape(guideURL(entry))}" aria-label="${escape(label)}">${escape(title)}<span aria-hidden="true">→</span></a>`;
-}
 function capabilitySummary(entry, includeStatus = false) {
   const caps = entry.capabilities;
   const source = {'public-inputs-and-repository':'sourcePublic', 'public-source-bundle':'sourceDownload', 'local-source-bundle':'sourceLocal', 'not-audited':'sourceUnaudited', 'unavailable':'sourceUnavailable'};
@@ -268,7 +258,8 @@ async function startDesk() {
     };
     const frame = state.frames[cut.id];
     const page = samplePage(entry) ?? stylePage(entry);
-    const url = new URL(page ? pageURL(page) : guideURL(entry));
+    const url = page ? new URL(pageURL(page)) : new URL(LANG_PATH[state.language], SITE_ROOT);
+    if (!page) url.searchParams.set('style', entry.id);
     if (cut.film) url.searchParams.set('film', cut.film);
     if (cut.anchor) url.hash = cut.anchor;
     return {
@@ -284,13 +275,19 @@ function normalizeSearch(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[\p{Dash_Punctuation}_\s]+/gu, ' ').trim();
 }
 
-function sampleLink(entry) {
+function cardPageLinks(entry) {
+  const primary = stylePage(entry);
+  if (!primary) return '';
+  const primaryURL = pageURL(primary);
   const sample = samplePage(entry);
   const coverAction = entry.landing && localized(entry.landing, 'card_action');
-  const page = coverAction ? entry.landing : sample ?? stylePage(entry);
-  if (!page) return '';
-  const title = coverAction || (sample ? t('compareWatch') : stylePageLabel(page));
-  return `<a class="card-page" href="${escape(pageURL(page))}">${escape(title)}<span aria-hidden="true">↗</span></a>`;
+  const pageLink = (href, title) => `<a class="card-page" href="${escape(href)}">${escape(title)}<span aria-hidden="true">↗</span></a>`;
+  if (coverAction) return pageLink(primaryURL, coverAction);
+  const sampleURL = sample && pageURL(sample);
+  if (sampleURL && sampleURL !== primaryURL) {
+    return pageLink(sampleURL, t('compareWatch')) + pageLink(primaryURL, stylePageLabel(primary));
+  }
+  return pageLink(primaryURL, sample ? t('compareWatch') : stylePageLabel(primary));
 }
 
 function renderStyles() {
@@ -332,8 +329,7 @@ function renderStyles() {
       </div>
       <div class="card-meta"><span>${escape(localized(state.catalog.statuses[entry.status], 'name'))}</span></div>
       <div class="card-actions">
-        ${sampleLink(entry)}
-        ${guideLink(entry, true)}
+        ${cardPageLinks(entry)}
         <button type="button" class="card-compare" data-compare-style="${escape(entry.id)}" aria-label="${escape(format('compareAdd', {style:name}))}" aria-pressed="false">
           <span aria-hidden="true" class="is-unselected">＋</span><span aria-hidden="true" class="is-selected">✓</span>${t('compareCard')}
         </button>
@@ -355,7 +351,7 @@ function renderDetail() {
     <div class="detail-copy">
       <h2 id="detail-title">${escape(localized(entry, 'name'))}</h2>
       <p class="detail-description">${escape(localized(entry, 'description'))}</p>
-      <div class="detail-pages">${links}${guideLink(entry)}</div>
+      <div class="detail-pages">${links}</div>
       ${!primary ? `<p class="local-help">${t('noShowcase')}</p>` : ''}
       ${missing ? `<p class="local-help">${t(state.availability.mode === 'local' ? 'missingProject' : 'localHelp')}</p>` : ''}
       ${capabilitySummary(entry, true)}
@@ -463,7 +459,7 @@ function renderComparison() {
       <p>${escape(localized(entry, 'description'))}</p>
       ${capabilitySummary(entry, true)}
       <div class="compare-actions">
-        ${sampleLink(entry)}
+        ${cardPageLinks(entry)}
         <button type="button" data-use-style="${escape(entry.id)}">${t('compareUse')} <span aria-hidden="true">→</span></button>
         <button type="button" class="remove-comparison" data-remove-comparison="${escape(entry.id)}" aria-label="${escape(format('compareRemove', {style:name}))}">${t('compareRemoveAction')}</button>
       </div>

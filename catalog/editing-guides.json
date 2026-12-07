@@ -655,8 +655,8 @@
           ],
           "links": [
             {
-              "label": "Whiteboard Explainer style guide",
-              "href": "{home}styles/whiteboard/"
+              "label": "Whiteboard Explainer",
+              "href": "{styles[whiteboard]}"
             },
             {
               "label": "Explore the open-source repository on GitHub",
@@ -674,7 +674,7 @@
           "links": [
             {
               "label": "Chinese Shadow Puppet animation style",
-              "href": "{home}styles/shadow-puppet/"
+              "href": "{styles[shadow-puppet]}"
             },
             {
               "label": "Whiteboard sample production walkthrough",
@@ -739,8 +739,8 @@
           ],
           "links": [
             {
-              "label": "白板解说（Whiteboard）风格指南",
-              "href": "{home}styles/whiteboard/"
+              "label": "白板讲解风格页",
+              "href": "{styles[whiteboard]}"
             },
             {
               "label": "在 GitHub 查看开源仓库",
@@ -757,8 +757,8 @@
           ],
           "links": [
             {
-              "label": "中国皮影动画风格指南",
-              "href": "{home}styles/shadow-puppet/"
+              "label": "皮影动画风格页",
+              "href": "{styles[shadow-puppet]}"
             },
             {
               "label": "查看真实白板样片制作案例",
@@ -823,8 +823,8 @@
           ],
           "links": [
             {
-              "label": "ホワイトボード解説スタイルガイド",
-              "href": "{home}styles/whiteboard/"
+              "label": "ホワイトボード解説のスタイルページ",
+              "href": "{styles[whiteboard]}"
             },
             {
               "label": "GitHub でオープンソースリポジトリを見る",
@@ -841,8 +841,8 @@
           ],
           "links": [
             {
-              "label": "影絵芝居（Shadow Puppet）スタイルガイド",
-              "href": "{home}styles/shadow-puppet/"
+              "label": "影絵芝居のスタイルページ",
+              "href": "{styles[shadow-puppet]}"
             },
             {
               "label": "ホワイトボード制作ウォークスルー",
@@ -907,8 +907,8 @@
           ],
           "links": [
             {
-              "label": "व्हाइटबोर्ड एक्सप्लेनर स्टाइल गाइड",
-              "href": "{home}styles/whiteboard/"
+              "label": "व्हाइटबोर्ड एक्सप्लेनर स्टाइल पेज",
+              "href": "{styles[whiteboard]}"
             },
             {
               "label": "GitHub पर ओपन-सोर्स रिपॉज़िटरी देखें",
@@ -925,8 +925,8 @@
           ],
           "links": [
             {
-              "label": "शैडो पपेट एनिमेशन स्टाइल गाइड",
-              "href": "{home}styles/shadow-puppet/"
+              "label": "शैडो पपेट एनिमेशन स्टाइल पेज",
+              "href": "{styles[shadow-puppet]}"
             },
             {
               "label": "व्हाइटबोर्ड प्रोडक्शन वॉकथ्रू",

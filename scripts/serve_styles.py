@@ -12,6 +12,7 @@ import subprocess
 from urllib.parse import unquote, urlsplit
 from showcase_languages import (LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
                                 localized_document, localized_source)
+from style_pages import add_style_notes, primary_page
 from traditional_chinese import with_traditional_copy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,6 +178,8 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
     retained_root = retained_root or shared_repository_root(root)
     catalog = json.loads((root / 'styles.json').read_text())
     local_videos, replacements = local_video_overrides(root, catalog, media_root, retained_root)
+    style_entries = {primary_page(style): style for style in catalog['styles'] if primary_page(style)}
+    notes = json.loads((root / 'catalog/search-content.json').read_text()) if style_entries else {}
 
     class Handler(media_server.MediaHandler):
         def send_head(self):
@@ -211,6 +214,9 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
                         body = body.replace(remote.encode(), local.encode())
                 if variant or is_showcase:
                     document = body.decode('utf-8')
+                    entry = style_entries.get(route.lstrip('/'))
+                    if entry:
+                        document = add_style_notes(document, entry, notes[entry['id']], '/')
                     is_page = self.resource.suffix == '.html' and LANGUAGE_CONTROL.search(document)
                     shared = route.startswith('/catalog/') and self.resource.name in SHARED_ASSETS
                     if variant and not (is_page or ((is_showcase or shared) and self.resource.suffix in TEXT_ASSETS)):

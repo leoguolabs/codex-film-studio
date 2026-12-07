@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlparse
 
 from build_pages import ROOT, build_site, fetch_showcase_bundle, rewrite_public_routes
 from fetch_demo import sha
+from style_pages import primary_page
 from serve_styles import (catalog_availability, local_video_overrides,
                           resolve_resource, shared_repository_root)
 
@@ -193,14 +194,27 @@ class PortalTests(unittest.TestCase):
             traditional_home = (output / 'zh-hant/index.html').read_text()
             self.assertIn('<html lang="zh-Hant"', traditional_home)
             self.assertIn('繁體中文', traditional_home)
-            for relative in ['styles/whiteboard/studio/index.html',
-                             *[s['landing']['page'] for s in catalog['styles'] if s.get('landing')]]:
+            retired_paths = {
+                f"/codex-film-studio/{prefix}styles/{style['id']}/"
+                for style in catalog['styles'] for prefix in ('', 'zh/', 'zh-hant/', 'ja/', 'hi/')
+            }
+            for style in catalog['styles']:
+                relative = primary_page(style)
                 original = output / relative
                 translated = original.with_suffix('.zh-hant.html')
                 self.assertIn('data-traditional-language', original.read_text(), relative)
-                document = translated.read_text()
-                self.assertIn('<html lang="zh-Hant"', document, relative)
-                self.assertIn('data-traditional-edition', document, relative)
+                self.assertIn('<html lang="zh-Hant"', translated.read_text(), relative)
+                self.assertIn('data-traditional-edition', translated.read_text(), relative)
+                for page in (original, translated):
+                    document = page.read_text()
+                    self.assertEqual(document.count('id="production-notes"'), 1, page)
+                    page_url = 'https://leoguolabs.github.io/codex-film-studio/' + page.relative_to(output).as_posix()
+                    base = re.search(r'<base\b[^>]*href="([^"]+)"', document)
+                    document_url = urljoin(page_url, base[1]) if base else page_url
+                    for href in re.findall(r'<a\b[^>]*?\bhref="([^"]+)"', document):
+                        url = urlparse(urljoin(document_url, href))
+                        if url.netloc == 'leoguolabs.github.io':
+                            self.assertNotIn(url.path.removesuffix('index.html'), retired_paths, (page, href))
             whiteboard = output / 'styles/whiteboard/studio'
             self.assertIn('showcase.zh-hant.mjs', (whiteboard / 'index.zh-hant.html').read_text())
             self.assertIn('./showcase-i18n.zh-hant.mjs', (whiteboard / 'showcase.zh-hant.mjs').read_text())
@@ -253,11 +267,10 @@ class PortalTests(unittest.TestCase):
             self.assertIn('showcase.mjs?v=portal-test', caption.read_text())
             self.assertFalse((output / '_projects').exists())
             self.assertFalse((output / 'productions').exists())
-            # Generated guides and cases must reference images that actually ship.
+            # Catalogs and cases must reference images that actually ship.
             # Checking only registry previews missed the case page's legacy artwork.
             generated_pages = [output / prefix / 'index.html' for prefix in ('', 'zh', 'ja', 'hi')]
-            for directory in (output, output / 'zh', output / 'ja', output / 'hi'):
-                generated_pages.extend(directory.glob('styles/*/index.html'))
+            for directory in (output, output / 'zh', output / 'zh-hant', output / 'ja', output / 'hi'):
                 generated_pages.extend(directory.glob('cases/*/index.html'))
             for page in generated_pages:
                 page_url = 'https://leoguolabs.github.io/codex-film-studio/' + page.relative_to(output).as_posix()

@@ -184,7 +184,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
         "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
-        "catalog/agent-start.mjs", "catalog/showcase-language.js",
+        "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
     ])
     # Googlebot still requests these former gallery URLs.

@@ -6,7 +6,7 @@ Use the Search Console URL-prefix property for the live site as the measurement 
 | --- | --- | --- |
 | Make a film or video with Codex | Bilingual film-making guide; links from both homepages | Impressions, clicks and indexed status for each language |
 | Make a whiteboard explainer | Whiteboard style guide and public-input case | Query and landing page impressions; indexed canonical |
-| Choose a visual style | [Style selection guide](https://leoguolabs.github.io/codex-film-studio/guides/choose-a-film-style/) with subject comparisons and individual production guides | Non-brand queries and landing pages by style |
+| Choose a visual style | [Style selection guide](https://leoguolabs.github.io/codex-film-studio/guides/choose-a-film-style/) with subject comparisons and links to the individual style pages | Non-brand queries and landing pages by style |
 | Install the film kit or plugin | Linked installation guide, actual pinned plugin version | Installation-related queries; broken-link checks |
 | Add narration, captions and music | Narration and production methods linked from tutorial | Relevant query impressions; outbound method-guide visits where analytics exists |
 | Rebuild a sample | Case walkthrough and per-style capability notes | Indexed case pages; queries about examples and reproduction |

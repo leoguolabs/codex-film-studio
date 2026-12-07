@@ -39,18 +39,18 @@ export function filmPrompt(style, language = 'en', mode = 'new') {
     return `Recreate this ${style} sample with Codex Film Studio: [sample title or link]. Find the available original project, assets and recorded audio, create an independent production, prepare the environment, render and review it, then deliver an MP4 and editable project. If original sources or assets are missing, tell me exactly what is needed; do not substitute a new story.`;
   }
   if (language === 'zh-Hant') {
-    return `請用 Codex Film Studio 的 ${style} 風格，為[目標觀眾]製作一部關於[主題]的[時長]影片，使用[語言]配音和字幕。請你讀取風格與製作指南，自動建立獨立專案、準備環境，完成指令碼、畫面、動畫與聲音。檢查最終畫面、運動和音軌，修復發現的問題，交付 1080p MP4 和可編輯工程，並說明實際檢查範圍。`;
+    return `請用 Codex Film Studio 的 ${style} 風格，為[目標觀眾]製作一部關於[主題]的[時長]影片，使用[語言]配音和字幕。請先閱讀倉庫中的 AGENTS.md 和對應風格的 STYLE.md，自動建立獨立專案、準備環境，完成指令碼、畫面、動畫與聲音。檢查最終畫面、運動和音軌，修復發現的問題，交付 1080p MP4 和可編輯工程，並說明實際檢查範圍。`;
   }
   if (language === 'zh') {
-    return `请用 Codex Film Studio 的 ${style} 风格，为[目标观众]制作一部关于[主题]的[时长]视频，使用[语言]配音和字幕。请你读取风格与制作指南，自动创建独立项目、准备环境，完成脚本、画面、动画与声音。检查最终画面、运动和音轨，修复发现的问题，交付 1080p MP4 和可编辑工程，并说明实际检查范围。`;
+    return `请用 Codex Film Studio 的 ${style} 风格，为[目标观众]制作一部关于[主题]的[时长]视频，使用[语言]配音和字幕。请先阅读仓库中的 AGENTS.md 和对应风格的 STYLE.md，自动创建独立项目、准备环境，完成脚本、画面、动画与声音。检查最终画面、运动和音轨，修复发现的问题，交付 1080p MP4 和可编辑工程，并说明实际检查范围。`;
   }
   if (language === 'ja') {
-    return `Codex Film Studio の ${style} スタイルを使って、[対象視聴者]向けに[テーマ]についての[長さ]の映像を、[言語]のナレーションと字幕付きで制作してください。スタイルガイドと制作ガイドを読み、独立したプロジェクトの作成と環境準備を自動で行い、脚本、ビジュアル、アニメーション、音響を仕上げてください。最終的な画面、動き、音声を確認して問題があれば修正し、1080p MP4 と編集可能なプロジェクト、および実際の確認範囲の報告を納品してください。`;
+    return `Codex Film Studio の ${style} スタイルを使って、[対象視聴者]向けに[テーマ]についての[長さ]の映像を、[言語]のナレーションと字幕付きで制作してください。リポジトリの AGENTS.md と選択したスタイルの STYLE.md を読み、独立したプロジェクトの作成と環境準備を自動で行い、脚本、ビジュアル、アニメーション、音響を仕上げてください。最終的な画面、動き、音声を確認して問題があれば修正し、1080p MP4 と編集可能なプロジェクト、および実際の確認範囲の報告を納品してください。`;
   }
   if (language === 'hi') {
-    return `Codex Film Studio की ${style} शैली का उपयोग करके [लक्षित दर्शक] के लिए [विषय] पर [अवधि] की फ़िल्म बनाएँ, जिसमें [भाषा] में नैरेशन और सबटाइटल हों। शैली और प्रोडक्शन गाइड पढ़ें, स्वतंत्र प्रोजेक्ट बनाएँ, वातावरण तैयार करें, और स्क्रिप्ट, विज़ुअल, एनिमेशन तथा ध्वनि तैयार करें। अंतिम फ़्रेम, गति और ऑडियो की जाँच करके समस्याओं को सुधारें, तथा वास्तविक समीक्षा रिपोर्ट के साथ 1080p MP4 और संपादन-योग्य प्रोजेक्ट प्रदान करें।`;
+    return `Codex Film Studio की ${style} शैली का उपयोग करके [लक्षित दर्शक] के लिए [विषय] पर [अवधि] की फ़िल्म बनाएँ, जिसमें [भाषा] में नैरेशन और सबटाइटल हों। रिपॉज़िटरी में AGENTS.md और चुनी हुई शैली की STYLE.md पढ़ें, स्वतंत्र प्रोजेक्ट बनाएँ, वातावरण तैयार करें, और स्क्रिप्ट, विज़ुअल, एनिमेशन तथा ध्वनि तैयार करें। अंतिम फ़्रेम, गति और ऑडियो की जाँच करके समस्याओं को सुधारें, तथा वास्तविक समीक्षा रिपोर्ट के साथ 1080p MP4 और संपादन-योग्य प्रोजेक्ट प्रदान करें।`;
   }
-  return `Use the ${style} style in Codex Film Studio to make a [duration] film about [subject] for [audience], with narration and captions in [language]. Read the style and production guides, create an independent project, prepare the environment, and produce the script, visuals, animation and sound. Review the final pictures, motion and audio, fix observed problems, and deliver a 1080p MP4 with the editable project and a report of what you checked.`;
+  return `Use the ${style} style in Codex Film Studio to make a [duration] film about [subject] for [audience], with narration and captions in [language]. Read AGENTS.md and the selected style’s STYLE.md in the repository, create an independent project, prepare the environment, and produce the script, visuals, animation and sound. Review the final pictures, motion and audio, fix observed problems, and deliver a 1080p MP4 with the editable project and a report of what you checked.`;
 }
 
 const text = {

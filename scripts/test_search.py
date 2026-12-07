@@ -5,9 +5,10 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
+from style_pages import primary_page, style_route
 from build_search import ROOT, build_search, site_base, metadata, renderer_summary, selection_sections, SELECTION_PATH
 
 
@@ -91,15 +92,14 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(base+prefix+'cases/whiteboard-rebuild/',[a['href'] for a in page.attrs('a')])
                 self.assertTrue(page.json)
 
-    def test_selection_guide_and_style_answers_are_crawlable(self):
+    def test_selection_links_to_style_pages_and_retired_guides_redirect(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             base = 'https://films.example/studio/'
             catalog = self.make_site(out, 'https://films.example', '/studio/')
-            content = json.loads((ROOT / 'catalog/search-content.json').read_text())
             urls = set((out / 'sitemap.txt').read_text().splitlines())
             groups = selection_sections(catalog)
-            for lang, prefix in [('en', ''), ('zh', 'zh/'), ('ja', 'ja/'), ('hi', 'hi/')]:
+            for lang, prefix in [('en', ''), ('zh', 'zh/'), ('zh-Hant', 'zh-hant/'), ('ja', 'ja/'), ('hi', 'hi/')]:
                 root = base + prefix
                 url = root + SELECTION_PATH
                 chooser = Document((out / prefix / SELECTION_PATH / 'index.html').read_text())
@@ -110,27 +110,27 @@ class SearchTests(unittest.TestCase):
                 for entry in ['index.html', 'guides/make-a-film-with-codex/index.html']:
                     parent = Document((out / prefix / entry).read_text())
                     self.assertIn(url, [a['href'] for a in parent.attrs('a')])
-                style_links = [a['href'] for a in chooser.attrs('a') if a['href'].startswith(root + 'styles/')]
+                style_links = [a['href'] for a in chooser.attrs('a') if a['href'].startswith(base + 'styles/')]
                 listing = next(n for n in chooser.json[0]['@graph'] if n['@type'] == 'CollectionPage')
                 self.assertEqual([i['url'] for i in listing['mainEntity']['itemListElement']], style_links)
-                self.assertCountEqual(style_links, [root + 'styles/' + s['id'] + '/' for s in catalog['styles']])
                 for group in groups:
                     self.assertTrue(chooser.attrs('section', id=group['id']))
                     for style in group['styles']:
-                        style_id = style['id']
-                        doc = Document((out / prefix / 'styles' / style_id / 'index.html').read_text())
-                        self.assertIn(url + '#' + group['id'], [a['href'] for a in doc.attrs('a')])
-                        copy = content[style_id][lang]
-                        self.assertEqual(doc.attrs('meta', name='description')[0]['content'], copy['use'])
-                        for sample in style.get('showcases', []):
-                            if sample['access'] == 'release':
-                                label = sample.get(f'title_{lang}', sample['title'])
-                                self.assertIn(label + ' ↗', doc.text)
-                        for item in copy.get('best_for', []):
-                            self.assertIn(item, doc.text)
-                        for qa in copy.get('faq', []):
-                            self.assertIn(qa['q'], doc.text)
-                            self.assertIn(qa['a'], doc.text)
+                        path = primary_page(style)
+                        destination = base + style_route(style, lang)
+                        self.assertIn(destination, style_links)
+                        target = urlsplit(destination)
+                        self.assertEqual(target.path, '/studio/' + path.removesuffix('index.html'))
+                        self.assertEqual(parse_qs(target.query), {'lang': [lang]})
+                        self.assertIn(base + path.removesuffix('index.html'), urls)
+                        old = f"styles/{style['id']}/"
+                        self.assertNotIn(root + old, urls)
+                        redirect = Document((out / prefix / old / 'index.html').read_text())
+                        self.assertEqual(redirect.attrs('meta', **{'http-equiv': 'refresh'})[0]['content'],
+                                         '0; url=' + destination)
+                        self.assertIn('noindex', redirect.attrs('meta', name='robots')[0]['content'])
+                        self.assertFalse(redirect.attrs('h1'))
+                        self.assertEqual([a['href'] for a in redirect.attrs('a')], [destination])
 
     def test_editing_guide_links_resolve_in_all_languages(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -158,10 +158,6 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(guide.attrs('section', id='subtitles'))
                 self.assertTrue(guide.attrs('a', href=media + 'captions.vtt'))
                 self.assertTrue(guide.attrs('a', href=media + 'manifest.json'))
-                style = Document((out / prefix / 'styles/caption-news/index.html').read_text())
-                self.assertTrue(style.attrs('a', href=media + 'manifest.json'))
-                self.assertTrue(style.attrs('a', href=home + 'guides/how-to-edit-a-video-with-codex/#subtitles'))
-
     def test_new_styles_are_discoverable_before_editorial_grouping(self):
         catalog = json.loads((ROOT / 'styles.json').read_text())
         groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())
@@ -238,22 +234,12 @@ class SearchTests(unittest.TestCase):
                     graph=doc.json[0]['@graph']; listing=next(n for n in graph if n['@type']=='CollectionPage')['mainEntity']
                     self.assertEqual(len(listing['itemListElement']),len(catalog['styles']))
                     for style in catalog['styles']:
-                        url=home+f"styles/{style['id']}/"
-                        self.assertIn(url,[a['href'] for a in doc.attrs('a')])
-                        target=out/url[len(base):]/'index.html'; guide=Document(target.read_text())
-                        self.assertEqual(len(guide.attrs('h1')),1)
-                        self.assertGreater(len(' '.join(guide.text)),600)
-                        self.assertIn(style['guide'],' '.join(a.get('href','') for a in guide.attrs('a')))
-                        self.assertEqual(guide.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/styles/'+style['id']+'/')
-                        self.assertEqual(guide.attrs('link',rel='alternate',hreflang='en')[0]['href'],base+'styles/'+style['id']+'/')
-                        # Copy/mode controls progressively enhance a readable
-                        # prompt; crawlers and no-JS visitors still see it.
-                        self.assertEqual(guide.attrs('script',type='module'), [{
-                            'type': 'module', 'src': prefix + 'catalog/agent-start.mjs?v=test-revision'}])
-                        self.assertEqual(guide.attrs('film-agent-start')[0]['style-id'], style['id'])
-                        self.assertIn('请你自动创建项目' if lang == 'zh' else 'Handle project setup', ' '.join(guide.text))
-                        self.assertNotIn('new_film.py', target.read_text())
-                        self.assertNotIn('127.0.0.1',target.read_text())
+                        url = base + style_route(style, lang)
+                        self.assertIn(url, [a['href'] for a in doc.attrs('a')])
+                        showcase = Document((out / primary_page(style)).read_text())
+                        self.assertEqual(len(showcase.attrs('h1')), 1)
+                        self.assertEqual(len(showcase.attrs('details', id='production-notes')), 1)
+                        self.assertIn(style['guide'], ' '.join(a['href'] for a in showcase.attrs('a')))
                     for attr in doc.attrs('link',rel='alternate'):
                         self.assertIn(attr['href'],urls)
                 private=Document((out/'styles/whiteboard/showcase/_assets/internal.html').read_text())
@@ -284,7 +270,7 @@ class SearchTests(unittest.TestCase):
             page=next(n for n in graph if n['@id']==url+'#page')
             self.assertEqual(page['video'],[{'@id':video['@id']}])
             crumbs=next(n for n in graph if n['@type']=='BreadcrumbList')['itemListElement']
-            self.assertEqual([c['item'] for c in crumbs],[base,base+'styles/newsreel/',url])
+            self.assertEqual([c['item'] for c in crumbs],[base,url])
             text=' '.join(doc.text)
             for phrase in ['Second line.','Middle part','Fixture Film · 2:05']:
                 self.assertIn(phrase,text)
@@ -314,37 +300,30 @@ class SearchTests(unittest.TestCase):
             self.assertFalse(any(n['@type']=='VideoObject' for n in plain.json[0]['@graph']))
             self.assertEqual(plain.attrs('meta',property='og:type')[0]['content'],'website')
 
-    def test_guides_use_style_images_and_answer_questions(self):
-        content=json.loads((ROOT/'catalog/search-content.json').read_text())
+    def test_style_pages_include_localized_production_notes_and_social_images(self):
+        content = json.loads((ROOT / 'catalog/search-content.json').read_text())
         with tempfile.TemporaryDirectory() as directory:
-            out=Path(directory); base='https://films.example/'
-            catalog=self.make_site(out,'https://films.example','/')
+            out = Path(directory)
+            base = 'https://films.example/'
+            catalog = self.make_site(out, 'https://films.example', '/')
             for style in catalog['styles']:
-                for lang in ['en','zh']:
-                    with self.subTest(style=style['id'],lang=lang):
-                        copy=content[style['id']][lang]
-                        self.assertTrue(2<=len(copy['best_for'])<=3)
-                        self.assertTrue(2<=len(copy['faq'])<=3)
-                        prefix='zh/' if lang=='zh' else ''
-                        doc=Document((out/prefix/'styles'/style['id']/'index.html').read_text())
-                        text=' '.join(doc.text)
-                        for item in copy['best_for']: self.assertIn(item,text)
-                        for item in copy['faq']:
-                            self.assertIn(item['q'],text); self.assertIn(item['a'],text)
-                        preview=(style.get('preview_zh') if lang=='zh' else None) or style.get('preview') or style.get('poster')
-                        image=doc.attrs('meta',property='og:image')[0]['content']
-                        self.assertEqual(image,base+(preview if preview else 'catalog/social-card.jpg'))
-                        self.assertTrue((out/image[len(base):]).is_file(),image)
-                        self.assertEqual(doc.attrs('meta',name='twitter:image')[0]['content'],image)
-                        for img in doc.attrs('img'):
-                            self.assertNotEqual(img['src'],base)
-                        self.assertFalse(any(n['@type']=='FAQPage' for n in doc.json[0]['@graph']))
+                doc = Document((out / primary_page(style)).read_text())
+                self.assertEqual(len(doc.attrs('details', id='production-notes')), 1)
+                for lang, copy in content[style['id']].items():
+                    self.assertTrue(doc.attrs('div', **{'data-notes-lang': lang}))
+                    for key in ('use', 'method', 'check'):
+                        self.assertIn(copy[key], doc.text)
+                preview = style.get('preview') or style.get('poster') or 'catalog/social-card.jpg'
+                image = doc.attrs('meta', property='og:image')[0]['content']
+                self.assertEqual(image, base + preview)
+                self.assertTrue((out / preview).is_file())
+                self.assertEqual(doc.attrs('meta', name='twitter:image')[0]['content'], image)
 
     def test_project_entity_graph_names_repository_and_author(self):
         with tempfile.TemporaryDirectory() as directory:
             out=Path(directory); base='https://films.example/'
             self.make_site(out,'https://films.example','/')
-            for page in ['index.html','zh/index.html','styles/whiteboard/index.html','guides/make-a-film-with-codex/index.html']:
+            for page in ['index.html','zh/index.html','styles/whiteboard/studio/index.html','guides/make-a-film-with-codex/index.html']:
                 graph={n['@id']:n for n in Document((out/page).read_text()).json[0]['@graph'] if '@id' in n}
                 software=graph[base+'#software']
                 self.assertEqual(software['@type'],'SoftwareSourceCode')
@@ -364,7 +343,7 @@ class SearchTests(unittest.TestCase):
                 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
                 urls={n.text for n in ET.parse(out/'sitemap.xml').findall('s:url/s:loc',ns)}
                 for style in catalog['styles']:
-                    self.assertIn(f"]({base}styles/{style['id']}/)",llms)
+                    self.assertIn(f"]({base}{primary_page(style).removesuffix('index.html')})",llms)
                 import re
                 for link in re.findall(r'\]\((https?://[^)\s]+)\)',llms):
                     if link.startswith(base):
@@ -374,8 +353,6 @@ class SearchTests(unittest.TestCase):
                         self.assertTrue(link.startswith(repo),link)
                         if '/blob/main/' in link:
                             self.assertTrue((ROOT/link.split('/blob/main/',1)[1]).is_file(),link)
-                for showcase in re.findall(r'Showcase: (\S+)',llms):
-                    self.assertIn(showcase,urls)
                 self.assertNotIn('llms.txt',' '.join(urls))
 
     def test_sitemap_language_alternates_are_reciprocal(self):
@@ -388,7 +365,9 @@ class SearchTests(unittest.TestCase):
             self.assertEqual(nodes[base],{'en':base,'zh-CN':base+'zh/','zh-Hant':base+'zh-hant/',
                                           'ja':base+'ja/','hi':base+'hi/','x-default':base})
             paired=[u for u,links in nodes.items() if links]
-            self.assertGreater(len(paired),50)
+            for section in [SELECTION_PATH, 'guides/make-a-film-with-codex/', 'cases/whiteboard-rebuild/',
+                            'tools/style-finder/', 'tools/srt-retimer/']:
+                self.assertTrue(nodes[base + section], section)
             for url in paired:
                 links=nodes[url]
                 self.assertEqual(set(links), {'en', 'zh-CN', 'zh-Hant', 'ja', 'hi', 'x-default'})
@@ -443,13 +422,12 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(len(doc.attrs('section',**{'class':'capability-overview'})),1)
                 self.assertIn(renderer_summary(catalog, lang), doc.text)
                 for style in catalog['styles']:
-                    guide=Document((out/prefix/'styles'/style['id']/'index.html').read_text())
                     key='rendererIncluded' if style['capabilities']['scene_renderer'] else 'rendererAuthored'
-                    self.assertIn(strings[lang][key],' '.join(guide.text))
+                    self.assertIn(strings[lang][key], doc.text)
                     if style['capabilities']['original_source']=='local-source-bundle':
-                        self.assertIn(strings[lang]['sourceLocal'],' '.join(guide.text))
+                        self.assertIn(strings[lang]['sourceLocal'], doc.text)
                     if style['capabilities']['original_source']=='public-source-bundle':
-                        self.assertIn(strings[lang]['sourceDownload'],' '.join(guide.text))
+                        self.assertIn(strings[lang]['sourceDownload'], doc.text)
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
                 self.assertIn(base+'styles/whiteboard/studio/index.html?edition=short&lang='+lang,

@@ -116,7 +116,6 @@ function language(){
  for(const [node,en] of words)node.textContent=lang==='en'?en:(node.dataset[lang]||en);
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  $('.brand').href='../../../?lang='+lang;document.querySelectorAll('.library').forEach(a=>a.href='../../../?lang='+lang+'#library');
- $('#guide').href=lang==='zh'?'../../../zh/styles/precise-mechanism/':'../';
  plate.setAttribute('aria-label',say({en:'Cutaway of a film transport with a brass driver, green Geneva wheel and violet sprocket',zh:'胶片输送装置剖面，黄铜主动轮、绿色槽轮和紫色链轮随手柄转动',ja:'真鍮の駆動輪、緑のゼネバ車、紫のスプロケットを備えたフィルム送り機構の断面図',hi:'पीतल के ड्राइवर, हरे जिनेवा पहिये और बैंगनी स्प्रॉकेट वाले फ़िल्म ट्रांसपोर्ट का कटअवे'}));
  arm(position);programme();contactLabel();
 }
