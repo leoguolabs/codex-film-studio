@@ -816,7 +816,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
 .tool-hero h1{{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;max-width:26ch}}
 .tool-hero .tool-intro{{font-size:16px;line-height:1.7;color:var(--muted);max-width:74ch;margin:0 0 12px}}
-.sf-workbench{{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,460px);gap:28px;align-items:start;margin-bottom:56px}}
+.sf-workbench{{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;margin-bottom:56px}}
 .sf-browser{{min-width:0}}
 .sf-toolbar{{background:var(--panel);border:1px solid #b5c7a038;border-radius:10px;padding:16px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px}}
 .sf-search-row{{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}}
@@ -847,7 +847,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .sf-card-foot{{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between}}
 .sf-card-foot a{{font-size:12px;color:var(--accent);text-decoration:none}}
 .sf-card-foot a:hover{{text-decoration:underline;text-underline-offset:3px}}
-.sf-composer{{position:sticky;top:24px;background:var(--panel);border:1px solid #b5c7a047;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px #00000040}}
+.sf-composer{{background:var(--panel);border:1px solid #b5c7a047;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px #00000040}}
 .sf-preview-bar{{position:relative;aspect-ratio:16/9;background:#09110d;overflow:hidden;border-bottom:1px solid var(--line)}}
 .sf-preview-bar img{{width:100%;height:100%;object-fit:cover}}
 .sf-preview-overlay{{position:absolute;inset:auto 0 0;padding:28px 16px 12px;background:linear-gradient(transparent,#09110de8);display:flex;align-items:end;justify-content:space-between;gap:12px}}
@@ -872,7 +872,17 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .tool-notes ul{{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}}
 .tool-notes li a{{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;transition:border-color .15s,color .15s}}
 .tool-notes li a:hover{{border-color:var(--accent);color:var(--accent)}}
-@media(max-width:1024px){{.sf-workbench{{grid-template-columns:1fr}}.sf-composer{{position:static}}.tool-notes{{grid-template-columns:1fr}}}}
+@media(min-width:1025px){{
+  .sf-workbench{{grid-template-columns:minmax(0,1.45fr) minmax(350px,460px)}}
+  .sf-composer{{
+    position:sticky;
+    top:24px;
+    max-height:calc(100vh - 48px);
+    max-height:calc(100dvh - 48px);
+    overflow-y:auto;
+  }}
+}}
+@media(max-width:1024px){{.tool-notes{{grid-template-columns:1fr}}}}
 @media(max-width:600px){{.sf-cards{{grid-template-columns:1fr 1fr;gap:10px}}.sf-form-row{{grid-template-columns:1fr}}}}
 </style>
 <section class="sf-workbench" aria-label="{escape(c['heading'])}">
