@@ -625,6 +625,15 @@ STYLE_FINDER_PATH = 'tools/style-finder/'
 
 STYLE_FINDER_COPY = {
     'en': {
+        'any_agent': 'Any coding agent',
+        'languages': ['English', 'Simplified Chinese', 'Traditional Chinese', 'Japanese', 'Hindi'],
+        'brief': ('Using {agent}, open the Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/{id}/STYLE.md.\n'
+                  '\n'
+                  'Make a {duration}-second film about {topic} in the {style} style, with {language} narration and captions.\n'
+                  '- Aspect ratio: {ratio}\n'
+                  '- Create an independent project outside the repository with scripts/new_film.py.\n'
+                  '- Write original narration, create the drawings and time captions to the recorded audio.\n'
+                  '- Review the images, motion and audio sync. Deliver the MP4 and editable project, and describe what you checked.'),
         'heading': '76-Style Film Finder & Universal AI Agent Prompt Generator',
         'description': 'Filter 76 open-source animation styles by subject and generate a ready-to-paste video production prompt for OpenAI Codex, Claude Code, Cursor, Windsurf or Gemini CLI.',
         'intro': 'Not limited to one agent: pick your coding agent (Codex, Claude Code, Cursor, Windsurf, Gemini CLI), filter all 76 open-source styles by subject, and copy a structured production brief ready to run.',
@@ -636,7 +645,7 @@ STYLE_FINDER_COPY = {
         'topic_placeholder': 'How a pulley reduces mechanical effort',
         'duration_label': 'Duration (seconds)',
         'ratio_label': 'Aspect ratio',
-        'lang_label': 'Narration & caption language',
+        'lang_label': 'Prompt, narration & caption language',
         'selected_label': 'Selected style',
         'prompt_label': 'Universal Agent Brief (copy & paste into your agent)',
         'copy': 'Copy prompt',
@@ -650,6 +659,15 @@ STYLE_FINDER_COPY = {
         'next_make': 'Complete guide: make animated videos with any coding agent',
     },
     'zh': {
+        'any_agent': '任意编程助手',
+        'languages': ['英语', '简体中文', '繁体中文', '日语', '印地语'],
+        'brief': ('请使用「{agent}」打开 Codex Film Studio 仓库，阅读 AGENTS.md、DIRECTOR.md、TECHNIQUE.md 和 styles/{id}/STYLE.md。\n'
+                  '\n'
+                  '请用「{style}」风格制作一部关于「{topic}」的影片，时长 {duration} 秒，旁白和字幕使用{language}。\n'
+                  '- 画幅比例为 {ratio}。\n'
+                  '- 用 scripts/new_film.py 在仓库外创建独立项目。\n'
+                  '- 创作原创旁白和画面，按实际录音时间对齐字幕。\n'
+                  '- 检查画面、动作和音画同步，交付 MP4 与可编辑工程，并说明实际检查了哪些内容。'),
         'heading': '76 种动画风格选型器 & 通用 AI Agent 视频 Prompt 生成器',
         'description': '按题材筛选 76 种开源动画风格，一键生成适用于 OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等任意 Coding Agent 的标准视频制作简报。',
         'intro': '不限于 Codex：选择你正在使用的任意 AI Coding Agent（Codex / Claude Code / Cursor / Windsurf / Gemini CLI），按题材筛选 76 种开源风格，并一键生成可直接粘贴执行的标准制作 Prompt。',
@@ -661,7 +679,7 @@ STYLE_FINDER_COPY = {
         'topic_placeholder': '向初学者讲清滑轮组如何省力',
         'duration_label': '目标时长（秒）',
         'ratio_label': '画幅比例',
-        'lang_label': '旁白与字幕语言',
+        'lang_label': '提示词、旁白与字幕语言',
         'selected_label': '当前选中风格',
         'prompt_label': '通用 Agent 制作简报（直接复制发给你的 Agent）',
         'copy': '一键复制 Prompt',
@@ -675,6 +693,15 @@ STYLE_FINDER_COPY = {
         'next_make': '完整教程：用任意 AI Coding Agent 制作动画视频',
     },
     'ja': {
+        'any_agent': '任意のコーディングエージェント',
+        'languages': ['英語', '簡体字中国語', '繁体字中国語', '日本語', 'ヒンディー語'],
+        'brief': ('{agent}で Codex Film Studio リポジトリを開き、AGENTS.md、DIRECTOR.md、TECHNIQUE.md、styles/{id}/STYLE.md を読んでください。\n'
+                  '\n'
+                  '「{topic}」をテーマに「{style}」スタイルで {duration} 秒の映像を制作してください。ナレーションと字幕の言語は{language}です。\n'
+                  '- 画面比率は {ratio} です。\n'
+                  '- scripts/new_film.py でリポジトリの外に独立したプロジェクトを作成してください。\n'
+                  '- ナレーションと絵を新規に制作し、収録音声に字幕を合わせてください。\n'
+                  '- 画面、動き、音声の同期を確認し、MP4 と編集可能なプロジェクトを実際の確認内容とともに納品してください。'),
         'heading': '76 種の動画スタイル診断 ＆ 汎用 AI Agent プロンプト生成器',
         'description': '76 種類のオープンソース動画スタイルをテーマ別に絞り込み、Codex・Claude Code・Cursor・Windsurf・Gemini CLI でそのまま使える制作プロンプトを生成。',
         'intro': '特定の Agent に限定されません。お使いの AI コーディング Agent とテーマを選び、76 種のスタイルから最適な画法を見つけて実行用ブリーフをワンクリックで生成できます。',
@@ -686,7 +713,7 @@ STYLE_FINDER_COPY = {
         'topic_placeholder': '滑車が力を減らす仕組みを初心者向けに解説する',
         'duration_label': '尺（秒）',
         'ratio_label': 'アスペクト比',
-        'lang_label': 'ナレーション・字幕言語',
+        'lang_label': 'プロンプト・ナレーション・字幕の言語',
         'selected_label': '選択中のスタイル',
         'prompt_label': '汎用 Agent 制作ブリーフ（コピーしてそのまま実行）',
         'copy': 'プロンプトをコピー',
@@ -700,6 +727,15 @@ STYLE_FINDER_COPY = {
         'next_make': '完全ガイド：AI コーディング Agent でアニメーション動画を制作する',
     },
     'hi': {
+        'any_agent': 'कोई भी कोडिंग एजेंट',
+        'languages': ['अंग्रेज़ी', 'सरलीकृत चीनी', 'पारंपरिक चीनी', 'जापानी', 'हिन्दी'],
+        'brief': ('कोडिंग टूल के लिए {agent} चुनें। उसमें Codex Film Studio की रिपॉज़िटरी खोलें और AGENTS.md, DIRECTOR.md, TECHNIQUE.md तथा styles/{id}/STYLE.md पढ़ें।\n'
+                  '\n'
+                  'विषय “{topic}” पर “{style}” शैली में {duration} सेकंड की फ़िल्म बनाएँ। नैरेशन और सबटाइटल की भाषा {language} रखें।\n'
+                  '- फ़्रेम का अनुपात {ratio} रखें।\n'
+                  '- scripts/new_film.py से रिपॉज़िटरी के बाहर एक स्वतंत्र प्रोजेक्ट बनाएँ।\n'
+                  '- मौलिक नैरेशन लिखें, नए चित्र बनाएँ और सबटाइटल को रिकॉर्ड की गई आवाज़ से मिलाएँ।\n'
+                  '- चित्र, गति और ध्वनि का तालमेल जाँचें। अंतिम MP4 और संपादन योग्य प्रोजेक्ट दें और बताएँ कि आपने क्या जाँचा।'),
         'heading': '76-स्टाइल फ़िल्म फ़ाइंडर और यूनिवर्सल AI एजेंट प्रॉम्प्ट जनरेटर',
         'description': '76 ओपन-सोर्स एनिमेशन शैलियों को विषय के अनुसार फ़िल्टर करें और OpenAI Codex, Claude Code, Cursor, Windsurf या Gemini CLI के लिए रेडी-टू-पेस्ट वीडियो ब्रीफ़ बनाएँ।',
         'intro': 'केवल एक एजेंट तक सीमित नहीं: अपना कोडिंग एजेंट चुनें, सभी 76 ओपन-सोर्स शैलियों में से सही शैली चुनें और तुरंत कॉपी-पेस्ट करने योग्य प्रोडक्शन ब्रीफ़ पाएँ।',
@@ -711,7 +747,7 @@ STYLE_FINDER_COPY = {
         'topic_placeholder': 'पुली (घिरनी) से बल कैसे कम होता है',
         'duration_label': 'अवधि (सेकंड)',
         'ratio_label': 'आस्पेक्ट रेशियो',
-        'lang_label': 'नैरेशन और सबटाइटल भाषा',
+        'lang_label': 'प्रॉम्प्ट, नैरेशन और सबटाइटल की भाषा',
         'selected_label': 'चयनित शैली',
         'prompt_label': 'यूनिवर्सल एजेंट ब्रीफ़ (कॉपी कर अपने एजेंट में पेस्ट करें)',
         'copy': 'प्रॉम्प्ट कॉपी करें',
@@ -728,7 +764,8 @@ STYLE_FINDER_COPY = {
 
 
 def render_style_finder(groups, base, prefix, lang, date, revision):
-    c = with_traditional_copy(STYLE_FINDER_COPY)[lang]
+    translations = with_traditional_copy(STYLE_FINDER_COPY)
+    c = translations[lang]
     ui = with_traditional_copy(GUIDE_UI)[lang]
     home = base + LANG_PREFIX.get(lang, '')
     url = home + STYLE_FINDER_PATH
@@ -749,6 +786,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
             style_items.append({
                 'id': s['id'],
                 'name': loc(s, 'name', lang),
+                'names': {code: loc(s, 'name', code) for code in LANGUAGES},
                 'desc': loc(s, 'description', lang),
                 'group': gid,
                 'groupName': gtitle,
@@ -760,9 +798,19 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
         'copied': c['copied'],
         'count': c['count'],
         'openStyle': c['open_style'],
-        'defaultTopic': c['topic_placeholder'],
-        'lang': lang,
+        'prompts': {
+            code: {
+                'brief': translations[code]['brief'],
+                'anyAgent': translations[code]['any_agent'],
+                'defaultTopic': translations[code]['topic_placeholder'],
+                'language': translations[code]['languages'][index],
+                'langTag': HTML_LANG[code],
+            } for index, code in enumerate(LANGUAGES)
+        },
     }, ensure_ascii=False).replace('<', '\\u003c')
+    language_options = ''.join(
+        f'<option value="{code}"{" selected" if code == lang else ""}>{escape(label)}</option>'
+        for code, label in zip(LANGUAGES, c['languages']))
     tool_html = f"""<style>
 .tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
 .tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
@@ -853,7 +901,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
       <div>
         <span class="sf-field-label">{escape(c['agent_label'])}</span>
         <div id="sf-agents" class="sf-chips" role="group">
-          <button type="button" class="sf-chip active" data-agent="Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)">Any Agent</button>
+          <button type="button" class="sf-chip active" data-agent="any">{escape(c['any_agent'])}</button>
           <button type="button" class="sf-chip" data-agent="OpenAI Codex">Codex</button>
           <button type="button" class="sf-chip" data-agent="Claude Code">Claude Code</button>
           <button type="button" class="sf-chip" data-agent="Cursor">Cursor</button>
@@ -872,7 +920,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
         </div>
         <div>
           <label class="sf-field-label" for="sf-lang">{escape(c['lang_label'])}</label>
-          <select id="sf-lang"><option value="English">English</option><option value="Simplified Chinese">简体中文</option><option value="Traditional Chinese">繁體中文</option><option value="Japanese">日本語</option><option value="Hindi">हिन्दी</option></select>
+          <select id="sf-lang">{language_options}</select>
         </div>
       </div>
       <div>
@@ -907,12 +955,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   const $ = id => document.getElementById(id);
   let selectedId = items[0] ? items[0].id : 'whiteboard';
   let activeGroup = 'all';
-  let activeAgent = 'Any Coding Agent (Codex / Claude Code / Cursor / Gemini CLI)';
+  let activeAgent = $('sf-agents').querySelector('.active').dataset.agent;
   let activeRatio = '16:9 (1920x1080)';
-  if (cfg.lang === 'zh') $('sf-lang').value = 'Simplified Chinese';
-  else if (cfg.lang === 'zh-Hant') $('sf-lang').value = 'Traditional Chinese';
-  else if (cfg.lang === 'ja') $('sf-lang').value = 'Japanese';
-  else if (cfg.lang === 'hi') $('sf-lang').value = 'Hindi';
   const updatePrompt = () => {{
     const st = items.find(x => x.id === selectedId) || items[0];
     if (!st) return;
@@ -920,10 +964,15 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     $('sf-preview-img').alt = st.name;
     $('sf-preview-name').textContent = st.name;
     $('sf-preview-link').href = st.url;
-    const topic = ($('sf-topic').value || '').trim() || cfg.defaultTopic;
+    const code = $('sf-lang').value;
+    const prompt = cfg.prompts[code];
+    $('sf-topic').placeholder = prompt.defaultTopic;
+    const topic = $('sf-topic').value.trim() || prompt.defaultTopic;
     const dur = $('sf-dur').value || '90';
-    const outLang = $('sf-lang').value;
-    $('sf-out').value = `Using ${{activeAgent}}, open this Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/${{st.id}}/STYLE.md.\\n\\nMake a ${{dur}}-second ${{outLang}} film in the "${{st.id}}" (${{st.name}}) style about: ${{topic}}.\\n- Aspect ratio: ${{activeRatio}}\\n- Create an independent project outside the repo via scripts/new_film.py\\n- Write original narration and drawings, align captions to real audio duration\\n- Inspect rendered stills, motion and audio sync, then deliver the final MP4 and editable project with the actual review scope.`;
+    const fields = {{agent: activeAgent === 'any' ? prompt.anyAgent : activeAgent,
+      id: st.id, style: st.names[code], duration: dur, language: prompt.language, topic, ratio: activeRatio}};
+    $('sf-out').lang = prompt.langTag;
+    $('sf-out').value = prompt.brief.replace(/\\{{(\\w+)\\}}/g, (_, key) => fields[key]);
   }};
   const render = () => {{
     const q = ($('sf-q').value || '').trim().toLowerCase();
