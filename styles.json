@@ -329,7 +329,12 @@
           "styles/satellite-briefing/showcase/orbit.mjs",
           "styles/satellite-briefing/showcase/showcase.css",
           "styles/satellite-briefing/showcase/showcase.mjs"
-        ]
+        ],
+        "pinned_files": {
+          "styles/satellite-briefing/showcase/atlas-island.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9",
+          "styles/satellite-briefing/showcase/atlas-earth.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9",
+          "styles/satellite-briefing/showcase/orbit-disc.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "public_assets": "styles/satellite-briefing/demo-assets.json",
       "preview_showcase": "satellite-film",
@@ -877,7 +882,11 @@
           "styles/exploded-teardown/showcase/fonts/JetBrainsMono.ttf",
           "styles/exploded-teardown/showcase/fonts/OFL-inter.txt",
           "styles/exploded-teardown/showcase/fonts/OFL-jetbrainsmono.txt"
-        ]
+        ],
+        "pinned_files": {
+          "styles/exploded-teardown/showcase/fonts/Inter.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9",
+          "styles/exploded-teardown/showcase/fonts/JetBrainsMono.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "public_assets": "styles/exploded-teardown/demo-assets.json",
       "showcases": [
@@ -1084,7 +1093,11 @@
           "styles/hologram-hud/showcase/fonts/Rajdhani-Light.ttf",
           "styles/hologram-hud/showcase/fonts/Rajdhani-Medium.ttf",
           "styles/hologram-hud/showcase/fonts/ShareTechMono-Regular.ttf"
-        ]
+        ],
+        "pinned_files": {
+          "styles/hologram-hud/showcase/fonts/Rajdhani-Medium.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9",
+          "styles/hologram-hud/showcase/fonts/Rajdhani-Light.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "public_assets": "styles/hologram-hud/demo-assets.json",
       "name_ja": "SFホログラム HUD",
@@ -1366,7 +1379,10 @@
           "styles/impasto/prompt.txt",
           "styles/impasto/PROVENANCE.md"
         ],
-        "pinned_webp_revision": "8ad20fb4dc80e1333ae584827b0a236559c91ef1"
+        "pinned_webp_revision": "8ad20fb4dc80e1333ae584827b0a236559c91ef1",
+        "pinned_files": {
+          "styles/impasto/showcase/fonts/brush.woff2": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "name_ja": "インパスト厚塗り油彩",
       "name_hi": "इम्पास्टो ऑयल पेंटिंग",
@@ -1576,7 +1592,10 @@
           "styles/marker-paper/showcase/kalam-bold.woff2",
           "styles/marker-paper/showcase/kalam-regular.woff2",
           "styles/marker-paper/starter/fonts/OFL.txt"
-        ]
+        ],
+        "pinned_files": {
+          "styles/marker-paper/showcase/pizza-cut.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "name_ja": "紙とマーカーの速写",
       "name_hi": "काग़ज़ पर मार्कर स्केच",
@@ -1644,7 +1663,10 @@
           "styles/ipad-sketch/showcase/serif-OFL.txt",
           "styles/ipad-sketch/showcase/caveat.woff2",
           "styles/ipad-sketch/starter/fonts/OFL.txt"
-        ]
+        ],
+        "pinned_files": {
+          "styles/ipad-sketch/showcase/jacket.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "public_assets": "styles/ipad-sketch/demo-assets.json",
       "name_ja": "タブレット・スケッチ解説",
@@ -2177,7 +2199,10 @@
           "styles/woodcut/showcase/fell.woff2",
           "styles/woodcut/showcase/fell-small-caps.woff2",
           "styles/woodcut/starter/fonts/OFL-IMFell.txt"
-        ]
+        ],
+        "pinned_files": {
+          "styles/woodcut/showcase/headland.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "name_ja": "簀の目紙の木版画",
       "name_hi": "लेड पेपर पर वुडकट",
@@ -2326,7 +2351,10 @@
           "styles/scale-zoom/starter/fonts/OFL.txt"
         ],
         "card_action_ja": "土星の環へ飛び込む",
-        "card_action_hi": "छल्लों के भीतर उड़ें"
+        "card_action_hi": "छल्लों के भीतर उड़ें",
+        "pinned_files": {
+          "styles/scale-zoom/showcase/saturn.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "name_ja": "スケール・ズーム",
       "name_hi": "स्केल ज़ूम",
@@ -3026,7 +3054,11 @@
         "card_action_ja": "分子標本を回す",
         "card_action_hi": "नमूने को घुमाएँ",
         "readme_action_ja": "分子ステージを開く",
-        "readme_action_hi": "मॉलिक्यूलर स्टेज खोलें"
+        "readme_action_hi": "मॉलिक्यूलर स्टेज खोलें",
+        "pinned_files": {
+          "styles/molecular-stage/showcase/assembly.bin": "e11acc4c356e9998dc177b672b66b4552f6343b9",
+          "styles/molecular-stage/showcase/client.bin": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+        }
       },
       "name_ja": "モレキュラー・ステージ（分子劇場）",
       "name_hi": "मॉलिक्यूलर स्टेज",
