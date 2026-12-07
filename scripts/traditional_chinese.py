@@ -26,6 +26,8 @@ def traditional_copy(value):
         return {key: traditional_copy(item) for key, item in value.items()}
     if isinstance(value, list):
         return [traditional_copy(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(traditional_copy(item) for item in value)
     return traditional(value) if isinstance(value, str) else value
 
 

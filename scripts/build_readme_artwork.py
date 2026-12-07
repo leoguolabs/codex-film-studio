@@ -61,9 +61,9 @@ def find_font(explicit, candidates, required=True):
     return None
 
 
-def fit_font(draw, text, path, size, width):
+def fit_font(draw, text, path, size, width, index=0):
     while size > 12:
-        font = ImageFont.truetype(path, size)
+        font = ImageFont.truetype(path, size, index=index)
         if draw.textlength(text, font=font) <= width:
             return font
         size -= 1
@@ -233,13 +233,15 @@ def cover(sources, language, fonts):
     font_key = {'en': 'latin', 'zh': 'cjk', LANGUAGE: 'cjk', 'ja': 'ja', 'hi': 'hi'}[language]
     small_path = fonts.get(font_key) or fonts['cjk']
     disp_path = fonts['display'] if language == 'en' else small_path
-    small = ImageFont.truetype(small_path, 18)
+    cjk_index = {'Songti.ttc': 2, 'NotoSerifCJK-Regular.ttc': 3}.get(Path(small_path).name, 0)
+    index = cjk_index if language == LANGUAGE else 0
+    small = ImageFont.truetype(small_path, 18, index=index)
     draw.line((52, 58, 1388, 58), fill='#53605a')
     draw.text((54, 22), 'CODEX FILM STUDIO', font=ImageFont.truetype(fonts['latin'], 17), fill='#c3ccc0')
     draw.text((1388, 22), copy['library'], font=small, fill='#c3ccc0', anchor='ra')
     draw.text((54, 94), copy['eyebrow'], font=small, fill=GOLD)
     display_size = 94 if language == 'en' else 80 if language in ('ja', 'hi') else 87
-    display = fit_font(draw, max(copy['lines'], key=len), disp_path, display_size, 690)
+    display = fit_font(draw, max(copy['lines'], key=len), disp_path, display_size, 690, index=index)
     for y, line in zip((143, 244), copy['lines']):
         draw.text((48, y), line, font=display, fill=PAPER)
     draw.line((56, 362, 116, 362), fill=GOLD, width=4)
