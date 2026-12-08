@@ -86,7 +86,7 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(url,urls)
                 self.assertIn(url,[a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(home.attrs('nav', **{'data-locale-section': 'navigation'})), 1)
-                for route in [SELECTION_PATH, 'tools/style-finder/', 'tools/srt-retimer/']:
+                for route in [SELECTION_PATH, 'tools/style-finder/']:
                     self.assertIn(base + prefix + route, [a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(page.attrs('h1')),1)
                 self.assertEqual(page.attrs('link',rel='canonical')[0]['href'],url)
@@ -369,7 +369,7 @@ class SearchTests(unittest.TestCase):
                                           'ja':base+'ja/','hi':base+'hi/','x-default':base})
             paired=[u for u,links in nodes.items() if links]
             for section in [SELECTION_PATH, 'guides/make-a-film-with-codex/', 'cases/whiteboard-rebuild/',
-                            'tools/style-finder/', 'tools/srt-retimer/']:
+                            'tools/style-finder/']:
                 self.assertTrue(nodes[base + section], section)
             for url in paired:
                 links=nodes[url]

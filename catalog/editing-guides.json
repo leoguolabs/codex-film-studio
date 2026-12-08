@@ -687,13 +687,9 @@
           "heading": "Codex Film Studio vs black-box AI video generators (Runway, Sora, Kling)",
           "paragraphs": [
             "Diffusion video models generate impressive 5–10 second cinematic clips, yet they struggle with crisp on-screen text, factual diagrams, consistent pacing across a 90-second script, and surgical revisions. Changing one word in the voiceover usually means regenerating the whole shot.",
-            "With Codex Film Studio, every title, chart, puppet joint and subtitle cue is deterministic and editable. Need to trim 3 seconds off the intro, adjust a diagram label or switch from 16:9 to 9:16 vertical? Update the local project and re-render—or use our free SRT Subtitle Retimer to re-sync captions instantly."
+            "With Codex Film Studio, every title, chart, puppet joint and subtitle cue is deterministic and editable. Need to trim 3 seconds off the intro, adjust a diagram label or switch from 16:9 to 9:16 vertical? Update the local project and re-render."
           ],
           "links": [
-            {
-              "label": "Free SRT Subtitle Retimer & Sync Tool",
-              "href": "{home}tools/srt-retimer/"
-            },
             {
               "label": "How to edit a video with Codex, subtitles and music",
               "href": "{home}guides/how-to-edit-a-video-with-codex/"
@@ -771,13 +767,9 @@
           "heading": "Codex Film Studio 对比黑盒 AI 视频工具（Runway / Sora / 可灵）",
           "paragraphs": [
             "黑盒扩散模型擅长生成短时视觉奇观，但在 60–120 秒的知识讲解、准确图表文字、多镜头角色一致性和局部修改上痛点明显——改一句旁白往往得整段抽卡重生成。",
-            "在 Codex Film Studio 中，标题、图表、影人关节与字幕时间轴全部确定可控。剪掉片头 3 秒或修改字幕只需在本地工程微调重渲染，也可以直接使用本站免费 SRT 字幕时间轴重对齐工具秒级完成字幕平移。"
+            "在 Codex Film Studio 中，标题、图表、影人关节与字幕时间轴全部确定可控。剪掉片头 3 秒或修改字幕只需在本地工程调整后重新渲染。"
           ],
           "links": [
-            {
-              "label": "免费在线 SRT 字幕重对齐工具",
-              "href": "{home}tools/srt-retimer/"
-            },
             {
               "label": "用已有素材剪片、加字幕和配乐指南",
               "href": "{home}guides/how-to-edit-a-video-with-codex/"
@@ -855,13 +847,9 @@
           "heading": "ブラックボックス型 AI 動画生成ツール（Runway / Sora）との比較",
           "paragraphs": [
             "拡散型動画モデルは短い映像表現に優れますが、正確な文字・図解・90 秒規模の一貫性・1 カットだけの修正には不向きです。",
-            "Codex Film Studio ならタイトルも字幕も確定的に編集でき、冒頭カット後の字幕ずれも無料の SRT 字幕タイミング調整ツールで即座に再同期できます。"
+            "Codex Film Studio ならタイトルも字幕もローカルで編集できます。"
           ],
           "links": [
-            {
-              "label": "無料 SRT 字幕タイミング調整ツールを使う",
-              "href": "{home}tools/srt-retimer/"
-            },
             {
               "label": "既存映像の編集・字幕・BGM ガイド",
               "href": "{home}guides/how-to-edit-a-video-with-codex/"
@@ -939,13 +927,9 @@
           "heading": "ब्लैक-बॉक्स AI वीडियो टूल्स (Runway, Sora) से तुलना",
           "paragraphs": [
             "ब्लैक-बॉक्स मॉडल छोटे विज़ुअल क्लिप तो बना देते हैं, लेकिन सटीक टेक्स्ट, आरेख और एक ही सीन में छोटे बदलाव करना कठिन होता है।",
-            "Codex Film Studio में हर सीन और सबटाइटल नियंत्रित व संपादन-योग्य होता है — और वीडियो ट्रिम करने के बाद आप हमारे मुफ़्त SRT सबटाइटल रीटाइमर टूल से तुरंत कैप्शन सिंक कर सकते हैं।"
+            "Codex Film Studio में हर सीन और सबटाइटल नियंत्रित व संपादन-योग्य होता है।"
           ],
           "links": [
-            {
-              "label": "मुफ़्त SRT सबटाइटल रीटाइमर और सिंक टूल",
-              "href": "{home}tools/srt-retimer/"
-            },
             {
               "label": "मौजूदा वीडियो एडिट और सबटाइटल सिंक गाइड",
               "href": "{home}guides/how-to-edit-a-video-with-codex/"

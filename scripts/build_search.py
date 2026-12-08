@@ -633,7 +633,6 @@ def render_selection(groups, content, base, prefix, lang, date, revision):
                        'line-cutaway', ui['caption'], 'catalog/style-selection.json', items)
 
 
-SRT_TOOL_PATH = 'tools/srt-retimer/'
 STYLE_FINDER_PATH = 'tools/style-finder/'
 
 STYLE_FINDER_COPY = {
@@ -670,7 +669,6 @@ STYLE_FINDER_COPY = {
         'count': '{n} matching styles',
         'how_h': 'Works with any coding agent that reads files and runs commands',
         'how_p': 'Clone the Codex Film Studio repository locally and open it in OpenAI Codex, Claude Code, Cursor, Windsurf, or Gemini CLI. Paste the generated brief above: the agent reads AGENTS.md, DIRECTOR.md, TECHNIQUE.md and the chosen style guide, creates an independent project outside the repo, renders the MP4, inspects stills and audio sync, and delivers the editable project.',
-        'next_srt': 'Free SRT Subtitle Retimer & Time-Shift Tool',
         'next_compare': 'Compare AI Coding Agents vs Remotion, Manim & AI Video Generators',
         'next_make': 'Complete guide: make animated videos with any coding agent',
     },
@@ -707,7 +705,6 @@ STYLE_FINDER_COPY = {
         'count': '共匹配 {n} 种风格',
         'how_h': '支持所有能读写文件并执行命令的 AI Agent',
         'how_p': '在本地克隆 Codex Film Studio 仓库后，使用 OpenAI Codex、Claude Code、Cursor、Windsurf 或 Gemini CLI 打开仓库目录，直接粘贴上方生成的制作简报。Agent 会自动阅读 AGENTS.md 与所选风格规范，在仓库外创建独立工程并交付 MP4 与可编辑源码。',
-        'next_srt': '免费在线 SRT 字幕时间轴重对齐工具',
         'next_compare': 'AI Coding Agent 对比 Remotion、Manim 与黑盒 AI 视频工具',
         'next_make': '完整教程：用任意 AI Coding Agent 制作动画视频',
     },
@@ -744,7 +741,6 @@ STYLE_FINDER_COPY = {
         'count': '{n} 件のスタイルが一致',
         'how_h': 'あらゆるコーディング Agent で動作します',
         'how_p': 'リポジトリをクローンして OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI のいずれかで開き、上のプロンプトを貼り付けるだけで、独立プロジェクトの構築から MP4 レンダリングと品質チェックまで自動実行されます。',
-        'next_srt': '無料 SRT 字幕タイミング調整ツール',
         'next_compare': 'AI コーディング Agent 動画制作 vs Remotion・Manim・AI動画生成',
         'next_make': '完全ガイド：AI コーディング Agent でアニメーション動画を制作する',
     },
@@ -781,7 +777,6 @@ STYLE_FINDER_COPY = {
         'count': '{n} मिलती-जुलती शैलियाँ',
         'how_h': 'हर कोडिंग एजेंट के साथ काम करता है',
         'how_p': 'रिपॉज़िटरी क्लोन कर OpenAI Codex, Claude Code, Cursor, Windsurf या Gemini CLI में खोलें और ऊपर दिया गया प्रॉम्प्ट पेस्ट करें। एजेंट स्वतंत्र प्रोजेक्ट बनाकर MP4 और संपादन-योग्य फ़ाइलें डिलीवर करता है।',
-        'next_srt': 'मुफ़्त SRT सबटाइटल रीटाइमर टूल',
         'next_compare': 'AI कोडिंग एजेंट्स बनाम Remotion, Manim और AI वीडियो जनरेटर',
         'next_make': 'पूरी गाइड: किसी भी कोडिंग एजेंट से एनिमेटेड वीडियो कैसे बनाएँ',
     },
@@ -979,7 +974,6 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 <section class="tool-notes">
   <div><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></div>
   <ul>
-    <li><a href="{home}{SRT_TOOL_PATH}"><span>{escape(c['next_srt'])}</span><span aria-hidden="true">→</span></a></li>
     <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/"><span>{escape(c['next_compare'])}</span><span aria-hidden="true">→</span></a></li>
     <li><a href="{home}guides/make-a-film-with-codex/"><span>{escape(c['next_make'])}</span><span aria-hidden="true">→</span></a></li>
   </ul>
@@ -1072,326 +1066,6 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
 <section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['tool_header'].format(count=len(style_items)))}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
-{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
-{tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
-    graph = schema(base, url, title, c['description'], lang, date)
-    graph.append({
-        '@type': 'WebApplication',
-        'name': c['heading'],
-        'url': url,
-        'applicationCategory': 'MultimediaApplication',
-        'operatingSystem': 'Any',
-        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
-    })
-    graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': library, 'item': home},
-        {'@type': 'ListItem', 'position': 2, 'name': c['heading'], 'item': url}]})
-    return metadata(page, title, c['description'], url, image, lang, alts, graph, image_alt=c['heading'])
-
-SRT_TOOL_COPY = {
-    'en': {
-        'local_header': 'Interactive studio tool · Runs on your device',
-        'presets': 'Quick presets',
-        'hello': 'Hello world',
-        'sample_lines': ['[Trimmed intro music]', 'Welcome to Codex Film Studio.', 'Each caption follows the audio timeline.'],
-        'heading': 'Free SRT Subtitle Retimer & Time-Shift Tool',
-        'description': 'Shift, retime and re-sync SRT subtitles in your browser after trimming a video intro or fixing FPS drift. 100% local, free and private — no upload required.',
-        'intro': 'Trimmed 3 seconds off your video intro and now every subtitle appears late? Paste or drop an .srt file below to shift all timestamps, fix frame-rate drift and download a clean renumbered SRT locally in your browser.',
-        'upload': 'Upload .srt file',
-        'sample': 'Load sample SRT',
-        'shift_label': 'Time shift (seconds, e.g. -3.500 or +1.250)',
-        'scale_label': 'Speed / FPS scale (1.000 = no drift)',
-        'drop_label': 'Drop cues ending before 00:00:00,000 and renumber',
-        'input_label': 'Original SRT subtitles',
-        'output_label': 'Retimed SRT output',
-        'copy': 'Copy retimed SRT',
-        'download': 'Download .srt',
-        'copied': 'Copied to clipboard.',
-        'stats': 'Cues: {kept} kept · {dropped} dropped · shift {shift}s · scale ×{scale}',
-        'how_h': 'How to retime subtitles after trimming the start of a video',
-        'how_p': 'Measure the exact intro duration you cut (for example, 3.250 seconds), enter -3.250 in Time shift, and keep “Drop cues ending before 00:00:00,000” enabled. All timestamps shift backward cleanly, any cue completely inside the trimmed intro is removed, and remaining cues are clamped at 00:00:00,000 and renumbered sequentially.',
-        'fps_h': 'Fixing progressive subtitle drift (23.976 fps vs 24 fps / 25 fps)',
-        'fps_p': 'If subtitles start in sync but drift later in the film, set Speed / FPS scale: use 0.999 for 23.976→24 fps, 1.001 for 24→23.976 fps, or 1.04167 for 25→24 fps. Everything runs locally in JavaScript with zero server uploads.',
-        'next_compare': 'Compare Codex Film Studio vs Remotion, Manim & AI video generators',
-        'next_edit': 'Read the full guide: edit video, subtitles and music with Codex',
-        'next_make': 'Make a narrated animated film with Codex (76 open-source styles)',
-    },
-    'zh': {
-        'local_header': '交互工具 · 在本机运行',
-        'presets': '常用预设',
-        'hello': '你好，世界',
-        'sample_lines': ['[已剪短的片头音乐]', '欢迎来到 Codex Film Studio。', '每条字幕都跟随音频时间轴。'],
-        'heading': '免费在线 SRT 字幕时间轴重对齐工具（批量平移与防漂移）',
-        'description': '剪掉视频片头后字幕全部延迟？纯本地免费 SRT 字幕时间轴批量平移、帧率倍速校准与自动重编号工具，无需上传文件，浏览器内秒级完成。',
-        'intro': '剪掉片头 3 秒后，整条字幕和旁白全错位了？直接上传或粘贴 .srt 字幕，输入正负偏移秒数或倍速系数，在浏览器本地一键重对齐并下载，文件不经过任何服务器。',
-        'upload': '选择 .srt 文件',
-        'sample': '载入示例字幕',
-        'shift_label': '时间平移（秒，例如剪掉 3.5 秒片头填 -3.500，延迟填 +1.250）',
-        'scale_label': '倍速 / 帧率缩放系数（默认 1.000 不缩放）',
-        'drop_label': '自动剔除早于 00:00:00,000 的字幕并重新编号',
-        'input_label': '原始 SRT 字幕内容',
-        'output_label': '重对齐后的 SRT 输出',
-        'copy': '复制结果 SRT',
-        'download': '下载 .srt 文件',
-        'copied': '已复制到剪贴板。',
-        'stats': '字幕条数：保留 {kept} 条 · 剔除 {dropped} 条 · 平移 {shift} 秒 · 缩放 ×{scale}',
-        'how_h': '剪掉片头后，怎么让字幕和旁白重新对齐？',
-        'how_p': '记录你在剪辑或 FFmpeg 中裁掉的精确片头时长（例如 3.250 秒），在“时间平移”中输入 -3.250 并勾选自动剔除早于 00:00:00,000 的字幕。工具会自动将所有时间轴前移、清理被裁掉的片头字幕、把跨零点字幕截断至 00:00:00,000 并重新连续编号。',
-        'fps_h': '解决越往后越不同步（23.976 / 24 / 25 fps 帧率漂移）',
-        'fps_p': '如果开头对齐但越往后越偏，可以调整倍速/帧率缩放系数：23.976→24 fps 填 0.999，24→23.976 fps 填 1.001，25→24 fps 填 1.04167。全部计算在浏览器本地执行，保护隐私且支持离线使用。',
-        'next_compare': '对比 Codex Film Studio、Remotion、Manim 与 AI 视频工具',
-        'next_edit': '阅读完整教程：用 Codex 剪辑视频、对齐字幕与配乐',
-        'next_make': '用 Codex 与 76 种开源风格制作可编辑动画影片',
-    },
-    'ja': {
-        'local_header': '制作ツール · 端末上で処理',
-        'presets': 'よく使う設定',
-        'hello': 'こんにちは、世界',
-        'sample_lines': ['［短く編集したイントロ音楽］', 'Codex Film Studio へようこそ。', '各字幕は音声のタイムラインに合わせて表示されます。'],
-        'heading': '無料 SRT 字幕タイミング調整・再同期ツール（ブラウザ完結）',
-        'description': '動画の冒頭カット後の字幕ずれやフレームレート誤差をブラウザ上で瞬時に補正。サーバー送信なしの完全ローカル処理で SRT 字幕を一括シフト・再採番できます。',
-        'intro': '動画の冒頭を数秒カットして字幕がずれていませんか？.srt ファイルを読み込むか貼り付けて秒数を入力するだけで、一括シフト・フレームレート補正・連番振り直しをローカルで完了できます。',
-        'upload': '.srt ファイルを選択',
-        'sample': 'サンプル SRT を読込',
-        'shift_label': '時間シフト（秒：冒頭カットは -3.500、遅延は +1.250）',
-        'scale_label': '速度 / FPS 倍率（通常は 1.000）',
-        'drop_label': '00:00:00,000 より前に終わる字幕を除外して再採番する',
-        'input_label': '元の SRT 字幕',
-        'output_label': '調整後の SRT 出力',
-        'copy': '調整後 SRT をコピー',
-        'download': '.srt をダウンロード',
-        'copied': 'クリップボードにコピーしました。',
-        'stats': '字幕数：保持 {kept} 件 · 除外 {dropped} 件 · シフト {shift} 秒 · 倍率 ×{scale}',
-        'how_h': '冒頭をトリミングした後に字幕をナレーションへ再同期する方法',
-        'how_p': 'カットした冒頭の長さ（例：3.250 秒）を負の値 -3.250 として入力してください。全タイムスタンプが前にずれ、カット範囲内の字幕は自動的に除外されて 1 番から再採番されます。',
-        'fps_h': '徐々にずれるフレームレート誤差（23.976 / 24 / 25 fps）の補正',
-        'fps_p': '後半になるほどずれる場合は倍率欄に 0.999（23.976→24 fps）や 1.04167（25→24 fps）を入力します。処理はすべてブラウザ内 JavaScript で完結します。',
-        'next_compare': 'Codex Film Studio と Remotion・Manim・AI動画生成ツールの比較',
-        'next_edit': 'Codex で動画編集・字幕付け・BGM ミックスを行うガイド',
-        'next_make': '76 種類のオープンソーススタイルで Codex 動画を制作する',
-    },
-    'hi': {
-        'local_header': 'इंटरैक्टिव टूल · आपके डिवाइस पर चलता है',
-        'presets': 'त्वरित सेटिंग',
-        'hello': 'नमस्ते, दुनिया',
-        'sample_lines': ['[छोटा किया गया शुरुआती संगीत]', 'Codex Film Studio में आपका स्वागत है।', 'हर सबटाइटल ऑडियो की टाइमलाइन के साथ चलता है।'],
-        'heading': 'मुफ़्त SRT सबटाइटल रीटाइमर और टाइम-शिफ़्ट टूल',
-        'description': 'वीडियो का इंट्रो ट्रिम करने के बाद SRT सबटाइटल को अपने ब्राउज़र में तुरंत री-सिंक करें। 100% लोकल, मुफ़्त और प्राइवेट — कोई फ़ाइल अपलोड नहीं।',
-        'intro': 'क्या वीडियो के शुरुआती कुछ सेकंड काटने के बाद सारे सबटाइटल देर से दिख रहे हैं? नीचे अपनी .srt फ़ाइल चुनें या पेस्ट करें, सेकंड में शिफ़्ट भरें और तुरंत री-सिंक किया हुआ SRT डाउनलोड करें।',
-        'upload': '.srt फ़ाइल चुनें',
-        'sample': 'सैंपल SRT लोड करें',
-        'shift_label': 'टाइम शिफ़्ट (सेकंड, जैसे -3.500 या +1.250)',
-        'scale_label': 'स्पीड / FPS स्केल (सामान्य: 1.000)',
-        'drop_label': '00:00:00,000 से पहले समाप्त होने वाले कैप्शन हटाएँ और पुनः क्रमांकित करें',
-        'input_label': 'मूल SRT सबटाइटल',
-        'output_label': 'रीटाइम किया गया SRT आउटपुट',
-        'copy': 'रीटाइम SRT कॉपी करें',
-        'download': '.srt डाउनलोड करें',
-        'copied': 'क्लिपबोर्ड पर कॉपी हो गया।',
-        'stats': 'कैप्शन: {kept} रखे गए · {dropped} हटाए गए · शिफ़्ट {shift}s · स्केल ×{scale}',
-        'how_h': 'वीडियो का शुरुआती हिस्सा काटने के बाद सबटाइटल कैसे रीटाइम करें',
-        'how_p': 'जितने सेकंड का इंट्रो काटा गया है (उदाहरण के लिए 3.250 सेकंड), उसे ऋणात्मक मान -3.250 के रूप में दर्ज करें। सभी टाइमस्टैम्प एक साथ पीछे खिसक जाएँगे और शेष कैप्शन क्रम से पुनः क्रमांकित हो जाएँगे।',
-        'fps_h': 'फ़्रेम-रेट ड्रिफ़्ट (23.976 / 24 / 25 fps) कैसे ठीक करें',
-        'fps_p': 'यदि वीडियो के अंत तक सबटाइटल धीरे-धीरे खिसकते हैं, तो स्पीड/FPS स्केल बदलें (जैसे 23.976→24 fps के लिए 0.999)। सारी प्रक्रिया आपके ब्राउज़र में लोकल चलती है।',
-        'next_compare': 'Codex Film Studio बनाम Remotion, Manim और AI वीडियो टूल्स',
-        'next_edit': 'Codex से वीडियो एडिट, सबटाइटल और संगीत सिंक करने की गाइड',
-        'next_make': '76 ओपन-सोर्स शैलियों के साथ Codex फ़िल्म बनाएँ',
-    },
-}
-
-
-def render_srt_retimer(base, prefix, lang, date, revision):
-    c = with_traditional_copy(SRT_TOOL_COPY)[lang]
-    ui = with_traditional_copy(GUIDE_UI)[lang]
-    home = base + LANG_PREFIX.get(lang, '')
-    url = home + SRT_TOOL_PATH
-    title = c['heading'] + ' | Codex Film Studio'
-    alts = all_alternates(base, SRT_TOOL_PATH)
-    version = '?v=' + revision if revision else ''
-    image = f'{base}docs/readme/frames/caption-news.jpg'
-    library = ui['library']
-    stats_tpl = json.dumps(c['stats'], ensure_ascii=False)
-    copied_msg = json.dumps(c['copied'], ensure_ascii=False)
-    intervals = ['00:00:00,500 --> 00:00:02,800', '00:00:03,000 --> 00:00:06,400',
-                 '00:00:06,600 --> 00:00:10,250']
-    sample = '\n\n'.join(f'{i}\n{interval}\n{line}' for i, (interval, line)
-                         in enumerate(zip(intervals, c['sample_lines']), 1))
-    tool_html = f"""<style>
-.tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
-.tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
-.tool-hero h1{{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;max-width:26ch}}
-.tool-hero .tool-intro{{font-size:16px;line-height:1.7;color:var(--muted);max-width:74ch;margin:0 0 12px}}
-.srt-workbench{{background:var(--panel);border:1px solid #b5c7a038;border-radius:10px;padding:20px;margin-bottom:48px;display:flex;flex-direction:column;gap:18px}}
-.srt-bar{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}}
-.srt-btn-group{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
-.srt-btn,.srt-upload{{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:6px;border:1px solid #b5c7a047;background:#223028;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;transition:border-color .15s,background .15s}}
-.srt-btn:hover,.srt-upload:hover{{border-color:var(--green);background:#2d3f34}}
-.srt-btn.primary{{background:var(--accent);border-color:var(--accent);color:#141a17;font-weight:700}}
-.srt-btn.primary:hover{{background:#f4b098}}
-.srt-presets{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
-.srt-preset{{padding:5px 10px;border-radius:999px;border:1px solid #ffffff1c;background:#09110d;color:var(--muted);font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}}
-.srt-preset:hover{{border-color:var(--accent);color:var(--ink)}}
-.srt-controls{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}}
-.srt-controls label{{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}}
-.srt-controls input[type=number]{{width:100%;padding:10px 12px;border-radius:6px;border:1px solid #b5c7a047;background:#09110d;color:var(--ink);font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}}
-.srt-controls input[type=number]:focus{{outline:none;border-color:var(--accent)}}
-.srt-check-row{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}}
-.srt-check{{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);cursor:pointer}}
-.srt-stats{{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);margin:0}}
-.srt-io{{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
-.srt-pane{{display:flex;flex-direction:column;background:#09110d;border:1px solid var(--line);border-radius:8px;overflow:hidden}}
-.srt-pane-head{{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:#0e1713;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}}
-.srt-pane textarea{{width:100%;min-height:320px;padding:14px;border:0;background:transparent;color:#e6eee0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;outline:none}}
-.tool-notes{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:28px;padding:36px 0 64px;border-top:1px solid var(--line)}}
-.tool-notes h2{{font-family:var(--serif);font-size:clamp(20px,2vw,26px);margin:0 0 10px}}
-.tool-notes p{{color:var(--muted);font-size:14px;line-height:1.8;margin:0}}
-.tool-notes ul{{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}}
-.tool-notes li a{{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;transition:border-color .15s,color .15s}}
-.tool-notes li a:hover{{border-color:var(--accent);color:var(--accent)}}
-@media(max-width:900px){{.srt-io,.tool-notes{{grid-template-columns:1fr}}}}
-</style>
-<section class="srt-workbench" aria-label="{escape(c['heading'])}">
-  <div class="srt-bar">
-    <div class="srt-btn-group">
-      <label class="srt-upload">{escape(c['upload'])}<input id="srt-file" type="file" accept=".srt,text/plain" hidden></label>
-      <button type="button" id="srt-sample" class="srt-btn">{escape(c['sample'])}</button>
-    </div>
-    <div class="srt-presets" id="srt-presets" role="group" aria-label="{escape(c['presets'])}">
-      <button type="button" class="srt-preset" data-shift="-3.000" data-scale="1.000">-3.0s</button>
-      <button type="button" class="srt-preset" data-shift="-1.000" data-scale="1.000">-1.0s</button>
-      <button type="button" class="srt-preset" data-shift="1.000" data-scale="1.000">+1.0s</button>
-      <button type="button" class="srt-preset" data-shift="0.000" data-scale="0.999">23.976→24fps</button>
-      <button type="button" class="srt-preset" data-shift="0.000" data-scale="1.04167">25→24fps</button>
-    </div>
-  </div>
-  <div class="srt-controls">
-    <label>{escape(c['shift_label'])}<input id="srt-shift" type="number" step="0.05" value="-3.000"></label>
-    <label>{escape(c['scale_label'])}<input id="srt-scale" type="number" step="0.001" min="0.1" max="10" value="1.000"></label>
-  </div>
-  <div class="srt-check-row">
-    <label class="srt-check"><input id="srt-drop" type="checkbox" checked><span>{escape(c['drop_label'])}</span></label>
-    <p id="srt-stats" class="srt-stats" role="status"></p>
-  </div>
-  <div class="srt-io">
-    <div class="srt-pane">
-      <div class="srt-pane-head"><span>{escape(c['input_label'])}</span></div>
-      <textarea id="srt-in" spellcheck="false" aria-label="{escape(c['input_label'])}" placeholder="1&#10;00:00:03,200 --> 00:00:06,400&#10;{escape(c['hello'])}"></textarea>
-    </div>
-    <div class="srt-pane">
-      <div class="srt-pane-head">
-        <span>{escape(c['output_label'])}</span>
-        <div class="srt-btn-group">
-          <button type="button" id="srt-copy" class="srt-btn primary">{escape(c['copy'])}</button>
-          <button type="button" id="srt-download" class="srt-btn">{escape(c['download'])}</button>
-        </div>
-      </div>
-      <textarea id="srt-out" spellcheck="false" aria-label="{escape(c['output_label'])}" readonly></textarea>
-    </div>
-  </div>
-</section>
-<section class="tool-notes">
-  <div><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></div>
-  <div><h2>{escape(c['fps_h'])}</h2><p>{escape(c['fps_p'])}</p></div>
-  <ul>
-    <li><a href="{home}{STYLE_FINDER_PATH}"><span>{escape(with_traditional_copy(STYLE_FINDER_COPY)[lang]['heading'])}</span><span aria-hidden="true">→</span></a></li>
-    <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/"><span>{escape(c['next_compare'])}</span><span aria-hidden="true">→</span></a></li>
-    <li><a href="{home}{EDIT_PATH}"><span>{escape(c['next_edit'])}</span><span aria-hidden="true">→</span></a></li>
-    <li><a href="{home}guides/make-a-film-with-codex/"><span>{escape(c['next_make'])}</span><span aria-hidden="true">→</span></a></li>
-  </ul>
-</section>
-<script>
-(() => {{
-  const statsTpl = {stats_tpl};
-  const copiedMsg = {copied_msg};
-  const $ = id => document.getElementById(id);
-  const sample = {json.dumps(sample, ensure_ascii=False)};
-  const parseTs = s => {{
-    const m = s.trim().match(/^(\\d+):(\\d{{2}}):(\\d{{2}})[,.](\\d{{1,3}})$/);
-    if (!m) return null;
-    return (+m[1]*3600 + +m[2]*60 + +m[3])*1000 + +m[4].padEnd(3, '0');
-  }};
-  const fmtTs = ms => {{
-    const clamped = Math.max(0, Math.round(ms));
-    const h = Math.floor(clamped / 3600000);
-    const m = Math.floor((clamped % 3600000) / 60000);
-    const s = Math.floor((clamped % 60000) / 1000);
-    const r = clamped % 1000;
-    return `${{String(h).padStart(2,'0')}}:${{String(m).padStart(2,'0')}}:${{String(s).padStart(2,'0')}},${{String(r).padStart(3,'0')}}`;
-  }};
-  const run = () => {{
-    const raw = $('srt-in').value.replace(/\\r\\n?/g, '\\n').trim();
-    const shiftSec = parseFloat($('srt-shift').value) || 0;
-    const scale = parseFloat($('srt-scale').value) || 1;
-    const dropNeg = $('srt-drop').checked;
-    if (!raw) {{ $('srt-out').value = ''; $('srt-stats').textContent = ''; return; }}
-    const blocks = raw.split(/\\n\\s*\\n/);
-    const out = [];
-    let kept = 0, dropped = 0;
-    for (const blk of blocks) {{
-      const lines = blk.split('\\n');
-      const tcIdx = lines.findIndex(l => l.includes('-->'));
-      if (tcIdx < 0) continue;
-      const parts = lines[tcIdx].split('-->');
-      const start = parseTs(parts[0]);
-      const end = parseTs(parts[1].trim().split(/\\s+/)[0]);
-      if (start === null || end === null) continue;
-      const ns = start * scale + shiftSec * 1000;
-      const ne = end * scale + shiftSec * 1000;
-      if (dropNeg && ne <= 0) {{ dropped++; continue; }}
-      kept++;
-      const idxLine = dropNeg ? String(kept) : (tcIdx > 0 ? lines[0] : String(kept));
-      out.push([idxLine, `${{fmtTs(ns)}} --> ${{fmtTs(ne)}}`, ...lines.slice(tcIdx + 1)].join('\\n'));
-    }}
-    $('srt-out').value = out.join('\\n\\n') + (out.length ? '\\n' : '');
-    $('srt-stats').textContent = statsTpl
-      .replace('{{kept}}', kept)
-      .replace('{{dropped}}', dropped)
-      .replace('{{shift}}', shiftSec.toFixed(3))
-      .replace('{{scale}}', scale.toFixed(3));
-  }};
-  $('srt-presets').addEventListener('click', e => {{
-    const btn = e.target.closest('button[data-shift]');
-    if (!btn) return;
-    $('srt-shift').value = btn.dataset.shift;
-    $('srt-scale').value = btn.dataset.scale;
-    if (!$('srt-in').value.trim()) $('srt-in').value = sample;
-    run();
-  }});
-  ['srt-in','srt-shift','srt-scale','srt-drop'].forEach(id => $(id).addEventListener('input', run));
-  $('srt-drop').addEventListener('change', run);
-  $('srt-sample').addEventListener('click', () => {{ $('srt-in').value = sample; run(); }});
-  $('srt-file').addEventListener('change', e => {{
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => {{ $('srt-in').value = String(reader.result || ''); run(); }};
-    reader.readAsText(f);
-  }});
-  $('srt-copy').addEventListener('click', async () => {{
-    if (!$('srt-out').value) return;
-    await navigator.clipboard.writeText($('srt-out').value);
-    $('srt-stats').textContent = copiedMsg;
-  }});
-  $('srt-download').addEventListener('click', () => {{
-    if (!$('srt-out').value) return;
-    const blob = new Blob([$('srt-out').value], {{ type: 'application/x-subrip;charset=utf-8' }});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'retimed-subtitles.srt';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }});
-}})();
-</script>"""
-    page = f"""<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
-<link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
-<a class="skip-link" href="#guide">{ui['skip']}</a>
-<header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
-{lang_nav(alts, lang, ' · ')}</header>
-<main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['local_header'])}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
 {credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
 {tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
     graph = schema(base, url, title, c['description'], lang, date)
@@ -1721,13 +1395,6 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         'ja': 'ガイド',
         'hi': 'गाइड',
     }
-    nav_tools_label = {
-        'en': 'SRT Tool',
-        'zh': '字幕工具',
-        'zh-Hant': '字幕工具',
-        'ja': '字幕ツール',
-        'hi': 'SRT टूल',
-    }
     nav_finder_label = {
         'en': 'Style Finder',
         'zh': '风格选型器',
@@ -1751,7 +1418,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('href="./"', f'href="{url}"')
         page = page.replace(
             '<a href="#create" data-i18n="create">',
-            f'<a href="{url}{SELECTION_PATH}">{nav_guides_label[lang]}</a>\n      <a href="{url}{STYLE_FINDER_PATH}">{nav_finder_label[lang]}</a>\n      <a href="{url}{SRT_TOOL_PATH}">{nav_tools_label[lang]}</a>\n      <a href="#create" data-i18n="create">',
+            f'<a href="{url}{SELECTION_PATH}">{nav_guides_label[lang]}</a>\n      <a href="{url}{STYLE_FINDER_PATH}">{nav_finder_label[lang]}</a>\n      <a href="#create" data-i18n="create">',
             1,
         )
         page = re.sub(
@@ -1812,12 +1479,6 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         target.write_text(render_make_film(base, prefix, lang, guide_date, revision, style_urls[lang]))
         public_urls.add(base + relative)
         url_lastmod[base + relative] = guide_date
-        tool_rel = LANG_PREFIX[lang] + SRT_TOOL_PATH
-        tool_target = output / tool_rel / 'index.html'
-        tool_target.parent.mkdir(parents=True, exist_ok=True)
-        tool_target.write_text(render_srt_retimer(base, prefix, lang, guide_date, revision))
-        public_urls.add(base + tool_rel)
-        url_lastmod[base + tool_rel] = guide_date
         finder_rel = LANG_PREFIX[lang] + STYLE_FINDER_PATH
         finder_target = output / finder_rel / 'index.html'
         finder_target.parent.mkdir(parents=True, exist_ok=True)
