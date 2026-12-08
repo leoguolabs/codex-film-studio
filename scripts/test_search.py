@@ -85,6 +85,9 @@ class SearchTests(unittest.TestCase):
                 home=Document((out/prefix/'index.html').read_text())
                 self.assertIn(url,urls)
                 self.assertIn(url,[a['href'] for a in home.attrs('a')])
+                self.assertEqual(len(home.attrs('nav', **{'data-locale-section': 'navigation'})), 1)
+                for route in [SELECTION_PATH, 'tools/style-finder/', 'tools/srt-retimer/']:
+                    self.assertIn(base + prefix + route, [a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(page.attrs('h1')),1)
                 self.assertEqual(page.attrs('link',rel='canonical')[0]['href'],url)
                 self.assertEqual({a['hreflang'] for a in page.attrs('link',rel='alternate')},
@@ -271,7 +274,7 @@ class SearchTests(unittest.TestCase):
             self.assertEqual(page['video'],[{'@id':video['@id']}])
             crumbs=next(n for n in graph if n['@type']=='BreadcrumbList')['itemListElement']
             self.assertEqual([c['item'] for c in crumbs],[base,url])
-            text=' '.join(doc.text)
+            text=' '.join(''.join(doc.text).split())
             for phrase in ['Second line.','Middle part','Fixture Film · 2:05']:
                 self.assertIn(phrase,text)
             self.assertEqual(doc.attrs('meta',property='og:type')[0]['content'],'video.other')

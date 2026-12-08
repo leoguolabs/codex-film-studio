@@ -21,8 +21,16 @@ style’s existing frame sheets as they load. Reduced motion disables scroll
 scrubbing and keeps manual controls available.
 
 The first-screen style link and `#library` both jump directly to the complete
-collection. English and Chinese copy share the layout, with separate public
-URLs. The desk uses Canvas 2D and native controls.
+collection. English, Simplified Chinese, Traditional Chinese, Japanese and Hindi
+share the layout and have separate public URLs. When a visitor switches languages,
+the homepage replaces each generated `data-locale-section` with the matching
+section from the selected URL, including its links. The desk uses Canvas 2D and
+native controls.
+
+Showcase players own their translated controls. For older players and companion
+pages, `catalog/showcase-locales.json` supplies additional chapter names, image
+descriptions and interface labels. Each page receives its own entries at build
+time. Keep original dialogue transcripts marked with `data-original-transcript`.
 
 Public builds add the commit revision to homepage asset URLs, catalog requests
 and frame previews. This avoids reusing assets from the previous deployment

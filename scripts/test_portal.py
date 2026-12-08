@@ -12,11 +12,29 @@ from urllib.parse import urljoin, urlparse
 from build_pages import ROOT, build_site, fetch_showcase_bundle, rewrite_public_routes
 from fetch_demo import sha
 from style_pages import primary_page
+from showcase_languages import localized_document
 from serve_styles import (catalog_availability, local_video_overrides,
                           resolve_resource, shared_repository_root)
 
 
 class PortalTests(unittest.TestCase):
+    def test_companion_language_menu_and_dynamic_frame_labels(self):
+        # Shot buttons appear after the programme loads. Their labels must ship
+        # even when the initial HTML doesn't contain a single shot.
+        source = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Review</title><main>Frame</main></html>'
+        path = 'styles/scifi-sitcom/showcase/comparison.html'
+        for traditional in (False, True):
+            page = localized_document(source, path, '/studio/', edition=traditional)
+            self.assertLess(page.index('<meta charset'), page.index('id="showcase-copy"'))
+            self.assertEqual(set(re.findall(r'data-showcase-option="([^"]+)"', page)),
+                             {'en', 'zh', 'zh-Hant', 'ja', 'hi'})
+            rows = json.loads(re.search(r'id="showcase-copy">(.+?)</script>', page)[1])
+            self.assertEqual(rows['Home two-shot'][:3],
+                             ['家中双人镜头', '家でのツーショット', 'घर में दो पात्रों का शॉट'])
+            self.assertNotIn('One page per side', rows)
+            if traditional:
+                self.assertEqual(rows['Home two-shot'][3], '家中雙人鏡頭')
+
     def test_worktree_finds_the_main_checkout_without_machine_specific_paths(self):
         with tempfile.TemporaryDirectory() as temporary:
             original = Path(temporary) / 'original'

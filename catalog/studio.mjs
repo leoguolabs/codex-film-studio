@@ -166,13 +166,10 @@ async function setLanguage(language) {
       const metadata = 'link[rel="canonical"],link[rel="alternate"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]';
       document.head.querySelectorAll(metadata).forEach(node => node.remove());
       translated.head.querySelectorAll(metadata).forEach(node => document.head.append(node.cloneNode(true)));
-      for (const selector of ['.search-answers', '.capability-overview', '.style-selection-link']) {
-        const source = translated.querySelector(selector), target = $(selector);
-        if (source && target) target.replaceWith(source.cloneNode(true));
+      for (const source of translated.querySelectorAll('[data-locale-section]')) {
+        const selector = `[data-locale-section="${CSS.escape(source.dataset.localeSection)}"]`;
+        $(selector)?.replaceWith(source.cloneNode(true));
       }
-      const sourceTutorials = [...translated.querySelectorAll('.film-tutorial-link')];
-      const targetTutorials = [...document.querySelectorAll('.film-tutorial-link')];
-      targetTutorials.forEach((target, idx) => { if (sourceTutorials[idx]) target.replaceWith(sourceTutorials[idx].cloneNode(true)); });
       const previousHome = new URL(LANG_PATH[PAGE_LANGUAGE] ?? './', SITE_ROOT);
       document.querySelectorAll('a[href]:not([data-language], [href^="#"])').forEach(link => {
         const target = new URL(link.href);
@@ -207,6 +204,7 @@ async function setLanguage(language) {
     if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(node => node.setAttribute('aria-label', t(node.dataset.i18nAria)));
   searchInput.placeholder = t('search');
   searchInput.setAttribute('aria-label', t('search'));
   $('.filters').setAttribute('aria-label',t('filterLabel'));
@@ -217,6 +215,8 @@ async function setLanguage(language) {
   $('#compare-dialog .dialog-close').setAttribute('aria-label', t('compareClose'));
   try { localStorage.setItem('film-studio-language',language); } catch { /* Private browsing can disable storage. */ }
   if (!PAGE_LANGUAGE) { const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(history.state,'',url); }
+  const retry = styleGrid.querySelector('[data-retry-collection]');
+  if (retry) retry.textContent = t('retryCollection');
   if (state.catalog) {
     renderStyles();
     deskController?.localize();
@@ -302,8 +302,8 @@ function renderStyles() {
       matches.push({ entry, score: 0 });
       continue;
     }
-    const names = normalizeSearch([entry.name, entry.name_zh, entry.name_ja, entry.name_hi, entry.id].filter(Boolean).join(' '));
-    const descriptions = normalizeSearch([entry.description, entry.description_zh, entry.description_ja, entry.description_hi].filter(Boolean).join(' '));
+    const names = normalizeSearch([entry.id, ...LANGUAGES.map(lang => lang === 'en' ? entry.name : entry[`name_${lang}`])].filter(Boolean).join(' '));
+    const descriptions = normalizeSearch([entry.description, ...LANGUAGES.map(lang => entry[`description_${lang}`])].filter(Boolean).join(' '));
     const labels = tags.flatMap(tag => LANGUAGES.map(l => copy[l]?.[tag]).filter(Boolean));
     const haystack = [names, descriptions, normalizeSearch(labels.join(' '))].join(' ');
     if (!terms.every(term => haystack.includes(term))) continue;
@@ -524,8 +524,8 @@ $('#style-dialog').addEventListener('click',event => {
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeStyle();
 });
 function pathLanguage() {
-  for (const lang of ['zh', 'ja', 'hi']) {
-    if (location.pathname === new URL(`${lang}/`, SITE_ROOT).pathname) return lang;
+  for (const lang of LANGUAGES) {
+    if (location.pathname === new URL(LANG_PATH[lang], SITE_ROOT).pathname) return lang;
   }
   return 'en';
 }
@@ -582,7 +582,7 @@ async function loadCollection() {
     } else if (styleIds.has(params.get('style'))) showStyle(params.get('style'));
   } catch (error) {
     console.error(error);
-    if (!styleGrid.querySelector('article')) styleGrid.innerHTML = `<p class="empty-state">${t('loadFailed')} <a href="${REPO}/blob/main/styles/README.md">↗</a></p>`;
+    if (!styleGrid.querySelector('article')) styleGrid.innerHTML = `<p class="empty-state"><span data-i18n="loadFailed">${t('loadFailed')}</span> <a href="${REPO}/blob/main/styles/README.md">↗</a></p>`;
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.textContent = t('retryCollection');

@@ -10,7 +10,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer
 import subprocess
 from urllib.parse import unquote, urlsplit
-from showcase_languages import (LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
+from showcase_languages import (showcase_documents, LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
                                 localized_document, localized_source)
 from style_pages import add_style_notes, primary_page
 from traditional_chinese import with_traditional_copy
@@ -179,6 +179,7 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
     catalog = json.loads((root / 'styles.json').read_text())
     local_videos, replacements = local_video_overrides(root, catalog, media_root, retained_root)
     style_entries = {primary_page(style): style for style in catalog['styles'] if primary_page(style)}
+    registered_pages = set(showcase_documents(catalog))
     notes = json.loads((root / 'catalog/search-content.json').read_text()) if style_entries else {}
 
     class Handler(media_server.MediaHandler):
@@ -189,6 +190,13 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
                 return self.send_content(
                     json.dumps(catalog_availability(root, self.catalog, media_root, retained_root)),
                     'application/json; charset=utf-8')
+            if route == '/catalog/desk-reel.json':
+                reel = json.loads((root / 'catalog/desk-reel.json').read_text())
+                try:
+                    reel = with_traditional_copy(reel)
+                except ModuleNotFoundError:
+                    pass
+                return self.send_content(json.dumps(reel, ensure_ascii=False), 'application/json; charset=utf-8')
             if route == '/styles.json':
                 try:
                     catalog_copy = with_traditional_copy(self.catalog)
@@ -217,7 +225,7 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
                     entry = style_entries.get(route.lstrip('/'))
                     if entry:
                         document = add_style_notes(document, entry, notes[entry['id']], '/')
-                    is_page = self.resource.suffix == '.html' and LANGUAGE_CONTROL.search(document)
+                    is_page = self.resource.suffix == '.html' and (route.lstrip('/') in registered_pages or LANGUAGE_CONTROL.search(document))
                     shared = route.startswith('/catalog/') and self.resource.name in SHARED_ASSETS
                     if variant and not (is_page or ((is_showcase or shared) and self.resource.suffix in TEXT_ASSETS)):
                         self.send_error(404, 'Traditional Chinese edition is unavailable')

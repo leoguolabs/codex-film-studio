@@ -75,10 +75,9 @@ def prepare_public_document(text, mounts, base_path, web_preview=False):
     home = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     notice = ('<aside style="padding:10px 18px;background:#eee7d8;color:#343258;'
               'font:14px/1.6 system-ui">'
-              f'<a style="color:inherit" href="{home}">All styles / 全部风格 / 全スタイル / सभी शैलियाँ</a> · Online edition · '
-              'Films and review images are web previews. Full-resolution originals '
-              'and review records remain in the local production. '
-              '线上版为网络预览，原始分辨率素材和审阅记录保留在本地工程。</aside>')
+              f'<a style="color:inherit" href="{home}">All styles</a> · <span>Online edition</span> · '
+              '<span>Films and review images are web previews. Full-resolution originals '
+              'and review records remain in the local production.</span></aside>')
     # Keep the finished film first; preview provenance belongs below the player.
     if '</body>' in text:
         return text.replace('</body>', notice + '</body>', 1)
@@ -317,6 +316,8 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             for asset in ['agent-start.mjs', 'studio-header.css', 'brand.css', 'brand/studio-logo.svg']:
                 html = html.replace(f'catalog/{asset}"', f'catalog/{asset}?{query}"')
             page.write_text(html, encoding='utf-8')
+    reel = output / "catalog/desk-reel.json"
+    reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
     build_search(output, catalog, site_origin, base_path, revision)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     publish_showcase_languages(output, catalog, prefix, revision)

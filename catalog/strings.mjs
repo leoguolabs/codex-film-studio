@@ -96,7 +96,13 @@ export default {
     "deskCollapse": "Exit full screen",
     "deskClips": "Style clips",
     "deskTransport": "Playback",
-    "deskUnavailable": "The preview could not load. Choose a style to open its sample."
+    "deskUnavailable": "The preview could not load. Choose a style to open its sample.",
+    "homeLabel": "Codex Film Studio home",
+    "navLabel": "Main navigation",
+    "languageLabel": "Language",
+    "creatorLabel": "@LeoGuoLabs on X",
+    "fallbackIntro": "Open this repository in your coding Agent and describe your film.",
+    "fallbackPrompt": "Use the midcentury-cartoon style to make a film about [subject]. Handle project setup, production and review, then deliver the MP4 and editable project."
   },
   "zh": {
     "lightTheme": "浅色主题",
@@ -194,7 +200,13 @@ export default {
     "deskCollapse": "退出全屏",
     "deskClips": "风格镜头",
     "deskTransport": "播放控制",
-    "deskUnavailable": "预览暂时无法播放，可以选择风格并打开样片。"
+    "deskUnavailable": "预览暂时无法播放，可以选择风格并打开样片。",
+    "homeLabel": "Codex Film Studio 首页",
+    "navLabel": "主导航",
+    "languageLabel": "语言",
+    "creatorLabel": "X 上的 @LeoGuoLabs",
+    "fallbackIntro": "在编程 Agent 中打开这个仓库，描述你想制作的影片。",
+    "fallbackPrompt": "请用 midcentury-cartoon 风格制作关于[主题]的影片，完成项目创建、制作与检查，交付 MP4 和可编辑工程。"
   },
   "zh-Hant": {
     "lightTheme": "淺色主題",
@@ -292,7 +304,13 @@ export default {
     "deskCollapse": "退出全屏",
     "deskClips": "風格鏡頭",
     "deskTransport": "播放控制",
-    "deskUnavailable": "預覽暫時無法播放，可以選擇風格並開啟樣片。"
+    "deskUnavailable": "預覽暫時無法播放，可以選擇風格並開啟樣片。",
+    "homeLabel": "Codex Film Studio 首頁",
+    "navLabel": "主導覽",
+    "languageLabel": "語言",
+    "creatorLabel": "X 上的 @LeoGuoLabs",
+    "fallbackIntro": "在程式設計 Agent 中開啟這個儲存庫，描述你想製作的影片。",
+    "fallbackPrompt": "請用 midcentury-cartoon 風格製作關於[主題]的影片，完成專案建立、製作與檢查，交付 MP4 和可編輯專案。"
   },
   "ja": {
     "lightTheme": "ライトテーマ",
@@ -390,7 +408,13 @@ export default {
     "deskCollapse": "全画面を終了",
     "deskClips": "スタイルクリップ",
     "deskTransport": "再生コントロール",
-    "deskUnavailable": "プレビューを読み込めませんでした。スタイルを選んでサンプルを開いてください。"
+    "deskUnavailable": "プレビューを読み込めませんでした。スタイルを選んでサンプルを開いてください。",
+    "homeLabel": "Codex Film Studio ホーム",
+    "navLabel": "メインナビゲーション",
+    "languageLabel": "言語",
+    "creatorLabel": "X の @LeoGuoLabs",
+    "fallbackIntro": "コーディングエージェントでこのリポジトリを開き、作りたい映像を説明してください。",
+    "fallbackPrompt": "midcentury-cartoon スタイルで［テーマ］の映像を制作してください。プロジェクトの準備、制作、確認を行い、MP4 と編集可能なプロジェクトを納品してください。"
   },
   "hi": {
     "lightTheme": "लाइट थीम",
@@ -488,6 +512,12 @@ export default {
     "deskCollapse": "फ़ुल स्क्रीन बंद करें",
     "deskClips": "स्टाइल क्लिप्स",
     "deskTransport": "प्लेबैक नियंत्रण",
-    "deskUnavailable": "प्रीव्यू लोड नहीं हो सका। सैंपल खोलने के लिए कोई शैली चुनें।"
+    "deskUnavailable": "प्रीव्यू लोड नहीं हो सका। सैंपल खोलने के लिए कोई शैली चुनें।",
+    "homeLabel": "Codex Film Studio का मुखपृष्ठ",
+    "navLabel": "मुख्य नेविगेशन",
+    "languageLabel": "भाषा",
+    "creatorLabel": "X पर @LeoGuoLabs",
+    "fallbackIntro": "अपने कोडिंग एजेंट में यह रिपॉज़िटरी खोलें और अपनी फ़िल्म का विषय बताएँ।",
+    "fallbackPrompt": "midcentury-cartoon शैली में [विषय] पर फ़िल्म बनाएँ। प्रोजेक्ट तैयार करें, फ़िल्म बनाकर उसकी जाँच करें और MP4 के साथ संपादन योग्य प्रोजेक्ट दें।"
   }
 };

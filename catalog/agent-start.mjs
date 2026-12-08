@@ -63,7 +63,7 @@ const text = {
     setup: 'Haven’t cloned the studio yet?',
     setupPrompt: `Clone ${REPO}.git into a new folder without overwriting existing files. Read AGENTS.md and the codex-film skill, then help me make a film from my brief. Handle the setup and commands yourself.`,
     next: 'Describe your idea → Let the Agent produce it → Review the film and ask for changes.',
-    modeLabel: 'Film request',
+    modeLabel: 'Film request', languageLabel: 'Language',
   },
   zh: {
     eyebrow: '从想法，到影片', title: '说出想法，就能开始。',
@@ -74,7 +74,7 @@ const text = {
     setup: '还没有克隆工作室？',
     setupPrompt: `请将 ${REPO}.git 克隆到新的文件夹，不覆盖已有文件。读取 AGENTS.md 和 codex-film 技能，然后根据我的创作要求制作影片。环境准备和命令执行请你完成。`,
     next: '说出想法 → Agent 完成制作 → 看成片，再提出修改。',
-    modeLabel: '创作方式',
+    modeLabel: '创作方式', languageLabel: '语言',
   },
   'zh-Hant': {
     eyebrow: '從想法，到影片', title: '說出想法，就能開始。',
@@ -85,7 +85,7 @@ const text = {
     setup: '還沒有克隆工作室？',
     setupPrompt: `請將 ${REPO}.git 克隆到新的資料夾，不覆蓋已有檔案。讀取 AGENTS.md 和 codex-film 技能，然後根據我的創作要求製作影片。環境準備和命令執行請你完成。`,
     next: '說出想法 → Agent 完成製作 → 看成片，再提出修改。',
-    modeLabel: '創作方式',
+    modeLabel: '創作方式', languageLabel: '語言',
   },
   ja: {
     eyebrow: 'アイデアから映像へ', title: '対話から始めましょう。',
@@ -96,7 +96,7 @@ const text = {
     setup: 'まだスタジオをクローンしていませんか？',
     setupPrompt: `${REPO}.git を既存ファイルを上書きせずに新しいフォルダへクローンしてください。AGENTS.md と codex-film スキルを読み、私の企画メモから映像制作を手伝ってください。環境構築とコマンド実行はすべて自動で行ってください。`,
     next: 'アイデアを伝える → Agent が制作 → 映像を確認して修正を指示する。',
-    modeLabel: '制作モード',
+    modeLabel: '制作モード', languageLabel: '言語',
   },
   hi: {
     eyebrow: 'आपका विचार → आपकी फ़िल्म', title: 'बातचीत से शुरुआत करें।',
@@ -107,7 +107,7 @@ const text = {
     setup: 'क्या अभी तक स्टूडियो क्लोन नहीं किया है?',
     setupPrompt: `मौजूदा फ़ाइलों को ओवरराइट किए बिना ${REPO}.git को एक नए फ़ोल्डर में क्लोन करें। AGENTS.md और codex-film स्किल पढ़ें, फिर मेरे ब्रीफ़ के आधार पर फ़िल्म बनाने में मदद करें। सेटअप और कमांड स्वयं संभालें।`,
     next: 'अपना विचार बताएँ → Agent को निर्माण करने दें → फ़िल्म देखें और बदलाव बताएँ।',
-    modeLabel: 'फ़िल्म अनुरोध',
+    modeLabel: 'फ़िल्म अनुरोध', languageLabel: 'भाषा',
   },
 };
 
@@ -163,7 +163,7 @@ class FilmAgentStart extends HTMLElement {
     const setupOpen = root.querySelector('details')?.open ?? false;
     const renderVersion = this.renderVersion = (this.renderVersion ?? 0) + 1;
     root.innerHTML = `<style>${css}</style><div class="panel" lang="${HTML_LANG[language] ?? 'en'}">
-      <div class="top"><p class="eyebrow">${words.eyebrow}</p>${this.hasAttribute('language-controls') ? '<div class="languages" role="group" aria-label="Language"><button type="button" data-language="en">EN</button><button type="button" data-language="zh">简体中文</button><button type="button" data-language="zh-Hant">繁體中文</button><button type="button" data-language="ja">日本語</button><button type="button" data-language="hi">हिन्दी</button></div>' : ''}</div>
+      <div class="top"><p class="eyebrow">${words.eyebrow}</p>${this.hasAttribute('language-controls') ? `<div class="languages" role="group" aria-label="${words.languageLabel}"><button type="button" data-language="en">EN</button><button type="button" data-language="zh">简体中文</button><button type="button" data-language="zh-Hant">繁體中文</button><button type="button" data-language="ja">日本語</button><button type="button" data-language="hi">हिन्दी</button></div>` : ''}</div>
       <h3>${words.title}</h3><p>${words.intro}</p>
       <div class="modes" role="group" aria-label="${words.modeLabel}"><button type="button" data-mode="new">${words.new}</button><button type="button" data-mode="replay">${words.replay}</button></div>
       <blockquote class="film-prompt" tabindex="0"></blockquote>

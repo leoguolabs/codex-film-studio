@@ -14,7 +14,7 @@
   };
 
   function currentLang() {
-    const lang = document.documentElement.lang || '';
+    const lang = (document.documentElement.lang || '').toLowerCase();
     if (/^zh-(?:hant|tw|hk|mo)/.test(lang)) return 'zh-Hant';
     if (lang.startsWith('zh')) return 'zh';
     if (lang.startsWith('ja')) return 'ja';

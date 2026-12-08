@@ -5,6 +5,8 @@ import re
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit, urlunsplit
 
+from build_search import explicit_document
+from showcase_copy import copy_script, language_menu
 from traditional_chinese import LANGUAGE, traditional
 
 SUFFIX = '.zh-hant'
@@ -25,12 +27,13 @@ def showcase_documents(catalog):
         landing = style.get('landing')
         if landing:
             yield landing['page']
-            yield from (asset for asset in landing['assets'] if asset.endswith('.html'))
-        yield from (page['page'] for page in style.get('showcases', []))
+            yield from (asset for asset in landing.get('assets', []) if asset.endswith('.html'))
+        yield from (page['page'] for page in style.get('showcases', []) if page.get('page'))
 
 
 def localized_document(source, path, prefix, edition, version='', library=None):
     """Attach a plain language link and keep the existing player controls."""
+    source = explicit_document(source)
     original_url = prefix + path
     traditional_url = prefix + variant_path(path)
     label = f'<a class="showcase-traditional" data-traditional-language href="{traditional_url}" lang="{LANGUAGE}"'
@@ -43,12 +46,19 @@ def localized_document(source, path, prefix, edition, version='', library=None):
         lambda match: re.sub(r'>(?:中文|簡體中文)</', '>简体中文</', match[0]) + label,
         source, count=1)
     if not count:
-        source = re.sub(r'(<body\b[^>]*>)', lambda match: match[0] + label, source, count=1, flags=re.I)
-    script = (f'<script src="{prefix}catalog/showcase-language.js{version}" '
+        source = re.sub(r'(<body\b[^>]*>)', lambda match: match[0] + language_menu(original_url, traditional_url, edition),
+                        source, count=1, flags=re.I)
+    script = (copy_script(source, path, edition) + f'<script src="{prefix}catalog/showcase-language.js{version}" '
               f'data-original="{original_url}" data-traditional="{traditional_url}" '
               f'data-library="{library or prefix + "zh-hant/"}"'
+              + (' data-menu' if not count else '')
               + (' data-traditional-edition' if edition else '') + '></script>')
-    return re.sub(r'(<head\b[^>]*>)', lambda match: match[0] + script, source, count=1, flags=re.I)
+    charset = re.search(r'<meta\s+charset=[^>]*>', source, re.I)
+    if charset:
+        source = source[:charset.end()] + script + source[charset.end():]
+        return source
+    return re.sub(r'(<head\b[^>]*>)', lambda match: match[0] + '<meta charset="utf-8">' + script,
+                  source, count=1, flags=re.I)
 
 
 def localized_source(source, path, prefix, available):
@@ -89,8 +99,7 @@ def publish_showcase_languages(output, catalog, prefix, revision):
         path = output / relative
         if path.is_file():
             source = path.read_text(encoding='utf-8')
-            if LANGUAGE_CONTROL.search(source):
-                pages[relative] = source
+            pages[relative] = source
     folders = {PurePosixPath(page).parent for page in pages}
     assets = {}
     for folder in folders | {PurePosixPath('catalog')}:

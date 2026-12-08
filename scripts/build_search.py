@@ -71,7 +71,7 @@ def lang_nav(alternatives, current_lang, separator=''):
         hreflang = HTML_LANG[code]
         current = ' aria-current="page"' if code == current_lang else ''
         items.append(f'<a href="{alternatives[hreflang]}" lang="{hreflang}" hreflang="{hreflang}"{current}>{LANG_LABELS[code]}</a>')
-    return f'<nav aria-label="Language">{separator.join(items)}</nav>'
+    return f'<nav aria-label="{with_traditional_copy(GUIDE_UI)[current_lang]["language"]}">{separator.join(items)}</nav>'
 
 
 class Head(HTMLParser):
@@ -136,9 +136,16 @@ def metadata(source, title, description, url, image, lang='en', alternates=None,
     source = re.sub(r'<title\b[^>]*>.*?</title>', '', head, flags=re.I | re.S) + rest
     source = re.sub(r'<meta\b[^>]*(?:name|property)=["\'](?:description|robots|author|og:[^"\']+|twitter:[^"\']+)["\'][^>]*>', '', source, flags=re.I)
     source = re.sub(r'<link\b[^>]*rel=["\'](?:canonical|alternate)["\'][^>]*>', '', source, flags=re.I)
-    tags = [f'<title>{escape(title)}</title>', f'<meta name="description" content="{escape(description, quote=True)}">',
+    # Several showcase players translate the title using its data attributes.
+    original_title = re.search(r'<title\b[^>]*>', head, re.I)
+    title_tag = original_title[0] if original_title else '<title>'
+    tags = [f'{title_tag}{escape(title)}</title>', f'<meta name="description" content="{escape(description, quote=True)}">',
             f'<meta name="robots" content="{"noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">',
             f'<link rel="canonical" href="{escape(url, quote=True)}">', '<meta name="author" content="LeoGuoLabs">']
+    if image_alt == SITE_IMAGE_ALT:
+        image_alt = {'en': SITE_IMAGE_ALT, 'zh': 'Codex Film Studio 动画与影片风格',
+                     LANGUAGE: 'Codex Film Studio 動畫與影片風格', 'ja': 'Codex Film Studio の映像スタイル',
+                     'hi': 'Codex Film Studio की एनिमेशन और वीडियो शैलियाँ'}[lang]
     og = {'og:type': og_type, 'og:site_name': 'Codex Film Studio', 'og:title': title,
           'og:description': description, 'og:url': url, 'og:image': image,
           'og:image:alt': image_alt, 'og:locale': OG_LOCALE.get(lang, 'en_US')}
@@ -254,7 +261,7 @@ def capability_overview(catalog, lang):
         link = 'Compare source access and rebuild scope'
     if lang == LANGUAGE:
         note, link = traditional(note), traditional(link)
-    return f'<section class="capability-overview" aria-labelledby="capability-title"><h3 id="capability-title">{title}</h3><p>{summary}</p><p>{note} <a href="{REPO}/blob/main/styles/README.md#capabilities--能力与网页">{link} →</a></p></section>'
+    return f'<section class="capability-overview" data-locale-section="capabilities" aria-labelledby="capability-title"><h3 id="capability-title">{title}</h3><p>{summary}</p><p>{note} <a href="{REPO}/blob/main/styles/README.md#capabilities--能力与网页">{link} →</a></p></section>'
 
 
 def home_answers(lang, date, catalog, base):
@@ -304,7 +311,7 @@ def home_answers(lang, date, catalog, base):
         heading, intro = traditional(heading), traditional(intro)
         qa = [(traditional(q), traditional(answer), url, traditional(label)) for q, answer, url, label in qa]
     articles = ''.join(f'<article><h3>{escape(q)}</h3><p>{escape(a)} <a href="{escape(url, quote=True)}">{escape(label)} →</a></p></article>' for q, a, url, label in qa)
-    return f'<section class="search-answers section-wrap" aria-labelledby="answers-title"><p class="eyebrow">CODEX FILM STUDIO / FIELD GUIDE</p><h2 id="answers-title">{heading}</h2><p class="search-intro">{intro}</p><div class="answer-grid">{articles}</div>{credit(lang,date,REPO+"/commits/main/scripts/build_search.py")}</section>'
+    return f'<section class="search-answers section-wrap" data-locale-section="answers" aria-labelledby="answers-title"><p class="eyebrow">{with_traditional_copy(HOME_LINKS_COPY)[lang]["guide_label"]}</p><h2 id="answers-title">{heading}</h2><p class="search-intro">{intro}</p><div class="answer-grid">{articles}</div>{credit(lang,date,REPO+"/commits/main/scripts/build_search.py")}</section>'
 
 
 def static_cards(catalog, base, lang, strings):
@@ -358,6 +365,8 @@ def desk_clips(reel, catalog, lang, prefix, revision):
 
 def translate_home(source, strings):
     pattern = r'<([a-z][a-z0-9]*)([^>]*\bdata-i18n="([^"]+)"[^>]*)>.*?</\1>'
+    source = re.sub(r'data-i18n-aria="([^"]+)" aria-label="[^"]*"', lambda m:
+                    f'data-i18n-aria="{m[1]}" aria-label="{escape(strings[m[1]], quote=True)}"', source)
     return re.sub(pattern, lambda m: f'<{m[1]}{m[2]}>{strings[m[3]]}</{m[1]}>', source, flags=re.S)
 
 
@@ -391,15 +400,16 @@ def selection_sections(catalog):
 
 
 GUIDE_UI = {
-    'en': {'skip': 'Skip to content', 'library': 'Style library'},
-    'zh': {'skip': '跳转到正文', 'library': '风格片库'},
-    'ja': {'skip': '本文へ移動', 'library': 'スタイルライブラリ'},
-    'hi': {'skip': 'मुख्य सामग्री पर जाएँ', 'library': 'स्टाइल लाइब्रेरी'},
+    'en': {'skip': 'Skip to content', 'library': 'Style library', 'language': 'Language'},
+    'zh': {'skip': '跳转到正文', 'library': '风格片库', 'language': '语言'},
+    'ja': {'skip': '本文へ移動', 'library': 'スタイルライブラリ', 'language': '言語'},
+    'hi': {'skip': 'मुख्य सामग्री पर जाएँ', 'library': 'स्टाइल लाइब्रेरी', 'language': 'भाषा'},
 }
 
 
 CASE_UI = {
     'en': {
+        'sample_label': 'Whiteboard / Public sample',
         'watch_short': 'Watch the three-minute sample',
         'download_mp4': 'Download the public MP4',
         'download_inputs': 'Download original inputs (including ASR record)',
@@ -414,6 +424,7 @@ CASE_UI = {
         'back': 'Back to the style library',
     },
     'zh': {
+        'sample_label': '白板动画 / 公开样片',
         'watch_short': '观看三分钟样片',
         'download_mp4': '下载公开 MP4',
         'download_inputs': '下载原始输入（含 ASR 记录）',
@@ -428,6 +439,7 @@ CASE_UI = {
         'back': '返回风格片库',
     },
     'ja': {
+        'sample_label': 'ホワイトボード / 公開サンプル',
         'watch_short': '3分間のサンプル映像を見る',
         'download_mp4': '公開 MP4 をダウンロード',
         'download_inputs': 'オリジナル入力（ASR 記録を含む）をダウンロード',
@@ -442,6 +454,7 @@ CASE_UI = {
         'back': 'スタイルライブラリに戻る',
     },
     'hi': {
+        'sample_label': 'व्हाइटबोर्ड / सार्वजनिक नमूना',
         'watch_short': 'तीन-मिनट का सैंपल देखें',
         'download_mp4': 'सार्वजनिक MP4 डाउनलोड करें',
         'download_inputs': 'मूल इनपुट डाउनलोड करें (ASR रिकॉर्ड सहित)',
@@ -481,7 +494,7 @@ def render_case(case, base, prefix, lang, date, revision, style_urls):
     sources = ''.join(f'<li><a href="{escape(s["url"], quote=True)}">{escape(s.get(lang, s["en"]))} ↗</a></li>' for s in case['sources'])
     page = f'''<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101816"><link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
 <a class="skip-link" href="#case">{ui['skip']}</a><header class="guide-header section-wrap"><a class="footer-brand studio-brand-lockup" href="{home}"><img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" width="48" height="48" alt=""><span>CODEX FILM STUDIO</span></a><div class="studio-header-actions">{lang_nav(alternatives, lang)}<a class="studio-x-link" href="{AUTHOR}">@LeoGuoLabs</a></div></header>
-<main id="case" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{ui['library']}</a> / {ui['walkthrough']}</nav><section class="guide-hero"><div><p class="eyebrow">WHITEBOARD / PUBLIC SAMPLE</p><h1>{escape(content['title'])}</h1><p class="guide-description">{escape(content['description'])}</p>{credit(lang,date,REPO+'/commits/main/catalog/case-studies.json')}</div><figure><img src="{prefix}docs/readme/frames/whiteboard.jpg" alt="{ui['frame_alt']}"><figcaption>{ui['frame_cap']}</figcaption></figure></section><article class="case-body"><section><h2>{ui['watch_obtain']}</h2><ul>{links}</ul></section>{''.join(sections)}<section><h2>{ui['source_evidence']}</h2><ul>{sources}</ul></section></article></main><footer class="footer section-wrap"><a href="{home}">← {ui['back']}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>'''
+<main id="case" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{ui['library']}</a> / {ui['walkthrough']}</nav><section class="guide-hero"><div><p class="eyebrow">{ui['sample_label']}</p><h1>{escape(content['title'])}</h1><p class="guide-description">{escape(content['description'])}</p>{credit(lang,date,REPO+'/commits/main/catalog/case-studies.json')}</div><figure><img src="{prefix}docs/readme/frames/whiteboard.jpg" alt="{ui['frame_alt']}"><figcaption>{ui['frame_cap']}</figcaption></figure></section><article class="case-body"><section><h2>{ui['watch_obtain']}</h2><ul>{links}</ul></section>{''.join(sections)}<section><h2>{ui['source_evidence']}</h2><ul>{sources}</ul></section></article></main><footer class="footer section-wrap"><a href="{home}">← {ui['back']}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>'''
     graph = schema(base,url,title,content['description'],lang,date)
     graph.append({'@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':1,'name':ui['library'],'item':home},
@@ -625,7 +638,10 @@ STYLE_FINDER_PATH = 'tools/style-finder/'
 
 STYLE_FINDER_COPY = {
     'en': {
+        'tool_header': 'Interactive studio tool · {count} styles',
         'any_agent': 'Any coding agent',
+        'selected': 'Selected',
+        'ratios': ['Landscape', 'Vertical', 'Square'],
         'languages': ['English', 'Simplified Chinese', 'Traditional Chinese', 'Japanese', 'Hindi'],
         'brief': ('Using {agent}, open the Codex Film Studio repository and follow AGENTS.md, DIRECTOR.md, TECHNIQUE.md and styles/{id}/STYLE.md.\n'
                   '\n'
@@ -659,7 +675,10 @@ STYLE_FINDER_COPY = {
         'next_make': 'Complete guide: make animated videos with any coding agent',
     },
     'zh': {
+        'tool_header': '交互工具 · {count} 种风格',
         'any_agent': '任意编程助手',
+        'selected': '已选',
+        'ratios': ['横屏', '竖屏', '方形'],
         'languages': ['英语', '简体中文', '繁体中文', '日语', '印地语'],
         'brief': ('请使用「{agent}」打开 Codex Film Studio 仓库，阅读 AGENTS.md、DIRECTOR.md、TECHNIQUE.md 和 styles/{id}/STYLE.md。\n'
                   '\n'
@@ -693,7 +712,10 @@ STYLE_FINDER_COPY = {
         'next_make': '完整教程：用任意 AI Coding Agent 制作动画视频',
     },
     'ja': {
+        'tool_header': '制作ツール · {count} 種のスタイル',
         'any_agent': '任意のコーディングエージェント',
+        'selected': '選択中',
+        'ratios': ['横長', '縦長', '正方形'],
         'languages': ['英語', '簡体字中国語', '繁体字中国語', '日本語', 'ヒンディー語'],
         'brief': ('{agent}で Codex Film Studio リポジトリを開き、AGENTS.md、DIRECTOR.md、TECHNIQUE.md、styles/{id}/STYLE.md を読んでください。\n'
                   '\n'
@@ -727,7 +749,10 @@ STYLE_FINDER_COPY = {
         'next_make': '完全ガイド：AI コーディング Agent でアニメーション動画を制作する',
     },
     'hi': {
+        'tool_header': 'इंटरैक्टिव टूल · {count} शैलियाँ',
         'any_agent': 'कोई भी कोडिंग एजेंट',
+        'selected': 'चयनित',
+        'ratios': ['क्षैतिज', 'लंबवत', 'वर्गाकार'],
         'languages': ['अंग्रेज़ी', 'सरलीकृत चीनी', 'पारंपरिक चीनी', 'जापानी', 'हिन्दी'],
         'brief': ('कोडिंग टूल के लिए {agent} चुनें। उसमें Codex Film Studio की रिपॉज़िटरी खोलें और AGENTS.md, DIRECTOR.md, TECHNIQUE.md तथा styles/{id}/STYLE.md पढ़ें।\n'
                   '\n'
@@ -798,6 +823,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
         'copied': c['copied'],
         'count': c['count'],
         'openStyle': c['open_style'],
+        'selected': c['selected'],
         'prompts': {
             code: {
                 'brief': translations[code]['brief'],
@@ -936,9 +962,9 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
       <div>
         <span class="sf-field-label">{escape(c['ratio_label'])}</span>
         <div id="sf-ratios" class="sf-chips" role="group">
-          <button type="button" class="sf-chip active" data-ratio="16:9 (1920x1080)">16:9 Landscape</button>
-          <button type="button" class="sf-chip" data-ratio="9:16 (1080x1920)">9:16 Vertical</button>
-          <button type="button" class="sf-chip" data-ratio="1:1 (1080x1080)">1:1 Square</button>
+          <button type="button" class="sf-chip active" data-ratio="16:9 (1920x1080)">16:9 {escape(c['ratios'][0])}</button>
+          <button type="button" class="sf-chip" data-ratio="9:16 (1080x1920)">9:16 {escape(c['ratios'][1])}</button>
+          <button type="button" class="sf-chip" data-ratio="1:1 (1080x1080)">1:1 {escape(c['ratios'][2])}</button>
         </div>
       </div>
       <div>
@@ -997,7 +1023,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
       card.setAttribute('role', 'option');
       card.setAttribute('aria-selected', it.id === selectedId ? 'true' : 'false');
       card.tabIndex = 0;
-      card.innerHTML = `<div class="sf-thumb"><img src="${{it.img}}" alt="" loading="lazy"><span class="sf-badge">Selected</span></div><div class="sf-card-body"><div class="sf-card-head"><strong>${{it.name}}</strong></div><p class="sf-card-desc">${{it.desc}}</p><div class="sf-card-foot"><span class="sf-card-id">${{it.id}}</span><a href="${{it.url}}">${{cfg.openStyle}}</a></div></div>`;
+      card.innerHTML = `<div class="sf-thumb"><img src="${{it.img}}" alt="" loading="lazy"><span class="sf-badge">${{cfg.selected}}</span></div><div class="sf-card-body"><div class="sf-card-head"><strong>${{it.name}}</strong></div><p class="sf-card-desc">${{it.desc}}</p><div class="sf-card-foot"><span class="sf-card-id">${{it.id}}</span><a href="${{it.url}}">${{cfg.openStyle}}</a></div></div>`;
       card.addEventListener('click', e => {{ if (e.target.tagName === 'A') return; selectedId = it.id; render(); }});
       card.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); selectedId = it.id; render(); }} }});
       host.appendChild(card);
@@ -1045,7 +1071,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 <header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>INTERACTIVE STUDIO TOOL · 76 STYLES</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
+<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['tool_header'].format(count=len(style_items)))}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
 {credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
 {tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
     graph = schema(base, url, title, c['description'], lang, date)
@@ -1064,6 +1090,10 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 
 SRT_TOOL_COPY = {
     'en': {
+        'local_header': 'Interactive studio tool · Runs on your device',
+        'presets': 'Quick presets',
+        'hello': 'Hello world',
+        'sample_lines': ['[Trimmed intro music]', 'Welcome to Codex Film Studio.', 'Each caption follows the audio timeline.'],
         'heading': 'Free SRT Subtitle Retimer & Time-Shift Tool',
         'description': 'Shift, retime and re-sync SRT subtitles in your browser after trimming a video intro or fixing FPS drift. 100% local, free and private — no upload required.',
         'intro': 'Trimmed 3 seconds off your video intro and now every subtitle appears late? Paste or drop an .srt file below to shift all timestamps, fix frame-rate drift and download a clean renumbered SRT locally in your browser.',
@@ -1087,6 +1117,10 @@ SRT_TOOL_COPY = {
         'next_make': 'Make a narrated animated film with Codex (76 open-source styles)',
     },
     'zh': {
+        'local_header': '交互工具 · 在本机运行',
+        'presets': '常用预设',
+        'hello': '你好，世界',
+        'sample_lines': ['[已剪短的片头音乐]', '欢迎来到 Codex Film Studio。', '每条字幕都跟随音频时间轴。'],
         'heading': '免费在线 SRT 字幕时间轴重对齐工具（批量平移与防漂移）',
         'description': '剪掉视频片头后字幕全部延迟？纯本地免费 SRT 字幕时间轴批量平移、帧率倍速校准与自动重编号工具，无需上传文件，浏览器内秒级完成。',
         'intro': '剪掉片头 3 秒后，整条字幕和旁白全错位了？直接上传或粘贴 .srt 字幕，输入正负偏移秒数或倍速系数，在浏览器本地一键重对齐并下载，文件不经过任何服务器。',
@@ -1110,6 +1144,10 @@ SRT_TOOL_COPY = {
         'next_make': '用 Codex 与 76 种开源风格制作可编辑动画影片',
     },
     'ja': {
+        'local_header': '制作ツール · 端末上で処理',
+        'presets': 'よく使う設定',
+        'hello': 'こんにちは、世界',
+        'sample_lines': ['［短く編集したイントロ音楽］', 'Codex Film Studio へようこそ。', '各字幕は音声のタイムラインに合わせて表示されます。'],
         'heading': '無料 SRT 字幕タイミング調整・再同期ツール（ブラウザ完結）',
         'description': '動画の冒頭カット後の字幕ずれやフレームレート誤差をブラウザ上で瞬時に補正。サーバー送信なしの完全ローカル処理で SRT 字幕を一括シフト・再採番できます。',
         'intro': '動画の冒頭を数秒カットして字幕がずれていませんか？.srt ファイルを読み込むか貼り付けて秒数を入力するだけで、一括シフト・フレームレート補正・連番振り直しをローカルで完了できます。',
@@ -1133,6 +1171,10 @@ SRT_TOOL_COPY = {
         'next_make': '76 種類のオープンソーススタイルで Codex 動画を制作する',
     },
     'hi': {
+        'local_header': 'इंटरैक्टिव टूल · आपके डिवाइस पर चलता है',
+        'presets': 'त्वरित सेटिंग',
+        'hello': 'नमस्ते, दुनिया',
+        'sample_lines': ['[छोटा किया गया शुरुआती संगीत]', 'Codex Film Studio में आपका स्वागत है।', 'हर सबटाइटल ऑडियो की टाइमलाइन के साथ चलता है।'],
         'heading': 'मुफ़्त SRT सबटाइटल रीटाइमर और टाइम-शिफ़्ट टूल',
         'description': 'वीडियो का इंट्रो ट्रिम करने के बाद SRT सबटाइटल को अपने ब्राउज़र में तुरंत री-सिंक करें। 100% लोकल, मुफ़्त और प्राइवेट — कोई फ़ाइल अपलोड नहीं।',
         'intro': 'क्या वीडियो के शुरुआती कुछ सेकंड काटने के बाद सारे सबटाइटल देर से दिख रहे हैं? नीचे अपनी .srt फ़ाइल चुनें या पेस्ट करें, सेकंड में शिफ़्ट भरें और तुरंत री-सिंक किया हुआ SRT डाउनलोड करें।',
@@ -1170,6 +1212,10 @@ def render_srt_retimer(base, prefix, lang, date, revision):
     library = ui['library']
     stats_tpl = json.dumps(c['stats'], ensure_ascii=False)
     copied_msg = json.dumps(c['copied'], ensure_ascii=False)
+    intervals = ['00:00:00,500 --> 00:00:02,800', '00:00:03,000 --> 00:00:06,400',
+                 '00:00:06,600 --> 00:00:10,250']
+    sample = '\n\n'.join(f'{i}\n{interval}\n{line}' for i, (interval, line)
+                         in enumerate(zip(intervals, c['sample_lines']), 1))
     tool_html = f"""<style>
 .tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
 .tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
@@ -1210,7 +1256,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
       <label class="srt-upload">{escape(c['upload'])}<input id="srt-file" type="file" accept=".srt,text/plain" hidden></label>
       <button type="button" id="srt-sample" class="srt-btn">{escape(c['sample'])}</button>
     </div>
-    <div class="srt-presets" id="srt-presets" aria-label="Quick presets">
+    <div class="srt-presets" id="srt-presets" role="group" aria-label="{escape(c['presets'])}">
       <button type="button" class="srt-preset" data-shift="-3.000" data-scale="1.000">-3.0s</button>
       <button type="button" class="srt-preset" data-shift="-1.000" data-scale="1.000">-1.0s</button>
       <button type="button" class="srt-preset" data-shift="1.000" data-scale="1.000">+1.0s</button>
@@ -1229,7 +1275,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
   <div class="srt-io">
     <div class="srt-pane">
       <div class="srt-pane-head"><span>{escape(c['input_label'])}</span></div>
-      <textarea id="srt-in" spellcheck="false" aria-label="{escape(c['input_label'])}" placeholder="1&#10;00:00:03,200 --> 00:00:06,400&#10;Hello world"></textarea>
+      <textarea id="srt-in" spellcheck="false" aria-label="{escape(c['input_label'])}" placeholder="1&#10;00:00:03,200 --> 00:00:06,400&#10;{escape(c['hello'])}"></textarea>
     </div>
     <div class="srt-pane">
       <div class="srt-pane-head">
@@ -1247,7 +1293,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
   <div><h2>{escape(c['how_h'])}</h2><p>{escape(c['how_p'])}</p></div>
   <div><h2>{escape(c['fps_h'])}</h2><p>{escape(c['fps_p'])}</p></div>
   <ul>
-    <li><a href="{home}{STYLE_FINDER_PATH}"><span>76-Style Finder &amp; Prompt Generator</span><span aria-hidden="true">→</span></a></li>
+    <li><a href="{home}{STYLE_FINDER_PATH}"><span>{escape(with_traditional_copy(STYLE_FINDER_COPY)[lang]['heading'])}</span><span aria-hidden="true">→</span></a></li>
     <li><a href="{home}guides/codex-vs-remotion-manim-ai-video/"><span>{escape(c['next_compare'])}</span><span aria-hidden="true">→</span></a></li>
     <li><a href="{home}{EDIT_PATH}"><span>{escape(c['next_edit'])}</span><span aria-hidden="true">→</span></a></li>
     <li><a href="{home}guides/make-a-film-with-codex/"><span>{escape(c['next_make'])}</span><span aria-hidden="true">→</span></a></li>
@@ -1258,7 +1304,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
   const statsTpl = {stats_tpl};
   const copiedMsg = {copied_msg};
   const $ = id => document.getElementById(id);
-  const sample = `1\\n00:00:00,500 --> 00:00:02,800\\n[Trimmed intro music]\\n\\n2\\n00:00:03,000 --> 00:00:06,400\\nWelcome to Codex Film Studio.\\n\\n3\\n00:00:06,600 --> 00:00:10,250\\nEvery caption stays locked to your audio timeline.`;
+  const sample = {json.dumps(sample, ensure_ascii=False)};
   const parseTs = s => {{
     const m = s.trim().match(/^(\\d+):(\\d{{2}}):(\\d{{2}})[,.](\\d{{1,3}})$/);
     if (!m) return null;
@@ -1287,7 +1333,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
       if (tcIdx < 0) continue;
       const parts = lines[tcIdx].split('-->');
       const start = parseTs(parts[0]);
-      const end = parseTs(parts[1].split(/\\s+/)[0]);
+      const end = parseTs(parts[1].trim().split(/\\s+/)[0]);
       if (start === null || end === null) continue;
       const ns = start * scale + shiftSec * 1000;
       const ne = end * scale + shiftSec * 1000;
@@ -1345,7 +1391,7 @@ def render_srt_retimer(base, prefix, lang, date, revision):
 <header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>INTERACTIVE STUDIO TOOL · 100% LOCAL</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
+<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['local_header'])}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
 {credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
 {tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
     graph = schema(base, url, title, c['description'], lang, date)
@@ -1491,7 +1537,8 @@ def normalize_film(film, output, base, roots, style, separate_transcript=None):
             url = asset_url(output, base, value, *roots)
             if url and url.startswith(base) and url.endswith('.vtt'):
                 transcript = caption_text(output.resolve() / url[len(base):])
-    return {'name': name, 'description': text_of(film.get('description') or film.get('synopsis')) or
+    summary = text_of(film.get('description') or film.get('synopsis'))
+    return {'name': name, 'summary': summary, 'description': summary or
             f'{name}: a {style["name"]} sample film made with Codex Film Studio.',
             'content': content, 'thumbnail': thumbnail,
             'duration': number(film.get('duration') or film.get('seconds') or film.get('durationSeconds')),
@@ -1569,12 +1616,12 @@ def film_notes(films):
         length = f' · {clock(film["duration"])}' if film['duration'] else ''
         chapters = ''.join(f'<li><span style="opacity:.7">{clock(start)}</span> {escape(label)}</li>' for start, label in film['chapters'])
         transcript = ''.join(f'<p>{escape(line)}</p>' for line in film['transcript'])
-        blocks.append(f'<details style="margin:10px 0"><summary style="cursor:pointer">{escape(film["name"])}{length}</summary>'
-                      f'<p>{escape(film["description"])}</p>'
-                      + (f'<h3 style="font-size:1em">Chapters / 章节 / チャプター / अध्याय</h3><ol style="padding-left:1.4em">{chapters}</ol>' if chapters else '')
-                      + (f'<h3 style="font-size:1em">Transcript / 文字稿 / トランスクリプト / प्रतिलिपि</h3>{transcript}' if transcript else '')
+        blocks.append(f'<details style="margin:10px 0"><summary style="cursor:pointer"><span>{escape(film["name"])}</span>{length}</summary>'
+                      + (f'<p>{escape(film["summary"])}</p>' if film.get('summary') else '')
+                      + (f'<h3 style="font-size:1em">Chapters</h3><ol style="padding-left:1.4em">{chapters}</ol>' if chapters else '')
+                      + (f'<h3 style="font-size:1em">Transcript</h3><div data-original-transcript>{transcript}</div>' if transcript else '')
                       + f'<p><a style="color:inherit" href="{escape(film["content"], quote=True)}">MP4 ↗</a></p></details>')
-    return '<section><h2 style="font-size:1.1em;margin:14px 0 4px">Films &amp; transcripts / 影片与文字稿 / 映像とトランスクリプト / फ़िल्में और प्रतिलिपि</h2>' + ''.join(blocks) + '</section>'
+    return '<section><h2 style="font-size:1.1em;margin:14px 0 4px">Films &amp; transcripts</h2>' + ''.join(blocks) + '</section>'
 
 
 def landing_title(style, title):
@@ -1621,24 +1668,28 @@ def write_llms(output, catalog, cases, base, strings):
 
 HOME_LINKS_COPY = {
     'en': {
+        'guide_label': 'Codex Film Studio / Field guide',
         'tutorial': 'Read the guide to making a film with Codex',
         'edit': 'How to edit a video with existing footage',
         'selection': 'Compare film styles by subject',
         'noscript': 'Search, filters and style details use JavaScript.',
     },
     'zh': {
+        'guide_label': 'Codex Film Studio / 制作指南',
         'tutorial': '阅读 Codex 影片制作教程',
         'edit': '用已有素材剪视频',
         'selection': '按题材比较风格',
         'noscript': '搜索、筛选和风格详情弹窗需要 JavaScript。',
     },
     'ja': {
+        'guide_label': 'Codex Film Studio / 制作ガイド',
         'tutorial': 'Codex 映像制作チュートリアルを読む',
         'edit': '既存の映像素材を使って編集する方法',
         'selection': 'テーマ別に映像スタイルを比較する',
         'noscript': '検索・絞り込み・詳細ダイアログには JavaScript を使用します。',
     },
     'hi': {
+        'guide_label': 'Codex Film Studio / निर्माण गाइड',
         'tutorial': 'Codex से फ़िल्म बनाने की गाइड पढ़ें',
         'edit': 'मौजूदा फुटेज के साथ वीडियो एडिट कैसे करें',
         'selection': 'विषय के अनुसार फ़िल्म शैलियों की तुलना करें',
@@ -1723,14 +1774,15 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('<div class="collection-note">', capability_overview(catalog,lang)+'<div class="collection-note">')
         hl = with_traditional_copy(HOME_LINKS_COPY)[lang]
         guide_url = url + 'guides/make-a-film-with-codex/'
-        guide_link = f'<p class="film-tutorial-link section-wrap"><a href="{guide_url}">{hl["tutorial"]} →</a></p>'
-        guide_link += f'<p class="film-tutorial-link section-wrap"><a href="{url}{EDIT_PATH}">{hl["edit"]} →</a></p>'
-        selection_link = f'<p class="style-selection-link"><a class="text-link" href="{url}{SELECTION_PATH}">{hl["selection"]} →</a></p>'
+        guide_link = f'<p class="film-tutorial-link section-wrap" data-locale-section="film-tutorial"><a href="{guide_url}">{hl["tutorial"]} →</a></p>'
+        guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="editing-tutorial"><a href="{url}{EDIT_PATH}">{hl["edit"]} →</a></p>'
+        selection_link = f'<p class="style-selection-link" data-locale-section="style-guide"><a class="text-link" href="{url}{SELECTION_PATH}">{hl["selection"]} →</a></p>'
         page = page.replace('<div class="library-toolbar">', selection_link + '<div class="library-toolbar">')
         page = page.replace('</main>', home_answers(lang,date,catalog,base)+guide_link+'</main>')
         page = page.replace('href="sitemap.xml"', f'href="{base}sitemap.xml"')
         page = re.sub(r'<noscript>.*?</noscript>', f'<noscript><p class="noscript">{hl["noscript"]}</p></noscript>', page, flags=re.S)
         page = page.replace(f'placeholder="{strings["en"]["search"]}"', f'placeholder="{strings[lang]["search"]}"')
+        page = page.replace(f'href="{prefix}styles/ukiyoe/showcase/index.html"', f'href="{prefix}styles/ukiyoe/showcase/index.html?lang={lang}"')
         for label in ['search', 'filterLabel', 'deskScrub', 'deskPrevious', 'deskNext', 'deskPlay', 'deskClips', 'deskTransport',
                       'compareStyles', 'compareClose', 'close']:
             page = page.replace(f'aria-label="{strings["en"][label]}"', f'aria-label="{strings[lang][label]}"')
@@ -1875,13 +1927,16 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     (output/'sitemap.txt').write_text('\n'.join(sitemap_urls) + '\n', encoding='utf-8')
     write_llms(output, catalog, cases, base, strings)
     (output/'robots.txt').write_text('# Effective only when served at the origin root /robots.txt.\n# A GitHub Pages project subdirectory cannot set origin-wide crawler policy.\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
+    missing = with_traditional_copy({'en': 'Page not found', 'zh': '页面未找到',
+                                     'ja': 'ページが見つかりません', 'hi': 'पृष्ठ नहीं मिला'})
+    guide_ui = with_traditional_copy(GUIDE_UI)
+    choices = ''.join(f'<p lang="{HTML_LANG[lang]}">{missing[lang]} · '
+                      f'<a href="{base}{LANG_PREFIX[lang]}">{guide_ui[lang]["library"]}</a></p>'
+                      for lang in LANGUAGES)
     (output/'404.html').write_text(
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<meta name="robots" content="noindex, follow"><title>Page not found | Codex Film Studio</title></head>'
-        f'<body><h1>Page not found / 页面未找到 / ページが見つかりません / पृष्ठ नहीं मिला</h1>'
-        f'<p><a href="{base}">Style library</a> · <a href="{base}zh/">风格片库</a> · '
-        f'<a href="{base}ja/">スタイルライブラリ</a> · <a href="{base}hi/">स्टाइल लाइब्रेरी</a></p></body></html>'
-    )
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="robots" content="noindex, follow"><title>404 | Codex Film Studio</title></head>'
+        f'<body><main><h1>404</h1>{choices}</main></body></html>')
     if revision:
         script=output/'catalog/studio.mjs'
         script.write_text(script.read_text().replace("'./strings.mjs'", f"'./strings.mjs?v={revision}'"))
