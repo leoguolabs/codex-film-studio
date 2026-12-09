@@ -1,5 +1,7 @@
 """Exercise the shipped skill from a relocated install, outside the source tree."""
 import json
+from hashlib import sha256
+from io import BytesIO
 import os
 from pathlib import Path
 import shutil
@@ -11,6 +13,7 @@ import zipfile
 from unittest.mock import patch
 
 from frame_review.ffmpeg_gate import running_ffmpeg
+import midcentury_frames
 
 from package_plugin import build, ROOT
 
@@ -19,6 +22,33 @@ class InstalledPluginTests(unittest.TestCase):
     def test_restricted_process_list_still_allows_the_shared_lock(self):
         with patch("subprocess.check_output", side_effect=PermissionError):
             self.assertEqual(running_ffmpeg(), [])
+
+    def test_directory_download_retries_and_preserves_only_verified_images(self):
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp) / "cache"
+            frames = Path(temp) / "frames"
+            frames.mkdir()
+            relative = Path("pip/000000.jpg")
+            data = b"reference image fixture"
+            digest = sha256(data).hexdigest()
+            with (patch.dict(os.environ, XDG_CACHE_HOME=str(cache)),
+                  patch.object(midcentury_frames, "frame_inventory", return_value={relative: digest}),
+                  patch.object(midcentury_frames.time, "sleep"),
+                  patch.object(midcentury_frames, "urlopen") as request):
+                request.side_effect = lambda *a, **kw: BytesIO(b"incomplete")
+                with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                    midcentury_frames.resolve_missing_frames(frames)
+                self.assertFalse(any(file.is_file() for file in cache.rglob("*")))
+                request.side_effect = lambda *a, **kw: BytesIO(data)
+                sources = midcentury_frames.resolve_missing_frames(frames)
+                self.assertEqual(sources[relative].read_bytes(), data)
+                request.reset_mock()
+                self.assertEqual(midcentury_frames.resolve_missing_frames(frames), sources)
+                request.assert_not_called()
+                sources[relative].write_bytes(b"damaged cache")
+                midcentury_frames.resolve_missing_frames(frames)
+                self.assertEqual(sources[relative].read_bytes(), data)
+                request.assert_called_once()
 
     def test_distribution_and_every_style(self):
         with tempfile.TemporaryDirectory(prefix="film plugin ") as temp:
@@ -38,6 +68,16 @@ class InstalledPluginTests(unittest.TestCase):
             for key in ("logo", "composerIcon"):
                 self.assertTrue((package / ext["interface"][key]).is_file())
             archive = output / f"{manifest['name']}-{manifest['version']}.zip"
+            directory_zip = archive.with_name(f"{archive.stem}-openai.zip")
+            frame_dir = Path("skills/codex-film/studio") / midcentury_frames.FRAMES
+            images = {(frame_dir / path).as_posix()
+                      for path in midcentury_frames.frame_inventory(package / frame_dir)}
+            with zipfile.ZipFile(archive) as full, zipfile.ZipFile(directory_zip) as slim:
+                self.assertIsNone(slim.testzip())
+                self.assertEqual(set(slim.namelist()), set(full.namelist()) - images)
+                self.assertIn((frame_dir / "files.json").as_posix(), slim.namelist())
+                self.assertEqual({p.filename: p.CRC for p in slim.infolist()},
+                                 {p.filename: p.CRC for p in full.infolist() if p.filename not in images})
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())
                 self.assertEqual(set(z.namelist()), {

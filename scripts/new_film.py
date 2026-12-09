@@ -91,6 +91,11 @@ def create(name, style, root=ROOT, output=None):
     # not dependencies on the original library checkout.
     runtime = root / "runtime"
     engine = style_root / "engine"
+    reference = style_root / "reference"
+    missing_frames = {}
+    if style == "midcentury-cartoon":
+        from midcentury_frames import resolve_missing_frames
+        missing_frames = resolve_missing_frames(reference / "frames")
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     # copytree creates the leaf exclusively and refuses a concurrent creation.
@@ -101,9 +106,12 @@ def create(name, style, root=ROOT, output=None):
         shutil.copy2(runtime / "README.md", destination / "PRODUCTION.md")
     if blank and engine.is_dir():
         shutil.copytree(engine, destination / "engine", ignore=IGNORE)
-    reference = style_root / "reference"
     if blank and reference.is_dir():
         shutil.copytree(reference, destination / "reference", ignore=IGNORE)
+        for relative, cached in missing_frames.items():
+            target = destination / "reference/frames" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(cached, target)
     for path, target in copies:
         if path.suffix == ".md":
             text = project_text(path.read_text())

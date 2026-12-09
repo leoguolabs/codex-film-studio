@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build a self-contained Git marketplace tree and a deterministic submission ZIP."""
+"""Build the full Git marketplace and plugin ZIP, plus a smaller OpenAI directory ZIP."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -8,14 +9,34 @@ import subprocess
 import tempfile
 import zipfile
 
+from midcentury_frames import FRAMES, frame_inventory
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = Path(".agents/skills/codex-film")
 LIBRARY_FILES = {
     "DIRECTOR.md", "TECHNIQUE.md", "LICENSE", "MEDIA-LICENSE.md", "styles.json",
-    "scripts/new_film.py", "scripts/fetch_demo.py", "scripts/fetch_source.py",
+    "scripts/new_film.py", "scripts/midcentury_frames.py", "scripts/fetch_demo.py", "scripts/fetch_source.py",
     "scripts/reproduction.py", "scripts/subset_whiteboard_font.py",
     "scripts/apply_midcentury_identity.py", "scripts/audit_identity_revision.py",
 }
+
+
+def write_zip(archive, package, files):
+    with zipfile.ZipFile(archive, "w") as zipped:
+        for path in files:
+            info = zipfile.ZipInfo(path.relative_to(package).as_posix())
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            zipped.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+
+
+def check_directory_limits(archive):
+    with zipfile.ZipFile(archive) as zipped:
+        entries = zipped.infolist()
+        if (archive.stat().st_size > 100_000_000 or len(entries) > 5000
+                or sum(e.file_size for e in entries) > 512 * 1024**2
+                or any(e.file_size > 100 * 1024**2 or len(Path(e.filename).parts) > 20 for e in entries)):
+            raise ValueError("OpenAI directory ZIP exceeds the upload size, entry or depth limits.")
 
 
 def build(out):
@@ -92,13 +113,17 @@ def build(out):
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         write_json(package / ".codex-plugin/plugin.json", legacy)
         write_json(stage / "marketplace/.agents/plugins/marketplace.json", market)
-        with zipfile.ZipFile(stage / f"{name}-{version}.zip", "w") as archive:
-            for path in sorted(package.rglob("*")):
-                if path.is_file():
-                    info = zipfile.ZipInfo(path.relative_to(package).as_posix())
-                    info.create_system = 3
-                    info.external_attr = 0o100644 << 16
-                    archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+        frames = studio / FRAMES
+        inventory = frame_inventory(frames)
+        images = {frames / path for path in inventory}
+        for relative, digest in inventory.items():
+            if sha256((frames / relative).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Frame differs from the public download: {relative}")
+        files = sorted(path for path in package.rglob("*") if path.is_file())
+        write_zip(stage / f"{name}-{version}.zip", package, files)
+        directory_zip = stage / f"{name}-{version}-openai.zip"
+        write_zip(directory_zip, package, (path for path in files if path not in images))
+        check_directory_limits(directory_zip)
         stage.rename(out)
     return out
 
