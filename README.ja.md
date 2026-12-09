@@ -62,7 +62,7 @@ https://github.com/leoguolabs/codex-film-studio.git を新しいフォルダに�
 GitHub から全 76 スタイルを含むプラグインをインストールし、作業フォルダーで新しい Codex チャットを開きます。
 
 ```bash
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.0
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.1
 codex plugin add codex-film-studio@visiontrail
 ```
 
