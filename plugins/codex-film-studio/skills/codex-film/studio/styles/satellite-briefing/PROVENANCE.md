@@ -21,8 +21,7 @@ without stock footage. Our extension records actual place identity, source
 intervals, permissions, timestamps and compositing behavior. It does not depend
 on FrontierTechSN application Tasks, its database or a saved browser session.
 
-The Chatterbox guidance is an integration contract: choose and verify a real
-runtime or service for each production. No endpoint, credential, preset voice,
+Each production supplies its own recorded or synthesized narration. No endpoint, credential, preset voice,
 provider job, model file or prior waveform is bundled here.
 
 The general `scripts/frame_review/` utilities belong to Codex Film Studio and

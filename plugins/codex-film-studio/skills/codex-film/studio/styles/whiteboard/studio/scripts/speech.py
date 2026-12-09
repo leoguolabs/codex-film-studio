@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Direct, resumable Chatterbox client. No project tasks or pipeline imports."""
+"""Resume narration jobs on a service implementing the HTTP API used by this client."""
 import argparse
 import fcntl
 import hashlib
@@ -69,9 +69,9 @@ def main():
     url = os.environ.get("CHATTERBOX_TTS_URL", "")
     key = os.environ.get("CHATTERBOX_TTS_API_KEY", "")
     if not url:
-        raise SystemExit("Set CHATTERBOX_TTS_URL; see TECHNIQUE.md for the service contract.")
+        raise SystemExit("No speech service URL configured. To import narration WAVs, use scripts/import_audio.py.")
     if not args.voice:
-        raise SystemExit("Set CHATTERBOX_VOICE or pass --voice with your service voice ID.")
+        raise SystemExit("Pass --voice with a voice ID from your configured service.")
     directory = ROOT / "media/audio"
     directory.mkdir(parents=True, exist_ok=True)
     writer_lock = (directory/".speech.lock").open("a")

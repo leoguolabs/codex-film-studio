@@ -10,7 +10,7 @@ change the problem and return later to check independent performance.
 
 Target: approximately twelve minutes, 1920 × 1080, 24 fps. The 52 narration
 segments contain 1,939 words, each within the service's 250-character request
-limit. Natural-speed Chatterbox audio determines the
+limit. Natural-speed narration determines the
 final duration. The timeline reserves room for visual pauses and the closing
 pullback; an estimated draft runtime is not the final runtime.
 
@@ -60,7 +60,7 @@ physics book; worked-example pages contain steps rather than empty outlines.
 
 ## Sound and timing
 
-Use preserved Chatterbox jobs, original WAVs and the established voice at
+Use the original narration WAVs and the established voice at
 speed 1.0. Independently transcribe every line without prompting the
 recognizer. Bind final captions to the exact source and WAV hash.
 

@@ -27,7 +27,7 @@ The new film uses the same openly licensed font families to study the style:
 - EMS Tech was obtained from **hersheytext**, James T / techninja, MIT.
   The package license is retained as `fonts/hersheytext-LICENSE.txt`.
 
-Sample speech was generated with Chatterbox at natural speed. The Release
+The sample uses synthesized narration at natural speed. The Release
 contains selected narration WAVs, hashes and independent timing for replay.
 Service configuration and provider job records are not distributed.
 

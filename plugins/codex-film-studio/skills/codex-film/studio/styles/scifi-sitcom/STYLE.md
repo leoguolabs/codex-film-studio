@@ -127,8 +127,7 @@ or sustained vowels when the recorded envelope alone loses a syllable.
 ## Sound
 
 Choose contrasting voices by listening to representative lines in this project.
-Pocket TTS, Chatterbox and recorded dialogue are interchangeable input routes;
-no particular voice name, endpoint or reference recording defines the style.
+Use recorded dialogue or generate each part with the TTS tool chosen for the film.
 Keep spoken audio at natural speed and let the edit follow its measured duration.
 
 A small retro synth ensemble can provide the musical identity. Vary cues with

@@ -41,9 +41,10 @@ For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the 
 
 For `impasto`, use the copied STYLE.md, the plate API in README.md, and its dedicated npm render commands. Calibrate a close-up and moving action with the actual height-field renderer. The project’s scripts/compare_frames.py supports two-way per-frame checks within matched shot roles. For a requested independent transfer, give the fresh production only the skill kit, then compare its first encoded result with the reference. On a motion or sound revision, compare both cuts at native speed, keep the accepted music source and stems, and give the film showcase a visible music-making section with the actual generator, source/film edit points, credits and separate auditions.
 
-For `midcentury-cartoon`, read `styles/midcentury-cartoon/reference/README.md`
-and `performance.md`, and actually inspect the function-matched source frames.
-The 408-frame reference library is copied into new projects. Calibrate a short
+For `midcentury-cartoon`, create the project first. The OpenAI directory build
+downloads and verifies any uncached reference images at this step. Read the
+project's `reference/README.md` and `reference/performance.md`, then inspect
+the function-matched frames in `reference/frames/`. Calibrate a short
 performed section with the new subject before expanding the film; palette,
 fonts or successful rendering alone do not establish the example's quality.
 
@@ -149,7 +150,7 @@ index; `local-source-bundle` does not mean publicly downloadable. Read
 Showcase MP4 archives are not editable source bundles. Verify hashes before restoration;
 follow the bundle's recorded dependency and render commands. Never replace a
 missing original composition with a generic material proof and claim equivalence.
-For new narration use imported recordings, the configured Chatterbox service, or the optional online Edge workflow in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
+For new narration, import recordings or use the TTS tool, language, voice and speaking rate the user requests. The optional online Edge TTS workflow is documented in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
 
 Check representative stills and a motion preview before the complete build.
 Inspect the final MP4, repair observed failures and deliver the file with its

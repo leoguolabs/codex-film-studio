@@ -1,16 +1,19 @@
 # Reusable narration and video integration
 
-For new English narration, Edge TTS is available without a personal API key.
-The shared default is `en-US-AvaNeural` at `+12%`, matching the established smooth
-English delivery. Honor a requested voice, locale or configured Chatterbox
-service. New languages require a matching voice and subtitle font. Exact sample
-replays continue to use their retained audio.
+Bring an existing recording or specify your preferred text-to-speech (TTS)
+tool, language, voice and speaking rate in the brief. Import the audio your
+tool generates in the format your chosen style expects. Keep the accepted
+audio with the project.
+Listen for pronunciation and pauses, then use the actual take to time shots
+and captions. For an exact sample replay, reuse the retained narration.
 
-`new_film.py` includes `tools/tts/` in every fresh project, including the
-whiteboard sample project. Existing production projects are not modified.
-All commands below run inside the external production.
+## Generate narration with the optional Edge TTS tool
 
-## Generate and retain narration
+`new_film.py` copies the Edge TTS helper to `tools/tts/` in each new project.
+Synthesis requires internet access and works without a personal API key.
+The English default is `en-US-AvaNeural` at `+12%`. Choose a voice that
+supports the requested language and a subtitle font that can display it.
+Run these commands inside the external production.
 
 ```sh
 python3.11 -m venv .venv
@@ -67,20 +70,27 @@ the scene timing. The tool does not author visual actions or certify a film.
 
 ## Style-specific compositions and whiteboard
 
-For a composition with its own timeline, load the WAV paths and measured
-durations from `manifest.json` and use them on the picture/caption clock.
-For importers that expect one `<id>.wav` per line:
+Whiteboard imports one mono 16-bit PCM WAV per line. Name each file after its
+narration ID and put the files in a single folder, such as
+`media/narration-import/`. For Edge TTS output, this command prepares that
+folder from the generated manifest.
 
 ```sh
 .venv/bin/python tools/tts/edge_voice.py export-wavs media/narration/manifest.json \
   --output media/narration-import
+```
+
+Once the WAVs are ready, use the same import and transcription steps for
+recorded or synthesized speech.
+
+```sh
 .venv/bin/python scripts/import_audio.py media/narration-import
 .venv/bin/python scripts/transcribe.py
 ```
 
-The last two commands apply to whiteboard. Its independent transcription and
-alignment gates remain required. Other styles use their documented audio
-import contract. Provider word boundaries remain labelled as provider timing;
+Other styles use their own audio import instructions. For a composition with
+its own timeline, use the WAV paths and measured durations to place pictures
+and captions. Provider word boundaries remain labelled as provider timing;
 they are not independent verification of the spoken words. Review the actual
 voice pronunciation, pauses, music balance, subtitle readability and encoded
 video before delivery. Report any missing listening or motion review honestly.
