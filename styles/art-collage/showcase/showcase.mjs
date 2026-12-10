@@ -57,7 +57,35 @@ function renderFilm(){
   $('#film-meta').textContent=`${time(model.duration)} · ${model.height}P · ${model.fps} FPS · ${say('ENGLISH AUDIO','英语旁白','英語音声','अंग्रेज़ी ऑडियो')}`;
   document.querySelectorAll('.duration').forEach(n=>n.textContent=time(model.duration));
 }
-function activeChapter(){if(!model)return;let active=0;model.chapters.forEach((c,i)=>{if(player.currentTime>=c.start)active=i;});document.querySelectorAll('.chapter').forEach((n,i)=>n.setAttribute('aria-current',String(i===active)));}
+const chapterStrip = $('#chapters');
+const previousChapters = $('#previous-chapters');
+const nextChapters = $('#next-chapters');
+function updateStripControls() {
+  previousChapters.disabled = chapterStrip.scrollLeft < 2;
+  nextChapters.disabled = chapterStrip.scrollLeft + chapterStrip.clientWidth >= chapterStrip.scrollWidth - 2;
+}
+for (const [button, direction] of [[previousChapters,-1],[nextChapters,1]]) {
+  button.addEventListener('click', () => {
+    chapterStrip.scrollBy({
+      left: direction * chapterStrip.clientWidth * .85,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
+}
+chapterStrip.addEventListener('scroll', updateStripControls, {passive:true});
+new ResizeObserver(updateStripControls).observe(chapterStrip);
+function activeChapter() {
+  if (!model) return;
+  let index = 0;
+  model.chapters.forEach((chapter, i) => { if (player.currentTime >= chapter.start) index = i; });
+  const current = chapterStrip.children[index];
+  if (!current || current.getAttribute('aria-current') === 'true') return;
+  for (const button of chapterStrip.children) button.setAttribute('aria-current', String(button === current));
+  const frame = current.getBoundingClientRect();
+  const strip = chapterStrip.getBoundingClientRect();
+  if (frame.left < strip.left) chapterStrip.scrollLeft += frame.left - strip.left;
+  else if (frame.right > strip.right) chapterStrip.scrollLeft += frame.right - strip.right;
+}
 let pendingCue = null;
 let revealTimer;
 let seekRequest = 0;
@@ -85,7 +113,7 @@ async function seek(seconds, sticker) {
   applyCue();
   // Mobile browsers need play() in the tap itself, even on a cold media load.
   const playing = player.play();
-  const from = sticker?.closest('.leaf');
+  const from = sticker?.closest('.leaf, #film');
   stickerPlayback = Boolean(from);
   function reveal() {
     if (from) {
@@ -128,8 +156,9 @@ function renderChapters() {
     button.setAttribute('aria-label', label + ', ' + cue.textContent);
     return button;
   });
-  $('#chapters').replaceChildren(...chapters);
+  chapterStrip.replaceChildren(...chapters);
   activeChapter();
+  updateStripControls();
 }
 function renderTranscript(){$('#transcript-content').replaceChildren(...model.transcript.map(c=>{const p=document.createElement('p'),b=document.createElement('button'),s=document.createElement('span');b.type='button';b.textContent=time(c.start);b.setAttribute('aria-label',`Play from ${time(c.start)}`);b.addEventListener('click',()=>seek(c.start));s.textContent=c.text;p.append(b,s);return p;}));}
 function renderSources(){const open=new Set([...document.querySelectorAll('.source[open]')].map(n=>n.dataset.id));$('#sources').replaceChildren(...model.sources.map((s,i)=>{const d=document.createElement('details');d.className='source';d.dataset.id=s.id;d.open=open.has(s.id);const summary=document.createElement('summary');const n=document.createElement('span');n.className='source-no';n.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='source-title';title.textContent=pick(s.title);const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('aria-hidden','true');summary.append(n,title,plus);const body=document.createElement('div');body.className='source-body';const type=document.createElement('p');type.className='source-type';type.textContent=pick(s.type);const description=document.createElement('p');description.textContent=pick(s.summary);const a=document.createElement('a');const u=new URL(s.url);if(['https:','http:'].includes(u.protocol))a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=say('Read the source ↗','阅读原始研究 ↗','原典を読む ↗','मूल स्रोत पढ़ें ↗');body.append(type,description,a);d.append(summary,body);return d;}));}

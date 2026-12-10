@@ -14,7 +14,8 @@ new subject's characters, scenes, narration, renderer and sound in its own proje
 The public panorama adapts cutouts from the released V11 composition for the midnight desk,
 the next morning’s spreadsheet and an exercise with a removable answer cover.
 Hover or focus a cutout to see its gesture and timecode. Click or tap it to play
-the matching shot in the final fold. Eight chapter stills, English captions,
+the matching shot in the small player below the panorama. The eight chapter
+stills form a horizontal strip beside the player on wide screens. English captions,
 the timed transcript, ten research notes and two sound excerpts sit alongside
 the material study. The production sources stay in the external project.
 

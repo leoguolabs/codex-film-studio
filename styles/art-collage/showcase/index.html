@@ -22,7 +22,7 @@
 </header>
 <main id="main">
 <div class="roll"><div class="aperture"><div class="track">
-  <section class="leaf midnight" id="top" aria-labelledby="title"><div class="artboard">
+  <div class="paper-run"><section class="leaf midnight" id="top" aria-labelledby="title"><div class="artboard">
     <div class="grid-scrap" aria-hidden="true"></div>
     <div class="jot"><span data-zh="一部纸上拼贴短片" data-ja="切り紙でつづる短編" data-hi="काग़ज़ के टुकड़ों में एक फ़िल्म">A film in cut paper</span></div>
     <h1 id="title" aria-label="Art Collage" lang="en" translate="no">
@@ -55,8 +55,8 @@
     <div class="opening-note"><p id="cover-question"><span class="phrase" data-zh="AI 帮你学会，" data-ja="AIは学びを助ける？" data-hi="AI से सीख रहे हैं">Does AI help you learn</span><wbr><span class="phrase" data-zh="还是只帮你做完？" data-tw="還是&#21482;幫你做完？" data-ja="それとも課題が終わるだけ？" data-hi=" या बस काम पूरा कर रहे हैं?">—or just finish?</span></p>
       <div class="note-foot"><a href="#film" class="watch-ink sticker" data-cue="start" data-motion="rock"><span data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</span></a><time>09′46″</time></div>
     </div>
-  </div></section>
-  <section class="leaf tomorrow" id="tomorrow" aria-labelledby="morning-title"><div class="artboard">
+  </div></section></div>
+  <div class="paper-run"><section class="leaf tomorrow" id="tomorrow" aria-labelledby="morning-title"><div class="artboard">
     <div class="ledger" aria-hidden="true"></div>
     <span class="cut gaze">
       <button type="button" class="sticker cut-hit" data-cue="eyes" data-motion="glance" aria-label="Look closer">
@@ -76,8 +76,8 @@
         <img src="cuts/roses.webp" alt="" draggable="false">
       </button>
     </span>
-  </div></section>
-  <section class="leaf recall" id="recall" aria-labelledby="recall-title"><div class="artboard">
+  </div></section></div>
+  <div class="paper-run"><section class="leaf recall" id="recall" aria-labelledby="recall-title"><div class="artboard">
     <div class="recall-copy"><h2 id="recall-title"><span data-zh="凭记忆，写一次。" data-ja="記憶をたどって。" data-hi="याद से लिखें।">From memory.</span></h2>
     <p class="recall-note"><span data-zh="遮住答案，自己写下一步。" data-ja="答えを隠し、一行書いてみる。" data-hi="जवाब ढकें। अगला कदम लिखें।">Cover the answer. Try one line.</span> <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="worked-answer"><span class="lift-label" data-zh="揭纸核对" data-ja="めくって確認" data-hi="उठाकर जाँचें">Lift to check</span><span class="close-label" data-zh="重新盖上" data-ja="もう一度隠す" data-hi="फिर से ढकें">Cover again</span></button></p>
     </div>
@@ -95,28 +95,44 @@
         <img src="cuts/leaves.webp" alt="" draggable="false">
       </button>
     </span>
-  </div></section>
-  <section class="leaf cinema" id="film" aria-labelledby="film-title">
+  </div></section></div>
+</div></div>
+<nav class="binding" aria-label="Panorama"><span class="unroll"><span class="fold-hint"><span class="wheel-hint" data-zh="在此滚轮翻页 · 点贴纸看片" data-ja="ここでホイールを回して展開 · 紙片で再生" data-hi="यहाँ व्हील से पन्ने पलटें · कतरन से दृश्य देखें">Wheel here to unfold · Click a cutout to watch</span><span class="touch-hint" data-zh="横滑翻页 · 点贴纸看片" data-ja="横スワイプで展開 · 紙片で再生" data-hi="पन्ने पलटने के लिए आड़ा स्वाइप करें · कतरन से दृश्य देखें">Swipe across · Tap a cutout to watch</span> <i aria-hidden="true">↔</i></span><span class="cue-hint" hidden></span></span><div class="folds"><a href="#top" class="fold-link"><span data-zh="深夜" data-ja="真夜中" data-hi="आधी रात">Midnight</span></a><a href="#tomorrow" class="fold-link"><span data-zh="次日" data-ja="翌朝" data-hi="अगली सुबह">Tomorrow</span></a><a href="#recall" class="fold-link"><span data-zh="凭记忆" data-ja="記憶から" data-hi="याद से">From memory</span></a><a href="#film" class="fold-link"><span data-zh="看正片 ↓" data-ja="本編を見る ↓" data-hi="फ़िल्म देखें ↓">Watch film ↓</span></a></div></nav>
+</div>
+<section class="cinema" id="film" aria-labelledby="film-title">
+  <div class="screening-shelf">
     <div class="projection">
-      <div class="screen-label"><h2 id="film-title">Does AI Help You Learn—or Just Finish?</h2><small id="film-meta">09:46 · EN</small></div>
       <figure class="film-window">
         <button type="button" class="sticker screen-tape tape-left" data-cue="start" data-motion="turn" aria-label="Opening scene"><i></i></button>
         <button type="button" class="sticker screen-tape tape-right" data-cue="explain" data-motion="turn" aria-label="Closing scene"><i></i></button>
         <video id="film-player" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Art Collage film" data-aria="filmLabel"><source src="media/film.mp4" type="video/mp4"><track kind="subtitles" src="media/captions.vtt" srclang="en" label="English"><p data-copy="videoFallback">Use the download link to watch this film.</p></video>
       </figure>
-      <div class="screen-links"><button id="play-film" type="button" data-copy="playFilm">▶ Play film</button><a href="#index" class=""><span data-zh="选一章看 ↓" data-ja="章を選ぶ ↓" data-hi="अध्याय चुनें ↓">Choose a chapter ↓</span></a><a id="download-film" href="media/film.mp4" download data-copy="download">Download MP4 ↗</a></div>
+      <div class="screen-links">
+        <button id="play-film" type="button" data-copy="playFilm">▶ Play film</button>
+        <a id="download-film" href="media/film.mp4" download data-copy="download">Download MP4 ↗</a>
+      </div>
       <p hidden id="playback-message" role="status"></p>
     </div>
-  </section>
-</div>
-<nav class="binding" aria-label="Panorama"><span class="unroll"><span class="fold-hint"><span data-zh="滚动展开 · 点贴纸看片" data-ja="スクロールで展開 · 紙片で再生" data-hi="स्क्रॉल करें · दृश्य देखने के लिए कतरन छुएँ">Scroll to unfold · Tap a cutout to watch</span> <i aria-hidden="true">⤵</i></span><span class="cue-hint" hidden></span></span><div class="folds"><a href="#top" class="fold-link"><span data-zh="深夜" data-ja="真夜中" data-hi="आधी रात">Midnight</span></a><a href="#tomorrow" class="fold-link"><span data-zh="次日" data-ja="翌朝" data-hi="अगली सुबह">Tomorrow</span></a><a href="#recall" class="fold-link"><span data-zh="凭记忆" data-ja="記憶から" data-hi="याद से">From memory</span></a><a href="#film" class="fold-link"><span data-zh="放映" data-ja="上映" data-hi="प्रदर्शन">Screening</span></a></div></nav>
-</div></div>
+    <div class="programme">
+      <header class="screen-label">
+        <small id="film-meta">09:46 · EN</small>
+        <h2 id="film-title">Does AI Help You Learn—or Just Finish?</h2>
+      </header>
+      <section id="index" class="contact-page" aria-labelledby="chapter-heading">
+        <div class="strip-tools">
+          <h3 id="chapter-heading"><span data-zh="选章" data-ja="チャプター" data-hi="अध्याय">Chapters</span></h3>
+          <div class="strip-arrows">
+            <button type="button" id="previous-chapters" aria-controls="chapters" disabled><span aria-hidden="true">←</span><span class="sr-caption" data-zh="前面的章节" data-ja="前のチャプター" data-hi="पिछले अध्याय">Previous chapters</span></button>
+            <button type="button" id="next-chapters" aria-controls="chapters"><span aria-hidden="true">→</span><span class="sr-caption" data-zh="后面的章节" data-ja="次のチャプター" data-hi="अगले अध्याय">Next chapters</span></button>
+          </div>
+        </div>
+        <div id="chapters" class="contact-strip" role="group" data-aria="chapters" aria-label="Film chapters"></div>
+      </section>
+    </div>
+  </div>
+</section>
 <div class="backmatter">
-  <section id="index" class="contact-page">
-    <header><h2><span data-zh="影片接触印样" data-ja="コンタクトシート" data-hi="फ़िल्म की संपर्क प्रति">Contact sheet</span></h2><p id="film-intro"></p></header>
-    <div id="chapters" class="contact-strip" role="group" data-aria="chapters" aria-label="Film chapters"></div>
-          <details class="transcript"><summary><span data-copy="transcript">Read the English transcript</span><span aria-hidden="true">+</span></summary><div id="transcript-content" lang="en"></div></details>
-  </section>
+  <details class="transcript"><summary><span data-copy="transcript">Read the English transcript</span><span aria-hidden="true">+</span></summary><p id="film-intro"></p><div id="transcript-content" lang="en"></div></details>
   <section id="listening" class="listen-page"><div class="listen-text"><h2><span data-zh="一张纸滑进画面的声音。" data-ja="一枚の紙の音。" data-hi="एक पन्ने की आवाज़।">The sound of a sheet.</span></h2>
     <p><span data-zh="深夜，表格从书桌右边滑进来。这里有开场的同一段五秒钟，可以单听纸张拟音，也可以单听配乐。" data-ja="真夜中の机に、右から表が滑り込む。冒頭の同じ5秒間を紙の効果音と音楽に分けて聴ける。" data-hi="आधी रात को मेज़ पर दाईं ओर से तालिका खिसकती है। शुरुआत के उन्हीं पाँच सेकंड में काग़ज़ और संगीत को अलग-अलग सुनें।">At the midnight desk, the spreadsheet slides in from the right. Listen to the same five seconds of paper and music on their own.</span></p></div>
     <div class="listen-clips"><label><span data-zh="纸张滑动" data-ja="紙を滑らせる" data-hi="खिसकता काग़ज़">Paper slide</span><audio controls preload="none" src="cuts/foley.m4a" aria-label="Paper slide"></audio></label><label><span data-zh="片中配乐" data-ja="本編の音楽" data-hi="फ़िल्म संगीत">Film score</span><audio controls preload="none" src="cuts/score.m4a" aria-label="Film score"></audio></label></div>
