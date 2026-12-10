@@ -86,7 +86,8 @@ or production data. The registry provides English/Chinese preview artwork and a
 `landing` entry for the Collection and README galleries. It is now `renderer-ready`, with published films and a pinned media bundle. Original sample source is a local bundle, with an excerpt rebuild recorded.
 
 Microgame Frenzy opens at [Midnight Bakery](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en).
-Scrolling stacks the four tiers of the final order beside the baker from the opening shot.
+The scroll follows four shop windows. Each window holds still while the flour, pixel egg,
+ink icing or cake layers move. Reduced-motion visitors can read the four displays vertically.
 The screening retains both released films. Scene tickets link to the bakery's original
 timeline, and the listening booth plays matching excerpts from the score and foley stems.
 The [material workshop](../styles/microgame/showcase/workshop.html#study) retains the

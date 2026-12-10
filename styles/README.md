@@ -79,7 +79,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>06 / <code>microgame</code></sub>
 <h3>Microgame Frenzy</h3>
 <sub>极速微游戏</sub>
-<p>In Midnight Bakery a tiny baker races through paper, pixels and print to save a midnight order. Scroll to stack the cake, then watch the film.</p>
+<p>Scroll past four Midnight Bakery windows. Scoop flour, catch a pixel egg, spill ink-black icing and stack the final cake.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en">Enter Midnight Bakery</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#films">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#films">Midnight Bakery &amp; Storm Garden</a> · <a href="../styles/microgame/STYLE.md">Style guide</a> · <a href="../styles/microgame/prompt.txt">Prompt</a> · <a href="../styles/microgame/starter">Project files</a></sub>
 </td>

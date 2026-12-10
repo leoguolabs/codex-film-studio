@@ -1,6 +1,4 @@
 const shift = document.querySelector('.shift');
-const pinned = shift.querySelector('.pinned');
-const burst = shift.querySelector('.burst b');
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
 const screening = document.querySelector('#films');
 const film = screening.querySelector('video');
@@ -57,71 +55,146 @@ if (studyAnchors.includes(location.hash)) {
   location.replace(target);
 }
 
+const windows = [...shift.querySelectorAll('.window')];
+const stations = [...shift.querySelectorAll('[data-window]')];
+const layers = [...shift.querySelectorAll('.tier, .cherry')];
+const listening = document.querySelector('#listen');
+const grains = [...shift.querySelectorAll('.flour-dust i')];
+const chef = shift.querySelector('.pencil-chef');
+const bowl = shift.querySelector('.flour-bowl');
+const flourStage = shift.querySelector('.flour-actors');
+const serveTitle = document.querySelector('#serve-title').firstChild;
+const mast = document.querySelector('.mast');
+const shortViewport = matchMedia('(max-height: 420px)');
+const clamp = value => Math.max(0, Math.min(1, value));
+const smooth = value => value * value * (3 - 2 * value);
+const travel = .64;
+const beat = 1 + travel;
+const end = (windows.length - 1) * beat + 1;
 let pending = false;
-const clamp = value => Math.min(1, Math.max(0, value));
-const tiers = [...shift.querySelectorAll('.tier, .cherry')];
-const crumbs = shift.querySelector('.crumbs');
-const brush = crumbs.getContext('2d');
+let active = -1;
+let unit = 0;
+let mastHeight = 0;
+let animated = false;
 
-// The baker's spoon sends broken biscuit pieces into the cake as each tier lands.
-function scatter(progress) {
-  const w = crumbs.width, h = crumbs.height;
-  brush.clearRect(0, 0, w, h);
-  if (progress === 0 || progress === 1) return;
-  for (let i = 0; i < 12; i++) {
-    const flight = (progress - i * .032) / .5;
-    if (flight <= 0 || flight >= 1) continue;
-    const lift = Math.sin(flight * Math.PI);
-    const x = w * (.495 + .195 * flight + Math.sin(i * 2.5) * .028 * lift);
-    const y = h * (.405 - .09 * flight - (.21 + .055 * Math.sin(i)) * lift);
-    brush.save();
-    brush.translate(x, y);
-    brush.rotate(flight * 4 + i);
-    brush.scale(lift, lift);
-    brush.fillStyle = ['#ffcf59', '#f57c94', '#fff1c8'][i % 3];
-    brush.strokeStyle = '#382539';
-    brush.lineWidth = 1.8;
-    brush.beginPath();
-    brush.moveTo(-5, 1); brush.lineTo(-1, -5); brush.lineTo(5, -2);
-    brush.lineTo(3, 4); brush.closePath(); brush.fill(); brush.stroke();
-    brush.restore();
+function setNumber(element, name, value) {
+  const next = value.toFixed(4);
+  if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
+}
+
+// Measure the drawn spoon and bowl once per layout, in the actors’ local coordinates.
+let spoonX = 0, spoonY = 0, bowlX = 0, bowlY = 0;
+function measureFlour() {
+  const width = Math.min(chef.clientWidth, chef.clientHeight * 483 / 467);
+  const height = width * 467 / 483;
+  const leftAligned = matchMedia('(max-width:850px) and (orientation:portrait)').matches;
+  spoonX = chef.offsetLeft + (leftAligned ? 0 : (chef.clientWidth - width) / 2) + width * .94;
+  spoonY = chef.offsetTop + chef.clientHeight - height * .79;
+  bowlX = bowl.offsetLeft + bowl.clientWidth * .53;
+  bowlY = bowl.offsetTop + bowl.clientHeight * .28;
+}
+function tossFlour(time) {
+  const lift = Math.sin(Math.PI * clamp(time / .88));
+  setNumber(flourStage, '--stamp', smooth(clamp(time / .25)) * (1 - smooth(clamp((time - .73) / .25))));
+  for (const [i, grain] of grains.entries()) {
+    const flight = clamp((time - .08 - i * .025) / .57);
+    const arc = Math.sin(flight * Math.PI);
+    const x = spoonX + (bowlX - spoonX) * flight + Math.sin(i * 2.1) * arc * 12;
+    const y = spoonY + (bowlY - spoonY) * flight - arc * (37 + i * 3) - lift * 4;
+    grain.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (i * 41 + flight * 220) + 'deg)';
+    grain.style.opacity = Math.min(1, arc * 4);
   }
 }
+function perform(index, time) {
+  const el = windows[index];
+  const act = smooth(clamp((time - .07) / .84));
+  const lift = Math.sin(act * Math.PI);
+  setNumber(el, '--act', act);
+  setNumber(el, '--lift', lift);
+  if (index === 0) tossFlour(time);
+  if (index === 1) {
+    const fall = clamp((time - .12) / .59);
+    const bounce = Math.sin(Math.PI * clamp((time - .71) / .22));
+    setNumber(el, '--act', fall * fall);
+    setNumber(el, '--impact', bounce);
+    setNumber(el, '--rebound', bounce);
+  }
+  if (index === 2) {
+    setNumber(el, '--stream', smooth(clamp((time - .17) / .3)) * (1 - smooth(clamp((time - .62) / .21))));
+    setNumber(el, '--splash', smooth(clamp((time - .38) / .2)));
+    setNumber(el, '--puddle', smooth(clamp((time - .4) / .53)));
+  }
+  if (index === 3) {
+    layers.forEach((layer, i) => {
+      const fall = clamp((time - i * .135) / .34);
+      setNumber(layer, '--apart', 1 - smooth(fall));
+    });
+    const stamped = smooth(clamp((time - .77) / .19));
+    setNumber(el, '--spark', stamped);
+    const command = time > .81 ? 'Served' : 'Build';
+    if (serveTitle.nodeValue !== command) serveTitle.nodeValue = command;
+  }
+}
+
 function draw() {
   pending = false;
-  const distance = shift.offsetHeight - pinned.offsetHeight;
-  const progress = prefersStill.matches ? 1 : clamp(-shift.getBoundingClientRect().top / Math.max(1, distance));
-  const settle = progress * progress * (3 - 2 * progress);
-  shift.style.setProperty('--loose', (1 - settle).toFixed(4));
-  shift.style.setProperty('--progress', progress.toFixed(4));
-  shift.style.setProperty('--hop', Math.sin(progress * Math.PI).toFixed(3));
-  tiers.forEach((tier, index) => {
-    const t = clamp((progress - index * .145) / .39);
-    const apart = 1 - t * t * (3 - 2 * t);
-    tier.style.setProperty('--apart', apart.toFixed(4));
-  });
-  scatter(progress);
-  const command = progress < .45 ? 'STACK!' : progress < .83 ? 'BUILD!' : 'SERVED!';
-  if (burst.textContent !== command) burst.textContent = command;
+  const time = animated ? Math.min(end, Math.max(0, (mastHeight - shift.getBoundingClientRect().top) / unit)) : end;
+  const index = Math.min(windows.length - 1, Math.floor(time / beat));
+  const glide = smooth(clamp((time - index * beat - 1) / travel));
+  const nearest = index + (glide > .5 ? 1 : 0);
+  shift.style.setProperty('--pan', (-100 * (index + glide)).toFixed(3) + '%');
+  if (active !== nearest || !animated) {
+    active = nearest;
+    stations.forEach((link, i) => {
+      if (i === nearest && animated) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+      windows[i].inert = animated && i !== nearest;
+    });
+  }
+  windows.forEach((el, i) => perform(i, animated ? clamp(time - i * beat) : 1));
+  for (const section of [screening, listening]) {
+    const arrival = clamp((innerHeight - section.getBoundingClientRect().top) / (innerHeight * .6));
+    setNumber(section, '--arrival', animated ? smooth(arrival) : 1);
+  }
 }
 function requestDraw() {
   if (pending) return;
   pending = true;
   requestAnimationFrame(draw);
 }
-document.documentElement.classList.add('motion');
-draw();
-addEventListener('scroll', requestDraw, {passive:true});
-addEventListener('resize', requestDraw);
-prefersStill.addEventListener('change', requestDraw);
-
-shift.querySelector('.scroll-cue').addEventListener('click', event => {
+function measure() {
+  mastHeight = mast.offsetHeight;
+  document.documentElement.style.setProperty('--mast-offset', mastHeight + 'px');
+  animated = !prefersStill.matches && !shortViewport.matches;
+  unit = Math.max(320, Math.min(650, (innerHeight - mastHeight) * .76));
+  shift.style.setProperty('--window-travel', (end * unit) + 'px');
+  document.documentElement.classList.toggle('motion', animated);
+  active = -1;
+  measureFlour();
+  draw();
+}
+function visitWindow(i) {
+  const top = scrollY + shift.getBoundingClientRect().top - mastHeight + i * beat * unit;
+  if (animated) scrollTo({top, behavior:'instant'});
+  else windows[i].scrollIntoView();
+}
+stations.forEach((link, i) => link.addEventListener('click', event => {
+  if (!animated || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const bottom = scrollY + shift.getBoundingClientRect().bottom - pinned.offsetHeight;
-  if (bottom <= scrollY + 2) screening.scrollIntoView();
-  else scrollTo({top: bottom, behavior: prefersStill.matches ? 'instant' : 'smooth'});
-});
-
+  visitWindow(i);
+}));
+function restoreWindow() {
+  const i = windows.findIndex(el => '#' + el.id === location.hash);
+  if (i >= 0) visitWindow(i);
+}
+measure();
+Promise.all([chef.decode(), bowl.decode()]).then(measure).catch(() => {});
+restoreWindow();
+addEventListener('hashchange', restoreWindow);
+addEventListener('scroll', requestDraw, {passive:true});
+addEventListener('resize', measure);
+prefersStill.addEventListener('change', measure);
+shortViewport.addEventListener('change', measure);
 screening.addEventListener('film-selected', ({detail}) => {
   document.querySelector('#cuts').hidden = detail.id !== 'film-01';
 });

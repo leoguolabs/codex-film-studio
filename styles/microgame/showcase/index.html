@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff2cf">
-  <meta name="description" content="One baker, three chances and a very crooked cake. Stack the last order with your scroll wheel, then watch Midnight Bakery and Storm Garden.">
+  <meta name="theme-color" content="#173c3a">
+  <meta name="description" content="Follow a midnight order through four animated bakery windows, from a pencil-drawn scoop of flour to a wobbly layer cake. Watch Midnight Bakery and Storm Garden.">
   <title>Midnight Bakery · Microgame Frenzy at Codex Film Studio</title>
   <link rel="icon" href="../../../catalog/brand/studio-logo.svg">
   <link rel="preload" href="bakery/baker.webp" as="image">
@@ -20,33 +20,74 @@
   <div class="utility"><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div><a class="author" href="https://x.com/LeoGuoLabs" aria-label="LeoGuoLabs on X">𝕏</a></div>
 </header>
 <main>
+
 <section class="shift" id="counter" aria-labelledby="cover-title">
   <div class="pinned">
-    <div class="spread">
-      <div class="cover-copy">
-        <p class="genre"><span class="genre-name" data-zh="极速微游戏" data-ja="マイクロゲーム・フレンジー" data-hi="माइक्रोगेम फ़्रेंज़ी">Microgame Frenzy</span> <span aria-hidden="true">✦</span> <span class="genre-kind" data-zh="动画短片" data-ja="短編アニメ" data-hi="एनिमेटेड शॉर्ट">Animated short</span></p>
-        <h1 id="cover-title" lang="en" translate="no"><span>Midnight</span> <strong>Bakery</strong></h1>
-        <p class="hook" data-zh="午夜烘焙坊开工了，只有三次机会。" data-ja="真夜中のパン屋、チャンスは3回。" data-hi="आधी रात की बेकरी। तीन मौके।">One night shift. Three chances.</p>
-        <p class="intro" data-zh="饼干碎了，糖霜也洒了。小厨师还赶得上交单吗？" data-ja="クッキーは割れ、アイシングはこぼれた。小さなパン職人は間に合うかな？" data-hi="कुकी टूट गई। आइसिंग बिखर गई। क्या नन्हा बेकर फिर भी ऑर्डर पूरा कर पाएगा?">The cookie cracked. The icing spilled. Can our little baker still fill the order?</p>
-        <div class="invites"><a href="#films" class="play-ticket" data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</a><a href="#stack-end" class="scroll-cue"><i aria-hidden="true">↓</i><span class="cue-text" data-zh="滚动，叠起蛋糕" data-ja="スクロールで重ねる" data-hi="स्क्रॉल करके सजाएँ">Scroll to stack</span></a></div>
-      </div>
-      <div class="scene" aria-hidden="true">
-        <div class="sunprint"></div><div class="sun"></div>
-        <div class="glint g1">✦</div><div class="glint g2">✦</div><div class="glint g3">✦</div>
-        <div class="countertop"></div>
-        <canvas class="crumbs" width="600" height="517"></canvas>
-        <div class="baker-shadow"></div><img class="baker" src="bakery/baker.webp" width="483" height="467" alt="">
-        <div class="cake-stand"><i></i></div>
-        <div class="cake">
-          <div class="tier vanilla"><i></i></div><div class="tier berry"><i></i></div>
-          <div class="tier blue"><i></i></div><div class="tier honey"><i></i></div>
-          <div class="cherry"><i></i></div>
+    <div class="street">
+      <article id="window-flour" class="window flour-window" aria-labelledby="cover-title">
+        <div class="shop">
+          <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="shop-glass">
+            <div class="arch-lines" aria-hidden="true"></div>
+            <div class="open-sign" aria-hidden="true" lang="en">Open</div>
+            <div class="shop-copy">
+              <p class="brow" data-zh="极速微游戏" data-ja="マイクロゲーム・フレンジー" data-hi="माइक्रोगेम फ़्रेंज़ी">Microgame Frenzy</p>
+              <h1 id="cover-title" lang="en" translate="no"><em>Midnight</em> <strong>Bakery</strong></h1>
+              <p class="hook" data-zh="午夜开工，只有三次机会。" data-ja="真夜中の厨房、チャンスは3回。" data-hi="आधी रात की पाली। तीन मौके।">One night shift. Three chances.</p>
+              <a class="play-ticket" href="#films" data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</a>
+            </div>
+            <div class="flour-actors" aria-hidden="true">
+              <div class="halo"></div><div class="shelf-shadow"></div>
+              <img class="pencil-chef" src="bakery/baker.webp" alt="" draggable="false"><img class="flour-bowl" src="bakery/flour-bowl.webp" alt="" draggable="false">
+              <span class="scoop-sticker" lang="en">Scoop!</span><div class="flour-dust"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+            </div>
+            <div class="window-sill" aria-hidden="true"></div>
+          </div>
         </div>
-        <span class="burst" lang="en" translate="no"><b>STACK!</b></span>
-      </div>
+      </article>
+      <article id="window-egg" class="window egg-window" aria-labelledby="catch-title">
+        <div class="pixel-sky" aria-hidden="true"></div>
+        <div class="egg-copy">
+          <p class="brow" data-zh="像素厨房" data-ja="ピクセルの厨房" data-hi="पिक्सेल रसोई">The pixel kitchen</p>
+          <h2 id="catch-title" class="action-title" lang="en" translate="no">Catch<span>!</span></h2>
+          <p class="action-caption" data-zh="一只鸡蛋，一口小蓝锅。" data-ja="卵ひとつ、小さな青いフライパンひとつ。" data-hi="एक अंडा। एक नन्हा नीला पैन।">One egg. One little blue pan.</p>
+        </div>
+        <div class="pixel-stage" aria-hidden="true">
+          <img class="moon" src="bakery/pixel-moon.webp" alt="" draggable="false"><div class="pan-rig"><img class="pixel-chef" src="bakery/pixel-baker.webp" alt="" draggable="false"><img class="egg" src="bakery/pixel-egg.webp" alt="" draggable="false">
+          <div class="catch-flash">✦</div></div>
+        </div>
+        <div class="pixel-ground" aria-hidden="true"></div>
+      </article>
+      <article id="window-ink" class="window ink-window" aria-labelledby="icing-title">
+        <div class="ink-copy">
+          <p class="brow" data-zh="水墨厨房" data-ja="墨の厨房" data-hi="स्याही की रसोई">The ink kitchen</p>
+          <h2 class="action-title" id="icing-title" lang="en" translate="no">Spill<span>!</span></h2>
+          <p class="action-caption" data-zh="糟了，糖霜洒出来了。" data-ja="アイシングがボウルからこぼれた。" data-hi="ओह! आइसिंग कटोरे से बाहर गिर गई।">The icing missed the bowl.</p>
+        </div>
+        <div class="ink-stage" aria-hidden="true"><div class="ink-rig"><img class="ink-chef" src="bakery/ink-baker.webp" alt="" draggable="false">
+          <div class="ink-thread"></div></div><img class="ink-bowl" src="bakery/ink-bowl.webp" alt="" draggable="false"><div class="ink-drops"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div><div class="ink-puddle"></div>
+        </div>
+      </article>
+      <article id="window-cake" class="window cake-window" aria-labelledby="serve-title">
+        <div class="sun-disc" aria-hidden="true"></div>
+        <div class="cake-copy">
+          <p class="brow" data-zh="最后一单" data-ja="最後の注文" data-hi="आख़िरी ऑर्डर">The last order</p>
+          <h2 class="action-title" id="serve-title" lang="en" translate="no">Served<span>!</span></h2>
+          <p class="action-caption" data-zh="四层蛋糕，顶上再放一颗樱桃。" data-ja="四段重ねのてっぺんに、さくらんぼ。" data-hi="चार परतें और ऊपर एक चेरी।">Four layers and a cherry on top.</p>
+          <a class="play-ticket" href="#films" data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</a>
+        </div>
+        <img class="served-baker" src="bakery/served-baker.webp" alt="" draggable="false"><div class="cake-stage" aria-hidden="true"><img class="order-ok" src="bakery/order-ok.webp" alt="" draggable="false"><div class="salver"></div>
+          <div class="cake"><div class="tier vanilla"><i></i></div><div class="tier berry"><i></i></div><div class="tier blue"><i></i></div><div class="tier honey"><i></i></div><div class="cherry"></div></div>
+          <b class="cake-star">✦</b><b class="cake-star small">✧</b>
+        </div>
+      </article>
     </div>
-    <div class="rail"><div class="rail-inner"><span class="lives" aria-hidden="true">♥ ♥ ♥</span><div class="fuse" aria-hidden="true"><i></i></div><span class="order-progress" lang="en" translate="no">MIDNIGHT SHIFT</span></div></div>
-  </div><div id="stack-end"></div>
+    <div class="counter-rail">
+      <span class="roll-hint"><b aria-hidden="true">↓</b><span  data-zh="滚动逛橱窗" data-ja="スクロールで次の窓へ" data-hi="स्क्रॉल करें">Scroll the windows</span></span>
+      <nav class="window-nav" aria-label="Bakery windows"><a href="#window-flour" data-window="0"><i aria-hidden="true"></i><span  data-zh="舀面粉" data-ja="粉をすくう" data-hi="आटा">Flour</span></a><a href="#window-egg" data-window="1"><i aria-hidden="true"></i><span  data-zh="接鸡蛋" data-ja="卵を受ける" data-hi="अंडा">Catch</span></a><a href="#window-ink" data-window="2"><i aria-hidden="true"></i><span  data-zh="洒糖霜" data-ja="アイシング" data-hi="आइसिंग">Icing</span></a><a href="#window-cake" data-window="3"><i aria-hidden="true"></i><span  data-zh="交单" data-ja="できあがり" data-hi="परोसें">Serve</span></a></nav>
+      <a href="#films" class="rail-film"><span  data-zh="放映厅" data-ja="上映室" data-hi="प्रदर्शन">Screening</span> <span aria-hidden="true">↘</span></a>
+    </div>
+  </div><span id="stack-end"></span>
 </section>
 <section id="films" class="screening" data-film-screening="media/films.json" aria-labelledby="film-title">
   <div class="screen-grid">
@@ -55,7 +96,7 @@
       <h2 id="film-title" data-film-title>Midnight Bakery</h2></div><span class="runtime" data-film-meta>2:47 · 1280 × 720 · 30 FPS</span>
     </header>
     <div class="feature">
-      <div class="frame"><video controls playsinline preload="none" poster="media/film-01.jpg" src="media/film-01.mp4" aria-label="Midnight Bakery"></video></div>
+      <div class="frame"><div class="screen-shade" aria-hidden="true"><i></i><i></i><i></i></div><video controls playsinline preload="none" poster="media/film-01.jpg" src="media/film-01.mp4" aria-label="Midnight Bakery"></video></div>
       <div class="playrow"><button type="button" data-film-play>▶ Play film</button><a data-film-download href="media/film-01.mp4" download>Download MP4 ↗</a><a href="media/credits.html" data-zh="影片鸣谢 ↗" data-ja="クレジット ↗" data-hi="फ़िल्म श्रेय ↗">Film credits ↗</a></div>
       <p hidden data-film-status role="status"></p>
       <div class="programme"><span><b data-zh="双片放映" data-ja="二本立て" data-hi="दो फ़िल्में">Double feature</b></span><div data-film-choices hidden></div></div>
@@ -71,7 +112,7 @@
   </div>
 </section>
 <section id="listen" class="listening" aria-labelledby="listen-title"><div class="sound-inner">
-    <div class="sound-art" aria-hidden="true"><div class="record"><b>♪</b></div><div class="stylus"></div></div>
+    <div class="sound-art" aria-hidden="true"><div class="record"><b>♪</b></div><div class="sleeve"><img src="bakery/pixel-egg.webp" alt=""><i lang="en">CATCH!</i></div></div>
     <div class="sound-copy"><p class="eyeline" data-zh="片中原声" data-ja="本編の音" data-hi="फ़िल्म की ध्वनि">Sound from the film</p>
       <h2 id="listen-title" data-zh="听，鸡蛋来了！" data-ja="卵を受ける音。" data-hi="लय को पकड़ें।">Catch the beat.</h2>
       <p data-zh="在像素厨房里，鸡蛋随着每分钟 112 拍的节奏落下。听听同一关的四秒钟，再切到拟音，单听动作本身。" data-ja="ピクセルの厨房では、112 BPM の拍子に合わせて卵が落ちる。同じ4秒間を、音楽と効果音に分けて聴こう。" data-hi="पिक्सेल वाली रसोई में 112 BPM की ताल पर अंडा गिरता है। वही चार सेकंड पहले संगीत में, फिर अलग से ध्वनि प्रभावों में सुनें.">In the pixel kitchen, an egg drops to a 112 BPM beat. Hear the same four seconds twice, first as music, then as foley.</p>
