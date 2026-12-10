@@ -1,5 +1,3 @@
-import {showScreen} from './folio.mjs';
-
 const zh = {
   skip:'跳转到正文',navigation:'主导航',pageLanguage:'页面语言',allStyles:'全部风格 ↗',navFilm:'观看影片',navMake:'创作影片',issue:'材质系列 / 02',issueRight:'让纸片，有自己的表达',annotation:'边缘可以不齐，想法必须清楚。',intro:'让想法拥有轮廓。撕开的纸边、摄影剪贴与各有性格的文字，一片片搭起有意图的故事。',watch:'观看影片',explore:'探索视觉语言 ↓',specimen:'由绿色拱形、胶片纸签和剪贴字母组成的层叠纸张风格示意',study:'原创纸材与运动示意。',replay:'↻ 重播剪贴动画',palette:'纸上的颜色',paper:'暖纸',green:'森林绿',red:'朱红',yellow:'赭黄',filmEyebrow:'01 / 放映室',filmTitle:'一个想法，<br>一片片展开。',filmIntro:'看这套视觉语言，如何讲完一个故事。',filmLabel:'艺术拼贴影片',videoFallback:'请使用下载链接观看影片。',filmStamp:'艺术拼贴 / 完整影片',playFilm:'▶ 播放成片',download:'下载 MP4 ↗',chaptersTitle:'找到你想看的那一片。',chapterHint:'选择章节，从这里开始 ↘',chapters:'影片章节',transcript:'阅读英文完整旁白',grammarEyebrow:'02 / 视觉语言',grammarTitle:'每一片都有位置，<br>也有分量。',grammarIntro:'表面、轮廓、遮挡关系。每一个选择，都改变一个想法被感知的方式。',materialTitle:'能感受到的纸。',materialText:'纤维、颜料、撕裂边缘与柔和接触阴影。纹理附着在纸张上，跟着纸片与镜头运动。',typeTitle:'不同碎片，同一种表达。',typeText:'摄影剪贴与裁切文字、手写痕迹并置。用尺度和遮挡引导视线，为观点留下阅读空间。',motionTitle:'每一次移动都有理由。',motionText:'卡片滑入、接触、落稳，再被一张剪贴打断。进入、接触与替换跟随同一时间轴，推进叙述。',makeEyebrow:'03 / 你的下一部影片',makeTitle:'新的故事，<br><em>同一把剪刀。</em>',makeIntro:'带来主题、受众和时长，为自己的故事搭起一个纸上世界。',copy:'复制',package:'查看创作起步包 ↗',starterNote:'起步包包含空白输入、纸材工具和制作指南。每部新影片都需要创作自己的场景、渲染器与音频。',promptLabel:'在 CODEX 中试试',prompt:'为［受众］制作一部关于［主题］的三分钟艺术拼贴影片。使用有触感的纸张、富有表现力的剪贴、裁切字体和有叙事作用的实体运动。创作原创脚本与构图，让旁白、镜头、字幕和声音共用一条时间轴。检查最终画面、运动与声音，并修复实际发现的问题。',copyPrompt:'复制创作提示词 ↗',notesEyebrow:'04 / 剪贴台上的手记',notesTitle:'打磨细节，<br>留住表达。',notesIntro:'清楚的方法，为有性格的影片留出更多创作空间。',identityTitle:'为故事选择人物。',identityText:'保持角色在不同镜头中的辨识度。特定真人使用为本次制作提供的肖像，在保留身份特征的基础上调整纸材与印刷处理。',clockTitle:'共用一种节奏。',clockText:'画面、旁白、字幕与声音共用整数帧时间轴。给不同物件不同的重量，让重要观点停留到足够看清。',reviewTitle:'看画面，看运动，听声音。',reviewText:'以适合检查的尺寸查看编码后静帧，分别观看运动与聆听混音。修复实际发现的缺陷，再检查最终交付。',styleGuide:'艺术拼贴风格指南 ↗',director:'导演指南 ↗',technique:'制作方法 ↗',researchEyebrow:'05 / 影片的注脚',researchTitle:'沿着线索，往下读。',researchIntro:'影片背后的研究，以及每项研究的适用范围与局限。',influence:'风格库灵感：',credits:'影片鸣谢与来源 ↗'
 };
@@ -18,6 +16,7 @@ const traditionalEdition = location.pathname.endsWith('.zh-hant.html');
 const folioCopy = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const revision = new URL(import.meta.url).searchParams.get('v');
 const assetURL = path => {const url=new URL(path,location.href);if(revision)url.searchParams.set('v',revision);return url.href;};
+const {showScreen} = await import(assetURL('folio.mjs'));
 const player=$('#film-player');
 let language='en',model;
 const say=(en,zhText,jaText=en,hiText=en)=>({en,zh:zhText,ja:jaText,hi:hiText})[language]??en;

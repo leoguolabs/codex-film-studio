@@ -1,6 +1,12 @@
-// The three paper scenes and the projection share one horizontal camera.
-// A short hold on the exercise gives the cover strip time to peel back.
-const stops = [0, 1, 2, 3.6];
+// The camera rests at each fold. Scroll spent on the rest moves the paper
+// within the scene; the next unit of scroll carries the camera to the next fold.
+const folds = [
+  { arrive: 0, leave: .40 },
+  { arrive: 1.40, leave: 1.94 },
+  { arrive: 2.94, leave: 3.58 },
+  { arrive: 4.58, leave: 4.83 }
+];
+const duration = folds.at(-1).leave;
 const roll = document.querySelector('.roll');
 const aperture = roll.querySelector('.aperture');
 const leaves = [...roll.querySelectorAll('.leaf')];
@@ -12,7 +18,8 @@ const shortWindow = matchMedia('(max-height: 470px)');
 const clamp = value => Math.max(0, Math.min(1, value));
 let queued = false;
 let manualPeel = null;
-let lastPosition = -1;
+let manualAt = 0;
+let position = 0;
 
 function horizontal() {
   return document.documentElement.classList.contains('unrolled');
@@ -20,18 +27,24 @@ function horizontal() {
 function draw() {
   queued = false;
   const mast = document.querySelector('.print-head').offsetHeight;
-  const distance = Math.max(1, roll.offsetHeight - aperture.offsetHeight);
-  const progress = clamp((mast - roll.getBoundingClientRect().top) / distance);
-  const position = progress * stops.at(-1);
-  const pan = position <= 2 ? position : 2 + clamp(position - 2.6);
-  if (Math.abs(position - lastPosition) > .012) manualPeel = null;
-  lastPosition = position;
-  const peel = manualPeel ?? (horizontal() ? clamp((position - 2) / .56) : 0);
+  const bounds = roll.getBoundingClientRect();
+  const apertureHeight = aperture.offsetHeight;
+  const distance = Math.max(1, roll.offsetHeight - apertureHeight);
+  const progress = clamp((mast - bounds.top) / distance);
+  const visibleHeight = Math.min(bounds.bottom, innerHeight) - Math.max(bounds.top, mast);
+  position = progress * duration;
+  const panning = horizontal();
+  let pan = 0;
+  for (let i = 0; i < folds.length - 1; i++) pan += clamp(position - folds[i].leave);
+  if (panning && Math.abs(position - manualAt) > .05) manualPeel = null;
+  const notebook = folds[2];
+  const peel = manualPeel ?? (panning ? clamp((position - notebook.arrive) / (notebook.leave - notebook.arrive)) : 0);
+  strip.classList.toggle('hand-lifted', manualPeel !== null);
   roll.style.setProperty('--peel', peel.toFixed(4));
   strip.setAttribute('aria-expanded', String(peel > .5));
   answer.setAttribute('aria-hidden', String(peel <= .5));
   let active = 0;
-  if (horizontal()) {
+  if (panning) {
     active = Math.round(pan);
     roll.style.setProperty('--pan', (-pan * 100).toFixed(3) + '%');
     roll.style.setProperty('--read', progress.toFixed(4));
@@ -41,9 +54,28 @@ function draw() {
     });
   }
   leaves.forEach((leaf, i) => {
-    leaf.inert = horizontal() && i !== active;
-    if (horizontal()) leaf.style.setProperty('--drift', Math.max(-1, Math.min(1, pan - i)).toFixed(3));
-    else leaf.style.removeProperty('--drift');
+    let exposure;
+    if (panning) {
+      exposure = Math.min(1 - Math.abs(pan - i), visibleHeight / apertureHeight);
+      const {arrive, leave} = folds[i];
+      leaf.style.setProperty('--handle', clamp((position - arrive) / (leave - arrive)).toFixed(3));
+      leaf.style.setProperty('--drift', Math.max(-1, Math.min(1, pan - i)).toFixed(3));
+    } else {
+      const rect = leaf.getBoundingClientRect();
+      exposure = (Math.min(rect.bottom, innerHeight) - Math.max(rect.top, mast)) /
+        Math.min(rect.height, innerHeight - mast);
+      leaf.style.removeProperty('--handle');
+      leaf.style.removeProperty('--drift');
+    }
+    // Cock the paper just offstage, release it once there is room to see it.
+    // It stays pasted down until the whole fold has left the aperture.
+    if (reduced.matches || exposure <= .02) {
+      if (leaf.dataset.paper) delete leaf.dataset.paper;
+    } else if (leaf.dataset.paper !== 'pressed') {
+      const state = exposure >= .68 ? 'pressed' : 'waiting';
+      if (leaf.dataset.paper !== state) leaf.dataset.paper = state;
+    }
+    leaf.inert = panning && i !== active;
     links[i].setAttribute('aria-current', String(i === active));
   });
 }
@@ -61,7 +93,7 @@ function turn(index) {
   if (horizontal()) {
     const distance = roll.offsetHeight - aperture.offsetHeight;
     const top = scrollY + roll.getBoundingClientRect().top - document.querySelector('.print-head').offsetHeight;
-    scrollTo({top:top + distance * stops[index] / stops.at(-1), behavior:'instant'});
+    scrollTo({top:top + distance * folds[index].arrive / duration, behavior:'instant'});
   } else {
     leaves[index].scrollIntoView({block:'start',behavior:'instant'});
   }
@@ -90,13 +122,20 @@ document.addEventListener('click', event => {
   const index = leaves.findIndex(leaf => '#' + leaf.id === link.hash);
   if (index < 0) return;
   event.preventDefault();
+  const repeat = link.classList.contains('fold-link') && link.getAttribute('aria-current') === 'true';
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
   turn(index);
+  if (repeat && !reduced.matches) {
+    for (const animation of leaves[index].getAnimations({subtree:true})) {
+      if ('animationName' in animation) animation.currentTime = 0;
+    }
+  }
   if (index === leaves.length - 1 && !link.classList.contains('fold-link')) {
     leaves[index].querySelector('video').focus({preventScroll:true});
   }
 });
 strip.addEventListener('click', () => {
+  manualAt = position;
   manualPeel = strip.getAttribute('aria-expanded') === 'true' ? 0 : 1;
   draw();
 });
