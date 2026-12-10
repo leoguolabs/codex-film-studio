@@ -65,17 +65,22 @@ const bowl = shift.querySelector('.flour-bowl');
 const flourStage = shift.querySelector('.flour-actors');
 const serveTitle = document.querySelector('#serve-title').firstChild;
 const mast = document.querySelector('.mast');
+const playButton = shift.querySelector('.window-play');
 const shortViewport = matchMedia('(max-height: 420px)');
 const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = value => value * value * (3 - 2 * value);
 const travel = .64;
 const beat = 1 + travel;
 const end = (windows.length - 1) * beat + 1;
+const millisecondsPerUnit = 2500;
 let pending = false;
-let active = -1;
+let active = null;
 let unit = 0;
 let mastHeight = 0;
 let animated = false;
+let playbackOrigin = null;
+let lastAutoScroll = null;
+let verticalTime = null;
 
 function setNumber(element, name, value) {
   const next = value.toFixed(4);
@@ -136,48 +141,135 @@ function perform(index, time) {
   }
 }
 
-function draw() {
-  pending = false;
-  const time = animated ? Math.min(end, Math.max(0, (mastHeight - shift.getBoundingClientRect().top) / unit)) : end;
+function scrollTime() {
+  return Math.min(end, Math.max(0, (mastHeight - shift.getBoundingClientRect().top) / unit));
+}
+function seek(time) {
+  const top = scrollY + shift.getBoundingClientRect().top - mastHeight + time * unit;
+  scrollTo({top, behavior:'instant'});
+}
+function visibleWindow() {
+  return document.elementFromPoint(innerWidth / 2, (innerHeight + mastHeight) / 2)?.closest('.window');
+}
+function pausePlayback() {
+  if (playbackOrigin === null) return;
+  playbackOrigin = null;
+  lastAutoScroll = null;
+  requestDraw();
+}
+function draw(now = performance.now()) {
+  // A scrollbar drag or native focus scroll takes precedence over the clock.
+  if (lastAutoScroll !== null && Math.abs(scrollY - lastAutoScroll) > 1) pausePlayback();
+  const playing = playbackOrigin !== null;
+  let time = animated ? scrollTime() : (verticalTime ?? 0);
+  if (playing) {
+    time = Math.min(end, Math.max(0, (now - playbackOrigin) / millisecondsPerUnit));
+    if (animated) seek(time);
+    else verticalTime = time;
+  }
   const index = Math.min(windows.length - 1, Math.floor(time / beat));
   const glide = smooth(clamp((time - index * beat - 1) / travel));
-  const nearest = index + (glide > .5 ? 1 : 0);
-  shift.style.setProperty('--pan', (-100 * (index + glide)).toFixed(3) + '%');
-  if (active !== nearest || !animated) {
+  let nearest = index;
+  if (animated && glide > .5) nearest++;
+  if (!animated && !playing) nearest = windows.indexOf(visibleWindow());
+  if (animated) shift.style.setProperty('--pan', (-100 * (index + glide)).toFixed(3) + '%');
+  if (active !== nearest) {
+    if (playing && !animated) windows[nearest].scrollIntoView({block:'start', behavior:'instant'});
     active = nearest;
     stations.forEach((link, i) => {
-      if (i === nearest && animated) link.setAttribute('aria-current', 'step');
+      if (i === nearest) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
       windows[i].inert = animated && i !== nearest;
     });
   }
-  windows.forEach((el, i) => perform(i, animated ? clamp(time - i * beat) : 1));
+  windows.forEach((el, i) => {
+    const showAction = animated || (verticalTime !== null && i === index);
+    perform(i, showAction ? clamp(time - i * beat) : 1);
+  });
   for (const section of [screening, listening]) {
     const arrival = clamp((innerHeight - section.getBoundingClientRect().top) / (innerHeight * .6));
     setNumber(section, '--arrival', animated ? smooth(arrival) : 1);
   }
+  if (playing) {
+    lastAutoScroll = scrollY;
+    if (time === end) pausePlayback();
+    else requestDraw();
+  }
+  let state = 'play';
+  if (playbackOrigin !== null) state = 'pause';
+  else if (time >= end - 1 / unit && (animated || nearest === windows.length - 1)) state = 'replay';
+  if (playButton.dataset.state !== state) playButton.dataset.state = state;
 }
 function requestDraw() {
   if (pending) return;
   pending = true;
-  requestAnimationFrame(draw);
+  requestAnimationFrame(now => {
+    pending = false;
+    draw(now);
+  });
 }
 function measure() {
   mastHeight = mast.offsetHeight;
   document.documentElement.style.setProperty('--mast-offset', mastHeight + 'px');
-  animated = !prefersStill.matches && !shortViewport.matches;
+  const horizontal = !prefersStill.matches && !shortViewport.matches;
+  if (animated !== horizontal) {
+    pausePlayback();
+    verticalTime = null;
+  }
+  animated = horizontal;
   unit = Math.max(320, Math.min(650, (innerHeight - mastHeight) * .76));
   shift.style.setProperty('--window-travel', (end * unit) + 'px');
   document.documentElement.classList.toggle('motion', animated);
-  active = -1;
+  active = null;
   measureFlour();
   draw();
 }
 function visitWindow(i) {
-  const top = scrollY + shift.getBoundingClientRect().top - mastHeight + i * beat * unit;
-  if (animated) scrollTo({top, behavior:'instant'});
+  pausePlayback();
+  if (animated) seek(i * beat);
   else windows[i].scrollIntoView();
 }
+function togglePlayback(target) {
+  if (playbackOrigin !== null) {
+    pausePlayback();
+    return;
+  }
+  let time = scrollTime();
+  if (!animated) {
+    // Keep the vertical layout for short screens and reduced-motion readers.
+    const scene = target.closest('.window') ?? visibleWindow();
+    const i = Math.max(0, windows.indexOf(scene));
+    const inSameScene = verticalTime !== null && Math.floor(verticalTime / beat) === i;
+    time = inSameScene ? verticalTime : i * beat;
+    active = null;
+  }
+  if (time >= end - 1 / unit) time = 0;
+  film.pause();
+  audio.pause();
+  playbackOrigin = performance.now() - time * millisecondsPerUnit;
+  draw();
+}
+function isControl(target) {
+  return target.closest('a, button, input, select, textarea, label, summary, video, audio, [contenteditable="true"], [role="button"], film-agent-start');
+}
+document.addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const control = isControl(event.target);
+  if (control === playButton) togglePlayback(playButton);
+  else if (control) pausePlayback();
+  else if (!event.defaultPrevented && !window.getSelection()?.toString()) togglePlayback(event.target);
+});
+addEventListener('wheel', pausePlayback, {passive:true, capture:true});
+addEventListener('touchmove', pausePlayback, {passive:true, capture:true});
+addEventListener('keydown', event => {
+  if (['Escape','Tab','Home','End','PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(event.key)
+      && !(event.key === ' ' && event.target === playButton)) pausePlayback();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pausePlayback();
+});
+addEventListener('pagehide', pausePlayback);
+shift.classList.add('playable');
 stations.forEach((link, i) => link.addEventListener('click', event => {
   if (!animated || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();

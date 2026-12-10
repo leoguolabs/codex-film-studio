@@ -23,7 +23,7 @@
 
 <section class="shift" id="counter" aria-labelledby="cover-title">
   <div class="pinned">
-    <div class="street">
+    <div class="street" id="bakery-windows">
       <article id="window-flour" class="window flour-window" aria-labelledby="cover-title">
         <div class="shop">
           <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -83,7 +83,12 @@
       </article>
     </div>
     <div class="counter-rail">
-      <span class="roll-hint"><b aria-hidden="true">↓</b><span  data-zh="滚动逛橱窗" data-ja="スクロールで次の窓へ" data-hi="स्क्रॉल करें">Scroll the windows</span></span>
+      <button class="window-play" type="button" aria-controls="bakery-windows" data-state="play">
+        <i aria-hidden="true"></i>
+        <span data-label="play" data-zh="点画面播放" data-ja="画面を押して再生" data-hi="चलाने के लिए टैप करें">Click anywhere to play</span>
+        <span data-label="pause" data-zh="暂停动画" data-ja="一時停止" data-hi="एनीमेशन रोकें">Pause animation</span>
+        <span data-label="replay" data-zh="再看一遍" data-ja="もう一度再生" data-hi="फिर से देखें">Play again</span>
+      </button>
       <nav class="window-nav" aria-label="Bakery windows"><a href="#window-flour" data-window="0"><i aria-hidden="true"></i><span  data-zh="舀面粉" data-ja="粉をすくう" data-hi="आटा">Flour</span></a><a href="#window-egg" data-window="1"><i aria-hidden="true"></i><span  data-zh="接鸡蛋" data-ja="卵を受ける" data-hi="अंडा">Catch</span></a><a href="#window-ink" data-window="2"><i aria-hidden="true"></i><span  data-zh="洒糖霜" data-ja="アイシング" data-hi="आइसिंग">Icing</span></a><a href="#window-cake" data-window="3"><i aria-hidden="true"></i><span  data-zh="交单" data-ja="できあがり" data-hi="परोसें">Serve</span></a></nav>
       <a href="#films" class="rail-film"><span  data-zh="放映厅" data-ja="上映室" data-hi="प्रदर्शन">Screening</span> <span aria-hidden="true">↘</span></a>
     </div>

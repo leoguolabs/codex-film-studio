@@ -8,7 +8,9 @@ uses an external source bundle, as described in [reproduction](../../methods/rep
 [Enter Midnight Bakery](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en) · [走进午夜烘焙坊](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh)
 
 Scroll along the bakery’s four windows to scoop flour, catch a pixel egg, spill
-ink-black icing and assemble the final order. The screening pairs *Midnight Bakery*
+ink-black icing and assemble the final order. Click the artwork to play the windows
+from your current position. Click again to pause, or scroll to take over.
+The screening pairs *Midnight Bakery*
 with *Storm Garden*. The order tickets jump to four bakery scenes, and the listening
 booth plays the music and foley from the egg catch. The original silent
 [material workshop](showcase/workshop.html#study) is also available.
