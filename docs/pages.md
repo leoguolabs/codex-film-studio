@@ -85,15 +85,12 @@ close-up and pullback. The page starts paused and needs no external fonts, media
 or production data. The registry provides English/Chinese preview artwork and a
 `landing` entry for the Collection and README galleries. It is now `renderer-ready`, with published films and a pinned media bundle. Original sample source is a local bundle, with an excerpt rebuild recorded.
 
-Microgame Frenzy has a bilingual independent page at
-`styles/microgame/showcase/index.html`, registered through `landing` and linked
-from All Styles and both README galleries. Following the whiteboard page’s
-showcase, creation steps, prompt, build notes and reference structure, it adds
-an original 16-second silent material study: Swiss print, indexed pixels,
-character-built terminal and blueprint construction. Playback starts paused;
-visitors can play, restart, scrub or select a material. The blueprint uses the repository’s licensed Architects Daughter
-font; no remote media or production folder is needed. Its bilingual preview artwork is labelled as a
-style study. The package is now `renderer-ready`, with published films. Sample source remains a local bundle; its recorded rebuild scope is an excerpt.
+Microgame Frenzy opens at [Midnight Bakery](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en).
+Scrolling stacks the four tiers of the final order beside the baker from the opening shot.
+The screening retains both released films. Scene tickets link to the bakery's original
+timeline, and the listening booth plays matching excerpts from the score and foley stems.
+The [material workshop](../styles/microgame/showcase/workshop.html#study) retains the
+16-second interactive study in Swiss print, indexed pixels, terminal art and blueprint.
 
 Art Deco has a bilingual independent page at
 `styles/art-deco/showcase/index.html`. Its original 16-second silent Canvas study

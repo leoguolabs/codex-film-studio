@@ -471,8 +471,8 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#films"><img src="docs/readme/motion/microgame.gif" alt="Microgame Frenzy — animated film preview" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en"><strong>Microgame Frenzy</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en"><img src="docs/readme/motion/microgame.gif" alt="Microgame Frenzy — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en"><strong>Microgame Frenzy · Midnight Bakery</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#films">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">

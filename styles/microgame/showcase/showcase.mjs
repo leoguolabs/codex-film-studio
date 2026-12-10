@@ -153,6 +153,9 @@ function setLanguage(language){
   document.querySelectorAll('[data-aria]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.aria)));
   document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===state.language)));
   document.querySelectorAll('[data-home]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('lang',state.language);a.href=url.href;});
+  const bakery = document.querySelector('[data-bakery]');
+  const screening = new URL(location.pathname.endsWith('.zh-hant.html') ? 'index.zh-hant.html' : 'index.html', location.href);
+  screening.searchParams.set('lang', state.language); screening.hash = 'films'; bakery.href = screening.href;
   const url=new URL(location.href);url.searchParams.set('lang',state.language);history.replaceState(null,'',url);
   try{localStorage.setItem('film-studio-language',state.language);}catch{/* Language also persists in the URL. */}
   render();

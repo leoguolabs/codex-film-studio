@@ -5,10 +5,12 @@ need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
 
-[Open the independent style page](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en) · [中文风格页](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh)
+[Enter Midnight Bakery](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en) · [走进午夜烘焙坊](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh)
 
-The page contains an original, silent interactive material study, creation steps
-and source references. It is separate from the blank production kit; the page also links released films.
+Scroll to stack the cake from the final order. The screening pairs *Midnight Bakery*
+with *Storm Garden*. The order tickets jump to four bakery scenes, and the listening
+booth plays the music and foley from the egg catch. The original silent
+[material workshop](showcase/workshop.html#study) is also available.
 
 Independent Canvas 2D material, character, action and UI helpers. No example
 story, narration, provider jobs or films are packaged in this library.

@@ -219,7 +219,7 @@ def render_readme_gallery(catalog, language):
             lines.append('<tr>')
             for style_id in style_ids[start:start + columns]:
                 entry = entries[style_id]
-                title = loc(entry, 'name', language)
+                title = loc(entry.get('landing', {}), 'readme_title', language) or loc(entry, 'name', language)
                 primary = style_page(entry)
                 href = page_url(primary, language) if primary and primary.get('access') != 'local' else entry['guide']
                 visual = gallery_preview(entry, language, width=240, readme_card=True)

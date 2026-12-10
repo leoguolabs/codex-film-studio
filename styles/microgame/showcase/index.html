@@ -2,64 +2,87 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Microgame Frenzy: one command, one physical action, one clear result. Explore four changing materials and make an original film with Codex Film Studio.">
-  <meta name="theme-color" content="#502397">
-  <title>Microgame Frenzy — Codex Film Studio</title>
-
-  <link rel="stylesheet" href="showcase.css">
-  <script type="module" src="showcase.mjs"></script>
-  <link rel="stylesheet" href="../../../catalog/film-screening.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff2cf">
+  <meta name="description" content="One baker, three chances and a very crooked cake. Stack the last order with your scroll wheel, then watch Midnight Bakery and Storm Garden.">
+  <title>Midnight Bakery · Microgame Frenzy at Codex Film Studio</title>
+  <link rel="icon" href="../../../catalog/brand/studio-logo.svg">
+  <link rel="preload" href="bakery/baker.webp" as="image">
+  <link rel="stylesheet" href="bakery.css">
+  <script type="module" src="bakery.mjs"></script>
   <script type="module" src="../../../catalog/film-screening.mjs"></script>
-<script type="module" src="../../../catalog/agent-start.mjs"></script>
-<link rel="stylesheet" href="../../../catalog/studio-header.css">
-<link rel="icon" href="../../../catalog/brand/studio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../catalog/brand.css">
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="masthead wrap studio-has-x studio-page-header">
-    <a class="brand studio-brand-lockup" data-home href="/" aria-label="Codex Film Studio — All styles / 全部风格"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span class="studio-brand-name">CODEX<br>FILM STUDIO</span></a>
-    <nav aria-label="Main" data-aria="mainNav"><a data-home href="../../../index.html#library" data-i18n="all">↖ All styles</a><a href="#create" data-i18n="make">Make a film</a><a href="#notes" data-i18n="notes">Build notes</a></nav>
-    <div class="studio-header-actions"><div class="languages" role="group" aria-label="Page language" data-aria="language"><button type="button" data-language="en" lang="en" aria-pressed="true">EN</button><button type="button" data-language="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-language="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-language="hi" lang="hi" aria-pressed="false">हिन्दी</button></div><a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a><a class="studio-github-link" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-  </header>
-  <main id="main">
-    <section class="final-screening" id="films" data-film-screening="media/films.json" aria-labelledby="final-film-title">
-      <div class="film-heading"><div><p class="film-kicker" data-film-en="MICROGAME / THE FINISHED FILM" data-film-zh="最终成片" data-film-ja="マイクロゲーム / 完成本編" data-film-hi="माइक्रोगेम / पूरी फ़िल्म">THE FINISHED FILM</p><h2 id="final-film-title" data-film-title>Watch the finished film.</h2></div><p class="film-meta" data-film-meta></p></div>
-      <div class="film-choices" data-film-choices role="group" aria-label="Films / 影片" hidden></div>
-      <div class="film-stage"><video id="final-film" controls playsinline preload="metadata" poster="media/film-01.jpg" src="media/film-01.mp4" aria-label="Finished film / 最终成片"></video></div>
-      <div class="film-actions"><button type="button" class="film-play" data-film-play data-film-en="▶ Play film" data-film-zh="▶ 播放成片" data-film-ja="▶ 本編を再生" data-film-hi="▶ फ़िल्म चलाएँ">▶ Play film</button><a href="media/film-01.mp4" data-film-download download data-film-en="Download MP4 ↗" data-film-zh="下载 MP4 ↗" data-film-ja="MP4 をダウンロード ↗" data-film-hi="MP4 डाउनलोड करें ↗">Download MP4 ↗</a><a href="media/credits.html" data-film-en="Film credits ↗" data-film-zh="影片来源与鸣谢 ↗" data-film-ja="クレジットと出典 ↗" data-film-hi="फ़िल्म श्रेय ↗">Film credits ↗</a><a class="study-jump" href="#study" data-film-en="Explore the interactive study ↓" data-film-zh="探索交互演示 ↓" data-film-ja="インタラクティブ習作を見る ↓" data-film-hi="इंटरैक्टिव अध्ययन देखें ↓">Explore the interactive study ↓</a></div>
-      <p class="film-status" data-film-status role="status" hidden></p>
-    </section>
-    <section class="hero wrap">
-      <div class="hero-heading"><p class="eyebrow"><span class="square"></span><span data-i18n="eyebrow">STYLE 007 / MICROGAME FRENZY</span></p><h1><span data-i18n="title1">SMALL GAMES.</span><span class="outline" data-i18n="title2">BIG ENERGY.</span></h1></div>
-      <div class="hero-copy"><span class="token" aria-hidden="true">↯</span><p data-i18n="intro">A command. A split-second decision. A very physical result. Jump between handmade worlds, then come home to the same gloriously loud stage.</p><a class="button yellow" href="#films"><span data-i18n="explore">Watch the finished films</span><span aria-hidden="true">↘</span></a></div>
-    </section>
-
-    <section class="study wrap" id="study" aria-labelledby="study-title">
-      <div class="section-bar"><h2 id="study-title" data-i18n="studyTitle">ONE ACTION. FOUR WORLDS.</h2><span data-i18n="studyMeta">SILENT MOTION STUDY / 16 SEC</span></div>
-      <div class="cabinet">
-        <div class="marquee"><span class="lamp" aria-hidden="true"></span><span data-i18n="marquee">COMMAND → ACTION → RESULT</span><span class="lamp" aria-hidden="true"></span></div>
-        <div class="cabinet-top"><span id="material-name">01 / SWISS PRINT</span><span class="life-label"><span data-i18n="lives">LIVES</span><span class="lives" aria-hidden="true">♥ ♥ ♥</span><span class="sr-only" data-i18n="threeLives">Three lives</span></span></div>
-        <div class="screen"><canvas id="scene" width="960" height="480" role="img" aria-label="An original style study: a small performer presses a lever, compressing a block in four different materials." data-aria="sceneAria">An original material study. Read the style rules and creative guide below.</canvas><noscript><img src="preview.en.svg" alt="Microgame style study: a performer operating a press"><p>Enable JavaScript for playback. The style guide below remains available.</p></noscript></div>
-        <div class="cabinet-bottom"><span class="fuse-label" data-i18n="timer">TIME LEFT</span><div class="fuse" aria-hidden="true"><i id="fuse-fill"></i></div><span class="round-label" id="round-label">01 / 04</span></div>
+<header class="mast">
+  <a class="wordmark home" href="../../../" aria-label="Codex Film Studio"><img src="../../../catalog/brand/studio-logo.svg" width="32" height="32" alt="">Codex Film Studio</a>
+  <nav><a class="home" href="../../../#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a><a href="#films" data-zh="放映厅" data-ja="上映室" data-hi="प्रदर्शन">Screening</a><a href="#listen" data-zh="试听间" data-ja="試聴室" data-hi="सुनें">Listening booth</a></nav>
+  <div class="utility"><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div><a class="author" href="https://x.com/LeoGuoLabs" aria-label="LeoGuoLabs on X">𝕏</a></div>
+</header>
+<main>
+<section class="shift" id="counter" aria-labelledby="cover-title">
+  <div class="pinned">
+    <div class="spread">
+      <div class="cover-copy">
+        <p class="genre"><span class="genre-name" data-zh="极速微游戏" data-ja="マイクロゲーム・フレンジー" data-hi="माइक्रोगेम फ़्रेंज़ी">Microgame Frenzy</span> <span aria-hidden="true">✦</span> <span class="genre-kind" data-zh="动画短片" data-ja="短編アニメ" data-hi="एनिमेटेड शॉर्ट">Animated short</span></p>
+        <h1 id="cover-title" lang="en" translate="no"><span>Midnight</span> <strong>Bakery</strong></h1>
+        <p class="hook" data-zh="午夜烘焙坊开工了，只有三次机会。" data-ja="真夜中のパン屋、チャンスは3回。" data-hi="आधी रात की बेकरी। तीन मौके।">One night shift. Three chances.</p>
+        <p class="intro" data-zh="饼干碎了，糖霜也洒了。小厨师还赶得上交单吗？" data-ja="クッキーは割れ、アイシングはこぼれた。小さなパン職人は間に合うかな？" data-hi="कुकी टूट गई। आइसिंग बिखर गई। क्या नन्हा बेकर फिर भी ऑर्डर पूरा कर पाएगा?">The cookie cracked. The icing spilled. Can our little baker still fill the order?</p>
+        <div class="invites"><a href="#films" class="play-ticket" data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</a><a href="#stack-end" class="scroll-cue"><i aria-hidden="true">↓</i><span class="cue-text" data-zh="滚动，叠起蛋糕" data-ja="スクロールで重ねる" data-hi="स्क्रॉल करके सजाएँ">Scroll to stack</span></a></div>
       </div>
-      <div class="transport"><button type="button" class="button yellow" id="play" aria-pressed="false" data-i18n="play">▶ Play study</button><button type="button" class="replay" id="replay" data-i18n="replay">↻ Restart</button><label class="sr-only" for="timeline" data-i18n="timeline">Study timeline in seconds</label><input id="timeline" type="range" min="0" max="16" step="0.01" value="1.15"><output id="time" for="timeline">01.15 / 16.00</output></div>
-      <div class="materials" role="group" aria-label="Choose a material" data-aria="materials"><button type="button" data-material="0" aria-pressed="true"><span class="swatch swiss" aria-hidden="true">a.</span><span><small>01</small><b data-i18n="swiss">Swiss print</b></span><span class="material-arrow" aria-hidden="true">↗</span></button><button type="button" data-material="1" aria-pressed="false"><span class="swatch pixel" aria-hidden="true">▟</span><span><small>02</small><b data-i18n="pixel">Indexed pixels</b></span><span class="material-arrow" aria-hidden="true">↗</span></button><button type="button" data-material="2" aria-pressed="false"><span class="swatch terminal" aria-hidden="true">&gt;_</span><span><small>03</small><b data-i18n="terminal">Amber terminal</b></span><span class="material-arrow" aria-hidden="true">↗</span></button><button type="button" data-material="3" aria-pressed="false"><span class="swatch blueprint" aria-hidden="true">⌖</span><span><small>04</small><b data-i18n="blueprint">Blueprint</b></span><span class="material-arrow" aria-hidden="true">↗</span></button></div>
-      <p class="caption" data-i18n="caption">An original, interactive study of the style’s visual grammar. Starts paused; select a material or scrub any frame. This is a silent demonstration, not a finished film.</p>
-    </section>
-    <section class="grammar wrap section" id="grammar">
-      <div class="section-heading"><p class="eyebrow" data-i18n="grammarOver">01 / HOW THE WORLD WORKS</p><h2 data-i18n="grammarTitle">Change the medium.<br>Keep the stakes.</h2><p data-i18n="grammarIntro">Every task should feel newly made. The character, the clock and the consequences hold the film together.</p></div>
-      <div class="rules"><article><div class="rule-art command-art" aria-hidden="true"><span>PRESS!</span><i>press ↘</i></div><span class="number">01</span><h3 data-i18n="rule1Title">Make the command land.</h3><p data-i18n="rule1">An oversized word hits, settles, then retreats to a corner. Clear the burst before the action begins. Leave the working hands in view.</p></article><article><div class="rule-art contact-art" aria-hidden="true"><i></i><b>↓</b><span></span></div><span class="number">02</span><h3 data-i18n="rule2Title">Let contact do the talking.</h3><p data-i18n="rule2">A hand meets a tool. The tool changes an object. Hold the result long enough to read; a decorative gesture cannot carry the action.</p></article><article><div class="rule-art heart-art" aria-hidden="true"><span>♥ ♥</span><i>♡</i></div><span class="number">03</span><h3 data-i18n="rule3Title">Bring something back.</h3><p data-i18n="rule3">Return to a recognizable stage and a finite life counter. A failure leaves a physical consequence. Let a later challenge reuse what the character learned.</p></article></div>
-    </section>
-    <section class="rhythm" id="rhythm"><div class="wrap rhythm-layout"><div><p class="eyebrow" data-i18n="rhythmOver">02 / THE FILM HAS A PULSE</p><h2 data-i18n="rhythmTitle">Faster.<br>Still readable.</h2><p data-i18n="rhythmText">Tighten the commands, actions and stage returns together. Give each medium its own instruments and foley. Before the final impact, leave a real moment of quiet.</p></div><div class="rhythm-score"><div class="score-row"><span data-i18n="commandLabel">COMMAND</span><i style="--start:0%;--width:22%"></i><i style="--start:58%;--width:13%"></i></div><div class="score-row"><span data-i18n="actionLabel">ACTION</span><i style="--start:22%;--width:25%"></i><i style="--start:71%;--width:17%"></i></div><div class="score-row"><span data-i18n="resultLabel">RESULT</span><i style="--start:47%;--width:11%"></i><i style="--start:88%;--width:12%"></i></div><div class="beats" aria-hidden="true"><b>●</b><b>·</b><b>●</b><b>·</b><b>●</b><b>●</b><b>●</b><b>✦</b></div><p data-i18n="scoreNote">A timing sketch for your film. Picture, voice, score and effects follow one frame timeline.</p></div></div></section>
-    <section class="create section wrap" id="create"><div class="section-heading"><p class="eyebrow" data-i18n="createOver">03 / MAKE IT YOURS</p><h2 data-i18n="createTitle">Your story.<br>A whole new game.</h2><p data-i18n="createIntro">Bring a topic, an audience and a running time. Turn each idea into a small, visible task with an unmistakable outcome.</p></div>
-      <a class="repo-banner" href="https://github.com/leoguolabs/codex-film-studio"><span class="repo-symbol" aria-hidden="true">↗</span><span><small data-i18n="repoLabel">GET THE PROJECT ON GITHUB</small><strong>codex-film-studio</strong><span data-i18n="repoText">Visual rules, material tools and an independent place to begin.</span></span><span aria-hidden="true">↗</span></a>
-      <film-agent-start style-id="microgame"><p>Open this repository in your coding Agent and describe your film. / 在 Agent 中打开仓库，描述你想制作的影片。</p><blockquote>Use the microgame style to make a film about [subject]. Handle project setup, production and review, then deliver the MP4 and editable project. / 请用 microgame 风格制作关于[主题]的视频，自动完成项目创建、制作与检查，交付 MP4 和可编辑工程。</blockquote></film-agent-start>
-      <div class="starter-prompt"><div><p class="eyebrow" data-i18n="promptOver">TRY THIS IN CODEX</p><span class="prompt-symbol" aria-hidden="true">↯</span></div><blockquote data-i18n="promptText">Make an original microgame film from my topic, audience and running time. Give each round a short command, one physical action and a clear result. Change the material between rounds while preserving the character’s identity. Use one timeline for picture, voice and sound. Inspect the encoded film and refine it before delivery.</blockquote><a href="../prompt.txt" data-i18n="promptLink">Get the reusable prompt ↗</a></div>
-    </section>
-    <section class="notes section wrap" id="notes"><div class="section-heading"><p class="eyebrow" data-i18n="notesOver">04 / INSIDE THE TOOLKIT</p><h2 data-i18n="notesTitle">Build the material.<br>Then make it move.</h2></div><div class="notes-grid"><article><span class="status" data-i18n="status">MATERIAL TOOLKIT</span><h3 data-i18n="note1Title">A foundation for authoring.</h3><p data-i18n="note1">Includes independent drawing, character, action and material helpers, plus an empty input contract. A reusable scene renderer, narration, score are authored for each production.</p></article><article><span class="number">A /</span><h3 data-i18n="note2Title">Different constructions.</h3><p data-i18n="note2">Indexed pixel buffers, character-built terminals, thin technical drawings, wax pigment and wet/dry ink. A material changes the drawing itself, not just the overlay.</p></article><article><span class="number">B /</span><h3 data-i18n="note3Title">One clock. Every contact.</h3><p data-i18n="note3">Keep cameras, commands and sound on integer frames. Inspect hand-to-tool contact, replay framing and small details at delivery size, then watch and listen to the final file.</p></article></div><div class="resource-links"><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/microgame/engine" data-i18n="engine">Explore the toolkit ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/DIRECTOR.md" data-i18n="director">Director’s guide ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/TECHNIQUE.md" data-i18n="technique">Production guide ↗</a></div></section>
-    <section class="sources wrap"><p class="eyebrow" data-i18n="sourcesOver">05 / REFERENCE & ORIGINS</p><div><h3 data-i18n="sourcesTitle">A studied style. An original construction.</h3><p><span data-i18n="sourcesText">The style guide draws on Lemomo’s Microgame film and lemo-opuscar. The retained helpers and this interactive page are independently written.</span> <a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/microgame" data-i18n="reference">Explore the style reference ↗</a></p><a href="https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/microgame.mp4" data-i18n="referenceFilm">Original reference film ↗</a> · <a href="../../whiteboard/studio/fonts/OFL-ArchitectsDaughter.txt" data-i18n="fontLicense">Drawing font license ↗</a></div></section>
-  </main>
-  <footer class="wrap"><a class="brand studio-brand-lockup" data-home href="../../../index.html"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span class="studio-brand-name">CODEX<br>FILM STUDIO</span></a><p><span data-i18n="madeFor">Made for</span> <a href="https://x.com/LeoGuoLabs">LeoGuoLabs</a><br><span data-i18n="inspiration">Style inspiration:</span> <a href="https://x.com/lemomo_ai">Lemomo / LemoLab</a></p><a href="#main" data-i18n="top">Back to top ↑</a></footer>
+      <div class="scene" aria-hidden="true">
+        <div class="sunprint"></div><div class="sun"></div>
+        <div class="glint g1">✦</div><div class="glint g2">✦</div><div class="glint g3">✦</div>
+        <div class="countertop"></div>
+        <canvas class="crumbs" width="600" height="517"></canvas>
+        <div class="baker-shadow"></div><img class="baker" src="bakery/baker.webp" width="483" height="467" alt="">
+        <div class="cake-stand"><i></i></div>
+        <div class="cake">
+          <div class="tier vanilla"><i></i></div><div class="tier berry"><i></i></div>
+          <div class="tier blue"><i></i></div><div class="tier honey"><i></i></div>
+          <div class="cherry"><i></i></div>
+        </div>
+        <span class="burst" lang="en" translate="no"><b>STACK!</b></span>
+      </div>
+    </div>
+    <div class="rail"><div class="rail-inner"><span class="lives" aria-hidden="true">♥ ♥ ♥</span><div class="fuse" aria-hidden="true"><i></i></div><span class="order-progress" lang="en" translate="no">MIDNIGHT SHIFT</span></div></div>
+  </div><div id="stack-end"></div>
+</section>
+<section id="films" class="screening" data-film-screening="media/films.json" aria-labelledby="film-title">
+  <div class="screen-grid">
+    <header class="screen-head"><div>
+      <p class="eyeline" data-zh="正在放映" data-ja="ただいま上映中" data-hi="अभी प्रदर्शन में">Now showing</p>
+      <h2 id="film-title" data-film-title>Midnight Bakery</h2></div><span class="runtime" data-film-meta>2:47 · 1280 × 720 · 30 FPS</span>
+    </header>
+    <div class="feature">
+      <div class="frame"><video controls playsinline preload="none" poster="media/film-01.jpg" src="media/film-01.mp4" aria-label="Midnight Bakery"></video></div>
+      <div class="playrow"><button type="button" data-film-play>▶ Play film</button><a data-film-download href="media/film-01.mp4" download>Download MP4 ↗</a><a href="media/credits.html" data-zh="影片鸣谢 ↗" data-ja="クレジット ↗" data-hi="फ़िल्म श्रेय ↗">Film credits ↗</a></div>
+      <p hidden data-film-status role="status"></p>
+      <div class="programme"><span><b data-zh="双片放映" data-ja="二本立て" data-hi="दो फ़िल्में">Double feature</b></span><div data-film-choices hidden></div></div>
+    </div>
+    <aside class="order-slip" id="cuts">
+      <h3 data-zh="点单小票" data-ja="注文伝票" data-hi="ऑर्डर पर्चियाँ">Order tickets</h3>
+      <p data-zh="点一张小票，从那一关开看。" data-ja="伝票を選んで、その場面から再生。" data-hi="एक पर्ची चुनें और उस दृश्य से देखें।">Pick a scene from the night shift.</p>
+      <div class="cut-list"><button type="button" class="cut" data-time="0.0000"><img src="bakery/flour.webp" width="160" height="90" loading="lazy" alt=""><span><time>00:00</time><b data-zh="舀一勺面粉" data-ja="粉をすくう" data-hi="आटा उठाएँ">Scoop the flour</b></span><i aria-hidden="true">↗</i></button>
+<button type="button" class="cut" data-time="27.2000"><img src="bakery/egg.webp" width="160" height="90" loading="lazy" alt=""><span><time>00:27</time><b data-zh="接住鸡蛋" data-ja="卵を受け止める" data-hi="अंडा पकड़ें">Catch the egg</b></span><i aria-hidden="true">↗</i></button>
+<button type="button" class="cut" data-time="67.7667"><img src="bakery/icing.webp" width="160" height="90" loading="lazy" alt=""><span><time>01:07</time><b data-zh="糖霜洒了" data-ja="こぼれたアイシング" data-hi="गिरी हुई आइसिंग">Spill the icing</b></span><i aria-hidden="true">↗</i></button>
+<button type="button" class="cut" data-time="141.8667"><img src="bakery/cake.webp" width="160" height="90" loading="lazy" alt=""><span><time>02:21</time><b data-zh="叠起蛋糕" data-ja="ケーキを重ねる" data-hi="केक सजाएँ">Build the cake</b></span><i aria-hidden="true">↗</i></button></div>
+    </aside>
+  </div>
+</section>
+<section id="listen" class="listening" aria-labelledby="listen-title"><div class="sound-inner">
+    <div class="sound-art" aria-hidden="true"><div class="record"><b>♪</b></div><div class="stylus"></div></div>
+    <div class="sound-copy"><p class="eyeline" data-zh="片中原声" data-ja="本編の音" data-hi="फ़िल्म की ध्वनि">Sound from the film</p>
+      <h2 id="listen-title" data-zh="听，鸡蛋来了！" data-ja="卵を受ける音。" data-hi="लय को पकड़ें।">Catch the beat.</h2>
+      <p data-zh="在像素厨房里，鸡蛋随着每分钟 112 拍的节奏落下。听听同一关的四秒钟，再切到拟音，单听动作本身。" data-ja="ピクセルの厨房では、112 BPM の拍子に合わせて卵が落ちる。同じ4秒間を、音楽と効果音に分けて聴こう。" data-hi="पिक्सेल वाली रसोई में 112 BPM की ताल पर अंडा गिरता है। वही चार सेकंड पहले संगीत में, फिर अलग से ध्वनि प्रभावों में सुनें.">In the pixel kitchen, an egg drops to a 112 BPM beat. Hear the same four seconds twice, first as music, then as foley.</p>
+      <div class="stems" role="group" aria-label="Soundtrack"><button type="button" data-stem="score" aria-pressed="true" data-zh="配乐" data-ja="音楽" data-hi="संगीत">Music</button><button type="button" data-stem="foley" aria-pressed="false" data-zh="拟音" data-ja="効果音" data-hi="ध्वनि प्रभाव">Foley</button></div>
+      <audio controls preload="none" src="bakery/score.m4a" aria-label="CATCH!"></audio>
+    </div>
+  </div>
+</section>
+<footer><div class="foot-inner"><div class="foot-links"><a class="home" href="../../../#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a><a class="workshop-link" href="workshop.html#study" data-zh="互动材质工坊 ↗" data-ja="素材の実験室 ↗" data-hi="मटीरियल कार्यशाला ↗">Material workshop ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/microgame">GitHub ↗</a></div>
+  <details id="create"><summary><span data-zh="用极速微游戏风格拍片" data-ja="マイクロゲームの短編を作る" data-hi="माइक्रोगेम फ़िल्म बनाएँ">Make a microgame film</span></summary><film-agent-start style-id="microgame"></film-agent-start></details></div>
+</footer>
+</main>
 </body>
 </html>

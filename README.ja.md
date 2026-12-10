@@ -471,8 +471,8 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=ja#screening">サンプルを見る</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja#films"><img src="docs/readme/motion/microgame.gif" alt="マイクロゲーム・フレンジー — サンプル映像プレビュー" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja"><strong>マイクロゲーム・フレンジー</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja"><img src="docs/readme/motion/microgame.gif" alt="マイクロゲーム・フレンジー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja"><strong>マイクロゲーム・フレンジー · 真夜中のパン屋</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja#films">サンプルを見る</a></sub>
 </td>
 <td width="33%" valign="top">

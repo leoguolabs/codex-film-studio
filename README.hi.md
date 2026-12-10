@@ -471,8 +471,8 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=hi#screening">सैंपल देखें</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi#films"><img src="docs/readme/motion/microgame.gif" alt="माइक्रोगेम फ़्रेंज़ी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi"><strong>माइक्रोगेम फ़्रेंज़ी</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi"><img src="docs/readme/motion/microgame.gif" alt="माइक्रोगेम फ़्रेंज़ी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi"><strong>माइक्रोगेम फ़्रेंज़ी · आधी रात की बेकरी</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi#films">सैंपल देखें</a></sub>
 </td>
 <td width="33%" valign="top">

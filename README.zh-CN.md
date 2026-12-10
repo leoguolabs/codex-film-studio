@@ -471,8 +471,8 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films"><img src="docs/readme/motion/microgame.gif" alt="极速微游戏 — 样片动图" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh"><strong>极速微游戏</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh"><img src="docs/readme/motion/microgame.gif" alt="极速微游戏 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh"><strong>极速微游戏 · 午夜烘焙坊</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh#films">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
