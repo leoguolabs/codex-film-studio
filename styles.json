@@ -129,6 +129,7 @@
           "styles/art-collage/showcase/showcase.mjs",
           "styles/art-collage/showcase/panorama.css",
           "styles/art-collage/showcase/folio.mjs",
+          "styles/art-collage/showcase/stickers.mjs",
           "styles/art-collage/showcase/cuts/book.webp",
           "styles/art-collage/showcase/cuts/clock.webp",
           "styles/art-collage/showcase/cuts/eyes.webp",

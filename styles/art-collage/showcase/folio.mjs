@@ -12,6 +12,7 @@ const aperture = roll.querySelector('.aperture');
 const leaves = [...roll.querySelectorAll('.leaf')];
 const links = [...roll.querySelectorAll('.fold-link')];
 const strip = roll.querySelector('.cover-strip');
+const toggle = roll.querySelector('.answer-toggle');
 const answer = roll.querySelector('#worked-answer');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const shortWindow = matchMedia('(max-height: 470px)');
@@ -41,7 +42,7 @@ function draw() {
   const peel = manualPeel ?? (panning ? clamp((position - notebook.arrive) / (notebook.leave - notebook.arrive)) : 0);
   strip.classList.toggle('hand-lifted', manualPeel !== null);
   roll.style.setProperty('--peel', peel.toFixed(4));
-  strip.setAttribute('aria-expanded', String(peel > .5));
+  toggle.setAttribute('aria-expanded', String(peel > .5));
   answer.setAttribute('aria-hidden', String(peel <= .5));
   let active = 0;
   if (panning) {
@@ -134,9 +135,9 @@ document.addEventListener('click', event => {
     leaves[index].querySelector('video').focus({preventScroll:true});
   }
 });
-strip.addEventListener('click', () => {
+toggle.addEventListener('click', () => {
   manualAt = position;
-  manualPeel = strip.getAttribute('aria-expanded') === 'true' ? 0 : 1;
+  manualPeel = toggle.getAttribute('aria-expanded') === 'true' ? 0 : 1;
   draw();
 });
 measure();

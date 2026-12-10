@@ -16,12 +16,15 @@ const traditionalEdition = location.pathname.endsWith('.zh-hant.html');
 const folioCopy = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const revision = new URL(import.meta.url).searchParams.get('v');
 const assetURL = path => {const url=new URL(path,location.href);if(revision)url.searchParams.set('v',revision);return url.href;};
-const {showScreen} = await import(assetURL('folio.mjs'));
+const [{showScreen}, {bindStickers}] = await Promise.all([
+  import(assetURL('folio.mjs')), import(assetURL('stickers.mjs'))
+]);
 const player=$('#film-player');
 let language='en',model;
 const say=(en,zhText,jaText=en,hiText=en)=>({en,zh:zhText,ja:jaText,hi:hiText})[language]??en;
 const pick=obj=>typeof obj==='string'?obj:(obj?.[language]??obj?.en??'');
 const time=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const labelStickers = bindStickers(seek, time);
 function preference(){
   if (location.pathname.endsWith('.zh-hant.html')) return 'zh';
   const q=new URL(location.href).searchParams.get('lang');
@@ -34,6 +37,7 @@ function setLanguage(next,update=true){
   language=['en','zh','ja','hi'].includes(next)?next:'en';
   document.documentElement.lang=htmlLang[language];
   const dict=dicts[language];
+  labelStickers(language);
   for (const [node, original] of folioCopy) node.textContent = (traditionalEdition && node.dataset.tw) || node.dataset[language] || original;
   document.querySelectorAll('[data-copy]').forEach(n=>{n.innerHTML=dict?dict[n.dataset.copy]??english[n.dataset.copy]:english[n.dataset.copy];});
   document.querySelectorAll('[data-aria]').forEach(n=>n.setAttribute('aria-label',dict?dict[n.dataset.aria]??englishAria[n.dataset.aria]:englishAria[n.dataset.aria]));
@@ -54,11 +58,54 @@ function renderFilm(){
   document.querySelectorAll('.duration').forEach(n=>n.textContent=time(model.duration));
 }
 function activeChapter(){if(!model)return;let active=0;model.chapters.forEach((c,i)=>{if(player.currentTime>=c.start)active=i;});document.querySelectorAll('.chapter').forEach((n,i)=>n.setAttribute('aria-current',String(i===active)));}
-async function seek(seconds){
-  $('#playback-message').hidden=true;
-  if(player.readyState<1){message('The film is still loading. Press Play, then choose a chapter.','影片仍在加载，请先点击播放，再选择章节。','映像を読み込み中です。先に再生を押してからチャプターを選んでください。','फ़िल्म अभी लोड हो रही है। पहले Play दबाएँ, फिर अध्याय चुनें।');return;}
-  player.currentTime=seconds; activeChapter(); showScreen();
-  try{await player.play();}catch{message('Press Play to continue from this chapter.','请点击播放，从这一章节继续。','このチャプターから続けるには再生を押してください。','इस अध्याय से आगे देखने के लिए Play दबाएँ।');}
+let pendingCue = null;
+let revealTimer;
+let seekRequest = 0;
+let stickerPlayback = false;
+window.addEventListener('popstate', () => {
+  clearTimeout(revealTimer);
+  if (stickerPlayback && location.hash !== '#film') {
+    player.pause();
+    stickerPlayback = false;
+  }
+});
+function applyCue() {
+  if (pendingCue === null || player.readyState < 1) return;
+  player.currentTime = Math.min(pendingCue, player.duration);
+  pendingCue = null;
+  activeChapter();
+}
+player.addEventListener('loadedmetadata', applyCue);
+async function seek(seconds, sticker) {
+  const request = ++seekRequest;
+  clearTimeout(revealTimer);
+  $('#playback-message').hidden = true;
+  if (player.error) player.load();
+  pendingCue = seconds;
+  applyCue();
+  // Mobile browsers need play() in the tap itself, even on a cold media load.
+  const playing = player.play();
+  const from = sticker?.closest('.leaf');
+  stickerPlayback = Boolean(from);
+  function reveal() {
+    if (from) {
+      if (from.id !== 'film' && location.hash !== '#' + from.id) {
+        history.replaceState(history.state, '', '#' + from.id);
+      }
+      if (location.hash !== '#film') history.pushState(null, '', '#film');
+    }
+    showScreen();
+    if (sticker) player.focus({preventScroll:true});
+  }
+  if (from && from.id !== 'film' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealTimer = setTimeout(reveal, 155);
+  } else {
+    reveal();
+  }
+  try { await playing; }
+  catch {
+    if (request === seekRequest) message('Press Play to watch from here.','请按播放，从这里观看。','再生を押すとここから始まります。','यहाँ से देखने के लिए चलाएँ दबाएँ।');
+  }
 }
 function renderChapters() {
   const chapters = model.chapters.map(chapter => {
@@ -95,7 +142,7 @@ async function playFilm(){
   if(player.error)player.load();
   try{await player.play();}catch{message('Press Play to retry, or open the MP4 download.','请点击播放重试，或打开 MP4 下载链接。','再生を押して再試行するか、MP4 をダウンロードしてください。','पुनः प्रयास करने के लिए Play दबाएँ, या MP4 डाउनलोड खोलें।');}
 }
-document.querySelectorAll('.watch-ink, #play-film').forEach(button=>button.addEventListener('click',playFilm));
+$('#play-film').addEventListener('click',playFilm);
 player.addEventListener('timeupdate',activeChapter);player.addEventListener('seeked',activeChapter);player.addEventListener('error',()=>message('The film could not load. Try the MP4 download or reload this page.','影片未能加载，请尝试下载 MP4 或刷新页面。','映像を読み込めませんでした。MP4 をダウンロードするか、ページを再読み込みしてください。','फ़िल्म लोड नहीं हो सकी। MP4 डाउनलोड आज़माएँ या पेज रीलोड करें।'));
 player.querySelector('source').addEventListener('error',()=>message('The film file could not load. Retry playback or open the MP4 download.','影片文件未能加载，请重试播放或打开 MP4 下载链接。','映像ファイルを読み込めませんでした。再生を再試行するか、MP4 をダウンロードしてください。','फ़िल्म फ़ाइल लोड नहीं हो सकी। प्लेबैक का पुनः प्रयास करें या MP4 डाउनलोड खोलें।'));
 player.addEventListener('playing',()=>{$('#playback-message').hidden=true;});

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="showcase.css">
 <link rel="stylesheet" href="panorama.css">
 <link rel="modulepreload" href="folio.mjs">
+<link rel="modulepreload" href="stickers.mjs">
 <script type="module" src="showcase.mjs"></script>
 <script type="module" src="../../../catalog/agent-start.mjs"></script>
 </head><body>
@@ -24,36 +25,91 @@
   <section class="leaf midnight" id="top" aria-labelledby="title"><div class="artboard">
     <div class="grid-scrap" aria-hidden="true"></div>
     <div class="jot"><span data-zh="一部纸上拼贴短片" data-ja="切り紙でつづる短編" data-hi="काग़ज़ के टुकड़ों में एक फ़िल्म">A film in cut paper</span></div>
-    <h1 id="title" aria-label="Art Collage" lang="en" translate="no"><em>Art</em><span aria-hidden="true"><i>C</i><i>O</i><i>L</i><i>L</i><i>A</i><i>G</i><i>E</i></span></h1>
-    <img class="cut clock" src="cuts/clock.webp" alt="" ><img class="cut leaves" src="cuts/leaves.webp" alt="" ><img class="cut desk" src="cuts/midnight-desk.webp" alt="" fetchpriority="high">
+    <h1 id="title" aria-label="Art Collage" lang="en" translate="no">
+      <em><button type="button" class="sticker script-hit" data-cue="title" data-motion="rock" aria-label="Film title">Art</button></em>
+      <span>
+        <button type="button" class="sticker letter-piece" data-cue="check" data-motion="curl" aria-label="C · CHECK"><i>C</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="done" data-motion="curl" aria-label="O · DONE"><i>O</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="learn" data-motion="curl" aria-label="L · LEARN"><i>L</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="later" data-motion="curl" aria-label="L · LATER"><i>L</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="practiceWord" data-motion="curl" aria-label="A · PRACTICE"><i>A</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="again" data-motion="curl" aria-label="G · AGAIN"><i>G</i></button>
+        <button type="button" class="sticker letter-piece" data-cue="explain" data-motion="curl" aria-label="E · EXPLAIN"><i>E</i></button>
+      </span>
+    </h1>
+    <span class="cut clock">
+      <button type="button" class="sticker cut-hit" data-cue="clock" data-motion="ring" aria-label="Midnight clock">
+        <img src="cuts/clock.webp" alt="" draggable="false">
+      </button>
+    </span>
+    <span class="cut leaves">
+      <button type="button" class="sticker cut-hit" data-cue="garden" data-motion="rustle" aria-label="Bird of paradise">
+        <img src="cuts/leaves.webp" alt="" draggable="false">
+      </button>
+    </span>
+    <span class="cut desk">
+      <button type="button" class="sticker cut-hit" data-cue="desk" data-motion="rock" aria-label="Midnight desk">
+        <img src="cuts/midnight-desk.webp" alt="" draggable="false" fetchpriority="high">
+      </button>
+    </span>
     <div class="opening-note"><p id="cover-question"><span class="phrase" data-zh="AI 帮你学会，" data-ja="AIは学びを助ける？" data-hi="AI से सीख रहे हैं">Does AI help you learn</span><wbr><span class="phrase" data-zh="还是只帮你做完？" data-tw="還是&#21482;幫你做完？" data-ja="それとも課題が終わるだけ？" data-hi=" या बस काम पूरा कर रहे हैं?">—or just finish?</span></p>
-      <div class="note-foot"><a href="#film" class="watch-ink"><span data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</span></a><time>09′46″</time></div>
+      <div class="note-foot"><a href="#film" class="watch-ink sticker" data-cue="start" data-motion="rock"><span data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</span></a><time>09′46″</time></div>
     </div>
   </div></section>
   <section class="leaf tomorrow" id="tomorrow" aria-labelledby="morning-title"><div class="artboard">
-    <div class="ledger" aria-hidden="true"></div><img class="cut gaze" src="cuts/eyes.webp" alt="" >
+    <div class="ledger" aria-hidden="true"></div>
+    <span class="cut gaze">
+      <button type="button" class="sticker cut-hit" data-cue="eyes" data-motion="glance" aria-label="Look closer">
+        <img src="cuts/eyes.webp" alt="" draggable="false">
+      </button>
+    </span>
     <h2 id="morning-title"><span data-zh="次日清晨" data-ja="翌朝。" data-hi="अगली सुबह।">The next morning.</span></h2>
-    <figure class="worksheet"><div class="worksheet-print"><img src="cuts/worksheet.webp" alt=""><i class="column-tab" aria-hidden="true"></i></div><figcaption><span data-zh="表格里多了一列。昨天的公式，今天该去哪里找价格？" data-ja="表に列が一つ増えた。価格を探す式はどう変わる？" data-hi="तालिका में एक कॉलम बढ़ गया। अब फ़ॉर्मूला कीमत कहाँ ढूँढेगा?">One column moved. Where does the formula look now?</span></figcaption></figure>
-    <img class="cut morning-roses" src="cuts/roses.webp" alt="" >
+    <figure class="worksheet">
+      <button type="button" class="sticker sheet-shot" data-cue="sheet" data-motion="slide" aria-label="Changed spreadsheet"></button>
+      <div class="worksheet-print"><img src="cuts/worksheet.webp" alt="">
+        <button type="button" class="sticker column-tab" data-cue="price" data-motion="point" aria-label="Find the price"><i></i></button>
+      </div>
+      <figcaption><span data-zh="表格里多了一列。昨天的公式，今天该去哪里找价格？" data-ja="表に列が一つ増えた。価格を探す式はどう変わる？" data-hi="तालिका में एक कॉलम बढ़ गया। अब फ़ॉर्मूला कीमत कहाँ ढूँढेगा?">One column moved. Where does the formula look now?</span></figcaption>
+    </figure>
+    <span class="cut morning-roses">
+      <button type="button" class="sticker cut-hit" data-cue="roses" data-motion="rustle" aria-label="Paper roses">
+        <img src="cuts/roses.webp" alt="" draggable="false">
+      </button>
+    </span>
   </div></section>
   <section class="leaf recall" id="recall" aria-labelledby="recall-title"><div class="artboard">
     <div class="recall-copy"><h2 id="recall-title"><span data-zh="凭记忆，写一次。" data-ja="記憶をたどって。" data-hi="याद से लिखें।">From memory.</span></h2>
-    <p class="recall-note"><span data-zh="遮住答案，自己写下一步。再揭开纸条核对。" data-ja="答えを隠し、一行書いてみる。紙をめくって確かめよう。" data-hi="जवाब ढकें। अगला कदम लिखें। फिर काग़ज़ उठाकर जाँचें।">Cover the answer. Try one line. Then lift the paper to check.</span></p>
+    <p class="recall-note"><span data-zh="遮住答案，自己写下一步。" data-ja="答えを隠し、一行書いてみる。" data-hi="जवाब ढकें। अगला कदम लिखें।">Cover the answer. Try one line.</span> <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="worked-answer"><span class="lift-label" data-zh="揭纸核对" data-ja="めくって確認" data-hi="उठाकर जाँचें">Lift to check</span><span class="close-label" data-zh="重新盖上" data-ja="もう一度隠す" data-hi="फिर से ढकें">Cover again</span></button></p>
     </div>
-    <div class="exercise" aria-label="2(x + 3) = 14"><img src="cuts/book.webp" alt=""><div class="sum" aria-hidden="true">2(x + 3) = 14</div><div class="solution" id="worked-answer" aria-hidden="true">x + 3 = 7<br><b>x = 4</b></div>
-      <button class="cover-strip" type="button" aria-expanded="false" aria-controls="worked-answer"><span class="lift-label" data-zh="揭纸核对" data-ja="めくって確認" data-hi="उठाकर जाँचें">Lift to check</span><span class="close-label" data-zh="重新盖上" data-ja="もう一度隠す" data-hi="फिर से ढकें">Cover again</span> ↗</button></div>
-    <img class="cut pencil-hand" src="cuts/hand.webp" alt="" ><img class="cut recall-leaves" src="cuts/leaves.webp" alt="" >
+    <div class="exercise" aria-label="2(x + 3) = 14">
+      <button type="button" class="sticker book-shot" data-cue="notebook" data-motion="turn" aria-label="Exercise notebook"><img src="cuts/book.webp" alt=""></button>
+      <div class="sum" aria-hidden="true">2(x + 3) = 14</div><div class="solution" id="worked-answer" aria-hidden="true">x + 3 = 7<br><b>x = 4</b></div>
+      <button type="button" class="sticker cover-strip" data-cue="cover" data-motion="turn" aria-label="Watch the covered exercise"><span data-zh="看片中这一步 ↗" data-ja="この場面を見る ↗" data-hi="यह दृश्य देखें ↗">Watch this step ↗</span></button></div>
+    <span class="cut pencil-hand">
+      <button type="button" class="sticker cut-hit" data-cue="pencil" data-motion="write" aria-label="Pencil stroke">
+        <img src="cuts/hand.webp" alt="" draggable="false">
+      </button>
+    </span>
+    <span class="cut recall-leaves">
+      <button type="button" class="sticker cut-hit" data-cue="practice" data-motion="rustle" aria-label="Practice on paper">
+        <img src="cuts/leaves.webp" alt="" draggable="false">
+      </button>
+    </span>
   </div></section>
   <section class="leaf cinema" id="film" aria-labelledby="film-title">
     <div class="projection">
       <div class="screen-label"><h2 id="film-title">Does AI Help You Learn—or Just Finish?</h2><small id="film-meta">09:46 · EN</small></div>
-      <figure class="film-window"><video id="film-player" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Art Collage film" data-aria="filmLabel"><source src="media/film.mp4" type="video/mp4"><track kind="subtitles" src="media/captions.vtt" srclang="en" label="English"><p data-copy="videoFallback">Use the download link to watch this film.</p></video></figure>
+      <figure class="film-window">
+        <button type="button" class="sticker screen-tape tape-left" data-cue="start" data-motion="turn" aria-label="Opening scene"><i></i></button>
+        <button type="button" class="sticker screen-tape tape-right" data-cue="explain" data-motion="turn" aria-label="Closing scene"><i></i></button>
+        <video id="film-player" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Art Collage film" data-aria="filmLabel"><source src="media/film.mp4" type="video/mp4"><track kind="subtitles" src="media/captions.vtt" srclang="en" label="English"><p data-copy="videoFallback">Use the download link to watch this film.</p></video>
+      </figure>
       <div class="screen-links"><button id="play-film" type="button" data-copy="playFilm">▶ Play film</button><a href="#index" class=""><span data-zh="选一章看 ↓" data-ja="章を選ぶ ↓" data-hi="अध्याय चुनें ↓">Choose a chapter ↓</span></a><a id="download-film" href="media/film.mp4" download data-copy="download">Download MP4 ↗</a></div>
       <p hidden id="playback-message" role="status"></p>
     </div>
   </section>
 </div>
-<nav class="binding" aria-label="Panorama"><span class="unroll"><span data-zh="向下滚动，展开长卷" data-ja="スクロールで広げる" data-hi="स्क्रॉल करके खोलें">Scroll to unfold</span> <i aria-hidden="true">⤵</i></span><div class="folds"><a href="#top" class="fold-link"><span data-zh="深夜" data-ja="真夜中" data-hi="आधी रात">Midnight</span></a><a href="#tomorrow" class="fold-link"><span data-zh="次日" data-ja="翌朝" data-hi="अगली सुबह">Tomorrow</span></a><a href="#recall" class="fold-link"><span data-zh="凭记忆" data-ja="記憶から" data-hi="याद से">From memory</span></a><a href="#film" class="fold-link"><span data-zh="放映" data-ja="上映" data-hi="प्रदर्शन">Screening</span></a></div></nav>
+<nav class="binding" aria-label="Panorama"><span class="unroll"><span class="fold-hint"><span data-zh="滚动展开 · 点贴纸看片" data-ja="スクロールで展開 · 紙片で再生" data-hi="स्क्रॉल करें · दृश्य देखने के लिए कतरन छुएँ">Scroll to unfold · Tap a cutout to watch</span> <i aria-hidden="true">⤵</i></span><span class="cue-hint" hidden></span></span><div class="folds"><a href="#top" class="fold-link"><span data-zh="深夜" data-ja="真夜中" data-hi="आधी रात">Midnight</span></a><a href="#tomorrow" class="fold-link"><span data-zh="次日" data-ja="翌朝" data-hi="अगली सुबह">Tomorrow</span></a><a href="#recall" class="fold-link"><span data-zh="凭记忆" data-ja="記憶から" data-hi="याद से">From memory</span></a><a href="#film" class="fold-link"><span data-zh="放映" data-ja="上映" data-hi="प्रदर्शन">Screening</span></a></div></nav>
 </div></div>
 <div class="backmatter">
   <section id="index" class="contact-page">
@@ -75,7 +131,8 @@
               <path d="M14 12h10v8H14zm21-1h10v8H35zm21 0h10v8H56zm21-1h10v8H77zm21-1h10v8H98zm21-1h10v8h-10zM15 82h10v8H15zm21-1h10v8H36zm21 0h10v8H57zm21-1h10v8H78zm21-1h10v8H99zm21-1h10v8h-10z"/>
             </g>
             <path fill="currentColor" d="m63 37 23 12-23 14Z"/>
-          </svg><div class="arch layer" aria-hidden="true"><div></div></div><div class="letter letter-a layer" aria-hidden="true">A</div><div class="letter letter-b layer" aria-hidden="true">a</div><div class="tape" aria-hidden="true"></div><span class="cut-label layer" aria-hidden="true">CUT. PLACE. MOVE.</span><svg class="pencil" viewBox="0 0 160 110" aria-hidden="true"><path d="M7 10C130 0 155 75 57 88m0 0 20-26m-20 26 35 8"/></svg><span class="specimen-foot" aria-hidden="true">PAPER / INK / IMAGINATION</span>
+          </svg><div class="arch layer" aria-hidden="true"><div></div></div><div class="letter letter-a layer" aria-hidden="true">A</div><div class="letter letter-b layer" aria-hidden="true">a</div><div class="tape" aria-hidden="true"></div>
+    <span class="cut-label layer" aria-hidden="true">CUT. PLACE. MOVE.</span><svg class="pencil" viewBox="0 0 160 110" aria-hidden="true"><path d="M7 10C130 0 155 75 57 88m0 0 20-26m-20 26 35 8"/></svg><span class="specimen-foot" aria-hidden="true">PAPER / INK / IMAGINATION</span>
         </div><div class="study-controls"><span data-copy="study">An original material & motion study.</span><button id="replay" data-copy="replay">↻ Replay motion</button></div></div>
 </div>    <section class="grammar wrap section" id="language"><div class="section-heading"><div><p class="eyebrow" data-copy="grammarEyebrow">02 / THE VISUAL LANGUAGE</p><h2 data-copy="grammarTitle">Everything has<br>a place. And a weight.</h2></div><p data-copy="grammarIntro">The surface, the silhouette, the overlap. Each choice changes how an idea feels.</p></div>
       <div class="principles"><article><div class="paper-stack" aria-hidden="true"><i></i><i></i><i>Aa</i></div><span class="micro">01 / MATERIAL</span><h3 data-copy="materialTitle">Paper you can feel.</h3><p data-copy="materialText">Fibres, pigment, torn edges and soft contact shadows. Texture belongs to the paper, staying with it as the camera moves.</p></article><article><div class="type-study" aria-hidden="true"><span>A</span><b>a</b><i>!</i></div><span class="micro">02 / COMPOSITION</span><h3 data-copy="typeTitle">Different pieces. One voice.</h3><p data-copy="typeText">Photographic cutouts meet clipped lettering and handwritten marks. Use scale and overlap to guide the eye; leave room for the idea to read.</p></article><article><div class="motion-study" aria-hidden="true"><i>↘</i><b>LAND.</b><span>IN → TOUCH → HOLD</span></div><span class="micro">03 / MOTION</span><h3 data-copy="motionTitle">Move with a reason.</h3><p data-copy="motionText">A card slides in, touches down and settles. A cutout interrupts it. Entrances, contact and replacement carry the story on one shared clock.</p></article></div>
