@@ -1,41 +1,71 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eee8d8">
-  <meta name="description" content="Art Collage: paper cutouts, expressive typography and purposeful motion. Watch a film and make a story of your own with Codex Film Studio.">
-  <title>Art Collage — Codex Film Studio</title>
-
-  <link rel="stylesheet" href="showcase.css">
-  <script type="module" src="showcase.mjs"></script>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ede8d9">
+<meta name="description" content="Unroll a photographic paper collage from a midnight deadline to a fresh page. Watch Does AI Help You Learn—or Just Finish? and explore its chapters, soundtrack and research.">
+<title>Art Collage · A Paper Panorama — Codex Film Studio</title>
+<link rel="icon" href="../../../catalog/brand/studio-logo.svg">
+<link rel="preload" href="cuts/midnight-desk.webp" as="image">
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="panorama.css">
+<script type="module" src="showcase.mjs"></script>
 <script type="module" src="../../../catalog/agent-start.mjs"></script>
-<link rel="stylesheet" href="../../../catalog/studio-header.css">
-<link rel="icon" href="../../../catalog/brand/studio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../catalog/brand.css">
-</head>
-<body>
-  <a class="skip" href="#main" data-copy="skip">Skip to content</a>
-  <header class="masthead wrap studio-has-x studio-page-header">
-    <a class="brand studio-brand-lockup" data-home href="/" aria-label="Codex Film Studio — All styles / 全部风格"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span>CODEX<br>FILM STUDIO</span></a>
-    <nav aria-label="Main navigation" data-aria="navigation"><a data-home href="../../../index.html#library" data-copy="allStyles">All styles ↗</a><a href="#film" data-copy="navFilm">The film</a><a href="#make" data-copy="navMake">Make a film</a></nav>
-    <div class="studio-header-actions"><div class="language" role="group" aria-label="Page language" data-aria="pageLanguage"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div><a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a><a class="studio-github-link" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-  </header>
-  <main id="main">
-    <section class="film-section" id="film"><div class="wrap">
-      <div class="section-top"><p class="eyebrow" data-copy="filmEyebrow">01 / THE SCREENING ROOM</p><p class="micro" id="film-meta"></p></div>
-      <div class="section-heading"><h2 id="film-title" data-copy="filmTitle">An idea,<br>piece by piece.</h2><p id="film-intro" data-copy="filmIntro">Watch the visual language become a complete story.</p></div>
-      <figure class="screen"><div class="tape" aria-hidden="true"></div><video id="film-player" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Art Collage film" data-aria="filmLabel"><source src="media/film.mp4" type="video/mp4"><track kind="subtitles" src="media/captions.vtt" srclang="en" label="English"><p data-copy="videoFallback">Use the download link to watch this film.</p></video><figcaption><span data-copy="filmStamp">ART COLLAGE / FULL FILM</span><button id="play-film" type="button" data-copy="playFilm">▶ Play film</button><a id="download-film" href="media/film.mp4" download data-copy="download">Download MP4 ↗</a></figcaption></figure>
-      <p id="playback-message" class="message" role="status" hidden></p>
-      <div class="chapter-intro"><h3 data-copy="chaptersTitle">Find your place.</h3><span class="micro" data-copy="chapterHint">CHOOSE A CHAPTER TO JUMP IN ↘</span></div><div id="chapters" class="chapters" role="group" aria-label="Film chapters" data-aria="chapters"></div>
-      <details class="transcript"><summary><span data-copy="transcript">Read the English transcript</span><span aria-hidden="true">+</span></summary><div id="transcript-content" lang="en"></div></details>
-      <noscript><p>Watch the film above or <a href="media/film.mp4">download the MP4</a>. Enable JavaScript for chapters, transcript and language controls.</p></noscript>
-    </div></section>
-
-    <section class="hero wrap" id="top">
-      <div class="issue"><span data-copy="issue">THE MATERIAL SERIES / 02</span><span data-copy="issueRight">A CUT ABOVE THE ORDINARY</span></div>
-      <div class="hero-grid">
-        <div class="hero-copy"><p class="annotation" data-copy="annotation">A little roughness. A clear idea.</p><h1>Art<br><em>Collage.</em></h1><p class="lede" data-copy="intro">Give your ideas an edge. Torn paper, photographic cutouts and type with a personality. A story assembled one deliberate piece at a time.</p><a class="button" href="#film"><span aria-hidden="true">▶</span><span data-copy="watch">Watch the film</span><span class="duration">09:46</span></a><a class="underlink" href="#language" data-copy="explore">Explore the visual language ↓</a></div>
-        <div class="specimen-wrap"><div class="specimen" id="specimen" role="img" aria-label="Layered paper study with a green arch, a film strip and cutout letters" data-aria="specimen">
+</head><body>
+<a class="skip" href="#film" data-copy="skip">Skip to content</a>
+<header class="print-head">
+  <a class="imprint" data-home href="../../../"><img src="../../../catalog/brand/studio-logo.svg" alt="" width="32" height="32">Codex Film Studio</a>
+  <nav class="folio-nav"><a data-home href="../../../#library" data-copy="allStyles">All styles ↗</a><a href="#index" class=""><span data-zh="选章" data-ja="章を選ぶ" data-hi="अध्याय">Chapters</span></a><a href="#research" class=""><span data-zh="研究注脚" data-ja="脚注" data-hi="संदर्भ">Footnotes</span></a></nav>
+  <div class="mast-tools"><div class="language" role="group" aria-label="Page language" data-aria="pageLanguage"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div><a class="byline" href="https://x.com/LeoGuoLabs" aria-label="LeoGuoLabs on X">𝕏</a></div>
+</header>
+<main id="main">
+<div class="roll"><div class="aperture"><div class="track">
+  <section class="leaf midnight" id="top" aria-labelledby="title"><div class="artboard">
+    <div class="grid-scrap" aria-hidden="true"></div>
+    <div class="jot"><span data-zh="一部纸上拼贴短片" data-ja="切り紙でつづる短編" data-hi="काग़ज़ के टुकड़ों में एक फ़िल्म">A film in cut paper</span></div>
+    <h1 id="title" aria-label="Art Collage" lang="en" translate="no"><em>Art</em><span aria-hidden="true"><i>C</i><i>O</i><i>L</i><i>L</i><i>A</i><i>G</i><i>E</i></span></h1>
+    <img class="cut clock" src="cuts/clock.webp" alt="" ><img class="cut leaves" src="cuts/leaves.webp" alt="" ><img class="cut desk" src="cuts/midnight-desk.webp" alt="" fetchpriority="high">
+    <div class="opening-note"><p id="cover-question"><span class="phrase" data-zh="AI 帮你学会，" data-ja="AIは学びを助ける？" data-hi="AI से सीख रहे हैं">Does AI help you learn</span><wbr><span class="phrase" data-zh="还是只帮你做完？" data-tw="還是&#21482;幫你做完？" data-ja="それとも課題が終わるだけ？" data-hi=" या बस काम पूरा कर रहे हैं?">—or just finish?</span></p>
+      <div class="note-foot"><a href="#film" class="watch-ink"><span data-zh="直接看片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</span></a><time>09′46″</time></div>
+    </div>
+  </div></section>
+  <section class="leaf tomorrow" id="tomorrow" aria-labelledby="morning-title"><div class="artboard">
+    <div class="ledger" aria-hidden="true"></div><img class="cut gaze" src="cuts/eyes.webp" alt="" >
+    <h2 id="morning-title"><span data-zh="次日清晨" data-ja="翌朝。" data-hi="अगली सुबह।">The next morning.</span></h2>
+    <figure class="worksheet"><img class="" src="cuts/worksheet.webp" alt="" ><figcaption><span data-zh="表格里多了一列。昨天的公式，今天该去哪里找价格？" data-ja="表に列が一つ増えた。価格を探す式はどう変わる？" data-hi="तालिका में एक कॉलम बढ़ गया। अब फ़ॉर्मूला कीमत कहाँ ढूँढेगा?">One column moved. Where does the formula look now?</span></figcaption></figure>
+    <img class="cut morning-roses" src="cuts/roses.webp" alt="" >
+  </div></section>
+  <section class="leaf recall" id="recall" aria-labelledby="recall-title"><div class="artboard">
+    <h2 id="recall-title"><span data-zh="凭记忆，写一次。" data-ja="記憶をたどって。" data-hi="याद से लिखें।">From memory.</span></h2>
+    <p class="recall-note"><span data-zh="遮住答案，自己写下一步。再揭开纸条核对。" data-ja="答えを隠し、一行書いてみる。紙をめくって確かめよう。" data-hi="जवाब ढकें। अगला कदम लिखें। फिर काग़ज़ उठाकर जाँचें।">Cover the answer. Try one line. Then lift the paper to check.</span></p>
+    <div class="exercise" aria-label="2(x + 3) = 14"><img src="cuts/book.webp" alt=""><div class="sum" aria-hidden="true">2(x + 3) = 14</div><div class="solution" id="worked-answer" aria-hidden="true">x + 3 = 7<br><b>x = 4</b></div>
+      <button class="cover-strip" type="button" aria-expanded="false" aria-controls="worked-answer"><span class="lift-label" data-zh="揭纸核对" data-ja="めくって確認" data-hi="उठाकर जाँचें">Lift to check</span><span class="close-label" data-zh="重新盖上" data-ja="もう一度隠す" data-hi="फिर से ढकें">Cover again</span> ↗</button></div>
+    <img class="cut pencil-hand" src="cuts/hand.webp" alt="" ><img class="cut recall-leaves" src="cuts/leaves.webp" alt="" >
+  </div></section>
+  <section class="leaf cinema" id="film" aria-labelledby="film-title">
+    <div class="projection">
+      <div class="screen-label"><h2 id="film-title">Does AI Help You Learn—or Just Finish?</h2><small id="film-meta">09:46 · EN</small></div>
+      <figure class="film-window"><video id="film-player" controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Art Collage film" data-aria="filmLabel"><source src="media/film.mp4" type="video/mp4"><track kind="subtitles" src="media/captions.vtt" srclang="en" label="English"><p data-copy="videoFallback">Use the download link to watch this film.</p></video></figure>
+      <div class="screen-links"><button id="play-film" type="button" data-copy="playFilm">▶ Play film</button><a href="#index" class=""><span data-zh="选一章看 ↓" data-ja="章を選ぶ ↓" data-hi="अध्याय चुनें ↓">Choose a chapter ↓</span></a><a id="download-film" href="media/film.mp4" download data-copy="download">Download MP4 ↗</a></div>
+      <p hidden id="playback-message" role="status"></p>
+    </div>
+  </section>
+</div>
+<nav class="binding" aria-label="Panorama"><span class="unroll"><span data-zh="向下滚动，展开长卷" data-ja="スクロールで広げる" data-hi="स्क्रॉल करके खोलें">Scroll to unfold</span> <i aria-hidden="true">⤵</i></span><div class="folds"><a href="#top" class="fold-link"><span data-zh="深夜" data-ja="真夜中" data-hi="आधी रात">Midnight</span></a><a href="#tomorrow" class="fold-link"><span data-zh="次日" data-ja="翌朝" data-hi="अगली सुबह">Tomorrow</span></a><a href="#recall" class="fold-link"><span data-zh="凭记忆" data-ja="記憶から" data-hi="याद से">From memory</span></a><a href="#film" class="fold-link"><span data-zh="放映" data-ja="上映" data-hi="प्रदर्शन">Screening</span></a></div></nav>
+</div></div>
+<div class="backmatter">
+  <section id="index" class="contact-page">
+    <header><h2><span data-zh="影片接触印样" data-ja="コンタクトシート" data-hi="फ़िल्म की संपर्क प्रति">Contact sheet</span></h2><p id="film-intro"></p></header>
+    <div id="chapters" class="contact-strip" role="group" data-aria="chapters" aria-label="Film chapters"></div>
+          <details class="transcript"><summary><span data-copy="transcript">Read the English transcript</span><span aria-hidden="true">+</span></summary><div id="transcript-content" lang="en"></div></details>
+  </section>
+  <section id="listening" class="listen-page"><div class="listen-text"><h2><span data-zh="一张纸滑进画面的声音。" data-ja="一枚の紙の音。" data-hi="एक पन्ने की आवाज़।">The sound of a sheet.</span></h2>
+    <p><span data-zh="深夜，表格从书桌右边滑进来。这里有开场的同一段五秒钟，可以单听纸张拟音，也可以单听配乐。" data-ja="真夜中の机に、右から表が滑り込む。冒頭の同じ5秒間を紙の効果音と音楽に分けて聴ける。" data-hi="आधी रात को मेज़ पर दाईं ओर से तालिका खिसकती है। शुरुआत के उन्हीं पाँच सेकंड में काग़ज़ और संगीत को अलग-अलग सुनें।">At the midnight desk, the spreadsheet slides in from the right. Listen to the same five seconds of paper and music on their own.</span></p></div>
+    <div class="listen-clips"><label><span data-zh="纸张滑动" data-ja="紙を滑らせる" data-hi="खिसकता काग़ज़">Paper slide</span><audio controls preload="none" src="cuts/foley.m4a" aria-label="Paper slide"></audio></label><label><span data-zh="片中配乐" data-ja="本編の音楽" data-hi="फ़िल्म संगीत">Film score</span><audio controls preload="none" src="cuts/score.m4a" aria-label="Film score"></audio></label></div>
+  </section>
+  <details class="drawer" id="research"><summary><span data-zh="影片的研究注脚" data-ja="映画の研究ノート" data-hi="शोध संदर्भ">Research footnotes</span></summary><div id="sources"></div></details>
+  <details class="drawer" id="atelier"><summary><span data-zh="回到剪贴工作台" data-ja="切り貼りの作業台" data-hi="कटिंग टेबल पर">At the cutting table</span></summary>
+    <div class="study-remnant"><div class="specimen-wrap"><div class="specimen" id="specimen" role="img" aria-label="Layered paper study with a green arch, a film strip and cutout letters" data-aria="specimen">
           <div class="ruled layer" aria-hidden="true"><span>COMPOSITION<br>STUDY No. 02</span><i></i></div><div class="green-paper layer" aria-hidden="true"></div><svg class="film-strip layer" viewBox="0 0 144 100" aria-hidden="true" focusable="false">
             <path fill="currentColor" d="M3 4 140 0 144 94 0 100Z"/>
             <g fill="var(--paper)">
@@ -45,10 +75,7 @@
             <path fill="currentColor" d="m63 37 23 12-23 14Z"/>
           </svg><div class="arch layer" aria-hidden="true"><div></div></div><div class="letter letter-a layer" aria-hidden="true">A</div><div class="letter letter-b layer" aria-hidden="true">a</div><div class="tape" aria-hidden="true"></div><span class="cut-label layer" aria-hidden="true">CUT. PLACE. MOVE.</span><svg class="pencil" viewBox="0 0 160 110" aria-hidden="true"><path d="M7 10C130 0 155 75 57 88m0 0 20-26m-20 26 35 8"/></svg><span class="specimen-foot" aria-hidden="true">PAPER / INK / IMAGINATION</span>
         </div><div class="study-controls"><span data-copy="study">An original material & motion study.</span><button id="replay" data-copy="replay">↻ Replay motion</button></div></div>
-      </div>
-      <div class="swatches"><span data-copy="palette">THE PALETTE</span><span><i style="--color:#eee8d8"></i><span data-copy="paper">Warm paper</span></span><span><i style="--color:#315847"></i><span data-copy="green">Forest ink</span></span><span><i style="--color:#b7422e"></i><span data-copy="red">Vermilion</span></span><span><i style="--color:#dfb94d"></i><span data-copy="yellow">Ochre</span></span></div>
-    </section>
-    <section class="grammar wrap section" id="language"><div class="section-heading"><div><p class="eyebrow" data-copy="grammarEyebrow">02 / THE VISUAL LANGUAGE</p><h2 data-copy="grammarTitle">Everything has<br>a place. And a weight.</h2></div><p data-copy="grammarIntro">The surface, the silhouette, the overlap. Each choice changes how an idea feels.</p></div>
+</div>    <section class="grammar wrap section" id="language"><div class="section-heading"><div><p class="eyebrow" data-copy="grammarEyebrow">02 / THE VISUAL LANGUAGE</p><h2 data-copy="grammarTitle">Everything has<br>a place. And a weight.</h2></div><p data-copy="grammarIntro">The surface, the silhouette, the overlap. Each choice changes how an idea feels.</p></div>
       <div class="principles"><article><div class="paper-stack" aria-hidden="true"><i></i><i></i><i>Aa</i></div><span class="micro">01 / MATERIAL</span><h3 data-copy="materialTitle">Paper you can feel.</h3><p data-copy="materialText">Fibres, pigment, torn edges and soft contact shadows. Texture belongs to the paper, staying with it as the camera moves.</p></article><article><div class="type-study" aria-hidden="true"><span>A</span><b>a</b><i>!</i></div><span class="micro">02 / COMPOSITION</span><h3 data-copy="typeTitle">Different pieces. One voice.</h3><p data-copy="typeText">Photographic cutouts meet clipped lettering and handwritten marks. Use scale and overlap to guide the eye; leave room for the idea to read.</p></article><article><div class="motion-study" aria-hidden="true"><i>↘</i><b>LAND.</b><span>IN → TOUCH → HOLD</span></div><span class="micro">03 / MOTION</span><h3 data-copy="motionTitle">Move with a reason.</h3><p data-copy="motionText">A card slides in, touches down and settles. A cutout interrupts it. Entrances, contact and replacement carry the story on one shared clock.</p></article></div>
     </section>
     <section class="make-section" id="make"><div class="wrap"><div class="section-heading"><div><p class="eyebrow" data-copy="makeEyebrow">03 / YOUR NEXT FILM</p><h2 data-copy="makeTitle">New story.<br><em>Same scissors.</em></h2></div><p data-copy="makeIntro">Bring a subject, an audience and a running time. Build a paper world that belongs to your story.</p></div>
@@ -57,8 +84,8 @@
       <div class="prompt-paper"><div class="tape" aria-hidden="true"></div><p class="eyebrow" data-copy="promptLabel">TRY THIS IN CODEX</p><blockquote id="prompt-text" data-copy="prompt">Make a three-minute Art Collage film about [subject] for [audience]. Use tactile paper, expressive cutouts, clipped typography and purposeful physical motion. Create an original script and composition. Keep narration, camera, captions and sound on one timeline. Inspect the final picture, movement and audio, and repair observed problems.</blockquote><button id="copy-prompt" data-copy="copyPrompt">Copy creative prompt ↗</button><p class="copy-status" id="copy-status" role="status"></p></div>
     </div></section>
     <section class="notes-section wrap section" id="notes"><div class="section-heading"><div><p class="eyebrow" data-copy="notesEyebrow">04 / FROM THE CUTTING TABLE</p><h2 data-copy="notesTitle">Craft the details.<br>Keep the intent.</h2></div><p data-copy="notesIntro">A clear method leaves more room for a distinctive film.</p></div><div class="notes-grid"><article><span>01</span><h3 data-copy="identityTitle">Cast for the story.</h3><p data-copy="identityText">Keep a character recognisable across shots. For a specific real person, use a portrait supplied for that production; adapt the paper and print treatment around their identity.</p></article><article><span>02</span><h3 data-copy="clockTitle">One shared clock.</h3><p data-copy="clockText">Use an integer-frame timeline for picture, narration, captions and sound. Give each object its own weight, and each important thought a readable hold.</p></article><article><span>03</span><h3 data-copy="reviewTitle">Look. Watch. Listen.</h3><p data-copy="reviewText">Inspect encoded stills at useful sizes. Watch the movement and listen to the mix separately. Fix the observed defects and check the final delivery again.</p></article></div><div class="resource-links"><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/art-collage/STYLE.md" data-copy="styleGuide">Art Collage style guide ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/DIRECTOR.md" data-copy="director">Director’s guide ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/TECHNIQUE.md" data-copy="technique">Production methods ↗</a></div></section>
-    <section class="research-section section" id="research"><div class="wrap"><div class="section-heading"><div><p class="eyebrow" data-copy="researchEyebrow">05 / THE FILM’S FOOTNOTES</p><h2 data-copy="researchTitle">Follow the thread.</h2></div><p data-copy="researchIntro">The research behind the film, with the scope and limits of each study.</p></div><div id="sources"></div></div></section>
-  </main>
-  <footer class="wrap"><a class="brand studio-brand-lockup" data-home href="../../../index.html"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span class="studio-brand-name">CODEX FILM STUDIO</span></a><p><span data-copy="influence">Style-library inspiration:</span> <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemomo / lemo-opuscar</a><br><a href="media/credits.html" data-copy="credits">Film credits & sources ↗</a> · <a href="https://x.com/LeoGuoLabs">@LeoGuoLabs</a></p><a data-home href="../../../index.html#library" data-copy="allStyles">All styles ↗</a></footer>
-</body>
-</html>
+
+  </details>
+</div></main>
+<footer class="folio-foot"><span>LeoGuoLabs / Codex Film Studio</span><a href="media/credits.html" data-copy="credits">Film credits &amp; sources ↗</a><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemomo / lemo-opuscar ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/art-collage">GitHub ↗</a></footer>
+</body></html>

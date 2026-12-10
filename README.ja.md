@@ -320,8 +320,8 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=ja#screening">サンプルを見る</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja#film"><img src="docs/readme/motion/art-collage.gif" alt="アートコラージュ — サンプル映像プレビュー" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja"><strong>アートコラージュ</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja"><img src="docs/readme/motion/art-collage.gif" alt="アートコラージュ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja"><strong>アートコラージュ · 紙絵巻</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja#film">サンプルを見る</a></sub>
 </td>
 <td width="33%" valign="top">

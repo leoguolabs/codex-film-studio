@@ -320,8 +320,8 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=hi#screening">सैंपल देखें</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi#film"><img src="docs/readme/motion/art-collage.gif" alt="आर्ट कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi"><strong>आर्ट कोलाज</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi"><img src="docs/readme/motion/art-collage.gif" alt="आर्ट कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi"><strong>आर्ट कोलाज · काग़ज़ी पैनोरमा</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi#film">सैंपल देखें</a></sub>
 </td>
 <td width="33%" valign="top">

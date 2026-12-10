@@ -30,13 +30,13 @@ Ask your Agent to open local showcases and check their retained project files.
 </td>
 </tr>
 <tr>
-<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film"><img src="../docs/readme/frames/art-collage.jpg" alt="Art Collage — film frame" width="320"></a></td>
+<td width="38%" valign="middle"><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en"><img src="../docs/readme/frames/art-collage.jpg" alt="Art Collage — film frame" width="320"></a></td>
 <td width="62%" valign="top">
 <sub>02 / <code>art-collage</code></sub>
 <h3>Art Collage</h3>
 <sub>艺术拼贴</sub>
-<p>Paper cutouts, layered typography and physical collage motion.</p>
-<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film">▶ Watch online</a></p>
+<p>Unroll a paper panorama from a midnight spreadsheet to a fresh notebook. Photographic cutouts and clipped letters lead into Does AI Help You Learn—or Just Finish?</p>
+<p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en">Unfold the paper panorama</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film">Art Collage · Full film</a> · <a href="../styles/art-collage/STYLE.md">Style guide</a> · <a href="../styles/art-collage/prompt.txt">Prompt</a> · <a href="../styles/art-collage/starter">Project files</a></sub>
 </td>
 </tr>

@@ -320,8 +320,8 @@ Jump to a category to see its styles in motion. Click a looping preview to open 
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=en#screening">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film"><img src="docs/readme/motion/art-collage.gif" alt="Art Collage — animated film preview" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en"><strong>Art Collage</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en"><img src="docs/readme/motion/art-collage.gif" alt="Art Collage — animated film preview" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en"><strong>Art Collage · The Paper Panorama</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#film">Watch sample</a></sub>
 </td>
 <td width="33%" valign="top">

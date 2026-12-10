@@ -5,15 +5,17 @@ need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
 
-[**Open the Art Collage page / 打开艺术拼贴独立页面 ↗**](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html)
+[**Unfold the Art Collage panorama / 展开艺术拼贴长卷 ↗**](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html)
 
 **Package status: renderer-ready / 可执行制作包.** Paper materials, cutouts, typography, physical motion and review rules.
 
 This package provides reusable rules, blank inputs and generic tools. Author the
 new subject's characters, scenes, narration, renderer and sound in its own project.
-The standalone page includes a released film preview, chapters, English captions,
-transcript, research notes and a bilingual guide to the style. This screening copy
-is separate from the blank authoring starter and retains the original composition outside the library; the starter now includes a material renderer.
+The public panorama adapts cutouts from the released V11 composition for the midnight desk,
+the next morning’s spreadsheet and an exercise with a removable answer cover.
+The final fold screens the original film. Eight chapter stills, English captions,
+the timed transcript, ten research notes and two sound excerpts sit alongside
+the material study. The production sources stay in the external project.
 
 ## Start with a prompt / 用提示词开始
 

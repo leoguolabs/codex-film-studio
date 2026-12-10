@@ -320,8 +320,8 @@ ln -s "$(pwd)/.agents/skills/codex-film" ~/.codex/skills/codex-film
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh#screening">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh#film"><img src="docs/readme/motion/art-collage.gif" alt="艺术拼贴 — 样片动图" width="240"></a><br>
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh"><strong>艺术拼贴</strong></a>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh"><img src="docs/readme/motion/art-collage.gif" alt="艺术拼贴 — 样片动图" width="240"></a><br>
+<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh"><strong>艺术拼贴 · 纸上长卷</strong></a>
 <br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh#film">播放样片</a></sub>
 </td>
 <td width="33%" valign="top">

@@ -1,3 +1,5 @@
+import {showScreen} from './folio.mjs';
+
 const zh = {
   skip:'跳转到正文',navigation:'主导航',pageLanguage:'页面语言',allStyles:'全部风格 ↗',navFilm:'观看影片',navMake:'创作影片',issue:'材质系列 / 02',issueRight:'让纸片，有自己的表达',annotation:'边缘可以不齐，想法必须清楚。',intro:'让想法拥有轮廓。撕开的纸边、摄影剪贴与各有性格的文字，一片片搭起有意图的故事。',watch:'观看影片',explore:'探索视觉语言 ↓',specimen:'由绿色拱形、胶片纸签和剪贴字母组成的层叠纸张风格示意',study:'原创纸材与运动示意。',replay:'↻ 重播剪贴动画',palette:'纸上的颜色',paper:'暖纸',green:'森林绿',red:'朱红',yellow:'赭黄',filmEyebrow:'01 / 放映室',filmTitle:'一个想法，<br>一片片展开。',filmIntro:'看这套视觉语言，如何讲完一个故事。',filmLabel:'艺术拼贴影片',videoFallback:'请使用下载链接观看影片。',filmStamp:'艺术拼贴 / 完整影片',playFilm:'▶ 播放成片',download:'下载 MP4 ↗',chaptersTitle:'找到你想看的那一片。',chapterHint:'选择章节，从这里开始 ↘',chapters:'影片章节',transcript:'阅读英文完整旁白',grammarEyebrow:'02 / 视觉语言',grammarTitle:'每一片都有位置，<br>也有分量。',grammarIntro:'表面、轮廓、遮挡关系。每一个选择，都改变一个想法被感知的方式。',materialTitle:'能感受到的纸。',materialText:'纤维、颜料、撕裂边缘与柔和接触阴影。纹理附着在纸张上，跟着纸片与镜头运动。',typeTitle:'不同碎片，同一种表达。',typeText:'摄影剪贴与裁切文字、手写痕迹并置。用尺度和遮挡引导视线，为观点留下阅读空间。',motionTitle:'每一次移动都有理由。',motionText:'卡片滑入、接触、落稳，再被一张剪贴打断。进入、接触与替换跟随同一时间轴，推进叙述。',makeEyebrow:'03 / 你的下一部影片',makeTitle:'新的故事，<br><em>同一把剪刀。</em>',makeIntro:'带来主题、受众和时长，为自己的故事搭起一个纸上世界。',copy:'复制',package:'查看创作起步包 ↗',starterNote:'起步包包含空白输入、纸材工具和制作指南。每部新影片都需要创作自己的场景、渲染器与音频。',promptLabel:'在 CODEX 中试试',prompt:'为［受众］制作一部关于［主题］的三分钟艺术拼贴影片。使用有触感的纸张、富有表现力的剪贴、裁切字体和有叙事作用的实体运动。创作原创脚本与构图，让旁白、镜头、字幕和声音共用一条时间轴。检查最终画面、运动与声音，并修复实际发现的问题。',copyPrompt:'复制创作提示词 ↗',notesEyebrow:'04 / 剪贴台上的手记',notesTitle:'打磨细节，<br>留住表达。',notesIntro:'清楚的方法，为有性格的影片留出更多创作空间。',identityTitle:'为故事选择人物。',identityText:'保持角色在不同镜头中的辨识度。特定真人使用为本次制作提供的肖像，在保留身份特征的基础上调整纸材与印刷处理。',clockTitle:'共用一种节奏。',clockText:'画面、旁白、字幕与声音共用整数帧时间轴。给不同物件不同的重量，让重要观点停留到足够看清。',reviewTitle:'看画面，看运动，听声音。',reviewText:'以适合检查的尺寸查看编码后静帧，分别观看运动与聆听混音。修复实际发现的缺陷，再检查最终交付。',styleGuide:'艺术拼贴风格指南 ↗',director:'导演指南 ↗',technique:'制作方法 ↗',researchEyebrow:'05 / 影片的注脚',researchTitle:'沿着线索，往下读。',researchIntro:'影片背后的研究，以及每项研究的适用范围与局限。',influence:'风格库灵感：',credits:'影片鸣谢与来源 ↗'
 };
@@ -12,6 +14,8 @@ const htmlLang = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
 const $ = selector => document.querySelector(selector);
 const english = Object.fromEntries([...document.querySelectorAll('[data-copy]')].map(n => [n.dataset.copy,n.innerHTML]));
 const englishAria = Object.fromEntries([...document.querySelectorAll('[data-aria]')].map(n => [n.dataset.aria,n.getAttribute('aria-label')]));
+const traditionalEdition = location.pathname.endsWith('.zh-hant.html');
+const folioCopy = [...document.querySelectorAll('[data-zh]')].map(node => [node, node.textContent]);
 const revision = new URL(import.meta.url).searchParams.get('v');
 const assetURL = path => {const url=new URL(path,location.href);if(revision)url.searchParams.set('v',revision);return url.href;};
 const player=$('#film-player');
@@ -20,6 +24,7 @@ const say=(en,zhText,jaText=en,hiText=en)=>({en,zh:zhText,ja:jaText,hi:hiText})[
 const pick=obj=>typeof obj==='string'?obj:(obj?.[language]??obj?.en??'');
 const time=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function preference(){
+  if (location.pathname.endsWith('.zh-hant.html')) return 'zh';
   const q=new URL(location.href).searchParams.get('lang');
   if(['en','zh','ja','hi'].includes(q))return q;
   try{const s=localStorage.getItem('film-studio-language');if(['en','zh','ja','hi'].includes(s))return s;}catch{}
@@ -30,6 +35,7 @@ function setLanguage(next,update=true){
   language=['en','zh','ja','hi'].includes(next)?next:'en';
   document.documentElement.lang=htmlLang[language];
   const dict=dicts[language];
+  for (const [node, original] of folioCopy) node.textContent = (traditionalEdition && node.dataset.tw) || node.dataset[language] || original;
   document.querySelectorAll('[data-copy]').forEach(n=>{n.innerHTML=dict?dict[n.dataset.copy]??english[n.dataset.copy]:english[n.dataset.copy];});
   document.querySelectorAll('[data-aria]').forEach(n=>n.setAttribute('aria-label',dict?dict[n.dataset.aria]??englishAria[n.dataset.aria]:englishAria[n.dataset.aria]));
   document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===language)));
@@ -41,7 +47,8 @@ function setLanguage(next,update=true){
   if(model){renderFilm();renderChapters();renderSources();}
 }
 function renderFilm(){
-  const filmTitle=pick(model.title);
+  const filmTitle = traditionalEdition ? $('#cover-question').textContent : pick(model.title);
+  if (traditionalEdition) $('#film-title').translate = false;
   $('#film-title').textContent=filmTitle;$('#film-intro').textContent=pick(model.description);
   player.setAttribute('aria-label',filmTitle);
   $('#film-meta').textContent=`${time(model.duration)} · ${model.height}P · ${model.fps} FPS · ${say('ENGLISH AUDIO','英语旁白','英語音声','अंग्रेज़ी ऑडियो')}`;
@@ -51,10 +58,33 @@ function activeChapter(){if(!model)return;let active=0;model.chapters.forEach((c
 async function seek(seconds){
   $('#playback-message').hidden=true;
   if(player.readyState<1){message('The film is still loading. Press Play, then choose a chapter.','影片仍在加载，请先点击播放，再选择章节。','映像を読み込み中です。先に再生を押してからチャプターを選んでください。','फ़िल्म अभी लोड हो रही है। पहले Play दबाएँ, फिर अध्याय चुनें।');return;}
-  player.currentTime=seconds;activeChapter();player.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  player.currentTime=seconds; activeChapter(); showScreen();
   try{await player.play();}catch{message('Press Play to continue from this chapter.','请点击播放，从这一章节继续。','このチャプターから続けるには再生を押してください。','इस अध्याय से आगे देखने के लिए Play दबाएँ।');}
 }
-function renderChapters(){$('#chapters').replaceChildren(...model.chapters.map((c,i)=>{const label=pick(c);const b=document.createElement('button');b.type='button';b.className='chapter';const n=document.createElement('span');n.textContent=`${String(i+1).padStart(2,'0')} /`;const t=document.createElement('time');t.textContent=time(c.start);const title=document.createElement('strong');title.textContent=label;b.append(n,t,title);b.addEventListener('click',()=>seek(c.start));b.setAttribute('aria-label',`${label}, ${time(c.start)}`);return b;}));activeChapter();}
+function renderChapters() {
+  const chapters = model.chapters.map(chapter => {
+    const label = pick(chapter);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chapter';
+    const frame = document.createElement('img');
+    frame.src = assetURL('cuts/shot-' + chapter.shot_id + '.webp');
+    frame.alt = '';
+    frame.loading = 'lazy';
+    frame.width = 256;
+    frame.height = 144;
+    const cue = document.createElement('time');
+    cue.textContent = time(chapter.start);
+    const title = document.createElement('strong');
+    title.textContent = label;
+    button.append(frame, cue, title);
+    button.addEventListener('click', () => seek(chapter.start));
+    button.setAttribute('aria-label', label + ', ' + cue.textContent);
+    return button;
+  });
+  $('#chapters').replaceChildren(...chapters);
+  activeChapter();
+}
 function renderTranscript(){$('#transcript-content').replaceChildren(...model.transcript.map(c=>{const p=document.createElement('p'),b=document.createElement('button'),s=document.createElement('span');b.type='button';b.textContent=time(c.start);b.setAttribute('aria-label',`Play from ${time(c.start)}`);b.addEventListener('click',()=>seek(c.start));s.textContent=c.text;p.append(b,s);return p;}));}
 function renderSources(){const open=new Set([...document.querySelectorAll('.source[open]')].map(n=>n.dataset.id));$('#sources').replaceChildren(...model.sources.map((s,i)=>{const d=document.createElement('details');d.className='source';d.dataset.id=s.id;d.open=open.has(s.id);const summary=document.createElement('summary');const n=document.createElement('span');n.className='source-no';n.textContent=String(i+1).padStart(2,'0');const title=document.createElement('span');title.className='source-title';title.textContent=pick(s.title);const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('aria-hidden','true');summary.append(n,title,plus);const body=document.createElement('div');body.className='source-body';const type=document.createElement('p');type.className='source-type';type.textContent=pick(s.type);const description=document.createElement('p');description.textContent=pick(s.summary);const a=document.createElement('a');const u=new URL(s.url);if(['https:','http:'].includes(u.protocol))a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=say('Read the source ↗','阅读原始研究 ↗','原典を読む ↗','मूल स्रोत पढ़ें ↗');body.append(type,description,a);d.append(summary,body);return d;}));}
 async function copyText(selector){const node=$(selector);try{await navigator.clipboard.writeText(node.textContent);$('#copy-status').textContent=say('Copied. Ready for your next story.','已复制，开始你的下一个故事。','コピーしました。次の物語を始めましょう。','कॉपी हो गया। आपकी अगली कहानी के लिए तैयार।');}catch{const range=document.createRange();range.selectNodeContents(node);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('#copy-status').textContent=say('Text selected. Press Ctrl+C or ⌘C to copy.','文字已选中，请按 Ctrl+C 或 ⌘C 复制。','テキストを選択しました。Ctrl+C または ⌘C でコピーしてください。','टेक्स्ट चुना गया है। कॉपी करने के लिए Ctrl+C या ⌘C दबाएँ।');}}
@@ -66,7 +96,7 @@ async function playFilm(){
   if(player.error)player.load();
   try{await player.play();}catch{message('Press Play to retry, or open the MP4 download.','请点击播放重试，或打开 MP4 下载链接。','再生を押して再試行するか、MP4 をダウンロードしてください。','पुनः प्रयास करने के लिए Play दबाएँ, या MP4 डाउनलोड खोलें।');}
 }
-document.querySelectorAll('a[href="#film"], #play-film').forEach(button=>button.addEventListener('click',playFilm));
+document.querySelectorAll('.watch-ink, #play-film').forEach(button=>button.addEventListener('click',playFilm));
 player.addEventListener('timeupdate',activeChapter);player.addEventListener('seeked',activeChapter);player.addEventListener('error',()=>message('The film could not load. Try the MP4 download or reload this page.','影片未能加载，请尝试下载 MP4 或刷新页面。','映像を読み込めませんでした。MP4 をダウンロードするか、ページを再読み込みしてください。','फ़िल्म लोड नहीं हो सकी। MP4 डाउनलोड आज़माएँ या पेज रीलोड करें।'));
 player.querySelector('source').addEventListener('error',()=>message('The film file could not load. Retry playback or open the MP4 download.','影片文件未能加载，请重试播放或打开 MP4 下载链接。','映像ファイルを読み込めませんでした。再生を再試行するか、MP4 をダウンロードしてください。','फ़िल्म फ़ाइल लोड नहीं हो सकी। प्लेबैक का पुनः प्रयास करें या MP4 डाउनलोड खोलें।'));
 player.addEventListener('playing',()=>{$('#playback-message').hidden=true;});
@@ -75,3 +105,12 @@ setLanguage(preference(),false);replay();
 if(revision){player.poster=assetURL('media/poster.jpg');player.querySelector('source').src=assetURL('media/film.mp4');player.querySelector('track').src=assetURL('media/captions.vtt');player.load();}
 $('#download-film').href=assetURL('media/film.mp4');
 try{const r=await fetch(assetURL('media/manifest.json'));if(!r.ok)throw new Error(`Manifest HTTP ${r.status}`);model=await r.json();renderFilm();renderChapters();renderSources();renderTranscript();document.body.dataset.ready='true';}catch(error){message('Chapters and research could not load. Reload the page, or open the published screening room.','章节与研究内容未能加载，请刷新页面或打开已发布的放映室。','チャプターと研究ノートを読み込めませんでした。ページを再読み込みするか、公開中の試写室を開いてください。','अध्याय और शोध लोड नहीं हो सके। पेज रीलोड करें या प्रकाशित स्क्रीनिंग रूम खोलें।');console.error(error);}
+
+const soundClips = [...document.querySelectorAll('.listen-clips audio')];
+for (const audio of soundClips) {
+  audio.addEventListener('play', () => {
+    player.pause();
+    soundClips.filter(other => other !== audio).forEach(other => other.pause());
+  });
+}
+player.addEventListener('play', () => soundClips.forEach(audio => audio.pause()));

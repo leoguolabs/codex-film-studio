@@ -69,14 +69,14 @@ Its README and collection preview cards use actual film frames. The registry’s
 inside its detail dialog to the `screening` player anchor. The Collection card
 opens the dialog, and its separate page link opens the complete style page.
 
-Art Collage has a bilingual independent page at
-`styles/art-collage/showcase/index.html`. Its original paper-and-type study,
-visual rules and project starter are generic library sources. The full V11 film
-is published as a 720p web preview with eight chapters, English captions, a
-transcript, research notes and credits. Film-specific text and media come from
-the checksum-pinned `art-collage-preview-v1` Release bundle; the production
-folder and 1080p master remain external. README previews link directly to the screening room. Its Collection card
-opens the shared style dialog, with a separate link to the full style page. The package is now `renderer-ready`, with reusable scene tools. Its sample source is a local bundle; only an excerpt rebuild is recorded.
+[Art Collage](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en)
+opens as a horizontal paper panorama. Scrolling passes the midnight desk, the
+changed spreadsheet and a covered exercise before reaching the projection in the
+last fold. The contact sheet links to all eight chapters. English captions,
+the timed transcript, research notes and credits accompany the V11 screening.
+Two five-second sound excerpts isolate the score and the sliding spreadsheet.
+The material study and production guide are in the cutting-table drawer.
+README covers enter the panorama, and the sample links open the projection.
 
 Animated Line Chart Comedy has a bilingual independent page at
 `styles/line-chart-comedy/showcase/index.html`. Its original, schematic chart study
