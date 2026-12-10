@@ -41,7 +41,7 @@ For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the 
 
 For `impasto`, use the copied STYLE.md, the plate API in README.md, and its dedicated npm render commands. Calibrate a close-up and moving action with the actual height-field renderer. The project’s scripts/compare_frames.py supports two-way per-frame checks within matched shot roles. For a requested independent transfer, give the fresh production only the skill kit, then compare its first encoded result with the reference. On a motion or sound revision, compare both cuts at native speed, keep the accepted music source and stems, and give the film showcase a visible music-making section with the actual generator, source/film edit points, credits and separate auditions.
 
-For `midcentury-cartoon`, create the project first. The OpenAI directory build
+For `midcentury-cartoon`, create the project first. The installed plugin
 downloads and verifies any uncached reference images at this step. Read the
 project's `reference/README.md` and `reference/performance.md`, then inspect
 the function-matched frames in `reference/frames/`. Calibrate a short
