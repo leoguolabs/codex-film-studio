@@ -23,7 +23,7 @@ class InstalledPluginTests(unittest.TestCase):
         with patch("subprocess.check_output", side_effect=PermissionError):
             self.assertEqual(running_ffmpeg(), [])
 
-    def test_directory_download_retries_and_preserves_only_verified_images(self):
+    def test_download_retries_and_preserves_only_verified_images(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp) / "cache"
             frames = Path(temp) / "frames"
@@ -68,18 +68,12 @@ class InstalledPluginTests(unittest.TestCase):
             for key in ("logo", "composerIcon"):
                 self.assertTrue((package / ext["interface"][key]).is_file())
             archive = output / f"{manifest['name']}-{manifest['version']}.zip"
-            directory_zip = archive.with_name(f"{archive.stem}-openai.zip")
             frame_dir = Path("skills/codex-film/studio") / midcentury_frames.FRAMES
-            images = {(frame_dir / path).as_posix()
-                      for path in midcentury_frames.frame_inventory(package / frame_dir)}
-            with zipfile.ZipFile(archive) as full, zipfile.ZipFile(directory_zip) as slim:
-                self.assertIsNone(slim.testzip())
-                self.assertEqual(set(slim.namelist()), set(full.namelist()) - images)
-                self.assertIn((frame_dir / "files.json").as_posix(), slim.namelist())
-                self.assertEqual({p.filename: p.CRC for p in slim.infolist()},
-                                 {p.filename: p.CRC for p in full.infolist() if p.filename not in images})
+            frames = midcentury_frames.frame_inventory(package / frame_dir)
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())
+                self.assertEqual({p for p in z.namelist() if Path(p).is_relative_to(frame_dir)},
+                                 {(frame_dir / "files.json").as_posix()})
                 self.assertEqual(set(z.namelist()), {
                     p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()})
                 for member in z.namelist():
@@ -105,14 +99,24 @@ class InstalledPluginTests(unittest.TestCase):
             for style in catalog["styles"]:
                 with self.subTest(style=style["id"]), tempfile.TemporaryDirectory(dir=work) as isolated:
                     workspace = Path(isolated)
-                    env = {**os.environ, "CODEX_FILM_STYLES_DIR": str(workspace / "registry")}
+                    env = {**os.environ, "CODEX_FILM_STYLES_DIR": str(workspace / "registry"),
+                           "XDG_CACHE_HOME": str(workspace / "cache")}
                     name = style["id"]
                     self.assertIn(name, listed)
+                    if name == "midcentury-cartoon":
+                        cache = workspace / "cache/codex-film-studio/midcentury-cartoon"
+                        cache.mkdir(parents=True)
+                        for path, digest in frames.items():
+                            shutil.copyfile(ROOT / midcentury_frames.FRAMES / path, cache / digest)
                     subprocess.run([*launcher, "new", name, "--style", name], cwd=workspace, env=env,
                                    stdout=subprocess.DEVNULL, check=True)
                     project = workspace / name
                     self.assertTrue((project / "STYLE.md").is_file())
                     self.assertTrue((project / "tools/tts/edge_voice.py").is_file())
+                    if name == "midcentury-cartoon":
+                        reference = project / "reference"
+                        subprocess.run([sys.executable, str(reference / "verify.py"), str(reference)],
+                                       cwd=workspace, check=True)
                     template = ROOT / style["template"]
                     files = subprocess.check_output(
                         ["git", "ls-files", "-z", "--", style["template"]], cwd=ROOT)

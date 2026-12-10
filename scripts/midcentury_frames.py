@@ -38,7 +38,7 @@ def download_frame(relative, digest, target):
         except (OSError, HTTPException, ValueError) as exc:
             if attempt == 2:
                 raise ValueError(f"Could not download {relative} from GitHub ({exc}). "
-                                 "Retry the same command to resume, or use the full plugin ZIP.") from exc
+                                 "Check your GitHub connection and retry the same command to resume.") from exc
             time.sleep(attempt + 1)
 
     # Only verified images become visible to concurrent creators.

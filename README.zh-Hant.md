@@ -62,7 +62,7 @@
 從 GitHub 安裝包含 76 種風格的外掛，然後在工作區開啟新的 Codex 對話。
 
 ```bash
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.1
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.2
 codex plugin add codex-film-studio@visiontrail
 ```
 

@@ -62,7 +62,7 @@ Clone https://github.com/leoguolabs/codex-film-studio.git into a new folder, rea
 Install the plugin with all 76 styles from GitHub, then open a new Codex chat in your workspace.
 
 ```bash
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.1
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.2
 codex plugin add codex-film-studio@visiontrail
 ```
 

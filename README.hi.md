@@ -62,7 +62,7 @@ https://github.com/leoguolabs/codex-film-studio.git को एक नए फ़�
 GitHub से सभी 76 शैलियों वाला प्लगइन इंस्टॉल करें, फिर अपने वर्कस्पेस में नई Codex चैट खोलें।
 
 ```bash
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.1
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.2
 codex plugin add codex-film-studio@visiontrail
 ```
 

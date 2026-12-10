@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the full Git marketplace and plugin ZIP, plus a smaller OpenAI directory ZIP."""
+"""Build a Git marketplace and matching ZIP with on-demand reference images."""
 import argparse
 from hashlib import sha256
 import json
@@ -56,6 +56,10 @@ def build(out):
     # Git is needed only by maintainers. Ship tracked production resources, never
     # local provider settings, credentials, node_modules or generated projects.
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    inventory = frame_inventory(ROOT / FRAMES)
+    for relative, digest in inventory.items():
+        if sha256((ROOT / FRAMES / relative).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Frame differs from the public download: {relative}")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         stage = Path(temp) / "build"
@@ -72,6 +76,8 @@ def build(out):
         for item in filter(None, tracked):
             path = Path(item)
             parts = path.parts
+            if path.is_relative_to(FRAMES) and path != FRAMES / "files.json":
+                continue
             if path.is_relative_to(SKILL):
                 copy(ROOT / path, skill / path.relative_to(SKILL))
             elif (item in LIBRARY_FILES or item in player_assets or parts[0] in {"runtime", "methods"}
@@ -88,7 +94,7 @@ def build(out):
                 if entry.get(field) and not (template / entry[field]).is_file():
                     raise ValueError(f"Missing {entry['id']} {field}: {entry[field]}")
         for required in [skill / "SKILL.md", skill / "studio.py", skill / "personal_styles.py", skill / "personal-styles.md", studio / "scripts/new_film.py",
-                         *(studio / asset for asset in sorted(player_assets)),
+                         studio / FRAMES / "files.json", *(studio / asset for asset in sorted(player_assets)),
                          *(studio / s["guide"] for s in catalog["styles"]),
                          *(studio / s["template"] for s in catalog["styles"])]:
             if not required.exists():
@@ -113,17 +119,10 @@ def build(out):
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         write_json(package / ".codex-plugin/plugin.json", legacy)
         write_json(stage / "marketplace/.agents/plugins/marketplace.json", market)
-        frames = studio / FRAMES
-        inventory = frame_inventory(frames)
-        images = {frames / path for path in inventory}
-        for relative, digest in inventory.items():
-            if sha256((frames / relative).read_bytes()).hexdigest() != digest:
-                raise ValueError(f"Frame differs from the public download: {relative}")
         files = sorted(path for path in package.rglob("*") if path.is_file())
-        write_zip(stage / f"{name}-{version}.zip", package, files)
-        directory_zip = stage / f"{name}-{version}-openai.zip"
-        write_zip(directory_zip, package, (path for path in files if path not in images))
-        check_directory_limits(directory_zip)
+        archive = stage / f"{name}-{version}.zip"
+        write_zip(archive, package, files)
+        check_directory_limits(archive)
         stage.rename(out)
     return out
 
