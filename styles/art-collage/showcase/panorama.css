@@ -72,8 +72,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,audio:focus-visible{o
 .morning-roses{right:-4%;bottom:-12%;width:26%;height:45%;transform:rotate(-19deg) translateY(calc(var(--drift,0)*-25px))}
 .recall{background:#347a6a var(--stock) center/460px;background-blend-mode:multiply;color:var(--cream)}
 .recall::after{background-color:#283a34}
-.recall h2{position:absolute;left:5.5%;top:15%;width:43%;transform:rotate(-4deg);line-height:1.08}
-.recall-note{position:absolute;left:7%;top:51%;width:30%;font:1.2rem/1.5 var(--serif);max-width:27ch}
+.recall-copy{position:absolute;left:5.5%;top:14%;width:35%}
+.recall h2{transform:rotate(-4deg);line-height:1.05;font-size:clamp(3.4rem,min(7.2vw,12svh),8rem);text-wrap:balance}
+.recall-note{margin:1.6rem 0 0 3%;font:1.2rem/1.5 var(--serif);max-width:27ch}
 .exercise{position:absolute;left:41%;top:18%;width:52%;height:62%;transform:rotate(-6deg);filter:drop-shadow(8px 10px 2px #142d2b55);color:#34352e}
 .exercise>img{width:100%;height:100%}
 .sum,.solution,.cover-strip{position:absolute;font:italic clamp(1rem,3.5vw,3.6rem)/1.4 var(--serif)}
@@ -132,7 +133,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,audio:focus-visible{o
   .tomorrow h2,.recall h2{font-size:clamp(2.7rem,9vw,5rem)}
   .tomorrow h2{top:11%;bottom:auto;left:7%;width:70%}.gaze{top:29%;left:-9%;width:53%;height:23%}
   .worksheet{left:9%;width:81%;top:49%;padding:3%}.worksheet figcaption{font-size:1rem}.morning-roses{width:32%;height:27%;z-index:-1}
-  .recall h2{left:6%;top:10%;width:90%}.recall-note{left:10%;top:25%;width:77%;max-width:35ch;font-size:1rem}
+  .recall-copy{left:6%;top:8%;width:86%}.recall h2{font-size:clamp(2.2rem,8.8vw,4.5rem)}
+  .recall-note{margin:1.1rem 3% 0;max-width:35ch;font-size:1rem}
   .exercise{left:6%;top:44%;height:34%;width:85%}.sum{font-size:clamp(.82rem,3.1vw,1.34rem)}.solution{font-size:clamp(.94rem,4vw,1.75rem)}
   .pencil-hand{bottom:-3%;width:37%;height:28%}.recall-leaves{bottom:-14%;width:47%;height:33%}
   .screen-label{flex-direction:column;align-items:start;gap:.5rem}.screen-label h2{font-size:clamp(1.65rem,5.85vw,2.8rem)}
