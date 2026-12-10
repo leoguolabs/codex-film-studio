@@ -108,10 +108,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,audio:focus-visible{o
   padding:clamp(1.35rem,2.6vw,2.65rem) 5vw; border-bottom:3px double #a69772;
 }
 .screening-shelf{
-  max-width:1280px;margin:auto; display:grid; align-items:center;
-  grid-template-columns:clamp(270px,31vw,408px) minmax(0,1fr); gap:clamp(1.75rem,4vw,4.5rem);
+  max-width:48rem;margin-inline:auto;display:grid;
+  grid-template-columns:minmax(0,1fr);gap:clamp(1.15rem,2vw,1.75rem);
 }
-.projection,.programme{min-width:0}
+.projection{width:min(100%,25.5rem);justify-self:center}
+.screen-label{text-align:center;margin-bottom:1rem}
 .screening-shelf .screen-label h2{margin:.18em 0 .25em;font:500 clamp(1.35rem,2.3vw,2.25rem)/1.12 var(--serif);letter-spacing:-.035em}
 .screen-label small{color:#e5d4a6;font:.72rem/1.4 var(--tag);letter-spacing:.08em}
 .film-window{position:relative;width:100%;aspect-ratio:16/9;border:3px solid #ede5cf;box-shadow:3px 4px #161f1c;margin:0}
@@ -167,8 +168,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,audio:focus-visible{o
   .imprint{font-size:.8rem;gap:.3em}.imprint img{width:23px;height:23px}
   .mast-tools{gap:.4em}.print-head .language :is(a,button){padding:.42em .32em;font-size:.67rem}.print-head .byline{font-size:.75rem;padding-left:.4rem}
   .binding{padding-inline:3%}.unroll{font-size:.69rem}.unroll i{margin:0}.folds{gap:.58em}.fold-link{font-size:.72rem}
-  .screening-shelf{grid-template-columns:minmax(0,1fr);gap:1.15rem}
-  .projection{width:min(100%,365px);margin-inline:auto}
   .screening-shelf .screen-label h2{font-size:clamp(1.35rem,5vw,1.7rem)}
   .strip-arrows button{min-width:38px;min-height:34px}
   .contact-strip .chapter{flex-basis:112px}

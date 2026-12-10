@@ -15,7 +15,7 @@ The public panorama adapts cutouts from the released V11 composition for the mid
 the next morning’s spreadsheet and an exercise with a removable answer cover.
 Hover or focus a cutout to see its gesture and timecode. Click or tap it to play
 the matching shot in the small player below the panorama. The eight chapter
-stills form a horizontal strip beside the player on wide screens. English captions,
+stills form a horizontal strip below the player. English captions,
 the timed transcript, ten research notes and two sound excerpts sit alongside
 the material study. The production sources stay in the external project.
 

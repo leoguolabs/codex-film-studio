@@ -72,7 +72,7 @@ opens the dialog, and its separate page link opens the complete style page.
 [Art Collage](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en)
 opens as a horizontal paper panorama. The midnight desk, changed spreadsheet
 and covered exercise share a single viewport. A compact player sits immediately
-below the panorama alongside a horizontal strip of eight chapter stills. English captions,
+below the panorama, followed by a horizontal strip of eight chapter stills. English captions,
 the timed transcript, research notes and credits accompany the V11 screening.
 Two five-second sound excerpts isolate the score and the sliding spreadsheet.
 The material study and production guide are in the cutting-table drawer.
