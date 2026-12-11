@@ -11,8 +11,10 @@ films/
 **/media/
 **/review/
 **/reference/
-# Keep the licensed Mid-century Cartoon benchmarks with the style.
+# Keep the benchmark metadata in Git. Projects fetch the images on demand.
 !styles/midcentury-cartoon/reference/
+/styles/midcentury-cartoon/reference/frames/*
+!/styles/midcentury-cartoon/reference/frames/files.json
 .verification/
 .site/
 

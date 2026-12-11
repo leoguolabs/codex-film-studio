@@ -69,7 +69,8 @@ class InstalledPluginTests(unittest.TestCase):
                 self.assertTrue((package / ext["interface"][key]).is_file())
             archive = output / f"{manifest['name']}-{manifest['version']}.zip"
             frame_dir = Path("skills/codex-film/studio") / midcentury_frames.FRAMES
-            frames = midcentury_frames.frame_inventory(package / frame_dir)
+            self.assertEqual(midcentury_frames.frame_inventory(package / frame_dir),
+                             midcentury_frames.frame_inventory(ROOT / midcentury_frames.FRAMES))
             with zipfile.ZipFile(archive) as z:
                 self.assertIsNone(z.testzip())
                 self.assertEqual({p for p in z.namelist() if Path(p).is_relative_to(frame_dir)},
@@ -104,10 +105,19 @@ class InstalledPluginTests(unittest.TestCase):
                     name = style["id"]
                     self.assertIn(name, listed)
                     if name == "midcentury-cartoon":
+                        # Exercise the relocated launcher with a verified cache fixture.
+                        # The shipped inventory and its hash were checked above.
+                        path = Path("pip/000000.jpg")
+                        data = b"reference image fixture"
+                        digest = sha256(data).hexdigest()
+                        inventory = json.dumps({"files": [{"path": path.as_posix(), "sha256": digest}]}).encode()
+                        (install / frame_dir / "files.json").write_bytes(inventory)
+                        resolver = studio / "scripts/midcentury_frames.py"
+                        resolver.write_text(resolver.read_text().replace(
+                            midcentury_frames.INVENTORY_SHA256, sha256(inventory).hexdigest()))
                         cache = workspace / "cache/codex-film-studio/midcentury-cartoon"
                         cache.mkdir(parents=True)
-                        for path, digest in frames.items():
-                            shutil.copyfile(ROOT / midcentury_frames.FRAMES / path, cache / digest)
+                        (cache / digest).write_bytes(data)
                     subprocess.run([*launcher, "new", name, "--style", name], cwd=workspace, env=env,
                                    stdout=subprocess.DEVNULL, check=True)
                     project = workspace / name
@@ -115,8 +125,8 @@ class InstalledPluginTests(unittest.TestCase):
                     self.assertTrue((project / "tools/tts/edge_voice.py").is_file())
                     if name == "midcentury-cartoon":
                         reference = project / "reference"
-                        subprocess.run([sys.executable, str(reference / "verify.py"), str(reference)],
-                                       cwd=workspace, check=True)
+                        self.assertEqual((reference / "frames" / path).read_bytes(), data)
+                        self.assertTrue((reference / "verify.py").is_file())
                     template = ROOT / style["template"]
                     files = subprocess.check_output(
                         ["git", "ls-files", "-z", "--", style["template"]], cwd=ROOT)

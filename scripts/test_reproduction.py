@@ -137,7 +137,8 @@ class ReproductionTests(unittest.TestCase):
             with self.assertRaises(ValueError):seal(source,root/'bundle',{'style':'test','files':['linked']})
             self.assertFalse((root/'bundle').exists())
 
-    def test_kits_have_closed_dependencies_and_empty_stories(self):
+    @patch("midcentury_frames.resolve_missing_frames", return_value={})
+    def test_kits_have_closed_dependencies_and_empty_stories(self, _resolve_frames):
         catalog=json.loads((ROOT/'styles.json').read_text())
         with tempfile.TemporaryDirectory() as tmp:
             for entry in catalog['styles']:

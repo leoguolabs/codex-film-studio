@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 METHOD = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("midcentury_project", METHOD / "new_project.py")
@@ -14,7 +15,8 @@ spec.loader.exec_module(project)
 
 
 class ProjectTests(unittest.TestCase):
-    def test_empty_self_contained_project_runs_without_old_production(self):
+    @patch("midcentury_frames.resolve_missing_frames", return_value={})
+    def test_empty_self_contained_project_runs_without_old_production(self, _resolve_frames):
         with tempfile.TemporaryDirectory() as folder:
             target = project.create("fresh-subject", Path(folder) / "film")
             for file, field in [("sources", "claims"), ("sources", "assets"),

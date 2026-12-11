@@ -9,6 +9,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -60,7 +61,8 @@ class CatalogTests(unittest.TestCase):
             document = (ROOT / filename).read_text()
             self.assertEqual(document, replace_block(document, 'style-atlas', render_readme_gallery(catalog, language)))
 
-    def test_all_styles_create_independent_projects_without_showcases(self):
+    @patch("midcentury_frames.resolve_missing_frames", return_value={})
+    def test_all_styles_create_independent_projects_without_showcases(self, _resolve_frames):
         entries = json.loads((ROOT / "styles.json").read_text())["styles"]
         with tempfile.TemporaryDirectory() as temp:
             for entry in entries:

@@ -17,7 +17,7 @@ The [style catalog](https://leoguolabs.github.io/codex-film-studio/) distinguish
 
 ### Mid-century Cartoon reference images
 
-The source repository holds the 408 reference frames and 35 overview sheets. The plugin includes the frame index, gallery, checksums and licenses. The first time you create a Mid-century Cartoon project it fetches about 229 MB of images from a pinned GitHub revision and checks each SHA-256. Other styles and catalog browsing do not trigger this download.
+The source checkout and plugin include the frame index, gallery, checksums and licenses. Creating a Mid-century Cartoon project from either one fetches any missing images from a pinned GitHub revision and checks each SHA-256. A first download contains 408 reference frames and 35 overview sheets, about 229 MB. Other styles and catalog browsing do not trigger this download.
 
 Each completed project contains its own `reference/frames/`. Later projects can reuse the local cache offline. If a download is interrupted, run the same project creation command again. Completed downloads are reused. See the privacy notice for the cache location.
 

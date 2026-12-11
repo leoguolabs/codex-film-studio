@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build a Git marketplace and matching ZIP with on-demand reference images."""
 import argparse
-from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -56,10 +55,6 @@ def build(out):
     # Git is needed only by maintainers. Ship tracked production resources, never
     # local provider settings, credentials, node_modules or generated projects.
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-    inventory = frame_inventory(ROOT / FRAMES)
-    for relative, digest in inventory.items():
-        if sha256((ROOT / FRAMES / relative).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Frame differs from the public download: {relative}")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         stage = Path(temp) / "build"
@@ -99,6 +94,7 @@ def build(out):
                          *(studio / s["template"] for s in catalog["styles"])]:
             if not required.exists():
                 raise ValueError(f"Missing tracked input: {required.relative_to(package)}")
+        frame_inventory(studio / FRAMES)
         copy(ROOT / "LICENSE", package / "LICENSE")
         media_license = (ROOT / "MEDIA-LICENSE.md").read_text().replace(
             "](styles/", "](skills/codex-film/studio/styles/")
