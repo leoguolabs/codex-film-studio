@@ -16,7 +16,7 @@ quality. Complete source videos are not duplicated in this package.
 
 The source checkout and plugin ship the index and checksums. Creating a
 Mid-century Cartoon project from either one downloads any missing images from a
-pinned GitHub revision and places verified copies in the project's
+checksummed GitHub Release archive and places verified copies in the project's
 `reference/frames/`. Open this guide or the gallery from the new project to
 use the local image links.
 

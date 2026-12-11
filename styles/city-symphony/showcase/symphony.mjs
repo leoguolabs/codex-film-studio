@@ -2,7 +2,7 @@ import {mountProjection} from './projection.mjs';
 
 const select = id => document.getElementById(id);
 const localPlates = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const plateRoot = localPlates ? 'plates/' : 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/479d3c92382f27f9e1fdeb1cab412a5e31c1b3e9/styles/city-symphony/showcase/plates/';
+const plateRoot = localPlates ? 'plates/' : 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/ca8bb106f7320e17c145b2038e360342cb227c50/styles/city-symphony/showcase/plates/';
 const plate = (city, suffix = '') => plateRoot + city + suffix + '.webp';
 const portrait = select('overture-portrait');
 const chongqingWide = localPlates ? plate('chongqing', '-cover-4k') : select('overture-poster').src;

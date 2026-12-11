@@ -277,6 +277,11 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             # Pinned Release archives retain their original bytes and hashes.
             # Their published media manifests must use the current repository.
             migrated = original.replace('https://github.com/visiontrail/codex-film-studio/', REPO + '/')
+            # The retained woodcut release archive links to a tracked image at its old Git revision.
+            archive_raw = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/'
+            migrated = migrated.replace(
+                archive_raw + '1c0b10808aee30633dd2c8aecfb4b3fa817d8f23/',
+                archive_raw + '28dada0136d2a8d9ff498a9a70843a2754e033fc/')
             relative = str(path.relative_to(output))
             web_preview = path.suffix == '.html' and (
                 relative in public_pages or any(relative.startswith(prefix.rstrip('/') + '/')

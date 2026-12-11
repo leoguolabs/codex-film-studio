@@ -2,7 +2,7 @@
 
 Individual images are original 1920 × 1080 source frames. Overview tiles are 362 × 204. All intervals are zero-based and end-exclusive.
 
-Open this gallery from a newly created Mid-century Cartoon project to view its local copies, or browse the [gallery at the image revision](https://github.com/leoguolabs/codex-film-studio/blob/198165ac42ce37f44d5c8a609d51e3de2ddcd692/styles/midcentury-cartoon/reference/gallery.md).
+Open this gallery from a newly created Mid-century Cartoon project to view its local copies, or download the [reference archive](https://github.com/leoguolabs/codex-film-studio/releases/tag/midcentury-cartoon-references-v1).
 
 ## Meet Pip · original style demonstration
 

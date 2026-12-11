@@ -3,7 +3,7 @@ const canvas = document.querySelector('#drawing');
 const ctx = canvas.getContext('2d');
 const sheets = new Map();
 // Keep native scroll frames available from this exact edition of the public repository.
-const remoteArt = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/8df6161990ab13ecadeda041a1103d4ba4c712f2/styles/watercolor/showcase/';
+const remoteArt = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/d7534a986fc9e967b4b6d78fc6dc10e14b2ba7a0/styles/watercolor/showcase/';
 const onPages = location.hostname.endsWith('.github.io');
 const stops = [0, .34, .59, .98];
 const LANGS = ['en', 'zh', 'ja', 'hi'];

@@ -13,7 +13,7 @@ let lang = resolveLang();
 let selected = url.searchParams.get('film') === 'bell' ? 'bell' : 'turn';
 let stem = 'score';
 // Pin the artwork to the same immutable impression in all language editions.
-const art = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2dd70da47ed5bea1f207b14adc436446aec64411/styles/risograph/showcase/';
+const art = 'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/379564ecf39c6aa3fce0015af63658f6cf0459c5/styles/risograph/showcase/';
 const release = 'https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-gemini-scores-v1/';
 const movie = $('#movie'), audio = $('#audio'), soundFilm = $('#sound-film');
 const text = map => map[lang] || map.en;

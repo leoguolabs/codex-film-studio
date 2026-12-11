@@ -49,7 +49,7 @@ for (const b of document.querySelectorAll("[data-lang]")) {
 
 // Pin these exhibition plates to their reviewed Git artwork revision.
 const plates =
-  "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/1c0b10808aee30633dd2c8aecfb4b3fa817d8f23/styles/woodcut/showcase/";
+  "https://raw.githubusercontent.com/leoguolabs/codex-film-studio/28dada0136d2a8d9ff498a9a70843a2754e033fc/styles/woodcut/showcase/";
 const impressions = [
   {
     file: "headland.webp",

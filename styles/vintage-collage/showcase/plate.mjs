@@ -6,7 +6,7 @@ function ease(t, a, b) {
   return u * u * (3 - 2 * u);
 }
 const plates =
-  'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/420e03198c2ebfb1c867cca18ad540431cc0fd32/styles/vintage-collage/showcase/art/folio/';
+  'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/8d384c1ce0c09690e80ca5253c03621a4d1a726d/styles/vintage-collage/showcase/art/folio/';
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
 function paper(color, seed) {

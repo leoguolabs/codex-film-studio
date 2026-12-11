@@ -1,9 +1,9 @@
 # Codex Film Studio plugin
 
-Version 0.4.2 creates editable projects in all 76 catalog styles. Install it from GitHub with these commands.
+Version 0.4.3 creates editable projects in all 76 catalog styles. Install it from GitHub with these commands.
 
 ```sh
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.2
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.3
 codex plugin add codex-film-studio@visiontrail
 ```
 
@@ -17,9 +17,9 @@ The [style catalog](https://leoguolabs.github.io/codex-film-studio/) distinguish
 
 ### Mid-century Cartoon reference images
 
-The source checkout and plugin include the frame index, gallery, checksums and licenses. Creating a Mid-century Cartoon project from either one fetches any missing images from a pinned GitHub revision and checks each SHA-256. A first download contains 408 reference frames and 35 overview sheets, about 229 MB. Other styles and catalog browsing do not trigger this download.
+The source checkout and plugin include the frame index, gallery, checksums and licenses. Creating a Mid-century Cartoon project from either one downloads the [reference archive](https://github.com/leoguolabs/codex-film-studio/releases/tag/midcentury-cartoon-references-v1) when images are missing and verifies its SHA-256 and each cached image. A first download contains 408 reference frames and 35 overview sheets, about 229 MB. Other styles and catalog browsing do not trigger this download.
 
-Each completed project contains its own `reference/frames/`. Later projects can reuse the local cache offline. If a download is interrupted, run the same project creation command again. Completed downloads are reused. See the privacy notice for the cache location.
+Each completed project contains its own `reference/frames/`. Later projects can reuse the local cache offline. If a download is interrupted, run the same project creation command again. See the privacy notice for the cache location.
 
 ## Environment and data
 

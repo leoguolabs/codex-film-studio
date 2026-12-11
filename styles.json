@@ -370,9 +370,9 @@
           "styles/satellite-briefing/showcase/showcase.mjs"
         ],
         "pinned_files": {
-          "styles/satellite-briefing/showcase/atlas-island.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9",
-          "styles/satellite-briefing/showcase/atlas-earth.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9",
-          "styles/satellite-briefing/showcase/orbit-disc.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/satellite-briefing/showcase/atlas-island.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee",
+          "styles/satellite-briefing/showcase/atlas-earth.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee",
+          "styles/satellite-briefing/showcase/orbit-disc.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "public_assets": "styles/satellite-briefing/demo-assets.json",
@@ -958,8 +958,8 @@
           "styles/exploded-teardown/showcase/fonts/OFL-jetbrainsmono.txt"
         ],
         "pinned_files": {
-          "styles/exploded-teardown/showcase/fonts/Inter.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9",
-          "styles/exploded-teardown/showcase/fonts/JetBrainsMono.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/exploded-teardown/showcase/fonts/Inter.ttf": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee",
+          "styles/exploded-teardown/showcase/fonts/JetBrainsMono.ttf": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "public_assets": "styles/exploded-teardown/demo-assets.json",
@@ -1169,8 +1169,8 @@
           "styles/hologram-hud/showcase/fonts/ShareTechMono-Regular.ttf"
         ],
         "pinned_files": {
-          "styles/hologram-hud/showcase/fonts/Rajdhani-Medium.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9",
-          "styles/hologram-hud/showcase/fonts/Rajdhani-Light.ttf": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/hologram-hud/showcase/fonts/Rajdhani-Medium.ttf": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee",
+          "styles/hologram-hud/showcase/fonts/Rajdhani-Light.ttf": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "public_assets": "styles/hologram-hud/demo-assets.json",
@@ -1379,8 +1379,8 @@
           "styles/ukiyoe/starter/fonts/shippori.ttf"
         ],
         "pinned_files": {
-          "styles/ukiyoe/showcase/tide.webp": "1dcf0526df907fea7c5a044d8dddcc7a210b7317",
-          "styles/ukiyoe/showcase/tide-portrait.webp": "1dcf0526df907fea7c5a044d8dddcc7a210b7317"
+          "styles/ukiyoe/showcase/tide.webp": "3f2299297e4c50075482bcc495dc5c104e9f5f56",
+          "styles/ukiyoe/showcase/tide-portrait.webp": "3f2299297e4c50075482bcc495dc5c104e9f5f56"
         }
       },
       "public_assets": "styles/ukiyoe/demo-assets.json",
@@ -1453,9 +1453,9 @@
           "styles/impasto/prompt.txt",
           "styles/impasto/PROVENANCE.md"
         ],
-        "pinned_webp_revision": "8ad20fb4dc80e1333ae584827b0a236559c91ef1",
+        "pinned_webp_revision": "3a8bc46cf0768e8252a97af90e622fec03f0d220",
         "pinned_files": {
-          "styles/impasto/showcase/fonts/brush.woff2": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/impasto/showcase/fonts/brush.woff2": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "name_ja": "インパスト厚塗り油彩",
@@ -1526,7 +1526,7 @@
           "styles/colored-pencil/starter/fonts/KleeLatin.ttf",
           "styles/colored-pencil/starter/fonts/OFL.txt"
         ],
-        "pinned_webp_revision": "c4e44e3d7964d600a6bbf54fc86a874f03a0d58a"
+        "pinned_webp_revision": "d96191e86ecae17e440b41f2b9d54787ef60f200"
       },
       "public_assets": "styles/colored-pencil/demo-assets.json",
       "name_ja": "色鉛筆サイエンス図解",
@@ -1668,7 +1668,7 @@
           "styles/marker-paper/starter/fonts/OFL.txt"
         ],
         "pinned_files": {
-          "styles/marker-paper/showcase/pizza-cut.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/marker-paper/showcase/pizza-cut.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "name_ja": "紙とマーカーの速写",
@@ -1739,7 +1739,7 @@
           "styles/ipad-sketch/starter/fonts/OFL.txt"
         ],
         "pinned_files": {
-          "styles/ipad-sketch/showcase/jacket.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/ipad-sketch/showcase/jacket.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "public_assets": "styles/ipad-sketch/demo-assets.json",
@@ -2275,7 +2275,7 @@
           "styles/woodcut/starter/fonts/OFL-IMFell.txt"
         ],
         "pinned_files": {
-          "styles/woodcut/showcase/headland.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/woodcut/showcase/headland.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "name_ja": "簀の目紙の木版画",
@@ -2427,7 +2427,7 @@
         "card_action_ja": "土星の環へ飛び込む",
         "card_action_hi": "छल्लों के भीतर उड़ें",
         "pinned_files": {
-          "styles/scale-zoom/showcase/saturn.webp": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/scale-zoom/showcase/saturn.webp": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "name_ja": "スケール・ズーム",
@@ -3124,14 +3124,14 @@
         "card_action_zh": "滚动观察分子",
         "readme_action": "Open the molecular stage",
         "readme_action_zh": "滚动进入分子剧场",
-        "pinned_webp_revision": "c4fcc52484624d869a2dab6c0bfd0268e0e24398",
+        "pinned_webp_revision": "338080e3cdcc11a5671f68069cc02a395160b2e2",
         "card_action_ja": "分子標本を回す",
         "card_action_hi": "नमूने को घुमाएँ",
         "readme_action_ja": "分子ステージを開く",
         "readme_action_hi": "मॉलिक्यूलर स्टेज खोलें",
         "pinned_files": {
-          "styles/molecular-stage/showcase/assembly.bin": "e11acc4c356e9998dc177b672b66b4552f6343b9",
-          "styles/molecular-stage/showcase/client.bin": "e11acc4c356e9998dc177b672b66b4552f6343b9"
+          "styles/molecular-stage/showcase/assembly.bin": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee",
+          "styles/molecular-stage/showcase/client.bin": "7f97f0d29d44600286428e8e0db8b9aa6a6dcfee"
         }
       },
       "name_ja": "モレキュラー・ステージ（分子劇場）",
@@ -3416,7 +3416,7 @@
         "card_action_zh": "翻开两页街头速写",
         "readme_action": "Scroll from the quay to the blue door",
         "readme_action_zh": "从码头翻到蓝门前",
-        "pinned_avif_revision": "471a254d6c2147ab67b05b273214b5aa611fa422",
+        "pinned_avif_revision": "f7392209a9a520b0d8cc26200164d297f84b9940",
         "card_action_ja": "2枚の街角スケッチをめくる",
         "card_action_hi": "दो रंगे पन्ने पलटें",
         "readme_action_ja": "岸壁から青い扉までスクロール",
@@ -3621,7 +3621,7 @@
       ],
       "landing": {
         "page": "styles/illuminated-folktale/showcase/index.html",
-        "pinned_webp_revision": "48038a55b900242d7918c6c05752bc935e43c456",
+        "pinned_webp_revision": "5564ee949b5bb6813fbdab0febd5866c63da213a",
         "assets": [
           "styles/illuminated-folktale/showcase/showcase.css",
           "styles/illuminated-folktale/showcase/showcase.mjs",
@@ -3736,7 +3736,7 @@
         "card_action_zh": "拉墨套印 · 升起窄船",
         "readme_action": "Enter the Salt & Water print room",
         "readme_action_zh": "走进《盐与水》丝印展",
-        "pinned_webp_revision": "4a9f2641b59e95ae830479eb15f7ee4dc682d0f5",
+        "pinned_webp_revision": "c67e3661317c486de450abc59b8b62f127fb400d",
         "card_action_ja": "インクを刷り・閘門を上げる",
         "card_action_hi": "प्रिंट खींचें · लॉक उठाएँ",
         "readme_action_ja": "『塩と水』印刷室へ入る",
@@ -3798,7 +3798,7 @@
       ],
       "landing": {
         "page": "styles/gilded-miniature/showcase/index.html",
-        "pinned_webp_revision": "f5ee59fcc22ffbb7b52213dbb8574adb30b8cb4c",
+        "pinned_webp_revision": "d51fa85fb7c19fd18f9ed3bfd7497bede9e91672",
         "assets": [
           "styles/gilded-miniature/showcase/OFL-IMFellEnglish.txt",
           "styles/gilded-miniature/showcase/OFL-Uncial.txt",
@@ -3921,7 +3921,7 @@
         "card_action_zh": "滚动剪纸剧场",
         "readme_action": "Enter the scrolling paper theatre",
         "readme_action_zh": "进入滚轮剪纸剧场",
-        "pinned_webp_revision": "38d4c878724effc16d6caa4fda06fe1c1650f2fc",
+        "pinned_webp_revision": "176c31381b9fc310c598f8b8844b978a91aa9cc6",
         "card_action_ja": "切り紙シアターをスクロール",
         "card_action_hi": "पेपर थिएटर स्क्रॉल करें",
         "readme_action_ja": "スクロール切り紙シアターへ入る",
@@ -4008,7 +4008,7 @@
           "styles/stick-explainer/starter/fonts/Jost.ttf",
           "styles/stick-explainer/starter/fonts/OFL.txt"
         ],
-        "pinned_webp_revision": "e9e95416d60f29f2a0a7514e3ac343739f7496a7",
+        "pinned_webp_revision": "ebef04f722304c2040adf66c0bf8afa1ac1ef96f",
         "card_action": "Set the hands in motion",
         "card_action_zh": "滚动，让手动起来",
         "readme_action": "Enter Between Hands",
@@ -4091,7 +4091,7 @@
           "styles/copperplate/starter/fonts/bodonimoda-OFL.txt",
           "styles/copperplate/starter/fonts/pinyonscript-OFL.txt"
         ],
-        "pinned_webp_revision": "ec02a91cc1aa4650fa181fe52415f7aa7d7042d7",
+        "pinned_webp_revision": "4776f500e37ed9e8c6949b93a1ec4a1e0488ad78",
         "card_action": "Pull a copperplate proof",
         "card_action_zh": "滚动揭开铜版印样",
         "readme_action": "Open the print cabinet",
@@ -4183,7 +4183,7 @@
           "styles/isometric-route/starter/fonts/Jost-600.ttf",
           "styles/isometric-route/starter/fonts/OFL.txt"
         ],
-        "pinned_webp_revision": "ed4672f99afc16b32e166eee0460ec60973f2192",
+        "pinned_webp_revision": "7aad50efb17dbd8d3ad464f5e7277cc0fa3e48c0",
         "card_action_ja": "島の郵便ルートをスクロール",
         "card_action_hi": "द्वीप डाक मार्ग स्क्रॉल करें",
         "readme_action_ja": "アイランド・ポストを開く",
@@ -4265,7 +4265,7 @@
           "styles/precise-mechanism/showcase/wheel-3.webp",
           "styles/precise-mechanism/showcase/wheel-4.webp"
         ],
-        "pinned_webp_revision": "068decd2c55c0cc74acea5ab75760ed1a24c7d8e",
+        "pinned_webp_revision": "1fb29261a2bd8f5abb8416219b202f351b8efc96",
         "card_action": "Turn the handle",
         "card_action_zh": "转动手柄",
         "readme_action": "Turn the handle",
@@ -4367,7 +4367,7 @@
         "card_action_zh": "滚动过船闸",
         "readme_action": "Enter Water at Work",
         "readme_action_zh": "进入《水的手艺》",
-        "pinned_webp_revision": "0d7165c383bb9bc6b7fc77d68f066995223ff028",
+        "pinned_webp_revision": "6890c87910b840a4896d5b4bb102fa2d830b23af",
         "card_action_ja": "運河の閘門を動かす",
         "card_action_hi": "नहर का लॉक चलाएँ",
         "readme_action_ja": "『働く水』へ入る",
@@ -4457,7 +4457,7 @@
         "card_action_zh": "滚动让蓝图显影",
         "readme_action": "Lift the paper boat and reveal the moth",
         "readme_action_zh": "翻开蓝晒图，浮起纸船，显出翅脉",
-        "pinned_webp_revision": "3b9e2b3fb7a15a6e023455cef2b62a58dcf5db1a",
+        "pinned_webp_revision": "b02a405f7d6a297d10da1a32d04fac74740bf46b",
         "card_action_ja": "青写真を感光させる",
         "card_action_hi": "सायनोटाइप उजागर करें",
         "readme_action_ja": "紙の舟を浮かべ、蛾の翅脈を現す",
@@ -4540,7 +4540,7 @@
           "styles/pen-plotter/showcase/art/opening.jpg",
           "styles/pen-plotter/showcase/art/water.webp"
         ],
-        "pinned_webp_revision": "7dcf22346d44cb5fd583eb1160b3a54ef718ab84",
+        "pinned_webp_revision": "0eb4d2f1dd110043ebc70ba2fc7a755de67210e8",
         "card_action": "Scroll with the pen",
         "card_action_zh": "滚动，跟着笔尖走",
         "readme_action": "Follow the red line",
@@ -4625,7 +4625,7 @@
           "styles/assembly-line-diagram/starter/fonts/OFL-barlow.txt",
           "styles/assembly-line-diagram/starter/fonts/OFL-bigshoulders.txt"
         ],
-        "pinned_webp_revision": "37f93902eff20bb9d79cd0842d34480f45f7d1b6",
+        "pinned_webp_revision": "fc8fe987bbc0191b76f3bd6e5733e6532bd0157b",
         "card_action": "Wind the music box",
         "card_action_zh": "拧动八音盒",
         "readme_action": "Wind the key and watch the double feature",
@@ -4711,7 +4711,7 @@
         "card_action_zh": "摇起放映机",
         "readme_action": "Hand-crank the cartoon double bill",
         "readme_action_zh": "滚动放映橡皮管双片连映",
-        "pinned_webp_revision": "c2169fa890c7ebce3a78b8897bdd33572749efb5",
+        "pinned_webp_revision": "f3b090e23700187ba886a94ae207a806760254c0",
         "card_action_ja": "映写機を回す",
         "card_action_hi": "प्रोजेक्टर घुमाएँ",
         "readme_action_ja": "ラバーホース2本立てを手回し上映",
@@ -4789,7 +4789,7 @@
         "card_action_zh": "滚动装配街角书柜",
         "readme_action": "Unfold the illustrated manual",
         "readme_action_zh": "展开折页，滚动装配",
-        "pinned_webp_revision": "fc9cd7d6882aeede05248bbaf1efa7385d0655c1",
+        "pinned_webp_revision": "f4435d4c72fb548d3b50f628450b746575cc478b",
         "card_action_ja": "街角の本棚を組み立てる",
         "card_action_hi": "स्ट्रीट लाइब्रेरी जोड़ें",
         "readme_action_ja": "図解マニュアルを広げる",
@@ -4880,7 +4880,7 @@
         "card_action_zh": "翻开《格间一瞬》",
         "readme_action": "Open Between the Panels",
         "readme_action_zh": "翻开《格间一瞬》",
-        "pinned_webp_revision": "a9279406f7cb7868757010f028eb7c8dfaf1bd79",
+        "pinned_webp_revision": "0ebb422c5d19b9ad427059ba29e5485dcdaa1080",
         "title": "Between the Panels",
         "title_zh": "格间一瞬",
         "title_ja": "コマとコマのあいだ",
@@ -4976,7 +4976,7 @@
         "card_action_zh": "进入夜港",
         "readme_action": "Enter the night harbour",
         "readme_action_zh": "进入夜港",
-        "pinned_webp_revision": "a32cec2a840a8386d627cc6c77a6f9fc4947aef0",
+        "pinned_webp_revision": "f3f877970c32a962c174a4b66f803c05f773e9da",
         "card_action_ja": "夜の港へ入る",
         "card_action_hi": "रात्रि बंदरगाह में जाएँ",
         "readme_action_ja": "夜の港へ入る",
@@ -5066,7 +5066,7 @@
           "styles/comic-history/showcase/theatre.css",
           "styles/comic-history/showcase/theatre.mjs"
         ],
-        "pinned_webp_revision": "2856de5a1480058d0acedaf862ae996bb5e59db5",
+        "pinned_webp_revision": "42d0be6ebd45bf876cf3ce9fbbb19505fcec2f40",
         "card_action": "Open the moving atlas",
         "card_action_zh": "翻开铜钉地图",
         "readme_action": "Open the theatre",
@@ -5302,8 +5302,8 @@
         "readme_action_zh": "进入滚动星空展厅",
         "title": "Midnight Keynote",
         "title_zh": "暗夜软件发布",
-        "pinned_webp_revision": "088c900434943a19ff706f1ba0035eef75fdc1c5",
-        "pinned_woff2_revision": "bfb05d3f75d40ee278af5f67f5bab7f7e32ae104",
+        "pinned_webp_revision": "9205f2c86d0e24a3dd0dd779c9b69a0981e1b559",
+        "pinned_woff2_revision": "d238d32d11220f349c2580ceb1d686a2b91d48fe",
         "title_ja": "ミッドナイト・キーノート",
         "title_hi": "मिडनाइट कीनोट",
         "card_action_ja": "夜空をスクロールする",
@@ -5385,7 +5385,7 @@
         "readme_action": "Enter the moving filmstrip",
         "readme_action_zh": "进入胶片直刻体验",
         "readme_cover_to_landing": true,
-        "pinned_webp_revision": "46f57047a1b6545e826ce94aeffa2167db53eb6c",
+        "pinned_webp_revision": "7405d281288e9f2272af05922c7faa966ea1885e",
         "card_action_ja": "フィルムを巻き送る",
         "card_action_hi": "फ़िल्म घुमाएँ",
         "readme_action_ja": "動くフィルムストリップへ入る",
@@ -5467,7 +5467,7 @@
         "card_action_zh": "滚动显影，进入银盐之窗",
         "readme_action": "Enter Silver Window · scroll to develop",
         "readme_action_zh": "进入银盐之窗 · 滚动显影",
-        "pinned_webp_revision": "954ae0f5153952e569abbbd2cdccc30cd14824a8",
+        "pinned_webp_revision": "180d1631fad92d4fb75957d226d68b89307392af",
         "card_action_ja": "スクロールで二重露光を現像",
         "card_action_hi": "डबल एक्सपोज़र उभारें",
         "readme_action_ja": "シルバー・ウィンドウへ入る・スクロール現像",
@@ -5561,8 +5561,8 @@
         "readme_action_zh": "滚动桌面，观看两部正片",
         "readme_cover_to_landing": true,
         "pinned_files": {
-          "styles/desktop-pixel/showcase/slipnote.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b",
-          "styles/desktop-pixel/showcase/foldline.jpg": "617b24150aad99d1a4622b0f6f37e8d79b5fe04b"
+          "styles/desktop-pixel/showcase/slipnote.jpg": "498cd150532e990817b5dc7414c8ef72f0971f45",
+          "styles/desktop-pixel/showcase/foldline.jpg": "498cd150532e990817b5dc7414c8ef72f0971f45"
         },
         "title_ja": "デスクトップの小さな夜勤",
         "title_hi": "डेस्कटॉप की छोटी नाइट शिफ़्ट",
@@ -5669,15 +5669,15 @@
         "readme_action": "Explore the desk and watch both films",
         "readme_action_zh": "进入纸卡桌，观看双片",
         "readme_cover_to_landing": true,
-        "pinned_webp_revision": "d367f38d5ee39bc267906e86b56d1989730a1d08",
+        "pinned_webp_revision": "5bc8f9718b8789d0ab81b1d3d76ae1bc60ba5e73",
         "title": "Walk the sunlit desk",
         "title_zh": "滚动穿过日光纸卡桌",
         "pinned_files": {
-          "styles/sunlit-relay/showcase/route-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
-          "styles/sunlit-relay/showcase/spine-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
-          "styles/sunlit-relay/showcase/tooth-detail.jpg": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
-          "styles/sunlit-relay/starter/fonts/IBMPlexMono-Regular.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b",
-          "styles/sunlit-relay/starter/fonts/InstrumentSans.ttf": "e961b6a39f81de2aec291ba34a8f691f32e40e0b"
+          "styles/sunlit-relay/showcase/route-detail.jpg": "102772a6064658aaafc41de771909e10e7f5cb0a",
+          "styles/sunlit-relay/showcase/spine-detail.jpg": "102772a6064658aaafc41de771909e10e7f5cb0a",
+          "styles/sunlit-relay/showcase/tooth-detail.jpg": "102772a6064658aaafc41de771909e10e7f5cb0a",
+          "styles/sunlit-relay/starter/fonts/IBMPlexMono-Regular.ttf": "102772a6064658aaafc41de771909e10e7f5cb0a",
+          "styles/sunlit-relay/starter/fonts/InstrumentSans.ttf": "102772a6064658aaafc41de771909e10e7f5cb0a"
         },
         "title_ja": "日差しのデスクを歩く",
         "title_hi": "धूप भरी मेज़ पर चलें",
@@ -5824,11 +5824,11 @@
           "styles/firefly-pointillism/starter/fonts/OFL.txt"
         ],
         "pinned_files": {
-          "styles/firefly-pointillism/showcase/bank.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
-          "styles/firefly-pointillism/showcase/nocturne-points.bin": "6c5424356b259727f6ec89c70907bd0a15e1239f",
-          "styles/firefly-pointillism/showcase/water-crossing.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
-          "styles/firefly-pointillism/showcase/wing-cover.webp": "6c5424356b259727f6ec89c70907bd0a15e1239f",
-          "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf": "6c5424356b259727f6ec89c70907bd0a15e1239f"
+          "styles/firefly-pointillism/showcase/bank.webp": "269fb856b87f39b132ba39adb1df7ebcce052d2c",
+          "styles/firefly-pointillism/showcase/nocturne-points.bin": "269fb856b87f39b132ba39adb1df7ebcce052d2c",
+          "styles/firefly-pointillism/showcase/water-crossing.webp": "269fb856b87f39b132ba39adb1df7ebcce052d2c",
+          "styles/firefly-pointillism/showcase/wing-cover.webp": "269fb856b87f39b132ba39adb1df7ebcce052d2c",
+          "styles/firefly-pointillism/starter/fonts/InstrumentSerif.ttf": "269fb856b87f39b132ba39adb1df7ebcce052d2c"
         },
         "card_action_ja": "スクロールで花粉を追う",
         "card_action_hi": "परागकण के साथ चलें"
@@ -5900,11 +5900,11 @@
           "styles/streamline-atlas/showcase/wind.json",
           "styles/streamline-atlas/showcase/wind.webp"
         ],
-        "pinned_webp_revision": "d74cf9f743219cd78b5203b70f7249a5712251f6",
-        "pinned_woff2_revision": "d74cf9f743219cd78b5203b70f7249a5712251f6",
+        "pinned_webp_revision": "6aeeba8f834e4fe0465a97b3c0fef4e59b320773",
+        "pinned_woff2_revision": "6aeeba8f834e4fe0465a97b3c0fef4e59b320773",
         "pinned_files": {
-          "styles/streamline-atlas/showcase/wind.json": "d74cf9f743219cd78b5203b70f7249a5712251f6",
-          "styles/streamline-atlas/showcase/tide.json": "d74cf9f743219cd78b5203b70f7249a5712251f6"
+          "styles/streamline-atlas/showcase/wind.json": "6aeeba8f834e4fe0465a97b3c0fef4e59b320773",
+          "styles/streamline-atlas/showcase/tide.json": "6aeeba8f834e4fe0465a97b3c0fef4e59b320773"
         },
         "title_ja": "風と潮",
         "title_hi": "हवा और ज्वार",
@@ -5986,8 +5986,8 @@
         "readme_action": "Roll the wheel and screen both films",
         "readme_action_zh": "转动小轮，观看两部短片",
         "readme_cover_to_landing": true,
-        "pinned_webp_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7",
-        "pinned_woff2_revision": "1dad76d3d5a8cef070fd140ad9427246e13a86e7",
+        "pinned_webp_revision": "76e059d3f081f86f6fdbfa528f38fb69df26f89f",
+        "pinned_woff2_revision": "76e059d3f081f86f6fdbfa528f38fb69df26f89f",
         "card_action_ja": "蛍光ホイールを回す",
         "card_action_hi": "पहिया घुमाएँ",
         "readme_action_ja": "車輪を転がして短編2本を見る",

@@ -23,7 +23,7 @@ class InstalledPluginTests(unittest.TestCase):
         with patch("subprocess.check_output", side_effect=PermissionError):
             self.assertEqual(running_ffmpeg(), [])
 
-    def test_download_retries_and_preserves_only_verified_images(self):
+    def test_archive_download_retries_and_preserves_only_verified_images(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp) / "cache"
             frames = Path(temp) / "frames"
@@ -31,15 +31,25 @@ class InstalledPluginTests(unittest.TestCase):
             relative = Path("pip/000000.jpg")
             data = b"reference image fixture"
             digest = sha256(data).hexdigest()
+            fixture = BytesIO()
+            with zipfile.ZipFile(fixture, "w") as archive:
+                archive.writestr(relative.as_posix(), data)
+                for notice in midcentury_frames.ARCHIVE_NOTICES:
+                    archive.writestr(notice, b"fixture")
+            download = fixture.getvalue()
             with (patch.dict(os.environ, XDG_CACHE_HOME=str(cache)),
+                  patch.object(midcentury_frames, "ARCHIVE_BYTES", len(download)),
+                  patch.object(midcentury_frames, "ARCHIVE_SHA256", sha256(download).hexdigest()),
                   patch.object(midcentury_frames, "frame_inventory", return_value={relative: digest}),
                   patch.object(midcentury_frames.time, "sleep"),
                   patch.object(midcentury_frames, "urlopen") as request):
                 request.side_effect = lambda *a, **kw: BytesIO(b"incomplete")
                 with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                     midcentury_frames.resolve_missing_frames(frames)
-                self.assertFalse(any(file.is_file() for file in cache.rglob("*")))
-                request.side_effect = lambda *a, **kw: BytesIO(data)
+                self.assertFalse(any(file.is_file() and file.name != ".download.lock"
+                                     for file in cache.rglob("*")))
+                self.assertEqual(request.call_count, 3)
+                request.side_effect = lambda *a, **kw: BytesIO(download)
                 sources = midcentury_frames.resolve_missing_frames(frames)
                 self.assertEqual(sources[relative].read_bytes(), data)
                 request.reset_mock()

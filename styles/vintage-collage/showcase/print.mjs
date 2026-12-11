@@ -22,7 +22,7 @@ atlas.addEventListener('load', () => {
   schedulePaint();
 });
 atlas.src =
-  'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/gallop.webp';
+  'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/showcase/art/gallop.webp';
 const LANGS = ['en', 'zh', 'ja', 'hi'];
 const LANG_INDEX = { en: 0, zh: 1, ja: 2, hi: 3 };
 const HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja', hi: 'hi' };
@@ -200,7 +200,7 @@ function changeFilm(key) {
   selected = key;
   film.pause();
   film.poster =
-    'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/' +
+    'https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/showcase/art/' +
     key +
     '-poster.webp';
   film.querySelector('source').src = release + key + '.mp4';

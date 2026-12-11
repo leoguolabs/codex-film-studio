@@ -62,7 +62,7 @@
 从 GitHub 安装包含 76 种风格的插件，然后在工作区打开新的 Codex 对话。
 
 ```bash
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.2
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.3
 codex plugin add codex-film-studio@visiontrail
 ```
 

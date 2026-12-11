@@ -6,7 +6,7 @@
     "source": {
       "source": "git-subdir",
       "url": "https://github.com/leoguolabs/codex-film-studio.git",
-      "ref": "plugin-v0.4.2",
+      "ref": "plugin-v0.4.3",
       "path": "./plugins/codex-film-studio"
     },
     "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},

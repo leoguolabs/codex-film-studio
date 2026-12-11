@@ -1,18 +1,18 @@
 @font-face {
   font-display: swap;
   font-family: Fell;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/starter/fonts/IMFeENrm28P.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/IMFeENrm28P.ttf);
 }
 @font-face {
   font-display: swap;
   font-family: Fell;
   font-style: italic;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/starter/fonts/IMFeENit28P.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/IMFeENit28P.ttf);
 }
 @font-face {
   font-display: swap;
   font-family: CourierPrint;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/starter/fonts/CourierPrime-Bold.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/CourierPrime-Bold.ttf);
   font-weight: 700;
 }
 :root {
@@ -378,7 +378,7 @@ h1 em {
   width: 33.34%;
   height: 100%;
   background-image:
-    url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/flea.webp),
+    url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/showcase/art/flea.webp),
     url(art/table.webp);
   background-color: #f0e4c9;
   background-blend-mode: normal, soft-light;
@@ -420,7 +420,7 @@ h1 em {
   top: 0;
   width: 100%;
   height: 100%;
-  background: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/hinge.webp)
+  background: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/showcase/art/hinge.webp)
     center/100% 100%;
   transform-origin: 5% center;
   transform: rotate(var(--rule-angle, -158deg));
@@ -857,7 +857,7 @@ html:lang(zh) .sound-grid h2 {
   top: 0;
   width: 100%;
   height: 100%;
-  background: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/001dad69224491157855576f5d82616d3911f224/styles/vintage-collage/showcase/art/rule-i.webp)
+  background: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/showcase/art/rule-i.webp)
     center/100% 100%;
   transform-origin: 5% center;
   transform: rotate(calc(var(--rule-angle, -158deg) * -0.6));

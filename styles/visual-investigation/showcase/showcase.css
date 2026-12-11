@@ -1,15 +1,15 @@
 @font-face {
   font-family: Barlow;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2f38653d43e59199348673d23e7cceb8f2c7dde0/styles/visual-investigation/starter/fonts/Barlow-Medium.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/Barlow-Medium.ttf);
 }
 @font-face {
   font-family: Barlow;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2f38653d43e59199348673d23e7cceb8f2c7dde0/styles/visual-investigation/starter/fonts/Barlow-Bold.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/Barlow-Bold.ttf);
   font-weight: 700;
 }
 @font-face {
   font-family: Plex;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2f38653d43e59199348673d23e7cceb8f2c7dde0/styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf);
+  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf);
 }
 :root {
   color-scheme: dark;
@@ -824,7 +824,7 @@ html:not(.animated) .scene {
   background-size: 42% auto;
 }
 html:not(.animated) .intro {
-  background-image: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/2f38653d43e59199348673d23e7cceb8f2c7dde0/styles/visual-investigation/showcase/rotors.webp);
+  background-image: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/showcase/rotors.webp);
 }
 html:not(.animated) #mars-study {
   background-image: url(shadow.webp);
