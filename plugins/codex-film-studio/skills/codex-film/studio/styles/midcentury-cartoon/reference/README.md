@@ -14,6 +14,12 @@ Do not reuse the example's character identity, product, claims, captions or
 story in a new subject. Stills do not supply a soundtrack or prove motion
 quality. Complete source videos are not duplicated in this package.
 
+The source checkout and plugin ship the index and checksums. Creating a
+Mid-century Cartoon project from either one downloads any missing images from a
+checksummed GitHub Release archive and places verified copies in the project's
+`reference/frames/`. Open this guide or the gallery from the new project to
+use the local image links.
+
 The blank starter includes generic original-engine drawing primitives in
 `lib/print-cels/`. Its README explains the supported scope and adaptation.
 
@@ -60,7 +66,7 @@ marks images reviewed. Requires Python 3, Pillow, FFmpeg and ffprobe.
 
 The upstream revision/path is in `index.json`. A URL is a location hint;
 SHA-256 determines identity. Local paths must come from the current machine.
-If a video is unavailable, the bundled stills remain useful, but source
+If a video is unavailable, the downloaded stills remain useful, but source
 playback has not been checked. Run `python reference/verify.py reference` from
 the independent project to verify assets. Never regenerate reference images
 from new drawing code: that would replace the target with the candidate.
