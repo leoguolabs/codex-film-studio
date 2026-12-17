@@ -11,7 +11,13 @@ import zipfile
 from midcentury_frames import FRAMES, frame_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = Path(".agents/skills/codex-film")
+SKILLS = Path(".agents/skills")
+# These two repository links share the catalog's files. Install portable
+# copies from the filtered staging tree, never follow links into the checkout.
+SKILL_LINKS = {
+    Path("night-shift-cels-film/STYLE.md"): Path("styles/night-shift-cels/STYLE.md"),
+    Path("night-shift-cels-film/kit"): Path("styles/night-shift-cels/starter"),
+}
 LIBRARY_FILES = {
     "DIRECTOR.md", "TECHNIQUE.md", "LICENSE", "MEDIA-LICENSE.md", "styles.json",
     "scripts/new_film.py", "scripts/midcentury_frames.py", "scripts/fetch_demo.py", "scripts/fetch_source.py",
@@ -55,6 +61,8 @@ def build(out):
     # Git is needed only by maintainers. Ship tracked production resources, never
     # local provider settings, credentials, node_modules or generated projects.
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+    skill_names = {Path(item).parent.name for item in tracked
+                   if Path(item).match(".agents/skills/*-film/SKILL.md")}
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as temp:
         stage = Path(temp) / "build"
@@ -73,16 +81,29 @@ def build(out):
             parts = path.parts
             if path.is_relative_to(FRAMES) and path != FRAMES / "files.json":
                 continue
-            if path.is_relative_to(SKILL):
-                copy(ROOT / path, skill / path.relative_to(SKILL))
+            if path.is_relative_to(SKILLS) and parts[2] in skill_names:
+                relative = path.relative_to(SKILLS)
+                if relative not in SKILL_LINKS:
+                    copy(ROOT / path, package / "skills" / relative)
             elif (item in LIBRARY_FILES or item in player_assets or parts[0] in {"runtime", "methods"}
                   or item.startswith(("scripts/frame_review/", "scripts/tts/"))
                   or (len(parts) >= 3 and parts[0] == "styles" and parts[1] in style_ids
                       and parts[2] not in {"showcase", "tests"})):
                 copy(ROOT / path, studio / path)
-        # The skill lives beside studio/ after installation, rather than three levels below the source root.
-        guide = skill / "SKILL.md"
-        guide.write_text(guide.read_text(encoding="utf-8").replace("](../../../", "](studio/"), encoding="utf-8")
+        for relative, target in SKILL_LINKS.items():
+            link = ROOT / SKILLS / relative
+            if not link.is_symlink() or link.resolve() != ROOT / target:
+                raise ValueError(f"Unexpected skill link: {link}")
+            installed = package / "skills" / relative
+            if (studio / target).is_dir():
+                shutil.copytree(studio / target, installed)
+            else:
+                copy(studio / target, installed)
+        for skill_name in skill_names:
+            guide = package / "skills" / skill_name / "SKILL.md"
+            prefix = "studio/" if skill_name == "codex-film" else "../codex-film/studio/"
+            text = guide.read_text(encoding="utf-8").replace("](../../../", f"]({prefix}")
+            guide.write_text(text, encoding="utf-8")
         for entry in catalog["styles"]:
             template = studio / entry["template"]
             for field in ("renderer_entry", "render_script"):

@@ -4,6 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -14,8 +15,14 @@ from unittest.mock import patch
 
 from frame_review.ffmpeg_gate import running_ffmpeg
 import midcentury_frames
-
+from new_film import create
 from package_plugin import build, ROOT
+from reproduction import seal
+
+
+def file_hashes(directory):
+    return {path.relative_to(directory): sha256(path.read_bytes()).hexdigest()
+            for path in directory.rglob("*") if path.is_file()}
 
 
 class InstalledPluginTests(unittest.TestCase):
@@ -93,6 +100,20 @@ class InstalledPluginTests(unittest.TestCase):
                 install = Path(temp) / "relocated plugin"
                 z.extractall(install)
             shutil.rmtree(output)
+            tracked = subprocess.check_output(
+                ["git", "ls-files", ".agents/skills/*-film/SKILL.md"], cwd=ROOT, text=True)
+            expected = {Path(p).parent.name for p in tracked.splitlines()}
+            guides = list((install / "skills").glob("*/SKILL.md"))
+            self.assertEqual({p.parent.name for p in guides}, expected)
+            for guide in guides:
+                for link in re.findall(r"\]\(([^)]+)\)", guide.read_text()):
+                    if "://" not in link:
+                        target = (guide.parent / link.split("#")[0]).resolve()
+                        self.assertTrue(target.is_relative_to(install.resolve()) and target.exists(), link)
+            cels = install / "skills/night-shift-cels-film"
+            staged = install / "skills/codex-film/studio/styles/night-shift-cels/starter"
+            self.assertEqual(file_hashes(cels / "kit"), file_hashes(staged))
+            self.assertEqual((cels / "STYLE.md").read_bytes(), (ROOT / "styles/night-shift-cels/STYLE.md").read_bytes())
             launcher = [sys.executable, str(install / "skills/codex-film/studio.py")]
             listed = subprocess.check_output([*launcher, "list"], cwd=work, text=True)
             missing = subprocess.run([*launcher, "doctor", "--style", "whiteboard"],
@@ -100,6 +121,12 @@ class InstalledPluginTests(unittest.TestCase):
             self.assertNotEqual(missing.returncode, 0)
             self.assertIn("install Node.js 22+", missing.stderr)
             self.assertIn("ffprobe missing", missing.stderr)
+            for name, needs_node in [("pixel-rpg", True), ("neon-tubes", True), ("phosphor-scope", False)]:
+                result = subprocess.run([*launcher, "doctor", "--style", name], cwd=work,
+                                        env={**os.environ, "PATH": ""}, capture_output=True, text=True)
+                self.assertIn("ffprobe missing", result.stderr)
+                self.assertEqual("node missing" in result.stderr, needs_node)
+                self.assertNotIn("npm missing", result.stderr)
             catalog = json.loads((ROOT / "styles.json").read_text())
             studio = Path(subprocess.check_output([*launcher, "root"], cwd=work, text=True).strip())
             self.assertTrue(studio.is_relative_to(install.resolve()))
@@ -114,6 +141,7 @@ class InstalledPluginTests(unittest.TestCase):
                            "XDG_CACHE_HOME": str(workspace / "cache")}
                     name = style["id"]
                     self.assertIn(name, listed)
+                    fixture_frames = {}
                     if name == "midcentury-cartoon":
                         # Exercise the relocated launcher with a verified cache fixture.
                         # The shipped inventory and its hash were checked above.
@@ -128,9 +156,15 @@ class InstalledPluginTests(unittest.TestCase):
                         cache = workspace / "cache/codex-film-studio/midcentury-cartoon"
                         cache.mkdir(parents=True)
                         (cache / digest).write_bytes(data)
+                        fixture_frames[path] = cache / digest
                     subprocess.run([*launcher, "new", name, "--style", name], cwd=workspace, env=env,
                                    stdout=subprocess.DEVNULL, check=True)
                     project = workspace / name
+                    with patch.object(midcentury_frames, "resolve_missing_frames", return_value=fixture_frames):
+                        source = create(name, name, output=workspace / "from-source")
+                    if fixture_frames:
+                        (source / "reference/frames/files.json").write_bytes(inventory)
+                    self.assertEqual(file_hashes(project), file_hashes(source))
                     self.assertTrue((project / "STYLE.md").is_file())
                     self.assertTrue((project / "tools/tts/edge_voice.py").is_file())
                     if name == "midcentury-cartoon":
@@ -167,9 +201,26 @@ class InstalledPluginTests(unittest.TestCase):
                 return subprocess.run([*launcher, *args], cwd=work, env=env,
                                       capture_output=True, text=True, check=check)
 
+            caption = next(style for style in catalog["styles"] if style["id"] == "caption-news")
+            for value in (caption["name_ja"], caption["name_hi"], caption["name_zh"],
+                          "https://leoguolabs.github.io/codex-film-studio/zh/?style=caption-news",
+                          "https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/#film",
+                          "https://github.com/leoguolabs/codex-film-studio/blob/main/styles/caption-news/STYLE.md"):
+                self.assertEqual(json.loads(invoke("resolve", value).stdout)["id"], caption["id"])
+            invoke("new", "default-project")
+            self.assertTrue((work / "default-project/scripts/import_audio.py").is_file())
+            bundle = seal(kit, work / "sample", {"style": caption["id"], "files": ["SKILL.md"]})
+            invoke("new", "replay", "--replay-bundle", str(bundle))
+            self.assertEqual((work / "replay/SKILL.md").read_bytes(), (kit / "SKILL.md").read_bytes())
+            mismatch = invoke("new", "wrong", "--style", "whiteboard", "--replay-bundle", str(bundle), check=False)
+            self.assertNotEqual(mismatch.returncode, 0)
+            self.assertFalse((work / "wrong").exists())
+
             conflict = invoke("register", str(kit), "--alias", "Caption News", check=False)
             self.assertNotEqual(conflict.returncode, 0)
             invoke("register", str(kit), "--alias", "我的风格")
+            url = "https://leoguolabs.github.io/codex-film-studio/?style=private-style"
+            self.assertNotEqual(invoke("resolve", url, check=False).returncode, 0)
             style = json.loads(invoke("resolve", "我的风格").stdout)
             self.assertEqual(style["version"], "1.2.3")
             self.assertEqual(Path(style["skill"]), (kit / "SKILL.md").resolve())

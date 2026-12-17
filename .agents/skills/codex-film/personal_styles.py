@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 def registry():
@@ -34,8 +35,9 @@ def read_kit(path):
 
 
 def names(style):
+    localized = [value for key, value in style.items() if key.startswith("name_")]
     return {name.strip().casefold() for name in
-            [style["id"], style["name"], style.get("name_zh", ""), *style.get("aliases", [])]
+            [style["id"], style["name"], *localized, *style.get("aliases", [])]
             if name.strip()}
 
 
@@ -83,9 +85,33 @@ def register(path, aliases, builtins, package):
     return record
 
 
+def catalog_style(link):
+    """Read the style ID from a Studio link without fetching or executing it."""
+    url = urlsplit(link)
+    path = unquote(url.path)
+    if url.hostname == "leoguolabs.github.io" and path.startswith("/codex-film-studio/"):
+        path = path.removeprefix("/codex-film-studio/")
+    elif url.hostname == "github.com":
+        match = re.fullmatch(r"/leoguolabs/codex-film-studio/(?:blob|tree)/[^/]+/(styles/.*)", path)
+        if not match:
+            return None
+        path = match[1]
+    else:
+        return None
+    match = re.match(r"styles/([^/]+)(?:/|$)", path)
+    if match:
+        return match[1]
+    selected = parse_qs(url.query).get("style", [])
+    return selected[0] if len(selected) == 1 else None
+
+
 def resolve(name, builtins):
     key = name.strip().casefold()
-    matches = [style for style in [*registered(), *builtins] if key in names(style)]
+    if key.startswith(("https://", "http://")):
+        style_id = catalog_style(key)
+        matches = [style for style in builtins if style["id"] == style_id]
+    else:
+        matches = [style for style in [*registered(), *builtins] if key in names(style)]
     if not matches:
         raise ValueError(f"Unknown style: {name}. Use list to see available styles.")
     if len(matches) > 1:
