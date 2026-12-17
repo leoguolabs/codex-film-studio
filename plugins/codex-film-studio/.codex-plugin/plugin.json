@@ -1,6 +1,6 @@
 {
   "name": "codex-film-studio",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Produce editable animated films from a brief using the Codex Film Studio style library.",
   "author": {
     "name": "LeoGuoLabs",
@@ -41,7 +41,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Keeps all 76 styles. The plugin downloads Mid-century Cartoon reference images from a checksummed GitHub Release archive on first use and reuses its verified cache offline.",
+        "release_notes": "Adds all 15 dedicated film skills from the repository alongside the main launcher. Open any of the 76 styles by localized name or Studio link, restore a bundle using its recorded style and check only the tools needed by the selected kit. Mid-century Cartoon references still download on first use.",
         "translations": {
           "zh-CN": {
             "subtitle": "用自然语言制作可编辑的动画短片",

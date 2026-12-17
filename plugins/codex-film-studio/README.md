@@ -1,9 +1,9 @@
 # Codex Film Studio plugin
 
-Version 0.4.3 creates editable projects in all 76 catalog styles. Install it from GitHub with these commands.
+Version 0.4.4 ships the main launcher and all 15 dedicated film skills from the source checkout. It creates editable projects in all 76 catalog styles. Install it from GitHub with these commands.
 
 ```sh
-codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.3
+codex plugin marketplace add leoguolabs/codex-film-studio --ref plugin-v0.4.4
 codex plugin add codex-film-studio@visiontrail
 ```
 
@@ -15,6 +15,8 @@ Open a new local Codex chat in your film workspace. For example, ask “Make a s
 
 The [style catalog](https://leoguolabs.github.io/codex-film-studio/) distinguishes sample kits, executable production kits, authoring starters and material toolkits. New subjects require authored scenes. Exact sample replay depends on the published inputs or a supplied source bundle.
 
+Use a style ID, its English, Chinese, Japanese or Hindi catalog name, or a Studio showcase link. The launcher resolves links locally. Its `new` command uses the same defaults as `scripts/new_film.py`, including the recorded style when you provide a replay bundle. Project destinations are relative to your workspace when using the installed plugin. Use `--output` to choose an explicit external destination in either workflow.
+
 ### Mid-century Cartoon reference images
 
 The source checkout and plugin include the frame index, gallery, checksums and licenses. Creating a Mid-century Cartoon project from either one downloads the [reference archive](https://github.com/leoguolabs/codex-film-studio/releases/tag/midcentury-cartoon-references-v1) when images are missing and verifies its SHA-256 and each cached image. A first download contains 408 reference frames and 35 overview sheets, about 229 MB. Other styles and catalog browsing do not trigger this download.
@@ -23,7 +25,11 @@ Each completed project contains its own `reference/frames/`. Later projects can 
 
 ## Environment and data
 
-Use macOS or Linux with Python 3.11+, Node 22+ (24 recommended), npm, FFmpeg and FFprobe on PATH. On Windows use a Linux workspace under WSL2. Whiteboard also needs Python venv and pip. The launcher checks the toolchain, looks for a supported versioned Python on PATH if the system default is too old, and installs declared dependencies inside the project. Use the Python path printed by the preflight for subsequent build commands. The Three.js renderer has an additional browser setup step. System package repair examples are `brew install python node ffmpeg` on macOS or `sudo apt install python3-venv ffmpeg` on Ubuntu, plus a supported Node version. On minimal Linux hosts the browser renderer may require the system libraries listed by Playwright.
+Use macOS or Linux with Python 3.11+, FFmpeg and FFprobe. On Windows use a Linux workspace under WSL2. For Node projects use Node 22+ (24 recommended) and install npm for projects with a lockfile. Whiteboard also needs Python venv and pip. The Three.js renderer has an additional browser setup step. On minimal Linux hosts the browser renderer may require the system libraries listed by Playwright.
+
+Run `doctor --style ID` with the launcher to check the selected toolchain. For styles that mix audio with a limiter, use an FFmpeg build with `alimiter` latency compensation. Run `prepare PROJECT` to install declared project dependencies. The launcher tries cached wheels through uv when available and uses pip if needed.
+
+If the default Python is too old, the launcher looks for versioned interpreters on PATH and locally installed Python versions known to uv. It can also find tools you place in `~/.local/share/codex-film-studio/bin` when the desktop environment omits them from PATH. For manual builds, put the reported Python directory first on PATH, append that optional tools directory and activate the project's virtual environment if present. The launcher leaves your shell settings unchanged.
 
 Dependency downloads, optional voice synthesis, ASR model downloads and exact sample acquisition need network access when uncached. Imported recordings support local production. Read the [plugin privacy notice](https://github.com/leoguolabs/codex-film-studio/blob/main/docs/plugin-privacy.md) for data handling and deletion. If you choose Edge TTS or another online TTS tool, that provider receives the text you submit for synthesis. Retain accepted WAVs and project inputs for rebuilding. The plugin configures no MCP server, account, background hook or automatic publishing.
 

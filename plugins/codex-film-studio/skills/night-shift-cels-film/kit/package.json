@@ -1,0 +1,1 @@
+{"name":"night-shift-cels","version":"1.0.0","private":true,"type":"module","dependencies":{"playwright-core":"1.62.1"},"scripts":{"proof":"node scripts/render.mjs --still 0 media/proof.jpg","render":"node scripts/render.mjs"}}

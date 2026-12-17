@@ -1,0 +1,17 @@
+[
+  {
+    "file": "fonts/Bangers.ttf",
+    "license": "fonts/OFL-Bangers.txt",
+    "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824"
+  },
+  {
+    "file": "fonts/BarlowCondensed-ExtraBoldItalic.ttf",
+    "license": "fonts/OFL-barlowcondensed.txt",
+    "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+  },
+  {
+    "file": "fonts/Years.ttf",
+    "license": "fonts/OFL-OldStandardTT.txt",
+    "sha256": "7d831e9d799ad23ee98e889381a9db2a283b2dac7f228dd5c06071decb9c54db"
+  }
+]

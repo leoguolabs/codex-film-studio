@@ -14,14 +14,29 @@ HERE = Path(__file__).resolve().parent
 INSTALLED = (HERE / "studio/styles.json").is_file()
 ROOT = HERE / "studio" if INSTALLED else HERE.parents[2]
 PACKAGE = HERE.parents[1] if INSTALLED else ROOT
+STYLES = {style["id"]: {**style, "scope": "builtin"}
+          for style in json.loads((ROOT / "styles.json").read_text())["styles"]}
+LOCAL_BIN = Path.home() / ".local/share/codex-film-studio/bin"
+
+
+def installed_python():
+    """Use a locally managed interpreter without downloading a runtime."""
+    if shutil.which("uv"):
+        lookup = subprocess.run(
+            ["uv", "python", "find", "--offline", "--no-python-downloads", "--system", ">=3.11,<3.14"],
+            capture_output=True, text=True)
+        if lookup.returncode == 0:
+            return lookup.stdout.strip()
 
 
 def select_python():
     """macOS may put its system Python ahead of an installed production Python."""
     if sys.version_info >= (3, 11):
         return
-    for minor in range(15, 10, -1):
-        candidate = shutil.which(f"python3.{minor}")
+    candidates = [shutil.which(f"python3.{minor}") for minor in range(15, 10, -1)]
+    if (LOCAL_BIN / "python3").is_file():
+        candidates.append(str(LOCAL_BIN / "python3"))
+    for candidate in [*candidates, installed_python()]:
         if candidate:
             probe = subprocess.run(
                 [candidate, "-c", "import sys; print(sys.executable); sys.exit(sys.version_info < (3, 11))"],
@@ -35,11 +50,7 @@ def select_python():
 def lightbox_python():
     """Select an interpreter supported by the pinned narration backend."""
     candidates = [sys.executable, *(shutil.which(f"python3.{minor}") for minor in (13, 12, 11))]
-    if shutil.which("uv"):
-        lookup = subprocess.run(["uv", "python", "find", ">=3.11,<3.14"],
-                                capture_output=True, text=True)
-        if lookup.returncode == 0:
-            candidates.append(lookup.stdout.strip())
+    candidates.append(installed_python())
     for candidate in dict.fromkeys(filter(None, candidates)):
         result = subprocess.run([candidate, "-c",
                                  "import sys; print(sys.executable); "
@@ -50,8 +61,14 @@ def lightbox_python():
     raise SystemExit("Kokoro voice preparation requires Python 3.11, 3.12 or 3.13.")
 
 
-def doctor(style):
-    minimum = 22 if style == "whiteboard" else 20
+def doctor(style, project=None):
+    if LOCAL_BIN.is_dir() and os.environ.get("PATH"):
+        # Desktop chats may not inherit npm or the media tools from a login shell.
+        # Prefer the user's PATH and limit the fallback to this process and children.
+        if str(LOCAL_BIN) not in os.environ["PATH"].split(os.pathsep):
+            os.environ["PATH"] += os.pathsep + str(LOCAL_BIN)
+        print(f"Additional Film Studio tools: {LOCAL_BIN}")
+    minimum = 22 if style in {"whiteboard", "neon-tubes"} else 20
     problems = []
     if os.name == "nt":
         problems.append("Use WSL2 on Windows. The production and review scripts use POSIX tools.")
@@ -59,10 +76,21 @@ def doctor(style):
         problems.append("Install Python 3.11+ with venv and run this launcher with it.")
     media = [("ffmpeg", "install FFmpeg with libx264 and AAC"),
              ("ffprobe", "install the FFmpeg tools including ffprobe")]
-    if style in {"scratch-film", "countdown", "double-exposure", "city-symphony", "popup-storybook", "line-cutaway", "scale-zoom", "vintage-collage", "visual-investigation"}:
-        build_tools = []
-    elif style == "bauhaus-shapes":
-        build_tools = [("fluidsynth", "install FluidSynth for the MIDI score")]
+    # A package.json can just select ES modules. Only locked projects run npm ci.
+    if project is None and style:
+        project = ROOT / STYLES[style]["template"]
+    needs_limiter = (project is not None and (project / "content/production.json").is_file()) or style in {
+        "bauhaus-shapes", "gilded-miniature", "pictogram-motion", "shadow-puppet",
+        "silhouette-rhythm", "stick-explainer",
+    }
+    needs_npm = project is None or (project / "package-lock.json").is_file()
+    build_tools = []
+    if needs_npm or style == "neon-tubes" or (project is not None and (project / "package.json").is_file()):
+        build_tools.append(("node", f"install Node.js {minimum}+ (Node 24 is used in CI)"))
+    if needs_npm:
+        build_tools.append(("npm", "install npm with Node.js"))
+    if style in {"bauhaus-shapes", "urban-sketch"}:
+        build_tools.append(("fluidsynth", "install FluidSynth for the MIDI score"))
     elif style == "pop-art":
         if sys.platform != "darwin":
             problems.append("The print renderer uses WebKit on macOS.")
@@ -79,9 +107,6 @@ def doctor(style):
         if sys.platform != "darwin":
             problems.append("The miniature renderer requires a macOS Metal device.")
         build_tools = [("swiftc", "install the Xcode command-line tools")]
-    else:
-        build_tools = [("node", f"install Node.js {minimum}+ with npm (Node 24 is used in CI)"),
-                       ("npm", "install npm with Node.js")]
     if style == "stick-explainer":
         build_tools.extend([("fluidsynth", "install FluidSynth for the score"),
                             ("espeak-ng", "install eSpeak NG for English narration")])
@@ -120,15 +145,34 @@ def doctor(style):
             found = {parts[1] for line in encoders.stdout.splitlines() if len(parts := line.split()) >= 2}
             if encoders.returncode or not needed <= found:
                 problems.append("Install an FFmpeg build with the libx264 and AAC encoders.")
+            if needs_limiter:
+                limiter = subprocess.run([*command, "-hide_banner", "-h", "filter=alimiter"],
+                                         capture_output=True, text=True)
+                if limiter.returncode or "latency" not in limiter.stdout:
+                    problems.append("This mix needs FFmpeg with alimiter latency compensation. "
+                                    "Upgrade FFmpeg before rendering.")
     if problems:
         raise SystemExit("\n".join(problems))
     print(f"Python {sys.version.split()[0]} at {sys.executable}")
 
 
-def prepare(project):
-    project = project.resolve()
-    if project == PACKAGE or PACKAGE in project.parents or not (project / "STYLE.md").is_file():
-        raise SystemExit("Select a generated production project outside the plugin.")
+def project_style(project):
+    # new_film.py copies the prompt unchanged. The guide title also survives
+    # editing the prompt and rewriting repository-relative documentation links.
+    prompt = project / "prompt.txt"
+    if prompt.is_file():
+        contents = prompt.read_bytes()
+        matches = [style["id"] for style in STYLES.values()
+                   if (ROOT / style["prompt"]).read_bytes() == contents]
+        if len(matches) == 1:
+            return matches[0]
+    heading = (project / "STYLE.md").read_bytes().partition(b"\n")[0].strip()
+    matches = [style["id"] for style in STYLES.values()
+               if (ROOT / style["guide"]).read_bytes().partition(b"\n")[0].strip() == heading]
+    if heading and len(matches) == 1:
+        return matches[0]
+
+    # Retain detection for older projects whose guides and prompts changed.
     whiteboard = (project / "scripts/import_audio.py").is_file()
     native_clay = (project / "engine/stage.metal").is_file()
     ink_wash = (project / "engine/ink.js").is_file() and (project / "engine/comp.js").is_file()
@@ -180,7 +224,15 @@ def prepare(project):
     elif (project / "lib/stage.mjs").is_file() and (project / "package.json").is_file():
         if json.loads((project / "package.json").read_text()).get("name") == "dark-keynote":
             style = "dark-keynote"
-    doctor(style)
+    return style
+
+
+def prepare(project, style=None):
+    project = project.resolve()
+    if project == PACKAGE or PACKAGE in project.parents or not (project / "STYLE.md").is_file():
+        raise SystemExit("Select a generated production project outside the plugin.")
+    style = style or project_style(project)
+    doctor(style, project)
 
     def run(cmd):
         subprocess.run(cmd, cwd=project, check=True)
@@ -201,7 +253,17 @@ def prepare(project):
         needs_voice = "kokoro-onnx" in requirements.read_text(encoding="utf-8").lower()
         python = lightbox_python() if needs_voice else sys.executable
         run([python, "-m", "venv", ".venv"])
-        run([str(project / ".venv/bin/python"), "-m", "pip", "install", "-r", "requirements.txt"])
+        interpreter = str(project / ".venv/bin/python")
+        # Reuse cached wheels on offline workstations. Keep the normal pip
+        # install for uncached requirements and machines without uv.
+        if shutil.which("uv"):
+            cached = subprocess.run(
+                ["uv", "pip", "install", "--offline", "--no-build", "--python", interpreter,
+                 "-r", "requirements.txt"], cwd=project, capture_output=True)
+            if cached.returncode == 0:
+                print("Installed Python requirements from the local uv cache.")
+                return
+        run([interpreter, "-m", "pip", "install", "-r", "requirements.txt"])
     elif not (project / "package-lock.json").is_file():
         print("Read STYLE.md and the project README for authoring and renderer requirements.")
 
@@ -211,19 +273,28 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("root")
     commands.add_parser("list")
-    catalog = json.loads((ROOT / "styles.json").read_text())
-    builtins = [{**style, "scope": "builtin"} for style in catalog["styles"]]
-    ids = [s["id"] for s in builtins]
-    commands.add_parser("doctor").add_argument("--style", choices=ids)
-    commands.add_parser("prepare").add_argument("project", type=Path)
-    commands.add_parser("resolve", help="Find a style by ID, name or personal alias").add_argument("style")
+    builtins = list(STYLES.values())
+
+    def builtin_id(value):
+        if value in STYLES:
+            return value
+        style = personal_styles.resolve(value, builtins)
+        if style["scope"] != "builtin":
+            raise argparse.ArgumentTypeError("Follow the personal kit's own setup instructions.")
+        return style["id"]
+
+    commands.add_parser("doctor").add_argument("--style", type=builtin_id)
+    setup = commands.add_parser("prepare")
+    setup.add_argument("project", type=Path)
+    setup.add_argument("--style", type=builtin_id, help="Style ID, name or link for a customized project")
+    commands.add_parser("resolve", help="Find a style by ID, name, link or personal alias").add_argument("style")
     personal = commands.add_parser("register", help="Register a trusted local personal style kit")
     personal.add_argument("kit", type=Path)
     personal.add_argument("--alias", action="append", default=[])
     commands.add_parser("unregister", help="Remove a personal registration").add_argument("style_id")
     new = commands.add_parser("new")
     new.add_argument("name")
-    new.add_argument("--style", required=True)
+    new.add_argument("--style", help="Style ID, name or catalog link. Defaults to the bundle style or whiteboard.")
     new.add_argument("--output", type=Path)
     new.add_argument("--replay-bundle", type=Path)
     new.add_argument("--language", help="Language for a personal style kit that accepts it")
@@ -233,7 +304,7 @@ def main():
     elif args.command == "doctor":
         doctor(args.style)
     elif args.command == "prepare":
-        prepare(args.project)
+        prepare(args.project, args.style)
     elif args.command == "list":
         for style in personal_styles.registered():
             labels = ", ".join([style["name"], *style.get("aliases", [])])
@@ -247,13 +318,13 @@ def main():
     elif args.command == "unregister":
         personal_styles.unregister(args.style_id)
     else:
-        style = personal_styles.resolve(args.style, builtins)
+        style = personal_styles.resolve(args.style, builtins) if args.style is not None else None
         output = args.output or Path.cwd() / args.name
         if not INSTALLED and not args.output and Path.cwd().resolve().is_relative_to(ROOT):
             output = ROOT.parent / f"{ROOT.name}-projects" / args.name
         if output.expanduser().resolve().is_relative_to(PACKAGE):
             parser.error("Choose a project destination outside the installed plugin.")
-        if style["scope"] == "personal":
+        if style and style["scope"] == "personal":
             if args.replay_bundle:
                 parser.error("Use the personal kit's instructions to replay its samples.")
             # Use the same safe project naming and destination rules as built-in styles.
@@ -270,8 +341,9 @@ def main():
         else:
             if args.language:
                 parser.error("Set the film language in the built-in project's brief.")
-            cmd = [sys.executable, str(ROOT / "scripts/new_film.py"), args.name,
-                   "--style", style["id"], "--output", str(output)]
+            cmd = [sys.executable, str(ROOT / "scripts/new_film.py"), args.name, "--output", str(output)]
+            if style:
+                cmd.extend(["--style", style["id"]])
             if args.replay_bundle:
                 cmd.extend(["--replay-bundle", str(args.replay_bundle)])
             subprocess.run(cmd, check=True)

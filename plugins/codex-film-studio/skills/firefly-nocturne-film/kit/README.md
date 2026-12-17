@@ -1,0 +1,11 @@
+# Produce a point-light film
+
+Use Python with requirements.txt installed. Write scene.py in a working copy. Define DURATION in seconds, state(t) returning the same N × 7 float array layout at every time, and caption(t) returning the current English subtitle or an empty string. Columns are x, y in HD pixels, linear energy, focus from 0 through 4, and three linear colour channels. cloud() packs each group. Stack all groups in the same order. The renderer queries slightly negative times at the opening.
+
+Build local shapes once with silhouette() or path_points(). Give every point a seeded energy, and bend or rotate those same coordinates on each call. Typical in-focus contour energies range from .45 to 3.2, interiors .1 to .95, far lights .015 to .35. Start with an amber colour (1,.74,.34), pear (.78,1,.46), grassy greens (.32,.62,.2) and only a little moon-grey. Multiply energy by a stable individual's shimmer and use focus .15–.8 on a subject, 1–2 on distant terrain, 2.5–4 on near-camera discs. Render a still to tune it at projected size.
+
+Use gather(old,new,t,a,b,delays,arc) for a directional transfer. Supply delays in seconds and vectors in pixels, one per point. Bind a distinctive point to both its previous and new anchor. Keep the final letters stable after the swarm settles. Use letters() for a mask-sampled word. Keep the subtitle margin clear.
+
+Run python render.py still.jpg --still 4.5 and python render.py picture.mp4. The latter encodes 1920 × 1080 at 60 fps and waits for other FFmpeg processes. For a quick preview use --width 960 --start 2 --end 5. Put measured voice, generated score and frame-spotted effects on this clock at 48 kHz. Use python ffmpeg_serial.py -- -i picture.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart output.mp4. Store the final picture, WAVs, script and scene together.
+
+On a Mac with Metal, an optional five-plane GPU lens accelerates full-resolution renders. Run `clang++ -std=c++17 -O3 -fobjc-arc -dynamiclib metal_lens.mm -framework Foundation -framework Metal -o lens.dylib` in the working directory. render.py selects it automatically. Rebuild the local binary when moving to another Mac. The portable NumPy/OpenCV lens uses the same point contract.

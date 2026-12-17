@@ -1,0 +1,1 @@
+{"name":"copper-signal-film","private":true,"type":"module","scripts":{"render":"node scripts/render.mjs"},"dependencies":{"playwright-core":"1.56.1"}}

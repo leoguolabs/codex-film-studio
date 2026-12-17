@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Copper Signal film canvas</title><style>*{margin:0}body{background:#08170f}canvas{display:block;width:100vw;height:auto}</style><canvas></canvas><script type="module">
+import {buildFilm} from './src/film.js';
+const canvas=document.querySelector('canvas');canvas.width=Number(new URLSearchParams(location.search).get('width')||1280);canvas.height=canvas.width*9/16;
+const film=await buildFilm(canvas);window.framesTotal=film.frames;window.draw=film.draw;window.draw(0);window.ready=true;
+</script></html>

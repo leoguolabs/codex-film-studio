@@ -7,7 +7,9 @@ Use the absolute path of **this** SKILL.md from the skill listing. The sibling
 `studio.py` is the launcher. Run `python3 "/absolute/path/to/studio.py" root`
 to locate the installed library. Resolve every library path below against that
 printed directory. The user's working directory is the production workspace.
-The installed studio includes every registered style’s guide and starter. When a dedicated standalone skill is mentioned, its installed equivalent is the corresponding style guide and copied working kit.
+The installed studio includes every registered style’s guide and starter.
+Use the sibling skill directory for a dedicated skill shipped with the studio.
+For a style without a sibling skill, use its catalog guide and blank project.
 Read the requested
 style's entry, `DIRECTOR.md`, `TECHNIQUE.md` and its `STYLE.md`. Only choose
 styles actually listed. All visual styles live in `styles/<id>/`; check the
@@ -102,10 +104,16 @@ For registered personal kits, use the launcher’s `resolve`, `register` and `un
 ## Agent execution
 
 Run the sibling launcher with `list` to inspect registered IDs and maturity.
+Use `resolve "NAME_OR_LINK"` to look up a localized name or a Studio catalog,
+showcase or GitHub guide URL. Read the returned guide in the library.
 For a new topic run `python3 "/absolute/path/to/studio.py" new NAME --style ID`
 from the requested workspace. The launcher creates NAME there (outside the
 library), or accepts `--output PATH`. Run its `doctor --style ID` and then
-`prepare PROJECT` to install project-local dependencies. Keep the directory of the reported Python first on PATH for subsequent builds. On a failed install
+`prepare PROJECT` to install project-local dependencies. Use `prepare PROJECT --style ID`
+when a customized project no longer contains the original guide or prompt text.
+For subsequent build commands, put the reported Python directory first on PATH
+and append the additional Film Studio tools directory if printed. Activate
+the project's own virtual environment when present. On a failed install
 read the error, fix the prerequisite and retry in the same project. For a
 starter or toolkit, use its supplied contracts and author any missing renderer,
 model, soundtrack or scene code in the project before building. Adapt the narration,
@@ -115,15 +123,17 @@ account for its English lettering limitation before using a different script;
 other styles follow their own typography rules.
 
 Each fresh project includes `methods/README.md` and the common review tools.
-Renderer-ready blank projects also include `PRODUCTION.md`, pinned npm dependencies, licensed
-fonts, `scripts/render.mjs`, `src/scene.mjs`, and the empty executable timeline
-`content/production.json`. Run `npm ci` and `npm run proof` to check the material
-pipeline, then author scenes and run `npm run build`. A proof is diagnostic only.
+Use the copied README and STYLE.md for the project's renderer, dependencies
+and build commands. Some styles use Python, Swift, Metal or a dedicated Node
+renderer. For projects with the shared runtime and `content/production.json`,
+read `PRODUCTION.md` and check the available scripts in `package.json`. After
+preparation, run `npm run proof` to check the material pipeline, then author
+scenes and run `npm run build`. A proof is diagnostic only.
 Microgame carries its engine; no project may depend on a separate library checkout.
 Exploded Teardown includes a Three.js assembly renderer; install its isolated
 render engine with `npm run setup-renderer` before `doctor` or `proof`. Author
 the new model and assembly JSON; the calibration object is not a sample replay.
-Use `npm run doctor` to check the environment. After authoring the timeline,
+For shared runtime projects use `npm run doctor` to check the environment. After authoring the timeline,
 `npm run preview -- --start FRAME --end FRAME` cuts picture, captions and sound
 to the same source interval; `npm run verify -- media/preview.mp4` rechecks the
 encoded delivery. `npm run serve` opens the project's loopback preview server.
