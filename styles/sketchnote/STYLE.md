@@ -9,3 +9,11 @@ Plan backwards from the poster. At full view the ribbon, illustrated panels, ope
 The bundled renderer fixes the physical materials: warm dot paper, charcoal-coloured fineliner, three strengths of grey marker, and an accent. The dots stay fixed to the sheet. Fineliner strokes breathe on twos. Fixed translucent marker strokes expose their streaks on close views. Kalam Bold writes the keywords. Patrick Hand writes the small annotations and the English subtitle on a taped paper slip. The half-written letters follow actual glyph strokes. Draw the shadow, words and swashes in their proper layer order; register an underlining swash before its black label.
 
 Record short English spoken lines early. A whole spoken sentence should fit on the bottom slip; break a long sentence at a natural breath. Space pen strokes and reading holds against the measured line clock. Begin with room for the dry pen sound; a sparse wooden mallet, plucked bass and bell arrangement can enter with the question. A glint at a reveal or a rolled chord at the pullback gives the music somewhere to go. Export the music and pen separately for review.
+
+## A shot to try
+
+Draw a small anomaly inside a familiar outline. Leave a loose loop around it, then follow the loop’s tail to a second observation elsewhere on the sheet. Pull back until the path can be read in one glance.
+
+## Between shots
+
+Open a hand-drawn box around a clue and carry its slanted corners into the wider diagram. Give the next handwritten line a quiet start.

@@ -7,3 +7,11 @@ A 1920 × 1080, 24 fps vector display carries the image. Use a green-black, soft
 Use one mathematical model for the curve, its moving tip, the numbers and the signal sound. Where a high frequency needs slow motion or a different timebase, label the change. Project coordinates, axes and grid with the same lens and keep line widths and letters fixed in screen pixels. Change the division readout to match the visible spacing. A tenfold move needs intermediate grid levels. Hold a measured verdict for at least one spoken sentence. Inspect the caption well, fast crests and end of the power-down in the encoded picture.
 
 Give a switching relay, a knob detent, and a cursor lock different attacks. Leave a hole in the score when the instrument stops. Generate the requested score with the specified service, retain its playable recording and cut it to picture. Keep a first and revised Foley stem. Check cue timing, voice-to-music clearance and final encoded loudness separately from listening.
+
+## A shot to try
+
+Run one sweep at a constant speed. Freeze the trace with the crossing just off centre and align a cursor to it. Allow the dim afterglow to fall away while the graticule and units remain sharp.
+
+## Between shots
+
+Rotate a phosphor sweep about the centre between traces. Complete the turn and hold the new origin before the next measurement begins.

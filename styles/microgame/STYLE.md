@@ -113,3 +113,11 @@ style match. Inspect complete encoded-frame coverage, actual sequential images,
 native-size critical details, normal-speed playback and final-file audio. Record
 the size at which frames were inspected. Contact-sheet generation is not visual
 review. No metric or checklist establishes 100 percent perceptual identity.
+
+## A shot to try
+
+Place the target where the command leaves the eye. Give the object one readable windup, one committed trajectory and a held result. Try muting the command and checking whether the successful contact still reads at thumbnail size.
+
+## Between shots
+
+Clear the last result on a checkerboard subdivision. Land the first controllable pose on a whole beat and start the timer only after the grid clears.

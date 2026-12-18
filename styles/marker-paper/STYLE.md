@@ -15,3 +15,11 @@ Use English caption slips at the bottom of the glass. Split long sentences natur
 For a matched push, land the outgoing pose by the last encoded frame and hold the incoming pose across the boundary before pulling away. Compare the shared mark on both adjacent frames. At each settled zoom, check every line near all four edges as well as the main label. Carry the unknown into the middle diagram while the voice introduces it, then return to red in the calculation. Leave a nib-width gap between a circle around the result and the preceding equals sign.
 
 Move in to read the actual measurement and calculation, pull out when the audience needs to compare, and go close again for the result. Check the settled framing after the camera reaches the edges of the paper. Small scraps of a neighbouring word can survive a mathematically centred move. Draw an underline from the measured beginning and end of its word. Leave a little paper between the letters and the oval that encloses the final answer. Add the small handwritten production credit during the last full-sheet hold.
+
+## A shot to try
+
+Start with one broad, pale shape and leave a sliver of paper along its working edge. Close that gap with a decisive dark contour. Hold the finished outline while the tip moves off the page.
+
+## Between shots
+
+Carry the underline past the edge of the sheet. Return with two faster strokes and put the next working mark at the end of the last one.

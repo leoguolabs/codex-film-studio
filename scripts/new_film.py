@@ -129,6 +129,9 @@ def create(name, style, root=ROOT, output=None):
         catalog_url = Path(os.path.relpath(root / "catalog", source)).as_posix()
         html = html.replace(f'"{catalog_url}/', '"catalog/')
         page.write_text(html, encoding="utf-8")
+    if preset := entry.get("transition"):
+        (destination / "transition.json").write_text(
+            json.dumps(preset, indent=2) + "\n", encoding="utf-8")
     methods = root / "methods"
     if methods.is_dir():
         # Every style receives the shared decisions, including sample-based projects.

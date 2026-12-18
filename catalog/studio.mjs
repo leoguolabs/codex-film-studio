@@ -245,8 +245,7 @@ async function startDesk() {
   if (!response.ok) throw new Error('Edit sequence HTTP ' + response.status);
   const reel = await response.json();
   const entries = new Map(state.catalog.styles.map(entry => [entry.id, entry]));
-  const edited = new Set(reel.cuts.map(cut => cut.id));
-  const otherStyles = state.catalog.styles.filter(entry => !edited.has(entry.id));
+
   deskController = module.mountDesk(reel, cut => {
     const entry = entries.get(cut.id);
     // A style can premiere in the reel before its full screening page is published.
@@ -257,18 +256,19 @@ async function startDesk() {
       href: null,
     };
     const frame = state.frames[cut.id];
-    const page = samplePage(entry) ?? stylePage(entry);
+    const page = cut.transition ? stylePage(entry) : samplePage(entry) ?? stylePage(entry);
     const url = page ? new URL(pageURL(page)) : new URL(LANG_PATH[state.language], SITE_ROOT);
     if (!page) url.searchParams.set('style', entry.id);
     if (cut.film) url.searchParams.set('film', cut.film);
     if (cut.anchor) url.hash = cut.anchor;
     return {
       name: localized(entry, 'name'),
+      description: localized(entry, 'description'),
       film: localized(cut, 'title') ?? (frame && localized(frame, 'title')) ?? '',
       poster: assetURL(cut.poster ?? frame?.image ?? localized(entry, 'preview') ?? entry.poster ?? cut.stylePreview?.preview),
       href: url.href,
     };
-  }, t, otherStyles);
+  }, t, entries);
 }
 
 function normalizeSearch(value) {
@@ -449,6 +449,48 @@ function toggleComparison(id) {
   }
 }
 
+// Audition both directions without changing the chosen pair or the desk.
+function offerTransitions(styles) {
+  const controls = document.createElement('div');
+  controls.className = 'compare-transition';
+  const choices = document.createElement('div');
+  choices.className = 'transition-choices';
+  const heading = document.createElement('strong');
+  heading.textContent = t('deskTransitions');
+  choices.append(heading);
+  const screen = document.createElement('div');
+  controls.append(choices, screen);
+  $('#compare-content').prepend(controls);
+
+  for (const [index, first] of styles.entries()) {
+    const second = styles[1 - index];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = localized(first, 'name') + ' → ' + localized(second, 'name');
+    choices.append(button);
+    button.addEventListener('click', async () => {
+      const closing = button.getAttribute('aria-pressed') === 'true';
+      for (const choice of choices.querySelectorAll('button')) choice.setAttribute('aria-pressed', 'false');
+      screen.replaceChildren();
+      if (closing) return;
+      button.setAttribute('aria-pressed', 'true');
+      const host = document.createElement('div');
+      host.className = 'cut-player';
+      host.setAttribute('aria-label', button.textContent);
+      host.setAttribute('role', 'group');
+      screen.append(host);
+      try {
+        const {cutPlayer} = await import('./cuts.mjs' + moduleVersion);
+        const player = await cutPlayer(host, first, second);
+        if (host.isConnected && compareDialog.open) player.toggle();
+      } catch {
+        host.textContent = t('previewMissing');
+      }
+    });
+  }
+}
+
 function renderComparison() {
   const styles = state.comparison.map(id => state.catalog.styles.find(entry => entry.id === id));
   const panels = styles.map(entry => {
@@ -470,6 +512,7 @@ function renderComparison() {
       <button type="button" data-close-comparison>${t('compareBack')}</button></div>`);
   }
   $('#compare-content').innerHTML = styles.length ? `<div class="compare-grid">${panels.join('')}</div>` : panels[0];
+  if (styles.length === 2 && styles.every(style => style.transition)) offerTransitions(styles);
 }
 
 document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click',event => { event.preventDefault(); setLanguage(button.dataset.language); }));

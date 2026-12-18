@@ -35,3 +35,11 @@ Use a short musical phrase with room for speech, and place the strongest contact
 Index decoded frames by presentation timestamp. Preserve holds and dark transitions. Record each shot's visual role and choose comparison intervals by that role before looking at feature distances. A different cut count can require several intervals for a single role. Compute both reference-to-film and film-to-reference maps. Label presentation-only material explicitly and keep it in the coverage ledger.
 
 Inspect contact, silhouette, local lighting, pose changes, foreground occlusion and camera speed in the paired pictures. Examine quiet holds as well as the largest numerical differences. Play corresponding passages side by side at their native frame rates and hold the shorter one on its last frame. A phase-aligned frame map also lets the director inspect how light, silhouettes and drawing pressure change through a gesture. Inspect the finished sound around picture contacts. A color match cannot certify the performance. Keep the source hashes, first-pass defects, repair evidence and final comparisons in the external production.
+
+## A shot to try
+
+Send a small figure up the tilted ground towards a tall upright shape. As the figure crosses its shadow, open the pose into profile. Hold a single flat colour behind the face for the decisive look.
+
+## Between shots
+
+Pass beneath a scalloped canopy of foreground leaves. Match a gap of light to the path the eye should follow in the next landscape.

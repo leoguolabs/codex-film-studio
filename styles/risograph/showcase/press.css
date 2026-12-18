@@ -17,3 +17,17 @@ h1,h2,h3{font-family:var(--type);letter-spacing:-.075em}h1{font-size:clamp(4.3re
 @media(max-width:750px){:root{--edge:clamp(17px,5vw,32px)}.mast{height:50px}.mast nav{gap:14px}.brand{font-size:.98rem;gap:7px}.inks i{width:14px;height:14px}.mast nav a{font-size:.75rem}.mast nav a[href="#sound"]{display:none}.journey{height:calc(100svh + 1300px)}.pinned{height:calc(100svh - 50px)}.spread{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:13px var(--edge) 53px;min-height:0;height:100%;max-height:800px;gap:clamp(10px,2.4svh,22px)}.cover-copy{display:grid;grid-template-columns:1fr auto;align-items:end}.cover-copy .kicker,.cover-copy h1{grid-column:1/-1}h1{font-size:clamp(48px,13vw,88px);margin:.16em 0 .10em;line-height:.96}h1 span,h1 em{display:inline-block}h1 em{margin-left:.16em}.lede{margin:.5em 0 0;max-width:30ch;font-size:.91rem}.cover-copy .screen-link{font-size:.77rem;align-self:center;white-space:nowrap;margin-left:12px}.press{width:97%;align-self:center;max-width:min(650px,76svh);aspect-ratio:1.56;margin:2% 0}.pull-note{bottom:12px;gap:7px}.pull-note p,.phase{font-size:.65rem}.screen-layout,.sound-spread,.endgrid{grid-template-columns:1fr;gap:26px}.record{max-width:600px}.section-title{align-items:start;flex-direction:column;gap:10px}.programme button{padding:8px 7px}.programme small{font-size:.63rem}.film-notes p{margin:.7em 0}.chapters{margin:.7em 0}.grooves i{width:210px;left:calc(100% - 222px)}.sound h2{font-size:clamp(3rem,10vw,5rem)}.endpaper h2{font-size:clamp(2.7rem,9vw,4.5rem)}html[lang=zh] h1 em{margin-left:.06em}}
 @media(max-width:460px){.cover-copy{display:block}.cover-copy .screen-link{margin:10px 0 0;padding:3px 0}.lede{max-width:32ch}.programme button img{width:34px}.programme b{font-size:1rem}.record{grid-template-columns:.28fr 1fr}.cover-copy h1{margin-top:9px}.sheet figcaption{font-size:.49rem}.mast .brand{letter-spacing:-.05em}.phase{max-width:125px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.pinned{position:relative;min-height:0;height:auto}.spread{height:auto;min-height:65svh;padding-block:50px 44px}.cover-sheet{transform:rotate(-2deg)}.pull-note{display:none}}
+
+/* Misregistered ink on uncoated stock. */
+.pinned .cover-copy h1 em { text-shadow: .045em .035em #ff5a94, -.025em -.02em #f9de40 }
+@media screen and (min-width: 960px) {
+  .spread::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 25%;
+    background: #ff699e url(grain.png);
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 9% 100%);
+  }
+  .press .underlay { background-color: #2254ad; transform: translate(2%,3%) rotate(4deg) }
+  .cover-copy .lede { max-width: 22em }
+}

@@ -81,3 +81,11 @@ Inspect encoded stills at native size for point clarity, legible labels, correct
 occlusion and undistorted measurement. Watch the transitions and complete camera
 route at normal speed. Listen to voice and mix separately. Report the actual
 review coverage; rendering or generating a contact sheet is not visual review.
+
+## A shot to try
+
+Hold an oblique view across two depth planes. Thin one return class while leaving a recognizable edge in the other. Settle the points before the next orbit and preserve unsampled gaps as gaps.
+
+## Between shots
+
+Use a band of scattered returns at the boundary between surveys. Keep the horizon level and let the points settle before showing measured geometry.

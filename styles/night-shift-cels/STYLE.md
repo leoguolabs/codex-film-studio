@@ -12,3 +12,11 @@ Give emissive signs and lamps their own registered plate. Paint solid foreground
 Arrange melodic city-pop with electric piano extensions, syncopated bass, bright chorus lead and drum-machine fills. Compose a subject-specific phrase and let the picture edit alter it. Give a radio reply and a nearby voice different acoustic distances. Spot the contact drawing and match it to the audible landmark inside the take. Use the starter’s FOLEY.md and content/foley.json for recorded gestures, perspective changes and pauses. Retain recordings, score and effects separately. Read the starter README for rendering. For an independent transfer, delegate a new subject to a fresh author with only the standalone skill; seal their first English encode before comparing the actual release by shot function in both directions.
 
 At the colour proof, look at a background aperture beside the face and a moving object in the wide. A room of mid-value mauve paint can flatten both. Give the insert a distant, soft practical light, let the shadow behind the face run to deep blue-violet, and keep a few locally saturated lamps and an unbloomed clear eyelid. Compare the tracking subject's height to the frame. Work at a scale where its working edge and wake, wings or ground contact remain visible. Frame each full-figure shot to include a convincing lower body or a motivated foreground occlusion.
+
+## A shot to try
+
+Hold the face on one cel while a passing light crosses the background. Pick out the lower eyelid for two drawings and move the gaze before the head turns. Keep the mouth closed through the decision.
+
+## Between shots
+
+Carry a strip of reflected light across a held cel. Let several long streaks arrive ahead of the cut and match the new eye line to the old horizon.

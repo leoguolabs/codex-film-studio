@@ -894,3 +894,27 @@ html[lang='en'] .folio h1 {
     height: 65px;
   }
 }
+
+/* Unroll the painting to the left of the inscription. */
+@media screen and (min-width: 960px) and (min-height: 600px) {
+  html:is(:lang(zh), :lang(ja)) .folio {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html:is(:lang(zh), :lang(ja)) .painting {
+    grid-area: 1 / 1;
+    margin: 0 -1vw 0 -3vw;
+  }
+  html:is(:lang(zh), :lang(ja)) .folio-head {
+    display: grid;
+    justify-items: center;
+    width: clamp(245px, 22vw, 390px);
+  }
+  html:is(:lang(zh), :lang(ja)) .folio h1 {
+    writing-mode: vertical-rl;
+    font-size: min(7.6vw, 11.5svh);
+    letter-spacing: .035em;
+    margin-block: 0;
+    margin-inline: 3vh;
+  }
+  .folio h1 .stop { position: static }
+}

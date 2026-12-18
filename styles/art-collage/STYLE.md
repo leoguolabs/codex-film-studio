@@ -104,3 +104,11 @@ ASR, signal measurements or starting a player. Record the actual scope.
 Keep all finished films, story sources, images, sound, provider responses and
 review records in the external project. Contributions back to this library must
 remain useful after replacing the subject, cast, facts, voice and reference.
+
+## A shot to try
+
+Build a shallow gap between two torn edges. Let a cutout disappear behind the first edge and cast its shadow across the second before it reappears. Change the shadow softness with the height of the paper.
+
+## Between shots
+
+Tear along the dominant diagonal of a paper edge. Carry a strip of unprinted stock ahead of the new layer and match one clipped corner across the cut.

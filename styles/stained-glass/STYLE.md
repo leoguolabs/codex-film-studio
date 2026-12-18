@@ -11,3 +11,11 @@ Score the chamber in a quiet modal idiom with recorder, pedal organ, harp and sp
 On the floor, soften the edges of the projected lead before multiplying by sharp mortar and stone grain. Check a dark lead against a bright patch at playing size. During the end inscription ease gilding to zero as the light sweep arrives, keeping the engraved letters legible. Compare the near-black opening, last night wide and final held letters at the film's delivery resolution. The two-pass loudness master targets −14 LUFS with headroom for AAC.
 
 When a river or sky passes behind the action, let its broad field inherit the cobalt lozenges. Describe water with a few shaped ribbons and painted wave marks. A single unbroken sheet of pale colour behind a figure changes the whole window's brightness. Keep enough wall beside a medium action for the travelling beam to remain visible. Reserve the closest framing for the discovery.
+
+## A shot to try
+
+Use two adjacent panes of the same hue at different values. Pass a shaft of light across their shared lead and let one small gesture read first in shadow and then as colour.
+
+## Between shots
+
+Light three pointed windows in succession, centre first. Keep a leading line in register with the edge of the new scene until the light reaches the sill.

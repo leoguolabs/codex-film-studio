@@ -92,8 +92,41 @@
     if (link.href !== url.href) link.href = url;
   }
 
+  // Keep the original buttons and their player-specific handlers. The same
+  // select works in narrow fixed-height mastheads and in translated editions.
+  function compactLanguages() {
+    const traditionalLink = document.querySelector('[data-traditional-language]');
+    const group = traditionalLink?.parentElement ?? document.querySelector('[data-showcase-menu]');
+    if (!group) return;
+    const choices = new Map();
+    for (const option of group.querySelectorAll('button,a')) {
+      const code = option === traditionalLink ? 'zh-Hant' : option.dataset.showcaseOption
+        || option.dataset.lang || option.dataset.language || option.hreflang || option.lang;
+      choices.set(code === 'zh-CN' ? 'zh' : code, option);
+    }
+    if (languages.some(code => !choices.has(code))) return;
+    const names = {en:'English', zh:'简体中文', 'zh-Hant':'繁體中文', ja:'日本語', hi:'हिन्दी'};
+    const select = document.createElement('select');
+    select.setAttribute('translate', 'no');
+    select.setAttribute('aria-label', group.getAttribute('aria-label') || 'Language');
+    for (const [code, label] of Object.entries(names)) {
+      const option = new Option(label, code);
+      option.lang = code;
+      select.add(option);
+    }
+    select.value = currentCode();
+    select.addEventListener('change', () => {
+      const code = select.value;
+      if (code !== currentCode()) choices.get(code).click();
+    });
+    group.dataset.filmLanguages = '';
+    group.append(select);
+  }
+
   function updatePageLinks() {
     const code = currentCode();
+    const select = document.querySelector('[data-film-languages] > select');
+    if (select) select.value = code;
     for (const link of document.querySelectorAll('a[href]')) localizeLink(link, code);
     for (const option of document.querySelectorAll('[data-showcase-option]')) {
       const language = option.dataset.showcaseOption;
@@ -112,6 +145,7 @@
       updatePageLinks();
     };
     if (ownsMenu && window.self !== window.top) document.querySelector('[data-showcase-menu]').hidden = true;
+    compactLanguages();
     translatePage();
     new MutationObserver(translatePage).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
     // Player actions can rebuild their chapter buttons or replace an image's label.

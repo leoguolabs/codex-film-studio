@@ -11,3 +11,11 @@ On the full-size plate, about 190–210 px sets the title, 100–120 px sets its
 Use a lightly syncopated mallet and pizzicato score around 120 bpm. Reserve brighter chimes for a visible contact or result. Pen strokes, ticks, slides, landed weights and a short band-pass rush tie the drawing to the ear. Cue from the final timeline and retain individual English takes, MIDI and mix stems. Follow the starter README for the exact rendering interface.
 
 When a measured object is small, enlarge the working view during the proof and hinge its supporting plane into a bench-edge ruler. Size that plane against the edge of the frame. During a through-colour change, keep the chosen ink point on screen for every intermediate zoom frame. Interpolate its screen position, then solve for the camera centre at each magnification. Inspect the two frames on either side of the cut.
+
+## A shot to try
+
+Give a circle and a straight edge a shared tangent. Let the circle roll one measured interval, stop it at a second tangent and leave the construction visible for the viewer to compare.
+
+## Between shots
+
+Roll a colour disc in from the lower left. Use its expanding rim to pick up the centre of the next construction before resuming the measurement.

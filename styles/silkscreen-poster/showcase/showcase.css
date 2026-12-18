@@ -61,3 +61,10 @@
 .intro h1>span:first-child::after{transform:translateY(var(--sun-lift,0))}
 .lock-visit .screen-link{background:#275d59}
 .lock-visit .screen-link:hover,.lock-visit .screen-link:focus-visible{background:#1b4546}
+
+@media screen and (min-width: 980px) {
+  .pin .spread { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr) }
+  .spread .folio { grid-area: 1 / 1 }
+  .spread .intro { padding-block: 2.4vh; border-block: 4px double }
+  .spread .intro .lede { max-width: 22em }
+}

@@ -8,3 +8,35 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .final-screening{--screen-accent:#ffb347;--screen-on-accent:#080f12}
+
+/* Recede from the raw returns to the measured section. */
+.hero {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(82svh, 820px);
+  margin: 0 -56px;
+  padding: 40px 56px 70px;
+  background: #070c0e;
+}
+.hero::before, .hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+}
+.hero::before { background: url(../../../docs/readme/frames/lidar-survey.jpg) center 48% / cover; transform: scale(1.24) }
+.hero::after { background: linear-gradient(0deg,#050b0fee 3%,transparent 55%,#050b0fa8 98%),linear-gradient(90deg,#050b0f78, transparent) }
+.hero .hero-top { border: 0 }
+.hero .hero-body { margin-top: 18vh }
+.hero h1 { font-size: clamp(50px,6.6vw,110px) }
+.hero .hero-intro p { color: #dcf0f0 }
+@media (max-width:1000px) { .hero { margin: 0 -32px; padding: 32px } }
+@media (max-width:700px) {
+  .hero { margin: 0 -20px; padding: 22px 20px 38px; min-height: 77svh }
+  .hero::before { background-position: 57% 50% }
+  .hero .hero-intro { margin-top: 18px }
+  .hero .discipline { display: none }
+}

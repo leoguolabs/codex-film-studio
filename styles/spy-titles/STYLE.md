@@ -15,3 +15,11 @@ At camera scale, check a blank dark swatch and a cream swatch. When paper mottli
 A sequence can make its changes of location legible through ink alone: ochre for a long credit and the performer inside it, hot red for the faster crossing, dark stock for the rendezvous and cream for the assembled title. Hold the first wide composition long enough to read the name. Then enlarge the letters until only a few fit on screen. In a prop insert, keep an edge, a finger or the camera moving toward the distinguishing feature. Place a cut on its tip or counter with the next shape already registered there.
 
 For a new score or an audio revision, follow the [sound direction and mix workflow](starter/SOUND.md). Build the music around the spaces between the voice, physical contacts and title reveal. Keep the generated performance and material recordings on separate editable tracks.
+
+## A shot to try
+
+Frame the object so that its negative space fits a counter in the lettering. Follow its edge into the letter and hold the complete word before allowing the object to slip free again.
+
+## Between shots
+
+Cut two opposed wedges across a tall letterform. Let a moving profile disappear into the first wedge and clear the second on its next step.

@@ -78,3 +78,11 @@ The style vocabulary is informed by LemoLab's
 [Halftone Dossier](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/halftone-dossier),
 with Ben-Day dots, offset printing and the case-file framing device as visual
 references. See [PROVENANCE.md](PROVENANCE.md). Retain licenses when adapting code.
+
+## A shot to try
+
+Frame a source detail at the edge of a fold. Flatten the sheet until its two halves register and then add one spot-colour mark. Leave the original lettering and its surrounding line visible.
+
+## Between shots
+
+Let an ink screen grow diagonally out of the darkest corner of the file. Hold the new evidence still until the last dot closes.

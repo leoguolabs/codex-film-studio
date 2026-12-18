@@ -48,7 +48,8 @@ def localized_document(source, path, prefix, edition, version='', library=None):
     if not count:
         source = re.sub(r'(<body\b[^>]*>)', lambda match: match[0] + language_menu(original_url, traditional_url, edition),
                         source, count=1, flags=re.I)
-    script = (copy_script(source, path, edition) + f'<script src="{prefix}catalog/showcase-language.js{version}" '
+    script = (f'<link rel="stylesheet" href="{prefix}catalog/exhibition.css{version}">'
+              + copy_script(source, path, edition) + f'<script src="{prefix}catalog/showcase-language.js{version}" '
               f'data-original="{original_url}" data-traditional="{traditional_url}" '
               f'data-library="{library or prefix + "zh-hant/"}"'
               + (' data-menu' if not count else '')

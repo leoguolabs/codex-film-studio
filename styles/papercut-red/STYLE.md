@@ -19,3 +19,11 @@ Choose a short original subject with one visible difficulty and one intelligible
 Write sparse English voiceover and leave space for the action. Use an intimate plucked-string and bamboo-flute-like score with an original pentatonic phrase and wood accents. Place scissors, a crease, flutter and paper contact at their actual frame cues. Let a short breath before a decisive reveal build anticipation. Let the scene carry its own sound after each line.
 
 Review raw material proofs, encoded action, spoken cues and actual delivery. Pair equivalent visual roles when comparing different subjects. Inspect the release frames around each cut, limb contact, fold edge and held expression individually. Keep machine coverage of every frame and record precisely the visual and listening scope.
+
+## A shot to try
+
+Keep one thin bridge of red paper between two broad shapes. As the fold opens, show the bridge bearing the weight. Let the cast shadow describe the gap before the whole pattern reads.
+
+## Between shots
+
+Unfold eight opposing cuts from the centre of the paper. Align a hole in the outgoing silhouette with a lit shape behind it.

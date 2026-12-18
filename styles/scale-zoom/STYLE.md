@@ -11,3 +11,11 @@ The bottom ribbon spans logarithmic distance. Each icon must identify a differen
 Write short spoken English cues and reserve the lower left for captions. Use the source font’s geometric shape and weight hierarchy. Compose a sparse, pitched percussion and plucked score, with little mechanical sounds tied to locks and travel. Allow a moment of air before the smallest reveal. Rebuild around the actual recorded English voice durations.
 
 Inspect the encoded opening and each change of scale at full size. Check both sides of the cut for apparent target drift. Check captions, target labels and the field-of-view meter during motion. A comparison with another story is strongest when it matches the same action and also measures every intervening frame.
+
+## A shot to try
+
+Choose a small mark that is barely distinguishable at the opening scale. Keep it in the same part of the frame during the move. At the new distance, give it a familiar neighbour before starting another zoom.
+
+## Between shots
+
+Centre the next scale on a small reference object and expand a circular opening around it. Leave a beat after the join for the new unit to register.

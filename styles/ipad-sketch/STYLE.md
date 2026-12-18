@@ -17,3 +17,11 @@ For a match cut between small and magnified drawings, align their centers on the
 A close insert can crop one edge for detail. Once the voice explains how two ends of an object work together, settle where both ends and their notes fit. For a colour flood, leave its last patch on the destination object until the pencil reaches it. In a long film, use these gestures to change the reading scale within a spoken section.
 
 The export preserves the full-range cream sheet through H.264 and applies one light luma-grain pass. If a delivery system changes colour range, compare decoded paper patches and native-size line crops from the actual file before accepting the export.
+
+## A shot to try
+
+Begin at the point where two construction lines meet. Trace one edge through the crossing, then ease back to show why that corner matters. Leave a short stretch of the exploratory line visible beneath the clean pass.
+
+## Between shots
+
+Use the tilt of the stylus to lead a long curved sweep between pages. Keep the corner of the incoming drawing still while the dark tip clears it.

@@ -13,3 +13,11 @@ Give score, voice and physical sounds one timeline. A brisk guitar, bass and dru
 At a chapter reveal, lay the widest English title and the keyed silhouette together before fixing their sizes. Check the foil stroke around black hair and the last letter at both ends of the camera move. For a paper flip use a second exposure of the next drawing on the turning leaf, register the ground line of successive poses, and keep enough drawn setting visible to show movement. At a time-stop, lift the screen dots with an expanding mask over an ink-only print of the same plate. Hold contact edges in register.
 
 For a final sound pass use the material Foley guide in the copied kit (FOLEY.md). Check the count and timing of the contacts at full speed and in the encoded mono fold.
+
+## A shot to try
+
+Give the eye and the hand separate panels. Carry the gaze across the gutter towards the contact point. Let the hand break the border on the hit, then spend a full beat on a silent reaction.
+
+## Between shots
+
+Open sloped panels from right to left. Place the last gutter across the action line and cut to the full spread on contact.

@@ -9,3 +9,11 @@ Use the warm shaded task lamp, a cool sliver of window, a neutral steel carriage
 Build a new sparse instrumental and drive machine sound from the actual edit. Leave air around the English spoken takes. Recheck the rack contact, pen shadow, density of the raised drawing, the line under the working tip, cropped labels, and the final figure in the encoded film. Compare all frames in both directions by shot function for an adaptation. Preserve an independent Skill-only first encode before showing its maker comparative material.
 
 For the rack, carriage and moving nib, follow the [recorded plotting-bench Foley guide](starter/SOUND.md).
+
+## A shot to try
+
+Show a real pen lift over a short travel move. Let the shadow separate from the tip and close again at the new start point. Resume the line only once the tool has touched down.
+
+## Between shots
+
+Run narrow bands in alternating directions with the carriage. Complete the last traverse before the next pen touches down.

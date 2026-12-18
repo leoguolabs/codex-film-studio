@@ -102,10 +102,10 @@ class PortalTests(unittest.TestCase):
             self.assertEqual(files, {route: video.resolve()})
             self.assertEqual(replacements, {remote: route})
             video.write_bytes(b'edit')
-            self.assertEqual(local_video_overrides(root, catalog, media_root)[0], {})
+            self.assertEqual(local_video_overrides(root, catalog, media_root), ({}, {}))
             outside = Path(temporary) / 'outside.mp4'; outside.write_bytes(b'film')
             video.unlink(); video.symlink_to(outside)
-            self.assertEqual(local_video_overrides(root, catalog, media_root)[0], {})
+            self.assertEqual(local_video_overrides(root, catalog, media_root), ({}, {}))
 
     def test_external_showcase_media_uses_allowlist_and_contains_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -317,6 +317,9 @@ class PortalTests(unittest.TestCase):
         source = '<base href="/_projects/film/editions/long/"><a href="/">Home</a><a href="/styles/example/index.html">Style</a><script src="/catalog/agent-start.mjs"></script>'
         mounts = {'film': 'styles/example/showcase/_assets'}
         for base in ['/', '/codex-film-studio/']:
+            for module in ('cuts.mjs', 'studio.mjs'):
+                script = (ROOT / 'catalog' / module).read_text()
+                self.assertEqual(rewrite_public_routes(script, mounts, base), script)
             result = rewrite_public_routes(source, mounts, base)
             self.assertNotIn('/_projects/', result)
             self.assertIn(f'<base href="{base}styles/example/showcase/_assets/editions/long/">', result)

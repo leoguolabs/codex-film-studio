@@ -22,3 +22,11 @@ Write new narration. An energetic period voice can use narrow bandwidth, gentle 
 Create fresh narration and visual inputs for the new subject. Inspect corresponding effect phases, not global timestamps of unrelated stories. Decode every delivery frame and inspect consecutive frames for continuity; enlarge typography, paper edges, page hinges and contact points. Check playback and listening separately. Record the resolution and scope of real observations. A successful render or ASR match does not demonstrate style equivalence.
 
 The package includes an executable material renderer, empty timeline, licensed fonts and shared audio/export pipeline; see TOOLS.md. The interactive page is a separate study. For the original films' exact composition, restore the external source bundle. New subjects require new scenes, sources and sound cues.
+
+## A shot to try
+
+Open on the whole archival page with its edge in view. Let the reader find the headline before pushing into the photograph. Keep a date or source mark in the frame long enough to locate the event.
+
+## Between shots
+
+Pass the gate once between stories, carrying the projector rhythm across the splice. Keep the leading edge outside dates and credit lines until the last readable frame.

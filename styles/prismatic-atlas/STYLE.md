@@ -198,3 +198,11 @@ The renderer supports isometric tiles and faceted prisms. A separately published
 production; it does not certify exact style equality or supply scenes for a new
 subject.
 See [provenance](PROVENANCE.md).
+
+## A shot to try
+
+Place a tiny recurring figure beside a landmark for scale. Follow the figure past a foreground facet until the hidden side of the landmark comes into view. Keep the lighting on each plane consistent across the turn.
+
+## Between shots
+
+Join corresponding landmarks across a field of rising facets. Follow the same isometric ridge into the new place and pause before moving the camera.

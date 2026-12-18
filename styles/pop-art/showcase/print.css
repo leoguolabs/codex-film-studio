@@ -114,3 +114,20 @@ details{margin-top:12px}summary{cursor:pointer}
  .subword,:lang(zh) .subword{font-size:clamp(38px,10vw,60px);margin-top:7px}
  .hero-print{margin-inline:-12px}
 }
+
+/* Let the halftone run off the page. */
+#cover .pin {
+  background: radial-gradient(#17181638 1px, transparent 1.5px) 0 0 / 7px 7px,
+    linear-gradient(108deg, var(--yellow) 41%, var(--red) 41%);
+}
+#cover .cover-type { isolation: isolate }
+#cover .press-rail { background: var(--paper) }
+#cover .cover-type .popword { text-shadow: 4px 4px var(--paper), 7px 7px var(--black) }
+@media screen and (max-width: 900px) {
+  #cover .pin { background: linear-gradient(174deg, var(--yellow) 48%, var(--red) 48%) }
+}
+@media (max-width: 460px) {
+  .press-rail .wheel-hint { white-space: normal; text-wrap: balance }
+  .wheel-hint i { flex: none }
+  .mast .brand { white-space: nowrap }
+}

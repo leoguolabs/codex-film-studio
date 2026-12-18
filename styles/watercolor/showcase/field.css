@@ -7,3 +7,20 @@
 @media(prefers-reduced-motion:reduce){#field{height:auto}.sticky{position:relative;min-height:0;height:auto;padding-block:40px}.open>span:first-child{transition:none}}
 
 @media(min-width:721px){.plate{width:min(100%,124svh + 170px);align-self:center}.plate canvas{height:auto;aspect-ratio:880/370;object-fit:contain}}
+
+/* Keep the foliage in the outer margin of the left leaf. */
+@media screen and (min-width: 960px) {
+  .cover { grid-template-columns: 57% 43% }
+  .cover .frontispiece {
+    grid-area: 1 / 1;
+    width: 110%;
+    margin-left: -12%;
+    transform: rotate(-4deg);
+  }
+  .cover .copy {
+    padding: 4vh 0 6vh 4vw;
+    border-left: 1px solid var(--rule);
+    box-shadow: -12px 0 22px -23px #6655447f;
+  }
+  .cover .copy h1 { font-size: min(7.5vw, 13vh) }
+}

@@ -114,3 +114,11 @@ Clothing needs a brighter colored plane beside a clearly shaded plane; a dark gr
 Fabric piping uses a single warm band without the engraved dark undercut used on rigid metal. `clothTrim(context, points, width)` draws this band; `garmentPanel(context, points, greenUniform)` supplies the two-plane cloth fill for tapered inserts. `clothSleeve(context, jointPoints, width, greenUniform)` shades each limb segment across its own width, overlaps round elbow seams and changes its light balance continuously with orientation. Order joint points from the shoulder toward the wrist. Reuse these materials in close hand inserts as well as full figures, while keeping cuffs, buttons and shoulder fittings metallic. Inspect the shoulder caps, elbow overlap, hat edges and wrist connections through complete gesture sweeps; a portrait still alone cannot reveal a moving seam defect.
 
 Finish with fine temporal monochrome grain. Apply it to the luma plane after explicit RGB-to-YUV conversion, retain legal signal levels, and use a fixed seed for reproducibility. Calibrate on flat native-resolution regions of the encoded reference and remeasure after delivery compression; raw noise strength is not the surviving texture amplitude. Inspect faces, thin gold edges and caption lettering at native size, then watch motion for excessive shimmer. Bind the finishing profile to each encoded file and apply the same profile to the second subject.
+
+## A shot to try
+
+Compose a narrow band of brass between two deep blacks. Move the reflection down a bevel and carry it across a hinge just as the silhouette turns. Hold the lacquer still so that the glint describes the surface.
+
+## Between shots
+
+Open a brass fan from the foot of the image. Centre a doorway on the spine and let the first moving highlight continue along its jamb.

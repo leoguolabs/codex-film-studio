@@ -24,6 +24,13 @@ class CatalogTests(unittest.TestCase):
         entries = catalog["styles"]
         ids = [s["id"] for s in entries]
         self.assertEqual(len(ids), len(set(ids)))
+        reel = json.loads((ROOT / "catalog/desk-reel.json").read_text())
+        self.assertCountEqual(reel["transitions"], ids)
+        for style in entries:
+            preset = style["transition"]
+            self.assertTrue(0 < preset["durationMs"] < 1000 * reel["secondsPerCut"])
+            self.assertTrue(preset["inks"])
+            self.assertTrue(preset["shape"])
         self.assertEqual(set(ids), {p.name for p in (ROOT / "styles").iterdir() if p.is_dir()})
         self.assertFalse(any((ROOT / "methods" / slug).exists() for slug in ids))
         for entry in entries:
@@ -72,6 +79,9 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(result, output.resolve())
                     self.assertTrue((result / "STYLE.md").is_file())
                     self.assertTrue((result / "prompt.txt").is_file())
+                    self.assertTrue((result / "methods/transition.mjs").is_file())
+                    self.assertEqual(json.loads((result / "transition.json").read_text()),
+                                     entry["transition"])
                     self.assertFalse((result / "showcase").exists())
                     for name in ["README.md", "reference-adaptation.md", "media-selection.md",
                                  "revision-delivery.md", "WORKFLOW.md", "REVIEW.md"]:

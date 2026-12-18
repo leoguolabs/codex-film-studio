@@ -29,3 +29,11 @@ Give the film's showcase a visible music-making section. Name the generator actu
 Review each actor’s support, head-to-collar overlap and arm reach in the rig and again in the encoded composition. Use the guide in PHYSICAL-CONTINUITY.md in a working copy. For planar animation, src/kinematics.js provides composed transforms and a fixed-length two-link reach with joint limits. Attach props to the hand it actually reaches. Animate planting, an actual grip or material sliding through fingers, release, and the next support as separate events. Keep fingers, string, handles, heat sources and adjacent sleeves visually distinguishable through the motion. A cropped hand or sleeve needs a plausible continuation beyond the frame.
 
 For a contact-heavy production, scripts/check_contacts.mjs can evaluate the film's own pose adapter at its delivery frame rate. The adapter exports createReview() returning {frames, fps, sample(frame, seconds)}. Return an array of {id, unit, value, min, max} observations with at least one bound. Use an empty array for shots where that relationship is absent. Return distinct names for joints, props and support surfaces that the production actually exposes. Invoke node scripts/check_contacts.mjs ADAPTER.mjs REPORT.json, then inspect the final painted result at full size and at normal speed. Retain a before/after crop around each reported defect and include other shots using the same rig.
+
+## A shot to try
+
+Place the camera low across a ridge of paint. Push a loaded edge over the ridge, let the bristles run dry, then skim the deposit with side light. The highlight should break where the pigment thins.
+
+## Between shots
+
+Pick up the colour of a lit edge on a broad knife. Lay short offset slabs over the outgoing shot and align the new highlight with the last ridge.

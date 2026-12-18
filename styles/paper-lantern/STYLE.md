@@ -11,3 +11,11 @@ Write and record English lines with space for sound and action. Place warm off-w
 For the midnight treatment, compare a small image of the widest shot with the lights switched on and off. The sky and far card should still read as night in both. In a finished frame about two thirds of the image may sit below 30/255 luma; a sunlit-looking window covering the upper half destroys the illusion. Keep the body of a brass object in cool half-light, with amber on its working rim, eye or perforation. Give a tracking camera enough physical distance for a near cutout to enter, cross and leave; use the distant scenery to judge how far the camera moved. At a mechanical contact, clear the moving joint of any decorative strip. For plaque lettering, test a delivery-size frame with the illumination on.
 
 For orchestral cues, a real plucked-harp transient and a sustained recorded wind or string can share the original note timeline. The kit accepts licensed pitched samples in audio/instruments/map.json. Keep the original sample origins, recording licences and replayable master with the film.
+
+## A shot to try
+
+Align two cut openings with a small light behind them. Move the nearer layer just enough to uncover the light. Let the warm rim reach the distant silhouette before it touches the foreground.
+
+## Between shots
+
+Pass through successive arches of cut stock. Keep the light source low and let the brightest opening reveal the new location first.

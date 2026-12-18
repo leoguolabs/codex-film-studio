@@ -67,3 +67,11 @@ Write down what supports each prop during the reach, supported hold, release, fr
 Check the complete moving shape against the fingers, palm, torso, clothing and set on each exposed frame. Test local surfaces at maximum reach, deepest compression, release and both sides of an edit. Place the camera where the grip, contact shadow and separation are visible. Review failed contacts again in the final encode at delivery size and normal speed.
 
 Create original puppets with a simple round head, a slightly asymmetric body and a readable silhouette. For a colour and shape revision, begin with the chosen sculpt, change the clay swatch, then adjust only the head width or nose projection that needs it. Preserve the eyes, mouth, accessories and acting. Compare matched poses with the same lens, light and scale, including profile and the tightest prop contact. Check hat brims, seated eyes and lip seals on the revised shape. When a specific real-world identity, flag or brand belongs in the brief, use its identifying features and colours in the miniature treatment.
+
+## A shot to try
+
+Keep the lens level with the contact. Flatten the clay slightly under load, hold the weight, then let the top recover a little later than the base. Preserve a fingertip dent as evidence of the push.
+
+## Between shots
+
+Use a thumb-pressed oval to pass from a tiny prop to its close view. Hold the contact pose on both sides and keep the set light fixed.

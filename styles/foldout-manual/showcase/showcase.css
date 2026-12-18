@@ -21,3 +21,13 @@ h1{font-size:clamp(66px,min(9.7vw,14.8vh),177px);letter-spacing:-.072em;line-hei
 
 .track-title{margin:.65rem 0 .45rem;font-weight:600;line-height:1.3}
 .track-title:empty{display:none}
+
+@media screen and (min-width: 960px) {
+  .leaf .spread {
+    grid-template-columns: 61% minmax(0, 1fr);
+    background: linear-gradient(90deg, transparent 57%, #60593b0b 60.9%, #60593b38 61%, #fff9 61.15%, transparent 62%);
+  }
+  .spread .plate { grid-area: 1 / 1; margin-right: 2.5vw }
+  .spread .lead { padding-left: 4vw }
+  .lead .deck { max-width: 22em }
+}

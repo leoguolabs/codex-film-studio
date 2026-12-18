@@ -25,3 +25,11 @@ Keep all source pages, creators, terms, in-points and transformations beside the
 For a longer story, place a distinct development before the break when the footage supports one. The blackout can be as short as a quarter to a third of a second. Let the document fill the aperture and reveal the relevant line or place within a second or two. Carry one moving background through the final credits. A long stretch of blank screen or a distant chart with empty margins changes the felt cadence. Lettering and a brief optical fall can share the opening night shot. For the two-frame interchange, choose a genuinely dark exposure and a bright exposure at a matching viewpoint. Step through the rendered alternation one frame at a time. Revisit one verified figure against a darker late view so its scale reads differently from a daylight count. On the moving coda, leave streetlights or skyline silhouettes visible as it enters from darkness, lift toward dawn, then lower the exposure under the credit blocks. Read the smallest credit line over the brightest part of that take.
 
 [Music continuity](../../methods/music-continuity.md) covers joins and gain changes before a spoken coda.
+
+## A shot to try
+
+Find two real movements at different distances that share a beat. Hold the frame until they coincide once, then stay through the next repetition to let the distance between them become audible.
+
+## Between shots
+
+Split a repeated movement into four windows of unequal duration. Match the horizon across the pair and time the final opening to the downbeat.

@@ -4,3 +4,18 @@
 
 /* Keep the finished video in the first screen, before the type study. */
 #screening{padding-top:36px}#screening .section-head{margin-bottom:24px}#screening video{max-height:72svh;object-fit:contain;background:#111}
+
+/* The headline and the live typesetting specimen share the first spread. */
+.hero { gap: 5vw; min-height: min(84svh, 820px) }
+.hero h1 { letter-spacing: -.035em }
+.hero .eyebrow, .hero .swatches { display: none }
+.hero .specimen-wrap { transform: rotate(3deg) }
+.hero .specimen { box-shadow: 14px 14px 0 #ffca27 }
+.hero .specimen-controls { margin-top: 20px }
+@media (max-width:700px) {
+  .hero { gap: 32px; padding-block: 35px 40px }
+  .hero h1 { font-size: 20vw }
+  .hero .specimen-wrap { width: 93%; margin: 0 auto; transform: rotate(1.5deg) }
+  .hero .subtitle { font-size: 22px; margin: 14px 0 }
+  .hero .intro { display:none }
+}

@@ -138,3 +138,11 @@ intended playback surface. Loudness targets follow the destination.
 Silence is a compositional choice. When a joke needs a clean stop, cut both the
 music and its tail deliberately; retain only the room sound that serves the beat.
 Do not infer that ASR agreement or unclipped samples proves a pleasant voice or mix.
+
+## A shot to try
+
+Put both reactions in one wide shot. Let one performer finish a busy repair while the other follows a single loose part with their eyes. Hold the second face for one silent beat after the noise stops.
+
+## Between shots
+
+Cut on the delayed reaction. Let three speech bubbles crowd in from the speaking side and leave the listener's eyes clear until the last beat.

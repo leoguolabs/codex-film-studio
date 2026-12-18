@@ -1,1 +1,58 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/_projects/art-deco-landscape/index.html"><title>Art Deco · Landscape editions</title><p><a href="/_projects/art-deco-landscape/index.html">Open landscape editions / 打开横版成片 / 横長版を開く / लैंडस्केप संस्करण खोलें</a></p><p>Use the local catalog server: <code>python3 scripts/serve_styles.py</code></p></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Art Deco · Landscape editions</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 3vh 6vw;
+      color: #efe1c5;
+      background: #100e0b;
+      font: 16px/1.65 system-ui, sans-serif;
+      text-align: end;
+    }
+    main { margin: 10vh auto; text-align: center; max-width: 42rem }
+    h1 {
+      padding-block: .36em;
+      margin: 0;
+      font: 400 clamp(44px, 9vw, 100px)/1.1 Didot, Georgia, serif;
+      letter-spacing: .06em;
+      color: #dfb76b;
+      border-block: 3px double #8b6a36;
+    }
+    a { color: #eccc8c; text-underline-offset: .3em }
+    p { margin: 2em auto 1.5em; max-width: 34ch; text-wrap: balance }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ART DECO</h1>
+    <p role="status"></p>
+    <a id="films" href="index.html#films">Watch the released films</a>
+    <noscript><p><a href="/_projects/art-deco-landscape/index.html">Open local landscape editions</a></p></noscript>
+  </main>
+  <script type="module">
+    const messages = {
+      en: ['The landscape editions need a local project that is unavailable here.', 'Watch the released films'],
+      zh: ['这里缺少横版成片的本地项目。', '观看已发布的装饰艺术短片'],
+      ja: ['横長版のローカルプロジェクトが見つかりません。', '公開中の短編を観る'],
+      hi: ['इस डिवाइस पर वाइडस्क्रीन संस्करण का प्रोजेक्ट उपलब्ध नहीं है।', 'प्रकाशित फ़िल्में देखें'],
+    };
+    const code = document.documentElement.lang.split('-')[0];
+    const [notice, label] = messages[code] ?? messages.en;
+    const link = document.getElementById('films');
+    link.textContent = label;
+    link.href = 'index.html?lang=' + encodeURIComponent(document.documentElement.lang) + '#films';
+    const availability = await fetch('/catalog-availability.json')
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
+    if (availability?.pages?.['art-deco-landscape']) {
+      location.replace('/_projects/art-deco-landscape/index.html');
+    } else {
+      document.querySelector('[role=status]').textContent = notice;
+    }
+  </script>
+</body>
+</html>

@@ -17,3 +17,11 @@ Test the opening pull with a mark at its optical centre. While the scale drops, 
 ## Music and contact
 
 Choose the sound of the object before scoring its reveal. Let a close metal contact read through a short musical breath, then leave room for its decay over the widening painted landscape. For Gemini generation, retained sources, recorded Foley, stem mixing and picture-lock verification, follow [Sound on the painted page](starter/SOUND.md).
+
+## A shot to try
+
+Place a hairline of gold along a contour that already reads in pigment. Let the light run along the leaf and go dark at a deliberate break. Keep the underlying face or object completely still.
+
+## Between shots
+
+Bring a scalloped gold rim out from a single point in the painted field. Align the next highlight to the first punch before the foil catches light again.

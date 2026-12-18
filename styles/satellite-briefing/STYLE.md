@@ -108,3 +108,11 @@ Flags, logos and recognizable objects belong only where the new subject needs
 them. Preserve their defining geometry while adapting graphic treatment.
 Follow the repository's portrait input rule for a specified real person.
 Neither a previous cast nor a previous destination is part of this style.
+
+## A shot to try
+
+Pick a coastline bend or street junction that survives both scales. Begin with it near a third of the frame and keep its bearing through the approach. Fade the scale bar back in only after the camera settles and the scale is valid.
+
+## Between shots
+
+Match the ground track as a curved limb sweeps across two scales. Hold the second map long enough to reacquire the same coast before drawing another route.

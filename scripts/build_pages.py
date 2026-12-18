@@ -64,7 +64,10 @@ def rewrite_public_routes(text, mounts, base_path):
     for route, destination in mounts.items():
         text = text.replace(f'/_projects/{route}/', prefix + destination.rstrip('/') + '/')
     text = re.sub(r'''(["'(])/(styles/|catalog/)''', lambda m: m[1] + prefix + m[2], text)
-    text = re.sub(r'''(["'])/\1''', lambda m: m[1] + prefix + m[1], text)
+    # A bare slash inside a module is often a path separator (join, split,
+    # locale suffix). Only rebase a root link in a URL attribute.
+    text = re.sub(r'''(\b(?:href|src|action)\s*=\s*)(["'])/\2''',
+                  lambda m: m[1] + m[2] + prefix + m[2], text, flags=re.I)
     return text
 
 
@@ -183,8 +186,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
         "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
-        "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/style-notes.css",
+        "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/exhibition.css", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
+        "methods/transition.mjs", "catalog/cuts.mjs",
     ])
     # Googlebot still requests these former gallery URLs.
     for language in ('en', 'zh'):
@@ -300,7 +304,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         html = homepage.read_text(encoding="utf-8")
         query = urlencode({"v": revision})
         for asset in ["catalog/studio.css", "catalog/studio.mjs", "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
-                      "catalog/home-theme.css", "catalog/home-theme.js"]:
+                      "catalog/style-notes.css", "catalog/home-theme.css", "catalog/home-theme.js"]:
             html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
         html = re.sub(r'src="(docs/readme/frames/[^"]+)"', rf'src="\1?{query}"', html)
         homepage.write_text(html, encoding="utf-8")

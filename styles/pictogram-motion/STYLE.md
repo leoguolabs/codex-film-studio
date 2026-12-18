@@ -13,3 +13,11 @@ Check the prop at 60 pixels, the title at actual resolution and the reading band
 For a mechanical subject, keep the actual junction visible during contact, then return to the silhouette and its surroundings. Check an extended close-up sequence as a group. If the object hides the field for several beats, change the camera scale or give related operations short coloured cards. When a payoff calls for a wall, design its second dimension and animate rows registering in sequence. If a displayed number counts physical items, draw that many and verify the arithmetic.
 
 For the release mix, follow [Scoring a moving sign](starter/SOUND.md). Keep draft percussion separate from the retained performance and the recorded contacts.
+
+## A shot to try
+
+Test the action with the figures reduced to sign size. Give the moving object a clear lane between two fixed silhouettes. Change its direction at the exact frame another figure takes its weight.
+
+## Between shots
+
+Take the direction of travel into a broad sign arrow. Let the last icon leave its grid square before the next action begins.

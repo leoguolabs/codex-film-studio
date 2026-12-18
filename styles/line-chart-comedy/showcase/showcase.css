@@ -6,3 +6,29 @@
 /* The finished export leads; the interactive study remains below it. */
 .final-screening{--screen-accent:#278269;--screen-on-accent:#fff}
 .intro{padding-top:28px;padding-bottom:28px}.intro h1{font-size:clamp(42px,6vw,76px)}.intro-copy{font-size:16px}.study{padding-top:44px;border-top:1px solid var(--ink)}
+
+/* The plot is the cover illustration. Let the reader run it first. */
+.intro { padding-block: clamp(32px, 6vh, 78px) 10px }
+.intro .eyebrow { display: none }
+.intro h1 { font-size: clamp(54px,7vw,110px); line-height: 1.02 }
+.study { padding-top: 18px }
+.study .study-top { border: 0 }
+@media (min-width:940px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, .83fr) minmax(0, 1.55fr);
+    padding-top: min(9vh, 94px);
+    align-items: center;
+    row-gap: 6vh;
+  }
+  main > * { grid-column: 1 / -1 }
+  main > .intro { grid-column: 1; width: 84%; margin: 0 0 0 11%; display: block; padding: 0 }
+  main > .study { grid-column: 2; width: 93%; padding: 0; margin: 0 7% 0 0 }
+  .intro h1 { font-size: clamp(48px, 5vw, 86px); overflow-wrap: anywhere }
+  .intro-copy { margin-top: 32px }
+}
+
+html[lang] .intro h1 em {
+  color: var(--purple);
+  -webkit-text-stroke: 0;
+}

@@ -19,3 +19,11 @@ Write the score around the question, the reveal and the return. Generate a dedic
 Spot Foley on the mechanism. Identify the surface, direction of travel, force and first frame of contact. Cut a close recording of a similar material to give the motion its approach, impact and short decay. A small spring can flex quietly. A ball seating on a rim makes one sound at closure. Vary continuous flow with the opening and let it end at the seal. A diagram changing colour or a camera entering the section can pass in silence. If a microscopic action needs acoustic enlargement, describe the source as a Foley interpretation.
 
 Solo the contact at picture speed, then check it against the spoken consonants in the encoded mix. Keep the contact cue, source credit, music edit and original stems with the production.
+
+## A shot to try
+
+Trace a clean outside contour with the camera at rest. Open one local section and carry the centreline through it. Let a single internal contact move while the surrounding line weights fall back.
+
+## Between shots
+
+Pass a narrow cutting plane through the housing on the same diagonal as the section. Preserve the centreline of the working part on both drawings.

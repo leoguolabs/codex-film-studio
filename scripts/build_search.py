@@ -1600,5 +1600,6 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         f'<body><main><h1>404</h1>{choices}</main></body></html>')
     if revision:
         script=output/'catalog/studio.mjs'
-        script.write_text(script.read_text().replace("'./strings.mjs'", f"'./strings.mjs?v={revision}'"))
+        script.write_text(script.read_text().replace(
+            "'./strings.mjs' + moduleVersion", f"'./strings.mjs?v={quote(revision, safe='')}'"))
     print(f'Generated {len(public_urls)} canonical search destinations')

@@ -16,3 +16,11 @@ For an independent transfer, give a fresh author only this guide, its blank kit 
 During calibration, compare the actual width of every printed sign with its board. Use the supplied glyph outlines to preserve display metrics on machines with different system fonts. Route pipes clear of lettering and show the largest machinery at a scale where its contact is visible. At the reveal, keep the mechanism legible as the outline comes into view. Check the actual encoded speech where the written word has more than one pronunciation.
 
 For moving mechanisms, [Sound at the workbench](starter/FOLEY.md) explains how to align an attack inside a field take, carry its texture through a camera move and leave the release audible beneath speech.
+
+## A shot to try
+
+Put a short empty belt between two busy stations. Let one piece cross that gap alone, change at the next station, and stay recognizable by a small persistent mark. Keep the return path visible.
+
+## Between shots
+
+Carry staggered blocks through the join in conveyor order. Centre the first working station in the last opening.

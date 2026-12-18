@@ -14,3 +14,11 @@ Score the actions. Choose an English storyteller with space between lines. Compo
 Check a fully lit and a dim frame at delivery size. The cut-letter title should fill enough of the open screen to read from the seats; set it near the middle and clear active scenery away from the lettering. Enlarge the dominant wording and fit it inside the carved border. In the reverse, keep one bright practical flame, dark framing timber and readable hand rims. A hand placed against the working prop should stay attached when the light level changes.
 
 For recorded music and Foley, use the material sound guide in SOUND.md in the working copy. Spot the contact frame, keep the original recording and its internal attack mark, and review the encoded mix with the action.
+
+## A shot to try
+
+Bring one articulated hand close to the screen before the rest of the figure. Its sharp outline can touch a softer silhouette in the distance. Let the rods settle while the two profiles remain separate.
+
+## Between shots
+
+Open a pair of curved wings around the lit centre of the screen. Let the first new silhouette be a held profile before the rods move.

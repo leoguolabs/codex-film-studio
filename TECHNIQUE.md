@@ -126,3 +126,29 @@ scope. Keep the source and a usable MP4 together. Do not upload private keys,
 service settings or provider job records to a public repository.
 
 For bounded previews in blank projects: `npm run doctor`, `npm run preview -- --start 72 --end 120 --width 640`, `npm run verify -- media/preview.mp4`, and `npm run serve`. Frame endpoints use the production FPS. See the copied `PRODUCTION.md`.
+
+## Joining two shots
+
+The style guide's “Between shots” passage suggests a point of visual continuity.
+For a plain cut, keep both frames intact. To try the style's moving transition,
+use the project's editable `transition.json` and `methods/transition.mjs`.
+Render both **live** shots on their own canvases over the same overlap. Use
+the production frame rate to schedule the overlap. Keep captions, source
+labels and any continuous clock on a separate layer above the join.
+
+```js
+import {drawTransition} from './methods/transition.mjs';
+
+// Read preset from transition.json. Both sources fill the output frame.
+const frames = Math.max(2, Math.round(preset.durationMs * fps / 1000));
+const phase = (frame - firstOverlapFrame) / (frames - 1);
+drawTransition(context, outgoing, incoming, phase, preset);
+```
+
+The module works with browser Canvas 2D and Node canvas contexts. Pass
+opaque frames at the final aspect ratio, with no active clip or unfinished
+path. The drawing is deterministic, including when seeking backwards.
+Adjust the two or three inks and the duration to the edit. Check the
+held frames on either side, the middle silhouette and the moving edge at
+normal speed. Cut on the physical action. If a transition obscures a
+measurement, a face or a contact, move it to a chapter boundary or drop it.

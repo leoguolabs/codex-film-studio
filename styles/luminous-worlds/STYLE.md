@@ -571,3 +571,11 @@ A correct action can happen entirely outside the view if its timing ignores
 camera travel. Derive the receiving contact point from the actor's actual pose,
 keep that point fixed in the environment, and change the receiving object only
 after contact. Inspect approach, contact and withdrawal separately.
+
+## A shot to try
+
+Stage a dark foreground arch against a luminous middle distance. Let an approaching subject cross the pool of light, briefly carry its colour on the rim and lose it again in shade.
+
+## Between shots
+
+Match a low light source across locations. Lift the new colour field in an arc from that horizon and hold the skyline until the change of time reads.

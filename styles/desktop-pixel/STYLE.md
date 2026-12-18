@@ -11,3 +11,11 @@ Over a roughly minute-long walkthrough, give most time to a light working interf
 
 ## Sound and review
 Speak short, specific English lines about the pictured action. Time the captions to retained recordings. Place a warm acoustic/electric rhythm beside a light square-pulse answer. Use the requested music generator, retain its original media and commission a score with room for narration. Spot the dry key, mouse-down and release, menu and export feedback, and give the creature shorter pitched footfalls. Mix stems separately. Revisit the main contact with a second balance pass. Decode and pair every frame in both directions by equivalent stage or action when a reference is supplied. Inspect the actual picture and moving sequences, checking feet, eyedirection, arrow and proof legibility. Record any remaining discrepancy.
+
+## A shot to try
+
+Land the pointer just ahead of the character’s gaze. On the click, change the window state first and let the character catch up by one pose. Keep the active control clear of the reaction.
+
+## Between shots
+
+Cascade offset rectangular windows from the upper corner. Keep the document registered inside the final window before moving the pointer.

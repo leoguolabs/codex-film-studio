@@ -1,0 +1,102 @@
+/* Shrink the switcher, never the language names. The original controls
+   remain available until the native control has all five choices. */
+html body [data-film-languages] {
+  display: inline-flex !important;
+  position: relative;
+  align-items: center;
+  width: auto !important;
+  min-width: 0;
+  flex: none;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  gap: 0;
+  font-size: 0 !important;
+  vertical-align: middle;
+  color: inherit;
+}
+html body [data-film-languages] > :not(select) { display: none !important }
+html body [data-film-languages] > select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 80px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 16px 0 3px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 600 12px/1.4 "Avenir Next", "PingFang SC", sans-serif;
+  letter-spacing: normal;
+  text-align: end;
+  text-transform: none;
+}
+html body [data-film-languages] > select option { background: Canvas; color: CanvasText }
+html body [data-film-languages] > select:focus-visible { outline: 2px solid currentColor }
+html body [data-film-languages]::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+@media screen and (max-width: 700px) {
+  html body .studio-page-header .studio-header-actions { gap: 4px; min-width: 0 }
+  html body .studio-page-header .studio-github-link { min-width: 0; font-size: 11px }
+}
+@media print {
+  html body [data-film-languages] { display: none !important }
+}
+html body [data-film-languages] > a.cut-link:not([hidden]) {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0 10px 0 0;
+  border: none;
+  background: transparent;
+  font: 600 12px/1.2 "Avenir Next", "PingFang SC", sans-serif;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  height: 36px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html body [data-film-languages] .cut-link::before {
+  content: "";
+  width: 15px;
+  height: 11px;
+  margin-right: 5px;
+  background: currentColor;
+  clip-path: polygon(0 0, 49% 45%, 100% 0, 100% 100%, 49% 55%, 0 100%);
+}
+html body [data-film-languages] .cut-link:hover { text-decoration: underline }
+@media (max-width: 1100px) {
+  html body [data-film-languages] > a.cut-link:not([hidden]) {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+  html body [data-film-languages] .cut-link::before { margin: 0 }
+}
+
+@media (max-width: 420px) {
+  html body [data-film-languages] > select {
+    width: 60px;
+    font-size: 10px;
+    padding: 0 13px 0 0;
+  }
+  html body [data-film-languages] > a.cut-link:not([hidden]) { width: 24px }
+}
+
+/* Credits can contain long names and source addresses without word breaks. */
+html:has(script[data-original$="/credits.html"]) body a {
+  overflow-wrap: anywhere;
+}

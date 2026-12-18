@@ -13,3 +13,11 @@ In a brisk travel sequence, give the empty printed disk time to arrive before th
 For a boat or railing, separate the upright back from the near hull or rail. Place each actor behind the near lip and in front of the sail or back wall. Keep feet, grips and moving shadows registered. For a cord, project its two attachment points through the same hinge transforms as the actors, including during a fold. Check an actual encoded crossing and departure.
 
 For a night ending, bring small stars up in separate beats, let one larger star catch the last musical accent, and hold its glow before the page darkens.
+
+## A shot to try
+
+Begin along the fold at eye level with the paper tabs. Raise a near piece and let its shadow climb the wall of a second piece. Pull back only after both feet have settled on the sheet.
+
+## Between shots
+
+Let the two sides of a spread rise from the spine at different speeds. Keep the feet of the new set on the fold while it opens.

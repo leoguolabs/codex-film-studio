@@ -21,3 +21,11 @@ Print the main regions at sufficiently different values that the coastline and t
 Record dry English narration first. Give the performer a clear end to each thought. Use actual measured speech lengths for captions; leave room for a look or a joke. Write a small acoustic score with contrasting voices for the cast, walking bass, held breaths, and a short cadence. Place scissor clicks, papery taps, stamp thuds and rustle at the physical frame. Duck the accompaniment underneath speech. Keep the accepted voice takes and score sources for offline edits. Check a wide, a face, a sideways page move, the hinge/contact, a consequence and the final page in the encoded film. For a requested independent trial use a fresh author with just the standalone skill, unrelated subject, and clean workspace; retain the SHA-256 of the first complete encode before opening comparative material.
 
 For effects, use the [frame-spotted Foley guide](starter/FOLEY.md). Mark when paper releases and props take weight. Follow the visible return stroke for repeated mechanisms and the camera position for passing objects. Keep the effects-only audition, source credits and listened or measured review scope.
+
+## A shot to try
+
+Fit a small physical action into the margin of a larger map. Use the same geographic landmark in both. Let the reaction supply the joke and give the date and source a clear reading hold.
+
+## Between shots
+
+Swing quadrants around a fixed pin on the page. Anchor one coastline under the pivot until the new map is readable.

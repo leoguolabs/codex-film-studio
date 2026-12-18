@@ -11,3 +11,11 @@ Choose a few roles that tell the story. A quiet opening teaches the viewer where
 Place English captions low on the left with a generous margin. Use stable letterforms with fine scratches through them. Allow about four drawings for the reveal. Keep the caption in the dark and conserve the rest of the frame for movement. Align the bite of a recorded scrape to the first exposed mark. Follow its pressure and release, and give the main contact room to sound. Let a bass or bowed metal phrase carry the change of scale. Leave a short audible gap before the decisive contact.
 
 Check a decoded frame near the middle of each shot. Compare an unmarked patch beside the subject, the visible gaps between the darkest and brightest hatch, and the spread of light beyond the rim. In a split view let enough of the signal fill each side for a small screen. Use striped clearances in the closing title. When a moving wing or a bright prop crosses a caption, reserve a little unexposed stock immediately behind the letters.
+
+## A shot to try
+
+Follow a hot point as it grazes the emulsion and catches a thicker edge. Leave a short dark gap before the next bright incision. Settle on the completed contour with the perforations still in register.
+
+## Between shots
+
+Scratch a spray of thin channels into the emulsion before the cut opens. Match a single bright contour on the new print to the longest incision.

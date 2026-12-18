@@ -31,3 +31,11 @@ Spot the English voice and the visible contacts first. For a Gemini commission, 
 Build a small recording palette for the pictured materials. For paper, keep the leading brush and the softer release. For a hard object, locate the sharp contact and the short body resonance. For a fracture, reserve one distinct close sound. Set the source mark on the impact, give it its natural lead and tail, and place that mark on the first contact frame. Record the licence and edit for each source. Use several distinct takes across a chain. Follow the screen position gently and let the last piece settle. Group dense grids into a few audible gestures. Leave empty screen space and arrested motion quiet.
 
 The starter's sound-edit.example.json shows the editing contract. Copy it to sound-edit.json and populate it with the relative paths to the generated performance and recorded Foley, plus source marks and frame numbers. Running sound.py writes separate score, effects, voice and mix stems and a per-contact placement record. The older chart settings produce an arrangement sketch. Compare solo stems and the encoded mix, check the gap, ending, loudness, true peak and dialogue, and document the listening actually performed.
+
+## A shot to try
+
+Fill the screen with a few oversized dots. Pull out just far enough for them to resolve into a recognizable shape. Give the main pose one hard stop and leave a clean patch for the impact word.
+
+## Between shots
+
+Strike a star from the contact point and let its long spikes run past the paper edge. Hold the resulting silhouette before the next impact.

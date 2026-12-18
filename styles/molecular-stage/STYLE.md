@@ -11,3 +11,11 @@ Choose one event that has an observable before, action and after. Identify the e
 **Sound and timing.** Place spoken cues against visible changes. Give the viewer time to locate a named part before its motion starts. Keep the accepted speech files and time the edit from their measured lengths. Store a silent picture, narration or music stem when it serves the edit. A change in camera angle alone does not call for a mechanical sound.
 
 **Comparison.** Decode both files in presentation order. Declare comparison windows by shot function before scoring. For every frame retain time, color occupancy, tonal range, local detail and motion. A source-only chapter can still receive a visual nearest neighbor, flagged as having no matching editorial role. Reopen the worst intervals at viewing size. Recheck the encoded master after changing lighting or timing. Describe what the measurements and visual inspection each covered.
+
+## A shot to try
+
+Keep one identifying ridge in profile against the dark field. Use the same rim light for both documented views and pause the camera while switching between them. Label any illustrative motion separately from the observed states.
+
+## Between shots
+
+Open overlapping lobes around the centre of the stage between chapters. Hold the new orientation before resuming the measured motion. Keep the wipe separate from the model.

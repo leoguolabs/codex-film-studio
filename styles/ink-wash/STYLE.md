@@ -10,3 +10,11 @@ Use narrow italic English inscriptions in open paper; decide their position shot
 Keep the voice unhurried. Play separated notes with plucked-string attacks and room for their decays. Match a drip, breath, brush or low accent to visible movement and keep the voice clear. For an independent test, a separate author receives the skill and blank kit alone, chooses the subject and preserves the first encoded film before reference comparison.
 
 On the decisive beat, anchor the pressure edge at the joint that moves the material. Give the receiving mass time to open after the fast stroke. Align the material recording by its first audible attack. Compare the frozen preparation, the first six frames of the release and the settling mark alongside the full-film frame audit. The starter includes GESTURE-AND-SOUND.md, a loaded brush and a recorded score and foley editor.
+
+## A shot to try
+
+Give a moving tip a field of empty paper to cross. Hold the body of the brush still for an instant at contact, then lift it quickly. Let the wet margin keep moving after the point has gone.
+
+## Between shots
+
+Set the cut at a point of brush pressure. Let a dark core and a thin wet margin spread from it. Leave the first stroke on the new sheet room to dry.

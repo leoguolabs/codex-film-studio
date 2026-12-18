@@ -29,3 +29,11 @@ Choose separate leader endpoints for the final wide view and hold the map long e
 When a marked part passes from one carrier to the next, solve its last position on the first carrier and its first position on the second in world space. Draw both tools at the contact before one leaves. Flip through the two frames on either side of the transfer at the working zoom.
 
 Choose distinct face tones for timber, ground, water and the tracked object. In the final wide shot, check that each still reads at thumbnail size against the dotted paper. Water and a blue tracked object can be separated by hue as well as value. Give the opening place-name a plaque on the world plane. Integrate the title into the closing legend and leave room around the full silhouette and its pins.
+
+## A shot to try
+
+Leave a clear space on either side of the transfer point. Follow the marked unit into the station and hold until it emerges in its new state. Let background activity resume once it clears the junction.
+
+## Between shots
+
+Raise stepped levels in isometric order. Land the tracked object on the same plane before counting resumes.

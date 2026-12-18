@@ -31,3 +31,11 @@ Pair decoded frames in both directions by shot function and proportion of elapse
 At small viewing sizes, the feature may disappear in a wide shot while the observer needs it to understand the title. Find a closer genuine camera record, label its date when it precedes the event, and return to the event camera for the timing claim. Fit an entire quote inside its own panel at the largest stage of the move. Register the highlighter to the printed words from the page coordinates. Keep elevation ink and foot labels inside their own area throughout the animation.
 
 On the duration board, use the upper half for substantial records and the lower third for one legible moving clock. At the closing map, preserve space for a locator left, a larger mechanism or offset right, and small evidence frames underneath. Carry every leader from an actual image feature into the one conclusion being measured. An angular fraction, distance or duration can use a counting grid when its unit and fractional remainder are explicit.
+
+## A shot to try
+
+Begin with a complete source image and a visible credit. Mark two stable landmarks, then bring the second view into register on them. Give the viewer one unobstructed look at each original before adding interpretation.
+
+## Between shots
+
+Change sources in separate panes of a contact sheet. Preserve orientation and leave both source identifiers legible outside the changeover.

@@ -441,3 +441,46 @@ html:has(.all-styles) { scroll-padding-top: 22px; scrollbar-gutter: stable; }
 @media (max-width: 350px) {
   .all-styles .studio-library-header .repository { display: none; }
 }
+
+.compare-transition {
+  padding-bottom: 18px;
+}
+.transition-choices {
+  display: flex;
+  gap: 8px 20px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font: 600 14px/1.5 var(--sans);
+}
+.transition-choices strong { font: inherit; color: var(--muted) }
+.transition-choices button {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 8px 0;
+  cursor: pointer;
+  text-align: start;
+}
+.transition-choices button::before {
+  content: "";
+  display: inline-block;
+  border: 5px solid transparent;
+  border-left: 8px solid currentColor;
+  color: var(--accent);
+}
+.transition-choices button[aria-pressed="true"]::before {
+  transform: translate(-2px, 3px) rotate(90deg);
+}
+.transition-choices button:is(:hover, [aria-pressed="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compare-transition .cut-player {
+  margin: 12px auto 0;
+  max-width: min(100%, 80vh);
+}
+@media (max-width: 650px) {
+  .transition-choices { gap: 2px; flex-direction: column }
+  .transition-choices button { min-height: 40px }
+}

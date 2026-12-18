@@ -37,3 +37,11 @@ Inspect consecutive frames across launches, catches and changes of direction. En
 Export the blade contour, rail deflection, joint positions and loose cloth from one passage of the finished animation. Map scroll distance to a time in that passage and draw its recorded pose. Returning to the same time should return the same contact and scarf position. Leave clear paper around the type as high rails sweep past. Provide a still opening for reduced motion and a direct link to the film.
 
 For a landing the viewer can inspect, crop consecutive presented frames around the first visible blade contact. Pair them with the waveform decoded from the same final movie. Centre the strip on contact, mark the measured instrument attack separately, and let a pointer or arrow key advance one frame at a time. Keep the music player and both film editions from playing over one another.
+
+## A shot to try
+
+Find a gesture with a clear high point and a distinct landing. Let the line rise into the high point, leave a small interval of air, and place the landing exactly on the corresponding note.
+
+## Between shots
+
+Let five ribbons of the staff open on successive subdivisions. Match the pitch of the departing track to the first slope beyond the bar line.

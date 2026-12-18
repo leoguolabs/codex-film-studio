@@ -17,3 +17,11 @@ Review the close and closing shots together. A change from a long lens to a shor
 For the held contact, include enough of the performer's profile to recognize the gesture. A large foreground hull or torso can swallow its backlight. Move the camera farther from the performer while retaining a long lens on the sunset. Check an enlarged crop for the gap between the hand or foot and the carried object. Any tumble should have a continuous angle into and out of contact. Record the sound of the decisive beat and leave a clean tail underneath the hold.
 
 Read SOUND.md in the production kit for Google Gemini scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+
+## A shot to try
+
+Choose an angle that keeps daylight between the moving limbs. Repeat one arc twice and interrupt the third with a hold. Let the reflection finish the arc below the held pose.
+
+## Between shots
+
+Meet the upper and lower pictures on the waterline. Let short horizontal reflections catch up to the sky before the next stroke.

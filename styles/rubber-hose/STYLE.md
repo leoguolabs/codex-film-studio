@@ -13,3 +13,11 @@ Compose a hot little pit-band number: short melodic brass and reed phrases, alte
 Review the entire actual encode. Look at the arrival and release of each hand, all feet during the extreme pose, the direction and size of the pupils, caption clearance and face scale. For a comparative commission keep each encoded frame, shot roles, two-way within-role mappings, discrepancies and dated corrections outside the kit.
 
 In the graded stage, compare the face white, the shoe black, and a large patch of wall while the action is running. If the set and actors merge into one tan value, darken the furniture and backdrop in their painted layers and keep the ivory face distinct. The projector includes an optical contrast pass. Let a darker action insert isolate a fast small object, with the pursuer in a separate plane or an answering shot. In an ensemble, reveal downstage performers at a larger scale and keep the result of the gag visible above their heads. Attach the iris hand through the same arm rig all the way to the closing edge.
+
+## A shot to try
+
+Wind up from the planted feet through the hips and shoulders. Send the loose wrist around last, hold the contact for a readable drawing, then let the elbow unwind while the feet stay put.
+
+## Between shots
+
+Start the iris on a held reaction and give it a slight oval squeeze as it opens. Keep the next pose intact for a beat before the limbs unwind.

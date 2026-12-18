@@ -11,3 +11,11 @@ The five focus planes in nocturne.py blend fine points into distance discs by li
 For the score and Foley, choose a musical figure that can change after the picture's turn. If the brief specifies Gemini, commission an actual performance and retain its downloaded source, prompt and ordinary conversation link. Spot the pickup, takeoff, impact and settle at the frame they occur. Track a repeated effect to the physical movement, reduce it when the motion glides, and shorten a bright metallic decay if it masks the next spoken consonant. Compare a first and revised cue both isolated and with speech. Preserve separate effects, score, voice and final mix plus subtitle timings.
 
 For an independent transfer give a fresh author only the dedicated skill and blank kit. Preserve the first finished encode and its hash. Afterward, scan each presentation frame in both directions, matching the function and phase of corresponding scenes. Recheck the outliers at normal speed, particularly geometry, transition speed, and whether the same light stays with its moving object.
+
+## A shot to try
+
+Drop the density of the field around the leading light. Let two or three nearby points answer it with staggered decays. Hold the darker interval long enough for the next flicker to feel distant.
+
+## Between shots
+
+Gather fixed pinpoints of light along a rising curve. Let the surrounding glimmers meet before the next bright subject leaves the cluster.

@@ -19,3 +19,11 @@ The bundled kit contains an executable photographic printer and scripts/voice.py
 On a comparison pass, look at the opening before the fill develops. Hold the complete dark contour through that change. Check practical light at wide, close and registered scale. Anchor lamps to a real pictured feature and give the outside water or wall a small reflected pool where light would reach it. Keep the broad parts of a figure photographic, and use ink only where it explains material construction. Check joins at normal speed as well as frame by frame.
 
 Use [the material sound method](starter/FOLEY.md) to spot field recordings by frame and check the finished mix.
+
+## A shot to try
+
+Choose a quiet part of the outer silhouette for a distant horizon. Wait for one movement inside the exposure to cross a clear interior space. Keep the outside contour legible through the brightest instant.
+
+## Between shots
+
+Gather the second exposure in a feathered oval. Hold the two horizons together as the middle values cross and release the first image slowly.

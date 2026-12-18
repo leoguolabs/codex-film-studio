@@ -17,3 +17,11 @@ Record measured English takes with room for the mechanism to answer. Pluck or st
 On the slow contact, let colour recede from the broad driver as the small active member takes its accent. Check the insert at viewing size. A coloured dot on a mostly coloured screen can hide the working contact. On return, move the assembly far enough from the title block for the footprint and rules to read separately.
 
 Keep enough colour on the driven partner to distinguish it from the casting. Uncover the joint by sectioning a nearer shell or strip when it obscures the force path. Leave open paper for subtitles. A local feather behind a few words can solve a moving collision. A full-height wash can erase the edge detail that makes the machine legible.
+
+## A shot to try
+
+Frame input, contact and output together. Run one complete cycle at a readable speed with a fixed witness mark. Return to the same angle at the end so the viewer can count the output displacement.
+
+## Between shots
+
+Move a toothed shutter on a single axis between cycles. Keep the shaft position constant and resume rotation only after the last tooth clears.

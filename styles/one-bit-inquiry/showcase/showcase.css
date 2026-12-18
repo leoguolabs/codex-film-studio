@@ -29,3 +29,16 @@ section[id]{scroll-margin-top:var(--mast)}.screen-section{padding:clamp(68px,10v
 @media(max-height:560px) and (min-width:761px){:root{--mast:43px}.mount{grid-template-rows:minmax(0,1fr) 39px}.cover-text .premise{margin:10px 0;font-size:14px}.title-ink{font-size:17vh}.pretitle{margin:6px 0}.imprint{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.journey[data-enhanced]{height:auto}.mount{position:relative;top:0}.cover{will-change:auto}.gauge i{left:0}.reading,#walk,.view-corners{display:none}}
 @media print{.mast,.rail,.exhibits,.sound-switch,audio,footer{display:none}.journey{height:auto}.mount{position:static;height:75vh;display:block}.view{height:100%}.cover{clip-path:none}.screen-section,.fieldbook{padding:20px}.listening{break-inside:avoid}}
+
+@media screen and (min-width: 960px) {
+  .mount .cover {
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+    background: linear-gradient(90deg, var(--paper) 41%, var(--ink) 41%);
+  }
+  .cover-plate { color: var(--paper) }
+  .cover-plate .plate-window {
+    border-color: var(--paper);
+    outline-color: var(--paper);
+    height: min(66svh, 48vw);
+  }
+}

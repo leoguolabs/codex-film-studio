@@ -13,3 +13,11 @@ Check occlusion through the entire gesture. Render a front operator as a depth g
 Give the number, guide, part and verdict enough information to carry a step. Keep instructional prose in the spoken cue and margin caption. Writing that belongs to a real prop can stay on the prop. Avoid adding an elliptical shadow under each operator. At page-wide scale, the final colour should still lead the eye to the completed action.
 
 For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](starter/SOUND.md).
+
+## A shot to try
+
+Run a leader across the fold towards a part that is still hidden. Let the paper open enough to show the missing half of the leader before the part appears. Keep the completed instruction in view.
+
+## Between shots
+
+Unfold in four panels of equal width. Carry one edge of the part across the central crease and leave the new step number clear at rest.

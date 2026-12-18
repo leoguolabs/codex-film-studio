@@ -827,3 +827,12 @@ body > main:not(:has(.folio)) {
     visibility: hidden;
   }
 }
+
+/* The opening gutter follows the right-to-left turn of the plates. */
+@media screen and (min-width: 1000px) {
+  .cover-sheet .spread { grid-template-columns: 63% minmax(0, 1fr) }
+  .spread .print { grid-area: 1 / 1 }
+  .spread .editorial { padding: 0 0 0 3vw }
+  .editorial .titles { transform: skewY(-4deg); transform-origin: left }
+  .editorial .screen-link { border-bottom: 3px solid currentColor; padding-bottom: 8px }
+}

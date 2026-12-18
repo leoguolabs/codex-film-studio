@@ -32,3 +32,11 @@ generic icon grids and dense writing without reading time.
 
 The included sample is a 3-minute film and a 12-minute edition of the same
 story. See [CREDITS.md](studio/CREDITS.md) for sources and licenses.
+
+## A shot to try
+
+Leave a palm of clean board between two drawings. Come back to that gap after both are familiar and draw the shortest line that changes how they read together. Settle the camera before the nib arrives.
+
+## Between shots
+
+Reserve two broad marker passes for the join between separate boards. Finish the first line of the new drawing where the lower stroke lifts. Keep a board in view across connected steps.

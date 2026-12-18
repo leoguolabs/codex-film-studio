@@ -11,14 +11,21 @@ changing local source alone does not publish it.
 
 ## Design and source
 
-`index.html` and `catalog/` contain the homepage. The editing desk opens on a
-silent nine-second sequence of published frames from Paper Lightbox, Vermilion
-Paper Cut and Xuan Ink Wash. Native scrolling moves the playhead in either
-direction. The timeline supports dragging and frame stepping with the arrow
-keys, and the transport supports playback and jumps between cuts. The inspector
-opens the current film’s screening. The screen starts on a still and uses each
-style’s existing frame sheets as they load. Reduced motion disables scroll
-scrubbing and keeps manual controls available.
+`index.html` and `catalog/` contain the homepage. The editing desk opens on
+a sequence of stills joined by the styles’ own transitions. Each entry holds
+for four seconds including the transition. Only the current pair needs to be
+decoded for a join. The **Film clips** tab switches to the existing video
+reel, keeping the closest available shot. The original film links remain on
+the strip for styles outside that edit. The playhead supports seeking,
+frame steps, full screen and jumps between cuts. Reduced motion starts paused.
+
+Each style supplies a shape, inks and a duration in `styles.json`. The
+`transitions` list in `catalog/desk-reel.json` determines the order, with the
+last entry leading back to the first. Use `?transition=ink-wash#edit-desk` to
+enter at a particular join. Each independent page previews its own transition
+and links to the next style. Selecting two styles in the library also lets
+visitors try the transition in either direction. All three views use the
+same Canvas 2D compositor as new projects. See [Joining two shots](../TECHNIQUE.md#joining-two-shots).
 
 The first-screen style link and `#library` both jump directly to the complete
 collection. English, Simplified Chinese, Traditional Chinese, Japanese and Hindi
@@ -27,7 +34,7 @@ the homepage replaces each generated `data-locale-section` with the matching
 section from the selected URL, including its links. The desk uses Canvas 2D and
 native controls.
 
-Showcase players own their translated controls. For older players and companion
+A native language selector forwards each choice to the showcase player’s own controls. For older players and companion
 pages, `catalog/showcase-locales.json` supplies additional chapter names, image
 descriptions and interface labels. Each page receives its own entries at build
 time. Keep original dialogue transcripts marked with `data-original-transcript`.

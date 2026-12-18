@@ -13,3 +13,11 @@ When a magnifier enters an object, replace the distant landscape with matter tha
 For a follow shot, identify the moving object and the background at a second depth. Start from a landmark the viewer already knows. Let the camera travel with the object while nearby forms move past and distant forms move more slowly. Keep the silhouette readable throughout a turn, release or landing. Review the adjacent frames at both ends and the middle of the move.
 
 On the showcase page, give the music its own visible section. Identify the generator or performers actually heard, retain the brief and original recording, and show where the recording enters and leaves the film. Present the uncut recording and the picture-timed effects separately. Use field recordings appropriate to the location and small, timed Foley gestures for visible contacts. When matching another film’s sound, compare the narrator’s pace and pauses, the level of both music and ambience under speech, and the timing of visible contacts. Carry those relationships into the new setting with its own music and recordings. Check speech and pauses separately. Listen in the narration mix when a listening interface is available.
+
+## A shot to try
+
+Move from a broad patch of crossed strokes to a small contour where the paper tooth is still white. Carry one unbroken coloured line through the move and stop close enough to see its varying pressure.
+
+## Between shots
+
+Build the join from slanted strokes of unequal length. Keep their tooth fixed to the sheet and match the direction of the fibres in the following detail.

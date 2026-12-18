@@ -13,3 +13,11 @@ html:lang(zh) .hero-copy h1{font-family:"Songti SC","Noto Serif CJK SC","STSong"
 @media(max-height:630px) and (min-width:761px){.mast{height:48px}.pin{min-height:440px}.hero-grid{width:84%;max-width:1160px}.hero-copy h1{font-size:clamp(65px,7vw,100px)}.case{max-height:63svh}.scroll-foot{bottom:2%}}
 @media(max-height:635px) and (max-width:760px){.pin{min-height:0}.hero-grid{padding-top:35px}.hero-copy h1{font-size:48px}.instrument{width:min(72%,400px);margin-top:10px}.scale{margin-top:3px}.ticket{margin-top:6px}.scroll-foot{bottom:1%}}
 @media(prefers-reduced-motion:reduce){#overture{height:auto}.pin{position:relative;height:auto;min-height:88svh;padding:65px 0 45px}.scroll-foot{display:none}.case{transform:none}.scroll-rule i{transition:none}}
+
+/* Backlight the case, leaving the stage controls outside the glow. */
+.pin .instrument { background: radial-gradient(ellipse at 50% 58%, #f2b77342 15%, transparent 71%) }
+@media screen and (min-width: 1000px) {
+  .pin .hero-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, .82fr) }
+  .hero-grid .instrument { grid-area: 1 / 1 }
+  .hero-grid .hero-copy { padding-inline-start: 2vw }
+}

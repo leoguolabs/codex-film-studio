@@ -9,3 +9,11 @@ Spot effects in frames at the component that causes them. A travelling head, a s
 Inspect a thumbnail with all labels hidden. A pale outline on unbroken green can flatten a hull, housing or recorder into a drawing on the board. Give the assembly a patterned laminate pocket, a narrow mask clearance and mounted contacts. Check the active pulse at half size. The head should stay visible across the cut, with a trailing length that shows which way it travelled. When a moving trace reaches a component, a small held charge or a late glint can keep the destination readable. At the widest scale, keep a connected route lit and let a diagonal window reflection reveal the board surface.
 
 Frame the loupe around both working ends of the part. A crop showing only parallel strokes loses its silhouette. In a matched-hole transition, grow the plated rim and shaded bore around the world-space drill centre, hold registration through the darkest frame and give the opening on the return side enough time to read. Check the six frames before and after each extreme at full frame rate.
+
+## A shot to try
+
+Bring the pulse to a junction where both possible paths are visible. Hold the board still and let the selected branch light from the junction outwards. Keep the inactive copper visible in reflected light.
+
+## Between shots
+
+Branch a bright edge down stepped copper paths. Keep one pad fixed across the join and start the next signal only when its trace is visible.

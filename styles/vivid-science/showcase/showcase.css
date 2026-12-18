@@ -204,3 +204,22 @@ html[lang^=zh] h1{font-size:56px}
 .final-screening{padding-inline:0;--screen-accent:var(--coral);--screen-on-accent:var(--ink)}
 .final-screening video{max-height:none}
 .final-screening .film-actions{border-bottom:1px solid var(--line)}
+
+.hero-art { position: relative; isolation: isolate }
+.hero .hero-art img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 1px solid #b69cf679;
+  outline-offset: 9px;
+}
+.hero-art::before, .hero-art::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+.hero-art::before { inset: 2% 70% 69% 0; background: #ed795e }
+.hero-art::after { inset: 68% 0 12% 80%; background: #47d2bf }
+.hero .hero-art figcaption { padding-top: 28px }
+.hero .hero-index { display: none }

@@ -11,3 +11,11 @@ Write a short italic English caption on the sheet during each measured voice tak
 Compose or license a restrained acoustic score. Let the listener hear the narrator and the physical event. Keep the music, Foley and voice stems. Use 1920 × 1080 at 60 fps. Sample movement on this clock and hold still when the drawing calls for it. Inspect the subject across the advancing reveal, the most crowded note, the largest camera move, the wash and the diagram transition. For comparison, decode every frame, pair frames **in both directions by the same shot function and progress**, and examine difficult intervals in motion. Record measured coverage separately from your visual and listening observations.
 
 Bring the actual substrate into the final caption test. Inspect it at viewing size over ochre, green and dark matter. Add the halo immediately around the glyphs and preserve the wash through the gaps. Trace the parent curve when attaching a branch, leaf joint, thread or moving object, and recheck that anchor during the strongest camera move. In the explanatory plate, keep the visible change large enough to follow at playback size.
+
+## A shot to try
+
+Wet a clear path through the paper. Let a pale wash pool at the low point and add a darker touch while the rim is still moving. Leave one reserved white fleck to give the viewer a measure of the spread.
+
+## Between shots
+
+Let a dilute wash spread along several wet edges before they meet. Keep the outline of the next specimen dry until the last pool closes.

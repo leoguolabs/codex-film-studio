@@ -4,3 +4,14 @@
 @media(max-width:800px){.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;gap:36px;padding-block:48px}.hero-copy{max-width:580px}.hero h1,html[lang=zh-CN] h1{font-size:clamp(46px,9vw,66px)}.hero-art{width:min(100%,590px);margin:auto}.hero-note{margin-top:25px}.section,.layer-section{padding-block:60px}.section-head{display:block;margin-bottom:30px}.final-screening .film-meta{margin-top:18px}.final-screening video{max-height:none}.chapters{grid-template-columns:repeat(3,1fr)}.layer-grid,.create-grid{grid-template-columns:1fr;gap:35px}.layer-grid>div:first-child{max-width:540px}.layer-controls{max-width:420px}.layer-canvas{max-width:590px;width:100%;margin-inline:auto}.sources{grid-template-columns:1fr;gap:35px}.palette>.wrap{font-size:8px;letter-spacing:.04em}.swatches{gap:5px}.swatches i{width:25px;height:21px}.principles{gap:20px}.principles h3,.notes-grid h3{font-size:19px}.specimen{height:170px}footer{flex-wrap:wrap}}
 @media(max-width:540px){.masthead .brand{font-size:10px;gap:9px}.brand-mark{font-size:36px}.masthead nav{font-size:11px}.studio-header-actions{gap:9px}.languages button{padding:8px}.hero{padding-block:40px 30px;gap:32px}.hero .eyebrow{font-size:8px}.hero .deck{font-size:15px}.hero-actions{gap:20px}.hero .button{padding:12px 15px;font-size:11px}.hero-art figcaption{font-size:9px}.hero-note{font-size:8px;letter-spacing:.04em}.palette>.wrap{min-height:62px}.palette>.wrap>span{max-width:175px;font-size:8px}.swatches i{width:19px;height:22px}.principles,.notes-grid{grid-template-columns:1fr;gap:35px}.specimen{height:190px}.principles h3,.notes-grid h3{font-size:22px}.chapters{grid-template-columns:repeat(2,1fr);gap:14px 22px}.transcript>div{columns:1}.prompt-panel{padding:20px}.film-actions .button{width:100%}.final-screening .film-actions{gap:16px 22px}.audio-label{font-size:8px}.final-screening h2{font-size:32px}.lab-caption{font-size:8px;padding:14px 18px}.layer-canvas{box-shadow:7px 7px 0 #1b64591c}.sources h2{font-size:30px}footer{align-items:start;gap:28px}footer p{max-width:220px}footer>a:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Echo the lit doorway of the film in the frame. */
+.hero .hero-art img {
+  border-radius: 50% 50% 0 0 / 57% 57% 0 0;
+  box-shadow: 0 -20px 96px #2bafbf1a;
+}
+.hero .hero-note { display: none }
+@media screen and (min-width: 960px) {
+  .hero.wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding-block: 54px }
+  .hero .deck { max-width: 24em }
+}

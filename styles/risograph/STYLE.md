@@ -9,3 +9,11 @@ Make the material reveal physical. A close overhead view can pull back into a cr
 Compose the music in layers. Leave the first impressions of feed and drum exposed. Introduce the plucked chord, brushes and low notes in successive plate states. Make a brief musical rest audible at the registration drift and bring the band back on the snap. Print-specific Foley and one recurring sound of the new working object locate its gestures. Save the score, voice takes, effects and final mix.
 
 In the first blue view, set a strong middle distance and keep the protagonist legible as a single silhouette. When the second plate arrives, leave whole patches of paper and blue showing between the yellow shapes. For the third plate give pink its own large field in the scene. Balance deep mixes with clean solid ink. Mark consecutive frames at the physical hand-off and keep the receiver grounded. Compare the size of the blue, yellow and pink areas and the actual speed of a lateral move in the encoded film. Keep previous and subsequent spaces physically connected across a reaction.
+
+## A shot to try
+
+Hold the paper against a fixed registration mark. Print the palest field first and save the darkest key for the deciding gesture. Use one overlap to make a third colour that belongs to the action.
+
+## Between shots
+
+Roll yellow, pink and blue edges past a stationary subject in three offset passes. Leave an unbroken patch of paper for the new silhouette.

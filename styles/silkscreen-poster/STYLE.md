@@ -17,3 +17,11 @@ Give each film a separate Gemini Create music brief. Name the route, the emotion
 Trim the head and tail on the waveform. When the take is long, compare the pulse and harmony at two possible joins and crossfade on a phrase boundary. Keep the last note and the paper hold. Use the English takes to ride the music down into speech with a short lead and a slower return. Let a listener hear the melody again between lines. Keep the score by itself as well as the ridden stem.
 
 Choose a few visible contacts and give them distinct recordings. A felt or cloth release can thicken the rubber pull. A paper flick can seat a ticket. Choose sounds for the new location and its working objects. Log the source, licence, excerpt, speed, stereo position and the transient that meets the picture frame. For a quiet action, let the paper or the room carry the moment. Measure dialogue against the combined effects and music line by line, then check the encoded stereo mix. For a sound-only revision, verify the payload and presentation time of every picture packet and the checksum of the approved voice.
+
+## A shot to try
+
+Find a gap between two broad printed planes where a tiny figure can stand. Pull the second colour across the gap and reveal the figure in reserve. Let the full poster hold after the squeegee exits.
+
+## Between shots
+
+Pull a firm diagonal squeegee across the stock. Carry the skyline into the next colour field, then let the foreground move.

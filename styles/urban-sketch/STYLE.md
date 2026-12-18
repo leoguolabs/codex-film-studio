@@ -11,3 +11,11 @@ Check the drawn hand, contact surface and prop together at the frame of load. An
 For a skill-only trial, give a fresh author the installed skill alone and retain the first encoded cut before introducing comparison images. Compare every decoded frame by its dramatic role. Inspect enlarged frames around hand contact, wet fronts and page reveals. Evaluate paper, contour, wash, performance, camera, writing and sound separately.
 
 For an instrumental commission, material recordings and contact-frame mixing, follow [Score the street action](starter/SOUND.md).
+
+## A shot to try
+
+Anchor the street corner with two long pen lines. Let a passerby interrupt the nearer line and briefly uncover a patch of warm wash behind it. Keep the distant roofline loose and quiet.
+
+## Between shots
+
+Match the height of a roof or quay across spreads. Let a broken line of façades rise in front of it before the first moving figure enters.

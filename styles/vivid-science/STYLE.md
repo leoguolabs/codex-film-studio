@@ -322,3 +322,11 @@ The package includes a vector scene renderer, analysis tools and an empty timeli
 It contains no film, narration, claims, scene composition or review record from
 a commissioned example. Author each new film in an external working directory.
 See [README](README.md) and [provenance](PROVENANCE.md).
+
+## A shot to try
+
+Make the important change large enough to read without the character. Time a small eye movement just ahead of it and let the body react a beat later. Keep the rest of the field quiet during the explanation.
+
+## Between shots
+
+Follow an object into a cluster of rounded apertures. Keep one recognisable feature at the new scale until the audience can see what changed.

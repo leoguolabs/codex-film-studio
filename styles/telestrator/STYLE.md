@@ -17,3 +17,11 @@ Finish the last eight output frames with a short dissolve of the complete credit
 For a coaching example, select one action that is visible on both sides of an observable event such as the bounce. Establish the event in the original camera frames, freeze the preparation, run through contact, then use a second passage to show recurrence. Distinguish the interval observed in this clip from a prescribed timing. Credit the coaching source and label both crops of one camera.
 
 For a new soundtrack, record the exact English cue text with a directed voice. Keep the original takes and check the decoded mix for spoken names, pronouns and scores. Request a separate instrumental for each sport when using Gemini. Keep the generated original, prompt, placed music edit, court sound and narration as separate files. Drop the music around the reverse and freeze, leave room for court transients, and set captions from the actual recorded cues.
+
+## A shot to try
+
+Freeze a wide view just before the choice. Trace the available space with one open curve, lift the mark, and return to normal speed until the movement resolves. Keep the original clock readable.
+
+## Between shots
+
+Follow the direction of a completed play into a quick diagonal sweep. Clear the ink before revealing the clean replay at the original contact.

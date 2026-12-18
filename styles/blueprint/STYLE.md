@@ -15,3 +15,11 @@ Give the register tool a visible edge and cast shadow as it aligns the opening r
 When choosing a medium view, project the mechanism, its numbered leaders and at least part of the parts table into the frame together. Give sheet titling enough time to be read before the large casting arrives. For a machine that closes on something, show the first gap and the final contact at the same scale or provide an identifiable fixed surface. Use raking light to reveal the material result. Return to a wide drawing for the inspector's impact, then move in to read the filing block. Align the Foley strike and one musical accent with the visible stamp.
 
 Spot the pencil, paper and bearing at the scale of the current view. Preserve the silence of a missed contact. Use the [recorded Foley workflow](starter/FOLEY.md) to place the attack on the touching frame and test it under the voice.
+
+## A shot to try
+
+Bring a pair of projection lines from one view into another on the same sheet. Leave the crossing visible, add the matching contour, then set the dimension outside both silhouettes.
+
+## Between shots
+
+Expose the next sheet outward from two crossing datum lines. Keep the construction fixed until the outline is fully exposed.

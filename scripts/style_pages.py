@@ -44,6 +44,9 @@ def add_style_notes(source, style, content, prefix, revision=''):
     notes = ('<details class="studio-style-notes" id="production-notes"><summary>'
              + ''.join(summaries) + '</summary>' + ''.join(panels) + '</details>')
     version = '?v=' + quote(revision, safe='') if revision else ''
+    if style.get('transition'):
+        notes = (f'<aside id="style-transition" data-cut="{escape(style["id"])}" translate="no"></aside>'
+                 f'<script type="module" src="{prefix}catalog/cuts.mjs{version}"></script>' + notes)
     stylesheet = f'<link rel="stylesheet" href="{prefix}catalog/style-notes.css{version}">'
     source = re.sub(r'</head\s*>', lambda m: stylesheet + m[0], source, count=1, flags=re.I)
     # Old hand-authored showcases can omit main or wrap the end tag across lines.

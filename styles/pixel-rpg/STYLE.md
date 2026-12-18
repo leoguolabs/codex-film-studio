@@ -11,3 +11,11 @@ Build one dramatic decision the audience could make with a game controller. Show
 Use the kit README for the frame, mix and render contracts. Check the actual movies at play speed and pair frames by dramatic function when durations differ. Inspect character identity, contact, menu legibility, native pixel pitch, palette, parallax, reduction and restoration across the complete timelines.
 
 For a speaking character on a moving platform, evaluate the screen coordinate of the sole through every frame of the move. Draw the sill and the hand tool above the dialogue frame. A recoloured room still needs a practical light source and shadows specific to the hour. Ring or strike cues start at the actual contact frame.
+
+## A shot to try
+
+Leave a single walkable tile between the player and the choice. Use the last step to align the sprite, hold the input pose and change the world on a whole animation tick. Preserve the tile grid throughout.
+
+## Between shots
+
+Advance a stepped tile wipe on whole game ticks. Hand control back on a clear tile with the character planted on an integer pixel.

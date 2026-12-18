@@ -10,3 +10,35 @@
 @media(max-width:1000px){.site-header,main,footer{width:calc(100% - 48px)}.site-header{gap:20px}nav{gap:18px;font-size:11px}.hero-grid{gap:35px}.hero-copy .lead{font-size:22px}.hero-copy p{font-size:13px}.chapters{grid-template-columns:repeat(4,minmax(0,1fr))}.section-heading{gap:36px}.principles{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.reference-grid{gap:40px}.film-description{gap:35px}}
 @media(max-width:700px){.site-header,main,footer{width:calc(100% - 36px)}.site-header{min-height:86px;flex-wrap:wrap;padding:20px 0;gap:17px}.wordmark{font-size:10px;gap:10px}.mark{font-size:33px}nav{order:3;width:100%;justify-content:space-between;font-size:11px;gap:10px}.languages{margin-left:auto}.hero{padding:42px 0}.hero-grid{display:block;margin-top:30px}h1{font-size:clamp(52px,12vw,82px)}.hero-copy{margin-top:35px;display:grid;grid-template-columns:.8fr 1.2fr;gap:10px 25px}.hero-copy .lead{font-size:21px}.hero-copy p{margin-top:0}.hero-copy .text-link{grid-column:2;font-size:12px}.style-name{font-size:9px}.screening-top>span:last-child{display:none}.film-choices button{min-width:0;flex:1;padding:14px 12px;gap:9px}.film-choices b{font-size:11px}.film-choices small{font-size:7px}.screen-bar{padding:10px;font-size:7px;gap:10px}.screen-bar>span:first-child{max-width:45%}.screen-bottom{padding:10px 12px;gap:10px;font-size:11px}.screen-bottom .sound-note{display:none}.screen-bottom button{min-width:90px}.film-description{display:block;margin-top:25px}.film-description h2{font-size:27px;margin-bottom:18px}.film-description p{font-size:13px}.chapter-heading{display:block}.chapter-heading .eyebrow{display:block;margin-top:12px}.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}.chapters button{font-size:10px;padding:13px 10px;min-height:74px}.film-resources{gap:15px;font-size:10px}#transcript{columns:1}.section{margin-top:70px;padding-top:25px}.section-heading{display:block;margin-bottom:30px}.section-heading .section-intro{margin-top:23px;font-size:14px}.section-heading .eyebrow{margin-bottom:22px}.section h2{font-size:38px}.frame-triptych{gap:9px}.frame-triptych figcaption{font-size:10px;gap:6px}.frame-triptych figcaption>span:first-child{display:none}.principles{column-gap:25px}.principles article{display:block;padding:20px 0}.rule-index{display:block;margin-bottom:12px}.principles h3,.workflow h3{font-size:15px}.principles p,.workflow p{font-size:12px}.brief-note{display:block;padding-left:16px}.brief-note p{font-size:15px;margin-top:12px}.workflow{gap:24px}.workflow>li>span{font-size:28px;margin-bottom:18px}.reference-grid{display:block}.reference-grid>div+div{margin-top:30px}footer{display:block;margin-top:60px;padding-bottom:30px}.footer-links{margin-top:30px;gap:15px}.section-intro{max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero { padding: 4vh 0 }
+.hero .eyebrow { display:none }
+.hero .hero-grid {
+  position: relative;
+  isolation: isolate;
+  min-height: min(75svh,750px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 24px;
+}
+.assembly-view {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 66%;
+  z-index: -1;
+  background: url(preview.jpg) center / contain no-repeat;
+  mask-image: radial-gradient(ellipse 63% 49%, black 42%, transparent 90%);
+}
+.hero h1 { font-size: clamp(46px,5.8vw,94px) }
+.hero .hero-grid > div:not(.assembly-view) { max-width: 40% }
+.hero .hero-copy .lead { display: none }
+@media (max-width:700px) {
+  .hero .hero-grid > div:not(.assembly-view) { max-width: none }
+  .assembly-view { order: 1; width: 100%; position: static; aspect-ratio:16/9 }
+  .hero-copy { order: 2 }
+}

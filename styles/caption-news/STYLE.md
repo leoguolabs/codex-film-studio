@@ -59,3 +59,11 @@ actual playback and listening separately from automatic frame analysis.
 
 This package contains no prior story, cast, source footage, brand asset or
 accepted delivery. New subjects require their own evidence and assets.
+
+## A shot to try
+
+Give the subject a clear eyeline into an empty column. Set the key phrase there on two stable baselines. Bring in the verb on the visible action and leave the completed phrase intact through the next breath.
+
+## Between shots
+
+Finish the highlighted phrase before three unequal headline bars pass. Align the next subject to the longest bar and leave the caption track free through the cut.

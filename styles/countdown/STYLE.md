@@ -19,3 +19,11 @@ Prefer the actual live track for location, tension and timing. Put recorded/auth
 ## Independent production and review
 
 For a skill-only transfer, start a fresh production context with this skill and its empty kit. Pick an independently researched event. Save and hash its first encoded film before comparative material enters the workspace. Decode every reference frame and every delivery frame in presentation order and compare corresponding event-relative moments in both directions. Use clocks, seam positions, moving-panel paths, active pictures, flags, headers and caption activity as evidence. Inspect moving transitions, selected actual-size frames, source framing, speech and readability as separate checks. Keep first and repaired versions plus the diagnostic record. Describe any remaining difference explicitly.
+
+## A shot to try
+
+Keep the event clock and the consequential detail visible together. Hold the camera over the last interval. Allow the first visible change to land on its source timestamp, even when it falls after zero.
+
+## Between shots
+
+Open the two feeds from opposite sides of the divider. Keep the master clock above the wipe and cut between events only at a verified sync point.

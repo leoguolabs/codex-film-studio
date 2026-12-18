@@ -29,3 +29,11 @@ For a generated score, preserve the provider's original performance, prompt and 
 ## Compare the edit
 
 A new subject can share the reference's progression from approach to discovery, recollection, documentary evidence and resolution. Identify the actual roles in the source. Compare each corresponding interval at the same phase. Include title holds and silent intervals in coverage. Report palette, lit area, edge texture, movement, cut placement and scale alongside visible differences. Give any count of examined pictures its viewing size. An aggregate distance cannot establish a perceptual percentage.
+
+## A shot to try
+
+Let a lit object travel from a black mass into a patterned middle tone. Retain a narrow solid outline at the crossing. Check each held frame at native pixel size for crawling dots.
+
+## Between shots
+
+Break the dark edge into a fixed two-ink dither. Use the last solid patch to hide the change of viewpoint and hold the clue steady when it clears.

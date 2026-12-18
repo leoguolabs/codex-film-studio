@@ -29,3 +29,12 @@ html[lang=ja] h2,html[lang=ja] h3,html[lang=hi] h2,html[lang=hi] h3{font-style:n
 .credits{max-width:960px;padding-block:8vh}.credits h2{margin:30px 0}.credits h3{font-size:28px;margin:30px 0 12px}.credits p{margin-block:8px}.credits li{padding-block:4px}.credits li a,.credits p a{text-decoration:underline;text-underline-offset:3px}
 
 .lamp{opacity:var(--lit,1)}
+
+@media (max-width: 590px) {
+  .mast .brand { white-space: nowrap }
+  .mast nav { gap: 8px }
+  .sound.wrap { grid-template-columns: minmax(0, 1fr) }
+  .deck-top { gap: 12px; flex-wrap: wrap }
+  .deck-top > select { max-width: 100% }
+  .deck audio { min-width: 0 }
+}

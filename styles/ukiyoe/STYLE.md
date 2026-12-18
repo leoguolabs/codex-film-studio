@@ -16,3 +16,11 @@ Keep the contour of an enlarged object crisp by drawing its paths at the scale o
 At the held peak, check the whole frame again at thumbnail size. The thing that crosses the border should still read in silhouette from across the room. Anchor it to something the viewer already saw in the previous view. Keep the person or object receiving the impact visible until the camera moves closer.
 
 Draw every illustration in code, including the cast, props, locations and textile motifs. Keep the facial contour, eyes, mouth and hair together in a rigid head drawing. Articulate arms and hands independently with fixed bone lengths. Check facial shape over a full gesture and in the encoded film after accounting for camera motion. The starter’s PERFORMANCE-AND-MUSIC.md explains the drawing and sound workflow. Credit the actual music source on the showcase and include a score-only player.
+
+## A shot to try
+
+Lay one long diagonal across the print. Move a small foreground detail against the diagonal and let a distant shape repeat its curve. Keep the key block fixed while the colour blocks arrive.
+
+## Between shots
+
+Carry the crest of a wave across the join in two registered impressions. Hold the far shore level, then introduce the next moving foreground mark.

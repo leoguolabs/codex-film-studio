@@ -15,3 +15,11 @@ When the subject has few source objects, make their metadata do some acting. A s
 At a decisive contact, inspect the last still frame, the first two attack frames and the settling exposure side by side. When many small sources travel at once, let a short bloom identify the emitting control and draw tapered trails from their actual paths. The brightest point of the attack should have the same position as the operation in the preceding shot.
 
 For the interface soundtrack, distinguish the frame of the press, the motion and the landing. Follow the production kit’s FOLEY.md to mark a recording, vary repeated contacts and check the final mix against picture.
+
+## A shot to try
+
+Place the first active mark in an otherwise quiet field. Let the response travel through the interface to a distant edge. Fade the supporting marks down once the changed state can stand on its own.
+
+## Between shots
+
+Grow a dark rounded window from the focus of the last gesture. Hold the first interface state still as its outer corners settle.

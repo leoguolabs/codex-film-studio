@@ -1229,3 +1229,14 @@ audio {
     transition-duration: 0s !important;
   }
 }
+
+/* Continue the map's axonometric grid behind the water system. */
+@media screen and (min-width: 960px) {
+  .pinned .hero-spread { grid-template-columns: minmax(0, 1.42fr) minmax(0, .73fr) }
+  .hero-spread .map-figure {
+    grid-area: 1 / 1;
+    background-image: repeating-linear-gradient(30deg, #31676112 0 1px, transparent 1px 25px),
+      repeating-linear-gradient(-30deg, #31676112 0 1px, transparent 1px 25px);
+  }
+  .hero-spread .hero-copy { padding-left: 2vw }
+}

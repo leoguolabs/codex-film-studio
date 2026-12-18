@@ -154,7 +154,6 @@ def local_video_overrides(root, catalog, media_root=None, retained_root=None):
         for video in bundle['videos']:
             relative = 'media/' + video['name']
             route = prefix + relative
-            replacements[video['url']] = route
             aliases = [relative, video['name']]
             aliases.extend('media/' + film['id'] + '.mp4' for film in films
                            if film.get('file') == video['url'])
@@ -168,6 +167,7 @@ def local_video_overrides(root, catalog, media_root=None, retained_root=None):
                                 digest.update(chunk)
                         if digest.hexdigest() == video['sha256']:
                             files[route] = path
+                            replacements[video['url']] = route
                             break
                 if route in files:
                     break

@@ -47,3 +47,11 @@ For different subjects, compare the style: card geometry, hierarchy, line treatm
 Inspect native-resolution dense frames and transition intervals in addition to thumbnail coverage. Record which frames were visually inspected, which were only decoded, which playback intervals were checked, and whether audio was perceptually heard. Repair concrete findings, then recheck the encoded replacement. Keep final media, source data, voice recordings, provider details and acceptance records outside this library.
 
 This package includes a blank chart authoring contract, executable renderer and review toolkit. It contains no finished film, subject data, narration or composition.
+
+## A shot to try
+
+Reserve a clear patch above the turning point. Let a label coast a little beyond its anchor and glance back while the measured vertex stays exactly on its value. Return the leader to rest before the next number appears.
+
+## Between shots
+
+Carry the slope of a finished gesture into a rising edge. Clear the old axes completely before the new scale appears. Use this only between charts.

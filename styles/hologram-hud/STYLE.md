@@ -62,3 +62,11 @@ and contact sheets describe their own scope; they do not prove perceptual identi
 This package supplies a mesh renderer, a visual guide and blank authoring inputs. The published
 film is separate from the reusable package. The sample's retained source and
 assembly require separate access for exact replay. See [provenance](PROVENANCE.md).
+
+## A shot to try
+
+Hold the projection in one place while a single bright contour travels from the outer housing to a hidden junction. Dim the surrounding mesh at the junction and attach a short leader just after the contour stops.
+
+## Between shots
+
+Sweep a pair of scan lines out from the centre of a frozen projection. Lock the next outline to the same reticle before the readouts return.

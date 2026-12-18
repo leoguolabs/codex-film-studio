@@ -15,3 +15,11 @@ For sound, keep voice, score and Foley on separate stems. Spot takeoff, paper co
 Check the actual encoded still at the opening, the busiest handoff and the widest view. A sign at the edge needs room for its last letter. Set the receiving actor a little to the side of the mechanism so its body leaves the outlet and the printed list visible. In the wide, enlarge the title in its reserved area and check the gap between adjacent actors.
 
 Test the inks under the production light. Give the broad paper surfaces a pearl or cool near-white base, then use the saturated colour on the moving item, route, badge or active control. A warm lamp over cream board plus a coloured post grade can tint the entire frame. Sample decoded luminance and saturation across both the close views and the wide, then inspect the contact in motion. Report exhaustive machine measurements and the actual visual review separately.
+
+## A shot to try
+
+Stage the handoff along a seam between two paper stations. Use the small step in thickness to lift the moving token. Let the cast shadow narrow again just as the token meets the receiving surface.
+
+## Between shots
+
+Slide three offset cards into the light in route order. Let their corners overlap and align the next station to the last card edge.
