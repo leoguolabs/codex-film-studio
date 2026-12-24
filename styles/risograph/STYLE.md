@@ -10,6 +10,13 @@ Compose the music in layers. Leave the first impressions of feed and drum expose
 
 In the first blue view, set a strong middle distance and keep the protagonist legible as a single silhouette. When the second plate arrives, leave whole patches of paper and blue showing between the yellow shapes. For the third plate give pink its own large field in the scene. Balance deep mixes with clean solid ink. Mark consecutive frames at the physical hand-off and keep the receiver grounded. Compare the size of the blue, yellow and pink areas and the actual speed of a lateral move in the encoded film. Keep previous and subsequent spaces physically connected across a reaction.
 
+## Picture and sound together
+
+Keep the offset of the inks attached to the print as it moves. Give the roller a brief
+uneven run, the second plate a smaller contact and the finished impression one clean
+pause. Play a short syncopated figure against the mechanics, leaving the offbeat
+available for the character’s reaction.
+
 ## A shot to try
 
 Hold the paper against a fixed registration mark. Print the palest field first and save the darkest key for the deciding gesture. Use one overlap to make a third colour that belongs to the action.

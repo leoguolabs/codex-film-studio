@@ -12,6 +12,13 @@ Use a lightly syncopated mallet and pizzicato score around 120 bpm. Reserve brig
 
 When a measured object is small, enlarge the working view during the proof and hinge its supporting plane into a bench-edge ruler. Size that plane against the edge of the frame. During a through-colour change, keep the chosen ink point on screen for every intermediate zoom frame. Interpolate its screen position, then solve for the camera centre at each magnification. Inspect the two frames on either side of the cut.
 
+## Picture and sound together
+
+Give each moving primitive a stable tone colour. Use a muted tap for first contact and
+leave the path between contacts quiet enough to count. Align the strongest beat with the
+geometric result. Check the starting and finishing vertices against the same grid, then
+let the voice alone carry the formula.
+
 ## A shot to try
 
 Give a circle and a straight edge a shared tangent. Let the circle roll one measured interval, stop it at a second tangent and leave the construction visible for the viewer to compare.

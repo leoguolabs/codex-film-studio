@@ -14,6 +14,13 @@ Calibrate the encoded picture. The distributed static Jost instances keep all no
 
 For a sound revision, follow SOUND.md in the starter. Map the frame of each clasp, weight transfer and release. Edit the generated performance around the spoken words and retain its original download. Check the compressed picture packets and the remixed film alongside its score and effects auditions.
 
+## Picture and sound together
+
+Hold both ends of the working arm on the same object through its turn. Use the sound of
+the object taking weight to explain a transfer, with an audible gap before the next
+figure moves. Let the facilitator count at speaking distance. Keep adjacent figures
+apart by at least a visible sliver of background in the final wide.
+
 ## A shot to try
 
 Hold the line of action through the shoulders, hips and planted foot. Let the next figure take the load before the first one lets go. Freeze the handoff and check the point of contact at small size.

@@ -13,3 +13,10 @@ Check the prop at 60 pixels, the title at actual resolution and the reading band
 For a mechanical subject, keep the actual junction visible during contact, then return to the silhouette and its surroundings. Check an extended close-up sequence as a group. If the object hides the field for several beats, change the camera scale or give related operations short coloured cards. When a payoff calls for a wall, design its second dimension and animate rows registering in sequence. If a displayed number counts physical items, draw that many and verify the arithmetic.
 
 For the release mix, follow [Scoring a moving sign](SOUND.md). Keep draft percussion separate from the retained performance and the recorded contacts.
+
+## Picture and sound together
+
+Silence the film and count the actions from the silhouettes. Use one short sound per
+consequential movement, matching its weight to the area that moves. When direction
+alternates, keep the contact sounds equally clear in mono and give each side a slightly
+different colour. Hold the resolved sign through the last release.

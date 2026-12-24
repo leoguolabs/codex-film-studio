@@ -36,6 +36,13 @@ Index decoded frames by presentation timestamp. Preserve holds and dark transiti
 
 Inspect contact, silhouette, local lighting, pose changes, foreground occlusion and camera speed in the paired pictures. Examine quiet holds as well as the largest numerical differences. Play corresponding passages side by side at their native frame rates and hold the shorter one on its last frame. A phase-aligned frame map also lets the director inspect how light, silhouettes and drawing pressure change through a gesture. Inspect the finished sound around picture contacts. A color match cannot certify the performance. Keep the source hashes, first-pass defects, repair evidence and final comparisons in the external production.
 
+## Picture and sound together
+
+Place the speaker close, as if reading across a table. Let the border stay still long
+enough for the illumination to lead the eye into the miniature. Bring the distance of
+the represented landscape in on the first moving gesture. Clear space around a repeated
+call and allow the return to fade before the page changes.
+
 ## A shot to try
 
 Send a small figure up the tilted ground towards a tall upright shape. As the figure crosses its shadow, open the pose into profile. Hold a single flat colour behind the face for the decisive look.

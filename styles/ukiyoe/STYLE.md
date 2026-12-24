@@ -17,6 +17,13 @@ At the held peak, check the whole frame again at thumbnail size. The thing that 
 
 Draw every illustration in code, including the cast, props, locations and textile motifs. Keep the facial contour, eyes, mouth and hair together in a rigid head drawing. Articulate arms and hands independently with fixed bone lengths. Check facial shape over a full gesture and in the encoded film after accounting for camera motion. The starter’s PERFORMANCE-AND-MUSIC.md explains the drawing and sound workflow. Credit the actual music source on the showcase and include a score-only player.
 
+## Picture and sound together
+
+Preserve the key block through the darkest wash. Carry a breeze or water bed past the
+plate boundary and punctuate the first physical response with a dry, close recording of
+its material. Leave a gap in the plucked melody for the eye to follow a curved gesture
+through the print. Let the sound settle before the seal.
+
 ## A shot to try
 
 Lay one long diagonal across the print. Move a small foreground detail against the diagonal and let a distant shape repeat its curve. Keep the key block fixed while the colour blocks arrive.

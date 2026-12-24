@@ -38,6 +38,13 @@ Export the blade contour, rail deflection, joint positions and loose cloth from 
 
 For a landing the viewer can inspect, crop consecutive presented frames around the first visible blade contact. Pair them with the waveform decoded from the same final movie. Centre the strip on contact, mark the measured instrument attack separately, and let a pointer or arrow key advance one frame at a time. Keep the music player and both film editions from playing over one another.
 
+## Picture and sound together
+
+Mark the musical pickup, downbeat, suspension and cadence on the same clock as the run.
+Keep the lead visible through the change of slope. Let the object reach contact at speed
+and recover across the following notes. If a musical attack moves, place the physical
+sound on the contact and edit the accompaniment around that evidence.
+
 ## A shot to try
 
 Find a gesture with a clear high point and a distinct landing. Let the line rise into the high point, leave a small interval of air, and place the landing exactly on the corresponding note.

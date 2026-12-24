@@ -33,6 +33,13 @@ generic icon grids and dense writing without reading time.
 The included sample is a 3-minute film and a 12-minute edition of the same
 story. See [CREDITS.md](studio/CREDITS.md) for sources and licenses.
 
+## Picture and sound together
+
+Begin the stroke with the nib shadow and the first dry scrape on the same drawing. Build
+a quiet run of felt against enamel for a word, clearing the sound when the hand lifts.
+Let the speaker finish the thought in that gap. A wider camera should reveal old ink
+under the new line and put the marker farther from the microphone.
+
 ## A shot to try
 
 Leave a palm of clean board between two drawings. Come back to that gap after both are familiar and draw the shortest line that changes how they read together. Settle the camera before the nib arrives.

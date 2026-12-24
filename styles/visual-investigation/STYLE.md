@@ -32,6 +32,13 @@ At small viewing sizes, the feature may disappear in a wide shot while the obser
 
 On the duration board, use the upper half for substantial records and the lower third for one legible moving clock. At the closing map, preserve space for a locator left, a larger mechanism or offset right, and small evidence frames underneath. Carry every leader from an actual image feature into the one conclusion being measured. An angular fraction, distance or duration can use a counting grid when its unit and fractional remainder are explicit.
 
+## Picture and sound together
+
+Lock a reference point to the evidence before enlarging a detail. Let the last audible
+texture of the original recording carry into the hold, when one exists. Use a quiet
+editorial tick for the measurement and give the source, uncertainty and result a clear
+voice. Leave silent source images free of invented location claims.
+
 ## A shot to try
 
 Begin with a complete source image and a visible credit. Mark two stable landmarks, then bring the second view into register on them. Give the viewer one unobstructed look at each original before adding interpretation.

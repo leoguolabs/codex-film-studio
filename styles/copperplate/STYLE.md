@@ -12,6 +12,13 @@ Check where the blade hides its own groove on a straight contour. A shallow turn
 
 For an instrumental score, retain the generated performance and its prompt. Place recorded tool and paper contacts against picture frames, give spoken cues space, and verify the exported audio against the approved picture. The starter’s SOUND.md describes the edit and its inputs.
 
+## Picture and sound together
+
+Protect the fine crosshatch around a bright edge, even under the loupe. Start with the
+sharp bite of the point and lower the friction as the eye follows the contour. Let
+heavier paper lift away to uncover the proof. A sparse instrumental answer can enter as
+the first tint touches an area that was previously white.
+
 ## A shot to try
 
 Build one curved surface from widely spaced strokes. Deepen the shadow with a second family of finer lines and lift the point before the highlight. Show the reflected impression long enough to see the reversal.

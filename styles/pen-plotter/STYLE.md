@@ -10,6 +10,13 @@ Build a new sparse instrumental and drive machine sound from the actual edit. Le
 
 For the rack, carriage and moving nib, follow the [recorded plotting-bench Foley guide](starter/SOUND.md).
 
+## Picture and sound together
+
+Follow the carriage with one continuous mechanical pass and let a short pen-down contact
+start the wet line. Keep the pauses audible between separate paths. Use the sound of the
+pen lifting to reveal an intersection or repeated phase. The final overview should
+preserve the narrowest blank strip between adjacent traces.
+
 ## A shot to try
 
 Show a real pen lift over a short travel move. Let the shadow separate from the tip and close again at the new start point. Resume the line only once the tool has touched down.

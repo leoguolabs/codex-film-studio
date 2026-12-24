@@ -14,6 +14,13 @@ Review the entire actual encode. Look at the arrival and release of each hand, a
 
 In the graded stage, compare the face white, the shoe black, and a large patch of wall while the action is running. If the set and actors merge into one tan value, darken the furniture and backdrop in their painted layers and keep the ivory face distinct. The projector includes an optical contrast pass. Let a darker action insert isolate a fast small object, with the pursuer in a separate plane or an answering shot. In an ensemble, reveal downstage performers at a larger scale and keep the result of the gag visible above their heads. Attach the iris hand through the same arm rig all the way to the closing edge.
 
+## Picture and sound together
+
+Decide how many drawings the elastic action needs before asking the band for a tempo.
+Land an instrumental accent on the extreme pose, then give the rebound to a real prop
+sound. Keep a thin gap between overlapping limbs even at maximum stretch. Leave the held
+look after the gag long enough for the laugh.
+
 ## A shot to try
 
 Wind up from the planted feet through the hips and shoulders. Send the loose wrist around last, hold the contact for a readable drawing, then let the elbow unwind while the feet stay put.

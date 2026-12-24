@@ -17,6 +17,13 @@ During calibration, compare the actual width of every printed sign with its boar
 
 For moving mechanisms, [Sound at the workbench](starter/FOLEY.md) explains how to align an attack inside a field take, carry its texture through a camera move and leave the release audible beneath speech.
 
+## Picture and sound together
+
+Follow one item into a station and keep its identifying detail visible at the exit. Make
+the conveyor a stable background, then bring the local clamp, tool and release into
+focus in their mechanical order. Let a change in the product alter the rhythm. A
+bottleneck should be easy to hear while the other stations continue.
+
 ## A shot to try
 
 Put a short empty belt between two busy stations. Let one piece cross that gap alone, change at the next station, and stay recognizable by a small persistent mark. Keep the return path visible.

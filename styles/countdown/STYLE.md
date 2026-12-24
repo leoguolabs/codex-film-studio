@@ -20,6 +20,14 @@ Prefer the actual live track for location, tension and timing. Put recorded/auth
 
 For a skill-only transfer, start a fresh production context with this skill and its empty kit. Pick an independently researched event. Save and hash its first encoded film before comparative material enters the workspace. Decode every reference frame and every delivery frame in presentation order and compare corresponding event-relative moments in both directions. Use clocks, seam positions, moving-panel paths, active pictures, flags, headers and caption activity as evidence. Inspect moving transitions, selected actual-size frames, source framing, speech and readability as separate checks. Keep first and repaired versions plus the diagnostic record. Describe any remaining difference explicitly.
 
+## Picture and sound together
+
+Write down the frame of physical zero and the times of the broadcast call and any
+delayed reply. Keep all three in their own positions. Let the original location run
+beneath an editorial count, clearly labelled on screen. Pull the music away just before
+zero, then verify the countdown against the first visible change and listen for the real
+call afterwards.
+
 ## A shot to try
 
 Keep the event clock and the consequential detail visible together. Hold the camera over the last interval. Allow the first visible change to land on its source timestamp, even when it falls after zero.

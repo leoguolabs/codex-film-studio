@@ -11,3 +11,10 @@ The five focus planes in nocturne.py blend fine points into distance discs by li
 For the score and Foley, choose a musical figure that can change after the picture's turn. Retain the original instrumental WAV, its brief and the source offsets for each cut. Spot the pickup, takeoff, impact and settle at the frame they occur. Track a repeated effect to the physical movement, reduce it when the motion glides, and shorten a bright metallic decay if it masks the next spoken consonant. Compare a first and revised cue both isolated and with speech. Preserve separate effects, score, voice and final mix plus subtitle timings.
 
 For an independent transfer give a fresh author only the dedicated skill and blank kit. Preserve the first finished encode and its hash. Afterward, scan each presentation frame in both directions, matching the function and phase of corresponding scenes. Recheck the outliers at normal speed, particularly geometry, transition speed, and whether the same light stays with its moving object.
+
+## Picture and sound together
+
+Keep a dark interval between points so a change of density reads as motion. Let the
+wider night continue across a change of focus, then bring one near wing or leaf into the
+foreground as it crosses the lit plane. Hold the upper instruments back until the points
+gather. A lone flash can remain completely silent.

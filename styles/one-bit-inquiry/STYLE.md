@@ -30,6 +30,13 @@ For a generated score, preserve the provider's original performance, prompt and 
 
 A new subject can share the reference's progression from approach to discovery, recollection, documentary evidence and resolution. Identify the actual roles in the source. Compare each corresponding interval at the same phase. Include title holds and silent intervals in coverage. Report palette, lit area, edge texture, movement, cut placement and scale alongside visible differences. Give any count of examined pictures its viewing size. An aggregate distance cannot establish a perceptual percentage.
 
+## Picture and sound together
+
+Protect one-pixel breaks and the shape of the pointer in the darkest room. Let the
+location hold while the witnesses change. Keep their distances and pauses distinct. Give
+a single mechanical response to a successful inspection. If the clue is a missing sound,
+establish the expected rhythm first and leave that space completely free.
+
 ## A shot to try
 
 Let a lit object travel from a black mass into a patterned middle tone. Retain a narrow solid outline at the crossing. Check each held frame at native pixel size for crawling dots.

@@ -14,6 +14,13 @@ For a boat or railing, separate the upright back from the near hull or rail. Pla
 
 For a night ending, bring small stars up in separate beats, let one larger star catch the last musical accent, and hold its glow before the page darkens.
 
+## Picture and sound together
+
+Keep the foot of a tab fixed and its shadow attached while the printed object rises. Use
+the hinge of the book as the low sound, the travelling fold as the middle and a tiny
+stop as the upper contact. Leave a page’s atmosphere running until the next spread has
+caught the light.
+
 ## A shot to try
 
 Begin along the fold at eye level with the paper tabs. Raise a near piece and let its shadow climb the wall of a second piece. Pull back only after both feet have settled on the sheet.

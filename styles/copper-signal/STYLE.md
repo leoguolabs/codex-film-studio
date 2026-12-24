@@ -10,6 +10,13 @@ Inspect a thumbnail with all labels hidden. A pale outline on unbroken green can
 
 Frame the loupe around both working ends of the part. A crop showing only parallel strokes loses its silhouette. In a matched-hole transition, grow the plated rim and shaded bore around the world-space drill centre, hold registration through the darkest frame and give the opening on the return side enough time to read. Check the six frames before and after each extreme at full frame rate.
 
+## Picture and sound together
+
+Trace the active route through the return contact, keeping the rest of the board dark.
+Give the source pulse, switch and readout distinct audible weights. If an interval or
+frequency is scaled into human hearing, record the scale and make the illustration
+explicit. Check a repeated output with measured event times before adding music.
+
 ## A shot to try
 
 Bring the pulse to a junction where both possible paths are visible. Hold the board still and let the selected branch light from the junction outwards. Keep the inactive copper visible in reflected light.

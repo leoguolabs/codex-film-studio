@@ -10,6 +10,13 @@ The bundled renderer fixes the physical materials: warm dot paper, charcoal-colo
 
 Record short English spoken lines early. A whole spoken sentence should fit on the bottom slip; break a long sentence at a natural breath. Space pen strokes and reading holds against the measured line clock. Begin with room for the dry pen sound; a sparse wooden mallet, plucked bass and bell arrangement can enter with the question. A glint at a reveal or a rolled chord at the pullback gives the music somewhere to go. Export the music and pen separately for review.
 
+## Picture and sound together
+
+Keep the reader’s route visible through a dense patch of notes. Group pen sounds by
+thought, rest over the connecting arrow and let the object being explained supply the
+foreground sound. If the voice and material already carry the beat, keep a deliberate
+stretch of the score empty. Test the smallest label at phone size.
+
 ## A shot to try
 
 Draw a small anomaly inside a familiar outline. Leave a loose loop around it, then follow the loop’s tail to a second observation elsewhere on the sheet. Pull back until the path can be read in one glance.

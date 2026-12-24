@@ -16,6 +16,13 @@ For a matched push, land the outgoing pose by the last encoded frame and hold th
 
 Move in to read the actual measurement and calculation, pull out when the audience needs to compare, and go close again for the result. Check the settled framing after the camera reaches the edges of the paper. Small scraps of a neighbouring word can survive a mathematically centred move. Draw an underline from the measured beginning and end of its word. Leave a little paper between the letters and the oval that encloses the final answer. Add the small handwritten production credit during the last full-sheet hold.
 
+## Picture and sound together
+
+Preserve the ink pool on the first point of contact. Give a continuous contour one soft
+marker sound, easing off under a calculation. Match the next sheet’s common line before
+the corner starts to peel. Carry the paper crackle into the turn, clearing it in time to
+hear the first word of the new question.
+
 ## A shot to try
 
 Start with one broad, pale shape and leave a sliver of paper along its working edge. Close that gap with a decisive dark contour. Hold the finished outline while the tip moves off the page.

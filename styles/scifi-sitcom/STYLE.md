@@ -139,6 +139,14 @@ Silence is a compositional choice. When a joke needs a clean stop, cut both the
 music and its tail deliberately; retain only the room sound that serves the beat.
 Do not infer that ASR agreement or unclipped samples proves a pleasant voice or mix.
 
+## Picture and sound together
+
+Read both sides of the exchange together before locking the mouths. Leave the second
+actor a chance to react on camera while the first finishes. Keep the room’s electrical
+hum in place across reverse angles. Let a portal swallow the last part of the room tone
+and reveal a new acoustic space on the far side. Keep the reaction face clear of the
+light spill.
+
 ## A shot to try
 
 Put both reactions in one wide shot. Let one performer finish a busy repair while the other follows a single loose part with their eyes. Hold the second face for one silent beat after the noise stops.

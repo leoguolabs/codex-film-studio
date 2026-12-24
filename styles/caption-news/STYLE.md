@@ -60,6 +60,13 @@ actual playback and listening separately from automatic frame analysis.
 This package contains no prior story, cast, source footage, brand asset or
 accepted delivery. New subjects require their own evidence and assets.
 
+## Picture and sound together
+
+Plan the breath before the line break. Keep the active words clear over the most
+luminous footage and avoid a competing accent at the bottom edge. Let the sound of the
+incoming location arrive under the departing picture when the coverage supports it. Keep
+dates, attribution and the first syllable of a quotation above the accompaniment.
+
 ## A shot to try
 
 Give the subject a clear eyeline into an empty column. Set the key phrase there on two stable baselines. Bring in the verb on the visible action and leave the completed phrase intact through the next breath.

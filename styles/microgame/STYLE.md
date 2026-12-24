@@ -114,6 +114,14 @@ native-size critical details, normal-speed playback and final-file audio. Record
 the size at which frames were inspected. Contact-sheet generation is not visual
 review. No metric or checklist establishes 100 percent perceptual identity.
 
+## Picture and sound together
+
+Follow the moving sprite with your eyes through the final two frames of a challenge.
+Place a small contact at the input and a different pitched answer on the first visible
+consequence. Leave space after a missed action so the setback reads clearly. Thin the
+arrangement before a spoken instruction, then restore the same tempo at the next
+playable instant.
+
 ## A shot to try
 
 Place the target where the command leaves the eye. Give the object one readable windup, one committed trajectory and a held result. Try muting the command and checking whether the successful contact still reads at thumbnail size.

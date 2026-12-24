@@ -7,3 +7,10 @@ A 1920 × 1080, 24 fps vector display carries the image. Use a green-black, soft
 Use one mathematical model for the curve, its moving tip, the numbers and the signal sound. Where a high frequency needs slow motion or a different timebase, label the change. Project coordinates, axes and grid with the same lens and keep line widths and letters fixed in screen pixels. Change the division readout to match the visible spacing. A tenfold move needs intermediate grid levels. Hold a measured verdict for at least one spoken sentence. Inspect the caption well, fast crests and end of the power-down in the encoded picture.
 
 Give a switching relay, a knob detent, and a cursor lock different attacks. Leave a hole in the score when the instrument stops. Generate the requested score with the specified service, retain its playable recording and cut it to picture. Keep a first and revised Foley stem. Check cue timing, voice-to-music clearance and final encoded loudness separately from listening.
+
+## Picture and sound together
+
+Keep a thin bright core and a dim trace behind it. For an audible demonstration, measure
+the recorded tones or pulse intervals and reserve that stretch of the mix for the
+phenomenon. Check again after dynamics processing and encoding, including a mono fold.
+Let the cursor wait for a complete cycle before the explanation resumes.

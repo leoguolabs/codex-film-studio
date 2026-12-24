@@ -12,6 +12,13 @@ For a skill-only production, start a fresh context with this kit and a blank ext
 
 Check the approach to a macro shot in consecutive frames. Once the tracking object fills the screen, mute large nearby machinery while preserving the object's actual projection. On release, pull back around that point before moving the camera centre. Put a waiting carrier beside the worktable or dock with visible clearance. Bring the carrier into the shot at a scale at which its handle, wheels or attachment is readable. During colour isolation, inspect screen-space figures as well as shaded solids. Register each end-legend count against the modeled objects. A wide title can belong to a real sign, plaque or platform anchored in the geography.
 
+## Picture and sound together
+
+Keep the traveller’s footprint and shadow on a single ground plane through a turn. Allow
+the room around the destination to enter just ahead of the arrival. Pan the moving prop
+mildly with its route while the voice stays centred. Play a distinct, quiet handoff at
+the receiving desk and let a return take its own time.
+
 ## A shot to try
 
 Take the marked traveller behind a low roof for a beat. Keep the entry and exit visible together and maintain the same ground speed through the occlusion. Allow the route to read again before turning.

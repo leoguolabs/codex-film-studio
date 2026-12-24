@@ -48,6 +48,13 @@ Inspect native-resolution dense frames and transition intervals in addition to t
 
 This package includes a blank chart authoring contract, executable renderer and review toolkit. It contains no finished film, subject data, narration or composition.
 
+## Picture and sound together
+
+Put the comic delay in the token’s eyes or label while its anchor continues to follow
+the data. A short dry accent can follow a verified crossing. Hold the grid still and
+leave the next beat empty for the audience to read the new order. A missing observation
+calls for a visible gap and a rest.
+
 ## A shot to try
 
 Reserve a clear patch above the turning point. Let a label coast a little beyond its anchor and glance back while the measured vertex stays exactly on its value. Return the leader to rest before the next number appears.

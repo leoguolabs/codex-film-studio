@@ -73,3 +73,10 @@
 ## 镜头衔接
 
 用指尖的位置对准放射纹的中心。最后一束颜色铺开时，让下一个动作先露出清楚的剪影。
+
+## Picture and sound together
+
+Time the comedian’s intake of breath to the preparation pose. Use a short muted brass
+answer or one dry prop accent on the recoil, then give the listener the full reaction
+hold. Preserve the variation of ink against painted flats and check the shape of the
+eyes on the fastest drawing. A blink can deliver the second half of a joke in silence.

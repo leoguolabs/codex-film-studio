@@ -79,6 +79,13 @@ The style vocabulary is informed by LemoLab's
 with Ben-Day dots, offset printing and the case-file framing device as visual
 references. See [PROVENANCE.md](PROVENANCE.md). Retain licenses when adapting code.
 
+## Picture and sound together
+
+Keep registration marks still while the crop moves through a printed subject. Start a
+close microphone on the folder hinge, add a short dry card slide, then let the voice
+read the detail without a pulse underneath. Choose a single stamp for the decisive
+finding and leave the screen dots sharp through the hold.
+
 ## A shot to try
 
 Frame a source detail at the edge of a fold. Flatten the sheet until its two halves register and then add one spot-colour mark. Leave the original lettering and its surrounding line visible.

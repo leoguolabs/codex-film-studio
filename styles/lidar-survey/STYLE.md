@@ -82,6 +82,14 @@ occlusion and undistorted measurement. Watch the transitions and complete camera
 route at normal speed. Listen to voice and mix separately. Report the actual
 review coverage; rendering or generating a contact sheet is not visual review.
 
+## Picture and sound together
+
+Retain dim returns around the edge of a sweep and a solid horizon for the next move.
+Narrow the musical register as the scan becomes a section. Let a soft editorial cursor
+mark a measured boundary, then leave the scale reading alone with the voice. Identify
+any sonification and preserve the distinction between observed returns and
+interpolation.
+
 ## A shot to try
 
 Hold an oblique view across two depth planes. Thin one return class while leaving a recognizable edge in the other. Settle the points before the next orbit and preserve unsampled gaps as gaps.

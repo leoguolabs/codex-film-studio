@@ -14,6 +14,13 @@ For a follow shot, identify the moving object and the background at a second dep
 
 On the showcase page, give the music its own visible section. Identify the generator or performers actually heard, retain the brief and original recording, and show where the recording enters and leaves the film. Present the uncut recording and the picture-timed effects separately. Use field recordings appropriate to the location and small, timed Foley gestures for visible contacts. When matching another film’s sound, compare the narrator’s pace and pauses, the level of both music and ambience under speech, and the timing of visible contacts. Carry those relationships into the new setting with its own music and recordings. Check speech and pauses separately. Listen in the narration mix when a listening interface is available.
 
+## Picture and sound together
+
+Keep a little tooth in the palest shading when the camera comes close. Hear the pencil
+land, drag gently across the grain and lift between groups of hatching. Let the drawn
+landscape enter through that last gap. A restrained woodwind phrase can carry the eye
+from the close study back into depth while fine graphite edges remain still.
+
 ## A shot to try
 
 Move from a broad patch of crossed strokes to a small contour where the paper tooth is still white. Carry one unbroken coloured line through the move and stop close enough to see its varying pressure.

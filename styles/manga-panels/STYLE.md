@@ -14,6 +14,13 @@ At a chapter reveal, lay the widest English title and the keyed silhouette toget
 
 For a final sound pass use the material Foley guide in the copied kit (FOLEY.md). Check the count and timing of the contacts at full speed and in the encoded mono fold.
 
+## Picture and sound together
+
+Let an off-panel call cross the gutter before the listener turns. Keep the next close-up
+absolutely still through the recognition. Bring the paper grain and black reserves into
+balance before adding the single spot ink. Put weight into the source of the printed
+sound effect and clear the music for the action that earns the widest panel.
+
 ## A shot to try
 
 Give the eye and the hand separate panels. Carry the gaze across the gutter towards the contact point. Let the hand break the border on the hit, then spend a full beat on a silent reaction.

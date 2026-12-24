@@ -22,6 +22,13 @@ Record dry English narration first. Give the performer a clear end to each thoug
 
 For effects, use the [frame-spotted Foley guide](starter/FOLEY.md). Mark when paper releases and props take weight. Follow the visible return stroke for repeated mechanisms and the camera position for passing objects. Keep the effects-only audition, source credits and listened or measured review scope.
 
+## Picture and sound together
+
+Use separate recordings for the turning paper and the object pictured on it. Let the
+prop’s shadow close the gap on the strike. Hold the changed map or sign through the date
+and leave the next beat for the character’s reaction. A clipped bass figure can carry
+the humour while the facts stay clear.
+
 ## A shot to try
 
 Fit a small physical action into the margin of a larger map. Use the same geographic landmark in both. Let the reaction supply the joke and give the date and source a clear reading hold.

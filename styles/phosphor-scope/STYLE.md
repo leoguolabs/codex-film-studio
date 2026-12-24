@@ -8,6 +8,13 @@ Use one mathematical model for the curve, its moving tip, the numbers and the si
 
 Give a switching relay, a knob detent, and a cursor lock different attacks. Leave a hole in the score when the instrument stops. Generate the requested score with the specified service, retain its playable recording and cut it to picture. Keep a first and revised Foley stem. Check cue timing, voice-to-music clearance and final encoded loudness separately from listening.
 
+## Picture and sound together
+
+Keep a thin bright core and a dim trace behind it. For an audible demonstration, measure
+the recorded tones or pulse intervals and reserve that stretch of the mix for the
+phenomenon. Check again after dynamics processing and encoding, including a mono fold.
+Let the cursor wait for a complete cycle before the explanation resumes.
+
 ## A shot to try
 
 Run one sweep at a constant speed. Freeze the trace with the crossing just off centre and align a cursor to it. Allow the dim afterglow to fall away while the graticule and units remain sharp.

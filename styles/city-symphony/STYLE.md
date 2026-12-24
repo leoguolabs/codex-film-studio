@@ -26,6 +26,13 @@ For a longer story, place a distinct development before the break when the foota
 
 [Music continuity](../../methods/music-continuity.md) covers joins and gain changes before a spoken coda.
 
+## Picture and sound together
+
+Cut on a shared movement in the city and let a single location continue across the join
+for a few frames. Collect distinct near, middle and distant sounds. Pass the rhythm from
+one visible source to another. Protect lighted windows and dark moving figures in the
+same print, then leave enough city air around the final spoken line.
+
 ## A shot to try
 
 Find two real movements at different distances that share a beat. Hold the frame until they coincide once, then stay through the next repetition to let the distance between them become audible.

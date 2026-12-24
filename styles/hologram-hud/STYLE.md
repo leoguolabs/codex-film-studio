@@ -63,6 +63,13 @@ This package supplies a mesh renderer, a visual guide and blank authoring inputs
 film is separate from the reusable package. The sample's retained source and
 assembly require separate access for exact replay. See [provenance](PROVENANCE.md).
 
+## Picture and sound together
+
+Keep the active trace brighter than its persistence, with untouched dark space around
+the smallest value. Use one quiet contact when a control takes effect and a distinct
+return when the state actually changes. Pause the pulse under the operator’s reading. A
+slow stereo movement can follow a tracked object while the voice remains centred.
+
 ## A shot to try
 
 Hold the projection in one place while a single bright contour travels from the outer housing to a hidden junction. Dim the surrounding mesh at the junction and attach a short leader just after the contour stops.

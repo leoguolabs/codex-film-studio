@@ -12,6 +12,13 @@ Review the original frame rate. Inspect full-size macro glass, a moving medium s
 
 In a tight view, ignite an isolated electrode, eye or short detail first. Let the neighbouring glass remain readable in the dark until its own circuit closes. When a close-up turns uniformly coloured, inspect the radius of surface spill separately from the tube's peak. Widen the lens or reduce the longer light lobes before lowering the whole shot. On a low tracking shot, check that the lit pose and its reflection take the same step and that route arrows point in the direction of travel.
 
+## Picture and sound together
+
+Keep the bright core narrower than its halo, with the unlit tube still visible against
+the wall. Start the electrical texture on the first segment that conducts. Let a distant
+street or harbour sound pass behind it and leave one close object in front. Give the
+final lit sign and its reflection a quiet beat together.
+
 ## A shot to try
 
 Begin on an unlit bend close enough to see the glass and clips. Strike one circuit and let the reflected colour reach the wall around it. Pull back only once the live segment has settled to a steady glow.

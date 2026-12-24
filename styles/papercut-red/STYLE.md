@@ -20,6 +20,13 @@ Write sparse English voiceover and leave space for the action. Use an intimate p
 
 Review raw material proofs, encoded action, spoken cues and actual delivery. Pair equivalent visual roles when comparing different subjects. Inspect the release frames around each cut, limb contact, fold edge and held expression individually. Keep machine coverage of every frame and record precisely the visual and listening scope.
 
+## Picture and sound together
+
+Check the narrowest bridge between two red shapes at delivery size. Give a short snip to
+the closing blades, a softer paper slip to the change of grip and a broad rustle to the
+first opening. Keep the newly visible gaps still for a breath and let the air of the
+revealed place come through them.
+
 ## A shot to try
 
 Keep one thin bridge of red paper between two broad shapes. As the fold opens, show the bridge bearing the weight. Let the cast shadow describe the gap before the whole pattern reads.

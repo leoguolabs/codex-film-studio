@@ -12,6 +12,13 @@ For the midnight treatment, compare a small image of the widest shot with the li
 
 For orchestral cues, a real plucked-harp transient and a sustained recorded wind or string can share the original note timeline. The kit accepts licensed pitched samples in audio/instruments/map.json. Keep the original sample origins, recording licences and replayable master with the film.
 
+## Picture and sound together
+
+Retain separate paper planes in the unlit areas and keep the hottest core inside the cut
+edge. Start with a quiet place heard beyond the stage. Move a small physical sound
+towards the listener as its layer crosses the light. Clear a generous space around any
+counted call so the audience can hear each answer.
+
 ## A shot to try
 
 Align two cut openings with a small light behind them. Move the nearer layer just enough to uncover the light. Let the warm rim reach the distant silhouette before it touches the foreground.

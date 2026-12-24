@@ -12,6 +12,13 @@ On the floor, soften the edges of the projected lead before multiplying by sharp
 
 When a river or sky passes behind the action, let its broad field inherit the cobalt lozenges. Describe water with a few shaped ribbons and painted wave marks. A single unbroken sheet of pale colour behind a figure changes the whole window's brightness. Keep enough wall beside a medium action for the travelling beam to remain visible. Reserve the closest framing for the discovery.
 
+## Picture and sound together
+
+Keep the lead in silhouette even when sunlight fills the pane. Give the hall a long, low
+reflection and let one small sound outside the glass cross that reflection as the light
+reaches the floor. Ask the ensemble to sustain through the travelling colour. Leave a
+breath before the last change of light so the new shape can be read.
+
 ## A shot to try
 
 Use two adjacent panes of the same hue at different values. Pass a shaft of light across their shared lead and let one small gesture read first in shadow and then as colour.

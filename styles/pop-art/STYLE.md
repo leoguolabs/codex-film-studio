@@ -32,6 +32,13 @@ Build a small recording palette for the pictured materials. For paper, keep the 
 
 The starter's sound-edit.example.json shows the editing contract. Copy it to sound-edit.json and populate it with the relative paths to the generated performance and recorded Foley, plus source marks and frame numbers. Running sound.py writes separate score, effects, voice and mix stems and a per-contact placement record. The older chart settings produce an arrangement sketch. Compare solo stems and the encoded mix, check the gap, ending, loudness, true peak and dialogue, and document the listening actually performed.
 
+## Picture and sound together
+
+Hold the dot pattern still under a snap in scale. Give each printed pass a different
+stroke length, then cut the groove for a fraction of a beat before the physical payoff.
+Record the object alone and let its full attack survive the burst of lettering. Check
+the separations on the frame where paper and ink are both brightest.
+
 ## A shot to try
 
 Fill the screen with a few oversized dots. Pull out just far enough for them to resolve into a recognizable shape. Give the main pose one hard stop and leave a clean patch for the impact word.

@@ -12,6 +12,13 @@ Use the kit README for the frame, mix and render contracts. Check the actual mov
 
 For a speaking character on a moving platform, evaluate the screen coordinate of the sole through every frame of the move. Draw the sill and the hand tool above the dialogue frame. A recoloured room still needs a practical light source and shadows specific to the hour. Ring or strike cues start at the actual contact frame.
 
+## Picture and sound together
+
+Use the same few instrumental colours to connect a menu decision with its outcome in the
+world. Keep the cursor small in the mix and the material consequence larger. Protect the
+outlines of the walking sprite and keep the floor fixed under its contact pose. For a
+memory, narrow the arrangement along with the palette and return both on the same beat.
+
 ## A shot to try
 
 Leave a single walkable tile between the player and the choice. Use the last step to align the sprite, hold the input pose and change the world on a whole animation tick. Preserve the tile grid throughout.

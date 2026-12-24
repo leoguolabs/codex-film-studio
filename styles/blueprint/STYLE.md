@@ -16,6 +16,13 @@ When choosing a medium view, project the mechanism, its numbered leaders and at 
 
 Spot the pencil, paper and bearing at the scale of the current view. Preserve the silence of a missed contact. Use the [recorded Foley workflow](starter/FOLEY.md) to place the attack on the touching frame and test it under the voice.
 
+## Picture and sound together
+
+Hold the construction line still beneath the moving part. Give the pen a light scratch
+on the cyan surface, letting a deeper physical sound enter as the drawing begins to
+work. Keep dimensions clear at the strongest blue and leave a clean pause for the
+measured result. The return to the sheet can be a single paper sound.
+
 ## A shot to try
 
 Bring a pair of projection lines from one view into another on the same sheet. Leave the crossing visible, add the matching contour, then set the dimension outside both silhouettes.

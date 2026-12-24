@@ -30,6 +30,13 @@ When a marked part passes from one carrier to the next, solve its last position 
 
 Choose distinct face tones for timber, ground, water and the tracked object. In the final wide shot, check that each still reads at thumbnail size against the dotted paper. Water and a blue tracked object can be separated by hue as well as value. Give the opening place-name a plaque on the world plane. Integrate the title into the closing legend and leave room around the full silhouette and its pins.
 
+## Picture and sound together
+
+Keep the active layer clear of the labels on the floors below it. Establish a steady
+background for the whole installation, then move a specific material sound from process
+to process as the camera follows it. Leave the flow visible and the accompaniment spare
+while the narrator states a quantity or direction.
+
 ## A shot to try
 
 Leave a clear space on either side of the transfer point. Follow the marked unit into the station and hold until it emerges in its new state. Let background activity resume once it clears the junction.

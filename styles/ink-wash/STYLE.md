@@ -11,6 +11,13 @@ Keep the voice unhurried. Play separated notes with plucked-string attacks and r
 
 On the decisive beat, anchor the pressure edge at the joint that moves the material. Give the receiving mass time to open after the fast stroke. Align the material recording by its first audible attack. Compare the frozen preparation, the first six frames of the release and the settling mark alongside the full-film frame audit. The starter includes GESTURE-AND-SOUND.md, a loaded brush and a recorded score and foley editor.
 
+## Picture and sound together
+
+Hold the finest dry end of a brush line against unpainted paper. A brush landing can
+precede a quiet spreading wash. Let the real wind, water or animal movement take over
+once the stroke reads as a place. Give the storyteller a close voice and let the melody
+stop before the image dissolves.
+
 ## A shot to try
 
 Give a moving tip a field of empty paper to cross. Hold the body of the brush still for an instant at contact, then lift it quickly. Let the wet margin keep moving after the point has gone.

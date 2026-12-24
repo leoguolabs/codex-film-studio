@@ -12,6 +12,13 @@ Write short spoken English cues and reserve the lower left for captions. Use the
 
 Inspect the encoded opening and each change of scale at full size. Check both sides of the cut for apparent target drift. Check captions, target labels and the field-of-view meter during motion. A comparison with another story is strongest when it matches the same action and also measures every intervening frame.
 
+## Picture and sound together
+
+Carry one recognisable edge across each change in magnification. Narrow or open the
+stereo field as the scale shifts, handing the same phrase between low and high
+instruments. Pause the movement and thin the sound for the comparison. Keep the unit
+visible long enough to repeat the number aloud.
+
 ## A shot to try
 
 Choose a small mark that is barely distinguishable at the opening scale. Keep it in the same part of the frame during the move. At the new distance, give it a familiar neighbour before starting another zoom.

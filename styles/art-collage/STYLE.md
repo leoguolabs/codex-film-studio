@@ -105,6 +105,13 @@ Keep all finished films, story sources, images, sound, provider responses and
 review records in the external project. Contributions back to this library must
 remain useful after replacing the subject, cast, facts, voice and reference.
 
+## Picture and sound together
+
+Keep a paper edge, torn fibre or cast shadow visible across a change of scale. Let the
+room continue under the cut while the scrape moves with the fragment, carrying a short
+rustle over the join. Trade the melody between two instruments as the sources change.
+Lift both out of the way for a dated quotation.
+
 ## A shot to try
 
 Build a shallow gap between two torn edges. Let a cutout disappear behind the first edge and cast its shadow across the second before it reappears. Change the shadow softness with the height of the paper.

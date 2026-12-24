@@ -20,6 +20,13 @@ On a comparison pass, look at the opening before the fill develops. Hold the com
 
 Use [the material sound method](starter/FOLEY.md) to spot field recordings by frame and check the finished mix.
 
+## Picture and sound together
+
+Hold the shared landmark in the photographic layer while its outer shape changes. Let
+one sound from inside that image outlast the first silhouette. Bring in the next
+acoustic space under the overlap and withdraw the earlier sound only when the new scale
+is legible. Preserve dark texture around both bodies during the double print.
+
 ## A shot to try
 
 Choose a quiet part of the outer silhouette for a distant horizon. Wait for one movement inside the exposure to cross a clear interior space. Keep the outside contour legible through the brightest instant.

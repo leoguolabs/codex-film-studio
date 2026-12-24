@@ -11,3 +11,10 @@ Let the monochrome proof settle before placing the washes. Keep thin paper showi
 Check where the blade hides its own groove on a straight contour. A shallow turn exposes both the bright burr and the new dark line. At the colour hold, look for bare paper inside the painted subject. Route leaders around the written notes and let the last voice slip lift before the footer starts cutting.
 
 For an instrumental score, retain the generated performance and its prompt. Place recorded tool and paper contacts against picture frames, give spoken cues space, and verify the exported audio against the approved picture. The starter’s SOUND.md describes the edit and its inputs.
+
+## Picture and sound together
+
+Protect the fine crosshatch around a bright edge, even under the loupe. Start with the
+sharp bite of the point and lower the friction as the eye follows the contour. Let
+heavier paper lift away to uncover the proof. A sparse instrumental answer can enter as
+the first tint touches an area that was previously white.

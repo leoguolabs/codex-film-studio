@@ -31,3 +31,10 @@ Spot the English voice and the visible contacts first. Request a new instrumenta
 Build a small recording palette for the pictured materials. For paper, keep the leading brush and the softer release. For a hard object, locate the sharp contact and the short body resonance. For a fracture, reserve one distinct close sound. Set the source mark on the impact, give it its natural lead and tail, and place that mark on the first contact frame. Record the licence and edit for each source. Use several distinct takes across a chain. Follow the screen position gently and let the last piece settle. Group dense grids into a few audible gestures. Leave empty screen space and arrested motion quiet.
 
 The starter's sound-edit.example.json shows the editing contract. Copy it to sound-edit.json and populate it with the relative paths to the generated performance and recorded Foley, plus source marks and frame numbers. Running sound.py writes separate score, effects, voice and mix stems and a per-contact placement record. The older chart settings produce an arrangement sketch. Compare solo stems and the encoded mix, check the gap, ending, loudness, true peak and dialogue, and document the listening actually performed.
+
+## Picture and sound together
+
+Hold the dot pattern still under a snap in scale. Give each printed pass a different
+stroke length, then cut the groove for a fraction of a beat before the physical payoff.
+Record the object alone and let its full attack survive the burst of lettering. Check
+the separations on the frame where paper and ink are both brightest.

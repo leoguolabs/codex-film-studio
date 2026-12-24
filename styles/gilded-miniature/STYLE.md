@@ -18,6 +18,13 @@ Test the opening pull with a mark at its optical centre. While the scale drops, 
 
 Choose the sound of the object before scoring its reveal. Let a close metal contact read through a short musical breath, then leave room for its decay over the widening painted landscape. For instrumental direction, retained sources, recorded Foley, stem mixing and picture-lock verification, follow [Sound on the painted page](starter/SOUND.md).
 
+## Picture and sound together
+
+Keep the punched marks fixed in the leaf as the highlight travels. Use a low, quiet room
+with a single delicately plucked melody. Let the small creature or instrument inside the
+image produce a recognisable action at normal scale. Resist adding a chime to every
+glint. The brightest flash can pass in silence.
+
 ## A shot to try
 
 Place a hairline of gold along a contour that already reads in pigment. Let the light run along the leaf and go dark at a deliberate break. Keep the underlying face or object completely still.

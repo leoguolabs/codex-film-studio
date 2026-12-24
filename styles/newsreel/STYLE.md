@@ -23,6 +23,13 @@ Create fresh narration and visual inputs for the new subject. Inspect correspond
 
 The package includes an executable material renderer, empty timeline, licensed fonts and shared audio/export pipeline; see TOOLS.md. The interactive page is a separate study. For the original films' exact composition, restore the external source bundle. New subjects require new scenes, sources and sound cues.
 
+## Picture and sound together
+
+Inspect a face in shadow and a bright headline before setting the print contrast. Give
+the commentator a close, steady centre and let a compact brass phrase answer between
+paragraphs. Use projector flutter sparingly at joins. Preserve the room of a real
+archival quote and let its lead-in establish the switch to a different source.
+
 ## A shot to try
 
 Open on the whole archival page with its edge in view. Let the reader find the headline before pushing into the photograph. Keep a date or source mark in the frame long enough to locate the event.

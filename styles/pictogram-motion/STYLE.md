@@ -14,6 +14,13 @@ For a mechanical subject, keep the actual junction visible during contact, then 
 
 For the release mix, follow [Scoring a moving sign](starter/SOUND.md). Keep draft percussion separate from the retained performance and the recorded contacts.
 
+## Picture and sound together
+
+Silence the film and count the actions from the silhouettes. Use one short sound per
+consequential movement, matching its weight to the area that moves. When direction
+alternates, keep the contact sounds equally clear in mono and give each side a slightly
+different colour. Hold the resolved sign through the last release.
+
 ## A shot to try
 
 Test the action with the figures reduced to sign size. Give the moving object a clear lane between two fixed silhouettes. Change its direction at the exact frame another figure takes its weight.

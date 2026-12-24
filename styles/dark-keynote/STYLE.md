@@ -16,6 +16,13 @@ At a decisive contact, inspect the last still frame, the first two attack frames
 
 For the interface soundtrack, distinguish the frame of the press, the motion and the landing. Follow the production kit’s FOLEY.md to mark a recording, vary repeated contacts and check the final mix against picture.
 
+## Picture and sound together
+
+Keep the black field free of noise near the dimmest edge of the window. Let a single
+sound first demonstrate the unresolved state and then return at the visible correction.
+Restrain the bass rise until the interface has settled. Give the value and unit a clear
+reading, with the last digit held still across the musical release.
+
 ## A shot to try
 
 Place the first active mark in an otherwise quiet field. Let the response travel through the interface to a distant edge. Fade the supporting marks down once the changed state can stand on its own.

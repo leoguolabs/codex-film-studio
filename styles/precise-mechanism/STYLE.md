@@ -18,6 +18,13 @@ On the slow contact, let colour recede from the broad driver as the small active
 
 Keep enough colour on the driven partner to distinguish it from the casting. Uncover the joint by sectioning a nearer shell or strip when it obscures the force path. Leave open paper for subtitles. A local feather behind a few words can solve a moving collision. A full-height wash can erase the edge detail that makes the machine legible.
 
+## Picture and sound together
+
+Inspect the first frame that closes the gap between two surfaces. Preserve a thin
+highlight on the moving edge before contact and a readable shadow after it. Let the
+drive run quietly behind the engagement, then carry the actual resonance into the
+release. For slow motion, record the time conversion and label any enlarged sound.
+
 ## A shot to try
 
 Frame input, contact and output together. Run one complete cycle at a readable speed with a fixed witness mark. Return to the same angle at the end so the viewer can count the output displacement.

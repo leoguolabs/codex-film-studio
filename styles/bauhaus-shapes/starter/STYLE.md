@@ -11,3 +11,10 @@ On the full-size plate, about 190–210 px sets the title, 100–120 px sets its
 Use a lightly syncopated mallet and pizzicato score around 120 bpm. Reserve brighter chimes for a visible contact or result. Pen strokes, ticks, slides, landed weights and a short band-pass rush tie the drawing to the ear. Cue from the final timeline and retain individual English takes, MIDI and mix stems. Follow the starter README for the exact rendering interface.
 
 When a measured object is small, enlarge the working view during the proof and hinge its supporting plane into a bench-edge ruler. Size that plane against the edge of the frame. During a through-colour change, keep the chosen ink point on screen for every intermediate zoom frame. Interpolate its screen position, then solve for the camera centre at each magnification. Inspect the two frames on either side of the cut.
+
+## Picture and sound together
+
+Give each moving primitive a stable tone colour. Use a muted tap for first contact and
+leave the path between contacts quiet enough to count. Align the strongest beat with the
+geometric result. Check the starting and finishing vertices against the same grid, then
+let the voice alone carry the formula.

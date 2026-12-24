@@ -9,3 +9,10 @@ Choose one spot ink for the object driving the story. Apply it where the black b
 Connect the wide view to a practical problem. Get close enough to see where the hand meets the material. Use held impressions for decisions, short tool inserts when the work accelerates and a final quiet, readable impression for the outcome. A low bowed note can carry across a cut. Save the sound characteristic of the subject until a visible action causes it. Score the voice sparingly, give wood, knife and paper distinct contacts and allow a moment of silence before the change.
 
 Choose a recording for each material. Mark its contact within the take and place that point on the picture frame. Let the approach and decay survive the edit. Reserve the first meaningful ring or strike for its cause. Fit the music around speech and leave room for this contact. Keep the original score, source credits, cue sheet and separate stems in the production.
+
+## Picture and sound together
+
+Keep cut lines open where the dark block meets the brightest paper. Let one broad
+pressure sound arrive as the impression settles, then give the world inside the block a
+contrasting distance. A low sustained interval can carry across the cuts. Let a warning
+or reply decay against an unmoving silhouette.

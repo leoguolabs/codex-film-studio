@@ -109,6 +109,13 @@ them. Preserve their defining geometry while adapting graphic treatment.
 Follow the repository's portrait input rule for a specified real person.
 Neither a previous cast nor a previous destination is part of this style.
 
+## Picture and sound together
+
+Keep a place label and a recognisable coastline in view as the instrument view takes
+over. Give each change of scale a distinct pause in the delivery. Bring in a sparse low
+pulse only when a comparison starts, dipping it fully beneath units and times. Identify
+an editorial indication separately from any genuine received signal.
+
 ## A shot to try
 
 Pick a coastline bend or street junction that survives both scales. Begin with it near a third of the frame and keep its bearing through the approach. Fade the scale bar back in only after the camera settles and the scale is valid.

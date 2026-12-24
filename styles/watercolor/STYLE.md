@@ -12,6 +12,13 @@ Compose or license a restrained acoustic score. Let the listener hear the narrat
 
 Bring the actual substrate into the final caption test. Inspect it at viewing size over ochre, green and dark matter. Add the halo immediately around the glyphs and preserve the wash through the gaps. Trace the parent curve when attaching a branch, leaf joint, thread or moving object, and recheck that anchor during the strongest camera move. In the explanatory plate, keep the visible change large enough to follow at playback size.
 
+## Picture and sound together
+
+Let the bright paper show through the most transparent edge and reserve a little dry
+grain on the shadow side. Carry a quiet location underneath the whole field note. A
+close brush and a second sound from the actual subject can trade places as the pigment
+settles. Give measurements and trial conditions a clean stretch of voice.
+
 ## A shot to try
 
 Wet a clear path through the paper. Let a pale wash pool at the low point and add a darker touch while the rim is still moving. Leave one reserved white fleck to give the viewer a measure of the spread.

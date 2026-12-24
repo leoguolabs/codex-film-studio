@@ -572,6 +572,13 @@ camera travel. Derive the receiving contact point from the actor's actual pose,
 keep that point fixed in the environment, and change the receiving object only
 after contact. Inspect approach, contact and withdrawal separately.
 
+## Picture and sound together
+
+Expose for the light inside a dark shape. Let the soft halo trail on the background
+while the contour remains readable. Hold a broad, low sound across the change in
+distance and bring one near texture into focus as the camera arrives. Reserve the
+fullest chord for the first view that makes the size of the place clear.
+
 ## A shot to try
 
 Stage a dark foreground arch against a luminous middle distance. Let an approaching subject cross the pool of light, briefly carry its colour on the rim and lose it again in shade.

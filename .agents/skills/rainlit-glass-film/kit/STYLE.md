@@ -11,3 +11,10 @@ Give the film short spoken English lines and room for the material sounds. At th
 Review the original frame rate. Inspect full-size macro glass, a moving medium shot, reflected motion and the final readable hold. Decode every frame, pair whole shot functions in both directions and record what differs in illumination, colour coverage, motion and local edge profile. A score from these measurements establishes only the measured properties. For a requested independent transfer, start a fresh author from the standalone skill and its empty kit. Seal their first complete encode before introducing any comparison material.
 
 In a tight view, ignite an isolated electrode, eye or short detail first. Let the neighbouring glass remain readable in the dark until its own circuit closes. When a close-up turns uniformly coloured, inspect the radius of surface spill separately from the tube's peak. Widen the lens or reduce the longer light lobes before lowering the whole shot. On a low tracking shot, check that the lit pose and its reflection take the same step and that route arrows point in the direction of travel.
+
+## Picture and sound together
+
+Keep the bright core narrower than its halo, with the unlit tube still visible against
+the wall. Start the electrical texture on the first segment that conducts. Let a distant
+street or harbour sound pass behind it and leave one close object in front. Give the
+final lit sign and its reflection a quiet beat together.

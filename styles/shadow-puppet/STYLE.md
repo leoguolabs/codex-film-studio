@@ -15,6 +15,13 @@ Check a fully lit and a dim frame at delivery size. The cut-letter title should 
 
 For recorded music and Foley, use the material sound guide in SOUND.md in the working copy. Spot the contact frame, keep the original recording and its internal attack mark, and review the encoded mix with the action.
 
+## Picture and sound together
+
+Expose the pierced details through the brightest part of the screen. Let the curtain and
+a dry wooden knock establish the room before introducing the puppet’s world. Cue rod
+pressure at a change of direction and bring a distant sound close only when the figure
+can reach it. Keep the held hand readable through the hush before a release.
+
 ## A shot to try
 
 Bring one articulated hand close to the screen before the rest of the figure. Its sharp outline can touch a softer silhouette in the distance. Let the rods settle while the two profiles remain separate.

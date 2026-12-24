@@ -21,3 +21,11 @@ Set aside the full rectangle occupied by a table, including its stroke and capti
 In an oblique shot, check paper brightness and local contrast separately. A pale sheet with faint hairlines can have the right hue yet lose almost all sense of motion. Compare a close crop at full size, and a wider view reduced to reading size. If the field looks static, check the phase speed of the dark travelling strokes and the camera travel independently. Bring up the dark ink before adding more seeds. Leave the whole chart legible during a measurement hold.
 
 At a chart-to-chart join, interpolate the camera pose in world coordinates and draw the field once through that lens. Blend span logarithmically and take the short arc for heading. Carry the flow clock and subtitle timing through the turn. Fade a printed reading where the next reading replaces it. Audit the one-frame motion difference at the join itself and inspect the same coast or marker on both sides.
+
+## Picture and sound together
+
+Anchor the camera to a coastline or fixed scale while the field passes through. Give a
+new reading a small dry mark and let the pace of the accompaniment follow only the
+quantity being discussed. Hold the other variable steady in the image. If the streams
+accelerate, keep the fastest traces distinct and leave space around the numerical
+comparison.

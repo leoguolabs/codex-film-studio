@@ -199,6 +199,13 @@ production; it does not certify exact style equality or supply scenes for a new
 subject.
 See [provenance](PROVENANCE.md).
 
+## Picture and sound together
+
+Give the brightest facet just enough headroom to reveal its interior structure.
+Introduce a narrow, high harmonic on the first turn, keeping the surrounding field broad
+and quiet. Let a repeated figure follow the underlying symmetry. Return to an unadorned
+voice before the reader has to compare two orientations or hear a scale.
+
 ## A shot to try
 
 Place a tiny recurring figure beside a landmark for scale. Follow the figure past a foreground facet until the hidden side of the landmark comes into view. Keep the lighting on each plane consistent across the turn.

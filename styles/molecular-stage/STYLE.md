@@ -12,6 +12,14 @@ Choose one event that has an observable before, action and after. Identify the e
 
 **Comparison.** Decode both files in presentation order. Declare comparison windows by shot function before scoring. For every frame retain time, color occupancy, tonal range, local detail and motion. A source-only chapter can still receive a visual nearest neighbor, flagged as having no matching editorial role. Reopen the worst intervals at viewing size. Recheck the encoded master after changing lighting or timing. Describe what the measurements and visual inspection each covered.
 
+## Picture and sound together
+
+Give the viewer a fixed landmark at the binding site. Preserve edge light on the
+approaching structure and leave the contact visible after closure. Use a musical colour
+for each state, with a small change of texture at the transition. Identify the designed
+sound as illustration. Rehearse acronyms and molecule names against their written
+labels.
+
 ## A shot to try
 
 Keep one identifying ridge in profile against the dark field. Use the same rim light for both documented views and pause the camera while switching between them. Label any illustrative motion separately from the observed states.

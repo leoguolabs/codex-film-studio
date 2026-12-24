@@ -25,6 +25,13 @@ Decode every final frame and retain a time-indexed ledger. Inspect consecutive f
 
 The starter supplies an empty authoring contract, a Three.js PBR assembly renderer and the shared audio/export/review workflow. Its primitives, triangle meshes and optional vertex normals support newly modeled objects. Direct a close-up with a target and lens magnification, then key the working part’s position and rotation on the shot timeline. Model the actual hinge, cut faces and contact surface for the new subject. Published sample media is supplied separately; the public MP4s are not source CAD or complete editable productions.
 
+## Picture and sound together
+
+Keep a mating surface or centre line visible through the entire separation. Locate a
+release at the latch, let the heavier component travel on a quieter sliding sound, then
+clear the field when labels settle. On reassembly place the click at the first locked
+drawing. Check both directions against the part’s mechanical travel.
+
 ## A shot to try
 
 Light one shared edge across the assembled object. Separate the outer layer first, leaving a hairline gap that shows the contact underneath. Turn the camera only after the viewer has seen which surfaces meet.

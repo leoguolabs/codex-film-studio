@@ -13,6 +13,13 @@ Arrange melodic city-pop with electric piano extensions, syncopated bass, bright
 
 At the colour proof, look at a background aperture beside the face and a moving object in the wide. A room of mid-value mauve paint can flatten both. Give the insert a distant, soft practical light, let the shadow behind the face run to deep blue-violet, and keep a few locally saturated lamps and an unbloomed clear eyelid. Compare the tracking subject's height to the frame. Work at a scale where its working edge and wake, wings or ground contact remain visible. Frame each full-figure shot to include a convincing lower body or a motivated foreground occlusion.
 
+## Picture and sound together
+
+Move the reflected light continuously past the held face and protect its expression in
+the darkest colour. Cut the rhythm section to the night drive, saving the fullest chord
+for the held sky. Record both ends of a radio exchange cleanly. Limit the bandwidth only
+on the remote side, leaving the nearby breath and switch distinct.
+
 ## A shot to try
 
 Hold the face on one cel while a passing light crosses the background. Pick out the lower eyelid for two drawings and move the gaze before the head turns. Keep the mouth closed through the decision.

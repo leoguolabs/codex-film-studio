@@ -11,3 +11,10 @@ Over a roughly minute-long walkthrough, give most time to a light working interf
 
 ## Sound and review
 Speak short, specific English lines about the pictured action. Time the captions to retained recordings. Place a warm acoustic/electric rhythm beside a light square-pulse answer. Use the requested music generator, retain its original media and commission a score with room for narration. Spot the dry key, mouse-down and release, menu and export feedback, and give the creature shorter pitched footfalls. Mix stems separately. Revisit the main contact with a second balance pass. Decode and pair every frame in both directions by equivalent stage or action when a reference is supplied. Inspect the actual picture and moving sequences, checking feet, eyedirection, arrow and proof legibility. Record any remaining discrepancy.
+
+## Picture and sound together
+
+Tie the input sound to the cursor’s contact and the answer to the first changed value.
+Give the small actor its own soft landing, leaving the software response distinct. A
+brief gap in a repeated musical figure can reveal a timing error. Keep the cursor and
+the critical digits on the same integer grid through the change of theme.

@@ -19,3 +19,10 @@ The bundled kit contains an executable photographic printer and scripts/voice.py
 On a comparison pass, look at the opening before the fill develops. Hold the complete dark contour through that change. Check practical light at wide, close and registered scale. Anchor lamps to a real pictured feature and give the outside water or wall a small reflected pool where light would reach it. Keep the broad parts of a figure photographic, and use ink only where it explains material construction. Check joins at normal speed as well as frame by frame.
 
 Use [the material sound method](FOLEY.md) to spot field recordings by frame and check the finished mix.
+
+## Picture and sound together
+
+Hold the shared landmark in the photographic layer while its outer shape changes. Let
+one sound from inside that image outlast the first silhouette. Bring in the next
+acoustic space under the overlap and withdraw the earlier sound only when the new scale
+is legible. Preserve dark texture around both bodies during the double print.

@@ -18,6 +18,13 @@ For the held contact, include enough of the performer's profile to recognize the
 
 Read SOUND.md in the production kit for instrumental scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
 
+## Picture and sound together
+
+Preserve the strip of light between two approaching profiles. Keep a stable horizon of
+sound beneath them as the moving shape prepares, pushes and lands. A single foreground
+footfall, splash or cloth pull can carry the syncopation. Thin the rhythm section while
+the figure hangs in the air and return it on a planted pose.
+
 ## A shot to try
 
 Choose an angle that keeps daylight between the moving limbs. Repeat one arc twice and interrupt the third with a hold. Let the reflection finish the arc below the held pose.

@@ -16,6 +16,13 @@ Check the actual encoded still at the opening, the busiest handoff and the wides
 
 Test the inks under the production light. Give the broad paper surfaces a pearl or cool near-white base, then use the saturated colour on the moving item, route, badge or active control. A warm lamp over cream board plus a coloured post grade can tint the entire frame. Sample decoded luminance and saturation across both the close views and the wide, then inspect the contact in motion. Report exhaustive machine measurements and the actual visual review separately.
 
+## Picture and sound together
+
+Keep contact shadows tight when the hero settles on a new card. Give it a short paper
+landing, then let the tool on that card supply a sound of its own. Pass a little melodic
+figure from player to player across the journey. Leave room for the final spoken code
+and hold the destination while the last note dies.
+
 ## A shot to try
 
 Stage the handoff along a seam between two paper stations. Use the small step in thickness to lift the moving token. Let the cast shadow narrow again just as the token meets the receiving surface.

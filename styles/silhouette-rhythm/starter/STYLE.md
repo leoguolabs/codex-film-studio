@@ -17,3 +17,10 @@ Review the close and closing shots together. A change from a long lens to a shor
 For the held contact, include enough of the performer's profile to recognize the gesture. A large foreground hull or torso can swallow its backlight. Move the camera farther from the performer while retaining a long lens on the sunset. Check an enlarged crop for the gap between the hand or foot and the carried object. Any tumble should have a continuous angle into and out of contact. Record the sound of the decisive beat and leave a clean tail underneath the hold.
 
 Read SOUND.md in the production kit for instrumental scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+
+## Picture and sound together
+
+Preserve the strip of light between two approaching profiles. Keep a stable horizon of
+sound beneath them as the moving shape prepares, pushes and lands. A single foreground
+footfall, splash or cloth pull can carry the syncopation. Thin the rhythm section while
+the figure hangs in the air and return it on a planted pose.

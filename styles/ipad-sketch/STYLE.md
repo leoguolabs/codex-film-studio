@@ -18,6 +18,13 @@ A close insert can crop one edge for detail. Once the voice explains how two end
 
 The export preserves the full-range cream sheet through H.264 and applies one light luma-grain pass. If a delivery system changes colour range, compare decoded paper patches and native-size line crops from the actual file before accepting the export.
 
+## Picture and sound together
+
+Follow the stylus at its true contact point even during a magnified view. A light glass
+tap can introduce the line and a very thin rub can follow a long stroke. Ease into a
+sustained musical colour as the fill spreads. Keep numerical labels and the sound of the
+spoken unit clear of the change back to full scale.
+
 ## A shot to try
 
 Begin at the point where two construction lines meet. Trace one edge through the crossing, then ease back to show why that corner matters. Leave a short stretch of the exploratory line visible beneath the clean pass.

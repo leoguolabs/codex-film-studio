@@ -115,6 +115,13 @@ Fabric piping uses a single warm band without the engraved dark undercut used on
 
 Finish with fine temporal monochrome grain. Apply it to the luma plane after explicit RGB-to-YUV conversion, retain legal signal levels, and use a fixed seed for reproducibility. Calibrate on flat native-resolution regions of the encoded reference and remeasure after delivery compression; raw noise strength is not the surviving texture amplitude. Inspect faces, thin gold edges and caption lettering at native size, then watch motion for excessive shimmer. Bind the finishing profile to each encoded file and apply the same profile to the second subject.
 
+## Picture and sound together
+
+Carry one pool of warm light across the stepped recesses while the performer holds a
+clear profile. Ask for an ensemble with a low velvet register and one bright solo voice.
+Keep the solo out of the spoken phrase. Let the mechanism turn audibly in the gap and
+allow the last glint on metal to outlive its ring.
+
 ## A shot to try
 
 Compose a narrow band of brass between two deep blacks. Move the reflection down a bevel and carry it across a hinge just as the silhouette turns. Hold the lacquer still so that the glint describes the surface.

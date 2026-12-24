@@ -20,6 +20,13 @@ Spot Foley on the mechanism. Identify the surface, direction of travel, force an
 
 Solo the contact at picture speed, then check it against the spoken consonants in the encoded mix. Keep the contact cue, source credit, music edit and original stems with the production.
 
+## Picture and sound together
+
+Hold the outer wall while the working part moves inside it. Place a small recording at
+the cause, then let the effect sound from the other side of the drawing after its
+visible travel. Keep flow arrows readable against steel. Quiet the score under the exact
+name and unit of a measurement, especially on a return stroke.
+
 ## A shot to try
 
 Trace a clean outside contour with the camera at rest. Open one local section and carry the centreline through it. Let a single internal contact move while the surrounding line weights fall back.

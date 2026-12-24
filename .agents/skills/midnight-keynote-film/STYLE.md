@@ -15,3 +15,10 @@ When the subject has few source objects, make their metadata do some acting. A s
 At a decisive contact, inspect the last still frame, the first two attack frames and the settling exposure side by side. When many small sources travel at once, let a short bloom identify the emitting control and draw tapered trails from their actual paths. The brightest point of the attack should have the same position as the operation in the preceding shot.
 
 For the interface soundtrack, distinguish the frame of the press, the motion and the landing. Follow the production kit’s FOLEY.md to mark a recording, vary repeated contacts and check the final mix against picture.
+
+## Picture and sound together
+
+Keep the black field free of noise near the dimmest edge of the window. Let a single
+sound first demonstrate the unresolved state and then return at the visible correction.
+Restrain the bass rise until the interface has settled. Give the value and unit a clear
+reading, with the last digit held still across the musical release.

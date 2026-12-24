@@ -16,6 +16,13 @@ A sequence can make its changes of location legible through ink alone: ochre for
 
 For a new score or an audio revision, follow the [sound direction and mix workflow](starter/SOUND.md). Build the music around the spaces between the voice, physical contacts and title reveal. Keep the generated performance and material recordings on separate editable tracks.
 
+## Picture and sound together
+
+Keep a cut letter wide enough to hide the figure and its shadow. Bring the rhythm up to
+its edge, break the phrase where the figure disappears, then let the sound of the next
+prop give away the exit. A dry, intimate reading works well against the syncopation.
+Save the strongest brass answer for the actual reveal.
+
 ## A shot to try
 
 Frame the object so that its negative space fits a counter in the lettering. Follow its edge into the letter and hold the complete word before allowing the object to slip free again.

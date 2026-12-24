@@ -14,6 +14,13 @@ Give the number, guide, part and verdict enough information to carry a step. Kee
 
 For sliding parts, paper catches and slowing mechanisms, use the recorded contact sheet and review steps in [Sound for a printed assembly](starter/SOUND.md).
 
+## Picture and sound together
+
+Keep the active part yellow until it seats. Let the sheet open in a broad, soft fold,
+then use a short close sound for the tab or pin entering its slot. A dry, patient reader
+can pause for a wrong fit. Repeat the action at the same scale with one changed detail
+and an audibly firmer stop.
+
 ## A shot to try
 
 Run a leader across the fold towards a part that is still hidden. Let the paper open enough to show the missing half of the leader before the part appears. Keep the completed instruction in view.

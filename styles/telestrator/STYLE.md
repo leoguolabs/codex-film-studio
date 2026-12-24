@@ -18,6 +18,13 @@ For a coaching example, select one action that is visible on both sides of an ob
 
 For a new soundtrack, record the exact English cue text with a directed voice. Keep the original takes and check the decoded mix for spoken names, pronouns and scores. Request a separate instrumental for each sport. Keep the generated original, prompt, placed music edit, court sound and narration as separate files. Drop the music around the reverse and freeze, leave room for court transients, and set captions from the actual recorded cues.
 
+## Picture and sound together
+
+Keep the ball, the support foot and an open piece of court in view as the pen arrives.
+Carry the real crowd perspective when a licensed track is available. Lower it to make
+space for the analyst during the freeze. Release the annotation before motion resumes.
+Let a recorded impact occur once at contact and label any reconstructed cue.
+
 ## A shot to try
 
 Freeze a wide view just before the choice. Trace the available space with one open curve, lift the mark, and return to normal speed until the movement resolves. Keep the original clock readable.

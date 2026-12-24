@@ -28,6 +28,13 @@ Spot a few visible changes of material. A mounted page sliding on the table has 
 
 Generate the chamber score with the production's chosen music service. Retain the original WAV, music brief and file hash. Keep the opening and a resolved cadence, ride the music below dialogue, and briefly make space for the featured contact. Export the music and the recorded effects from picture zero so the audience can compare them to the full mix. Measure the decoded AAC and record which passages were auditioned.
 
+## Picture and sound together
+
+Place the faint cast shadow under the physical edge of each cutout. Let the first
+movement sound like an object handled on a desk. At the moment the print comes alive,
+bring in the sound of the depicted action. Keep the evidence still during its reading
+and restore the desk sound when the plate closes.
+
 ## A shot to try
 
 Set a hinged fragment into an existing engraving. Let the lower edge rise first, catching a thin cast shadow and exposing the untouched paper below. Preserve the source grain on the moving fragment.

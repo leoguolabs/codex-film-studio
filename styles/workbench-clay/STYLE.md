@@ -68,6 +68,13 @@ Check the complete moving shape against the fingers, palm, torso, clothing and s
 
 Create original puppets with a simple round head, a slightly asymmetric body and a readable silhouette. For a colour and shape revision, begin with the chosen sculpt, change the clay swatch, then adjust only the head width or nose projection that needs it. Preserve the eyes, mouth, accessories and acting. Compare matched poses with the same lens, light and scale, including profile and the tightest prop contact. Check hat brims, seated eyes and lip seals on the revised shape. When a specific real-world identity, flag or brand belongs in the brief, use its identifying features and colours in the miniature treatment.
 
+## Picture and sound together
+
+Use the thumbprint or soft edge beside a moving joint to judge the light. Carry the
+weight of a planted foot with a dull, near contact and let a harder prop ring against
+it. Give each speaker a dry take and listen to the reply while watching the other
+puppet. Leave quiet room tone under a deliberate freeze or suppressed sound.
+
 ## A shot to try
 
 Keep the lens level with the contact. Flatten the clay slightly under load, hold the weight, then let the top recover a little later than the base. Preserve a fingertip dent as evidence of the push.

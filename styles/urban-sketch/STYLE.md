@@ -12,6 +12,13 @@ For a skill-only trial, give a fresh author the installed skill alone and retain
 
 For an instrumental commission, material recordings and contact-frame mixing, follow [Score the street action](starter/SOUND.md).
 
+## Picture and sound together
+
+Keep a broken contour alive at the edge of the wash. Listen into a specific street from
+a fixed position, then choose one nearer sound as the eye arrives at the subject. Let a
+rub of graphite dissolve into this locality. Read the observation as a private note and
+stop while the street is still moving.
+
 ## A shot to try
 
 Anchor the street corner with two long pen lines. Let a passerby interrupt the nearer line and briefly uncover a patch of warm wash behind it. Keep the distant roofline loose and quiet.
