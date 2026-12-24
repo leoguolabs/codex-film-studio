@@ -1,5 +1,10 @@
 # Reusable narration and video integration
 
+For new performances, follow [sound direction](sound-direction.md). Use the
+installed Sound skill for casting and clean, timed speech when available.
+Keep each speaker on their own track until the exchange works. Build timing
+from the audible words and check the gaps for unexpected speech.
+
 Bring an existing recording or specify your preferred text-to-speech (TTS)
 tool, language, voice and speaking rate in the brief. Import the audio your
 tool generates in the format your chosen style expects. Keep the accepted

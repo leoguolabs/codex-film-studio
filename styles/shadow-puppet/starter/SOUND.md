@@ -4,7 +4,7 @@ Spot the picture with the English voice playing. Write the frame of first contac
 
 ## Music
 
-For a Gemini score, open Create music and choose Instrumental. Give the piece a pace, players, a phrase ending and one or two places to recede. Specify the physical sounds reserved for the stage. Keep the downloaded provider original, its title, prompt and checksum in the production. A video with cover artwork can contain the original audio. Fit the selected source span to the film as one performance where possible. Preserve the final cadence and pitch. Leave headroom before time stretching. Ride the music down gently ahead of the voice and physically important contacts.
+Request a separate instrumental for the stage. Give the piece a pace, players, a phrase ending and one or two places to recede. Specify the physical sounds reserved for the stage. Keep the downloaded provider original, its title, prompt and checksum in the production. A video with cover artwork can contain the original audio. Fit the selected source span to the film as one performance where possible. Preserve the final cadence and pitch. Leave headroom before time stretching. Ride the music down gently ahead of the voice and physically important contacts.
 
 ## Material Foley
 

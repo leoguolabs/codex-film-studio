@@ -4,7 +4,7 @@ Start with the final picture clock. Mark the frame where the point bites, the pa
 
 ## Record the score
 
-When Gemini music is requested, use Gemini’s **Create music** tool. Describe the specimen, the movement of its lines, the instrumental colours, the available space under the voice and the musical ending. Ask for an instrumental take. Download the returned audio or video. Keep the original file, exact prompt, generation date and SHA-256 with the production. If the reply gives a plan, wait for the player or generate a playable take. Each new subject gets its own performance.
+Use OpenAI Sound for an instrumental take when available. Describe the specimen, the movement of its lines, the instrumental colours, the available space under the voice and the musical ending. Keep the original WAV, exact brief, recording date and SHA-256 with the production. Listen for a clean instrumental performance before cutting. Each new subject gets its own performance.
 
 Decode the audio stream at 48 kHz in stereo with the project’s serialized FFmpeg wrapper. Keep the original. Record the source ranges that cover the introduction, the observation and the last phrase. A visual hold is a good place to leave silence and re-enter on a fresh musical phrase. Preserve the release of the closing chord.
 
@@ -21,7 +21,7 @@ Add `content/sound-edit.json` to use the recording edit through `python scripts/
 ```json
 {
   "score": {
-    "file": "audio/gemini/edit-source.flac",
+    "file": "audio/score/edit-source.flac",
     "rms_dbfs": -24,
     "segments": [
       {"source": [1, 7], "at": 0.25, "fades": [0.2, 0.5]},

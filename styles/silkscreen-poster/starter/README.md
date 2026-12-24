@@ -14,12 +14,12 @@ For a camera truck across a long landscape, set travel to the horizontal distanc
 
 For a high camera zoom, adjust headerY as well as headerX to keep the capitals within the projection. To animate a changing stencil, give a layer a static path plus a pathAt({t,age,u,stop}) function that returns SVG path data at that instant. Use one physical contact point for both a hand and its tool; check the wheel, tine and ground at the two ends of the stroke.
 
-## Gemini score and recorded effects
+## Instrumental score and recorded effects
 
-Save the returned media, prompt, title and original SHA-256 in the production's audio/gemini folder. Decode a stereo working source with the shared encoder guard.
+Save the returned media, prompt, title and original SHA-256 in the production's audio/score folder. Decode a stereo working source with the shared encoder guard.
 
 ```sh
-python scripts/ffmpeg_serial.py -- -i audio/gemini/original.mp4 -map 0:a:0 -ar 48000 -ac 2 -c:a pcm_s24le audio/gemini/source.wav
+python scripts/ffmpeg_serial.py -- -i audio/score/original.wav -map 0:a:0 -ar 48000 -ac 2 -c:a pcm_s24le audio/score/source.wav
 cp content/sound-edit.example.json content/sound-edit.json
 ```
 

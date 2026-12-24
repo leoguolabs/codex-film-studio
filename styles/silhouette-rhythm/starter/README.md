@@ -1,6 +1,6 @@
 # Draw and render
 
-On a Mac with WebKit, install the Swift command-line tools, Python 3.11+ and FFmpeg. Install requirements.txt in a virtual environment. For a finished soundtrack, follow SOUND.md to retain a Gemini instrumental, mark the attacks in field recordings and write audio/edit.json. Run python sound.py after preparing the English takes. Accepted takes and audio/mix.wav suffice for a picture-only rebuild.
+On a Mac with WebKit, install the Swift command-line tools, Python 3.11+ and FFmpeg. Install requirements.txt in a virtual environment. For a finished soundtrack, follow SOUND.md to retain an instrumental, mark the attacks in field recordings and write audio/edit.json. Run python sound.py after preparing the English takes. Accepted takes and audio/mix.wav suffice for a picture-only rebuild.
 
 For a MIDI timing sketch, install FluidSynth and set FILM_SOUNDFONT to a licensed General MIDI soundfont. Edit film.json with duration in seconds, bpm, bars and hits. Each bar is [mode, bass MIDI note, upper notes...]. Available modes are bare, groove, drive, build, lift, air, hold, tail. Each spans four beats. Optional holds entries [seconds, durationSeconds, arrayOfMidiPitches] place the sustained string and vibraphone chord on the exact freeze frame. Choose the melody pitches, progression and orchestration for the new story. Hits are [seconds, kind, MIDI pitch, stereo position -1..1] with tap, strike, drop, ring, splash, swish or wash. The generated score.mid and stems are editable.
 
@@ -12,7 +12,7 @@ stage.ring(x,z,radius,opacity) and stage.bead(x,y,z,radius,opacity) draw water l
 
 The stage runs locally in a batch WebKit canvas. No login is required. Place additional drawing source in art/ and import it from film.js. Inspect selected frames with `python render.py --frames 0,15,90`. JPEGs are cached by drawing-source hash. Use `python render.py --output final.mp4` to render all frames and mux the retained master. The FFmpeg wrapper waits for other running jobs. Deliver the MP4, sources, score, cues and optional English subtitles. For independent practice, seal the first encode and its hash before any visual comparison.
 
-Read SOUND.md in the production kit for Google Gemini scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+Read SOUND.md in the production kit for instrumental scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
 
 Keep deck-relative feet, sockets and hands registered with `rigPoint(pose,x,y)`
 and `rigSpace(ctx,pose,draw)`. The pose supplies x, y and angle in radians.

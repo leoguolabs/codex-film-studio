@@ -26,7 +26,7 @@ When the camera leaves a text card behind, carry the complete word and its leade
 
 Spot a few visible changes of material. A mounted page sliding on the table has a longer, darker body than the thin edge peeling away. Choose a different take for successive slips and vary the pressure and position. Let printed arrows, camera pushes and labels pass quietly. For a mechanism, keep the cloth drag and the short metal catch on separate cues. Match the audible contact inside the recording to the frame where the two surfaces meet. Cut off any second strike that belongs to the source recording alone.
 
-Generate the chamber score with the production's chosen music service. For a Google Gemini score, retain the downloaded performance, its prompt and its hash. Keep the opening and a resolved cadence, ride the music below dialogue, and briefly make space for the featured contact. Export the music and the recorded effects from picture zero so the audience can compare them to the full mix. Measure the decoded AAC and record which passages were auditioned.
+Generate the chamber score with the production's chosen music service. Retain the original WAV, music brief and file hash. Keep the opening and a resolved cadence, ride the music below dialogue, and briefly make space for the featured contact. Export the music and the recorded effects from picture zero so the audience can compare them to the full mix. Measure the decoded AAC and record which passages were auditioned.
 
 ## A shot to try
 

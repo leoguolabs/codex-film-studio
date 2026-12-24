@@ -9,7 +9,7 @@ Python 3.11 dependencies are in requirements.txt. To generate speech, put kokoro
 
 For release loudness, measure the actual mix and set optional master_gain_db in the timeline. sound.py retains audio/premaster.wav and applies the chosen gain with peak limiting to audio/mix.wav. Measure the encoded AAC again.
 
-For a Gemini instrumental and recorded physical effects, use [Giving a shadow stage its sound](SOUND.md). The recorded-sound build also requires the Rubber Band command-line program.
+For an instrumental and recorded physical effects, use [Giving a shadow stage its sound](SOUND.md). The recorded-sound build also requires the Rubber Band command-line program.
 
 The last argument of place is an optional local pin [x,y]. Use pinPoint(local, x, y, angle, scale, pin) for the location of a beak, jaw, rod or ankle on the printed piece. bendJoint(start, end, upperLength, lowerLength, side) locates the middle of two rigid links. Keep a planted foot or a jointly held prop fixed while the rest of the body moves. A shot may specify rodFloor in world coordinates. Set stageCaptions to true only when the production draws its own caption boards in the stage.
 

@@ -10,7 +10,7 @@ Set lines to [[startSeconds,spokenEnglish],...]. Keep each line under about 65 c
 
 Run python render.py --frames 18,120,240 --cache checks, inspect the pictures, then python render.py --cache frames-v1 --output first-cut.mp4. The encoder waits for active FFmpeg processes. For a blind transfer, archive the initial movie before any comparison. Retain the project, voice and mix, and verify the full encoded video.
 
-For a Gemini score, generate an instrumental for each film in Google Gemini. Retain the original audio-bearing file and its prompt. Conform the music to the locked picture and leave space for the voice and glass contacts. Preserve the voice and Foley stems, copy the video stream into the new master, and check its timed video-packet hashes and the encoded loudness.
+Use OpenAI Sound for a dedicated instrumental for each film. Retain the original audio-bearing file and its prompt. Conform the music to the locked picture and leave space for the voice and glass contacts. Preserve the voice and Foley stems, copy the video stream into the new master, and check its timed video-packet hashes and the encoded loudness.
 
 For a raised sill, table or metal object, set `state.receivers` to a function
 taking a surface painter. Call `top(height, contours, colour)` with room-space

@@ -2,6 +2,11 @@
 
 Spot the film with picture and voice. Mark the frame where a tool touches material, a fastener takes weight or an object first resonates. Record which actions the audience should hear close up and which can pass quietly. Save one or two uncluttered moments for the sounds that tell the story.
 
+Use [sound direction](sound-direction.md) for making new takes with OpenAI
+Sound, retaining the originals, and mixing recorded material on four tracks.
+Mark each source as generated, recorded on location or licensed. Listen to
+every proposed excerpt, including the approach and the end of the decay.
+
 ## Music under speech
 
 Brief the composer or music generator on pace, ensemble, phrase ending and gaps around important contacts. Keep the accepted source recording and its checksum with the production. Listen for unwanted voices, percussion or incidental effects. Fit the piece to the edit at phrase boundaries and retain its final decay. Write down source intervals, crossfades and level rides so a rebuild uses the same performance.

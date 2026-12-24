@@ -1,8 +1,8 @@
 {
   "title": "",
-  "provider": "Google Gemini",
-  "tool": "Create music",
-  "source": "audio/gemini/performance.flac",
+  "provider": "OpenAI Sound",
+  "tool": "generate_audio",
+  "source": "audio/score/performance.wav",
   "source_sha256": "",
   "music_under_voice_db": -20,
   "marker_under_voice_db": -32,

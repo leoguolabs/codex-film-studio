@@ -12,7 +12,7 @@ Calibrate the opening on an actual frame. At close range the first single-colour
 
 ## Scoring a new print
 
-Give each film a separate Gemini Create music brief. Name the route, the emotional change, a small acoustic ensemble, the picture duration and the action that needs room. Ask for an instrumental with an opening phrase and a natural ending. Save the playable original, the accepted prompt, the returned title and its checksum in the production. A text response is a brief. Obtain a playable track before choosing the edit.
+Direct a separate instrumental performance for each film. Name the route, the emotional change, a small acoustic ensemble, the picture duration and the action that needs room. Ask for an instrumental with an opening phrase and a natural ending. Save the playable original, the accepted prompt, the returned title and its checksum in the production. A text response is a brief. Obtain a playable track before choosing the edit.
 
 Trim the head and tail on the waveform. When the take is long, compare the pulse and harmony at two possible joins and crossfade on a phrase boundary. Keep the last note and the paper hold. Use the English takes to ride the music down into speech with a short lead and a slower return. Let a listener hear the melody again between lines. Keep the score by itself as well as the ridden stem.
 

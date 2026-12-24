@@ -10,7 +10,7 @@ Let the monochrome proof settle before placing the washes. Keep thin paper showi
 
 Check where the blade hides its own groove on a straight contour. A shallow turn exposes both the bright burr and the new dark line. At the colour hold, look for bare paper inside the painted subject. Route leaders around the written notes and let the last voice slip lift before the footer starts cutting.
 
-For a Gemini score, retain the generated performance and its prompt. Place recorded tool and paper contacts against picture frames, give spoken cues space, and verify the exported audio against the approved picture. The starter’s SOUND.md describes the edit and its inputs.
+For an instrumental score, retain the generated performance and its prompt. Place recorded tool and paper contacts against picture frames, give spoken cues space, and verify the exported audio against the approved picture. The starter’s SOUND.md describes the edit and its inputs.
 
 ## A shot to try
 

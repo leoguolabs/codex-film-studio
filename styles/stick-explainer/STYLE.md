@@ -12,7 +12,7 @@ Compare the finished work in both directions across whole shot roles. Inspect th
 
 Calibrate the encoded picture. The distributed static Jost instances keep all nominal sizes stable in Skia. The warm ground compensates for the full-range 601 encode. On a mostly empty frame, sample the clear corner after decoding and check it against the near-white paper. Inspect the first clasp at full size: an empty place, signal or other changing state needs a red shape large enough to follow in the wide shot. Use the same meaning of red throughout the story. If a crowd turns into a diagram, keep the performed motion legible at the new scale. On a plunge through a head, contact or site, use its computed screen position as the pivot, move the pivot towards frame center and interpolate magnification logarithmically. Review both sides of the fastest change, even when it lasts only a few frames. Check the encoded AAC peak after mastering the WAV.
 
-For a Gemini sound revision, follow SOUND.md in the starter. Map the frame of each clasp, weight transfer and release. Edit the generated performance around the spoken words and retain its original download. Check the compressed picture packets and the remixed film alongside its score and effects auditions.
+For a sound revision, follow SOUND.md in the starter. Map the frame of each clasp, weight transfer and release. Edit the generated performance around the spoken words and retain its original download. Check the compressed picture packets and the remixed film alongside its score and effects auditions.
 
 ## A shot to try
 

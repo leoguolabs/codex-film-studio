@@ -2029,7 +2029,7 @@
     "en": {
       "use": "Use marker-on-paper animation for a worked math problem. Draw an everyday object, mark its dimensions in blue and carry the unknown from the drawing into the equation in red.",
       "method": "Draw familiar objects on numbered sheets. Blue measures the radius. Red follows the unknown through the equation and back into the drawing.",
-      "check": "Turn the sheet at the change of question. Hear the original Gemini music, the edited score and the felt tip against the paper.",
+      "check": "Turn the sheet at the change of question. Hear the original music, the edited score and the felt tip against the paper.",
       "best_for": [
         "Maths questions built from everyday objects",
         "Measurement and comparison problems worked out on paper",
@@ -2053,7 +2053,7 @@
     "zh": {
       "use": "想把一道数学应用题的解法画出来，可以用马克笔白纸速写。先画生活里的物件，再用蓝色标尺寸，用红色把未知量从图上带进算式。",
       "method": "在带页码的白纸上画日常小物。蓝笔量半径，红笔从待求量跟到公式，再回到图上的答案。",
-      "check": "看镜头如何钻入一笔，再从纸角翻页。可以单听 Gemini 原曲、片中配乐和笔尖擦过纸张的声音。",
+      "check": "看镜头如何钻入一笔，再从纸角翻页。可以单听原曲、片中配乐和笔尖擦过纸张的声音。",
       "best_for": [
         "从日常物品出发的数学问题",
         "在纸上推演的测量与比较题",
@@ -2077,7 +2077,7 @@
     "ja": {
       "use": "手を動かして解く数学問題には『紙とマーカーの速写』を使います。身近な物を描き、青で寸法を記入し、赤で未知数を図から数式へと引き継ぎます。",
       "method": "通し番号付きの紙に身近な対象を描きます。青が半径や長さを測り、赤が未知数を追って数式から元の図へと戻ります。",
-      "check": "問いが変わる箇所で紙をめくり、Gemini の原曲・編集スコア・紙を擦るフェルトペンの音を聴き比べます。",
+      "check": "問いが変わる箇所で紙をめくり、原曲・編集スコア・紙を擦るフェルトペンの音を聴き比べます。",
       "best_for": [
         "日常の物を題材にした算数・数学の問い",
         "紙の上で手を動かして比べる計量・面積問題",
@@ -2127,7 +2127,7 @@
     "en": {
       "use": "Choose a tablet-sketch explainer when a question can unfold on one illustrated page. Let the stylus draw a maple seed up close, then pull back to show how its shape relates to its spin.",
       "method": "Track the stylus over graphite outlines, let the flat pigment cross the line, then pull the camera back to show how the drawings fit together.",
-      "check": "Scrub the corn ear or maple twig and watch where the pen and colour meet. Listen to each Gemini score and the isolated pencil and foley.",
+      "check": "Scrub the corn ear or maple twig and watch where the pen and colour meet. Listen to each score and the isolated pencil and foley.",
       "best_for": [
         "Small questions that open into a whole illustrated page",
         "Explainers whose drawings stay in place and connect at the end",
@@ -2144,14 +2144,14 @@
         },
         {
           "q": "How is music handled in a Tablet Sketch Explainer film?",
-          "a": "Tablet Sketch Explainer gives each film a separately performed instrumental shaped to its narrative and main gesture. When the score is made with Google Gemini, keep the downloaded performance, prompt and generation credit, edit it to the recorded narration and keep a clean music-only master."
+          "a": "Tablet Sketch Explainer gives each film a separately performed instrumental shaped to its narrative and main gesture. When scoring with OpenAI Sound, retain the original WAV, brief and generation credit, edit it to the recorded narration and keep a clean music-only master."
         }
       ]
     },
     "zh": {
       "use": "想把一个小问题画成一整页图解，可以用平板速写。先跟着笔尖细看枫籽，再拉远看它的外形和旋转有什么关系。",
       "method": "让笔尖沿着石墨轮廓移动，色块略微越过线条。最后拉远镜头，看几处速写怎样连成整张图。",
-      "check": "拖动玉米穗或枫枝的真实画格，观察落笔和铺色的先后，再单独听两首 Gemini 配乐及笔触拟音。",
+      "check": "拖动玉米穗或枫枝的真实画格，观察落笔和铺色的先后，再单独听两首配乐及笔触拟音。",
       "best_for": [
         "从一个小问题慢慢画成一整页的讲解",
         "画好的图留在原位、最后连成全页的讲解片",
@@ -2168,14 +2168,14 @@
         },
         {
           "q": "平板速写讲解的配乐怎么处理？",
-          "a": "每部影片配一段单独演奏、贴合叙事和主要手势的器乐。若用 Google Gemini 生成配乐，要保留下载的原始演奏、提示词和生成署名，按录好的旁白剪辑，并保留一份纯音乐母带。"
+          "a": "每部影片配一段单独演奏、贴合叙事和主要手势的器乐。用 OpenAI Sound 创作时，保存原始 WAV、创作要求和生成署名，按录好的旁白剪辑，并保留一份纯音乐母带。"
         }
       ]
     },
     "ja": {
       "use": "1枚の図解ページの上で問いが展開できるテーマには『タブレット・スケッチ解説』を選びます。まずスタイラスでカエデの種を大きく描き、カメラを引いて形と回転の関係を見せます。",
       "method": "黒鉛の輪郭線をスタイラスで追い、少し版ずれしたフラットカラーを重ねてからカメラを引き、複数の図がどうつながるかを見せます。",
-      "check": "トウモロコシの穂やカエデの小枝の場面をコマ送りし、ペン先と色面の重なりを確認します。Gemini スコアと独立した鉛筆・フォーリー音を試聴します。",
+      "check": "トウモロコシの穂やカエデの小枝の場面をコマ送りし、ペン先と色面の重なりを確認します。スコアと独立した鉛筆・フォーリー音を試聴します。",
       "best_for": [
         "小さな疑問から始まり、最終的に1枚の図解ページに広がる解説",
         "描いた図がその場に残り、最後に関係がつながるエクスプレイナー",
@@ -2192,7 +2192,7 @@
         },
         {
           "q": "音楽はどのように扱いますか？",
-          "a": "作品ごとに物語と主要な動きに合わせた器楽曲を用意します。Google Gemini で生成する場合は原曲・プロンプト・クレジットを保持し、収録ナレーションに合わせて編集します。"
+          "a": "作品ごとに物語と主要な動きに合わせた器楽曲を用意します。OpenAI Sound で制作する場合は元の WAV・制作指示・クレジットを保存し、収録ナレーションに合わせて編集します。"
         }
       ]
     },
@@ -2323,7 +2323,7 @@
     "en": {
       "use": "Use Chinese ink-wash animation for a fable that turns on one gesture. A bird pausing over water and striking can be enough when a brushstroke carries both its weight and its momentum.",
       "method": "Build an articulated creature from pressure strokes on fibrous xuan paper. Leave a pause before contact and let the ink run out after it.",
-      "check": "Reverse the wheel at impact to follow the beak and paw. Compare the Gemini original, the film score and isolated Foley.",
+      "check": "Reverse the wheel at impact to follow the beak and paw. Compare the original, the film score and isolated Foley.",
       "best_for": [
         "Stories carried by one decisive gesture that reads in silhouette",
         "Landscape journeys that can close on a mounted handscroll",
@@ -2371,7 +2371,7 @@
     "ja": {
       "use": "ひとつの決定的な仕草で転じる寓話には『宣紙水墨画』アニメーションを使います。重みと勢いを宿した一筆があれば、水上で静止して突く鳥の姿だけで物語が成立します。",
       "method": "繊維感のある宣紙の上に筆圧ストロークで関節を持つ生き物を組み、接触の前に間（ま）を置き、当たった後に墨をかすれさせます。",
-      "check": "衝撃の瞬間を逆スクロールして嘴や前足を追い、Gemini 原曲・本編スコア・個別フォーリーを比較します。",
+      "check": "衝撃の瞬間を逆スクロールして嘴や前足を追い、原曲・本編スコア・個別フォーリーを比較します。",
       "best_for": [
         "シルエットで読める決定的な一動作が軸になる物語",
         "最後に表装された手巻（ハンドスクロール）で結ぶ山水の旅",
@@ -2421,7 +2421,7 @@
     "en": {
       "use": "Use Chinese paper-cut animation for a story about opening, hiding or revealing something. A folded red sheet can become a kite, and light passing through a cut can reveal its pattern.",
       "method": "Cut apertures into textured, opaque paper shapes. Move joined limbs on twos, and use a fold, a cut or light for the action.",
-      "check": "Reverse the actual scissor and unfold frames, then compare the Gemini original recording, edited score and paper Foley.",
+      "check": "Reverse the actual scissor and unfold frames, then compare the original recording, edited score and paper Foley.",
       "best_for": [
         "Festival procession",
         "A hinged animal fable"
@@ -2440,7 +2440,7 @@
     "zh": {
       "use": "故事里有藏起、展开或揭晓的动作时，可以用窗花剪纸动画。对折的红纸展开后可以变成纸鸢，灯光透过镂空才显出花纹。",
       "method": "在带纤维的不透明纸片上挖出剪孔。关节逐两帧移动，让折痕、剪口或透光改变故事。",
-      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听 Gemini 原曲、片中配乐和纸张拟音。",
+      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听原曲、片中配乐和纸张拟音。",
       "best_for": [
         "节庆巡游",
         "关节动物寓言"
@@ -2459,7 +2459,7 @@
     "ja": {
       "use": "開く・隠す・明かすといった仕掛けが軸になる物語には『朱色の切り紙（剪紙）』を使います。折った赤い紙が凧になり、切り抜き穴を通る光が模様を浮かび上がらせます。",
       "method": "質感ある不透明な紙に透かし穴を切り抜き、紙ピンでつないだ手足を2コマ打ちで動かし、折り・切り・光でアクションを見せます。",
-      "check": "ハサミと紙開きのフレームを逆送りして確認し、Gemini 原曲・編集スコア・紙のフォーリー音を聴き比べます。",
+      "check": "ハサミと紙開きのフレームを逆送りして確認し、原曲・編集スコア・紙のフォーリー音を聴き比べます。",
       "best_for": [
         "祭りの行列や歳時記の風景",
         "関節付きの動物が活躍する寓話"
@@ -2499,7 +2499,7 @@
     "en": {
       "use": "Choose paper lightbox animation for a night scene where depth or light matters. Separate the foreground from the distant silhouettes and let a small opening admit the light that draws the eye.",
       "method": "Separate near and far silhouettes, hinge the moving parts, and shine a warm lamp through small cut openings.",
-      "check": "Reverse the scroll through the nets and bell. Compare the brass bird calls against the edited Gemini score.",
+      "check": "Reverse the scroll through the nets and bell. Compare the brass bird calls against the edited score.",
       "best_for": [
         "Small night-time fables",
         "Stories told through moving shadows"
@@ -2511,14 +2511,14 @@
         },
         {
           "q": "Can I hear the music on its own?",
-          "a": "The listening room includes each original Gemini track, its film edit and the isolated effects."
+          "a": "The listening room includes each original track, its film edit and the isolated effects."
         }
       ]
     },
     "zh": {
       "use": "夜景需要表现远近，或要让一道光引导视线时，可以用纸雕灯影。把前景与远处的剪影分层，在纸上留一个小孔，让光从那里透出。",
       "method": "前后纸景分层，钟锤和鸟嘴各有支点。暖灯从纸层的小窗透出。",
-      "check": "反向滚动观察近景渔网和浮标钟锤，再对照机械鸟的鸣声与 Gemini 配乐。",
+      "check": "反向滚动观察近景渔网和浮标钟锤，再对照机械鸟的鸣声与配乐。",
       "best_for": [
         "夜间发生的微型故事",
         "靠光影动作讲述的短片"
@@ -2530,14 +2530,14 @@
         },
         {
           "q": "可以单独听配乐吗？",
-          "a": "原声区可以分别听两部片的 Gemini 原曲、片中剪辑和独立音效。"
+          "a": "原声区可以分别听两部片的原曲、片中剪辑和独立音效。"
         }
       ]
     },
     "ja": {
       "use": "奥行きや灯りが鍵となる夜の場面には『ペーパー・ライトボックス』を選びます。前景と遠景のシルエットを分け、小さな切り窓から差し込む光で視線を導きます。",
       "method": "近景と遠景の紙層を分離し、可動部にヒンジを付け、小さな切り抜き穴から暖かいランプの光を通します。",
-      "check": "網と鐘の場面を逆スクロールで検証し、真鍮の小鳥の鳴き声と編集済み Gemini スコアを聴き比べます。",
+      "check": "網と鐘の場面を逆スクロールで検証し、真鍮の小鳥の鳴き声と編集済みスコアを聴き比べます。",
       "best_for": [
         "夜の静かな小さな寓話",
         "動く影と光で語る物語"
@@ -2549,7 +2549,7 @@
         },
         {
           "q": "音楽だけを聴くことはできますか？",
-          "a": "試聴ルームで Gemini のオリジナル楽曲、本編用エディット、個別効果音をそれぞれ単体で再生できます。"
+          "a": "試聴ルームでオリジナル楽曲、本編用エディット、個別効果音をそれぞれ単体で再生できます。"
         }
       ]
     },
@@ -2568,7 +2568,7 @@
         },
         {
           "q": "क्या मैं संगीत अलग से सुन सकता हूँ?",
-          "a": "लिसनिंग रूम में प्रत्येक मूल Gemini ट्रैक, उसका फ़िल्म संपादन और अलग ध्वनि प्रभाव उपलब्ध हैं।"
+          "a": "लिसनिंग रूम में प्रत्येक मूल ट्रैक, उसका फ़िल्म संपादन और अलग ध्वनि प्रभाव उपलब्ध हैं।"
         }
       ]
     }
@@ -3533,7 +3533,7 @@
     "en": {
       "use": "On the Surface opens on a kayak at sunset. Scroll to drop the mailbag, pause on the ripple and lift a dandelion seed with a water strider. The evening programme screens two English films and isolates their scores and recorded water.",
       "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
-      "check": "Check silhouette gaps and the still water contact. Solo the Gemini score and the water Foley, then play both under the English voice.",
+      "check": "Check silhouette gaps and the still water contact. Solo the score and the water Foley, then play both under the English voice.",
       "best_for": [
         "A sunset dance",
         "A musician in profile"
@@ -3552,7 +3552,7 @@
     "zh": {
       "use": "《水面之上》从夕阳中的皮划艇开场。滚动鼠标，让邮包落水，停在水纹上，再和水黾一起托起蒲公英种子。日落场放映两部英文短片，声音室可单听配乐和实录水声。",
       "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
-      "check": "检查剪影空隙与定格时的触水位置，分别听 Gemini 配乐和水面拟音，再合上英文旁白检查。",
+      "check": "检查剪影空隙与定格时的触水位置，分别听配乐和水面拟音，再合上英文旁白检查。",
       "best_for": [
         "落日群舞",
         "侧面的乐手"
@@ -3571,7 +3571,7 @@
     "ja": {
       "use": "『On the Surface』は夕暮れのカヤックから始まります。スクロールで郵便袋を水面に落とし、波紋で一時停止し、アメンボと一緒にタンポポの綿毛を持ち上げます。イブニング・プログラムでは2本の英語短編を上映し、音楽スコアと実録の水音を個別に聴き分けられます。",
       "method": "夕日とその水面反射を背に反復動作を演出します。手・パドル・足に重みが乗る瞬間へカットし、実録音の立ち上がり（アタック）をそのフレームに合わせ、音楽の下で水の余韻が聴こえるように保ちます。",
-      "check": "シルエットの抜けと静止時の水面接触を確認します。Gemini スコアと水音のフォーリーをそれぞれソロ再生し、続けて英語ナレーションの下で両方一緒に再生して検証します。",
+      "check": "シルエットの抜けと静止時の水面接触を確認します。スコアと水音のフォーリーをそれぞれソロ再生し、続けて英語ナレーションの下で両方一緒に再生して検証します。",
       "best_for": [
         "夕日を背にしたダンス",
         "横顔のミュージシャン"
@@ -3590,7 +3590,7 @@
     "hi": {
       "use": "'On the Surface' सूर्यास्त के समय एक कयाक से खुलती है। स्क्रॉल करके डाक का थैला पानी में गिराएँ, लहर पर रुकें और वॉटर स्ट्राइडर के साथ डैंडेलायन का बीज उठाएँ। संध्या कार्यक्रम दो अंग्रेज़ी फ़िल्में दिखाता है और उनके संगीत व रिकॉर्ड किए गए पानी की आवाज़ को अलग-अलग सुनने की सुविधा देता है।",
       "method": "सूरज और उसके प्रतिबिंब के सामने किसी दोहराई जाने वाली क्रिया का मंचन करें। ठीक उस क्षण पर कट करें जब हाथ, चप्पू या पैर पर भार पड़ता है। रिकॉर्ड की गई ध्वनि के शुरुआती प्रहार (attack) को उसी फ़्रेम पर रखें और संगीत के नीचे पानी की अनुगूँज सुनाई देने दें।",
-      "check": "सिल्हूट के बीच के रिक्त स्थान और शांत पानी के स्पर्श की जाँच करें। Gemini स्कोर और पानी की फ़ोली को अलग-अलग सोलो सुनें, फिर दोनों को अंग्रेज़ी आवाज़ के साथ मिलाकर परखें।",
+      "check": "सिल्हूट के बीच के रिक्त स्थान और शांत पानी के स्पर्श की जाँच करें। स्कोर और पानी की फ़ोली को अलग-अलग सोलो सुनें, फिर दोनों को अंग्रेज़ी आवाज़ के साथ मिलाकर परखें।",
       "best_for": [
         "सूर्यास्त के समय नृत्य",
         "पार्श्व छवि (profile) में संगीतकार"
@@ -5905,7 +5905,7 @@
         },
         {
           "q": "Can I hear the mechanisms alone?",
-          "a": "Choose either film at the sound bench, then switch between its Gemini score and its material Foley at the same point in the edit."
+          "a": "Choose either film at the sound bench, then switch between its score and its material Foley at the same point in the edit."
         }
       ]
     },
@@ -5924,7 +5924,7 @@
         },
         {
           "q": "可以只听机构的声音吗？",
-          "a": "在声音工作台选一部短片，就能在同一位置切换 Gemini 配乐和材料拟音。"
+          "a": "在声音工作台选一部短片，就能在同一位置切换配乐和材料拟音。"
         }
       ]
     },
@@ -5943,7 +5943,7 @@
         },
         {
           "q": "機構の音だけを聴くことはできますか？",
-          "a": "サウンドベンチでいずれかの作品を選び、編集上の同じ位置で Gemini スコアとマテリアルフォーリーを切り替えて聴き比べられます。"
+          "a": "サウンドベンチでいずれかの作品を選び、編集上の同じ位置でスコアとマテリアルフォーリーを切り替えて聴き比べられます。"
         }
       ]
     },
@@ -5962,7 +5962,7 @@
         },
         {
           "q": "क्या मैं केवल यांत्रिक पुर्ज़ों की आवाज़ें सुन सकता हूँ?",
-          "a": "साउंड बेंच पर कोई भी फ़िल्म चुनें और एडिट के ठीक उसी बिंदु पर उसके Gemini संगीत स्कोर और भौतिक फ़ोली के बीच स्विच करें।"
+          "a": "साउंड बेंच पर कोई भी फ़िल्म चुनें और एडिट के ठीक उसी बिंदु पर उसके संगीत स्कोर और भौतिक फ़ोली के बीच स्विच करें।"
         }
       ]
     }

@@ -4,7 +4,7 @@ Watch the locked picture once with the sound muted. Write down when a hand gathe
 
 ## Music
 
-Give each new subject its own instrumental commission. Name the place, the length, a small instrumental ensemble, the action the tune should follow, the moment to leave open, and the ending. When Google Gemini is requested, use **Create music** and retain its playable original and successful prompt in the production. Decode the audio track and check its actual duration. A text response or a picture of a player does not establish that a track was generated.
+Give each new subject its own instrumental commission. Name the place, the length, a small instrumental ensemble, the action the tune should follow, the moment to leave open, and the ending. Save the original WAV and accepted brief in the production. Decode the audio track and check its actual duration. A text response or a picture of a player does not establish that a track was generated.
 
 Fit the music to the page turn or final inscription. If the take runs long, find two phrases with matching harmony and pulse. Crossfade there so the original cadence still lands at the end. Leave the independent music stem at listening level. In the film mix, ease it down for the measured spoken lines and give a pair of quiet contacts a single pocket of space.
 

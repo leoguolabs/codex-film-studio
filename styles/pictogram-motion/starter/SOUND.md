@@ -2,7 +2,7 @@
 
 Spot the story once with only the picture and the English voice. Mark the first frame of a visible touch or release. A row wipe, a changing numeral and a printed arrow can all move in silence. Give an important physical action room between musical accents.
 
-Commission one instrumental performance for each film. With Google Gemini, select Create music, submit an original brief describing the pulse, ensemble, turning point and ending, then save the playable output and the brief. Check the actual recording for words and unwanted incidental sounds. Record the source hash. Keep the intake private when the service receipt contains an account or conversation link.
+Commission one instrumental performance for each film. Give OpenAI Sound an original instrumental brief describing the pulse, ensemble, turning point and ending, then save the playable output and the brief. Check the actual recording for words and unwanted incidental sounds. Record the source hash. Keep the intake private when the service receipt contains an account or conversation link.
 
 Preserve the opening, the harmonic turn and the cadence. Pick an interior cut where the harmony, attack pattern and room sound agree, crossfade there, and fit the resulting phrase to the picture. Preserve the decay. Ride the music under speech and around the two or three most important touches.
 

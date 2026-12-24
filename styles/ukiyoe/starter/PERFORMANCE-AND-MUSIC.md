@@ -23,7 +23,7 @@ Create the sleeve from the upper arm and forearm silhouettes. Round the shoulder
 
 ## Commission an instrumental and build the sound around it
 
-Give the music service the intended duration, emotional turn, featured instruments, cue times, available space for narration and desired ending. Select instrumental when the voice track carries the story. Give each film its own composition. If using Gemini, select its music tool and choose the available full or standard duration and Instrumental option. Confirm the result by exporting and probing the playable media. A text arrangement or a generation request alone cannot supply a soundtrack.
+Give the music service the intended duration, emotional turn, featured instruments, cue times, available space for narration and desired ending. Select instrumental when the voice track carries the story. Give each film its own composition. Check that the voice remains clear when the tune returns. Confirm the result by exporting and probing the playable media. A text arrangement or a generation request alone cannot supply a soundtrack.
 
 Keep the original performance, its prompt and its credited generating service in the production. Save the clean score separately from the mix. Prepare real or suitably performed foley for the material seen on screen. Put footsteps on impacts, textile sounds on tension and releases, and foreground hits at the actual point of contact. Shape space with stereo position, recorded room tone and natural tails. Under narration, make room in the score with a gentle midrange cut and smooth level changes. Check words, the quietest pause and the loudest action in the encoded film.
 

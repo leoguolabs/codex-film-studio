@@ -19,7 +19,7 @@ For encoded comparison, install NumPy, Pillow and OpenCV. Run `python scripts/co
 
 ## Scoring an existing cut with a recorded performance
 
-In Google Gemini, choose Create music, the long or standard length, and Instrumental. Describe the film, instruments, emotional turns, space for narration and ending. Save the original generated audio or the generated player movie, its prompt and credit. Decode the selected audio track once to a local FLAC, using the serialized FFmpeg wrapper for the conversion.
+Request a separate instrumental WAV from OpenAI Sound. Describe the film, instruments, emotional turns, space for narration and ending. Save the original generated audio or the generated player movie, its prompt and credit. Decode the selected audio track once to a local FLAC, using the serialized FFmpeg wrapper for the conversion.
 
 Set `content/music-edit.json` with `source` (the FLAC path relative to the project), `source_sha256`, `clips`, `solo_lufs`, `bed_gain_db`, `speech_duck_db`, `centre_presence_cut`, `mix_lufs` and `film_gain_db`. Each clip specifies `source_in`, `film_in`, `duration`, `fade_in` and `fade_out` in seconds. Gain automation consists of increasing [film second, gain in dB] pairs. The centre presence cut is a fraction between zero and one. Select levels and edits for the recorded performance and picture.
 

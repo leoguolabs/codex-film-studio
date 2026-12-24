@@ -21,6 +21,11 @@ Write narration that leaves room to see the action. Generate or import audio
 before final timing. Choreograph drawing, camera moves, reading holds, sound
 and transitions around one shared clock. Maintain character identity.
 
+Direct [sound and picture](methods/sound-direction.md) as a pair. Choose
+one detail the viewer can both see and hear. Frame the contact, make a
+little space around it in the music and carry its consequence across the
+cut. Check a line with the next speaker's reaction before locking a scene.
+
 Render representative stills, then a short motion preview. Fix collisions,
 illegible writing, disconnected pen strokes and awkward camera movement before
 rendering the full film. Check the encoded result and actual playback. Keep

@@ -1,4 +1,4 @@
-"""Edit a retained Gemini performance and recorded Foley on a 30 fps film clock."""
+"""Edit a retained instrumental performance and recorded Foley on a 30 fps film clock."""
 
 import hashlib
 import json
@@ -70,7 +70,14 @@ def render(project):
     sec = json.loads((p / "film.json").read_text())["duration"]
     n = round(sec * SR)
     t = np.arange(n) / SR
-    recording = p / edit["recording"] if edit.get("recording") else a / "gemini" / edit["score_file"]
+    if edit.get("recording"):
+        recording = p / edit["recording"]
+    else:
+        recording = a / "score" / edit["score_file"]
+        # Keep the original folder readable for older sealed productions.
+        legacy = a / "gemini" / edit["score_file"]
+        if not recording.exists() and legacy.is_file():
+            recording = legacy
     if hashlib.sha256(recording.read_bytes()).hexdigest() != edit["score_sha256"]:
         raise ValueError("Unexpected music source")
     take = read(recording)

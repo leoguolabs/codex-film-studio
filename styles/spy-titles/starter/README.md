@@ -2,7 +2,7 @@ Use Node 20 or later with npm ci, Python 3.11 with requirements.txt, and FFmpeg.
 
 Author scene.js and content/narration.json. Each English line has id, at (seconds) and text. Generate takes with python scripts/voice.py --models PATH (kokoro-v1.0.onnx and voices-v1.0.bin). Preserve the resulting WAVs and cues. A rebuild can reuse the takes.
 
-For a new film, follow [Direct the soundtrack from the picture](SOUND.md) to generate a fresh Gemini instrumental, spot material recordings on contact frames, and render the full mix and auditions. Use the sound edition plan as the active score.
+For a new film, follow [Direct the soundtrack from the picture](SOUND.md) to generate a fresh instrumental, spot material recordings on contact frames, and render the full mix and auditions. Use the sound edition plan as the active score.
 
 To rebuild a MIDI edition, author content/score.json with programs (channel to zero-based GM program), notes [frame, durationFrames, channel, MIDI pitch, velocity], foley [frame, kind, amplitude] and silence [[startFrame,endFrame]]. The five available material sounds are slap, slide, tick, flip and ring. Make a new phrase for each story. Run python scripts/sound.py --bank PATH.sf2. Save the MIDI and rendered stems.
 

@@ -8,7 +8,7 @@ Use a warm back-left sun, cool fill, soft ground shadows and a physical camera. 
 
 Card print uses plain sans titles, mono values, thin rules and one route ink. Put descriptive English into short spoken cues and a short single-line subtitle low in frame. Text and the hero need separate space. Match instructions to the actual picture and accurate voice duration. Draw and animate the new subject, including its interface and any meaningful visible marks.
 
-For sound, keep voice, score and Foley on separate stems. Spot takeoff, paper contact, the action of each tool and final settlement by frame. Vary pitch, pan and gain slightly by material and perspective. Keep spoken consonants and the tail of the final cadence audible. For requested Gemini music, retain the generated media, exact composition brief and cue edit. Review first and revised mixes against the picture.
+For sound, keep voice, score and Foley on separate stems. Spot takeoff, paper contact, the action of each tool and final settlement by frame. Vary pitch, pan and gain slightly by material and perspective. Keep spoken consonants and the tail of the final cadence audible. Retain the instrumental WAV, composition brief and cue edit. Review first and revised mixes against the picture.
 
 ## Picture checks at working size
 

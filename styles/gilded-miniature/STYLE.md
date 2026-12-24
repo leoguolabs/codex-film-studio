@@ -16,7 +16,7 @@ Test the opening pull with a mark at its optical centre. While the scale drops, 
 
 ## Music and contact
 
-Choose the sound of the object before scoring its reveal. Let a close metal contact read through a short musical breath, then leave room for its decay over the widening painted landscape. For Gemini generation, retained sources, recorded Foley, stem mixing and picture-lock verification, follow [Sound on the painted page](starter/SOUND.md).
+Choose the sound of the object before scoring its reveal. Let a close metal contact read through a short musical breath, then leave room for its decay over the widening painted landscape. For instrumental direction, retained sources, recorded Foley, stem mixing and picture-lock verification, follow [Sound on the painted page](starter/SOUND.md).
 
 ## A shot to try
 

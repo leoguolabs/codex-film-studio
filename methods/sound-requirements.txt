@@ -1,0 +1,4 @@
+# Offline editing of retained mono or stereo recordings, Python 3.11+
+numpy>=1.24,<3
+scipy>=1.10,<2
+pyloudnorm>=0.1.1,<0.3

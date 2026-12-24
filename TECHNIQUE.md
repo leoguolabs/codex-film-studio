@@ -67,8 +67,12 @@ For a scene transition, choose whether the score carries or stops on its own mus
 
 ## Voice
 
-For a new story, use a recording or generate speech with the TTS tool of your
-choice. The optional [Edge TTS helper](methods/narration.md) in `tools/tts/`
+For new films, follow [sound direction](methods/sound-direction.md). Use the
+installed OpenAI Sound skill when available, respect supplied recordings and
+the user's choice of service, and save a separate take for each speaker.
+The [offline mixer](methods/sound_mix.py) aligns the voice, music, ambience
+and recorded contacts to the picture. Use [the empty plan](methods/sound-plan.example.json)
+for a new edit. The optional [Edge TTS helper](methods/narration.md) in `tools/tts/`
 can generate WAVs online without a personal API key and bind the audio and
 captions to the shared frame timeline. Keep the accepted takes. For a sample
 rebuild, use the original audio from the released demo inputs.

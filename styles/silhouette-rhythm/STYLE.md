@@ -10,13 +10,13 @@ At full HD use 30 fps. The opening lens often spans 6–8 frame heights, the low
 
 Phase the sky from coral and apricot to crimson and plum, with a brighter horizon throughout. Track the disc height in units of its radius; above the horizon at first, near the horizon through the action and partly below it late. Animated noise and shallow perspective produce irregular strips of reflection, especially below the sun. Double a water contact with a bright crest and dark trough. Give spray a launch, arc and fall. Change scale and viewpoint on a purposeful cut. At the signature freeze, allow negative space above the water to show the suspended beads.
 
-Build a syncopated instrumental around the gesture clock, often near 120 bpm. Ask Gemini for a clear exchange between two instruments and a phrase with room for the loss or pause. Mark the audible attack inside a field recording and place it at the first frame of contact. Let the push move water, the exit drain and the freeze inherit the decay. Use a lighter take for a smaller body. Save the performance, recording licenses and cue offsets with the editable project.
+Build a syncopated instrumental around the gesture clock, often near 120 bpm. Ask for a clear exchange between two instruments and a phrase with room for the loss or pause. Mark the audible attack inside a field recording and place it at the first frame of contact. Let the push move water, the exit drain and the freeze inherit the decay. Use a lighter take for a smaller body. Save the performance, recording licenses and cue offsets with the editable project.
 
 Review the close and closing shots together. A change from a long lens to a short lens can turn the sunset into a pinprick and leave almost the entire water surface plum. Increase the background's apparent scale and move the ensemble farther away to preserve its width. Keep the directional light, horizon band and shimmering water broad enough for the final gesture. Test the type against its actual strip of water.
 
 For the held contact, include enough of the performer's profile to recognize the gesture. A large foreground hull or torso can swallow its backlight. Move the camera farther from the performer while retaining a long lens on the sunset. Check an enlarged crop for the gap between the hand or foot and the carried object. Any tumble should have a continuous angle into and out of contact. Record the sound of the decisive beat and leave a clean tail underneath the hold.
 
-Read SOUND.md in the production kit for Google Gemini scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
+Read SOUND.md in the production kit for instrumental scoring, recorded water and fibre contacts, the frame-based edit and stem checks.
 
 ## A shot to try
 

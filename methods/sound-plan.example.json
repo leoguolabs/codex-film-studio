@@ -1,0 +1,10 @@
+{
+  "fps": "24",
+  "frames": 0,
+  "target_lufs": -16,
+  "ceiling_db": -2.4,
+  "duck_db": 6,
+  "music_db": [],
+  "sha256": {},
+  "clips": []
+}

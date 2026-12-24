@@ -10,11 +10,12 @@
    a camera destination and a readable hold. Choose drawings, recorded media,
    generated imagery or diagrams for that purpose. Use [media selection](media-selection.md)
    to inspect actual source intervals and reframe them around the subject.
-4. Generate narration through a configured service, or import recordings.
-   [Shared narration tools](narration.md) provide Edge TTS with selectable voices
-   and WAV/caption binding to the video timeline. Use retained audio for replay.
-   Preserve original WAVs and source hashes; measure them before locking timing.
-   Keep credentials and provider job records in the external project.
+4. Direct [voice, score, ambience and Foley](sound-direction.md) together.
+   For new takes, use OpenAI Sound when available or the requested recording
+   workflow. Audition each speaker, record clean lines separately and check
+   the timing of the assembled exchange. [Narration tools](narration.md)
+   cover caption binding and optional Edge TTS. Preserve original WAVs and
+   their checksums in the production. Reuse the original audio for exact replay.
 5. Use one integer-frame clock with half-open shot ranges `[start, end)` for
    picture, speech, captions and event sounds. Derive state deterministically
    from the requested frame. Rebuild dependent timing when the audio changes.

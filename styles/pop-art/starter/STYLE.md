@@ -26,7 +26,7 @@ Paint the little posters as well as the big mosaic. Leave sufficient contrast be
 
 ## Score and recorded contacts
 
-Spot the English voice and the visible contacts first. For a Gemini commission, request an instrumental with space around speech, a contrasting middle and a played ending. Save the actual returned performance, the accepted prompt and its generation record. Run the score on its own clock. Retain the entrance and cadence when shortening it, use compatible phrases at a splice, and write down the source in/out, destination, fades and level rides. A missing generated file leaves the commission open.
+Spot the English voice and the visible contacts first. Request a new instrumental with space around speech, a contrasting middle and a played ending. Save the actual returned performance, the accepted prompt and its generation record. Run the score on its own clock. Retain the entrance and cadence when shortening it, use compatible phrases at a splice, and write down the source in/out, destination, fades and level rides. A missing generated file leaves the commission open.
 
 Build a small recording palette for the pictured materials. For paper, keep the leading brush and the softer release. For a hard object, locate the sharp contact and the short body resonance. For a fracture, reserve one distinct close sound. Set the source mark on the impact, give it its natural lead and tail, and place that mark on the first contact frame. Record the licence and edit for each source. Use several distinct takes across a chain. Follow the screen position gently and let the last piece settle. Group dense grids into a few audible gestures. Leave empty screen space and arrested motion quiet.
 

@@ -2,7 +2,7 @@
 
 Read a silent pass first. Mark the frame where hands make contact, the foot finishes taking weight and the two ends of a line meet. A camera move deserves a sound only if it reveals a change in the rule. Leave some actions quiet.
 
-For a requested Gemini score, open Create music, ask for an instrumental, and download the playable audio. Write a short brief for each film describing the instruments, space under the voice and the ending. Retain the untouched download, prompt, track title, provider, source duration and SHA-256 in the production. If Gemini returns prose, generate a playable take before editing.
+Request an instrumental performance with OpenAI Sound. Write a short brief for each film describing the instruments, space under the voice and the ending. Retain the untouched download, prompt, track title, provider, source duration and SHA-256 in the production. Check the WAV and audition the complete take before editing.
 
 Listen for musical phrases. Choose the opening, hand-off and cadence from the downloaded performance. For a shorter source, join phrases at compatible beats and preserve the last note. Keep overlapping source and film windows and their fades in the edit. Listen with the English narration, back the music away from consonants, and give the cadence room after the last line.
 

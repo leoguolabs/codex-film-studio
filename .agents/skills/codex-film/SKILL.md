@@ -21,9 +21,9 @@ For `assembly-line-diagram`, read the copied starter’s FOLEY.md. Spot each phy
 
 For `precise-mechanism`, use the Mechanism Atlas kit. Author a real working contact, section the housing, drive the spatial dye and record the measured comparison. For a reference-free second production, give a fresh author only the independent `mechanism-atlas-film` skill and its empty kit. Save its first complete encode before comparison. For mechanical sound, follow the kit’s SOUND.md. Spot the attack and decay from the model clock, distinguish moving and stationary phases, and check the contact in the encoded mix.
 
-For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films. For a Gemini soundtrack revision, follow the starter’s SOUND.md and retain the generated recording, timed Foley and separate auditions.
+For `stick-explainer`, use the joined-hand figure guide and the blank sound and motion starter. For an independent transfer, preserve the first encoded film before opening the reference. The [Between Hands exhibition](https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html) contains reversible motion studies and both finished films. For a soundtrack revision, follow the starter’s SOUND.md and retain the generated recording, timed Foley and separate auditions.
 
-For `gilded-miniature`, follow the starter’s SOUND.md for Gemini source retention, frame-spotted Foley and narration-aware stem mixing. Stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
+For `gilded-miniature`, follow the starter’s SOUND.md for source retention, frame-spotted Foley and narration-aware stem mixing. Stage a visible handoff on painted ground. Register the punched gold with its moving light. The [gilded folio](https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html) lets a viewer turn the light and examine two contact passages. For an independent film, pass only the standalone `gilded-miniature-film` skill into the new workspace.
 
 For `illuminated-folktale`, stage the decisive contact in a painted landscape. Use the shot sheet to pin hands, planted feet and props to the ground plane and to place sound against the picture. The style guide covers ink pressure, eye-line reveals and moving foreground layers.
 
@@ -35,11 +35,11 @@ For `telestrator`, use the tracked marker and broadcast kit. Select real sports 
 
 For `visual-investigation`, use the evidence desk kit and build from primary moving records, photographs and documents. The dedicated `visual-investigation-film` skill supports a fresh-context production. Retain its first encode and pair all decoded frames by shot function.
 
-For `workbench-clay`, read the copied STYLE.md and starter README. Use the practical wooden set, simple round-headed clay puppets, quiet poses on twos and quick contacts on ones. On a restrained revision, preserve the selected sculpt and tune the clay colour and a few proportions. Time the English dialogue, Gemini score and recorded Foley to the picture edit. The style README links to the public screening of its sole example, *Ring Quietly*. For an independent trial, use the blank kit and a neutral brief until the first encode is saved. Open the example for comparison afterward.
+For `workbench-clay`, read the copied STYLE.md and starter README. Use the practical wooden set, simple round-headed clay puppets, quiet poses on twos and quick contacts on ones. On a restrained revision, preserve the selected sculpt and tune the clay colour and a few proportions. Time the English dialogue, instrumental score and recorded Foley to the picture edit. The style README links to the public screening of its sole example, *Ring Quietly*. For an independent trial, use the blank kit and a neutral brief until the first encode is saved. Open the example for comparison afterward.
 
 For Isometric Infographic (iso-infographic, 等距信息图), use the three-tone map, track an object through its working mechanism, and count quantities in pictures. The standalone isometric-infographic-film skill includes the blank stage and sound kit for an independent production. Seal its first encode before reference comparison. The [Water at Work exhibition](https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html) lets the viewer operate the lock and turn the mould.
 
-For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the new subjects with the opaque plate stage and draw the changing places at three scales. Use silkscreen-travel-film in a fresh context for an independent second film. Preserve the first encode before both directions of frame comparison. Generate each film’s Gemini score independently and use the style kit to place recorded effects and ride the music against the final voice.
+For Silkscreen Travel Poster (silkscreen-poster, 丝印旅行海报), print the new subjects with the opaque plate stage and draw the changing places at three scales. Use silkscreen-travel-film in a fresh context for an independent second film. Preserve the first encode before both directions of frame comparison. Generate each film’s instrumental score independently and use the style kit to place recorded effects and ride the music against the final voice.
 
 For `impasto`, use the copied STYLE.md, the plate API in README.md, and its dedicated npm render commands. Calibrate a close-up and moving action with the actual height-field renderer. The project’s scripts/compare_frames.py supports two-way per-frame checks within matched shot roles. For a requested independent transfer, give the fresh production only the skill kit, then compare its first encoded result with the reference. On a motion or sound revision, compare both cuts at native speed, keep the accepted music source and stems, and give the film showcase a visible music-making section with the actual generator, source/film edit points, credits and separate auditions.
 
@@ -66,7 +66,7 @@ For Firefly Pointillism (萤火光点), use the Firefly Nocturne kit and its fiv
 
 For `colored-pencil`, use the bundled perspective world and graphite lens in the copied kit. Follow its README for geometry, surface anchors, pressure and the serialized final mux. For skill-only transfer, keep the new production context free of reference material until its first encoded film is saved. Give the film showcase a visible music section with the actual generator, track title, generation brief, timeline edit and separate score and effects players. Retain the accepted source audio and credit the field recordings.
 
-For `marker-paper`, draw a worked question across numbered sheets. Register the same ink stroke on both sides of a camera push. Group nearby glyphs into a soft felt-tip rub. Retain the requested Gemini performance, its cue edit and the separate page-turn stem. The style README links to the two-film screening. For a skill-only trial, seal the first encode before opening it.
+For `marker-paper`, draw a worked question across numbered sheets. Register the same ink stroke on both sides of a camera push. Group nearby glyphs into a soft felt-tip rub. Retain the selected performance, its cue edit and the separate page-turn stem. The style README links to the two-film screening. For a skill-only trial, seal the first encode before opening it.
 
 For `papercut-red`, use the copied Vermilion Paper Cut guide and blank kit. Author pierced paper paths, pinned profile actions and a practical fold or light reveal. Keep separate paper Foley and narration. When a score generator is requested, retain its original recording and edit points and use the kit’s score-replacement workflow. [Paper Holds Light](https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html) demonstrates four gestures and screens the two examples.
 
@@ -76,7 +76,7 @@ For `isometric-route`, follow one marked object through a continuous 30-degree m
 
 For `copperplate`, adapt the blank intaglio stage to a new specimen. Track the burin to the printed line, move the loupe over the same structure and keep ink visible through the final wash. The style README links to the bilingual print cabinet.
 
-For a copperplate sound revision, use the copied starter’s SOUND.md to edit a retained Gemini performance, record Foley contacts by frame and verify the muxed picture.
+For a copperplate sound revision, use the copied starter’s SOUND.md to edit a retained instrumental, record Foley contacts by frame and verify the muxed picture.
 
 For Double Exposure, follow the Silver Window style and its standalone silver-window-film kit. Spot recorded materials against the moving contour using the kit’s FOLEY.md. Preserve a reference-free first encode when performing an independent transfer.
 
@@ -160,7 +160,15 @@ index; `local-source-bundle` does not mean publicly downloadable. Read
 Showcase MP4 archives are not editable source bundles. Verify hashes before restoration;
 follow the bundle's recorded dependency and render commands. Never replace a
 missing original composition with a generic material proof and claim equivalence.
-For new narration, import recordings or use the TTS tool, language, voice and speaking rate the user requests. The optional online Edge TTS workflow is documented in `methods/narration.md`. Use independent word timing when the style requires it. Never invent a voice endpoint or credential.
+For new sound, read [sound direction](../../../methods/sound-direction.md).
+Use the installed `generate-audio` skill for OpenAI Sound when available.
+Respect supplied recordings and any service, language, voice or pace the
+user requests. Record each role dry. Keep score, room tone and material
+contacts independent. Edit the actual takes to the approved picture and
+listen to the encoded film. Use `methods/sound_mix.py` for a four-track
+edit or the style's compatible mixer. Preserve independent word timing
+where required. See `methods/narration.md` for optional Edge TTS. Never
+invent an endpoint, credential or successful recording.
 
 Check representative stills and a motion preview before the complete build.
 Inspect the final MP4, repair observed failures and deliver the file with its
@@ -189,21 +197,21 @@ For Woodcut on Laid Paper, carve the silhouettes, sculpt the working close-up an
 
 For Risograph Print, draw separate blue, yellow and fluorescent pink plates. [Midway Press](https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en) shows the ink passes from one separated drawing and screens both films with their scores and effects.
 
-For shadow-puppet, use the carved-hide stage and starter/SOUND.md. Fit the Gemini instrumental to the English voice, map recorded Foley to the physical contacts and verify the encoded sound. For an independent production use the standalone shadow-puppet-film kit in a fresh context.
+For shadow-puppet, use the carved-hide stage and starter/SOUND.md. Fit the new instrumental to the English voice, map recorded Foley to the physical contacts and verify the encoded sound. For an independent production use the standalone shadow-puppet-film kit in a fresh context.
 
-For Stained Glass, build the four illustrated lancets with the blank glass and light kit. Use the standalone stained-glass-film skill for an independent story. For a Gemini soundtrack revision, follow the starter README and keep the locked picture and its contact sounds. The [screening room](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en) includes both films and their isolated scores.
+For Stained Glass, build the four illustrated lancets with the blank glass and light kit. Use the standalone stained-glass-film skill for an independent story. For a soundtrack revision, follow the starter README and keep the locked picture and its contact sounds. The [screening room](https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en) includes both films and their isolated scores.
 
-For Pop Art (pop-art, 波普丝网印刷), use the page-anchored four-ink printer and the English caption slip. For a fresh skill-only production, give the independent author the pop-art-print-film skill and its blank kit. Retain the first encode before matching its poster, dot, plate and wall shots to the comparison film. For final audio, retain the Gemini performance, edit its phrases to picture and use frame-marked recordings of each material. Deliver isolated music and Foley as well as the mix.
+For Pop Art (pop-art, 波普丝网印刷), use the page-anchored four-ink printer and the English caption slip. For a fresh skill-only production, give the independent author the pop-art-print-film skill and its blank kit. Retain the first encode before matching its poster, dot, plate and wall shots to the comparison film. For final audio, retain the instrumental recording, edit its phrases to picture and use frame-marked recordings of each material. Deliver isolated music and Foley as well as the mix.
 
 For `foldout-manual`, follow the copied SOUND.md and place recorded material contacts on picture frames. Carry one contact across inset changes and time repeated friction to the visible rotation.
 
-For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a physical change. Follow starter/SOUND.md for Gemini music and frame-spotted recorded Foley. The standalone `pictogram-motion-film` skill supports reference-blind production.
+For `pictogram-motion`, use its grid and sign kit. Draw new objects and stage a physical change. Follow starter/SOUND.md for instrumental music and frame-spotted recorded Foley. The standalone `pictogram-motion-film` skill supports reference-blind production.
 
-For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the Gemini performance and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
+For Silhouette Rhythm, read the sunset stage guide and the starter’s SOUND.md. Keep the instrumental recording and choose field recordings that make the contact, displacement and release distinguishable. For a blind transfer, give the fresh author only the standalone silhouette-rhythm-film kit.
 
 For `watercolor`, use the transparent bristle, field-journal and diagram kit. Paint new specimens and tie their physical actions to the measured English takes. For an independent transfer, supply only the standalone `watercolor-field-journal-film` skill and retain its first encode before comparative review.
 
-For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores. For a new score or sound revision, follow starter/SOUND.md. Generate a distinct Gemini instrumental and frame-spot credited material recordings; deliver the updated mix and solo auditions.
+For Cut-Paper Spy Titles (spy-titles, 剪纸谍影片头), draw fresh cut-paper figures and use the credit lettering as the set. The [paper theatre](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) pairs both films with their original scores. For a new score or sound revision, follow starter/SOUND.md. Generate a distinct instrumental and place credited recordings on the contact frames. Deliver the updated mix and solo auditions.
 
 For Rubber Hose Matinee (rubber-hose, 橡皮管动画小剧场), draw an original object cast, time its physical gags to the band and record short English radio calls. The [cartoon matinee](https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en) pairs both release prints with their isolated music and effects.
 

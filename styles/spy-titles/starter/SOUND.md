@@ -1,6 +1,6 @@
 # Direct the soundtrack from the picture
 
-Give each new film a fresh instrumental performance. In Gemini’s **Create music** tool, describe the ensemble, the dramatic change, the space needed for the voice and how the last phrase should resolve. Select Instrumental when offered. Wait for a playable track, download it, decode it, and save the prompt, conversation link, generator, original file and SHA-256 in the production. A text arrangement is an incomplete generation. The track title, instruments, tempo and key belong to the new story.
+Give each new film a fresh instrumental performance. For a new OpenAI Sound recording, describe the ensemble, the dramatic change, the space needed for the voice and how the last phrase should resolve. Select Instrumental when offered. Save the music brief, provider name, original WAV and SHA-256 in the production. Keep provider receipts private. A text arrangement is an incomplete generation. The track title, instruments, tempo and key belong to the new story.
 
 Spot the picture at its native frame rate. Mark a shoe meeting the floor, a piece of type settling, the start and end of a freeze, and the first drawing on which the prop answers. Choose which contacts deserve a sound. Use separate credited recordings of paper, shoes, wood or cloth. Trim the leading air, vary the takes, and place the contact in stereo according to the picture. For an identifiable pitched prop, build its fundamental and decaying partials separately from its brief material impact. Save the source and licence for each recording.
 

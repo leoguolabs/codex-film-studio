@@ -420,7 +420,7 @@ Ask your Agent to open local showcases and check their retained project files.
 <sub>37 / <code>stained-glass</code></sub>
 <h3>Stained Glass</h3>
 <sub>彩色玻璃窗</sub>
-<p>Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their Gemini scores.</p>
+<p>Roll the light from a silver moon to a copper feather, then onto the flagstones. Watch both fables and listen to their scores.</p>
 <p><b>Executable production kit</b> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Carry the light through the windows</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ Watch online</a></p>
 <sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#light">Style page</a> · <a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">Birds in the Glass</a> · <a href="../styles/stained-glass/STYLE.md">Style guide</a> · <a href="../styles/stained-glass/prompt.txt">Prompt</a> · <a href="../styles/stained-glass/starter">Project files</a></sub>
 </td>
@@ -965,9 +965,9 @@ Ask your Agent to open local showcases and check their retained project files.
 - **city-symphony** — 可直接运行的实拍蒙太奇制作包，按真实时间戳取帧。 Executable photographic montage kit and timestamp-based plate renderer.
 - **ink-wash** — 可编辑的压感毛笔、宣纸合成器、山水工具、配音配乐与离线渲染器。 Editable pressure brush, paper compositor, landscape tools, audio and offscreen compiler.
 - **papercut-red** — 可编辑的剪纸渲染与同步音轨，已发布两部英文短片。 Editable cut-paper renderer, synchronized audio and two released English shorts.
-- **paper-lantern** — 可编辑的分层纸雕灯箱，两部英文短片均配有 Gemini 原创器乐。 An editable layered-paper theatre with two released English shorts and Gemini scores.
+- **paper-lantern** — 可编辑的分层纸雕灯箱，两部英文短片均配有 原创器乐配乐。 An editable layered-paper theatre with two released English shorts and original instrumental scores.
 - **popup-storybook** — 可编辑的折纸布景与镜头，两支英文成片附字幕、配乐和纸张拟音。 An editable hinged-card renderer with two finished English films, captions, scores and paper Foley.
-- **line-cutaway** — 可编辑的毫米尺度模型，两部英文短片配有 Google Gemini 创作的音乐和取自实录的机械拟音。 Editable millimetre solids and two English shorts with Google Gemini scores and recorded mechanical Foley.
+- **line-cutaway** — 可编辑的毫米尺度模型，两部英文短片配有 器乐配乐和实录机械拟音。 Editable millimetre solids and two English shorts with instrumental scores and recorded mechanical Foley.
 - **sketchnote** — 含可执行绘制工具、手写字、镜头、英文配音时间轴与分轨。 Executable blank kit with handwriting, camera, English narration timing and sound stems.
 - **woodcut** — 可编辑的木刻刀痕、浮雕特写、揭纸、室内乐和英文配音。 Relief knife engine, sculpted macro, sheet curl, chamber score and English voice.
 - **risograph** — 可编辑的三色套印着色器、镜头时钟、英文配音与分层配乐。 Three-plate WebGL compositor, film clock, English speech and layered score.
