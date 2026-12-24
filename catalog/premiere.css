@@ -425,6 +425,25 @@
   .premiere-play, .premiere-next { min-height: 36px; font-size: 12px; }
   .premiere-next { display: none; }
 }
+/* Fill only the browser window if the native full-screen request failed. */
+html:has(.premiere[data-expanded]) { overflow: hidden; scrollbar-gutter: auto; }
+body:has(.premiere[data-expanded]) { visibility: hidden; }
+.premiere[data-expanded] { z-index: 20; }
+.premiere[data-expanded] .premiere-player {
+  visibility: visible;
+  position: fixed;
+  display: block;
+  padding: 0;
+  background: #000;
+}
+.premiere[data-expanded] .premiere-name { display: none; }
+.premiere[data-expanded] #premiere-film { height: 100%; }
+.premiere[data-expanded] :is(.premiere-loading, .premiere-error) {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 @media (forced-colors: active) {
   #premiere-title span:last-child { -webkit-text-fill-color: currentColor; }
   .premiere-play { border: 1px solid ButtonText; }

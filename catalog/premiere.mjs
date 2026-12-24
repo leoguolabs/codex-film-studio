@@ -36,11 +36,14 @@ document.addEventListener('keydown', event => {
 const poster = premiere.querySelector('.premiere-poster');
 const player = premiere.querySelector('.premiere-player');
 const film = player.querySelector('video');
+const compact = film.querySelector('source[media]');
+const fullHD = film.querySelector('source:not([media])');
 const loading = player.querySelector('.premiere-loading');
 const errorMessage = player.querySelector('.premiere-error');
 const playButton = poster.querySelector('.premiere-play');
 const closeButton = player.querySelector('.premiere-close');
 let origin = playButton;
+let lastStall = -Infinity;
 
 function selectSubtitles() {
   const lang = document.documentElement.lang.replace('zh-CN', 'zh-Hans');
@@ -51,10 +54,19 @@ function selectSubtitles() {
 
 function closeFilm() {
   film.pause();
+  premiere.removeAttribute('data-expanded');
   player.hidden = true;
   poster.hidden = false;
   const focusTarget = origin.offsetWidth ? origin : playButton;
   focusTarget.focus({preventScroll: true});
+}
+
+function startAt(seconds) {
+  film.currentTime = seconds;
+  film.play().catch(() => {
+    // Native controls remain available if the browser requires another tap.
+    loading.hidden = true;
+  });
 }
 
 function playFilm(event) {
@@ -64,30 +76,53 @@ function playFilm(event) {
   errorMessage.hidden = true;
   loading.hidden = false;
   if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) film.load();
-  if (navigator.connection?.saveData && !film.hasAttribute('src')) film.src = film.querySelector('source').src;
+  const connection = navigator.connection;
+  // The 1080p stream averages 4.6 Mbps and needs headroom for busy shots.
+  if (!film.currentTime && (connection?.saveData || connection?.downlink < 6)) {
+    film.src = compact.src;
+  }
   selectSubtitles();
-  film.currentTime = Number(origin.dataset.start || 0);
-  film.play().catch(() => {
-    // The native controls remain available if the browser requires another tap.
-    loading.hidden = true;
-  });
+  startAt(Number(origin.dataset.start || 0));
   film.focus({preventScroll: true});
 }
 
 function mediaError() {
   loading.hidden = true;
   errorMessage.hidden = false;
-  errorMessage.querySelector('a').href = film.currentSrc || film.querySelector('source:last-of-type').src;
+  errorMessage.querySelector('a').href = film.currentSrc || fullHD.src;
 }
-film.querySelector('source:last-of-type').addEventListener('error', mediaError);
+fullHD.addEventListener('error', mediaError);
 film.addEventListener('error', mediaError);
 film.addEventListener('playing', () => { loading.hidden = true; });
-film.addEventListener('waiting', () => { loading.hidden = film.paused; });
+film.addEventListener('seeking', () => { lastStall = -Infinity; });
+film.addEventListener('waiting', () => {
+  loading.hidden = film.paused;
+  // Some browsers have no connection estimate. Two interruptions in a short
+  // stretch of playback are a better signal than the initial load or a seek.
+  if (film.paused || film.seeking || !film.currentTime || film.currentSrc !== fullHD.src) return;
+  const now = performance.now();
+  if (now - lastStall < 25000) {
+    const resume = film.currentTime;
+    film.src = compact.src;
+    startAt(resume);
+  }
+  lastStall = now;
+});
 film.addEventListener('pause', () => { loading.hidden = true; });
 film.addEventListener('ended', closeFilm);
 closeButton.addEventListener('click', closeFilm);
+// An embedded browser may show the native full-screen button but reject
+// its request. In that case use the viewport without remounting the video.
+film.addEventListener('fullscreenerror', () => {
+  if (player.hidden) return;
+  premiere.toggleAttribute('data-expanded');
+  film.focus({preventScroll: true});
+});
+film.addEventListener('fullscreenchange', () => premiere.removeAttribute('data-expanded'));
 player.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !document.fullscreenElement) closeFilm();
+  if (event.key !== 'Escape' || document.fullscreenElement) return;
+  if (premiere.hasAttribute('data-expanded')) premiere.removeAttribute('data-expanded');
+  else closeFilm();
 });
 playButton.addEventListener('click', playFilm);
 for (const shot of premiere.querySelectorAll('[data-start]')) shot.addEventListener('click', playFilm);
@@ -129,7 +164,7 @@ updateNavigation();
 
 function blocked(event) {
   return event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
-    document.fullscreenElement || desk.hasAttribute('data-expanded') ||
+    document.fullscreenElement || premiere.hasAttribute('data-expanded') || desk.hasAttribute('data-expanded') ||
     document.querySelector('dialog[open]') || event.target.closest?.('dialog, [contenteditable="true"]');
 }
 
