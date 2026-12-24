@@ -346,7 +346,7 @@ def desk_clips(reel, catalog, lang, prefix, revision):
         buttons.append(
             f'<button type="button" class="desk-clip" data-shot="{escape(cut["id"])}" '
             f'aria-pressed="{str(index == 0).lower()}" title="{name}" disabled>'
-            f'<img src="{escape(poster)}" width="128" height="72" alt="" loading="{"eager" if index < 5 else "lazy"}">'
+            f'<img src="{escape(poster)}" width="128" height="72" alt="" loading="lazy" fetchpriority="low">'
             f'<span><span class="desk-clip-no" aria-hidden="true">{index + 1:02d}</span>'
             f'<span class="desk-clip-name">{name}</span></span></button>')
     # A newly registered screening stays reachable while the next reel is being edited.
@@ -356,7 +356,7 @@ def desk_clips(reel, catalog, lang, prefix, revision):
             continue
         name = escape(loc(style, 'name', lang))
         poster = loc(style, 'preview', lang) or style.get('preview') or style.get('poster')
-        art = f'<img src="{escape(prefix + poster)}" width="128" height="72" alt="" loading="lazy">' if poster else ''
+        art = f'<img src="{escape(prefix + poster)}" width="128" height="72" alt="" loading="lazy" fetchpriority="low">' if poster else ''
         buttons.append(f'<a class="desk-clip" data-desk-extra="{escape(style["id"])}" '
                        f'href="{escape(prefix + style_route(style, lang))}">{art}<span>'
                        f'<span aria-hidden="true">↗</span><span class="desk-clip-name">{name}</span></span></a>')

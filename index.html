@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="catalog/studio-header.css">
   <script type="module" src="catalog/agent-start.mjs"></script>
   <script type="module" src="catalog/studio.mjs"></script>
+  <link rel="modulepreload" href="catalog/strings.mjs">
   <link rel="modulepreload" href="catalog/edit-desk.mjs">
   <link rel="icon" href="catalog/brand/studio-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="catalog/brand.css">
@@ -25,7 +26,7 @@
 <body class="all-styles">
   <a class="skip-link" href="#library" data-i18n="skip">Skip to the style library</a>
   <header class="masthead studio-library-header">
-    <a class="brand studio-brand-lockup" href="./" data-i18n-aria="homeLabel" aria-label="Codex Film Studio home"><img class="studio-brand-logo" src="catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true">
+    <a class="brand studio-brand-lockup" href="./" data-i18n-aria="homeLabel" aria-label="Codex Film Studio home"><img class="studio-brand-logo" fetchpriority="high" src="catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true">
 
       <span>CODEX<span class="brand-sub">FILM STUDIO</span></span>
     </a>
@@ -79,8 +80,8 @@
             <div class="premiere-orbit"></div>
             <div class="premiere-star"></div><div class="premiere-star"></div><div class="premiere-star"></div><div class="premiere-star"></div>
             <div class="premiere-flight">
-              <img class="premiere-wing left" src="catalog/premiere/wing.webp" alt="" width="760" height="560">
-              <img class="premiere-wing right" src="catalog/premiere/wing.webp" alt="" width="760" height="560">
+              <img class="premiere-wing left" src="catalog/premiere/wing.webp" fetchpriority="high" alt="" width="760" height="560">
+              <img class="premiere-wing right" src="catalog/premiere/wing.webp" fetchpriority="high" alt="" width="760" height="560">
               <img class="premiere-dot" src="catalog/premiere/dot.webp" alt="" width="960" height="960" fetchpriority="high">
             </div>
           </div>
@@ -102,14 +103,14 @@
         <p class="premiere-error" role="alert" hidden><span data-i18n="premiereError">The film could not load.</span> <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4" data-i18n="premiereDirect">Open MP4</a></p>
       </div>
       <div class="premiere-strip" role="group" data-i18n-aria="premiereSeek" aria-label="Play from">
-        <button type="button" data-start="6.000"><img src="catalog/premiere/shot-1.webp" width="480" height="270" alt=""><time>00:06</time></button>
-        <button type="button" data-start="22.792"><img src="catalog/premiere/shot-2.webp" width="480" height="270" alt=""><time>00:22</time></button>
-        <button type="button" data-start="33.250"><img src="catalog/premiere/shot-3.webp" width="480" height="270" alt=""><time>00:33</time></button>
-        <button type="button" data-start="55.333"><img src="catalog/premiere/shot-4.webp" width="480" height="270" alt=""><time>00:55</time></button>
-        <button type="button" data-start="78.750"><img src="catalog/premiere/shot-5.webp" width="480" height="270" alt=""><time>01:18</time></button>
-        <button type="button" data-start="81.167"><img src="catalog/premiere/shot-6.webp" width="480" height="270" alt=""><time>01:21</time></button>
-        <button type="button" data-start="90.750"><img src="catalog/premiere/shot-7.webp" width="480" height="270" alt=""><time>01:30</time></button>
-        <button type="button" data-start="96.417"><img src="catalog/premiere/shot-8.webp" width="480" height="270" alt=""><time>01:36</time></button>
+        <button type="button" data-start="6.000"><img loading="lazy" src="catalog/premiere/shot-1.webp" width="480" height="270" alt=""><time>00:06</time></button>
+        <button type="button" data-start="22.792"><img loading="lazy" src="catalog/premiere/shot-2.webp" width="480" height="270" alt=""><time>00:22</time></button>
+        <button type="button" data-start="33.250"><img loading="lazy" src="catalog/premiere/shot-3.webp" width="480" height="270" alt=""><time>00:33</time></button>
+        <button type="button" data-start="55.333"><img loading="lazy" src="catalog/premiere/shot-4.webp" width="480" height="270" alt=""><time>00:55</time></button>
+        <button type="button" data-start="78.750"><img loading="lazy" src="catalog/premiere/shot-5.webp" width="480" height="270" alt=""><time>01:18</time></button>
+        <button type="button" data-start="81.167"><img loading="lazy" src="catalog/premiere/shot-6.webp" width="480" height="270" alt=""><time>01:21</time></button>
+        <button type="button" data-start="90.750"><img loading="lazy" src="catalog/premiere/shot-7.webp" width="480" height="270" alt=""><time>01:30</time></button>
+        <button type="button" data-start="96.417"><img loading="lazy" src="catalog/premiere/shot-8.webp" width="480" height="270" alt=""><time>01:36</time></button>
       </div>
     </section>
 

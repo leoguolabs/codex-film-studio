@@ -56,7 +56,8 @@ export function mountDesk(reel, describe, translate, entries) {
     art.width = 128;
     art.height = 72;
     art.alt = '';
-    art.loading = index < 5 ? 'eager' : 'lazy';
+    art.loading = 'lazy';
+    art.fetchPriority = 'low';
     art.src = describe(cut).poster;
     const caption = document.createElement('span');
     const ordinal = document.createElement('span');

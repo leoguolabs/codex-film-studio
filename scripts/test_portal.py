@@ -1,6 +1,7 @@
 """Check the portal's deployment boundary and local availability reporting."""
-import json
+import base64
 import hashlib
+import json
 import re
 from pathlib import Path
 import subprocess
@@ -145,7 +146,7 @@ class PortalTests(unittest.TestCase):
             poster.mkdir()
             premiere = json.loads((ROOT / 'catalog/premiere.json').read_text())
             for name in premiere['files']:
-                (poster / name).write_bytes(b'poster fixture')
+                (poster / name).write_bytes(name.encode())
             published_roots = {'premiere': poster}
             preview_movies = 0
             for style in catalog['styles']:
@@ -212,7 +213,7 @@ class PortalTests(unittest.TestCase):
             premieres = {cut['id']: cut for cut in reel['cuts'] if cut['id'] not in registered_ids}
             desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
                            'catalog/edit-desk.css', 'catalog/edit-desk.mjs',
-                           'catalog/premiere.css', 'catalog/premiere.mjs']
+                           'catalog/premiere.css', 'catalog/premiere.mjs', 'catalog/strings.mjs']
             for asset in desk_assets:
                 self.assertTrue((output / asset).is_file())
             for name in premiere['files']:
@@ -226,6 +227,9 @@ class PortalTests(unittest.TestCase):
                     f'/codex-film-studio/catalog/premiere/{lang}.vtt?v=portal-test'
                     for lang in ('en', 'zh', 'zh-Hant', 'ja', 'hi')
                 ])
+                inline = re.findall(r'<track [^>]*data-vtt="data:text/vtt;base64,([^"]+)"', html)
+                self.assertEqual([base64.b64decode(data).decode() for data in inline],
+                                 [Path(url.split('?')[0]).name for url in captions])
                 self.assertIn('src="/codex-film-studio/catalog/premiere/dot.webp?v=portal-test"', html)
                 self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
                 extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)

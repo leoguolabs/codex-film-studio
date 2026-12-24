@@ -45,6 +45,12 @@ const closeButton = player.querySelector('.premiere-close');
 let origin = playButton;
 let lastStall = -Infinity;
 
+for (const track of film.querySelectorAll('track[data-vtt]')) {
+  const url = track.src;
+  track.addEventListener('error', () => { track.src = url; }, {once: true});
+  track.src = track.dataset.vtt;
+}
+
 function selectSubtitles() {
   const lang = document.documentElement.lang.replace('zh-CN', 'zh-Hans');
   for (const track of film.textTracks) {

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the style library and checksum-verified public sample previews."""
 import argparse
+import base64
 import json
 import os
 import re
@@ -304,15 +305,23 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                     rewritten = rewritten.replace(f"{quote}{asset_path}{quote}", f"{quote}{address}{quote}")
             if rewritten != original:
                 path.write_text(rewritten, encoding='utf-8')
+    # Ship the short subtitle tracks with the poster. Keeping the regular src
+    # gives browsers that block data URLs the same verified files over HTTPS.
+    homepage = output / "index.html"
+    html = homepage.read_text(encoding="utf-8")
+    for name in premiere["files"]:
+        if name.endswith(".vtt"):
+            src = f'src="catalog/premiere/{name}"'
+            cues = base64.b64encode((premiere_root / name).read_bytes()).decode("ascii")
+            html = html.replace(src, f'{src} data-vtt="data:text/vtt;base64,{cues}"')
+    homepage.write_text(html, encoding="utf-8")
     if revision:
         # Pages caches static assets for ten minutes. A new HTML document must
         # request the scripts and styles belonging to this deployment.
-        homepage = output / "index.html"
-        html = homepage.read_text(encoding="utf-8")
         query = urlencode({"v": revision})
         for asset in ["catalog/studio.css", "catalog/studio.mjs", "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
                       "catalog/style-notes.css", "catalog/home-theme.css", "catalog/home-theme.js",
-                      "catalog/premiere.css", "catalog/premiere.mjs"]:
+                      "catalog/premiere.css", "catalog/premiere.mjs", "catalog/strings.mjs"]:
             html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
         html = re.sub(r'src="((?:docs/readme/frames|catalog/premiere)/[^"]+)"', rf'src="\1?{query}"', html)
         homepage.write_text(html, encoding="utf-8")

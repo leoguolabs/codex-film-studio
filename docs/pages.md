@@ -19,7 +19,10 @@ and Page Down also move between screens.
 
 The poster opens *The Full Stop* from the beginning or from a selected frame.
 Playback pauses when the visitor scrolls away. The MP4s stream from the Release
-on demand. Small screens, data saving and slow connections use 720p. If 1080p
+on demand. Each page includes the five small subtitle tracks so the opening
+line can appear while the gallery is still loading. The standalone files stay
+available if a browser blocks inline tracks. Small screens, data saving and
+slow connections use 720p. If 1080p
 stalls twice within 25 seconds, playback continues in 720p at the same timecode.
 When a browser refuses native full screen, the film fills the window until
 the visitor presses Escape or taps the full-screen control again.
