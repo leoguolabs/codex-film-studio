@@ -150,9 +150,12 @@ function stops() {
     library.getBoundingClientRect().top + scrollY - top];
 }
 
+let alignedScreen = -1;
 function updateNavigation() {
-  const [, second, third] = stops();
+  const positions = stops();
+  const [, second, third] = positions;
   const index = scrollY < second / 2 ? 0 : scrollY < (second + third) / 2 ? 1 : 2;
+  alignedScreen = Math.abs(scrollY - positions[index]) <= 2 ? index : -1;
   if (document.body.dataset.screen !== String(index)) {
     document.body.dataset.screen = index;
     links.forEach((link, i) => {
@@ -165,7 +168,6 @@ function updateNavigation() {
   document.body.toggleAttribute('data-reading', reading);
 }
 window.addEventListener('scroll', updateNavigation, {passive: true});
-window.addEventListener('resize', updateNavigation);
 updateNavigation();
 
 function blocked(event) {
@@ -177,6 +179,20 @@ function blocked(event) {
 let landing = 0;
 let started = -Infinity;
 let lastWheel = -Infinity;
+
+// A rotated phone or a resized window should stay on the same screen. Leave
+// height-only mobile toolbar changes and free scrolling in the library alone.
+let viewportWidth = innerWidth;
+window.addEventListener('resize', () => {
+  const toolbarChange = viewportWidth === innerWidth && matchMedia('(pointer: coarse)').matches;
+  viewportWidth = innerWidth;
+  if (alignedScreen > 0 && !toolbarChange && !document.fullscreenElement && !desk.hasAttribute('data-expanded')) {
+    landing = Math.round(stops()[alignedScreen]);
+    window.scrollTo({top: landing, behavior: 'instant'});
+  }
+  updateNavigation();
+});
+
 function goTo(top) {
   closeMenus();
   started = performance.now();
