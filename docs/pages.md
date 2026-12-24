@@ -11,8 +11,21 @@ changing local source alone does not publish it.
 
 ## Design and source
 
-`index.html` and `catalog/` contain the homepage. The editing desk opens on
-a sequence of stills joined by the styles’ own transitions. Each entry holds
+`index.html` and `catalog/` contain the homepage. A light wheel gesture steps
+between the film poster (`#premiere`), the full editing desk (`#edit-desk`) and
+the collection (`#library`). Touchscreens use native scroll snapping. Inside the
+collection, visitors scroll normally. The section links, arrow keys and Page Up
+and Page Down also move between screens.
+
+The poster opens *The Full Stop* from the beginning or from a selected frame.
+Playback pauses when the visitor scrolls away. The MP4s stream from the Release
+on demand. `catalog/premiere.json` pins the archive and lists the artwork,
+font, licence and subtitle files that the builder serves from the site. For
+local playback, unpack the verified archive under `premiere/` in the media
+directory used by `scripts/serve_styles.py`.
+
+The editing desk opens on a sequence of stills joined by the styles’ own
+transitions. Each entry holds
 for four seconds including the transition. Only the current pair needs to be
 decoded for a join. The **Film clips** tab switches to the existing video
 reel, keeping the closest available shot. The original film links remain on
@@ -27,8 +40,7 @@ and links to the next style. Selecting two styles in the library also lets
 visitors try the transition in either direction. All three views use the
 same Canvas 2D compositor as new projects. See [Joining two shots](../TECHNIQUE.md#joining-two-shots).
 
-The first-screen style link and `#library` both jump directly to the complete
-collection. English, Simplified Chinese, Traditional Chinese, Japanese and Hindi
+English, Simplified Chinese, Traditional Chinese, Japanese and Hindi
 share the layout and have separate public URLs. When a visitor switches languages,
 the homepage replaces each generated `data-locale-section` with the matching
 section from the selected URL, including its links. The desk uses Canvas 2D and

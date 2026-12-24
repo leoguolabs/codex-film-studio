@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "name": "full-stop-poster-e7e7eb953cff.tar.gz",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-poster-e7e7eb953cff.tar.gz",
+    "bytes": 272047,
+    "sha256": "e7e7eb953cff39e463d00d738af9dd170916cc6b44fd85a9a053e9d6491b35ab"
+  },
+  "files": [
+    "OFL.txt",
+    "dot.webp",
+    "en.vtt",
+    "hi.vtt",
+    "ja.vtt",
+    "poster.woff",
+    "shot-1.webp",
+    "shot-2.webp",
+    "shot-3.webp",
+    "shot-4.webp",
+    "shot-5.webp",
+    "shot-6.webp",
+    "shot-7.webp",
+    "shot-8.webp",
+    "silver.webp",
+    "stars.webp",
+    "wing.webp",
+    "zh-Hant.vtt",
+    "zh.vtt"
+  ]
+}

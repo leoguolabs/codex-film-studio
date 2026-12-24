@@ -183,6 +183,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     files.extend((ROOT / name, name) for name in [
         "index.html", "catalog/studio.css", "catalog/studio.mjs",
         "catalog/home-theme.css", "catalog/home-theme.js",
+        "catalog/premiere.css", "catalog/premiere.mjs",
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
         "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
         "catalog/film-screening.css", "catalog/film-screening.mjs",
@@ -190,6 +191,12 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
         "methods/transition.mjs", "catalog/cuts.mjs",
     ])
+    premiere = json.loads((ROOT / "catalog/premiere.json").read_text())
+    premiere_root = published_roots.get("premiere")
+    if premiere_root is None:
+        raise FileNotFoundError("Verified homepage poster and subtitles required")
+    files.extend((premiere_root / name, f"catalog/premiere/{name}")
+                 for name in premiere["files"])
     # Googlebot still requests these former gallery URLs.
     for language in ('en', 'zh'):
         preview_path = f'docs/readme/previews/whiteboard.{language}.jpg'
@@ -304,9 +311,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         html = homepage.read_text(encoding="utf-8")
         query = urlencode({"v": revision})
         for asset in ["catalog/studio.css", "catalog/studio.mjs", "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
-                      "catalog/style-notes.css", "catalog/home-theme.css", "catalog/home-theme.js"]:
+                      "catalog/style-notes.css", "catalog/home-theme.css", "catalog/home-theme.js",
+                      "catalog/premiere.css", "catalog/premiere.mjs"]:
             html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
-        html = re.sub(r'src="(docs/readme/frames/[^"]+)"', rf'src="\1?{query}"', html)
+        html = re.sub(r'src="((?:docs/readme/frames|catalog/premiere)/[^"]+)"', rf'src="\1?{query}"', html)
         homepage.write_text(html, encoding="utf-8")
         for style in catalog["styles"]:
             if landing := style.get("landing"):
@@ -345,6 +353,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     (output / "build-info.json").write_text(json.dumps({
         "revision": revision,
         "release": manifest["release"],
+        "premiere": premiere["archive"],
         "videos": {edition: entry["video"] for edition, entry in manifest["editions"].items()},
         "previews": {style['id']: json.loads((ROOT / style['public_assets']).read_text())['archive']
                      for style in catalog['styles'] if style.get('public_assets')},
@@ -408,7 +417,10 @@ def main():
         if args.asset_dir:
             command.extend(["--asset-dir", str(args.asset_dir.resolve())])
         subprocess.run(command, check=True)
-        published_roots = {}
+        premiere = json.loads((ROOT / "catalog/premiere.json").read_text())
+        published_roots = {
+            "premiere": fetch_showcase_bundle(premiere, Path(temporary) / "premiere", args.asset_dir),
+        }
         for style in json.loads((ROOT / 'styles.json').read_text())['styles']:
             if style.get('public_assets'):
                 bundle = json.loads((ROOT / style['public_assets']).read_text())

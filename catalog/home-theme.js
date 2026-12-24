@@ -25,7 +25,7 @@
   function applyTheme() {
     const theme = ['light', 'dark'].includes(preference) ? preference : system.matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f6f3eb' : '#161a18';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#fcf6eb' : '#10121d';
     const toggle = document.querySelector('.theme-toggle');
     if (toggle) {
       const copy = labels[currentLang()];

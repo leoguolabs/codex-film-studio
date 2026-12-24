@@ -1,41 +1,9 @@
 /* This stylesheet is loaded only by the All styles homepage. */
-.appearance-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #b5c7a066;
-  border-radius: 5px;
-  background: var(--panel);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { border-color: var(--green); }
+.appearance-tools { display: flex; align-items: center; }
 [data-theme="dark"] .theme-sun, [data-theme="light"] .theme-moon { display: none; }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f8f5ec;
-  --panel: #fffdf6;
-  --ink: #21372e;
-  --muted: #526055;
-  --accent: #9a452c;
-  --green: #395d49;
-  --line: #c8c7b7;
-  --control-border: #a6ad9c;
-  --wash: #ebeade;
-  --hover: #e1e7d7;
-
   & ::selection { background: var(--ink); color: var(--bg); }
   & .studio-library-header .language-switch,
   & .library .search,
@@ -70,16 +38,4 @@
   & film-agent-start { background: var(--panel); }
   & .toast { color: var(--panel); background: var(--ink); }
   & .noscript { background: var(--wash); }
-}
-
-@media (max-width: 700px) {
-  .studio-library-header .appearance-tools { grid-row: 1; grid-column: 2; }
-  .theme-toggle { width: 44px; padding: 0; }
-  .theme-toggle span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }

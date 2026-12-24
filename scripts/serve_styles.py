@@ -101,6 +101,14 @@ def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
         return None
     # Release media lives outside the library. Serve only the bundle's explicit
     # allowlist, using the same URLs as the deployed site (including Range reads).
+    if route.startswith('/catalog/premiere/'):
+        relative = route.removeprefix('/catalog/premiere/')
+        manifest = json.loads((root / 'catalog/premiere.json').read_text())
+        if relative in manifest['files']:
+            for directory in media_roots(root, media_root, retained_root):
+                if path := contained_file(directory / 'premiere', relative):
+                    return path
+        return None
     for style in catalog['styles']:
         if not style.get('public_assets') or not style.get('landing'):
             continue

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161a18">
+  <meta name="theme-color" content="#10121d">
   <meta name="description" content="Make films and animated videos with OpenAI Codex. Explore open-source styles, public samples, editable projects and production guides.">
   <title>Make Films and Animated Videos with Codex | Codex Film Studio</title>
 
@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="catalog/homepage.css">
   <link rel="stylesheet" href="catalog/edit-desk.css">
   <link rel="stylesheet" href="catalog/style-notes.css">
+  <link rel="stylesheet" href="catalog/premiere.css">
+  <script type="module" src="catalog/premiere.mjs"></script>
 </head>
 <body class="all-styles">
   <a class="skip-link" href="#library" data-i18n="skip">Skip to the style library</a>
@@ -27,8 +29,9 @@
 
       <span>CODEX<span class="brand-sub">FILM STUDIO</span></span>
     </a>
-    <nav class="main-nav" data-locale-section="navigation" data-i18n-aria="navLabel" aria-label="Main navigation">
-      <a class="active" href="#library" data-i18n="styles">Styles</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" data-i18n-aria="navLabel" aria-label="Main navigation" hidden><i aria-hidden="true"></i></button>
+    <nav class="main-nav" id="site-links" data-locale-section="navigation" data-i18n-aria="navLabel" aria-label="Main navigation">
+      <a href="#library" data-i18n="styles">Styles</a>
       <a href="#create" data-i18n="create">Create a film</a>
     </nav>
     <div class="header-tools">
@@ -37,23 +40,86 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/></svg>
           <span class="theme-sun" data-i18n="lightTheme">Light theme</span><span class="theme-moon" data-i18n="darkTheme">Dark theme</span>
         </button>
-        <div class="language-switch" role="group" data-i18n-aria="languageLabel" aria-label="Language">
-          <button type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false">简体中文</button><span aria-hidden="true">/</span><button type="button" data-language="zh-Hant" aria-pressed="false">繁體中文</button><span aria-hidden="true">/</span><button type="button" data-language="ja" aria-pressed="false">日本語</button><span aria-hidden="true">/</span><button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
-        </div>
+        <details class="language-menu">
+          <summary><span data-i18n="languageName">EN</span></summary>
+          <div class="language-switch" role="group" data-i18n-aria="languageLabel" aria-label="Language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false">简体中文</button><span aria-hidden="true">/</span><button type="button" data-language="zh-Hant" aria-pressed="false">繁體中文</button><span aria-hidden="true">/</span><button type="button" data-language="ja" aria-pressed="false">日本語</button><span aria-hidden="true">/</span><button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </details>
       </div>
       <a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" data-i18n-aria="creatorLabel" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a>
       <a class="repository" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
+  <nav class="screen-nav" data-i18n-aria="screenNav" aria-label="Homepage sections">
+    <a href="#premiere" aria-current="location"><span data-i18n="premiereName">The Full Stop</span></a>
+    <a href="#edit-desk"><span data-i18n="deskHeadline">The cutting room</span></a>
+    <a href="#library"><span data-i18n="libraryTitle">The style library</span></a>
+  </nav>
   <main>
-    <section class="desk-hero" id="edit-desk" aria-labelledby="hero-title">
+    <section id="premiere" class="premiere" aria-labelledby="premiere-title" tabindex="-1">
+      <div class="premiere-poster">
+        <div class="premiere-bill">
+          <div class="premiere-copy">
+            <p class="premiere-name" data-i18n="premiereName">The Full Stop</p>
+            <h1 id="premiere-title">
+              <span data-i18n="premiereLineOne">One dot.</span>
+              <span data-i18n="premiereLineTwo">76 styles.</span>
+            </h1>
+            <div class="premiere-actions">
+              <button class="premiere-play" type="button" aria-controls="premiere-film">
+                <span data-i18n="premierePlay">Watch the film</span>
+                <time datetime="PT1M48S">01:48</time>
+              </button>
+              <a class="premiere-next" href="#edit-desk"><span data-i18n="deskHeadline">The cutting room</span><span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="premiere-art" aria-hidden="true">
+            <div class="premiere-orbit"></div>
+            <div class="premiere-star"></div><div class="premiere-star"></div><div class="premiere-star"></div><div class="premiere-star"></div>
+            <div class="premiere-flight">
+              <img class="premiere-wing left" src="catalog/premiere/wing.webp" alt="" width="760" height="560">
+              <img class="premiere-wing right" src="catalog/premiere/wing.webp" alt="" width="760" height="560">
+              <img class="premiere-dot" src="catalog/premiere/dot.webp" alt="" width="960" height="960" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="premiere-player" hidden>
+        <p class="premiere-name" data-i18n="premiereName">The Full Stop</p>
+        <video id="premiere-film" playsinline controls preload="none" width="1920" height="1080" data-i18n-aria="premiereName" aria-label="The Full Stop">
+          <source src="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-720p-9f1f328ab299.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4" type="video/mp4">
+          <track kind="subtitles" src="catalog/premiere/en.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="catalog/premiere/zh.vtt" srclang="zh-Hans" label="简体中文">
+          <track kind="subtitles" src="catalog/premiere/zh-Hant.vtt" srclang="zh-Hant" label="繁體中文">
+          <track kind="subtitles" src="catalog/premiere/ja.vtt" srclang="ja" label="日本語">
+          <track kind="subtitles" src="catalog/premiere/hi.vtt" srclang="hi" label="हिन्दी">
+        </video>
+        <button class="premiere-close" type="button" data-i18n-aria="premiereClose" aria-label="Back to the poster">×</button>
+        <p class="premiere-loading" role="status" data-i18n="premiereLoading">Loading the film…</p>
+        <p class="premiere-error" role="alert" hidden><span data-i18n="premiereError">The film could not load.</span> <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4" data-i18n="premiereDirect">Open MP4</a></p>
+      </div>
+      <div class="premiere-strip" role="group" data-i18n-aria="premiereSeek" aria-label="Play from">
+        <button type="button" data-start="6.000"><img src="catalog/premiere/shot-1.webp" width="480" height="270" alt=""><time>00:06</time></button>
+        <button type="button" data-start="22.792"><img src="catalog/premiere/shot-2.webp" width="480" height="270" alt=""><time>00:22</time></button>
+        <button type="button" data-start="33.250"><img src="catalog/premiere/shot-3.webp" width="480" height="270" alt=""><time>00:33</time></button>
+        <button type="button" data-start="55.333"><img src="catalog/premiere/shot-4.webp" width="480" height="270" alt=""><time>00:55</time></button>
+        <button type="button" data-start="78.750"><img src="catalog/premiere/shot-5.webp" width="480" height="270" alt=""><time>01:18</time></button>
+        <button type="button" data-start="81.167"><img src="catalog/premiere/shot-6.webp" width="480" height="270" alt=""><time>01:21</time></button>
+        <button type="button" data-start="90.750"><img src="catalog/premiere/shot-7.webp" width="480" height="270" alt=""><time>01:30</time></button>
+        <button type="button" data-start="96.417"><img src="catalog/premiere/shot-8.webp" width="480" height="270" alt=""><time>01:36</time></button>
+      </div>
+    </section>
+
+    <section class="desk-hero" id="edit-desk" aria-labelledby="hero-title" tabindex="-1">
       <div class="desk-stage">
         <div class="desk-copy">
-          <h1 id="hero-title"><i class="desk-splice" aria-hidden="true"></i><span data-i18n="deskHeadline">The cutting room</span></h1>
+          <h2 id="hero-title"><i class="desk-splice" aria-hidden="true"></i><span data-i18n="deskHeadline">The cutting room</span></h2>
           <div class="desk-caption">
             <p class="desk-index"><span data-desk-number>01</span><span class="desk-index-rule" aria-hidden="true"></span><span data-desk-count></span></p>
-            <h2 class="desk-title" data-i18n="deskFirst">Ukiyo-e Woodblock</h2>
+            <h3 class="desk-title" data-i18n="deskFirst">Ukiyo-e Woodblock</h3>
             <p class="desk-description"></p>
             <a class="desk-watch" href="styles/ukiyoe/showcase/index.html"><span data-i18n="deskWatch">Watch sample</span><span aria-hidden="true">↗</span></a>
           </div>
@@ -65,7 +131,7 @@
             <button type="button" data-mode="films" aria-pressed="false" data-i18n="deskClips" disabled>Film clips</button>
           </div>
           <div class="desk-screen">
-            <img class="desk-poster" src="docs/readme/frames/ukiyoe.jpg" width="1280" height="720" alt="" fetchpriority="high">
+            <img class="desk-poster" src="docs/readme/frames/ukiyoe.jpg" width="1280" height="720" alt="" loading="lazy">
             <video class="desk-video" muted playsinline preload="none" loop aria-hidden="true"></video>
           </div>
           <div class="desk-slate"><span class="desk-film" data-i18n="deskFirstFilm">The Wind Has a Tail</span><button class="desk-expand" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span data-desk-full-label data-i18n="deskExpand">Full screen</span></button></div>

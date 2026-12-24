@@ -400,9 +400,9 @@ export function mountDesk(reel, describe, translate, entries) {
     playbackLabel();
   });
   new IntersectionObserver(([entry]) => {
-    onScreen = entry.intersectionRatio >= .15;
+    onScreen = entry.intersectionRatio >= .35;
     syncPlayback();
-  }, {threshold: .15}).observe(desk);
+  }, {threshold: .35}).observe(desk);
   document.addEventListener('visibilitychange', syncPlayback);
   reduced.addEventListener('change', () => { wantsPlay = !reduced.matches; syncPlayback(); });
   switchMode(transitionCuts.length > 0, requested);

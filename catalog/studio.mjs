@@ -223,7 +223,7 @@ async function setLanguage(language) {
     if (state.detail) renderDetail();
     if (compareDialog.open) renderComparison();
   }
-  window.scrollTo({top: position, behavior: 'instant'});
+  if (state.catalog) window.scrollTo({top: position, behavior: 'instant'});
 }
 function capabilitySummary(entry, includeStatus = false) {
   const caps = entry.capabilities;
@@ -617,6 +617,15 @@ async function loadCollection() {
     for (const button of filterButtons) button.disabled = false;
     searchInput.disabled = false;
     applySearch();
+    // Once the translated cards replace their static versions, a shared link
+    // to the collection or the section below it has its final position.
+    const target = ['#premiere', '#edit-desk', '#library', '#create'].includes(location.hash)
+      ? $(location.hash) : null;
+    if (target) target.scrollIntoView({behavior: 'instant'});
+    else if (!location.hash && params.has('transition')) $('#edit-desk').scrollIntoView({behavior: 'instant'});
+    else if (!location.hash && ['style', 'q', 'category', 'compare'].some(key => params.has(key))) {
+      $('#library').scrollIntoView({behavior: 'instant'});
+    }
     startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
     // Keep old root links to a specific edition or chapter working after the homepage moves.
     if (params.has('edition') || location.hash === '#film') {

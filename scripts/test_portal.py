@@ -141,7 +141,12 @@ class PortalTests(unittest.TestCase):
                 for name in ['timeline.json', 'poster.jpg', 'captions.vtt', entry['video']['name']]:
                     (directory / name).write_bytes(b'verified fixture')
             output = Path(temporary) / 'public-site'
-            published_roots = {}
+            poster = Path(temporary) / 'premiere'
+            poster.mkdir()
+            premiere = json.loads((ROOT / 'catalog/premiere.json').read_text())
+            for name in premiere['files']:
+                (poster / name).write_bytes(b'poster fixture')
+            published_roots = {'premiere': poster}
             preview_movies = 0
             for style in catalog['styles']:
                 if style.get('public_assets'):
@@ -206,17 +211,29 @@ class PortalTests(unittest.TestCase):
             registered_ids = [entry['id'] for entry in catalog['styles']]
             premieres = {cut['id']: cut for cut in reel['cuts'] if cut['id'] not in registered_ids}
             desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
-                           'catalog/edit-desk.css', 'catalog/edit-desk.mjs']
+                           'catalog/edit-desk.css', 'catalog/edit-desk.mjs',
+                           'catalog/premiere.css', 'catalog/premiere.mjs']
             for asset in desk_assets:
                 self.assertTrue((output / asset).is_file())
-            for relative in ['index.html', 'zh/index.html', 'ja/index.html', 'hi/index.html']:
+            for name in premiere['files']:
+                self.assertTrue((output / 'catalog/premiere' / name).is_file())
+            for relative in ['index.html', 'zh/index.html', 'zh-hant/index.html', 'ja/index.html', 'hi/index.html']:
                 html = (output / relative).read_text()
+                self.assertLess(html.index('id="premiere"'), html.index('id="edit-desk"'))
+                self.assertLess(html.index('id="edit-desk"'), html.index('id="library"'))
+                captions = re.findall(r'<track .*?src="([^"]+)"', html)
+                self.assertCountEqual(captions, [
+                    f'/codex-film-studio/catalog/premiere/{lang}.vtt?v=portal-test'
+                    for lang in ('en', 'zh', 'zh-Hant', 'ja', 'hi')
+                ])
+                self.assertIn('src="/codex-film-studio/catalog/premiere/dot.webp?v=portal-test"', html)
                 self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
                 extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
                 self.assertCountEqual(cut_ids + extras, [*registered_ids, *premieres])
                 for cut in premieres.values():
                     preview = cut['stylePreview']
-                    name = preview['name' if relative == 'index.html' else f'name_{relative.split("/")[0]}']
+                    lang = relative.split("/")[0].replace("zh-hant", "zh-Hant")
+                    name = preview['name' if relative == 'index.html' else f'name_{lang}']
                     self.assertIn(f'title="{name}"', html)
                     self.assertIn(f'src="{preview["preview"]}"', html)
                 for asset in desk_assets:
