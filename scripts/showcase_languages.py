@@ -32,7 +32,7 @@ def showcase_documents(catalog):
 
 
 def localized_document(source, path, prefix, edition, version='', library=None):
-    """Attach a plain language link and keep the existing player controls."""
+    """Add shared page assets and language controls without replacing a film's own icon."""
     source = explicit_document(source)
     original_url = prefix + path
     traditional_url = prefix + variant_path(path)
@@ -54,6 +54,8 @@ def localized_document(source, path, prefix, edition, version='', library=None):
               f'data-library="{library or prefix + "zh-hant/"}"'
               + (' data-menu' if not count else '')
               + (' data-traditional-edition' if edition else '') + '></script>')
+    if not re.search(r"""<link\b[^>]*\brel\s*=\s*["'](?:shortcut\s+)?icon["']""", source, re.I):
+        script = f'<link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml">' + script
     charset = re.search(r'<meta\s+charset=[^>]*>', source, re.I)
     if charset:
         source = source[:charset.end()] + script + source[charset.end():]

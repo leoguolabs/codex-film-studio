@@ -471,6 +471,12 @@ CASE_UI = {
 }
 
 
+def guide_brand(home, prefix, version):
+    return (f'<a class="footer-brand studio-brand-lockup" href="{home}">'
+            f'<img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" '
+            'width="48" height="48" alt=""><span>CODEX FILM STUDIO</span></a>')
+
+
 def render_case(case, base, prefix, lang, date, revision, style_urls):
     ui = with_traditional_copy(CASE_UI)[lang]
     content = case[lang]
@@ -493,7 +499,7 @@ def render_case(case, base, prefix, lang, date, revision, style_urls):
     links = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)} ↗</a></li>' for href,label in resources)
     sources = ''.join(f'<li><a href="{escape(s["url"], quote=True)}">{escape(s.get(lang, s["en"]))} ↗</a></li>' for s in case['sources'])
     page = f'''<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101816"><link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
-<a class="skip-link" href="#case">{ui['skip']}</a><header class="guide-header section-wrap"><a class="footer-brand studio-brand-lockup" href="{home}"><img class="studio-brand-logo" src="{prefix}catalog/brand/studio-logo.svg{version}" width="48" height="48" alt=""><span>CODEX FILM STUDIO</span></a><div class="studio-header-actions">{lang_nav(alternatives, lang)}<a class="studio-x-link" href="{AUTHOR}">@LeoGuoLabs</a></div></header>
+<a class="skip-link" href="#case">{ui['skip']}</a><header class="guide-header section-wrap">{guide_brand(home, prefix, version)}<div class="studio-header-actions">{lang_nav(alternatives, lang)}<a class="studio-x-link" href="{AUTHOR}">@LeoGuoLabs</a></div></header>
 <main id="case" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{ui['library']}</a> / {ui['walkthrough']}</nav><section class="guide-hero"><div><p class="eyebrow">{ui['sample_label']}</p><h1>{escape(content['title'])}</h1><p class="guide-description">{escape(content['description'])}</p>{credit(lang,date,REPO+'/commits/main/catalog/case-studies.json')}</div><figure><img src="{prefix}docs/readme/frames/whiteboard.jpg" alt="{ui['frame_alt']}"><figcaption>{ui['frame_cap']}</figcaption></figure></section><article class="case-body"><section><h2>{ui['watch_obtain']}</h2><ul>{links}</ul></section>{''.join(sections)}<section><h2>{ui['source_evidence']}</h2><ul>{sources}</ul></section></article></main><footer class="footer section-wrap"><a href="{home}">← {ui['back']}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>'''
     graph = schema(base,url,title,content['description'],lang,date)
     graph.append({'@type':'BreadcrumbList','itemListElement':[
@@ -1059,10 +1065,11 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 </script>"""
     page = f"""<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
 <link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
 <a class="skip-link" href="#guide">{ui['skip']}</a>
-<header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
+<header class="guide-header section-wrap">{guide_brand(home, prefix, version)}
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
 <section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['tool_header'].format(count=len(style_items)))}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
@@ -1111,10 +1118,11 @@ def field_guide(base, prefix, lang, date, revision, rel, heading, desc, intro, b
     library = ui['library']
     page = f"""<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
 <link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
 <a class="skip-link" href="#guide">{ui['skip']}</a>
-<header class="guide-header section-wrap"><a class="footer-brand" href="{home}">CODEX FILM STUDIO</a>
+<header class="guide-header section-wrap">{guide_brand(home, prefix, version)}
 {lang_nav(alts, lang, ' · ')}</header>
 <main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(heading)}</nav>
 <section class="guide-hero"><div><h1>{escape(heading)}</h1><p class="guide-description">{escape(intro)}</p>

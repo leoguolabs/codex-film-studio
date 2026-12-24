@@ -1,15 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
-  <title>Codex Film Studio</title>
-  <g stroke="#ed9a7d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="7" y="7" width="10" height="10" rx="2.4"/>
-    <rect x="7" y="31" width="10" height="10" rx="2.4"/>
-    <rect x="7" y="55" width="10" height="10" rx="2.4"/>
-    <rect x="7" y="79" width="10" height="10" rx="2.4"/>
-    <rect x="79" y="7" width="10" height="10" rx="2.4"/>
-    <rect x="79" y="31" width="10" height="10" rx="2.4"/>
-    <rect x="79" y="55" width="10" height="10" rx="2.4"/>
-    <rect x="79" y="79" width="10" height="10" rx="2.4"/>
-    <path d="M39.075 32.541 C39.075 20.287 56.925 20.287 56.925 32.541 C67.538 26.413 76.463 41.872 65.85 48 C76.463 54.128 67.538 69.587 56.925 63.459 C56.925 75.713 39.075 75.713 39.075 63.459 C28.462 69.587 19.537 54.128 30.15 48 C19.537 41.872 28.462 26.413 39.075 32.541 Z"/>
-    <path d="M43.75 40.35 55.65 48 43.75 55.65 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Codex Film Studio — The Full Stop</title>
+  <defs>
+    <radialGradient id="red" gradientUnits="userSpaceOnUse" cx="33" cy="28" r="71">
+      <stop stop-color="#ff8661"/>
+      <stop offset=".5" stop-color="#fa4037"/>
+      <stop offset="1" stop-color="#b31b32"/>
+    </radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#red)"/>
+  <path d="M85.18 62.85 A40.04 40.04 0 0 1 42.05 87.6" fill="none" stroke="#7d1228"
+        stroke-width="3.74" stroke-linecap="round" opacity=".32"/>
+  <ellipse cx="27.3" cy="23.1" rx="9.6" ry="3.83" transform="rotate(-35 27.3 23.1)" fill="#fff4d7"/>
+  <g fill="#230f20">
+    <ellipse cx="37" cy="47.5" rx="4.6" ry="8.15"/>
+    <ellipse cx="59" cy="47.5" rx="4.6" ry="8.15"/>
   </g>
+  <g fill="#fff7cf">
+    <circle cx="36" cy="44.25" r="1.1"/>
+    <circle cx="58" cy="44.25" r="1.1"/>
+  </g>
+  <path d="M37 61.5 A14 14 0 0 0 59 61.5" fill="none" stroke="#310e23" stroke-width="3.9" stroke-linecap="round"/>
 </svg>

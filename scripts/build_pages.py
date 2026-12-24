@@ -322,7 +322,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         # with an external-project <base>, so version every HTML reference.
         for page in output.rglob('*.html'):
             html = page.read_text(encoding='utf-8')
-            for asset in ['agent-start.mjs', 'studio-header.css', 'brand.css', 'brand/studio-logo.svg']:
+            for asset in ['agent-start.mjs', 'studio-header.css', 'brand.css', 'brand/studio-logo.svg', 'mark.svg']:
                 html = html.replace(f'catalog/{asset}"', f'catalog/{asset}?{query}"')
             page.write_text(html, encoding='utf-8')
     reel = output / "catalog/desk-reel.json"

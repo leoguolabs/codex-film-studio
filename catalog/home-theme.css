@@ -37,7 +37,6 @@
   --hover: #e1e7d7;
 
   & ::selection { background: var(--ink); color: var(--bg); }
-  & .studio-brand-logo { filter: brightness(.64) saturate(1.4); }
   & .studio-library-header .language-switch,
   & .library .search,
   & .secondary {

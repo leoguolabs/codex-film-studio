@@ -158,7 +158,20 @@ class PortalTests(unittest.TestCase):
                         preview_movies += name.endswith('.mp4')
                     published_roots[style['id']] = source
             build_site(demo, output, 'portal-test', published_roots, web_gallery=True)
+            # Older showcases use mark.svg for both the favicon and the wordmark.
+            logo = (ROOT / 'catalog/brand/studio-logo.svg').read_bytes()
+            self.assertEqual((output / 'catalog/mark.svg').read_bytes(), logo)
+            self.assertEqual((output / 'catalog/brand/studio-logo.svg').read_bytes(), logo)
+            icon_tag = re.compile(r"""<link\b[^>]*\brel=["'](?:shortcut )?icon["'][^>]*>""", re.I)
             for style in catalog['styles']:
+                if path := primary_page(style):
+                    original = icon_tag.findall((ROOT / path).read_text(encoding='utf-8'))
+                    icons = icon_tag.findall((output / path).read_text(encoding='utf-8'))
+                    if original and 'catalog/' not in original[0]:
+                        self.assertEqual(icons, original, path)
+                    else:
+                        self.assertEqual(len(icons), 1, path)
+                        self.assertRegex(icons[0], r'catalog/(?:brand/studio-logo|mark)\.svg\?v=portal-test')
                 landing = style.get('landing', {})
                 for name, revision in landing.get('pinned_files', {}).items():
                     self.assertFalse((output / name).exists(), name)

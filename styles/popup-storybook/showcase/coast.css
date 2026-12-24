@@ -21,7 +21,7 @@ background:radial-gradient(ellipse at 73% 48%,#456660 0%,#294d4c 28%,transparent
 .mast a:hover,.foot-title a:hover{text-decoration:underline}
 .mast nav,.library,.lang{display:flex;align-items:center;gap:17px}
 .mast nav{gap:clamp(15px,2.5vw,40px)}
-.library img{width:27px;height:27px;filter:brightness(0) invert(.92) sepia(.4)}
+.library img{width:27px;height:27px}
 .library span:first-of-type{font:600 19px var(--serif);letter-spacing:-.02em}
 .mast i{font-style:normal;opacity:.4}
 .lang{gap:7px}
