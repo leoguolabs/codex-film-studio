@@ -202,6 +202,23 @@ the server verifies their byte counts and SHA-256 hashes before serving them.
 The public bundle files are unchanged. Restart the server after changing its code
 or installing additional pinned video files.
 
+To preview a revised sound edition beside the existing examples, run
+`python3 scripts/serve_styles.py --edition /path/to/screening-room`.
+The local catalog uses the new posters and lets you search by film title.
+Open a card to choose a film or visit the original style page. The optional
+reel button opens the room's `sequence.html`. The Pages build has no access
+to this mount.
+
+Keep the screening room and its `edition.json` in the external project.
+The manifest has `version` set to 1, a `files` array of public paths relative
+to the room, and a `films` array. Each film needs a unique `id`, a registered
+`style`, a `title` and paths for `poster` and `video`. Localized title fields
+such as `title_zh` are optional. List `index.html` and every asset the player
+needs, including any captions and audio tracks. Use letters, digits, dashes
+and underscores in names and dots for extensions. The server rejects
+symlinks and unlisted files. Keep working files and secrets off this list.
+The player receives `?style=<style>&lang=<language>#<film-id>`.
+
 Mid-century Cartoon has a bilingual independent page with warm paper, off-register
 colour, local OFL-licensed Alfa Slab One / Oleo Script / Jost type, a short/long
 film selector and an original silent hand-to-switch study. The study starts

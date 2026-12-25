@@ -10,6 +10,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer
 import subprocess
 from urllib.parse import unquote, urlsplit
+from local_edition import LocalEdition
 from showcase_languages import (showcase_documents, LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
                                 localized_document, localized_source)
 from style_pages import add_style_notes, primary_page
@@ -182,9 +183,10 @@ def local_video_overrides(root, catalog, media_root=None, retained_root=None):
     return files, replacements
 
 
-def handler_for(root=ROOT, media_root=None, retained_root=None):
+def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=None):
     retained_root = retained_root or shared_repository_root(root)
     catalog = json.loads((root / 'styles.json').read_text())
+    edition = LocalEdition(edition_root, catalog) if edition_root else None
     local_videos, replacements = local_video_overrides(root, catalog, media_root, retained_root)
     style_entries = {primary_page(style): style for style in catalog['styles'] if primary_page(style)}
     registered_pages = set(showcase_documents(catalog))
@@ -192,11 +194,24 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
 
     class Handler(media_server.MediaHandler):
         def send_head(self):
-            self.catalog = json.loads((root / 'styles.json').read_text())
             route = urlsplit(self.path).path
+            if edition and self.headers.get('Host', '').split(':')[0] not in ('127.0.0.1', 'localhost'):
+                self.send_error(403)
+                return None
+            if route.startswith('/_edition/'):
+                name = unquote(route.removeprefix('/_edition/')) or 'index.html'
+                self.resource = edition.resolve(name) if edition else None
+                if self.resource is None:
+                    self.send_error(404, 'Local edition file is unavailable')
+                    return None
+                return super().send_head()
+            self.catalog = json.loads((root / 'styles.json').read_text())
             if route == '/catalog-availability.json':
+                info = catalog_availability(root, self.catalog, media_root, retained_root)
+                if edition:
+                    info['edition'] = edition.summary
                 return self.send_content(
-                    json.dumps(catalog_availability(root, self.catalog, media_root, retained_root)),
+                    json.dumps(info),
                     'application/json; charset=utf-8')
             if route == '/catalog/desk-reel.json':
                 reel = json.loads((root / 'catalog/desk-reel.json').read_text())
@@ -270,6 +285,13 @@ def handler_for(root=ROOT, media_root=None, retained_root=None):
         def translate_path(self, path):
             return str(self.resource)
 
+        def end_headers(self):
+            if edition and self.path.startswith(('/_edition/', '/catalog-availability.json')):
+                self.send_header('Cache-Control', 'no-cache')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
+            super().end_headers()
+
         def log_message(self, *args):
             pass
     return Handler
@@ -280,9 +302,17 @@ def main():
     parser.add_argument('--port', type=int, default=8249)
     parser.add_argument('--media-root', type=Path,
                         help='Override shared showcase media discovery with a directory of style bundles.')
+    parser.add_argument('--edition', type=Path,
+                        help='Mount a local screening room with an edition.json allowlist.')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler_for(media_root=args.media_root))
+    try:
+        handler = handler_for(media_root=args.media_root, edition_root=args.edition)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.error(str(exc))
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler)
     print(f'Style catalog: http://127.0.0.1:{server.server_port}/', flush=True)
+    if args.edition:
+        print(f'Local edition: http://127.0.0.1:{server.server_port}/_edition/', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

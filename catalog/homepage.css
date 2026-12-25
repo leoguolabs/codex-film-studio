@@ -308,6 +308,40 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
   line-height: 1.25;
   text-align: end;
 }
+.library .section-heading:has(#edition-reel) { flex-wrap: wrap; }
+#edition-reel {
+  margin-inline-end: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font: 650 14px/1.35 var(--sans);
+  color: var(--ink);
+  background: var(--interactive);
+}
+#edition-reel:hover, .edition-choices a:hover { color: var(--accent); }
+.edition-choices {
+  display: grid;
+  margin-block: 18px;
+  gap: 5px;
+  font-size: 14px;
+}
+.edition-choices strong { color: var(--muted); margin-bottom: 5px; }
+.edition-choices a {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px 5px 5px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.edition-choices img { width: 80px; height: 45px; object-fit: cover; border-radius: 5px; }
 .all-styles .library .library-toolbar {
   position: sticky;
   z-index: 4;

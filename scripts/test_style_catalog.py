@@ -121,6 +121,46 @@ class CatalogTests(unittest.TestCase):
 
 
 class ShowcaseServerTests(unittest.TestCase):
+    def test_local_edition_mount_only_serves_listed_room_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, room = Path(temp) / "library", Path(temp) / "room"
+            root.mkdir()
+            room.mkdir()
+            (root / "styles.json").write_text(json.dumps({"styles": [{"id": "proof"}]}))
+            files = ["index.html", "clip.mp4", "frame.webp"]
+            for name in files + ["private.wav"]:
+                (room / name).write_bytes(bytes(range(100)))
+            film = {"style": "proof", "id": "short", "title": "Test",
+                    "video": "clip.mp4", "poster": "frame.webp", "notes": "internal"}
+            manifest = {"version": 1, "films": [film], "files": files}
+            (room / "edition.json").write_text(json.dumps(manifest))
+            server = ThreadingHTTPServer(('127.0.0.1', 0), handler_for(root, edition_root=room))
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                origin = f'http://127.0.0.1:{server.server_port}'
+                with urlopen(origin + '/catalog-availability.json') as response:
+                    info = json.load(response)['edition']
+                self.assertEqual(info['styles']['proof'][0]['id'], 'short')
+                self.assertNotIn('internal', json.dumps(info))
+                self.assertNotIn('files', info)
+                url = origin + '/_edition/'
+                with urlopen(Request(url + 'clip.mp4', headers={'Range': 'bytes=5-8'})) as response:
+                    self.assertEqual(response.status, 206)
+                    self.assertEqual(response.read(), bytes(range(5, 9)))
+                # Even an allowed file can be replaced after the server starts.
+                (room / 'frame.webp').unlink()
+                (room / 'frame.webp').symlink_to(room / 'private.wav')
+                for name in ('frame.webp', 'private.wav', 'edition.json', '%2e%2e/library/styles.json'):
+                    with self.subTest(name=name), self.assertRaises(HTTPError) as failure:
+                        urlopen(url + name)
+                    self.assertEqual(failure.exception.code, 404)
+                    failure.exception.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                worker.join()
+
     def test_local_media_ranges_and_path_boundaries(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "library"

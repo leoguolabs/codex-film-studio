@@ -125,9 +125,52 @@ function pageURL(page) {
   if (page.anchor) url.hash = page.anchor;
   return url.href;
 }
+function localEdition() {
+  if (LOOPBACK && state.availability.mode === 'local') return state.availability.edition;
+}
+function localFilms(entry) {
+  return localEdition()?.styles[entry.id] ?? [];
+}
+function updateSearchLabel() {
+  searchInput.placeholder = t(localEdition() ? 'editionSearch' : 'search');
+  searchInput.setAttribute('aria-label', searchInput.placeholder);
+}
+function editionURL(entry, film) {
+  const url = new URL('_edition/index.html', SITE_ROOT);
+  url.searchParams.set('style', entry.id);
+  url.searchParams.set('lang', state.language);
+  url.hash = film.id;
+  return url.href;
+}
+function filmSearchText(film) {
+  return normalizeSearch([film.id, film.title, ...LANGUAGES.map(lang => film['title_' + lang])].join(' '));
+}
+function featuredFilm(entry) {
+  const films = localFilms(entry);
+  if (films.length < 2 || !state.query) return films[0];
+  const words = normalizeSearch(state.query).split(' ');
+  let best = films[0], high = 0;
+  for (const film of films) {
+    const text = filmSearchText(film);
+    const hits = words.filter(word => text.includes(word)).length;
+    if (hits > high) { best = film; high = hits; }
+  }
+  return best;
+}
+function editionChoices(entry) {
+  const films = localFilms(entry);
+  if (!films.length) return '';
+  const links = films.map(film => `<a href="${escape(editionURL(entry, film))}">
+    <img src="${escape(assetURL('_edition/' + film.poster))}" alt="" width="80" height="45">
+    <span>${escape(localized(film, 'title'))}</span><span aria-hidden="true">↗</span>
+  </a>`).join('');
+  return `<nav class="edition-choices" aria-label="${escape(t('soundEdition'))}"><strong>${escape(t('soundEdition'))}</strong>${links}</nav>`;
+}
 function preview(entry, eager = false) {
-  const path = state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
-  return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(t(entry.preview_kind === 'frame' ? 'frame' : 'sketch'))}" loading="${eager ? 'eager' : 'lazy'}">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
+  const film = featuredFilm(entry);
+  const path = film ? '_edition/' + film.poster : state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
+  const alt = film ? localized(film, 'title') : t(entry.preview_kind === 'frame' ? 'frame' : 'sketch');
+  return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" loading="${eager ? 'eager' : 'lazy'}">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
 }
 function previewPage(entry) {
   return entry.showcases?.find(page => page.id === entry.preview_showcase);
@@ -205,8 +248,7 @@ async function setLanguage(language) {
     else link.removeAttribute('aria-current');
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(node => node.setAttribute('aria-label', t(node.dataset.i18nAria)));
-  searchInput.placeholder = t('search');
-  searchInput.setAttribute('aria-label', t('search'));
+  updateSearchLabel();
   $('.filters').setAttribute('aria-label',t('filterLabel'));
   $('.desk-scrub').setAttribute('aria-label', t('deskScrub'));
   $('[data-cut="-1"]').setAttribute('aria-label', t('deskPrevious'));
@@ -276,6 +318,8 @@ function normalizeSearch(value) {
 }
 
 function cardPageLinks(entry) {
+  const film = featuredFilm(entry);
+  if (film) return `<a class="card-page edition-link" href="${escape(editionURL(entry, film))}">${escape(t('soundEdition'))}<span aria-hidden="true">↗</span></a>`;
   const primary = stylePage(entry);
   if (!primary) return '';
   const primaryURL = pageURL(primary);
@@ -305,7 +349,8 @@ function renderStyles() {
     const names = normalizeSearch([entry.id, ...LANGUAGES.map(lang => lang === 'en' ? entry.name : entry[`name_${lang}`])].filter(Boolean).join(' '));
     const descriptions = normalizeSearch([entry.description, ...LANGUAGES.map(lang => entry[`description_${lang}`])].filter(Boolean).join(' '));
     const labels = tags.flatMap(tag => LANGUAGES.map(l => copy[l]?.[tag]).filter(Boolean));
-    const haystack = [names, descriptions, normalizeSearch(labels.join(' '))].join(' ');
+    const titles = localFilms(entry).map(filmSearchText);
+    const haystack = [names, descriptions, normalizeSearch(labels.join(' ')), ...titles].join(' ');
     if (!terms.every(term => haystack.includes(term))) continue;
     const titleMatches = terms.filter(term => names.includes(term)).length;
     const phraseMatch = names.includes(query) ? 2 : Number(descriptions.includes(query));
@@ -316,9 +361,16 @@ function renderStyles() {
   const resultText = format(count === total && state.filter === 'all' && !terms.length ? 'totalStyles' : 'results', { count, total });
   const resultCount = $('#style-count');
   if (resultCount.textContent !== resultText) resultCount.textContent = resultText;
+  if (localEdition()?.reel) {
+    const reel = $('#edition-reel') ?? document.createElement('a');
+    reel.id = 'edition-reel';
+    reel.href = assetURL('_edition/sequence.html');
+    reel.textContent = t('soundReel') + ' ↗';
+    if (!reel.isConnected) resultCount.before(reel);
+  }
   styleGrid.innerHTML = entries.map(entry => {
     const name = localized(entry, 'name');
-    const kind = entry.preview_kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
+    const kind = localFilms(entry).length || entry.preview_kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
     return `<article class="style-card">
       <div class="card-content">
         <div class="card-art">${preview(entry)}${kind}</div>
@@ -346,11 +398,15 @@ function renderDetail() {
   const missing = primary?.access === 'local' && !isAvailable(primary);
   const links = primary ? `<a class="primary-page" href="${escape(pageURL(primary))}">${stylePageLabel(primary)}<span aria-hidden="true">↗</span></a>` : '';
   const art = preview(entry, true);
-  const previewLink = sample ? `<a class="preview-player" href="${escape(pageURL(sample))}">${art}</a>` : art;
-  $('#style-detail').innerHTML = `<div class="detail-art" data-preview-kind="${escape(entry.preview_kind ?? 'schematic')}">${previewLink}<span class="preview-kind">${t(entry.preview_kind === 'frame' ? 'frame' : 'sketch')}</span></div>
+  const film = featuredFilm(entry);
+  const href = film ? editionURL(entry, film) : sample && pageURL(sample);
+  const previewLink = href ? `<a class="preview-player" href="${escape(href)}">${art}</a>` : art;
+  const kind = film ? 'frame' : entry.preview_kind ?? 'schematic';
+  $('#style-detail').innerHTML = `<div class="detail-art" data-preview-kind="${escape(kind)}">${previewLink}<span class="preview-kind">${t(kind === 'frame' ? 'frame' : 'sketch')}</span></div>
     <div class="detail-copy">
       <h2 id="detail-title">${escape(localized(entry, 'name'))}</h2>
       <p class="detail-description">${escape(localized(entry, 'description'))}</p>
+      ${editionChoices(entry)}
       <div class="detail-pages">${links}</div>
       ${!primary ? `<p class="local-help">${t('noShowcase')}</p>` : ''}
       ${missing ? `<p class="local-help">${t(state.availability.mode === 'local' ? 'missingProject' : 'localHelp')}</p>` : ''}
@@ -610,6 +666,7 @@ async function loadCollection() {
       fetch(assetURL('docs/readme/frames.json')).then(response => response.ok ? response.json() : null).catch(() => null),
     ]);
     state.catalog = catalog; if (availability) state.availability = availability;
+    updateSearchLabel();
     for (const frame of frames?.frames ?? []) state.frames[frame.style] = frame;
     const styleIds = new Set(catalog.styles.map(entry => entry.id));
     const params = new URLSearchParams(location.search);
