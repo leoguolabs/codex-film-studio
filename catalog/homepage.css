@@ -308,6 +308,13 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
   line-height: 1.25;
   text-align: end;
 }
+.all-styles .library .library-lead {
+  max-width: 70ch;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.6;
+}
 .library .section-heading:has(#edition-reel) { flex-wrap: wrap; }
 #edition-reel {
   margin-inline-end: auto;

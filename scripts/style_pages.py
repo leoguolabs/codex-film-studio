@@ -13,6 +13,16 @@ NOTES_LABELS = {
     'ja': ('制作のポイント', '向いている題材', '画面と動き', '納品前の確認', 'ビジュアル規則の全文'),
     'hi': ('निर्माण संबंधी सुझाव', 'उपयुक्त विषय', 'चित्र और गति', 'डिलीवरी से पहले जाँच', 'पूरे दृश्य नियम'),
 }
+HUB_LINKS = {
+    'en': ('', 'Make a film with Codex or Claude Code', 'Generate a prompt for this style',
+           'Compare vs Remotion, Manim & AI Video', 'Compare all 76 styles by subject', 'Related styles'),
+    'zh': ('zh/', '用 Codex / Claude Code 制作此类影片', '一键生成此风格的 Agent Prompt',
+           '对比 Remotion、Manim 与 AI 视频工具', '按题材对比全部 76 种风格', '相关视觉风格'),
+    'ja': ('ja/', 'Codex・Claude Code でこの動画を制作', 'このスタイルのプロンプトを生成',
+           'Remotion・Manim・AI動画との比較', 'テーマ別に全 76 スタイルを比較', '関連スタイル'),
+    'hi': ('hi/', 'Codex / Claude Code से यह वीडियो बनाएँ', 'इस शैली के लिए प्रॉम्प्ट बनाएँ',
+           'Remotion, Manim और AI वीडियो से तुलना', 'विषय के अनुसार सभी 76 शैलियाँ देखें', 'संबंधित शैलियाँ'),
+}
 
 
 def primary_page(style):
@@ -26,13 +36,14 @@ def style_route(style, lang):
         directory = '' if lang == 'en' else lang.lower() + '/'
         return directory + '?style=' + quote(style['id']) + '#library'
     path = page['page'].removesuffix('index.html')
+    query = '' if lang == 'en' else f'?lang={lang}'
     anchor = '#' + quote(page['anchor'], safe='') if page.get('anchor') else ''
-    return f'{path}?lang={lang}{anchor}'
+    return f'{path}{query}{anchor}'
 
 
-def add_style_notes(source, style, content, prefix, revision=''):
+def add_style_notes(source, style, content, prefix, revision='', related=None):
     """Keep notes in the page's reading flow and follow the player's own language."""
-    summaries, panels = [], []
+    summaries, panels, hubs = [], [], []
     for lang, labels in NOTES_LABELS.items():
         copy = content.get(lang) or content['en']
         attr = f'data-notes-lang="{lang}"'
@@ -41,8 +52,28 @@ def add_style_notes(source, style, content, prefix, revision=''):
                        for key, label in zip(('use', 'method', 'check'), labels[1:4]))
         rules = escape(f"{REPO}/blob/main/{style['guide']}", quote=True)
         panels.append(f'<div {attr}><dl>{rows}</dl><a href="{rules}">{labels[4]} ↗</a></div>')
+        lp, make_l, finder_l, vs_l, choose_l, rel_l = HUB_LINKS[lang]
+        sid = quote(style['id'])
+        links = [
+            f'<a href="{prefix}{lp}guides/make-a-film-with-codex/">{make_l} →</a>',
+            f'<a href="{prefix}{lp}tools/style-finder/?style={sid}">{finder_l} →</a>',
+            f'<a href="{prefix}{lp}guides/codex-vs-remotion-manim-ai-video/">{vs_l} →</a>',
+            f'<a href="{prefix}{lp}guides/choose-a-film-style/">{choose_l} →</a>',
+        ]
+        rel_html = ''
+        if related:
+            rel_items = []
+            for peer in related:
+                peer_name = peer.get(f'name_{lang}', peer['name']) if lang != 'en' else peer['name']
+                peer_href = escape(prefix + style_route(peer, lang), quote=True)
+                rel_items.append(f'<a href="{peer_href}">{escape(peer_name)}</a>')
+            if rel_items:
+                rel_html = f'<p class="studio-related-styles"><strong>{rel_l}:</strong> ' + ' · '.join(rel_items) + '</p>'
+        hubs.append(f'<div {attr}><div class="studio-hub-row">{"".join(links)}</div>{rel_html}</div>')
     notes = ('<details class="studio-style-notes" id="production-notes"><summary>'
-             + ''.join(summaries) + '</summary>' + ''.join(panels) + '</details>')
+             + ''.join(summaries) + '</summary>' + ''.join(panels) + '</details>'
+             + '<nav class="studio-style-links" aria-label="Production guides and related styles">'
+             + ''.join(hubs) + '</nav>')
     version = '?v=' + quote(revision, safe='') if revision else ''
     if style.get('transition'):
         notes = (f'<aside id="style-transition" data-cut="{escape(style["id"])}" translate="no"></aside>'

@@ -12,11 +12,23 @@
 .studio-style-notes dt { margin-top: 0.8em; font-weight: 650; }
 .studio-style-notes dd { margin: 0; }
 .studio-style-notes a { color: inherit; text-decoration: underline; }
-.studio-style-notes [data-notes-lang] { display: none; }
-html:not(:lang(zh), :lang(ja), :lang(hi)) .studio-style-notes [data-notes-lang="en"],
-html:lang(zh) .studio-style-notes [data-notes-lang="zh"],
-html:lang(ja) .studio-style-notes [data-notes-lang="ja"],
-html:lang(hi) .studio-style-notes [data-notes-lang="hi"] { display: revert; }
+.studio-style-notes [data-notes-lang],
+.studio-style-links [data-notes-lang] { display: none; }
+html:not(:lang(zh), :lang(ja), :lang(hi)) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="en"],
+html:lang(zh) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="zh"],
+html:lang(ja) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="ja"],
+html:lang(hi) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="hi"] { display: revert; }
+.studio-style-links {
+  box-sizing: border-box;
+  width: min(88%, 72ch);
+  margin: 0 auto 2.5rem;
+  font: 0.92rem/1.6 system-ui, sans-serif;
+  text-align: start;
+}
+#style-transition ~ .studio-style-links { width: min(88%, 1200px); font-family: inherit; }
+.studio-hub-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 0.75rem; }
+.studio-style-links a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.studio-related-styles { margin: 0; opacity: 0.88; }
 
 /* A final cut leads into the next film. Keep the host page's paper,
    ink and heading face, even inside a programme with global controls. */

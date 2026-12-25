@@ -119,8 +119,9 @@ function readCollectionLocation() {
 function pageURL(page) {
   const local = LOOPBACK || state.availability.mode === 'local';
   const base = page.access === 'local' && !local ? LOCAL_SITE : SITE_ROOT;
-  const url = new URL(page.page,base);
-  url.searchParams.set('lang', state.language);
+  const route = local ? page.page : page.page.replace(/index\.html$/, '');
+  const url = new URL(route, base);
+  if (state.language !== 'en') url.searchParams.set('lang', state.language);
   if (assetRevision) url.searchParams.set('v', assetRevision);
   if (page.anchor) url.hash = page.anchor;
   return url.href;
@@ -703,4 +704,25 @@ async function loadCollection() {
   }
   styleGrid.removeAttribute('aria-busy');
 }
-loadCollection();
+let collectionStarted = false;
+function scheduleCollection() {
+  const start = () => {
+    if (collectionStarted) return;
+    collectionStarted = true;
+    loadCollection();
+  };
+  const params = new URLSearchParams(location.search);
+  const needsImmediate = ['#edit-desk', '#library', '#create', '#film'].includes(location.hash)
+    || ['style', 'q', 'category', 'compare', 'transition', 'edition'].some(key => params.has(key));
+  if (needsImmediate) { start(); return; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+  }, { rootMargin: '300px 0px' });
+  for (const sel of ['#edit-desk', '#library']) { const el = $(sel); if (el) io.observe(el); }
+  const kick = () => { io.disconnect(); start(); };
+  window.addEventListener('pointerdown', kick, { once: true, passive: true });
+  window.addEventListener('keydown', kick, { once: true });
+  if ('requestIdleCallback' in window) requestIdleCallback(kick, { timeout: 1200 });
+  else setTimeout(kick, 900);
+}
+scheduleCollection();

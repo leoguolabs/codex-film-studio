@@ -180,7 +180,7 @@ def schema(base, url, title, description, lang, date=None, items=None):
     graph = [
         {'@type': 'Person', '@id': base + '#author', 'name': 'LeoGuoLabs', 'url': AUTHOR, 'sameAs': AUTHOR_PROFILES},
         {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'Codex Film Studio',
-         'inLanguage': ['en', 'zh-CN', 'ja', 'hi'],
+         'inLanguage': ['en', 'zh-CN', 'zh-Hant', 'ja', 'hi'],
          'publisher': {'@id': base + '#author'}, 'about': {'@id': base + '#software'}},
         {'@type': 'SoftwareSourceCode', '@id': base + '#software', 'name': 'Codex Film Studio',
          'description': strings_file()['en']['productDefinition'], 'url': base, 'codeRepository': REPO,
@@ -322,7 +322,7 @@ def static_cards(catalog, base, lang, strings):
         preview = loc(style, 'preview', lang) or style.get('preview', '') or style.get('poster', '')
         kind = strings['frame' if style.get('preview_kind') == 'frame' else 'sketch']
         badge = f'<span class="preview-kind">{escape(kind)}</span>' if style.get('preview_kind') != 'frame' else ''
-        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy">' if preview else ''
+        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy" decoding="async">' if preview else ''
         status = loc(catalog['statuses'][style['status']], 'name', lang)
         cards.append(f'''<article class="style-card">
 <a class="card-open" href="{href}"><div class="card-art">{image}{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
@@ -346,7 +346,7 @@ def desk_clips(reel, catalog, lang, prefix, revision):
         buttons.append(
             f'<button type="button" class="desk-clip" data-shot="{escape(cut["id"])}" '
             f'aria-pressed="{str(index == 0).lower()}" title="{name}" disabled>'
-            f'<img src="{escape(poster)}" width="128" height="72" alt="" loading="lazy" fetchpriority="low">'
+            f'<img src="{escape(poster)}" width="128" height="72" alt="{name}" loading="lazy" decoding="async" fetchpriority="low">'
             f'<span><span class="desk-clip-no" aria-hidden="true">{index + 1:02d}</span>'
             f'<span class="desk-clip-name">{name}</span></span></button>')
     # A newly registered screening stays reachable while the next reel is being edited.
@@ -356,7 +356,7 @@ def desk_clips(reel, catalog, lang, prefix, revision):
             continue
         name = escape(loc(style, 'name', lang))
         poster = loc(style, 'preview', lang) or style.get('preview') or style.get('poster')
-        art = f'<img src="{escape(prefix + poster)}" width="128" height="72" alt="" loading="lazy" fetchpriority="low">' if poster else ''
+        art = f'<img src="{escape(prefix + poster)}" width="128" height="72" alt="{name}" loading="lazy" decoding="async" fetchpriority="low">' if poster else ''
         buttons.append(f'<a class="desk-clip" data-desk-extra="{escape(style["id"])}" '
                        f'href="{escape(prefix + style_route(style, lang))}">{art}<span>'
                        f'<span aria-hidden="true">↗</span><span class="desk-clip-name">{name}</span></span></a>')
@@ -989,7 +989,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   const items = {items_json};
   const cfg = {copy_json};
   const $ = id => document.getElementById(id);
-  let selectedId = items[0] ? items[0].id : 'whiteboard';
+  const urlStyle = new URLSearchParams(location.search).get('style');
+  let selectedId = (urlStyle && items.some(x => x.id === urlStyle)) ? urlStyle : (items[0] ? items[0].id : 'whiteboard');
   let activeGroup = 'all';
   let activeAgent = $('sf-agents').querySelector('.active').dataset.agent;
   let activeRatio = '16:9 (1920x1080)';
@@ -1255,24 +1256,54 @@ def whiteboard_films(style, output, base, page_dir):
 
 
 def page_films(style, output, base, relative):
-    """Finished films declared by a public page's verified media manifest."""
+    """Finished films declared by a public page's verified media manifest or showcase sources."""
     page_dir = (output / relative).parent
     if style['id'] == 'whiteboard':
         return whiteboard_films(style, output, base, page_dir)
     media = page_dir / 'media'
-    for name in ['films.json', 'manifest.json']:
-        path = media / name
-        if not path.is_file(): continue
-        data = read_json(path)
-        separate = read_json(media / 'transcript.json')
-        entries = data.get('films') if isinstance(data, dict) and 'films' in data else [data] if isinstance(data, dict) else []
-        films = []
-        for entry in entries:
-            if not isinstance(entry, dict): continue
-            extra = separate.get(entry.get('id')) if isinstance(separate, dict) else separate if len(entries) == 1 else None
-            film = normalize_film(entry, output, base, [media, page_dir], style, extra)
-            if film: films.append(film)
-        return films
+    for manifest_dir, names in [(media, ['films.json', 'manifest.json']), (page_dir, ['programme.json', 'films.json'])]:
+        for name in names:
+            path = manifest_dir / name
+            if not path.is_file(): continue
+            data = read_json(path)
+            separate = read_json(media / 'transcript.json')
+            release_base = data.get('release', '') if isinstance(data, dict) else ''
+            entries = data.get('films') if isinstance(data, dict) and 'films' in data else [data] if isinstance(data, dict) else []
+            films = []
+            for entry in entries:
+                if not isinstance(entry, dict): continue
+                normalized_entry = dict(entry)
+                if release_base and isinstance(normalized_entry.get('file'), str) and not normalized_entry['file'].startswith('https://'):
+                    normalized_entry['file'] = release_base.rstrip('/') + '/' + normalized_entry['file'].lstrip('/')
+                if not normalized_entry.get('poster'):
+                    fallback_thumb = style_image(style, 'en', output)
+                    if fallback_thumb:
+                        normalized_entry['poster'] = base + fallback_thumb
+                extra = separate.get(entry.get('id')) if isinstance(separate, dict) else separate if len(entries) == 1 else None
+                film = normalize_film(normalized_entry, output, base, [manifest_dir, media, page_dir], style, extra)
+                if film: films.append(film)
+            if films: return films
+    # Fallback: extract verified GitHub Release MP4 URLs directly embedded in the built showcase.
+    preview = style_image(style, 'en', output)
+    if preview:
+        found = []
+        for candidate in sorted(page_dir.glob('*')):
+            if candidate.is_file() and candidate.suffix in {'.html', '.mjs', '.js', '.json'}:
+                found.extend(re.findall(r'https://github\.com/leoguolabs/codex-film-studio/releases/download/[^\s"\'<>]+\.mp4',
+                                        candidate.read_text(encoding='utf-8', errors='ignore')))
+        unique = list(dict.fromkeys(found))
+        if unique:
+            preferred = [u for u in unique if not re.search(r'(?:-web|-720p|-compact|-mobile|-preview)\.mp4$', u, re.I)]
+            chosen = (preferred or unique)[:2]
+            films = []
+            for idx, mp4_url in enumerate(chosen):
+                stem = Path(urlsplit(mp4_url).path).stem.replace('-', ' ').replace('_', ' ').strip()
+                title = f'{style["name"]}: {stem.title()}' if len(chosen) > 1 and stem else f'{style["name"]} — {style["description"].rstrip(".")}'
+                film = normalize_film({'title': title[:120], 'file': mp4_url, 'poster': base + preview,
+                                       'description': style['description']},
+                                      output, base, [page_dir], style)
+                if film: films.append(film)
+            if films: return films
     return []
 
 
@@ -1324,6 +1355,9 @@ def write_llms(output, catalog, cases, base, strings):
              '## Start here', '',
              f'- [How to make a film or animated video with Codex]({base}guides/make-a-film-with-codex/): step-by-step tutorial '
              f'(Chinese: {base}zh/guides/make-a-film-with-codex/, Japanese: {base}ja/guides/make-a-film-with-codex/, Hindi: {base}hi/guides/make-a-film-with-codex/)',
+             f'- [AI Coding Agents vs Remotion, Manim & AI Video Generators]({base}guides/codex-vs-remotion-manim-ai-video/): open-source programmatic video comparison',
+             f'- [How to choose an animation style by subject]({base}guides/choose-a-film-style/): compare all {len(catalog["styles"])} styles by topic',
+             f'- [76-Style Film Finder & Universal Agent Prompt Generator]({base}tools/style-finder/): interactive style selector and copy-paste brief builder',
              f'- [Repository]({REPO}): MIT-licensed source; use the complete checkout, not the Skill folder alone']
     for path, label in [('AGENTS.md', 'Rules for agents working in the repository'), ('DIRECTOR.md', 'Direction rules for every film'),
                         ('TECHNIQUE.md', 'Shared production technique'),
@@ -1352,6 +1386,7 @@ HOME_LINKS_COPY = {
     'en': {
         'guide_label': 'Codex Film Studio / Field guide',
         'tutorial': 'Read the guide to making a film with Codex',
+        'compare': 'Compare AI Coding Agents vs Remotion, Manim & AI Video Generators',
         'edit': 'How to edit a video with existing footage',
         'selection': 'Compare film styles by subject',
         'noscript': 'Search, filters and style details use JavaScript.',
@@ -1359,6 +1394,7 @@ HOME_LINKS_COPY = {
     'zh': {
         'guide_label': 'Codex Film Studio / 制作指南',
         'tutorial': '阅读 Codex 影片制作教程',
+        'compare': '对比 AI Coding Agent 与 Remotion、Manim 及 AI 视频工具',
         'edit': '用已有素材剪视频',
         'selection': '按题材比较风格',
         'noscript': '搜索、筛选和风格详情弹窗需要 JavaScript。',
@@ -1366,6 +1402,7 @@ HOME_LINKS_COPY = {
     'ja': {
         'guide_label': 'Codex Film Studio / 制作ガイド',
         'tutorial': 'Codex 映像制作チュートリアルを読む',
+        'compare': 'AI コーディング Agent と Remotion・Manim・AI動画生成の比較',
         'edit': '既存の映像素材を使って編集する方法',
         'selection': 'テーマ別に映像スタイルを比較する',
         'noscript': '検索・絞り込み・詳細ダイアログには JavaScript を使用します。',
@@ -1373,6 +1410,7 @@ HOME_LINKS_COPY = {
     'hi': {
         'guide_label': 'Codex Film Studio / निर्माण गाइड',
         'tutorial': 'Codex से फ़िल्म बनाने की गाइड पढ़ें',
+        'compare': 'AI कोडिंग एजेंट्स बनाम Remotion, Manim और AI वीडियो जनरेटर',
         'edit': 'मौजूदा फुटेज के साथ वीडियो एडिट कैसे करें',
         'selection': 'विषय के अनुसार फ़िल्म शैलियों की तुलना करें',
         'noscript': 'खोज, फ़िल्टर और विवरण संवाद JavaScript का उपयोग करते हैं।',
@@ -1450,6 +1488,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         hl = with_traditional_copy(HOME_LINKS_COPY)[lang]
         guide_url = url + 'guides/make-a-film-with-codex/'
         guide_link = f'<p class="film-tutorial-link section-wrap" data-locale-section="film-tutorial"><a href="{guide_url}">{hl["tutorial"]} →</a></p>'
+        guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="comparison-guide"><a href="{url}guides/codex-vs-remotion-manim-ai-video/">{hl["compare"]} →</a></p>'
         guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="editing-tutorial"><a href="{url}{EDIT_PATH}">{hl["edit"]} →</a></p>'
         selection_link = f'<p class="style-selection-link" data-locale-section="style-guide"><a class="text-link" href="{url}{SELECTION_PATH}">{hl["selection"]} →</a></p>'
         page = page.replace('<div class="library-toolbar">', selection_link + '<div class="library-toolbar">')
@@ -1457,11 +1496,31 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
         page = page.replace('href="sitemap.xml"', f'href="{base}sitemap.xml"')
         page = re.sub(r'<noscript>.*?</noscript>', f'<noscript><p class="noscript">{hl["noscript"]}</p></noscript>', page, flags=re.S)
         page = page.replace(f'placeholder="{strings["en"]["search"]}"', f'placeholder="{strings[lang]["search"]}"')
-        page = page.replace(f'href="{prefix}styles/ukiyoe/showcase/index.html"', f'href="{prefix}styles/ukiyoe/showcase/index.html?lang={lang}"')
+        ukiyoe_dest = f'{prefix}styles/ukiyoe/showcase/' + ('' if lang == 'en' else f'?lang={lang}')
+        page = page.replace(f'href="{prefix}styles/ukiyoe/showcase/"', f'href="{ukiyoe_dest}"')
+        page = page.replace(f'href="{prefix}styles/ukiyoe/showcase/index.html"', f'href="{ukiyoe_dest}"')
         for label in ['search', 'filterLabel', 'deskScrub', 'deskPrevious', 'deskNext', 'deskPlay', 'deskClips', 'deskTransport',
                       'compareStyles', 'compareClose', 'close']:
             page = page.replace(f'aria-label="{strings["en"][label]}"', f'aria-label="{strings[lang][label]}"')
         graph = schema(base,url,title,desc,lang,date,[(loc(s,'name',lang),base+style_route(s,lang)) for s in catalog['styles']])
+        premiere_uploaded = git_time('catalog/premiere.json') or (f'{date}T00:00:00Z' if date else '2026-12-24T00:00:00Z')
+        premiere_thumb = f'{base}catalog/premiere/shot-1.webp' if (output / 'catalog/premiere/shot-1.webp').is_file() else f'{base}{SITE_IMAGE}'
+        premiere_film = {
+            'name': f'{strings[lang]["premiereName"]} — {strings[lang]["premiereLineOne"]} {strings[lang]["premiereLineTwo"]}',
+            'description': strings[lang]['productDefinition'],
+            'content': 'https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4',
+            'thumbnail': premiere_thumb,
+            'duration': 108,
+            'width': 1920,
+            'height': 1080,
+            'language': HTML_LANG.get(lang, 'en'),
+            'chapters': [],
+            'transcript': [],
+        }
+        graph.extend(video_nodes([premiere_film], url, base, premiere_uploaded))
+        next(n for n in graph if n['@id'] == url + '#page')['video'] = [{'@id': f'{url}#film-1'}]
+        if lang == 'en':
+            videos[url] = [dict(premiere_film, uploaded=premiere_uploaded)]
         page = metadata(page,title,desc,url,base+'catalog/social-card.jpg',lang,home_alts,graph)
         target = output / home_path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1502,6 +1561,12 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             target.write_text(render_case(case,base,prefix,lang,case_date,revision,style_urls[lang]))
             public_urls.add(base + relative)
             url_lastmod[base + relative] = case_date
+    group_peers = {}
+    for grp in groups:
+        members = grp['styles']
+        for idx, member in enumerate(members):
+            peers = [m for i, m in enumerate(members) if i != idx]
+            group_peers[member['id']] = peers[:4]
     # Existing sample players keep their compositions. Index public entrypoints;
     # internal bundle HTML is a duplicate/implementation detail, not a search destination.
     for style in catalog['styles']:
@@ -1523,7 +1588,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             if not is_public:
                 path.write_text(metadata(source,title,desc,url,base+SITE_IMAGE,lang=language,noindex=True)); continue
             pinned = style.get('public_assets') or ('styles/whiteboard/demo-assets.json' if style['id'] == 'whiteboard' else None)
-            uploaded = git_time(pinned) if pinned else None
+            uploaded = git_time(pinned) if pinned else git_time(style['guide'])
             films = page_films(style, output, base, relative) if uploaded else []
             if relative == primary: title = landing_title(style, title)
             preview = style_image(style, 'en', output)
@@ -1549,7 +1614,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
                             image_alt=f'{style["name"]} — Codex Film Studio' if films or preview else SITE_IMAGE_ALT,
                             og_type='video.other' if films else 'website', extra_og=extra_og)
             if relative == primary:
-                page = add_style_notes(page, style, content[style['id']], prefix, revision)
+                page = add_style_notes(page, style, content[style['id']], prefix, revision, related=group_peers.get(style['id']))
             if films:
                 page = re.sub(r'</body\s*>', lambda m: '<aside>' + film_notes(films) + '</aside>' + m[0],
                               page, count=1, flags=re.I)
@@ -1557,6 +1622,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             url_lastmod[url] = (uploaded[:10] if uploaded else modified(style['guide'], 'styles.json'))
             path.write_text(page)
         # Existing bookmarks are redirects only. Keep them out of discovery and the sitemap.
+        canonical_dest = escape(base + style_route(style, 'en'), quote=True)
         for lang in LANGUAGES:
             target = output / LANG_PREFIX[lang] / 'styles' / style['id'] / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -1564,6 +1630,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             name = escape(loc(style, 'name', lang))
             target.write_text(f'<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">'
                               f'<meta http-equiv="refresh" content="0; url={href}">'
+                              f'<link rel="canonical" href="{canonical_dest}">'
                               f'<meta name="robots" content="noindex, follow"><title>{name}</title>'
                               f'</head><body><a href="{href}">{name}</a></body></html>')
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns)
@@ -1595,7 +1662,16 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
     ET.ElementTree(sitemap).write(output/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     (output/'sitemap.txt').write_text('\n'.join(sitemap_urls) + '\n', encoding='utf-8')
     write_llms(output, catalog, cases, base, strings)
-    (output/'robots.txt').write_text('# Effective only when served at the origin root /robots.txt.\n# A GitHub Pages project subdirectory cannot set origin-wide crawler policy.\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
+    robots_header = '' if prefix == '/' else '# Effective only when served at the origin root /robots.txt.\n# A GitHub Pages project subdirectory cannot set origin-wide crawler policy.\n'
+    (output/'robots.txt').write_text(
+        robots_header
+        + 'User-agent: *\nAllow: /\n\n'
+        + 'User-agent: OAI-SearchBot\nAllow: /\n\n'
+        + 'User-agent: ChatGPT-User\nAllow: /\n\n'
+        + 'User-agent: PerplexityBot\nAllow: /\n\n'
+        + 'User-agent: Claude-SearchBot\nAllow: /\n\n'
+        + 'Sitemap: '+base+'sitemap.xml\n'
+    )
     missing = with_traditional_copy({'en': 'Page not found', 'zh': '页面未找到',
                                      'ja': 'ページが見つかりません', 'hi': 'पृष्ठ नहीं मिला'})
     guide_ui = with_traditional_copy(GUIDE_UI)

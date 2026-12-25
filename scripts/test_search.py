@@ -86,7 +86,7 @@ class SearchTests(unittest.TestCase):
                 self.assertIn(url,urls)
                 self.assertIn(url,[a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(home.attrs('nav', **{'data-locale-section': 'navigation'})), 1)
-                for route in [SELECTION_PATH, 'tools/style-finder/']:
+                for route in [SELECTION_PATH, 'tools/style-finder/', 'guides/codex-vs-remotion-manim-ai-video/']:
                     self.assertIn(base + prefix + route, [a['href'] for a in home.attrs('a')])
                 self.assertEqual(len(page.attrs('h1')),1)
                 self.assertEqual(page.attrs('link',rel='canonical')[0]['href'],url)
@@ -124,7 +124,7 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(destination, style_links)
                         target = urlsplit(destination)
                         self.assertEqual(target.path, '/studio/' + path.removesuffix('index.html'))
-                        self.assertEqual(parse_qs(target.query), {'lang': [lang]})
+                        self.assertEqual(parse_qs(target.query), {} if lang == 'en' else {'lang': [lang]})
                         self.assertIn(base + path.removesuffix('index.html'), urls)
                         old = f"styles/{style['id']}/"
                         self.assertNotIn(root + old, urls)
@@ -242,7 +242,11 @@ class SearchTests(unittest.TestCase):
                         showcase = Document((out / primary_page(style)).read_text())
                         self.assertEqual(len(showcase.attrs('h1')), 1)
                         self.assertEqual(len(showcase.attrs('details', id='production-notes')), 1)
-                        self.assertIn(style['guide'], ' '.join(a['href'] for a in showcase.attrs('a')))
+                        self.assertEqual(len(showcase.attrs('nav', **{'class': 'studio-style-links'})), 1)
+                        showcase_hrefs = ' '.join(a['href'] for a in showcase.attrs('a'))
+                        self.assertIn(style['guide'], showcase_hrefs)
+                        self.assertIn('guides/make-a-film-with-codex/', showcase_hrefs)
+                        self.assertIn('tools/style-finder/?style=' + style['id'], showcase_hrefs)
                     for attr in doc.attrs('link',rel='alternate'):
                         self.assertIn(attr['href'],urls)
                 private=Document((out/'styles/whiteboard/showcase/_assets/internal.html').read_text())
@@ -334,6 +338,9 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(software['license'],'https://opensource.org/licenses/MIT')
                 self.assertIn('https://github.com/leoguolabs',graph[base+'#author']['sameAs'])
                 self.assertEqual(graph[base+'#website']['about'],{'@id':base+'#software'})
+                self.assertIn('zh-Hant', graph[base+'#website']['inLanguage'])
+                self.assertIn('Codex', software['description'])
+                self.assertGreaterEqual(len(software['description']), 60)
             self.assertIn('MIT',(ROOT/'LICENSE').read_text())
 
     def test_llms_txt_lists_agent_entry_points_and_every_style(self):

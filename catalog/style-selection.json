@@ -40,7 +40,8 @@
       "precise-mechanism",
       "assembly-line-diagram",
       "copper-signal",
-      "desktop-pixel"
+      "desktop-pixel",
+      "blueprint"
     ]
   },
   {
@@ -103,7 +104,8 @@
       "illuminated-folktale",
       "gilded-miniature",
       "spy-titles",
-      "sunlit-relay"
+      "sunlit-relay",
+      "stained-glass"
     ]
   },
   {
@@ -121,7 +123,11 @@
       "ukiyoe",
       "risograph",
       "ink-wash",
-      "impasto"
+      "impasto",
+      "silkscreen-poster",
+      "pop-art",
+      "scratch-film",
+      "double-exposure"
     ]
   },
   {
@@ -141,7 +147,10 @@
       "newsreel",
       "caption-news",
       "line-chart-comedy",
-      "art-collage"
+      "art-collage",
+      "visual-investigation",
+      "telestrator",
+      "countdown"
     ]
   },
   {
@@ -162,7 +171,12 @@
       "microgame",
       "art-deco",
       "rubber-hose",
-      "neon-tubes"
+      "neon-tubes",
+      "manga-panels",
+      "night-shift-cels",
+      "comic-history",
+      "pixel-rpg",
+      "silhouette-rhythm"
     ]
   }
 ]
