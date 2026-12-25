@@ -16,9 +16,12 @@
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="Follow @LeoGuoLabs on X" width="176" height="28"></a>
 </p>
 
-<a href="https://leoguolabs.github.io/codex-film-studio/">
-  <img src="docs/readme/cover-en.png" alt="Codex Film Studio — visual styles for code-rendered films" width="100%">
-</a>
+https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
+
+<p>
+  <strong>The Full Stop</strong> — <em>One dot. 76 styles.</em> (108s promo film rendered in code across all 76 styles)<br>
+  <a href="https://leoguolabs.github.io/codex-film-studio/#premiere"><strong>▶ Watch 1080p Premiere (5-language subtitles)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">Download 1080p MP4</a>
+</p>
 
 [**Browse styles by category**](#the-styles) · [**▶ Open the online style library**](https://leoguolabs.github.io/codex-film-studio/) · [**🎬 Watch the Whiteboard walkthrough**](https://leoguolabs.github.io/codex-film-studio/cases/whiteboard-rebuild/) · [**🤝 Contribute a style**](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 > ### 🎬 Film Styles & Bundled Codex Plugin
 > Browse the [style categories](#the-styles) to find production kits for whiteboard explainers, print animation, cel cartoons, and more. The library also includes a one-step Codex plugin packager.
 
+- **Premiere: [*The Full Stop*](https://leoguolabs.github.io/codex-film-studio/#premiere) (*One dot. 76 styles.*)** · A 108-second promo film following the red Full Stop through all 76 visual styles in one continuous story, now playing above and in the [online premiere](https://leoguolabs.github.io/codex-film-studio/#premiere) with 5-language subtitles and 1080p streaming.
 - Work the night shift in [**Desktop Pixel Theatre**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en). Scroll to repair a subtitle, fold a coastal guide, and watch the two films.
 - Roll the desk forward in [**Sunlit Card Relay**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en). A little book walks to the holds shelf, and two beetles run the ticket booth in the second film.
 - Roll a point along a diameter in [**Phosphor Scope**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en), then watch two English films about rolling circles and beating tones.

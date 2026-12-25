@@ -16,9 +16,12 @@
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="在 X 關注 @LeoGuoLabs" width="176" height="28"></a>
 </p>
 
-<a href="https://leoguolabs.github.io/codex-film-studio/zh-hant/">
-  <img src="docs/readme/cover-zh-Hant.png" alt="Codex Film Studio — 程式碼渲染影片風格庫" width="100%">
-</a>
+https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
+
+<p>
+  <strong>《句號》（The Full Stop）</strong> — <em>一個句號，76 種畫風。</em>（108 秒程式碼渲染宣傳片，一口氣走過全部 76 種視覺風格）<br>
+  <a href="https://leoguolabs.github.io/codex-film-studio/zh-hant/#premiere"><strong>▶ 線上觀看 1080p 首映（含繁體中文字幕）</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">下載 1080p MP4</a>
+</p>
 
 [**按類別瀏覽風格**](#風格庫一覽) · [**▶ 開啟線上風格片庫**](https://leoguolabs.github.io/codex-film-studio/zh-hant/) · [**🎬 檢視白板樣片拆解**](https://leoguolabs.github.io/codex-film-studio/zh-hant/cases/whiteboard-rebuild/) · [**🤝 貢獻新風格**](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@
 > ### 🎬 視覺風格與 Codex 外掛一鍵打包
 > 在[風格目錄](#風格庫一覽)裡可以找到白板手繪、孔版印刷、賽璐璐動畫等製作包。風格庫支援一鍵打包為本地 Codex 外掛。
 
+- **宣傳片首映：[*《句號》（The Full Stop）*](https://leoguolabs.github.io/codex-film-studio/zh-hant/#premiere)** · 一個小紅句號提早走進銀幕，在 108 秒內一口氣穿越全部 76 種視覺風格；可直接在上方播放，或前往[線上首映頁](https://leoguolabs.github.io/codex-film-studio/zh-hant/#premiere)觀看 1080p 繁體中文字幕完整版。
 - 進入[**畫素桌面劇場**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=zh-Hant)，用滾輪幫飛蛾推齊字幕、跟甲蟲折一本海岸小志，再看兩部正片。
 - 進入[**日光紙卡接力**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh-Hant)，用滾輪送小書去取書格，再看兩隻甲蟲接手售票臺。
 - 在[**熒光示波器**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh-Hant)裡用滾輪畫出一條直徑，再看兩部關於小輪與拍頻的英文短片。

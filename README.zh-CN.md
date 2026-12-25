@@ -16,9 +16,12 @@
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="在 X 关注 @LeoGuoLabs" width="176" height="28"></a>
 </p>
 
-<a href="https://leoguolabs.github.io/codex-film-studio/zh/">
-  <img src="docs/readme/cover-zh.png" alt="Codex Film Studio — 代码渲染视频风格库" width="100%">
-</a>
+https://github.com/user-attachments/assets/3e571b04-66d6-43c2-8622-48ee5f4e01ee
+
+<p>
+  <strong>《句号》（The Full Stop）</strong> — <em>一个句号，76 种画风。</em>（108 秒代码渲染宣传片，一口气走过全部 76 种视觉风格）<br>
+  <a href="https://leoguolabs.github.io/codex-film-studio/zh/#premiere"><strong>▶ 在线观看 1080p 首映（支持五语字幕）</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">下载 1080p MP4</a>
+</p>
 
 [**按类别浏览风格**](#风格库一览) · [**▶ 打开在线风格片库**](https://leoguolabs.github.io/codex-film-studio/zh/) · [**🎬 查看白板样片拆解**](https://leoguolabs.github.io/codex-film-studio/zh/cases/whiteboard-rebuild/) · [**🤝 贡献新风格**](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@
 > ### 🎬 视觉风格与 Codex 插件一键打包
 > 在[风格目录](#风格库一览)里可以找到白板手绘、孔版印刷、赛璐璐动画等制作包。风格库支持一键打包为本地 Codex 插件。
 
+- **宣传片首映：[*《句号》（The Full Stop）*](https://leoguolabs.github.io/codex-film-studio/zh/#premiere)** · 一个小红句号提早走进银幕，在 108 秒内一口气穿越全部 76 种视觉风格；可直接在上方播放中文字幕版，或前往[在线首映页](https://leoguolabs.github.io/codex-film-studio/zh/#premiere)观看 1080p 五语字幕完整版。
 - 进入[**像素桌面剧场**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=zh)，用滚轮帮飞蛾推齐字幕、跟甲虫折一本海岸小志，再看两部正片。
 - 进入[**日光纸卡接力**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)，用滚轮送小书去取书格，再看两只甲虫接手售票台。
 - 在[**荧光示波器**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=zh)里用滚轮画出一条直径，再看两部关于小轮与拍频的英文短片。

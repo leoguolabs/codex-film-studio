@@ -16,9 +16,12 @@
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="X पर @LeoGuoLabs को फ़ॉलो करें" width="176" height="28"></a>
 </p>
 
-<a href="https://leoguolabs.github.io/codex-film-studio/hi/">
-  <img src="docs/readme/cover-hi.png" alt="Codex Film Studio — कोड से रची फ़िल्मों के लिए विज़ुअल शैलियाँ" width="100%">
-</a>
+https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
+
+<p>
+  <strong>पूर्ण विराम (The Full Stop)</strong> — <em>एक बिंदु। 76 शैलियाँ।</em> (कोड से रचित 108 सेकंड की प्रोमो फ़िल्म, सभी 76 विज़ुअल शैलियों में)<br>
+  <a href="https://leoguolabs.github.io/codex-film-studio/hi/#premiere"><strong>▶ 1080p प्रीमियर देखें (हिन्दी सबटाइटल सहित)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 डाउनलोड करें</a>
+</p>
 
 [**श्रेणी के अनुसार शैलियाँ देखें**](#शैली-संग्रह) · [**▶ ऑनलाइन शैली संग्रह खोलें**](https://leoguolabs.github.io/codex-film-studio/hi/) · [**🎬 व्हाइटबोर्ड केस स्टडी देखें**](https://leoguolabs.github.io/codex-film-studio/hi/cases/whiteboard-rebuild/) · [**🤝 नई शैली जोड़ें**](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@ Codex या अपने कोडिंग एजेंट से सीधे
 > ### 🎬 फ़िल्म शैलियाँ और बंडल्ड Codex प्लगइन
 > व्हाइटबोर्ड एक्सप्लेनर, प्रिंटमेकिंग एनिमेशन, सेल कार्टून और अन्य प्रोडक्शन किट खोजने के लिए [शैली संग्रह](#शैली-संग्रह) देखें। साथ ही एक-चरणीय लोकल Codex प्लगइन पैकेजर भी शामिल है।
 
+- **प्रीमियर: [*पूर्ण विराम (The Full Stop)*](https://leoguolabs.github.io/codex-film-studio/hi/#premiere)** · एक लाल बिंदु 108 सेकंड की एक ही कहानी में सभी 76 विज़ुअल शैलियों की यात्रा करता है—ऊपर सीधे चलाएँ या [ऑनलाइन प्रीमियर](https://leoguolabs.github.io/codex-film-studio/hi/#premiere) पर हिन्दी सबटाइटल के साथ 1080p में देखें।
 - [**डेस्कटॉप पिक्सेल थिएटर**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=hi) की नाइट शिफ़्ट में उतरें—स्क्रॉल करके सबटाइटल सुधारें, तटीय गाइड मोड़ें और दोनों फ़िल्में देखें।
 - [**धूप-भरी कार्ड रिले**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=hi) में मेज़ को आगे बढ़ाएँ—एक छोटी किताब होल्ड्स शेल्फ़ तक चलकर जाती है और दूसरी फ़िल्म में दो भृंग टिकट बूथ संभालते हैं।
 - [**फ़ॉस्फ़र ऑसिलोस्कोप**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=hi) में स्क्रॉल कर व्यास पर चलते बिंदु को देखें, फिर घूमते वृत्तों और बीट आवृत्तियों पर बनी दो अंग्रेज़ी शॉर्ट फ़िल्में देखें।

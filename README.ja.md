@@ -16,9 +16,12 @@
   <a href="https://x.com/LeoGuoLabs"><img src="docs/readme/follow-x.svg" alt="X で @LeoGuoLabs をフォロー" width="176" height="28"></a>
 </p>
 
-<a href="https://leoguolabs.github.io/codex-film-studio/ja/">
-  <img src="docs/readme/cover-ja.png" alt="Codex Film Studio — コードで描く映像スタイルライブラリ" width="100%">
-</a>
+https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
+
+<p>
+  <strong>『句点』（The Full Stop）</strong> — <em>ひとつの点、76の画風。</em>（全 76 スタイルをコードで描いた 108 秒プロモーション短編）<br>
+  <a href="https://leoguolabs.github.io/codex-film-studio/ja/#premiere"><strong>▶ 1080p プレミア上映を観る（日本語字幕対応）</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 をダウンロード</a>
+</p>
 
 [**カテゴリ別にスタイルを見る**](#スタイル一覧) · [**▶ オンライン・スタイルライブラリを開く**](https://leoguolabs.github.io/codex-film-studio/ja/) · [**🎬 ホワイトボード制作解説を見る**](https://leoguolabs.github.io/codex-film-studio/ja/cases/whiteboard-rebuild/) · [**🤝 新しいスタイルをコントリビュート**](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@ Codex やお手元のコーディングエージェントに、「滑車の仕�
 > ### 🎬 映像スタイルと Codex プラグイン同梱パッケージャー
 > [スタイル一覧](#スタイル一覧)から、ホワイトボード解説、孔版印刷アニメーション、セルアニメなどの制作キットを探せます。ローカル Codex プラグインをワンステップで生成するパッケージャーも同梱しています。
 
+- **プレミア公開：[*『句点』（The Full Stop）*](https://leoguolabs.github.io/codex-film-studio/ja/#premiere)** · 赤い句点がスクリーンへ飛び出し、108 秒で全 76 の映像スタイルを旅するプロモーション短編。上のプレーヤーでそのまま再生できるほか、[オンライン上映ページ](https://leoguolabs.github.io/codex-film-studio/ja/#premiere)では日本語字幕付きの 1080p 本編を鑑賞できます。
 - [**ピクセル・デスクトップ劇場**](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=ja) で夜勤シフトへ。スクロールして字幕を整え、海辺の冊子を折り、2本の短編を鑑賞できます。
 - [**陽だまりのカードリレー**](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=ja) で机の上を前進。小さな本が予約棚へ歩き、2本目の短編では2匹の甲虫が切符売り場を切り盛りします。
 - [**残光オシロスコープ**](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=ja) で円の内側を転がる点をスクロール操作し、転がる円とうなり音を描いた2本の短編を視聴できます。
