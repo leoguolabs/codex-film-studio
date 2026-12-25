@@ -35,7 +35,7 @@ jobs:
         env:
           CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
           PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
-        run: python3 scripts/build_pages.py --revision "$GITHUB_SHA" --site-origin https://leoguolabs.github.io
+        run: python3 scripts/build_pages.py --revision "$GITHUB_SHA" --site-origin https://codexfilmstudio.top --base-path /
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .site
