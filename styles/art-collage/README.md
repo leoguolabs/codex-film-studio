@@ -4,8 +4,7 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
-[**Unfold the Art Collage panorama / 展开艺术拼贴长卷 ↗**](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html)
+[Does AI Help You Learn or Just Finish?](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en) · [AI 帮你学会了，还是只帮你做完了？](https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=zh)
 
 **Package status: renderer-ready / 可执行制作包.** Paper materials, cutouts, typography, physical motion and review rules.
 

@@ -1079,7 +1079,7 @@
   },
   "exploded-teardown": {
     "en": {
-      "use": "Use Exploded Teardown for product explainers, hardware stories and engineering concepts where the relationship between parts is the story. The page includes a satellite and a keyboard film; choose a new object with reliable construction sources.",
+      "use": "Use an exploded view when the fit between parts explains how a product works. Base the assembly on a verified drawing or model.",
       "method": "Begin with an assembled object in a graphite studio. Separate functional layers with staggered timing, move into material and interface close-ups, then reassemble. Use physical materials, warm key and cool rim lighting, projected leaders, Inter text and small orange indices. Keep narration, captions, camera and mechanical cues on one frame-based timeline.",
       "check": "Inspect the full camera path for collisions and occlusion, check labels at their actual display size, and decode the final MP4. Record consecutive-frame review coverage and native-resolution spot checks. Review playback and sound separately; ASR agreement and pixel differences cannot certify artistic equivalence.",
       "best_for": [
@@ -1098,12 +1098,12 @@
         },
         {
           "q": "What does the Exploded Teardown kit include?",
-          "a": "Exploded Teardown includes a Three.js PBR assembly renderer with staggered separation and return, an outside camera orbit, projected labels and the shared caption, audio and export pipeline. Both original projects have local source bundles from which 30–34 s clips were rebuilt; their full videos are not yet verified."
+          "a": "The kit supplies a Three.js assembly renderer, staggered separation and reassembly, an orbit camera and projected labels. The recorded rebuild covers an excerpt."
         }
       ]
     },
     "zh": {
-      "use": "适用于产品讲解、硬件故事，以及需要通过零件关系解释原理的工程题材。页面收录卫星与键盘两部影片；新的对象应有可靠的结构依据。",
+      "use": "当零件之间的配合能解释产品原理时，可以逐层拆开给观众看。先对照可靠图纸或实物，确认装配关系。",
       "method": "从深色摄影棚中完整的物体开始，依功能层错时展开，进入材质与接口特写，最后重新组装。采用真实材质、暖调主光、冷调轮廓光、投影引线、Inter 文字与橙色序号。旁白、字幕、镜头和机械拟音使用同一条逐帧时间轴。",
       "check": "检查整条镜头路径是否碰撞或遮挡，以实际展示尺寸检查标注，并解码最终 MP4。记录连续帧检查范围与原尺寸抽查；播放与声音分别检查。ASR 一致或像素差异都不能证明艺术效果完全一致。",
       "best_for": [
@@ -1122,12 +1122,12 @@
         },
         {
           "q": "爆炸拆解制作包包含什么？",
-          "a": "包含 Three.js PBR 装配渲染器、错时分离与复位、外部环绕镜头、投影标注，以及共享的字幕、音频和导出流程。两个原始项目都有本地源工程包，并已重建 30–34 秒片段；完整影片尚未验证。"
+          "a": "制作包提供 Three.js 装配渲染器、错时拆装、环绕镜头和投影标注。已记录的重建验证覆盖样片中的一个片段。"
         }
       ]
     },
     "ja": {
-      "use": "部品どうしの関係性そのものが物語になる製品解説、ハードウェアストーリー、工学コンセプトには「エクスプローデッド・ティアダウン（分解図解説）」を使います。ページには人工衛星とキーボードの映像を収録しています。新しい対象物には信頼できる構造資料があるものを選んでください。",
+      "use": "部品の組み合わせで製品の仕組みが分かるときに向いています。図面や実物で組み立て方を確認します。",
       "method": "グラファイト調のスタジオに置かれた完成状態のオブジェクトから始め、機能レイヤーごとに時間差をつけて分解し、素材やインターフェースの接写へ寄ったあと再び組み立てます。物理マテリアル、暖色のキーライトと寒色のリムライト、投影リーダー線、Interテキスト、小さなオレンジ色の番号インデックスを用い、ナレーション・字幕・カメラ・機械音を単一のフレーム基準タイムラインに載せます。",
       "check": "カメラ経路全体でめり込みや遮蔽がないか確認し、実際の表示サイズでラベルの可読性を検証して最終MP4をデコード検査します。連続フレーム確認の範囲と等倍スポットチェックを記録し、映像再生と音響は別々に評価してください。ASRの一致やピクセル差分だけでは芸術的な同等性は保証できません。",
       "best_for": [
@@ -1146,12 +1146,12 @@
         },
         {
           "q": "キットには何が含まれていますか？",
-          "a": "時間差の分解・復帰を備えたThree.js PBRアセンブリレンダラー、外周カメラオービット、投影ラベル、共通の字幕・音声・書き出しパイプラインが含まれます。既存の2作品はローカルソースバンドルから30〜34秒のクリップが再構築されていますが、フル尺映像は未検証です。"
+          "a": "Three.js の組み立てレンダラー、時間差での分解と復元、周回カメラ、投影ラベルを使えます。再構築を確認した範囲は見本の一部です。"
         }
       ]
     },
     "hi": {
-      "use": "उत्पाद व्याख्याओं, हार्डवेयर कहानियों और इंजीनियरिंग अवधारणाओं के लिए एक्सप्लोडेड टियरडाउन चुनें जहाँ पुर्ज़ों के आपसी संबंध ही असली कहानी हैं। इस पृष्ठ पर उपग्रह और कीबोर्ड की फ़िल्में शामिल हैं; नए विषय के लिए विश्वसनीय संरचना-स्रोत वाली वस्तु चुनें।",
+      "use": "जब पुर्ज़ों का मेल किसी उपकरण का काम समझाता हो, तो उन्हें परत दर परत खोलकर दिखाएँ। पहले असली उपकरण या भरोसेमंद नक़्शे से मिलान करें।",
       "method": "ग्रेफ़ाइट स्टूडियो में पूरी तरह जुड़ी हुई वस्तु से शुरुआत करें। कार्यात्मक परतों को क्रमिक अंतराल (staggered timing) पर अलग करें, मटीरियल व इंटरफ़ेस के क्लोज़-अप में जाएँ, और अंत में फिर से जोड़ दें। भौतिक मटीरियल, गर्म की-लाइट व ठंडी रिम लाइट, प्रोजेक्टेड लीडर्स, Inter टेक्स्ट और छोटे नारंगी सूचकांक इस्तेमाल करें। नैरेशन, कैप्शन, कैमरा और यांत्रिक ध्वनियों को एक ही फ़्रेम-आधारित टाइमलाइन पर रखें।",
       "check": "टकराव और ढकाव (occlusion) के लिए पूरे कैमरा पथ का निरीक्षण करें, वास्तविक डिस्प्ले आकार पर लेबल परखें और अंतिम MP4 को डिकोड करके देखें। लगातार फ़्रेम समीक्षा कवरेज और मूल रेज़ोल्यूशन स्पॉट चेक दर्ज करें। प्लेबैक और ध्वनि की अलग-अलग समीक्षा करें; केवल ASR सहमति या पिक्सेल अंतर कलात्मक समानता प्रमाणित नहीं कर सकते।",
       "best_for": [
@@ -1170,7 +1170,7 @@
         },
         {
           "q": "एक्सप्लोडेड टियरडाउन किट में क्या शामिल है?",
-          "a": "इसमें क्रमिक पृथक्करण व वापसी वाला Three.js PBR असेंबली रेंडरर, बाहरी कैमरा ऑर्बिट, प्रोजेक्टेड लेबल और साझा कैप्शन, ऑडियो व एक्सपोर्ट पाइपलाइन शामिल हैं। दोनों मूल प्रोजेक्ट्स के लोकल सोर्स बंडल उपलब्ध हैं जिनसे 30–34 सेकंड के क्लिप पुनर्निर्मित किए गए; पूर्ण वीडियो अभी सत्यापित नहीं हैं।"
+          "a": "किट में Three.js रेंडरर, क्रम से पुर्ज़े खोलने और जोड़ने के साधन, घूमता कैमरा और लेबल मिलते हैं। दोबारा रेंडर करने की जाँच एक अंश तक हुई है।"
         }
       ]
     }
@@ -1735,7 +1735,7 @@
     "en": {
       "use": "Use impasto oil painting when touch leaves a visible trace. Light the ridges from the side so a footprint or a smear of colour can tell the viewer what just happened.",
       "method": "Give palette-knife marks a direction and thickness, light their ridges from the side and keep the paint attached to its moving surface. Cut from the contact to its consequence.",
-      "check": "In the final encode, watch the planted foot, the grip and the object after release. Compare the painted relief in close-ups and wide shots. Listen to the generated cue, edited score and foley separately.",
+      "check": "Watch the match flare. Its strike, first light and reflection should follow each other closely. Look for raised paint in the wide shots as well as the close-ups.",
       "best_for": [
         "Stories driven by a touch, a footprint or a patch of colour",
         "Physical actions that leave visible pigment behind",
@@ -1752,14 +1752,14 @@
         },
         {
           "q": "How should an Impasto Oil Painting film be reviewed?",
-          "a": "For Impasto Oil Painting, inspect close crops for blade ridges, tiny holes, displaced heads and clipped silhouettes, test the colour payoff at thumbnail and full size, and watch transitions into and out of moving action at native speed. Listen to any generated music, the edited score and the foley separately."
+          "a": "Watch the match flare. Its strike, first light and reflection should follow each other closely. Look for raised paint in the wide shots as well as the close-ups."
         }
       ]
     },
     "zh": {
       "use": "一个脚印或一道拖开的颜色就能交代刚才发生了什么时，适合用厚涂油画。侧光能让观众看清颜料上留下的痕迹。",
       "method": "为刀痕指定方向和厚度，用侧光勾出凸起，让笔触随着物体运动。先交代接触，再让观众看到动作带来的变化。",
-      "check": "在成片里复看脚掌、握点和松手后的道具。近景和远景都要看清颜料起伏，生成原曲、成片配乐与拟音分别试听。",
+      "check": "火柴划亮时，听擦响，看火苗和倒影先后出现。拉到远景也要能看清油彩的起伏。",
       "best_for": [
         "靠一次触碰、一个脚印或一小块颜色推进的故事",
         "会留下可见颜料痕迹的身体动作",
@@ -1776,14 +1776,14 @@
         },
         {
           "q": "厚涂油画影片要怎样检查？",
-          "a": "放大检查刀痕凸起、细小空洞、错位的头部和被裁掉的剪影；在缩略图和原尺寸下分别检查颜色变化是否成立，并以原速观看进入和离开运动的转场。生成的原曲、成片配乐和拟音要分别试听。"
+          "a": "火柴划亮时，听擦响，看火苗和倒影先后出现。拉到远景也要能看清油彩的起伏。"
         }
       ]
     },
     "ja": {
       "use": "触れた跡が目に見える物語には『インパスト厚塗り油彩』を使います。絵具の畝（うね）に横から光を当て、足跡やひと刷けの色で何が起きたかを伝えます。",
       "method": "パレットナイフの筆致に方向と厚みを与え、斜光で凹凸を照らし、動く面に絵具を追従させます。接触の瞬間からその結果へとカットをつなぎます。",
-      "check": "最終エンコードで接地した足、握り、手を離した後の物体を確認します。クローズアップと引きの絵具のレリーフを比較し、生成音源・編集スコア・フォーリーを個別に試聴します。",
+      "check": "マッチを擦る音、炎、水面の反射を順に確かめます。引きの画でも絵の具の厚みが見えるようにします。",
       "best_for": [
         "接触・足跡・ひと刷けの色が物語を動かす作品",
         "物理的なアクションが鮮やかな顔料の痕跡を残す演出",
@@ -1800,14 +1800,14 @@
         },
         {
           "q": "完成映像はどのようにレビューすべきですか？",
-          "a": "拡大クロップでナイフの畝・微細な穴・頭部のずれ・シルエット欠けを確認し、サムネイルと等倍の両方で色の効き方を検証し、実速度で動きの出入りを確認します。"
+          "a": "マッチを擦る音、炎、水面の反射を順に確かめます。引きの画でも絵の具の厚みが見えるようにします。"
         }
       ]
     },
     "hi": {
       "use": "जब स्पर्श पीछे एक दृश्य निशान छोड़ता हो तब इम्पास्टो ऑयल पेंटिंग का उपयोग करें। उभरी लकीरों पर बगल से रोशनी डालें ताकि एक पदचिह्न या रंग का धब्बा कहानी कह सके।",
       "method": "पैलेट-नाइफ़ के निशानों को दिशा और मोटाई दें, तिरछी रोशनी से उभार चमकाएँ और पेंट को चलती सतह से जोड़े रखें। स्पर्श से सीधे उसके परिणाम पर कट करें।",
-      "check": "अंतिम एनकोड में टिके हुए पैर, पकड़ और छूटने के बाद की वस्तु देखें। क्लोज़-अप और वाइड शॉट में पेंट के उभार की तुलना करें और संगीत व फ़ोली अलग-अलग सुनें।",
+      "check": "माचिस की रगड़ सुनें, फिर लौ और पानी में उसकी झलक देखें। दूर से भी रंग की उभरी लकीरें दिखनी चाहिए।",
       "best_for": [
         "स्पर्श, पदचिह्न या रंग के धब्बे से आगे बढ़ने वाली कहानियाँ",
         "ऐसी भौतिक क्रियाएँ जो पीछे रंगद्रव्य छोड़ जाती हैं",
@@ -1824,16 +1824,16 @@
         },
         {
           "q": "फ़िल्म की समीक्षा कैसे करनी चाहिए?",
-          "a": "क्लोज़ क्रॉप में ब्लेड उभार, सूक्ष्म छेद और कटे सिल्हूट जाँचें, थंबनेल व पूर्ण आकार दोनों पर रंग का असर परखें, और संगीत तथा फ़ोली को अलग-अलग सुनें।"
+          "a": "माचिस की रगड़ सुनें, फिर लौ और पानी में उसकी झलक देखें। दूर से भी रंग की उभरी लकीरें दिखनी चाहिए।"
         }
       ]
     }
   },
   "colored-pencil": {
     "en": {
-      "use": "Use colored-pencil animation for a natural history question that needs a cross-section. Keep the creek bed and the rock beneath it on the same page so the viewer can follow the water underground.",
+      "use": "Use a pencil cutaway to follow a change in nature from the surface to the parts hidden underneath.",
       "method": "Build the landscape and cut face together. Anchor four layers of hatching to each surface and use a graphite magnifier to guide a change of scale.",
-      "check": "Inspect the shared turf and soil edge as the camera moves. Check that the seed releases from its cone and lands under gravity. Listen to each score and its location recordings.",
+      "check": "Follow one scale as the cone closes. Keep the seed in its pocket and listen for the rain to recede under the narration.",
       "best_for": [
         "Natural history questions answered by a visible physical change",
         "Hidden processes shown in perspective cutaway or cross-section",
@@ -1855,9 +1855,9 @@
       ]
     },
     "zh": {
-      "use": "用彩铅科普插画讲需要剖面的自然现象。把溪床和下方岩层画在同一页上，观众就能顺着水流看到地下。",
+      "use": "用彩铅剖面讲清自然界的变化。沿着表面的一道缝，带观众看见里面藏着的结构。",
       "method": "将地表与剖面一起绘制，让四层排线固定在物体表面，用石墨放大镜引导镜头进入细节。",
-      "check": "推镜时复查草皮和土层共用的边缘，观察种翼离枝与落地，再分别试听音乐和现场录音。",
+      "check": "挑一片鳞片，跟着它看松果怎样合拢。检查种子有没有滑出凹槽，雨声是否盖住了解说。",
       "best_for": [
         "通过可见物理变化回答的自然科学问题",
         "用透视剖面展示肉眼看不到的过程",
@@ -1879,9 +1879,9 @@
       ]
     },
     "ja": {
-      "use": "断面図が必要な自然史の問いには『色鉛筆サイエンス図解』を使います。小川の川床とその下の岩盤を同じ紙面に収め、地下へ潜る水の流れを追わせます。",
+      "use": "色鉛筆の断面図で自然の変化を描きます。表面の隙間から中に隠れた構造へ視線を導きます。",
       "method": "地表の風景と切断面を一体で構築し、各面に4層のハッチングを固定し、黒鉛の虫眼鏡サークルでスケール変化を導きます。",
-      "check": "カメラ移動中も草地と土壌の境界がずれないか確認し、松ぼっくりから離れた種が重力に従って着地するか確かめます。音楽と現地環境音を聴き比べます。",
+      "check": "一枚の鱗片を追って松かさが閉じる様子を見ます。種がくぼみからずれず、雨音が語りを隠さないか確かめます。",
       "best_for": [
         "目に見える物理変化で解き明かす自然史の問い",
         "透視カットアウェイや断面図で見せる地中の隠れたプロセス",
@@ -1903,9 +1903,9 @@
       ]
     },
     "hi": {
-      "use": "ऐसे प्राकृतिक-इतिहास प्रश्नों के लिए रंगीन पेंसिल एनिमेशन चुनें जिन्हें क्रॉस-सेक्शन की आवश्यकता हो। नदी तल और नीचे की चट्टान को एक ही पन्ने पर रखें ताकि दर्शक ज़मीन के नीचे जाते पानी का पीछा कर सके।",
+      "use": "प्रकृति में आए बदलाव को रंगीन पेंसिल से बनी काट में दिखाएँ। सतह की दरार से भीतर की बनावट तक नज़र ले जाएँ।",
       "method": "परिदृश्य और कटे हुए तल को एक साथ बनाएँ। प्रत्येक सतह पर हैचिंग की चार परतें स्थिर करें और पैमाना बदलने के लिए ग्रेफ़ाइट आवर्धक लेंस का उपयोग करें।",
-      "check": "कैमरा चलते समय घास और मिट्टी की साझा किनारी जाँचें। देखें कि बीज शंकु से निकलकर गुरुत्व के साथ उतरता है या नहीं, और संगीत व लोकेशन रिकॉर्डिंग सुनें।",
+      "check": "शंकु बंद होते समय उसकी एक परत पर नज़र रखें। जाँचें कि बीज अपनी जगह रहे और बारिश में कहानी की आवाज़ साफ़ सुनाई दे।",
       "best_for": [
         "दृश्य भौतिक परिवर्तन से सुलझने वाले प्राकृतिक-इतिहास के प्रश्न",
         "परिप्रेक्ष्य कटअवे या क्रॉस-सेक्शन में दिखने वाली छुपी प्रक्रियाएँ",
@@ -2029,7 +2029,7 @@
     "en": {
       "use": "Use marker-on-paper animation for a worked math problem. Draw an everyday object, mark its dimensions in blue and carry the unknown from the drawing into the equation in red.",
       "method": "Draw familiar objects on numbered sheets. Blue measures the radius. Red follows the unknown through the equation and back into the drawing.",
-      "check": "Turn the sheet at the change of question. Hear the original music, the edited score and the felt tip against the paper.",
+      "check": "Watch the camera cross the ink line and turn the page. Listen for the pen to stop when its tip leaves the paper.",
       "best_for": [
         "Maths questions built from everyday objects",
         "Measurement and comparison problems worked out on paper",
@@ -2053,7 +2053,7 @@
     "zh": {
       "use": "想把一道数学应用题的解法画出来，可以用马克笔白纸速写。先画生活里的物件，再用蓝色标尺寸，用红色把未知量从图上带进算式。",
       "method": "在带页码的白纸上画日常小物。蓝笔量半径，红笔从待求量跟到公式，再回到图上的答案。",
-      "check": "看镜头如何钻入一笔，再从纸角翻页。可以单听原曲、片中配乐和笔尖擦过纸张的声音。",
+      "check": "跟着镜头穿过墨线、翻到下一页。笔尖离开纸面时，摩擦声也该停下。",
       "best_for": [
         "从日常物品出发的数学问题",
         "在纸上推演的测量与比较题",
@@ -2077,7 +2077,7 @@
     "ja": {
       "use": "手を動かして解く数学問題には『紙とマーカーの速写』を使います。身近な物を描き、青で寸法を記入し、赤で未知数を図から数式へと引き継ぎます。",
       "method": "通し番号付きの紙に身近な対象を描きます。青が半径や長さを測り、赤が未知数を追って数式から元の図へと戻ります。",
-      "check": "問いが変わる箇所で紙をめくり、原曲・編集スコア・紙を擦るフェルトペンの音を聴き比べます。",
+      "check": "線をくぐってページがめくれるところを確認します。ペン先が紙から離れると同時に、書く音も止めます。",
       "best_for": [
         "日常の物を題材にした算数・数学の問い",
         "紙の上で手を動かして比べる計量・面積問題",
@@ -2101,7 +2101,7 @@
     "hi": {
       "use": "हल किए जाने वाले गणितीय सवालों के लिए काग़ज़ पर मार्कर एनिमेशन चुनें। रोज़मर्रा की वस्तु बनाएँ, नीले रंग से माप लिखें और लाल रंग से अज्ञात राशि को चित्र से समीकरण तक ले जाएँ।",
       "method": "क्रमांकित पन्नों पर परिचित वस्तुएँ बनाएँ। नीला रंग त्रिज्या मापता है और लाल रंग अज्ञात मान का समीकरण से वापस चित्र तक पीछा करता है।",
-      "check": "सवाल बदलते समय पन्ना पलटें, और मूल संगीत, संपादित स्कोर तथा काग़ज़ पर फ़ेल्ट टिप की सरसराहट सुनें।",
+      "check": "कैमरा स्याही की लकीर पार करे और पन्ना पलटे तो बदलाव देखें। नोक उठते ही काग़ज़ पर कलम की रगड़ थम जानी चाहिए।",
       "best_for": [
         "रोज़मर्रा की वस्तुओं से बने गणित के सवाल",
         "काग़ज़ पर हल की जाने वाली माप और तुलना की समस्याएँ",
@@ -2225,7 +2225,7 @@
     "en": {
       "use": "Make a city symphony when you have moving street footage and want the rhythm of a place to carry the film. Cut between trains, ferries or pedestrians on the beat, then bring several views together.",
       "method": "Cut trains, cable cars and ferries to an original score. Build two, four, nine and sixteen windows, then bring an archive into the present.",
-      "check": "Scroll real frames from any of the three films, open the full film at that frame, and listen across the final cut to the spoken line.",
+      "check": "Check the musical pulse across split screens and archive cuts. Leave space for the last words to come through.",
       "best_for": [
         "Photographic portraits of a city or place",
         "Montages of real footage cut to an original score",
@@ -2249,7 +2249,7 @@
     "zh": {
       "use": "手里有街头实拍，希望用一座城市自己的节奏讲故事时，可以拍城市交响曲。把列车、渡船或行人的动作剪在拍点上，再用分屏让几处同时发生的事相遇。",
       "method": "跟着音乐剪列车、缆车和渡轮；把画面展开为两格、四格、九格、十六格，再让档案与今天的街景并置。",
-      "check": "滚动实拍画格，看分屏、档案与书页，停在任意画格接着播放原片，再听音乐怎样延续到片尾朗读。",
+      "check": "从分屏切到档案影像时，检查音乐的节拍是否连贯。到片尾朗读处，给最后几个字留出空间。",
       "best_for": [
         "城市或地方的实拍肖像",
         "以原创配乐剪辑真实素材的蒙太奇",
@@ -2273,7 +2273,7 @@
     "ja": {
       "use": "街角の実写映像があり、その土地のリズムそのもので作品を運ぶなら『都市交響曲』を作ります。電車・フェリー・行き交う人々をビートに乗せて切り結び、複数の視点を1画面に集めます。",
       "method": "オリジナル楽曲に合わせて列車・ケーブルカー・渡し船をカットし、2分割・4分割・9分割・16分割のウィンドウを組んでからアーカイブ映像を現在と対峙させます。",
-      "check": "3作品の実際のフレームをスクロールし、そのフレームから本編を開き、最終カットから締めの一言までを通して聴きます。",
+      "check": "分割画面から記録映像に切り替わっても拍が続くか確かめます。最後の朗読が聞き取れるよう音楽を抑えます。",
       "best_for": [
         "都市や土地の魅力を切り取る実写ポートレート映像",
         "オリジナルスコアの拍に厳密に合わせて切る実写モンタージュ",
@@ -2297,7 +2297,7 @@
     "hi": {
       "use": "जब आपके पास सड़क के गतिशील फुटेज हों और किसी स्थान की लय से ही फ़िल्म चलानी हो, तब सिटी सिम्फनी बनाएँ। ट्रेन, नौका या राहगीरों को बीट पर काटें और कई दृश्यों को एक साथ लाएँ।",
       "method": "मौलिक संगीत पर ट्रेन, केबल कार और नौकाओं को काटें। दो, चार, नौ और सोलह खिड़कियाँ बनाएँ, और फिर पुराने आर्काइव दृश्य को वर्तमान के सामने लाएँ।",
-      "check": "फ़िल्मों के वास्तविक फ़्रेम स्क्रॉल करें, उसी फ़्रेम पर पूरी फ़िल्म खोलें और अंतिम बोले गए वाक्य तक कट सुनें।",
+      "check": "बँटे हुए फ़्रेम से पुराने दृश्यों तक संगीत की लय जाँचें। अंत में संगीत इतना धीमा करें कि आख़िरी शब्द साफ़ सुनाई दें।",
       "best_for": [
         "किसी शहर या स्थान का फ़ोटोग्राफ़िक चित्रण",
         "मौलिक संगीत की बीट पर कटे वास्तविक फुटेज के मोंटाज",
@@ -2323,7 +2323,7 @@
     "en": {
       "use": "Use Chinese ink-wash animation for a fable that turns on one gesture. A bird pausing over water and striking can be enough when a brushstroke carries both its weight and its momentum.",
       "method": "Build an articulated creature from pressure strokes on fibrous xuan paper. Leave a pause before contact and let the ink run out after it.",
-      "check": "Reverse the wheel at impact to follow the beak and paw. Compare the original, the film score and isolated Foley.",
+      "check": "Step through the frames where the beak breaks the surface. The first ripple and the sound of water should begin at contact.",
       "best_for": [
         "Stories carried by one decisive gesture that reads in silhouette",
         "Landscape journeys that can close on a mounted handscroll",
@@ -2336,7 +2336,7 @@
         },
         {
           "q": "What does the Xuan Ink Wash kit include?",
-          "a": "The Xuan Ink Wash starter ships a pressure brush with seeded wet and split strokes, a WebGL2 xuan-paper compositor, a landscape toolkit, captions, seal and handscroll mount, sound and mix scripts and an offscreen film compiler. Its content files are blank; the two published films on the style page are separate from this reusable kit."
+          "a": "The starter provides pressure-sensitive brushes, a paper compositor, landscape tools, captions, seals and an offline renderer. Start a new scroll with blank content files."
         },
         {
           "q": "How are narration and music made for Xuan Ink Wash?",
@@ -2347,7 +2347,7 @@
     "zh": {
       "use": "一个动作就能讲清楚的寓言，适合用宣纸水墨动画。比如一只鸟先在水面上方停住，再猛地向下一啄，笔锋能同时带出分量和速度。",
       "method": "用有轻重的笔触在宣纸上画出生灵。落笔前蓄势，接触之后让墨迹收住。",
-      "check": "在喙尖破水、后爪蹬雪处来回滚动，单独试听原曲、片中配乐与拟音。",
+      "check": "逐帧看喙尖破水的瞬间。第一圈涟漪和水声都要从接触点开始。",
       "best_for": [
         "由一个关键动作推动、以剪影读懂的故事",
         "可以用装裱手卷收尾的山水行旅",
@@ -2360,7 +2360,7 @@
         },
         {
           "q": "宣纸写意水墨的制作包包含什么？",
-          "a": "起步包提供可设定随机种子、支持湿笔与开叉笔的压感毛笔，WebGL2 宣纸合成器，山水工具，字幕、印章与手卷装裱，配音配乐与混音脚本，以及离线影片渲染器。内容文件均为空白；风格页上的两部已发布影片与这套可复用制作包相互独立。"
+          "a": "制作包提供压感毛笔、宣纸合成器、山水工具、字幕、印章和离线渲染器。新手卷从空白内容文件开始。"
         },
         {
           "q": "宣纸写意水墨的旁白和配乐怎么做？",
@@ -2371,7 +2371,7 @@
     "ja": {
       "use": "ひとつの決定的な仕草で転じる寓話には『宣紙水墨画』アニメーションを使います。重みと勢いを宿した一筆があれば、水上で静止して突く鳥の姿だけで物語が成立します。",
       "method": "繊維感のある宣紙の上に筆圧ストロークで関節を持つ生き物を組み、接触の前に間（ま）を置き、当たった後に墨をかすれさせます。",
-      "check": "衝撃の瞬間を逆スクロールして嘴や前足を追い、原曲・本編スコア・個別フォーリーを比較します。",
+      "check": "くちばしが水面に触れるところを一コマずつ見ます。最初の波紋と水音をその瞬間に合わせます。",
       "best_for": [
         "シルエットで読める決定的な一動作が軸になる物語",
         "最後に表装された手巻（ハンドスクロール）で結ぶ山水の旅",
@@ -2384,7 +2384,7 @@
         },
         {
           "q": "制作キットには何が含まれていますか？",
-          "a": "にじみとかすれを持つ筆圧ブラシ、WebGL2 宣紙コンポジター、山水ツールキット、字幕・落款・手巻マウント、音響ミックススクリプト、オフスクリーンコンパイラを同梱しています（内容データは白紙です）。"
+          "a": "筆圧対応の筆、紙の合成、山水の作画、字幕、落款、オフラインレンダリングの道具があります。新しい絵巻は空のファイルから始まります。"
         },
         {
           "q": "ナレーションと音楽はどう作りますか？",
@@ -2395,7 +2395,7 @@
     "hi": {
       "use": "एक निर्णायक भंगिमा पर घूमने वाली लोककथा के लिए शुआन इंक वॉश एनिमेशन चुनें। जब तुलिका के एक स्ट्रोक में भार और वेग दोनों हों, तो पानी पर ठहरकर चोंच मारते पक्षी से पूरी बात कह दी जाती है।",
       "method": "रेशेदार शुआन काग़ज़ पर प्रेशर स्ट्रोक्स से गतिशील प्राणी बनाएँ। स्पर्श से पहले एक ठहराव छोड़ें और उसके बाद स्याही को सूखते हुए फैलने दें।",
-      "check": "प्रहार के क्षण व्हील को पीछे घुमाकर चोंच और पंजे को परखें, तथा मूल संगीत, फ़िल्म स्कोर और अलग फ़ोली की तुलना करें।",
+      "check": "चोंच के पानी छूने का पल एक-एक फ़्रेम में देखें। पहली लहर और पानी की आवाज़ उसी पल शुरू होनी चाहिए।",
       "best_for": [
         "सिल्हूट में साफ़ दिखने वाली एक निर्णायक भंगिमा की कहानियाँ",
         "माउंटेड हैंडस्क्रॉल पर समाप्त होने वाली परिदृश्य यात्राएँ",
@@ -2408,7 +2408,7 @@
         },
         {
           "q": "इस किट में क्या शामिल है?",
-          "a": "स्टार्टर में गीले व फटे स्ट्रोक्स वाला प्रेशर ब्रश, WebGL2 शुआन-पेपर कंपोज़िटर, लैंडस्केप टूलकिट, सील व हैंडस्क्रॉल माउंट, साउंड स्क्रिप्ट और ऑफ़स्क्रीन कंपाइलर शामिल हैं।"
+          "a": "किट में दबाव पहचानने वाली कूची, काग़ज़ की परतें मिलाने के औज़ार, भूदृश्य, उपशीर्षक, मुहर और ऑफ़लाइन रेंडरर हैं। नया चित्रपट खाली फ़ाइलों से शुरू करें।"
         },
         {
           "q": "नैरेशन और संगीत कैसे तैयार होते हैं?",
@@ -2421,7 +2421,7 @@
     "en": {
       "use": "Use Chinese paper-cut animation for a story about opening, hiding or revealing something. A folded red sheet can become a kite, and light passing through a cut can reveal its pattern.",
       "method": "Cut apertures into textured, opaque paper shapes. Move joined limbs on twos, and use a fold, a cut or light for the action.",
-      "check": "Reverse the actual scissor and unfold frames, then compare the original recording, edited score and paper Foley.",
+      "check": "Track the cut edge as the paper unfolds. Listen for the snip to land when the blades close and the rustle to follow the fold.",
       "best_for": [
         "Festival procession",
         "A hinged animal fable"
@@ -2440,7 +2440,7 @@
     "zh": {
       "use": "故事里有藏起、展开或揭晓的动作时，可以用窗花剪纸动画。对折的红纸展开后可以变成纸鸢，灯光透过镂空才显出花纹。",
       "method": "在带纤维的不透明纸片上挖出剪孔。关节逐两帧移动，让折痕、剪口或透光改变故事。",
-      "check": "来回滚动查看剪刀、展开和透光的画格，再单独试听原曲、片中配乐和纸张拟音。",
+      "check": "看纸展开时剪口能否接上。剪刀合拢才响，纸张舒展时再听见沙沙声。",
       "best_for": [
         "节庆巡游",
         "关节动物寓言"
@@ -2459,7 +2459,7 @@
     "ja": {
       "use": "開く・隠す・明かすといった仕掛けが軸になる物語には『朱色の切り紙（剪紙）』を使います。折った赤い紙が凧になり、切り抜き穴を通る光が模様を浮かび上がらせます。",
       "method": "質感ある不透明な紙に透かし穴を切り抜き、紙ピンでつないだ手足を2コマ打ちで動かし、折り・切り・光でアクションを見せます。",
-      "check": "ハサミと紙開きのフレームを逆送りして確認し、原曲・編集スコア・紙のフォーリー音を聴き比べます。",
+      "check": "紙を広げて切り口がつながるか確かめます。刃が閉じる瞬間にはさみの音、そのあとに紙のこすれる音を置きます。",
       "best_for": [
         "祭りの行列や歳時記の風景",
         "関節付きの動物が活躍する寓話"
@@ -2478,7 +2478,7 @@
     "hi": {
       "use": "खोलने, छुपाने या रहस्य उजागर करने की कहानी के लिए सिंदूरी पेपर-कट एनिमेशन चुनें। मुड़ा हुआ लाल काग़ज़ पतंग बन सकता है और कटे झरोखों से गुज़रती रोशनी पैटर्न दिखाती है।",
       "method": "बनावट वाले अपारदर्शी काग़ज़ में झरोखे काटें। जुड़े हुए अंगों को twos पर चलाएँ, और क्रिया के लिए तह, कट या रोशनी का उपयोग करें।",
-      "check": "कैंची और काग़ज़ खुलने वाले फ़्रेम उलटे चलाकर जाँचें, और मूल संगीत, संपादित स्कोर व काग़ज़ की फ़ोली की तुलना करें।",
+      "check": "काग़ज़ खुलते समय कटे हुए किनारे को देखें। कैंची बंद होते ही काटने की आवाज़ आए और तह खुलने पर सरसराहट।",
       "best_for": [
         "उत्सव की शोभायात्रा",
         "जोड़दार पशु पात्रों वाली लोककथा"
@@ -2498,77 +2498,77 @@
   "paper-lantern": {
     "en": {
       "use": "Choose paper lightbox animation for a night scene where depth or light matters. Separate the foreground from the distant silhouettes and let a small opening admit the light that draws the eye.",
-      "method": "Separate near and far silhouettes, hinge the moving parts, and shine a warm lamp through small cut openings.",
-      "check": "Reverse the scroll through the nets and bell. Compare the brass bird calls against the edited score.",
+      "method": "Cut the harbour into planes of paper. Swing the clapper on a fixed pivot and let the lamp glow through small openings behind it.",
+      "check": "Keep the net in front of the boat. Watch the strike and listen for the tail of the bell to carry over the water.",
       "best_for": [
         "Small night-time fables",
         "Stories told through moving shadows"
       ],
       "faq": [
         {
-          "q": "What moves with the scroll?",
-          "a": "The same harbour window, nets, buoy and bird that appear in the two films. The scroll runs each action forward or backward."
+          "q": "How should the action move?",
+          "a": "Cut the harbour into planes of paper. Swing the clapper on a fixed pivot and let the lamp glow through small openings behind it."
         },
         {
-          "q": "Can I hear the music on its own?",
-          "a": "The listening room includes each original track, its film edit and the isolated effects."
+          "q": "What should I check in the rendered shot?",
+          "a": "Keep the net in front of the boat. Watch the strike and listen for the tail of the bell to carry over the water."
         }
       ]
     },
     "zh": {
       "use": "夜景需要表现远近，或要让一道光引导视线时，可以用纸雕灯影。把前景与远处的剪影分层，在纸上留一个小孔，让光从那里透出。",
-      "method": "前后纸景分层，钟锤和鸟嘴各有支点。暖灯从纸层的小窗透出。",
-      "check": "反向滚动观察近景渔网和浮标钟锤，再对照机械鸟的鸣声与配乐。",
+      "method": "把码头剪成远近几层纸景。让钟锤绕支点摆动，暖光从后面的小窗透出来。",
+      "check": "检查渔网在前、小船在后。钟锤敲下去以后，余音要能飘过水面。",
       "best_for": [
         "夜间发生的微型故事",
         "靠光影动作讲述的短片"
       ],
       "faq": [
         {
-          "q": "滚动时看到的是什么？",
-          "a": "两部成片里的码头、渔网、浮标和机械鸟。滚动可让每个动作向前或向后播放。"
+          "q": "怎样安排这个动作？",
+          "a": "把码头剪成远近几层纸景。让钟锤绕支点摆动，暖光从后面的小窗透出来。"
         },
         {
-          "q": "可以单独听配乐吗？",
-          "a": "原声区可以分别听两部片的原曲、片中剪辑和独立音效。"
+          "q": "成片里应该重点检查什么？",
+          "a": "检查渔网在前、小船在后。钟锤敲下去以后，余音要能飘过水面。"
         }
       ]
     },
     "ja": {
       "use": "奥行きや灯りが鍵となる夜の場面には『ペーパー・ライトボックス』を選びます。前景と遠景のシルエットを分け、小さな切り窓から差し込む光で視線を導きます。",
-      "method": "近景と遠景の紙層を分離し、可動部にヒンジを付け、小さな切り抜き穴から暖かいランプの光を通します。",
-      "check": "網と鐘の場面を逆スクロールで検証し、真鍮の小鳥の鳴き声と編集済みスコアを聴き比べます。",
+      "method": "港を奥行きの違う紙の層に分けます。鐘の舌を支点から振り、背後の小窓から明かりを通します。",
+      "check": "網が船の手前に見えるか確かめます。鐘を打った後の余韻が水面を渡るところまで聞きます。",
       "best_for": [
         "夜の静かな小さな寓話",
         "動く影と光で語る物語"
       ],
       "faq": [
         {
-          "q": "スクロールすると何が動きますか？",
-          "a": "2本の本編に登場する港の窓・漁網・ブイ・機械鳥がそのまま前後双方向に動きます。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "港を奥行きの違う紙の層に分けます。鐘の舌を支点から振り、背後の小窓から明かりを通します。"
         },
         {
-          "q": "音楽だけを聴くことはできますか？",
-          "a": "試聴ルームでオリジナル楽曲、本編用エディット、個別効果音をそれぞれ単体で再生できます。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "網が船の手前に見えるか確かめます。鐘を打った後の余韻が水面を渡るところまで聞きます。"
         }
       ]
     },
     "hi": {
       "use": "रात के ऐसे दृश्यों के लिए पेपर लाइटबॉक्स एनिमेशन चुनें जहाँ गहराई और रोशनी अहम हों। अग्रभूमि को दूर की परछाइयों से अलग रखें और छोटे झरोखे से गर्म रोशनी आने दें।",
-      "method": "पास और दूर के सिल्हूट अलग करें, गतिशील हिस्सों में कब्ज़े लगाएँ और छोटे कटे छिद्रों से गर्म लैंप चमकाएँ।",
-      "check": "जाल और घंटी के बीच स्क्रॉल आगे-पीछे चलाकर देखें और पीतल की चिड़िया की आवाज़ को संपादित स्कोर के साथ परखें।",
+      "method": "घाट को काग़ज़ की कई परतों में काटें। घंटे की जीभ एक तय बिंदु से झूले और पीछे की छोटी खिड़कियों से रोशनी झलके।",
+      "check": "जाल नाव के आगे दिखना चाहिए। घंटे पर चोट के बाद पानी पर फैलती उसकी गूँज सुनें।",
       "best_for": [
         "रात की छोटी लोककथाएँ",
         "चलती परछाइयों से कही गई कहानियाँ"
       ],
       "faq": [
         {
-          "q": "स्क्रॉल करने से क्या चलता है?",
-          "a": "वही बंदरगाह की खिड़की, जाल, बोया और चिड़िया जो दोनों फ़िल्मों में हैं — स्क्रॉल हर क्रिया को आगे या पीछे चलाता है।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "घाट को काग़ज़ की कई परतों में काटें। घंटे की जीभ एक तय बिंदु से झूले और पीछे की छोटी खिड़कियों से रोशनी झलके।"
         },
         {
-          "q": "क्या मैं संगीत अलग से सुन सकता हूँ?",
-          "a": "लिसनिंग रूम में प्रत्येक मूल ट्रैक, उसका फ़िल्म संपादन और अलग ध्वनि प्रभाव उपलब्ध हैं।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "जाल नाव के आगे दिखना चाहिए। घंटे पर चोट के बाद पानी पर फैलती उसकी गूँज सुनें।"
         }
       ]
     }
@@ -2889,7 +2889,7 @@
     "en": {
       "use": "Choose risograph animation when colour changes are part of the action. Time the next layer of transparent ink to a reaching hand or a ringing bell so the new impression reveals the joke.",
       "method": "Draw separate blue, yellow and fluorescent pink densities. Time a new impression to a gesture or a sound, then pull back to reveal the sheet.",
-      "check": "Watch the hand, the object and the sound cue together. The grain and misregistration should leave the catch or impact easy to read.",
+      "check": "Follow the brass ring from one hand to the next. Keep the grip legible through the vibrating dots and offset colours.",
       "best_for": [
         "A short physical comedy",
         "A story built around a repeated gesture or sound"
@@ -2898,17 +2898,13 @@
         {
           "q": "Where do green and purple come from?",
           "a": "Transparent yellow over blue makes green. Blue and fluorescent pink overlap to make purple."
-        },
-        {
-          "q": "What does scrolling control?",
-          "a": "The finished print lifts away. As you keep scrolling, yellow and pink pass across the blue impression. Scroll back to separate the colours again."
         }
       ]
     },
     "zh": {
       "use": "想让颜色变化参与叙事，可以用孔版套色动画。让新的一层透明油墨赶在手伸出或铃声响起时印上去，笑点也随之显出来。",
       "method": "分别绘制蓝、黄、荧光粉三块色版。让新颜色踩着人物的动作或一声脆响进入，最后拉远，让观众看见整张纸。",
-      "check": "把手、道具和声音放在一起检查。即使网点跳动、色版略偏，观众也应看清抓住铜环或按铃的瞬间。",
+      "check": "顺着铜环看两只手怎样交接。即使网点跳动、色版略偏，也要看清手指何时握住、何时松开。",
       "best_for": [
         "有一个清楚动作的短喜剧",
         "围绕重复动作或声响展开的故事"
@@ -2917,17 +2913,13 @@
         {
           "q": "绿色和紫色从哪里来？",
           "a": "黄墨透过蓝墨形成绿色。蓝色和荧光粉叠在一起，就有了紫色。"
-        },
-        {
-          "q": "滚轮控制什么？",
-          "a": "先揭开上面的成品印张，再滚动，让黄墨和粉墨先后印过蓝色底图。向回滚动可以分开色层。"
         }
       ]
     },
     "ja": {
       "use": "色の変化そのものがアクションになる物語には『リソグラフ孔版印刷』を選びます。伸ばした手や鳴るベルの瞬間に次の透明インク版を重ね、刷り上がりでオチを見せます。",
       "method": "ブルー・イエロー・蛍光ピンクの濃度版を別々に描き、仕草や効果音に合わせて新しい版を刷り重ねてからシート全体を引いて見せます。",
-      "check": "手・対象物・サウンドキューを同時に確認し、粒子感や版ずれがあってもキャッチや衝突の瞬間が一目で読めるか確かめます。",
+      "check": "真鍮の輪が手から手へ渡るところを見ます。網点の揺れや色ずれの中でも指が握り、離す瞬間を読めるようにします。",
       "best_for": [
         "軽快なショート・フィジカルコメディ",
         "繰り返す仕草や音を軸にした物語"
@@ -2936,17 +2928,13 @@
         {
           "q": "緑や紫の色はどこから生まれるのですか？",
           "a": "ブルーの上に透明なイエローが重なって緑になり、ブルーと蛍光ピンクが重なって紫が生まれます。"
-        },
-        {
-          "q": "スクロールすると何が起きますか？",
-          "a": "完成した刷り上がりが持ち上がり、さらにスクロールするとブルーの版の上をイエローとピンクの版が通過します。逆スクロールで再び色版が分かれます。"
         }
       ]
     },
     "hi": {
       "use": "जब रंग का बदलना ही क्रिया का हिस्सा हो तब रिसोग्राफ़ एनिमेशन चुनें। बढ़ते हाथ या बजती घंटी के ठीक समय पर पारदर्शी स्याही की अगली परत छापें ताकि नया छापा पंचलाइन दिखाए।",
       "method": "नीले, पीले और फ़्लोरोसेंट गुलाबी घनत्व अलग-अलग बनाएँ। किसी इशारे या आवाज़ पर नया छापा लगाएँ, फिर पूरा पन्ना दिखाने के लिए पीछे हटें।",
-      "check": "हाथ, वस्तु और ध्वनि संकेत को एक साथ देखें — दानेदार बनावट और हल्के ऑफ़-रजिस्टर के बावजूद पकड़ या टकराव साफ़ दिखना चाहिए।",
+      "check": "पीतल का छल्ला एक हाथ से दूसरे तक जाते देखें। हिलते बिंदुओं और खिसकते रंगों के बीच भी उँगलियों की पकड़ और छूट साफ़ दिखनी चाहिए।",
       "best_for": [
         "छोटी शारीरिक कॉमेडी",
         "दोहराए जाने वाले इशारे या ध्वनि पर बुनी कहानी"
@@ -2955,10 +2943,6 @@
         {
           "q": "हरा और बैंगनी रंग कहाँ से आते हैं?",
           "a": "नीले के ऊपर पारदर्शी पीला मिलने से हरा बनता है, और नीला व फ़्लोरोसेंट गुलाबी मिलकर बैंगनी बनाते हैं।"
-        },
-        {
-          "q": "स्क्रॉल करने से क्या नियंत्रित होता है?",
-          "a": "तैयार प्रिंट ऊपर उठता है और आगे स्क्रॉल करने पर पीली व गुलाबी परतें नीली छाप के ऊपर से गुज़रती हैं; वापस स्क्रॉल करने पर रंग फिर अलग हो जाते हैं।"
         }
       ]
     }
@@ -3044,7 +3028,7 @@
   "vintage-collage": {
     "en": {
       "use": "Animate a vintage engraving when the evidence is already in the original plate. Isolate one moving figure or unfold a detail while the printed marks remain visible for inspection.",
-      "method": "Lift the shell off its printed impression and turn it to reveal the cutaway. In the dress-pin patent, rotate the wire around its coil and let the cloth hide the point until it emerges.",
+      "method": "Line up the photographs along the track. Advance one exposure at a time and keep the edge of the paper visible around the moving subject.",
       "check": "Register each exposure to the same ground line and keep the engraved detail clear at playback size.",
       "best_for": [
         "Tracing a historical route",
@@ -3063,7 +3047,7 @@
     },
     "zh": {
       "use": "证据就在原始图版里时，适合用复古版画拼贴。让其中一个人物动起来，或展开一个局部，同时保留原来的刻线，让观众能自己细看。",
-      "method": "从书页的淡印上揭起贝壳，翻到剖面。别针专利图里，让金属丝绕弹簧转动，针尖经过布料时先藏住，再从另一面露出。",
+      "method": "把连拍照片沿跑道排好，一次推进一格。让奔马动起来时，四周还能看见相纸的边缘。",
       "check": "让各帧对准同一条地面线，并在播放尺寸检查版画纹理。",
       "best_for": [
         "追溯旧路线",
@@ -3082,7 +3066,7 @@
     },
     "ja": {
       "use": "元の古版画のなかにすでに証拠が描かれている題材には『ヴィンテージ銅版画コラージュ』を使います。印刷された刻線を検証用に残したまま、1つの図像を動かしたり裏返して断面を見せたりします。",
-      "method": "刷り跡から貝殻の切り抜きを持ち上げて裏返し断面を見せ、留めピンの特許図ではコイル軸を中心に針金を回して布の陰から針先を出します。",
+      "method": "走路に沿って連続写真を並べ、一コマずつ送ります。馬が走り出しても周囲に印画紙の縁を残します。",
       "check": "各露光を同じ基準線に合わせ、再生サイズでも銅版画の細密な刻線が潰れず読めるか確認します。",
       "best_for": [
         "歴史的な航海や経路を古版画でたどる物語",
@@ -3101,7 +3085,7 @@
     },
     "hi": {
       "use": "जब प्रमाण मूल पुरानी प्लेट में ही मौजूद हो तब विंटेज एनग्रेविंग कोलाज चुनें। छपे हुए निशानों को निरीक्षण के लिए स्क्रीन पर रखते हुए किसी एक आकृति को गति दें या परत पलटकर विवरण दिखाएँ।",
-      "method": "छपी छाप से सीप का कटआउट उठाकर पलटें ताकि अंदरूनी हिस्सा दिखे, और पिन पेटेंट में तार को कॉइल पर घुमाते हुए कपड़े के पीछे से नोक बाहर लाएँ।",
+      "method": "दौड़ की दिशा में तस्वीरों की कतार लगाकर एक बार में एक फ़्रेम आगे बढ़ाएँ। घोड़ा दौड़ने लगे तब भी काग़ज़ के किनारे दिखते रहें।",
       "check": "हर एक्सपोज़र को एक ही आधार रेखा पर रखें और जाँचें कि प्लेबैक आकार पर नक्काशी की बारीक रेखाएँ स्पष्ट रहें।",
       "best_for": [
         "ऐतिहासिक मार्ग की खोज",
@@ -3122,8 +3106,8 @@
   "bauhaus-shapes": {
     "en": {
       "use": "Use Bauhaus geometric animation for a proof the viewer can watch. Roll a circle to trace a curve or rearrange the same triangles to show that two shapes have equal area.",
-      "method": "Let a point on the rim trace its cycloid, or split a square on its diagonal and move the pieces.",
-      "check": "The wheel must meet the ruler without sliding and the triangles must keep their area.",
+      "method": "Divide the square along its diagonal. Move each triangle on screen so the viewer can retrace the construction.",
+      "check": "Check that each triangle keeps its area and that the corners meet without gaps.",
       "best_for": [
         "How a circle is constructed",
         "Balancing a geometric mobile"
@@ -3141,8 +3125,8 @@
     },
     "zh": {
       "use": "想让观众亲眼看见一道几何证明，可以用包豪斯几何动画。让圆滚动描出曲线，或移动同一组三角形，证明两块图形面积相等。",
-      "method": "让轮缘上的点画出摆线，或沿对角线切开正方形，再移动三角形。",
-      "check": "检查轮缘接触标尺时没有打滑，三角形在移动中面积保持不变。",
+      "method": "沿对角线切开正方形。让观众看清每块三角形移到哪里，能自己把图形拼回来。",
+      "check": "三角形移动时面积要保持不变。拼合后检查各个顶点是否对齐。",
       "best_for": [
         "圆的构造过程",
         "平衡几何吊饰"
@@ -3160,8 +3144,8 @@
     },
     "ja": {
       "use": "視聴者が自分の目で追える幾何学の証明には、バウハウス幾何アニメーションを使います。円を転がして曲線を描いたり、同じ三角形の組を並べ替えて二つの図形の面積が等しいことを示したりできます。",
-      "method": "円周上の点にサイクロイドを描かせるか、正方形を対角線で分割してピースを移動させます。",
-      "check": "車輪が定規の上を滑らずに転がっているか、移動中も三角形の面積が保たれているかを確認します。",
+      "method": "正方形を対角線で切ります。どの三角形がどこに移ったか、目でたどって元に戻せるようにします。",
+      "check": "移動中に三角形の面積が変わらず、頂点が隙間なく合うことを確認します。",
       "best_for": [
         "円の作図プロセスの解説",
         "幾何学モビールのバランス表現"
@@ -3179,8 +3163,8 @@
     },
     "hi": {
       "use": "ऐसे ज्यामितीय प्रमाण के लिए बाउहाउस ज्यामितीय एनिमेशन चुनें जिसे दर्शक अपनी आँखों से बनते हुए देख सकें। किसी वृत्त को लुढ़काकर वक्र बनाएँ या उन्हीं त्रिभुजों को पुनर्व्यवस्थित कर दिखाएँ कि दो आकृतियों का क्षेत्रफल बराबर है।",
-      "method": "परिधि के किसी बिंदु से साइक्लॉइड बनवाएँ, या वर्ग को उसके विकर्ण पर काटकर टुकड़ों को स्थानांतरित करें।",
-      "check": "जाँचें कि पहिया पैमाने पर बिना फिसले चले और चलते समय त्रिभुजों का क्षेत्रफल अपरिवर्तित रहे।",
+      "method": "वर्ग को विकर्ण पर काटें। हर त्रिभुज को इस तरह खिसकाएँ कि दर्शक उसकी राह देखकर आकृति दोबारा बना सकें।",
+      "check": "जाँचें कि खिसकते हुए त्रिभुजों का क्षेत्रफल न बदले और उनके कोने बिना फ़ासले के मिलें।",
       "best_for": [
         "वृत्त की रचना प्रक्रिया दिखाना",
         "ज्यामितीय मोबाइल का संतुलन साधना"
@@ -3297,9 +3281,9 @@
   },
   "stained-glass": {
     "en": {
-      "use": "Choose stained glass for a fable carried by a small gesture. The Moon in the Tide follows a shorebird trying to lift a reflection. The River’s Penny follows a kingfisher into the shadow beneath a bridge.",
+      "use": "Use stained glass for a fable whose turning point can be seen in a single gesture, such as a bird trying to lift a reflection out of the water.",
       "method": "Draw each figure as pieces of coloured glass with opaque lead joints. Move the light from lancet to lancet and cast the same shapes onto the stone floor. Give each contact its own sound under the English storyteller.",
-      "check": "Check the reflected action in the floor, the night inscription and the space left in the music when the beak touches the silver or copper.",
+      "check": "Check the reflection at dusk. Match the touch of the beak to the first ripple, then listen as the glass fragments separate.",
       "best_for": [
         "A procession of windows",
         "Following a moving patch of light"
@@ -3316,9 +3300,9 @@
       ]
     },
     "zh": {
-      "use": "一个小动作就能讲出转折的寓言，很适合画在彩窗上。《蛎鹬拾月》讲一只试图把倒影捞起来的鸟。《翠鸟拾币》跟着翠鸟潜入桥影。",
+      "use": "一个小动作就能讲出转折的寓言，很适合画在彩窗上。比如一只鸟低头去衔水里的月亮。",
       "method": "把鸟的翅膀和羽毛画成透光玻璃，用不透光的铅条分隔。让光照依次穿过几扇尖拱窗，同一组图案落在石板地上。英文旁白下面，给每次接触留出独立的声音。",
-      "check": "检查石板上的倒影和夜色中的刻字能否看清，并试听鸟喙碰到月影或铜币时的拟音。",
+      "check": "检查夜色中的倒影。鸟喙碰到水面，涟漪刚好荡开，随后才听见月影碎成几片的轻响。",
       "best_for": [
         "连续的彩窗",
         "追踪移动的彩光"
@@ -3335,9 +3319,9 @@
       ]
     },
     "ja": {
-      "use": "ささやかな仕草が物語を運ぶ寓話にはステンドグラスを選びます。『The Moon in the Tide』は水面の月影をすくい上げようとする水鳥を追い、『The River’s Penny』は橋の影へと飛び込むカワセミを追います。",
+      "use": "一つのしぐさで転機を描ける寓話に向いています。例えば、水面の月をくわえようとする鳥を色ガラスで描けます。",
       "method": "各モチーフを不透明な鉛線で区切られた色ガラス片として描きます。尖頭窓から尖頭窓へと光を移し、同じ色形を石畳の床に投影します。英語の語り手の声の下で、接触の一つひとつに固有の音を添えます。",
-      "check": "石床に映る動き、夜の銘文、そしてくちばしが銀色の月影や銅貨に触れる瞬間に音楽が空ける余白を確認します。",
+      "check": "夕暮れの映り込みを確認します。くちばしが触れた瞬間に波紋が広がり、月のかけらが離れる音が続くようにします。",
       "best_for": [
         "連なる窓をめぐるシークエンス",
         "移動する色光のパッチを追う演出"
@@ -3354,9 +3338,9 @@
       ]
     },
     "hi": {
-      "use": "किसी छोटी-सी चेष्टा से आगे बढ़ने वाली नीतिकथा के लिए स्टेंड ग्लास चुनें। 'The Moon in the Tide' पानी में चाँद की परछाईं उठाने की कोशिश करते एक तटीय पक्षी की कहानी है, और 'The River’s Penny' पुल की छाया में गोता लगाते किंगफ़िशर का पीछा करती है।",
+      "use": "रंगीन काँच में ऐसी कथा दिखाएँ जिसका मोड़ एक हरकत से समझ आ जाए, जैसे कोई पक्षी पानी में दिखते चाँद को चोंच में उठाना चाहे।",
       "method": "हर आकृति को अपारदर्शी सीसे के जोड़ों (lead joints) वाले रंगीन काँच के टुकड़ों में बनाएँ। रोशनी को एक मेहराबदार खिड़की से दूसरी तक ले जाएँ और वही आकृतियाँ पत्थर के फ़र्श पर डालें। अंग्रेज़ी कथावाचक की आवाज़ के नीचे हर स्पर्श को उसकी अलग ध्वनि दें।",
-      "check": "फ़र्श पर दिखती परछाईं की हरकत, रात के शिलालेख और चोंच के चाँदी या ताँबे को छूते समय संगीत में छोड़े गए खाली स्थान की जाँच करें।",
+      "check": "शाम की परछाईं जाँचें। चोंच लगते ही पानी में लहर उठे और फिर चाँद के टुकड़ों की हल्की खनक सुनाई दे।",
       "best_for": [
         "खिड़कियों की क्रमिक श्रृंखला",
         "रोशनी के सरकते रंगीन धब्बे का पीछा करना"
@@ -3375,9 +3359,9 @@
   },
   "pop-art": {
     "en": {
-      "use": "Pop a kernel, tip a domino and see 576 miniature prints form one giant tile in the Pop! In Print double bill.",
-      "method": "Print a keyed silhouette over angled dots and offset colour plates. Spot the recorded contacts and edit an instrumental to the film.",
-      "check": "Check the contact frames, the print wall at two scales, the spoken slips and the music ending.",
+      "use": "Use a printed pattern to reveal a chain reaction. One missing domino can change the rhythm of an entire row.",
+      "method": "Build the shadows with angled halftones. Keep the dots on the print as each tile tips and place its click at contact.",
+      "check": "Step through the last contact before the gap. Can you see why the line stops, and hear the missing beat?",
       "best_for": [
         "An everyday object in bold colour",
         "A printing-press gag"
@@ -3394,9 +3378,9 @@
       ]
     },
     "zh": {
-      "use": "在《纸上有声》里转动滚轮，让玉米粒爆开、骨牌倒下，再看 576 张小印样拼成一块大骨牌。",
-      "method": "用斜向网点和错位色版套印轮廓，把实物录音对到接触帧，再按影片剪辑配乐。",
-      "check": "检查接触帧、近看与远看的海报墙、英文字幕纸条和音乐的收尾。",
+      "use": "用印刷图案表现连锁反应。拿走一块骨牌，整排骨牌的节奏就变了。",
+      "method": "用斜向网点印出影子。骨牌倾倒时，让网点跟着印面走，碰到下一块时才响。",
+      "check": "逐帧看缺口前的最后一次碰撞。画面要讲清为什么停下，声音也要让人听出少了一拍。",
       "best_for": [
         "日常物品的强色表现",
         "印刷机笑料"
@@ -3413,9 +3397,9 @@
       ]
     },
     "ja": {
-      "use": "二本立て作品『Pop! In Print』のように、ポップコーンの粒を弾けさせ、ドミノを倒し、576枚のミニチュアプリントが1枚の巨大なタイルを形作る仕掛けに使います。",
-      "method": "角度をつけた網点と版ずれした色版の上に主線のシルエットを刷り重ねます。実録の接触音をフレーム単位で配置し、インストゥルメンタル楽曲を映像に合わせて編集します。",
-      "check": "接触フレーム、遠近2つのスケールで見るプリント壁、読み上げられる紙片、そして音楽の終止を確認します。",
+      "use": "印刷の繰り返し模様で連鎖反応を描きます。ドミノを一つ抜くだけで列全体のリズムが変わります。",
+      "method": "斜めの網点で影を刷ります。倒れる駒に網点を固定し、次の駒に触れる瞬間に音を置きます。",
+      "check": "隙間の手前の最後の衝突を一コマずつ見ます。列が止まった理由が見え、抜けた一拍が耳で分かるか確かめます。",
       "best_for": [
         "鮮やかな色彩で描く日常のオブジェクト",
         "印刷機ならではの視覚ギャグ"
@@ -3432,9 +3416,9 @@
       ]
     },
     "hi": {
-      "use": "'Pop! In Print' डबल बिल की तरह मक्के के दाने को चटकाएँ, डोमिनो गिराएँ और 576 छोटे प्रिंटों को मिलकर एक विशाल टाइल बनते दिखाएँ।",
-      "method": "तिरछे डॉट्स और ऑफ़सेट रंगीन प्लेटों के ऊपर मुख्य सिल्हूट छापें। रिकॉर्ड किए गए स्पर्श-क्षणों को सटीक फ़्रेम पर लगाएँ और फ़िल्म के अनुसार इंस्ट्रूमेंटल संगीत संपादित करें।",
-      "check": "संपर्क फ़्रेम, दो अलग पैमानों पर प्रिंट की दीवार, बोली गई पर्चियों और संगीत के समापन की जाँच करें।",
+      "use": "छपे पैटर्न में एक के बाद एक होने वाली हरकत दिखाएँ। एक गोटी हटाने से पूरी कतार की लय बदल जाती है।",
+      "method": "तिरछे बिंदुओं से छाया छापें। गोटी झुकने पर बिंदु उसी पर टिके रहें और अगली से टकराने पर ही क्लिक सुनाई दे।",
+      "check": "खाली जगह से पहले की आख़िरी टक्कर एक-एक फ़्रेम में देखें। रुकने की वजह दिखे और छूटी हुई ताल महसूस हो।",
       "best_for": [
         "चटख़ रंगों में रोज़मर्रा की कोई वस्तु",
         "प्रिंटिंग-प्रेस से जुड़ा कोई मज़ेदार दृश्य"
@@ -3531,8 +3515,8 @@
   },
   "silhouette-rhythm": {
     "en": {
-      "use": "On the Surface opens on a kayak at sunset. Scroll to drop the mailbag, pause on the ripple and lift a dandelion seed with a water strider. The evening programme screens two English films and isolates their scores and recorded water.",
-      "method": "Stage a repeated action against the sun and its reflection. Cut to the instant a hand, paddle or foot takes weight. Place the recorded attack on that frame and keep the wake audible under the music.",
+      "use": "Choose silhouettes for a story told through a repeated movement, such as a group of water striders gathering around a seed.",
+      "method": "Place each movement against the light and its reflection. A foot takes weight, the surface dips and a small sound marks the beat.",
       "check": "Check silhouette gaps and the still water contact. Solo the score and the water Foley, then play both under the English voice.",
       "best_for": [
         "A sunset dance",
@@ -3550,8 +3534,8 @@
       ]
     },
     "zh": {
-      "use": "《水面之上》从夕阳中的皮划艇开场。滚动鼠标，让邮包落水，停在水纹上，再和水黾一起托起蒲公英种子。日落场放映两部英文短片，声音室可单听配乐和实录水声。",
-      "method": "在太阳和倒影前安排反复的动作。切到手、桨或脚开始承重的瞬间，把实录声的起音对在这一帧，让水声的拖尾留在音乐下方。",
+      "use": "用一组反复出现的动作讲故事时，可以把角色画成剪影。比如几只水黾踏着涟漪围住一粒种子。",
+      "method": "让动作落在光和倒影之间。脚开始承重，水面微微下陷，一声轻响点出节拍。",
       "check": "检查剪影空隙与定格时的触水位置，分别听配乐和水面拟音，再合上英文旁白检查。",
       "best_for": [
         "落日群舞",
@@ -3569,8 +3553,8 @@
       ]
     },
     "ja": {
-      "use": "『On the Surface』は夕暮れのカヤックから始まります。スクロールで郵便袋を水面に落とし、波紋で一時停止し、アメンボと一緒にタンポポの綿毛を持ち上げます。イブニング・プログラムでは2本の英語短編を上映し、音楽スコアと実録の水音を個別に聴き分けられます。",
-      "method": "夕日とその水面反射を背に反復動作を演出します。手・パドル・足に重みが乗る瞬間へカットし、実録音の立ち上がり（アタック）をそのフレームに合わせ、音楽の下で水の余韻が聴こえるように保ちます。",
+      "use": "同じ動きを繰り返して物語を進める場面に向いています。例えば、一粒の種の周りにアメンボが集まる様子を影絵で描きます。",
+      "method": "光と反射の間で動かします。足に重みが乗ると水面が少しくぼみ、小さな音が拍を刻みます。",
       "check": "シルエットの抜けと静止時の水面接触を確認します。スコアと水音のフォーリーをそれぞれソロ再生し、続けて英語ナレーションの下で両方一緒に再生して検証します。",
       "best_for": [
         "夕日を背にしたダンス",
@@ -3588,8 +3572,8 @@
       ]
     },
     "hi": {
-      "use": "'On the Surface' सूर्यास्त के समय एक कयाक से खुलती है। स्क्रॉल करके डाक का थैला पानी में गिराएँ, लहर पर रुकें और वॉटर स्ट्राइडर के साथ डैंडेलायन का बीज उठाएँ। संध्या कार्यक्रम दो अंग्रेज़ी फ़िल्में दिखाता है और उनके संगीत व रिकॉर्ड किए गए पानी की आवाज़ को अलग-अलग सुनने की सुविधा देता है।",
-      "method": "सूरज और उसके प्रतिबिंब के सामने किसी दोहराई जाने वाली क्रिया का मंचन करें। ठीक उस क्षण पर कट करें जब हाथ, चप्पू या पैर पर भार पड़ता है। रिकॉर्ड की गई ध्वनि के शुरुआती प्रहार (attack) को उसी फ़्रेम पर रखें और संगीत के नीचे पानी की अनुगूँज सुनाई देने दें।",
+      "use": "जब एक ही हरकत बार-बार कहानी को आगे बढ़ाए, तो उसे परछाइयों में दिखाएँ। जैसे पानी पर चलते कीट एक बीज के चारों ओर इकट्ठा होते हैं。",
+      "method": "रोशनी और उसकी परछाईं के बीच हरकत रखें। पैर पर भार पड़ते ही पानी थोड़ा दबे और एक हल्की आवाज़ ताल बताए।",
       "check": "सिल्हूट के बीच के रिक्त स्थान और शांत पानी के स्पर्श की जाँच करें। स्कोर और पानी की फ़ोली को अलग-अलग सोलो सुनें, फिर दोनों को अंग्रेज़ी आवाज़ के साथ मिलाकर परखें।",
       "best_for": [
         "सूर्यास्त के समय नृत्य",
@@ -5013,9 +4997,9 @@
   },
   "assembly-line-diagram": {
     "en": {
-      "use": "Look inside a familiar object. The Clockwork Orchestra follows a music-box key. The Point Works follows a blunt pencil.",
+      "use": "A cutaway can show how a small object works. Follow the turn of a key through the gears of a music box to the first note.",
       "method": "Put the real mechanism on cutaway floors. A tiny operator works beside each physical contact.",
-      "check": "Watch the gear teeth meet, the pin release the steel comb and the cutter touch the wood before the shavings drop.",
+      "check": "Watch the gears mesh. Listen for each note as the pin releases a tooth of the comb and check that the tooth has room to vibrate.",
       "best_for": [
         "Sorting objects by size",
         "Following a factory inspection"
@@ -5032,9 +5016,9 @@
       ]
     },
     "zh": {
-      "use": "适合剖开熟悉的小物件。《发条乐团》跟着八音盒钥匙走，《铅笔工厂》跟着一支钝铅笔走。",
+      "use": "剖开一件小物品，讲清它怎样运转。沿着八音盒的钥匙、齿轮和滚筒，一直跟到第一个音。",
       "method": "把真实机构放进分层厂房，给每个接触点安排一个能做事的小工人。",
-      "check": "看齿轮如何咬合，销钉如何放开钢齿，滚刀接触木头后木屑才落下。",
+      "check": "看齿轮能否咬合。销钉放开钢齿的一刻才发声，还要给钢齿留出振动的空间。",
       "best_for": [
         "按尺寸分拣",
         "跟随工厂检测流程"
@@ -5051,9 +5035,9 @@
       ]
     },
     "ja": {
-      "use": "身近な道具の内部をのぞき込みます。『The Clockwork Orchestra（ぜんまい楽団）』はオルゴールの鍵を、『The Point Works（鉛筆工場）』は丸くなった鉛筆を追います。",
+      "use": "小さな道具の仕組みを断面で描きます。オルゴールの鍵から歯車とシリンダーをたどり、最初の音まで追います。",
       "method": "実在する機構をカットアウェイ（断面）フロアに配置し、物理的な接触箇所のそばで小さな作業員を働かせます。",
-      "check": "歯車どうしのかみ合い、ピンが鋼の櫛歯を弾く瞬間、そして削りくずが落ちる前にカッターが木軸に触れているかを確認します。",
+      "check": "歯車のかみ合いを見ます。ピンが櫛歯を離したときに音が出て、歯が振動する隙間があるか確かめます。",
       "best_for": [
         "サイズ別の仕分け工程",
         "工場の検査ラインの追跡"
@@ -5070,9 +5054,9 @@
       ]
     },
     "hi": {
-      "use": "किसी परिचित वस्तु के भीतर झाँकें। 'The Clockwork Orchestra' म्यूज़िक-बॉक्स की चाबी के पीछे चलता है और 'The Point Works' एक कुंद पेंसिल का पीछा करता है।",
+      "use": "छोटी चीज़ के भीतर का काम उसकी काट में दिखाएँ। संगीत पेटी में चाबी से पहियों और बेलन के रास्ते पहले सुर तक पहुँचें।",
       "method": "वास्तविक तंत्र को कटअवे मंज़िलों में रखें, जहाँ हर भौतिक संपर्क बिंदु के पास एक नन्हा कारीगर काम करता है।",
-      "check": "गियर के दाँतों का मिलना, पिन से स्टील की कंघी का छूटना, और छीलन गिरने से पहले कटर का लकड़ी से छूना ध्यान से देखें।",
+      "check": "दाँतेदार पहियों का मेल देखें। पिन के छूटते ही धातु का दाँत बजे और उसे काँपने की जगह मिले।",
       "best_for": [
         "आकार के अनुसार वस्तुओं की छँटाई",
         "फ़ैक्ट्री निरीक्षण प्रक्रिया का अनुसरण"
@@ -5258,10 +5242,6 @@
         {
           "q": "How do the panels convey movement?",
           "a": "Successive cells show different phases of the same action. The grid then opens back into a spread."
-        },
-        {
-          "q": "Can I hear the physical effects separately?",
-          "a": "The screening page has a solo effects player for each film."
         }
       ]
     },
@@ -5277,10 +5257,6 @@
         {
           "q": "怎样让分格看起来在动？",
           "a": "在连续格子中画出同一动作的不同相位，再把整页收成一幅跨页画。"
-        },
-        {
-          "q": "能单独听动作音效吗？",
-          "a": "两部短片都可以在放映页切换到单独的音效轨。"
         }
       ]
     },
@@ -5296,10 +5272,6 @@
         {
           "q": "コマ割りでどのように動きを表現しますか？",
           "a": "連続するコマで同じ動作の異なる位相を描き出し、そのあとグリッドが開いて見開きページへと展開します。"
-        },
-        {
-          "q": "物理的な効果音だけを単独で聴けますか？",
-          "a": "上映ページには各作品の効果音だけを再生できるソロプレーヤーがあります。"
         }
       ]
     },
@@ -5315,10 +5287,6 @@
         {
           "q": "पैनल गति का अहसास कैसे कराते हैं?",
           "a": "लगातार आने वाले खाने एक ही क्रिया के अलग-अलग चरण दिखाते हैं, और फिर ग्रिड खुलकर पूरे डबल-पेज स्प्रेड में बदल जाता है।"
-        },
-        {
-          "q": "क्या मैं भौतिक ध्वनि-प्रभावों को अलग से सुन सकता हूँ?",
-          "a": "स्क्रीनिंग पेज पर प्रत्येक फ़िल्म के लिए अलग सोलो इफ़ेक्ट्स प्लेयर उपलब्ध है।"
         }
       ]
     }
@@ -5327,76 +5295,76 @@
     "en": {
       "use": "Tell a late-night story with painted harbour light and hand-drawn actors.",
       "method": "Hold character poses on twos while moving the camera and exposing a separate plate for lamps.",
-      "check": "Follow the hand into the hard stop and the wing into its glide.",
+      "check": "Watch the flock as the lights go out. Follow a wing into the glide and check that the birds remain visible against the river.",
       "best_for": [
         "Coastal night scenes",
         "Small gestures that change a landscape"
       ],
       "faq": [
         {
-          "q": "Which films are showing?",
-          "a": "Borrowed Light and The Dark Mile are two English-language animated shorts."
+          "q": "How should the action move?",
+          "a": "Hold character poses on twos while moving the camera and exposing a separate plate for lamps."
         },
         {
-          "q": "Can I hear the Foley separately?",
-          "a": "Choose a film in the cinema and select Foley in the listening deck."
+          "q": "What should I check in the rendered shot?",
+          "a": "Watch the flock as the lights go out. Follow a wing into the glide and check that the birds remain visible against the river."
         }
       ]
     },
     "zh": {
       "use": "用夜港灯光与手绘人物，讲一段夜班故事。",
       "method": "人物动作隔帧换画，摄影机和独立的灯光层逐帧移动。",
-      "check": "找准手柄落位的画格，再观察鹤翼怎样收进滑翔。",
+      "check": "看灯熄灭后鸟群怎样转向。跟着一只翅膀看振翅如何转成滑翔，确认鸟影在河面上依然清楚。",
       "best_for": [
         "滨海夜景",
         "用一个动作改变风景的故事"
       ],
       "faq": [
         {
-          "q": "放映哪两部片？",
-          "a": "《借来的光》和《暗河一程》，两片均为英语对白。"
+          "q": "怎样安排这个动作？",
+          "a": "人物动作隔帧换画，摄影机和独立的灯光层逐帧移动。"
         },
         {
-          "q": "能单独听拟音吗？",
-          "a": "在放映室选片后，到分轨试听区选择拟音。"
+          "q": "成片里应该重点检查什么？",
+          "a": "看灯熄灭后鸟群怎样转向。跟着一只翅膀看振翅如何转成滑翔，确认鸟影在河面上依然清楚。"
         }
       ]
     },
     "ja": {
       "use": "描き込まれた夜の港の灯りと手描きの俳優たちで、深夜の物語を紡ぎます。",
       "method": "キャラクターのポーズは2コマ打ちで保ちつつ、カメラワークと照明用の別プレートは毎フレーム動かして露光します。",
-      "check": "レバーが止まる手元の動きと、鳥の翼が滑空へと移る瞬間を追って確認します。",
+      "check": "消灯後に群れが向きを変えるところを見ます。一羽を追って羽ばたきから滑空への移り方と、川面での見やすさを確かめます。",
       "best_for": [
         "海辺や港の夜景シーン",
         "小さな動作が風景を変える物語"
       ],
       "faq": [
         {
-          "q": "どの上映作品が見られますか？",
-          "a": "英語アニメーション短編『Borrowed Light』と『The Dark Mile』の2作品を上映しています。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "キャラクターのポーズは2コマ打ちで保ちつつ、カメラワークと照明用の別プレートは毎フレーム動かして露光します。"
         },
         {
-          "q": "フォーリー（効果音）だけを単独で聴けますか？",
-          "a": "シネマ画面で作品を選び、リスニングデッキでフォーリーを選択すると単独で試聴できます。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "消灯後に群れが向きを変えるところを見ます。一羽を追って羽ばたきから滑空への移り方と、川面での見やすさを確かめます。"
         }
       ]
     },
     "hi": {
       "use": "बंदरगाह की चित्रित रोशनी और हाथ से बने पात्रों के साथ देर रात की कोई कहानी कहें।",
       "method": "पात्रों की मुद्राओं को दो-दो फ़्रेम (on twos) पर रखें, जबकि कैमरा निरंतर चले और लैंप की रोशनी के लिए अलग प्लेट एक्सपोज़ हो।",
-      "check": "हैंडल के रुकने तक हाथ की गति और ग्लाइड में ढलते पंखों के सफ़र को ध्यान से परखें।",
+      "check": "बत्तियाँ बुझने पर झुंड का मोड़ देखें। एक पंख पर नज़र रखकर फड़फड़ाहट से फिसलती उड़ान तक जाएँ और जाँचें कि नदी पर आकृतियाँ साफ़ रहें।",
       "best_for": [
         "तटीय रात्रि दृश्य",
         "छोटी भंगिमाएँ जो पूरे परिदृश्य को बदल दें"
       ],
       "faq": [
         {
-          "q": "कौन-सी फ़िल्में दिखाई जा रही हैं?",
-          "a": "'Borrowed Light' और 'The Dark Mile' — ये दो अंग्रेज़ी एनिमेटेड लघु फ़िल्में हैं।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "पात्रों की मुद्राओं को दो-दो फ़्रेम (on twos) पर रखें, जबकि कैमरा निरंतर चले और लैंप की रोशनी के लिए अलग प्लेट एक्सपोज़ हो।"
         },
         {
-          "q": "क्या मैं फ़ोली (Foley) साउंड अलग से सुन सकता हूँ?",
-          "a": "सिनेमा में फ़िल्म चुनें और लिसनिंग डेक में जाकर Foley चुनें।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "बत्तियाँ बुझने पर झुंड का मोड़ देखें। एक पंख पर नज़र रखकर फड़फड़ाहट से फिसलती उड़ान तक जाएँ और जाँचें कि नदी पर आकृतियाँ साफ़ रहें।"
         }
       ]
     }
@@ -5404,77 +5372,77 @@
   "comic-history": {
     "en": {
       "use": "Show what a historical change meant to someone who lived through it.",
-      "method": "Pin paper actors to an engraved map. Let a hand lower the field, stamp the order or uncover the new road sign.",
-      "check": "Watch the changed coast or road carry into the next panel. Listen at the moment of contact.",
+      "method": "Pin paper vehicles to an engraved street map. Turn the signs and change the direction of traffic one lane at a time.",
+      "check": "Follow one vehicle across the page turn. Keep its place on the street clear and align the brake sound with the stop.",
       "best_for": [
         "A landscape that changed shape",
         "An everyday rule with a visible consequence"
       ],
       "faq": [
         {
-          "q": "Can I move the map myself?",
-          "a": "Scroll down to lower the Schokland polder and cross into Stockholm. Scroll back to undo the actions."
+          "q": "How should the action move?",
+          "a": "Pin paper vehicles to an engraved street map. Turn the signs and change the direction of traffic one lane at a time."
         },
         {
-          "q": "Can I listen to the material sounds?",
-          "a": "The sound table plays each film’s recorded effects and score separately."
+          "q": "What should I check in the rendered shot?",
+          "a": "Follow one vehicle across the page turn. Keep its place on the street clear and align the brake sound with the stop."
         }
       ]
     },
     "zh": {
       "use": "借亲历者的一个小动作，讲清楚一次历史变迁。",
-      "method": "将纸偶钉在刻印地图上，让一只手放下田块、在公文上盖章，或揭开新路牌。",
-      "check": "看海岸或道路的变化能否延续到下一格，听音效是否落在接触的瞬间。",
+      "method": "把纸做的车辆钉在刻印地图上。翻动路牌，让观众看清每条车道的行车方向如何改变。",
+      "check": "跟着一辆车翻页。前后两格要能认出同一段路，刹车声要对准停车的动作。",
       "best_for": [
         "轮廓发生变化的地方",
         "影响日常生活的新规则"
       ],
       "faq": [
         {
-          "q": "我能亲手翻动地图吗？",
-          "a": "向下滚动可铺下斯霍克兰的田块，越过格线进入斯德哥尔摩。反向滚动可以倒着看。"
+          "q": "怎样安排这个动作？",
+          "a": "把纸做的车辆钉在刻印地图上。翻动路牌，让观众看清每条车道的行车方向如何改变。"
         },
         {
-          "q": "可以单独听到哪些声音？",
-          "a": "声音工作台可以分别播放两部影片的实录拟音和配乐。"
+          "q": "成片里应该重点检查什么？",
+          "a": "跟着一辆车翻页。前后两格要能认出同一段路，刹车声要对准停车的动作。"
         }
       ]
     },
     "ja": {
       "use": "歴史的な変化がその時代を生きた人にとって何を意味したのかを、具体的な動作で描き出します。",
-      "method": "銅版画風の地図に紙人形をピン留めし、手で干拓地を下ろしたり、命令書に印を押したり、新しい道路標識をめくったりして変化を示します。",
-      "check": "変化した海岸線や道路が次のコマへ正しく引き継がれているかを確認し、接触の瞬間に音が合っているか聴き取ります。",
+      "method": "版画の地図に紙の車を留めます。標識を裏返し、車線ごとに進む向きが変わる様子を見せます。",
+      "check": "一台の車を追ってページをめくります。前後で同じ道だと分かり、止まる動きにブレーキ音が合うか確かめます。",
       "best_for": [
         "地形や輪郭が変化した場所の物語",
         "目に見える結果をもたらした日常のルール変更"
       ],
       "faq": [
         {
-          "q": "自分で地図を動かすことはできますか？",
-          "a": "下にスクロールするとスホックランド（Schokland）の干拓地が下り、コマを越えてストックホルムへ移ります。逆方向にスクロールすると動作を巻き戻せます。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "版画の地図に紙の車を留めます。標識を裏返し、車線ごとに進む向きが変わる様子を見せます。"
         },
         {
-          "q": "素材の音だけを聴くことはできますか？",
-          "a": "サウンドテーブルで、各作品の実録効果音と音楽スコアを個別に再生できます。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "一台の車を追ってページをめくります。前後で同じ道だと分かり、止まる動きにブレーキ音が合うか確かめます。"
         }
       ]
     },
     "hi": {
       "use": "दिखाएँ कि किसी ऐतिहासिक बदलाव का उस दौर में जीने वाले व्यक्ति के लिए क्या अर्थ था।",
-      "method": "उकेरे हुए नक़्शे पर काग़ज़ के पात्रों को पिन करें। एक हाथ से खेत के टुकड़े को नीचे रखवाएँ, आदेश पर मुहर लगवाएँ या नया सड़क चिह्न उजागर करें।",
-      "check": "देखें कि बदला हुआ तट या सड़क अगले पैनल तक निरंतर बनी रहती है या नहीं, और स्पर्श के क्षण पर ध्वनि का मिलान सुनें।",
+      "method": "छपे नक़्शे पर काग़ज़ की गाड़ियाँ पिन से लगाएँ। संकेत पलटकर दिखाएँ कि हर लेन में गाड़ियों की दिशा कैसे बदली।",
+      "check": "पन्ना पलटते हुए एक गाड़ी पर नज़र रखें। दोनों फ़्रेम में सड़क का वही हिस्सा पहचान में आए और ब्रेक की आवाज़ रुकने से मिले।",
       "best_for": [
         "आकार बदल चुका कोई भू-परिदृश्य",
         "ऐसा दैनिक नियम जिसका परिणाम आँखों के सामने दिखे"
       ],
       "faq": [
         {
-          "q": "क्या मैं स्वयं नक़्शे को चला सकता हूँ?",
-          "a": "नीचे स्क्रॉल करके शोकलैंड (Schokland) पोल्डर को बिछाएँ और पैनल पार कर स्टॉकहोम में प्रवेश करें। वापस ऊपर स्क्रॉल करने पर क्रियाएँ उलट जाती हैं।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "छपे नक़्शे पर काग़ज़ की गाड़ियाँ पिन से लगाएँ। संकेत पलटकर दिखाएँ कि हर लेन में गाड़ियों की दिशा कैसे बदली।"
         },
         {
-          "q": "क्या मैं भौतिक ध्वनियों को अलग से सुन सकता हूँ?",
-          "a": "साउंड टेबल हर फ़िल्म के रिकॉर्ड किए गए प्रभावों और संगीत स्कोर को अलग-अलग बजाती है।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "पन्ना पलटते हुए एक गाड़ी पर नज़र रखें। दोनों फ़्रेम में सड़क का वही हिस्सा पहचान में आए और ब्रेक की आवाज़ रुकने से मिले।"
         }
       ]
     }
@@ -5658,17 +5626,13 @@
   "dark-keynote": {
     "en": {
       "use": "Show what a new piece of software does through one visible operation in its interface.",
-      "method": "Carry the same window from a perspective reveal into the result. Spot a material recording on the frame a control presses or a panel settles.",
-      "check": "Scrub the press and the landing, then check the contribution of the effects during speech.",
+      "method": "Keep one window in view as the camera turns. Use the clap to mark a common instant on the four recordings, then move the waveforms until their peaks meet.",
+      "check": "Move through the clap a frame at a time. Listen at normal speed to make sure the four views share a single sharp attack.",
       "best_for": [
         "A software feature launch",
         "An interface with a visible before and after"
       ],
       "faq": [
-        {
-          "q": "What does scrolling do in Midnight Keynote?",
-          "a": "Scroll to assemble six overlapping Starfold exposures into the Cinder Veil, then align four Slatefold cameras on the same clap. Scroll back to separate them again."
-        },
         {
           "q": "How are the effects timed?",
           "a": "Each recording has a source contact mark. The mixer places that mark on the pictured press or landing and keeps the approach and decay around it."
@@ -5677,17 +5641,13 @@
     },
     "zh": {
       "use": "用一次看得见的界面操作，讲清楚软件解决了什么问题。",
-      "method": "让同一个窗口从侧面转到正面，带出操作结果。按键压下、面板归位时，把实物录音对准画面帧。",
-      "check": "慢放检查按下与归位的两帧，再把音效和旁白放在一起试听。",
+      "method": "镜头转动时，始终留住同一个窗口。用合板声标记四段录音的同一时刻，移动波形让四个尖峰重合。",
+      "check": "逐帧看场记板合上的瞬间。回到原速，检查四路画面是否只听见一声干脆的合板响。",
       "best_for": [
         "软件功能发布",
         "操作前后变化清楚的界面"
       ],
       "faq": [
-        {
-          "q": "滚轮可以控制哪些画面？",
-          "a": "向下滚动，先让六张曝光拼成 Starfold 的星云，再让 Slatefold 的四台摄影机对准同一次拍板。向上滚动可以看到它们重新分开。"
-        },
         {
           "q": "音效怎样与画面对齐？",
           "a": "先在录音里标出接触的瞬间，再将这个标记放到按钮压下或面板归位的那一帧。前面的移动声和后面的余音可以分别剪辑。"
@@ -5696,17 +5656,13 @@
     },
     "ja": {
       "use": "インターフェース上の目に見えるひとつの操作を通して、新しいソフトウェアが何を解決するのかを鮮やかに示します。",
-      "method": "斜め視点の登場から操作結果まで同じウィンドウを一貫して見せ、コントロールの押下やパネルが収まるフレームに実録のマテリアル音を正確に配置します。",
-      "check": "押下と着地のフレームをコマ送りで確認し、ナレーション中の効果音の効き具合を聴いて調整します。",
+      "method": "視点が変わっても同じウィンドウを追います。カチンコの音を四つの録音の目印にして波形の山を合わせます。",
+      "check": "カチンコが閉じる瞬間を一コマずつ見ます。通常速度で四つの映像に対して鋭い音が一度だけ聞こえるか確かめます。",
       "best_for": [
         "ソフトウェア新機能のローンチ映像",
         "操作前後の変化がひと目でわかる UI デモ"
       ],
       "faq": [
-        {
-          "q": "ミッドナイト・キーノートでスクロールすると何が起きますか？",
-          "a": "スクロールすると重なり合う6枚の Starfold 露光が Cinder Veil へと組み上がり、続いて Slatefold の4台のカメラ映像が同じクラップ（拍子木）で同期します。逆スクロールすると再び分離します。"
-        },
         {
           "q": "効果音のタイミングはどのように合わせていますか？",
           "a": "各録音素材には接触瞬間のマークが付いています。ミキサーはそのマークを画面上の押下や着地フレームに合わせ、前後のアプローチ音と減衰音を活かして配置します。"
@@ -5715,17 +5671,13 @@
     },
     "hi": {
       "use": "इंटरफ़ेस में दिखने वाली एक स्पष्ट क्रिया के ज़रिए दिखाएँ कि कोई नया सॉफ़्टवेयर क्या काम करता है।",
-      "method": "पर्सपेक्टिव रिवील से लेकर अंतिम परिणाम तक एक ही विंडो को सामने रखें। जिस फ़्रेम पर कोई कंट्रोल दबता है या पैनल स्थिर होता है, ठीक उसी फ़्रेम पर वास्तविक भौतिक रिकॉर्डिंग रखें।",
-      "check": "बटन दबने और पैनल ठहरने के फ़्रेम को स्क्रब करके परखें, फिर वॉइसओवर के दौरान ध्वनि-प्रभावों के संतुलन की जाँच करें।",
+      "method": "कैमरा घूमते समय एक ही विंडो पर नज़र रखें। क्लैप की आवाज़ से चारों रिकॉर्डिंग में एक पल चिन्हित करें और तरंगों को खिसकाकर उनकी चोटियाँ मिलाएँ।",
+      "check": "क्लैपबोर्ड बंद होने का पल एक-एक फ़्रेम में देखें। सामान्य गति पर चारों दृश्यों के साथ एक ही साफ़ खटाक सुनाई दे।",
       "best_for": [
         "सॉफ़्टवेयर फ़ीचर लॉन्च",
         "स्पष्ट 'पहले और बाद' के अंतर वाला इंटरफ़ेस"
       ],
       "faq": [
-        {
-          "q": "मिडनाइट कीनोट में स्क्रॉल करने से क्या होता है?",
-          "a": "नीचे स्क्रॉल करने पर Starfold के छह ओवरलैपिंग एक्सपोज़र जुड़कर Cinder Veil बनाते हैं, और फिर Slatefold के चार कैमरे एक ही क्लैप पर संरेखित हो जाते हैं। वापस ऊपर स्क्रॉल करने पर वे फिर अलग हो जाते हैं।"
-        },
         {
           "q": "ध्वनि-प्रभावों का समय कैसे साधा जाता है?",
           "a": "हर रिकॉर्डिंग में स्रोत के स्पर्श-क्षण का निशान होता है। मिक्सर उस निशान को दृश्य में बटन दबने या पैनल ठहरने वाले फ़्रेम पर रखता है और उसके आगे-पीछे की आहट व गूँज को बनाए रखता है।"
@@ -5822,12 +5774,12 @@
       ],
       "faq": [
         {
-          "q": "Where can I watch both films?",
-          "a": "Scroll through the gull’s wing to the Brooklyn waterfront, then open the double bill. The screening link takes you directly to both films."
+          "q": "How should the action move?",
+          "a": "Develop a photograph through an articulated silhouette and align one inner landmark with the outside landscape."
         },
         {
-          "q": "Can I hear the Foley on its own?",
-          "a": "Each film has separate controls for its picture-length music and recorded effects."
+          "q": "What should I check in the rendered shot?",
+          "a": "Watch the landmark as the camera crosses the outline. Listen for the change of distance and the moment the moving object comes to rest."
         }
       ]
     },
@@ -5841,12 +5793,12 @@
       ],
       "faq": [
         {
-          "q": "在哪里可以看到两部短片？",
-          "a": "沿着海鸥的翼面滚动，看桥景与港口重合，再进入双片放映。也可以点「直接看短片」跳到播放器。"
+          "q": "怎样安排这个动作？",
+          "a": "让照片在活动的轮廓里显影，再把内部的地标和外面的实景对齐。"
         },
         {
-          "q": "可否单独听拟音？",
-          "a": "两部片都有配乐和现场录音拟音的独立播放器。"
+          "q": "成片里应该重点检查什么？",
+          "a": "看镜头穿过轮廓时地标能否衔接，听距离变化和运动停止后还留下哪些声音。"
         }
       ]
     },
@@ -5860,12 +5812,12 @@
       ],
       "faq": [
         {
-          "q": "2本の短編はどこで視聴できますか？",
-          "a": "カモメの翼に沿ってブルックリンの水辺までスクロールすると、2本立て上映が開きます。上映リンクから直接両作品のプレーヤーへ移動することもできます。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "関節で動くシルエットの窓を通して写真を現像し、内側のランドマークと外側の実景の位置をピタリと重ね合わせます。"
         },
         {
-          "q": "フォーリー（効果音）だけを単独で聴けますか？",
-          "a": "どちらの作品にも、本編尺の音楽と実録効果音を個別に切り替えられるコントロールがあります。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "カメラが輪郭線を越えるときにランドマークが自然につながるかを確認し、距離感の変化や動いていた対象が静止した後の余韻に耳を傾けます。"
         }
       ]
     },
@@ -5879,12 +5831,12 @@
       ],
       "faq": [
         {
-          "q": "मैं दोनों फ़िल्में कहाँ देख सकता हूँ?",
-          "a": "समुद्री पक्षी (गल) के पंख से होते हुए ब्रुकलिन वॉटरफ़्रंट तक स्क्रॉल करें और फिर डबल बिल खोलें। स्क्रीनिंग लिंक आपको सीधे दोनों फ़िल्मों तक भी ले जाता है।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "गतिशील सिल्हूट (छाया-आकृति) के भीतर फ़ोटोग्राफ़ को उभारें और अंदर के लैंडमार्क को बाहर के वास्तविक परिदृश्य के साथ संरेखित करें।"
         },
         {
-          "q": "क्या मैं फ़ोली साउंड अलग से सुन सकता हूँ?",
-          "a": "प्रत्येक फ़िल्म में पूरे वीडियो की लंबाई वाले संगीत और रिकॉर्ड किए गए प्रभावों के लिए अलग-अलग नियंत्रण दिए गए हैं।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "कैमरा जब बाहरी रेखा पार करे तब लैंडमार्क के जुड़ाव को देखें। दूरी के बदलाव और गतिशील वस्तु के ठहरने के क्षण की ध्वनि को ध्यान से सुनें।"
         }
       ]
     }
@@ -5900,12 +5852,12 @@
       ],
       "faq": [
         {
-          "q": "What does the scroll wheel control?",
-          "a": "The wheel moves the camera along a four-stop route, from the return slip to the pickup bay. Scrolling upward retraces the same poses."
+          "q": "How should the action move?",
+          "a": "Hinge the printed picture into a solid toy. Give each hop and mechanical handoff a contact shadow and a distinct sound."
         },
         {
-          "q": "Can I hear the mechanisms alone?",
-          "a": "Choose either film at the sound bench, then switch between its score and its material Foley at the same point in the edit."
+          "q": "What should I check in the rendered shot?",
+          "a": "Watch the route in reverse. The toy, paper and shadow should stay together as the camera passes each station."
         }
       ]
     },
@@ -5919,12 +5871,12 @@
       ],
       "faq": [
         {
-          "q": "鼠标滚轮能控制什么？",
-          "a": "滚轮沿四个位置移动镜头，从还书单一直到取书格。向上滚会沿原路径倒放。"
+          "q": "怎样安排这个动作？",
+          "a": "让平面图案沿纸边翻成立体角色。每次跳跃、落地和机器交接，都配上贴地的影子和独立音效。"
         },
         {
-          "q": "可以只听机构的声音吗？",
-          "a": "在声音工作台选一部短片，就能在同一位置切换配乐和材料拟音。"
+          "q": "成片里应该重点检查什么？",
+          "a": "逆向滚过整条路径，观察角色、纸张和影子在每个站点能否保持位置关系。"
         }
       ]
     },
@@ -5938,12 +5890,12 @@
       ],
       "faq": [
         {
-          "q": "スクロールホイールでは何を操作できますか？",
-          "a": "ホイールを回すと返却スリップから受取ベイまで4つの停留点をたどってカメラが移動します。上方向へスクロールすると同じポーズを逆再生でたどれます。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "印刷された絵柄を紙の折り目で立ち上げて立体的なトイにし、ジャンプや機構の受け渡しごとに接地影と固有の効果音を与えます。"
         },
         {
-          "q": "機構の音だけを聴くことはできますか？",
-          "a": "サウンドベンチでいずれかの作品を選び、編集上の同じ位置でスコアとマテリアルフォーリーを切り替えて聴き比べられます。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "ルートを逆方向にたどって確認します。カメラが各ステーションを通過する際も、トイ・紙・影の位置関係が崩れないように保ちます。"
         }
       ]
     },
@@ -5957,12 +5909,12 @@
       ],
       "faq": [
         {
-          "q": "स्क्रॉल व्हील किस चीज़ को नियंत्रित करता है?",
-          "a": "व्हील कैमरे को रिटर्न स्लिप से पिकअप बे तक चार पड़ावों वाले रास्ते पर ले जाता है। ऊपर की ओर स्क्रॉल करने पर वही मुद्राएँ उल्टे क्रम में दोहराई जाती हैं।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "छपी हुई आकृति को मोड़कर ठोस खिलौने की तरह खड़ा करें। हर उछाल और यांत्रिक लेन-देन के साथ संपर्क-छाया और अलग पहचान वाली ध्वनि जोड़ें।"
         },
         {
-          "q": "क्या मैं केवल यांत्रिक पुर्ज़ों की आवाज़ें सुन सकता हूँ?",
-          "a": "साउंड बेंच पर कोई भी फ़िल्म चुनें और एडिट के ठीक उसी बिंदु पर उसके संगीत स्कोर और भौतिक फ़ोली के बीच स्विच करें।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "पूरे मार्ग को उल्टी दिशा में चलाकर देखें। कैमरा हर स्टेशन से गुज़रते समय खिलौना, काग़ज़ और परछाईं एक साथ बंधे रहने चाहिए।"
         }
       ]
     }
@@ -6056,12 +6008,12 @@
       ],
       "faq": [
         {
-          "q": "What can I try on the night desk?",
-          "a": "Roll the wheel to shift a subtitle and fold a printed guide. Both films also have working desks you can open."
+          "q": "How should the action move?",
+          "a": "A newly drawn pixel actor grips the control in window coordinates. The camera follows it from input through export."
         },
         {
-          "q": "Where can I hear the characters without music?",
-          "a": "In the listening room, choose Wings & keys for the moth or Shell & paper for the beetle. Each uses the effects stem from its film."
+          "q": "What should I check in the rendered shot?",
+          "a": "The actor should land on the same control during the zoom. Open the exported result to check the change."
         }
       ]
     },
@@ -6075,12 +6027,12 @@
       ],
       "faq": [
         {
-          "q": "夜班桌面可以怎么玩？",
-          "a": "用滚轮推迟一行字幕，再折起海岸小志。两部片里的工作台也都能单独打开。"
+          "q": "怎样安排这个动作？",
+          "a": "新画的像素角色抓住窗口里的控件，镜头跟着它从打开文件走到导出。"
         },
         {
-          "q": "在哪里可以单独听到角色的声音？",
-          "a": "在听音室里选择 Wings & keys 听飞蛾，或选 Shell & paper 听甲虫。两条都是从对应成片中分出的音效。"
+          "q": "成片里应该重点检查什么？",
+          "a": "放大时，角色的脚仍应落在同一个控件上。打开导出的文件，检查实际变化。"
         }
       ]
     },
@@ -6094,12 +6046,12 @@
       ],
       "faq": [
         {
-          "q": "夜のデスクでは何を試せますか？",
-          "a": "ホイールを回して字幕のタイミングをずらしたり、印刷された小冊子ガイドを折り畳んだりできます。両作品とも実際に触れる作業デスクを開けます。"
+          "q": "アクションはどのように動かすべきですか？",
+          "a": "新たに描き起こしたピクセルキャラクターがウィンドウ座標内の UI コントロールを直接つかみ、入力から書き出しまでをカメラが追いかけます。"
         },
         {
-          "q": "BGM なしでキャラクターの効果音だけを聴ける場所はありますか？",
-          "a": "リスニングルームで、蛾の『Wings & keys』または甲虫の『Shell & paper』を選んでください。どちらも本編から分離した効果音ステムを再生します。"
+          "q": "レンダリングしたカットで何を確認すべきですか？",
+          "a": "ズーム中もキャラクターの足元が同じコントロール上に正確に乗っているか確認し、書き出された成果物を開いて実際の変化を確かめます。"
         }
       ]
     },
@@ -6113,12 +6065,12 @@
       ],
       "faq": [
         {
-          "q": "नाइट डेस्क पर मैं क्या आज़मा सकता हूँ?",
-          "a": "व्हील घुमाकर सबटाइटल खिसकाएँ और प्रिंटेड गाइड को मोड़ें। दोनों फ़िल्मों के कार्यशील डेस्क भी अलग से खोले जा सकते हैं।"
+          "q": "क्रिया कैसे चलनी चाहिए?",
+          "a": "नया बना पिक्सेल पात्र विंडो निर्देशांकों के भीतर कंट्रोल को पकड़ता है, और कैमरा इनपुट से लेकर एक्सपोर्ट तक उसके साथ चलता है।"
         },
         {
-          "q": "बिना संगीत के पात्रों की आवाज़ें कहाँ सुनी जा सकती हैं?",
-          "a": "लिसनिंग रूम में पतंगे के लिए 'Wings & keys' या भृंग (बीटल) के लिए 'Shell & paper' चुनें। दोनों अपनी-अपनी फ़िल्म के इफ़ेक्ट्स स्टेम का उपयोग करते हैं।"
+          "q": "रेंडर शॉट में क्या जाँचना चाहिए?",
+          "a": "ज़ूम के दौरान भी पात्र उसी कंट्रोल पर टिका रहना चाहिए। वास्तविक बदलाव की पुष्टि के लिए एक्सपोर्ट किए गए परिणाम को खोलकर जाँचें।"
         }
       ]
     }

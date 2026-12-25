@@ -365,6 +365,8 @@ html:has(.desk-hero[data-expanded]) { overflow: hidden; }
   cursor: pointer;
   font: 650 13px/1.4 var(--sans);
 }
+.desk-program-head[hidden], .desk-program-head .desk-sound[hidden] { display: none; }
+.desk-program-head .desk-sound { color: var(--desk-accent); margin-left: auto; }
 .desk-program-head button[aria-pressed=true] {
   color: var(--desk-ink);
   border-color: var(--desk-accent);

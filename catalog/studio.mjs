@@ -107,7 +107,11 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 const localized = (entry, field) => state.language === 'en' ? entry[field] : entry[`${field}_${state.language}`] ?? entry[field];
 const repoLink = path => `${REPO}/blob/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 const isAvailable = page => page.access === 'release' || state.availability.pages[page.id] === true;
-const stylePage = entry => entry.landing ?? entry.showcases?.find(page => page.access === 'release') ?? entry.showcases?.[0];
+function stylePage(entry) {
+  if (entry.landing) return entry.landing;
+  const page = samplePage(entry) ?? entry.showcases?.[0];
+  return page && {...page, anchor: null};
+}
 const stylePageLabel = page => t(page.access === 'local' ? 'localStylePage' : 'stylePage');
 function readCollectionLocation() {
   const params = new URLSearchParams(location.search);
@@ -129,57 +133,30 @@ function pageURL(page) {
 function localEdition() {
   if (LOOPBACK && state.availability.mode === 'local') return state.availability.edition;
 }
-function localFilms(entry) {
-  return localEdition()?.styles[entry.id] ?? [];
+function selectedFilm(entry) {
+  const sample = entry.showcases?.[0];
+  const local = localEdition()?.styles[entry.id]?.[0];
+  return local ? {...sample, ...local} : sample;
 }
 function updateSearchLabel() {
-  searchInput.placeholder = t(localEdition() ? 'editionSearch' : 'search');
+  searchInput.placeholder = t('editionSearch');
   searchInput.setAttribute('aria-label', searchInput.placeholder);
 }
-function editionURL(entry, film) {
-  const url = new URL('_edition/index.html', SITE_ROOT);
-  url.searchParams.set('style', entry.id);
-  url.searchParams.set('lang', state.language);
-  url.hash = film.id;
-  return url.href;
-}
-function filmSearchText(film) {
-  return normalizeSearch([film.id, film.title, ...LANGUAGES.map(lang => film['title_' + lang])].join(' '));
-}
-function featuredFilm(entry) {
-  const films = localFilms(entry);
-  if (films.length < 2 || !state.query) return films[0];
-  const words = normalizeSearch(state.query).split(' ');
-  let best = films[0], high = 0;
-  for (const film of films) {
-    const text = filmSearchText(film);
-    const hits = words.filter(word => text.includes(word)).length;
-    if (hits > high) { best = film; high = hits; }
-  }
-  return best;
-}
-function editionChoices(entry) {
-  const films = localFilms(entry);
-  if (!films.length) return '';
-  const links = films.map(film => `<a href="${escape(editionURL(entry, film))}">
-    <img src="${escape(assetURL('_edition/' + film.poster))}" alt="" width="80" height="45">
-    <span>${escape(localized(film, 'title'))}</span><span aria-hidden="true">↗</span>
-  </a>`).join('');
-  return `<nav class="edition-choices" aria-label="${escape(t('soundEdition'))}"><strong>${escape(t('soundEdition'))}</strong>${links}</nav>`;
+function filmSearchText(entry) {
+  const sample = entry.showcases?.[0];
+  const film = selectedFilm(entry);
+  return normalizeSearch([film?.id, sample?.film, sample?.title, film?.title,
+    ...LANGUAGES.flatMap(lang => [sample?.['title_' + lang], film?.['title_' + lang]])]
+    .filter(Boolean).join(' '));
 }
 function preview(entry, eager = false) {
-  const film = featuredFilm(entry);
-  const path = film ? '_edition/' + film.poster : state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
+  const film = selectedFilm(entry);
+  const artwork = eager && film?.cover ? film.cover : film?.poster;
+  const path = artwork ? '_edition/' + artwork : state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
   const alt = film ? localized(film, 'title') : t(entry.preview_kind === 'frame' ? 'frame' : 'sketch');
   return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" loading="${eager ? 'eager' : 'lazy'}">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
 }
-function previewPage(entry) {
-  return entry.showcases?.find(page => page.id === entry.preview_showcase);
-}
 function samplePage(entry) {
-  if (!(entry.capabilities.published_film ?? entry.capabilities.published_demo)) return null;
-  const preview = previewPage(entry);
-  if (preview?.access === 'release') return preview;
   return entry.showcases?.find(page => page.access === 'release');
 }
 function readPreference() {
@@ -291,48 +268,41 @@ async function startDesk() {
 
   deskController = module.mountDesk(reel, cut => {
     const entry = entries.get(cut.id);
-    // A style can premiere in the reel before its full screening page is published.
-    if (!entry) return {
-      name: localized(cut.stylePreview, 'name'),
-      film: localized(cut, 'title'),
-      poster: assetURL(cut.stylePreview.preview),
-      href: null,
-    };
-    const frame = state.frames[cut.id];
-    const page = cut.transition ? stylePage(entry) : samplePage(entry) ?? stylePage(entry);
-    const url = page ? new URL(pageURL(page)) : new URL(LANG_PATH[state.language], SITE_ROOT);
-    if (!page) url.searchParams.set('style', entry.id);
-    if (cut.film) url.searchParams.set('film', cut.film);
-    if (cut.anchor) url.hash = cut.anchor;
+    const film = selectedFilm(entry);
+    const sample = samplePage(entry);
+    const page = (cut.transition ? stylePage(entry) : sample) ?? stylePage(entry);
+    const poster = film?.cover ? '_edition/' + film.cover : state.frames[entry.id]?.image ?? entry.preview;
     return {
       name: localized(entry, 'name'),
       description: localized(entry, 'description'),
-      film: localized(cut, 'title') ?? (frame && localized(frame, 'title')) ?? '',
-      poster: assetURL(cut.poster ?? frame?.image ?? localized(entry, 'preview') ?? entry.poster ?? cut.stylePreview?.preview),
-      href: url.href,
+      film: localized(sample ?? film ?? entry, 'title') ?? '',
+      poster: assetURL(poster),
+      thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(poster),
+      href: page && pageURL(page),
     };
-  }, t, entries);
+  }, t, entries, localEdition()?.sequence);
 }
 
 function normalizeSearch(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[\p{Dash_Punctuation}_\s]+/gu, ' ').trim();
 }
 
-function cardPageLinks(entry) {
-  const film = featuredFilm(entry);
-  if (film) return `<a class="card-page edition-link" href="${escape(editionURL(entry, film))}">${escape(t('soundEdition'))}<span aria-hidden="true">↗</span></a>`;
+function cardPageLinks(entry, seconds) {
   const primary = stylePage(entry);
   if (!primary) return '';
-  const primaryURL = pageURL(primary);
   const sample = samplePage(entry);
-  const coverAction = entry.landing && localized(entry.landing, 'card_action');
-  const pageLink = (href, title) => `<a class="card-page" href="${escape(href)}">${escape(title)}<span aria-hidden="true">↗</span></a>`;
-  if (coverAction) return pageLink(primaryURL, coverAction);
-  const sampleURL = sample && pageURL(sample);
-  if (sampleURL && sampleURL !== primaryURL) {
-    return pageLink(sampleURL, t('compareWatch')) + pageLink(primaryURL, stylePageLabel(primary));
+  const title = sample ? localized(sample, 'title') : stylePageLabel(primary);
+  if (sample && seconds) {
+    const duration = Math.round(seconds);
+    const minutes = Math.floor(duration / 60);
+    const rest = String(duration % 60).padStart(2, '0');
+    return `<a class="card-page" href="${escape(pageURL(sample))}">
+      <span class="play-icon" aria-hidden="true">▶</span>
+      <span>${escape(title)}</span>
+      <time datetime="PT${duration}S">${minutes}:${rest}</time>
+    </a>`;
   }
-  return pageLink(primaryURL, sample ? t('compareWatch') : stylePageLabel(primary));
+  return `<a class="card-page" href="${escape(pageURL(primary))}">${escape(title)}<span aria-hidden="true">↗</span></a>`;
 }
 
 function renderStyles() {
@@ -350,11 +320,11 @@ function renderStyles() {
     const names = normalizeSearch([entry.id, ...LANGUAGES.map(lang => lang === 'en' ? entry.name : entry[`name_${lang}`])].filter(Boolean).join(' '));
     const descriptions = normalizeSearch([entry.description, ...LANGUAGES.map(lang => entry[`description_${lang}`])].filter(Boolean).join(' '));
     const labels = tags.flatMap(tag => LANGUAGES.map(l => copy[l]?.[tag]).filter(Boolean));
-    const titles = localFilms(entry).map(filmSearchText);
-    const haystack = [names, descriptions, normalizeSearch(labels.join(' ')), ...titles].join(' ');
+    const titles = filmSearchText(entry);
+    const haystack = [names, descriptions, normalizeSearch(labels.join(' ')), titles].join(' ');
     if (!terms.every(term => haystack.includes(term))) continue;
-    const titleMatches = terms.filter(term => names.includes(term)).length;
-    const phraseMatch = names.includes(query) ? 2 : Number(descriptions.includes(query));
+    const titleMatches = terms.filter(term => names.includes(term) || titles.includes(term)).length;
+    const phraseMatch = names.includes(query) || titles.includes(query) ? 2 : Number(descriptions.includes(query));
     matches.push({ entry, score: titleMatches * 3 + phraseMatch });
   }
   const entries = matches.sort((a, b) => b.score - a.score).map(match => match.entry);
@@ -362,6 +332,7 @@ function renderStyles() {
   const resultText = format(count === total && state.filter === 'all' && !terms.length ? 'totalStyles' : 'results', { count, total });
   const resultCount = $('#style-count');
   if (resultCount.textContent !== resultText) resultCount.textContent = resultText;
+  if (localEdition()) $('.library-lead').textContent = t('editionIntro');
   if (localEdition()?.reel) {
     const reel = $('#edition-reel') ?? document.createElement('a');
     reel.id = 'edition-reel';
@@ -371,7 +342,9 @@ function renderStyles() {
   }
   styleGrid.innerHTML = entries.map(entry => {
     const name = localized(entry, 'name');
-    const kind = localFilms(entry).length || entry.preview_kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
+    const kind = entry.preview_kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
+    const seconds = localEdition()?.styles[entry.id]?.[0]?.seconds;
+    const status = localized(state.catalog.statuses[entry.status], 'name');
     return `<article class="style-card">
       <div class="card-content">
         <div class="card-art">${preview(entry)}${kind}</div>
@@ -380,9 +353,9 @@ function renderStyles() {
         </button></h3></div>
         <p class="card-description">${escape(localized(entry, 'description'))}</p>
       </div>
-      <div class="card-meta"><span>${escape(localized(state.catalog.statuses[entry.status], 'name'))}</span></div>
+      ${seconds ? '' : `<div class="card-meta"><span>${escape(status)}</span></div>`}
       <div class="card-actions">
-        ${cardPageLinks(entry)}
+        ${cardPageLinks(entry, seconds)}
         <button type="button" class="card-compare" data-compare-style="${escape(entry.id)}" aria-label="${escape(format('compareAdd', {style:name}))}" aria-pressed="false">
           <span aria-hidden="true" class="is-unselected">＋</span><span aria-hidden="true" class="is-selected">✓</span>${t('compareCard')}
         </button>
@@ -395,25 +368,33 @@ function renderDetail() {
   const entry = state.catalog.styles.find(s => s.id === state.detail);
   if (!entry) return;
   const primary = stylePage(entry);
-  const sample = previewPage(entry);
+  const sample = samplePage(entry);
   const missing = primary?.access === 'local' && !isAvailable(primary);
   const links = primary ? `<a class="primary-page" href="${escape(pageURL(primary))}">${stylePageLabel(primary)}<span aria-hidden="true">↗</span></a>` : '';
   const art = preview(entry, true);
-  const film = featuredFilm(entry);
-  const href = film ? editionURL(entry, film) : sample && pageURL(sample);
+  const href = sample && pageURL(sample);
   const previewLink = href ? `<a class="preview-player" href="${escape(href)}">${art}</a>` : art;
-  const kind = film ? 'frame' : entry.preview_kind ?? 'schematic';
-  $('#style-detail').innerHTML = `<div class="detail-art" data-preview-kind="${escape(kind)}">${previewLink}<span class="preview-kind">${t(kind === 'frame' ? 'frame' : 'sketch')}</span></div>
+  const kind = entry.preview_kind ?? 'schematic';
+  const note = kind === 'frame' ? '' : `<span class="preview-kind">${t('sketch')}</span>`;
+  $('#style-detail').innerHTML = `<div class="detail-art" data-preview-kind="${escape(kind)}">${previewLink}${note}</div>
     <div class="detail-copy">
       <h2 id="detail-title">${escape(localized(entry, 'name'))}</h2>
       <p class="detail-description">${escape(localized(entry, 'description'))}</p>
-      ${editionChoices(entry)}
-      <div class="detail-pages">${links}</div>
+      <div class="detail-pages">
+        ${sample ? `<a class="feature-title" href="${escape(href)}"><span aria-hidden="true">▶</span> ${escape(localized(sample, 'title'))}</a>` : ''}
+        ${links}
+      </div>
       ${!primary ? `<p class="local-help">${t('noShowcase')}</p>` : ''}
       ${missing ? `<p class="local-help">${t(state.availability.mode === 'local' ? 'missingProject' : 'localHelp')}</p>` : ''}
-      ${capabilitySummary(entry, true)}
-      <div class="detail-links"><a href="${repoLink(entry.guide)}" target="_blank" rel="noopener noreferrer">${t('guide')} ↗</a><a href="${repoLink(entry.prompt)}" target="_blank" rel="noopener noreferrer">${t('prompt')} ↗</a><a href="${REPO}/tree/main/${entry.template}" target="_blank" rel="noopener noreferrer">${t('files')} ↗</a></div>
-      <h3>${t('startStyle')}</h3><film-agent-start style-id="${escape(entry.id)}" compact></film-agent-start>
+      <details class="detail-section">
+        <summary>${t('packageDetails')}</summary>
+        ${capabilitySummary(entry, true)}
+        <div class="detail-links"><a href="${repoLink(entry.guide)}" target="_blank" rel="noopener noreferrer">${t('guide')} ↗</a><a href="${repoLink(entry.prompt)}" target="_blank" rel="noopener noreferrer">${t('prompt')} ↗</a><a href="${REPO}/tree/main/${entry.template}" target="_blank" rel="noopener noreferrer">${t('files')} ↗</a></div>
+      </details>
+      <details class="detail-section">
+        <summary>${t('startStyle')}</summary>
+        <film-agent-start style-id="${escape(entry.id)}" compact></film-agent-start>
+      </details>
     </div>`;
 }
 function showStyle(id) {
@@ -685,10 +666,12 @@ async function loadCollection() {
       $('#library').scrollIntoView({behavior: 'instant'});
     }
     startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
-    // Keep old root links to a specific edition or chapter working after the homepage moves.
+    // Old bookmarks now open the one whiteboard screening.
     if (params.has('edition') || location.hash === '#film') {
-      const target = new URL('styles/whiteboard/studio/index.html',SITE_ROOT);
-      target.search = location.search; target.hash = location.hash; location.replace(target.href);
+      const target = new URL('styles/whiteboard/studio/index.html', SITE_ROOT);
+      target.searchParams.set('lang', state.language);
+      target.hash = 'screening';
+      location.replace(target.href);
     } else if (styleIds.has(params.get('style'))) showStyle(params.get('style'));
   } catch (error) {
     console.error(error);

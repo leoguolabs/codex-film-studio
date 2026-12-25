@@ -1,15 +1,15 @@
 @font-face {
   font-family: Barlow;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/Barlow-Medium.ttf);
+  src: url(../starter/fonts/Barlow-Medium.ttf);
 }
 @font-face {
   font-family: Barlow;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/Barlow-Bold.ttf);
+  src: url(../starter/fonts/Barlow-Bold.ttf);
   font-weight: 700;
 }
 @font-face {
   font-family: Plex;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/starter/fonts/IBMPlexMono-Regular.ttf);
+  src: url(../starter/fonts/IBMPlexMono-Regular.ttf);
 }
 :root {
   color-scheme: dark;
@@ -30,7 +30,9 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--cream);
-  font-family: Barlow, "PingFang SC", "Hiragino Sans", "Noto Sans JP", "Noto Sans Devanagari", "Kohinoor Devanagari", "Microsoft YaHei", sans-serif;
+  font-family:
+    Barlow, 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari', 'Kohinoor Devanagari',
+    'Microsoft YaHei', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .lang-switch {
@@ -46,7 +48,7 @@ body {
   font: 12px/1.2 var(--mono);
   cursor: pointer;
 }
-.lang-switch button[aria-pressed="true"] {
+.lang-switch button[aria-pressed='true'] {
   background: var(--red);
   color: var(--ink);
   border-color: var(--red);
@@ -92,7 +94,7 @@ summary {
   color: var(--cream);
 }
 .mast:after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: 0;
   left: var(--side);
@@ -117,7 +119,7 @@ summary {
   transform: rotate(-8deg);
 }
 .sight:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 5px;
   border: 2px solid var(--red);
@@ -148,7 +150,7 @@ summary {
   background: #131416;
 }
 .animated .journey {
-  height: 365svh;
+  height: 208svh;
 }
 .animated .stage {
   position: sticky;
@@ -161,7 +163,7 @@ summary {
   background: radial-gradient(ellipse at 73% 47%, #484642 0%, #232323 29%, #151618 59%, #101113 86%);
 }
 .wall:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   opacity: 0.24;
@@ -174,8 +176,7 @@ summary {
   pointer-events: none;
 }
 .print,
-.rear,
-.detail {
+.rear {
   position: absolute;
   background: #e1ded4;
   color: #202124;
@@ -184,8 +185,7 @@ summary {
     5px 18px 40px #0008,
     0 1px 2px #0009;
 }
-.photograph,
-.crop-photo {
+.photograph {
   position: relative;
   overflow: hidden;
   background: #131415;
@@ -249,33 +249,6 @@ summary {
   font: 9px var(--mono);
   padding: 8px 2px 0;
 }
-.sun-print {
-  width: min(70%, 51vh);
-  left: 2%;
-  top: 50%;
-  opacity: 0;
-  transform: translateY(-50%);
-}
-.detail {
-  z-index: 3;
-  width: 41%;
-  left: 57%;
-  top: 52%;
-  opacity: 0;
-}
-.detail .credit {
-  font-size: 10px;
-}
-.detail svg {
-  stroke-width: 1.4;
-}
-.detail svg path {
-  stroke: #faf7ed;
-  filter: drop-shadow(0 1px 1px #111);
-}
-.art .sun-ink {
-  stroke-width: 3;
-}
 .copybox {
   position: absolute;
   inset: 16% auto 14% var(--side);
@@ -292,7 +265,6 @@ summary {
   visibility: hidden;
 }
 .slug,
-.folio,
 .scroll-cue,
 .aside,
 .source-line,
@@ -329,10 +301,7 @@ summary {
   font-style: normal;
   color: var(--red);
 }
-.dek,
-.syn,
-.notes p:not(.slug),
-.tracks p:not(.folio) {
+.dek {
   font-size: clamp(16px, 1.32vw, 22px);
   line-height: 1.48;
   color: #c8c5bd;
@@ -405,10 +374,10 @@ summary {
   color: inherit;
   margin-right: 6px;
 }
-.steps a[aria-current="step"] {
+.steps a[aria-current='step'] {
   color: var(--cream);
 }
-.steps a[aria-current="step"] b {
+.steps a[aria-current='step'] b {
   color: var(--red);
 }
 .source-line {
@@ -416,8 +385,6 @@ summary {
   color: #b2aea6;
 }
 .screening,
-.sound,
-.notes,
 footer {
   padding: clamp(60px, 8vw, 145px) var(--side);
 }
@@ -425,148 +392,15 @@ footer {
   background: #eae7df;
   color: #191a1b;
 }
-.section-head {
-  margin-bottom: clamp(40px, 5.5vw, 90px);
-}
-.screening .slug,
-.notes .slug {
+.screening .slug {
   color: #4f4d47;
 }
-.section-head h2,
-.notes h2 {
-  font-size: clamp(42px, 6vw, 110px);
-  line-height: 0.98;
-  letter-spacing: -0.06em;
-  margin: 18px 0 0;
-}
-.film {
-  border-top: 1px solid #aaa69d;
-  padding: clamp(25px, 3vw, 53px) 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 90px);
-  align-items: center;
-}
-.film:last-child {
-  padding-bottom: 0;
-}
-.frame {
-  position: relative;
-  min-width: 0;
-}
-.frame video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #090a0a;
-}
-.folio {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-}
-.folio i {
-  display: inline-block;
-  width: 40px;
-  height: 1px;
-  background: currentColor;
-}
-.program h3,
-.tracks h3 {
-  font-size: clamp(29px, 3.4vw, 66px);
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-  margin: 15px 0;
-}
-.syn,
-.notes p:not(.slug) {
-  color: #46443e;
-}
-.chapters {
-  display: grid;
-  margin-top: 18px;
-}
-.chapters button,
-.notes li a {
-  display: flex;
-  gap: 16px;
-  padding: 9px 0;
-  background: none;
-  color: inherit;
-  border: 0;
-  border-top: 1px solid #aaa69d;
-  text-align: left;
-  font-size: 15px;
-  align-items: baseline;
-}
-.chapters time {
-  font: 11px var(--mono);
-  color: #8c311e;
-}
-.chapters button:hover,
-.notes li a:hover,
-.method:hover {
-  color: #9b2c19;
-}
-.sound {
-  background: #252629;
-}
-.tracks,
-.notes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8vw;
-}
-.tracks > div {
-  border-top: 1px solid #747474;
-  padding-top: 20px;
-}
-.tracks h3 {
-  font-size: clamp(24px, 2.6vw, 48px);
-}
-.tracks audio {
-  display: block;
-  width: 100%;
-  height: 36px;
-  margin-top: 22px;
-}
-.notes {
-  background: #d6d2c8;
-  color: #232423;
-}
-.notes h2 {
-  font-size: clamp(32px, 3.8vw, 68px);
-  margin: 18px 0 25px;
-}
-.notes ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.notes li a {
-  justify-content: space-between;
-  align-items: center;
-}
-.method,
 summary {
   display: inline-block;
   border-bottom: 1px solid currentColor;
   margin-top: 20px;
   padding-bottom: 4px;
   cursor: pointer;
-}
-.notes details {
-  margin-top: 6px;
-}
-.notes details summary {
-  list-style: revert;
-  display: list-item;
-  width: fit-content;
-}
-.notes film-agent-start {
-  display: block;
-  margin-top: 20px;
 }
 footer {
   display: flex;
@@ -575,23 +409,19 @@ footer {
   padding-top: 32px;
   padding-bottom: 32px;
 }
-html[lang="zh"] .intro h1 {
+html[lang='zh'] .intro h1 {
   font-size: clamp(68px, 8vw, 158px);
   line-height: 0.95;
   letter-spacing: -0.055em;
 }
-html[lang="zh"] .dek {
+html[lang='zh'] .dek {
   max-width: 24em;
 }
-html[lang="zh"] .reading h2 {
+html[lang='zh'] .reading h2 {
   max-width: 9em;
 }
-html[lang="zh"] .slug {
+html[lang='zh'] .slug {
   letter-spacing: 0.12em;
-}
-html[lang="zh"] .section-head h2,
-html[lang="zh"] .notes h2 {
-  letter-spacing: -0.045em;
 }
 @media (max-height: 720px) and (min-width: 761px) {
   .stage {
@@ -672,7 +502,7 @@ html[lang="zh"] .notes h2 {
     display: inline;
   }
   .intro h1 > span + span:before {
-    content: " ";
+    content: ' ';
   }
   .intro .dek,
   .reading .dek {
@@ -715,15 +545,6 @@ html[lang="zh"] .notes h2 {
     width: 63%;
     max-width: 43vh;
   }
-  .sun-print {
-    width: min(65%, 35vh);
-    left: 7%;
-  }
-  .detail {
-    width: min(41%, 22vh);
-    left: 55%;
-    top: 45%;
-  }
   .credit {
     margin: 7px 1px 0;
     font-size: 8px;
@@ -741,37 +562,14 @@ html[lang="zh"] .notes h2 {
   .source-line {
     display: none;
   }
-  .film,
-  .tracks,
-  .notes {
-    grid-template-columns: 1fr;
-  }
-  .film {
-    gap: 22px;
-  }
-  .program h3 {
-    margin: 10px 0;
-  }
-  .tracks,
-  .notes {
-    gap: 40px;
-  }
-  .syn,
-  .notes p:not(.slug),
-  .tracks p:not(.folio) {
-    max-width: none;
-  }
-  .section-head {
-    margin-bottom: 30px;
-  }
-  html[lang="zh"] .intro h1 {
+  html[lang='zh'] .intro h1 {
     font-size: clamp(56px, 15vw, 85px);
     line-height: 1;
   }
-  html[lang="zh"] .intro h1 > span + span:before {
-    content: "";
+  html[lang='zh'] .intro h1 > span + span:before {
+    content: '';
   }
-  html[lang="zh"] .dek {
+  html[lang='zh'] .dek {
     max-width: none;
   }
 }
@@ -785,7 +583,7 @@ html[lang="zh"] .notes h2 {
   .copybox {
     top: 11%;
   }
-  html[lang="zh"] .intro h1 {
+  html[lang='zh'] .intro h1 {
     font-size: 52px;
   }
 }
@@ -824,14 +622,10 @@ html:not(.animated) .scene {
   background-size: 42% auto;
 }
 html:not(.animated) .intro {
-  background-image: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/showcase/rotors.webp);
+  background-image: url(rotors.webp);
 }
 html:not(.animated) #mars-study {
   background-image: url(shadow.webp);
-}
-html:not(.animated) #solar-study {
-  background-image: url(sun.webp);
-  background-size: contain;
 }
 html:not(.animated) .stage-foot {
   position: static;
@@ -842,9 +636,6 @@ html:not(.animated) .stage-foot {
     padding: 0 0 55%;
     background-position: center bottom;
     background-size: auto 49%;
-  }
-  html:not(.animated) #solar-study {
-    background-size: auto 48%;
   }
 }
 @media (max-width: 760px) and (min-height: 671px) {
@@ -860,15 +651,19 @@ html:not(.animated) .stage-foot {
     width: 65%;
   }
 }
-.detail svg path {
-  stroke: #151515;
-  filter: drop-shadow(0 0 1px #fff);
+.records {
+  padding: 1.25rem 5vw;
+  color: var(--cream);
+  background: var(--ink);
+  border-top: 1px solid #444;
 }
-
-#transit-plate {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: contrast(1.08);
+.records summary {
+  cursor: pointer;
+}
+.records li {
+  margin: 1rem 0;
+}
+.records a {
+  color: inherit;
+  text-decoration: underline;
 }

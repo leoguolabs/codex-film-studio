@@ -6,7 +6,7 @@ const runs = [...aperture.querySelectorAll('.paper-run')];
 const leaves = runs.map(run => run.querySelector('.leaf'));
 const holds = [.40, .54, .64];
 const links = [...document.querySelectorAll('.fold-link')];
-const screen = document.querySelector('#film');
+const screen = document.querySelector('#screening');
 const mast = document.querySelector('.print-head');
 const strip = aperture.querySelector('.cover-strip');
 const toggle = aperture.querySelector('.answer-toggle');
@@ -63,7 +63,7 @@ function draw() {
   }
   for (const leaf of leaves) leaf.inert = leaf !== active;
   for (const link of links) {
-    link.setAttribute('aria-current', String(link.hash === '#' + (watching ? 'film' : active?.id)));
+    link.setAttribute('aria-current', String(link.hash === '#' + (watching ? 'screening' : active?.id)));
   }
 }
 function schedule() {
@@ -137,11 +137,6 @@ toggle.addEventListener('click', () => {
   manualPeel = toggle.getAttribute('aria-expanded') === 'true' ? 0 : 1;
   draw();
 });
-const tapeObserver = new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting && !reduced.matches) screen.dataset.paper = 'pressed';
-  else delete screen.dataset.paper;
-}, {threshold:.3});
-tapeObserver.observe(screen);
 measure();
 const observer = new ResizeObserver(measure);
 observer.observe(mast);

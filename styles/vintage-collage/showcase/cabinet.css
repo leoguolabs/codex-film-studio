@@ -1,20 +1,17 @@
 @font-face {
   font-family: Fell;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/IMFeENrm28P.ttf)
-    format('truetype');
+  src: url(../starter/fonts/IMFeENrm28P.ttf) format('truetype');
   font-display: swap;
 }
 @font-face {
   font-family: Fell;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/IMFeENit28P.ttf)
-    format('truetype');
+  src: url(../starter/fonts/IMFeENit28P.ttf) format('truetype');
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: CourierPrint;
-  src: url(https://raw.githubusercontent.com/leoguolabs/codex-film-studio/e1b164e3c4042c6062cc3a179e347fdd60926551/styles/vintage-collage/starter/fonts/CourierPrime-Bold.ttf)
-    format('truetype');
+  src: url(../starter/fonts/CourierPrime-Bold.ttf) format('truetype');
   font-display: swap;
 }
 :root {
@@ -24,8 +21,12 @@
   --paper: #f2e9d6;
   --rule: #8e846c;
   --cream: #f8eed8;
-  --serif: Fell, Georgia, 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif Devanagari', 'Noto Serif CJK SC', serif;
-  --mono: CourierPrint, 'Courier New', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari', 'Kohinoor Devanagari', monospace;
+  --serif:
+    Fell, Georgia, 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif Devanagari',
+    'Noto Serif CJK SC', serif;
+  --mono:
+    CourierPrint, 'Courier New', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans Devanagari',
+    'Kohinoor Devanagari', monospace;
   --mast: 58px;
   --edge: clamp(20px, 4.7vw, 90px);
   color-scheme: light;
@@ -108,8 +109,7 @@ video:focus-visible {
 .mast a {
   text-decoration: none;
 }
-.mast a:hover,
-.foot-links a:hover {
+.mast a:hover {
   text-decoration: underline;
 }
 .mast div,
@@ -127,13 +127,9 @@ video:focus-visible {
   border-radius: 50%;
   padding: 2px;
 }
-.mast #language {
-  border-left: 1px solid #aab6a0;
-  padding-left: clamp(10px, 1.7vw, 24px);
-}
 .journey {
   position: relative;
-  height: 345svh;
+  height: 275svh;
 }
 .worktable {
   position: sticky;
@@ -219,22 +215,12 @@ video:focus-visible {
   padding: 0 0 1.6vh 2vw;
 }
 .medium,
-.smalltype,
 .folio-line,
 .folio-foot,
-.plate-window figcaption,
-.screen-head > p,
-.film-credit,
-.tracks,
-.sound-links,
-.foot-links,
-.chapters button,
-.sources,
-.sound-slip > .smalltype {
+.plate-window figcaption {
   font: clamp(11px, 0.86vw, 14px) / 1.4 var(--mono);
 }
-.medium,
-.smalltype {
+.medium {
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -337,22 +323,125 @@ html:lang(zh) #caption {
   aspect-ratio: 4/3;
   max-height: 72svh;
 }
-.visual canvas,
-.cover-proof {
+.field {
+  width: 91%;
+  height: 66%;
+  left: 2%;
+  top: 30%;
+  transform: rotate(calc(-9deg + var(--travel) * 4deg));
+  filter: drop-shadow(1px 2px 1px #70584080);
+}
+.mount {
+  width: 86%;
+  height: 70%;
+  top: 12%;
+  left: 3%;
+  background: #f0e5cb url(art/table.webp);
+  background-blend-mode: soft-light;
+  transform: translate(var(--mount-x, 0%), var(--mount-y, 0%)) rotate(var(--mount-angle, -5deg));
+  border: 1px solid #b3a68a;
+  box-shadow:
+    2px 4px 1px #5f4a3566,
+    1px 9px 15px #61523d33;
+  isolation: isolate;
+  overflow: hidden;
+}
+.course-lines {
   position: absolute;
-  inset: 0;
+  inset: 8% 5.5% 12%;
+  background: repeating-linear-gradient(90deg, #55533a55 0 1px, transparent 1px 12.5%);
+  border-block: 1px solid #68635066;
+}
+.ground {
+  position: absolute;
+  top: 83%;
+  left: 4%;
+  right: 4%;
+  height: 4px;
+  border-block: 1px solid #4b4c47ab;
+  transform: rotate(-0.3deg);
+}
+.regmark {
+  position: absolute;
+  left: 2%;
+  top: 3%;
+  width: 10px;
+  height: 10px;
+  border: solid #735e43;
+  border-width: 1px 0 0 1px;
+}
+.regmark.b {
+  left: auto;
+  top: auto;
+  right: 2%;
+  bottom: 4%;
+  transform: rotate(180deg);
+}
+.horse {
+  position: absolute;
+  width: 83%;
+  height: 84%;
+  left: 8%;
+  bottom: 13%;
+  filter: drop-shadow(1.5px 3px 1px #51402a66);
+  transform: translateX(var(--run, 0%));
+}
+.horse canvas,
+.horse img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.visual canvas {
-  opacity: 0;
+.plate-no {
+  position: absolute;
+  top: 6%;
+  right: 4.5%;
+  font: italic clamp(15px, 1.5vw, 25px) var(--serif);
+  color: #514c40;
 }
-.visual.ready canvas {
-  opacity: 1;
+.plate-no b {
+  font: inherit;
 }
-.visual.ready .cover-proof {
-  visibility: hidden;
+.field,
+.mount,
+.sun {
+  position: absolute;
+}
+.sun {
+  top: 0;
+  right: 2%;
+  width: 34%;
+}
+.horse:has(canvas[data-ready]) img {
+  display: none;
+}
+.horse canvas[data-ready] {
+  position: absolute;
+  inset: 0;
+}
+#caption {
+  line-height: 1.45;
+}
+#cover-title em {
+  display: block;
+}
+@media (max-width: 760px) {
+  .leaf .plate-window {
+    width: min(105%, 70svh);
+  }
+  .leaf .plate-window figcaption {
+    right: 8%;
+    bottom: -1%;
+  }
+  .leaf .visual .field {
+    height: 65%;
+    width: 90%;
+    object-fit: fill;
+  }
+  .leaf .visual .sun {
+    width: 32%;
+    top: 9%;
+  }
 }
 .plate-window figcaption {
   position: absolute;
@@ -430,52 +519,13 @@ html:lang(zh) #caption {
   transform-origin: left;
   transform: scaleX(var(--travel, 0));
 }
-.inside {
-  max-width: 1590px;
-  margin: auto;
-  padding-inline: var(--edge);
-}
-.cinematheque {
-  position: relative;
-  padding: clamp(42px, 6vw, 95px) 0;
-  background: #203e36 url(art/table.webp);
-  background-blend-mode: multiply;
-  color: var(--cream);
-}
-.anchor {
-  position: absolute;
-  top: 0;
-}
-.screen-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 18px;
-  padding-bottom: 22px;
-  border-bottom: 3px double #c3b68e;
-}
-.screen-head .smalltype {
-  color: #dfbb84;
-}
-.screen-head > p {
-  color: #e2d8bc;
-}
 h2 {
   font: normal clamp(42px, 5.8vw, 98px) / 1.05 var(--serif);
   letter-spacing: -0.045em;
 }
-.screen-head h2 {
-  margin-top: 8px;
-}
 html:lang(zh) h2 {
   font-weight: 550;
   letter-spacing: 0.01em;
-}
-.projection {
-  display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  gap: clamp(24px, 3.5vw, 72px);
-  margin-top: clamp(20px, 3vw, 42px);
 }
 video {
   width: 100%;
@@ -484,151 +534,9 @@ video {
   background: #101c1a;
   box-shadow: 5px 6px 0 #10221b;
 }
-.film-credit {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 13px;
-  color: #eadaba;
-}
-.programme {
-  align-self: start;
-}
-.programme button {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 8px;
-  border: 0;
-  border-bottom: 1px solid #b3b69866;
-  text-align: left;
-  background: transparent;
-  color: inherit;
-  font: clamp(17px, 1.55vw, 27px) / 1.1 var(--serif);
-}
-.programme button img {
-  width: 48px;
-  height: 32px;
-  object-fit: cover;
-}
-.programme button .time {
-  font: 11px var(--mono);
-  opacity: 0.8;
-}
-.programme button[aria-pressed='true'] {
-  color: var(--ink);
-  background: #eddfbd url(art/table.webp);
-  box-shadow: 2px 3px 0 #0c201e;
-}
-.programme button:focus-visible {
-  outline-color: #efba69;
-}
-.programme #synopsis {
-  font-size: 18px;
-  color: #eee0c5;
-  margin: 18px 6px 0;
-  line-height: 1.42;
-}
-.chapters {
-  display: flex;
-  align-items: center;
-  gap: 1.5em;
-  flex-wrap: wrap;
-  border-top: 1px solid #b6b49066;
-  padding-top: 18px;
-  margin-top: 23px;
-}
-.chapters > .smalltype {
-  color: #ddbc8b;
-}
-#chapters {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-.chapters button {
-  border: 0;
-  background: transparent;
-  padding: 3px 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.chapters time {
-  margin-right: 0.5em;
-  color: #eac88e;
-}
-.listening {
-  padding: clamp(44px, 6vw, 92px) 0;
-}
-.listening-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(28px, 7vw, 130px);
-}
-.listening-copy h2 {
-  margin: 15px 0;
-}
-.listening-copy h2 em {
-  color: var(--rust);
-}
-.listening-copy > p:not(.medium) {
-  max-width: 34em;
-}
-.sound-links {
-  margin-top: 18px;
-}
-.sound-slip {
-  position: relative;
-  padding: clamp(23px, 4vw, 58px);
-  background: #ead8ac url(art/table.webp);
-  background-blend-mode: multiply;
-  box-shadow: 3px 6px 0 #57472c33;
-  border: 1px solid #9e8b6f;
-  transform: rotate(-0.65deg);
-}
-.sound-slip > .smalltype {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  color: var(--rust);
-}
-.sound-slip > .smalltype i {
-  height: 3px;
-  border-block: 1px solid currentColor;
-  flex: 1;
-}
-.sound-slip h3 {
-  font: italic clamp(27px, 3.3vw, 54px) / 1.1 var(--serif);
-  margin: 15px 0;
-}
-.tracks {
-  display: flex;
-  gap: 8px;
-}
-.tracks button {
-  background: transparent;
-  padding: 5px 11px;
-  border: 1px solid #756f5a;
-  font: inherit;
-}
-.tracks button[aria-pressed='true'] {
-  background: var(--teal);
-  color: var(--cream);
-}
-#track-name {
-  font: italic 20px var(--serif);
-  margin: 16px 0 8px;
-}
 audio {
   width: 100%;
   display: block;
-}
-.colophon {
-  border-top: 3px double var(--rule);
-  padding: 24px 0 34px;
-  background: #d8ccb54c;
 }
 details {
   border-bottom: 1px solid #9d9076;
@@ -641,19 +549,6 @@ summary {
 details p {
   margin: 14px 0;
   max-width: 56em;
-}
-.sources,
-.foot-links {
-  display: flex;
-  gap: 10px 20px;
-  flex-wrap: wrap;
-}
-.foot-links {
-  justify-content: space-between;
-  margin-top: 24px;
-}
-#transcript p {
-  margin: 5px 0;
 }
 film-agent-start {
   display: block;
@@ -822,42 +717,6 @@ film-agent-start {
   .scroll-hint b {
     font-size: 16px;
   }
-  .screen-head {
-    display: block;
-  }
-  .screen-head > p {
-    margin-top: 8px;
-  }
-  .projection,
-  .listening-grid {
-    grid-template-columns: 1fr;
-  }
-  .programme button {
-    padding: 9px;
-    grid-template-columns: 48px 1fr auto;
-  }
-  .chapters {
-    gap: 9px;
-  }
-  .inside {
-    padding-inline: 23px;
-  }
-  .programme #synopsis {
-    margin: 10px 4px;
-  }
-  .listening-grid {
-    gap: 22px;
-  }
-  .listening-copy h2 br {
-    display: none;
-  }
-  .sound-slip {
-    transform: rotate(-0.4deg);
-  }
-  .foot-links {
-    display: grid;
-    gap: 13px;
-  }
 }
 @media (max-width: 760px) and (max-height: 640px) {
   .spread {
@@ -894,9 +753,7 @@ film-agent-start {
   position: sticky;
   top: 0;
 }
-#screening,
-#cabinet,
-#sound {
+#screening {
   scroll-margin-top: var(--mast);
 }
 @media (max-width: 760px) {

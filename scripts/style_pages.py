@@ -13,6 +13,16 @@ NOTES_LABELS = {
     'ja': ('制作のポイント', '向いている題材', '画面と動き', '納品前の確認', 'ビジュアル規則の全文'),
     'hi': ('निर्माण संबंधी सुझाव', 'उपयुक्त विषय', 'चित्र और गति', 'डिलीवरी से पहले जाँच', 'पूरे दृश्य नियम'),
 }
+TRANSCRIPT_LABELS = {
+    'en': 'Transcript',
+    'zh': '影片文字稿',
+    'ja': 'セリフとナレーション',
+    'hi': 'फ़िल्म का पाठ',
+}
+CREATE_LABELS = {
+    'en': 'Create in this style', 'zh': '用这个风格创作',
+    'ja': 'このスタイルで制作する', 'hi': 'इस शैली में बनाएँ',
+}
 HUB_LINKS = {
     'en': ('', 'Make a film with Codex or Claude Code', 'Generate a prompt for this style',
            'Compare vs Remotion, Manim & AI Video', 'Compare all 76 styles by subject', 'Related styles'),
@@ -41,7 +51,8 @@ def style_route(style, lang):
     return f'{path}{query}{anchor}'
 
 
-def add_style_notes(source, style, content, prefix, revision='', related=None):
+def add_style_notes(source, style, content, prefix, revision='', related=None, include_guides=True,
+                    transcript=()):
     """Keep notes in the page's reading flow and follow the player's own language."""
     summaries, panels, hubs = [], [], []
     for lang, labels in NOTES_LABELS.items():
@@ -52,6 +63,8 @@ def add_style_notes(source, style, content, prefix, revision='', related=None):
                        for key, label in zip(('use', 'method', 'check'), labels[1:4]))
         rules = escape(f"{REPO}/blob/main/{style['guide']}", quote=True)
         panels.append(f'<div {attr}><dl>{rows}</dl><a href="{rules}">{labels[4]} ↗</a></div>')
+        if not include_guides:
+            continue
         lp, make_l, finder_l, vs_l, choose_l, rel_l = HUB_LINKS[lang]
         sid = quote(style['id'])
         links = [
@@ -70,10 +83,30 @@ def add_style_notes(source, style, content, prefix, revision='', related=None):
             if rel_items:
                 rel_html = f'<p class="studio-related-styles"><strong>{rel_l}:</strong> ' + ' · '.join(rel_items) + '</p>'
         hubs.append(f'<div {attr}><div class="studio-hub-row">{"".join(links)}</div>{rel_html}</div>')
+    guides = ''
+    if hubs:
+        guides = ('<nav class="studio-style-links" aria-label="Production guides and related styles">'
+                  + ''.join(hubs) + '</nav>')
+    script = ''
+    if transcript:
+        label = ''.join(f'<span data-notes-lang="{code}">{text}</span>'
+                        for code, text in TRANSCRIPT_LABELS.items())
+        lines = ''.join(f'<p>{escape(line)}</p>' for line in transcript)
+        script = (f'<details class="studio-transcript"><summary>{label}</summary>'
+                  f'<div data-original-transcript lang="en">{lines}</div></details>')
     notes = ('<details class="studio-style-notes" id="production-notes"><summary>'
-             + ''.join(summaries) + '</summary>' + ''.join(panels) + '</details>'
-             + '<nav class="studio-style-links" aria-label="Production guides and related styles">'
-             + ''.join(hubs) + '</nav>')
+             + ''.join(summaries) + '</summary>' + ''.join(panels) + script + guides + '</details>')
+    # Keep the complete authoring controls one click away from a screening.
+    create = ''.join(f'<span data-notes-lang="{code}">{text}</span>'
+                     for code, text in CREATE_LABELS.items())
+    source = re.sub(
+        r'<film-agent-start\b[^>]*>.*?</film-agent-start>',
+        lambda match: (f'<details class="studio-style-notes studio-create" id="create">'
+                       f'<summary>{create}</summary>'
+                       + match[0].replace('<film-agent-start ', '<film-agent-start compact ', 1)
+                       + '</details>'),
+        source, count=1, flags=re.S,
+    )
     version = '?v=' + quote(revision, safe='') if revision else ''
     if style.get('transition'):
         notes = (f'<aside id="style-transition" data-cut="{escape(style["id"])}" translate="no"></aside>'

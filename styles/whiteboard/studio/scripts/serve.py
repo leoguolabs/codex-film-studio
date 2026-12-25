@@ -45,10 +45,10 @@ class MediaHandler(SimpleHTTPRequestHandler):
         return handle
 
     def copyfile(self, source, outputfile):
-        if self.byte_count is None:
-            return super().copyfile(source, outputfile)
-        remaining = self.byte_count
         try:
+            if self.byte_count is None:
+                return super().copyfile(source, outputfile)
+            remaining = self.byte_count
             while remaining:
                 chunk = source.read(min(remaining, 128*1024))
                 if not chunk:

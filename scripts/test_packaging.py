@@ -44,6 +44,11 @@ class PackagingTests(unittest.TestCase):
             project = create("film", "whiteboard", output=Path(temp) / "film")
             html = (project / "index.html").read_text()
             assets = set(re.findall(r'(?:src|href)="([^"]*catalog/[^"?#]+)', html))
+            self.assertEqual(html.count("<video "), 1)
+            self.assertNotIn("edition-picker", html)
+            self.assertIn('href="https://codexfilmstudio.top/#library"', html)
+            self.assertNotIn('href="../../../index.html', html)
+            self.assertIn("catalog/feature.mjs", assets)
             self.assertIn("catalog/agent-start.mjs", assets)
             self.assertIn("catalog/brand/studio-logo.svg", assets)
             for asset in assets:

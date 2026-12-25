@@ -19,22 +19,23 @@ from serve_styles import (catalog_availability, local_video_overrides,
 
 
 class PortalTests(unittest.TestCase):
-    def test_companion_language_menu_and_dynamic_frame_labels(self):
-        # Shot buttons appear after the programme loads. Their labels must ship
-        # even when the initial HTML doesn't contain a single shot.
-        source = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Review</title><main>Frame</main></html>'
-        path = 'styles/scifi-sitcom/showcase/comparison.html'
+    def test_language_menu_and_selected_screening_labels(self):
+        # The title can appear after the exhibit starts, even when the HTML
+        # has no menu or visible film title yet.
+        source = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Film</title><main></main></html>'
+        path = 'styles/exploded-teardown/showcase/index.html'
         for traditional in (False, True):
             page = localized_document(source, path, '/studio/', edition=traditional)
             self.assertLess(page.index('<meta charset'), page.index('id="showcase-copy"'))
             self.assertEqual(set(re.findall(r'data-showcase-option="([^"]+)"', page)),
                              {'en', 'zh', 'zh-Hant', 'ja', 'hi'})
             rows = json.loads(re.search(r'id="showcase-copy">(.+?)</script>', page)[1])
-            self.assertEqual(rows['Home two-shot'][:3],
-                             ['家中双人镜头', '家でのツーショット', 'घर में दो पात्रों का शॉट'])
+            title = rows['Inside an Imaging Satellite']
+            self.assertEqual(title[:3], ['打开一颗成像卫星', '撮像衛星の中へ', 'इमेजिंग उपग्रह के भीतर'])
             self.assertNotIn('One page per side', rows)
+            self.assertFalse(any('keyboard' in label.lower() for label in rows))
             if traditional:
-                self.assertEqual(rows['Home two-shot'][3], '家中雙人鏡頭')
+                self.assertEqual(title[3], '開啟一顆成像衛星')
 
     def test_worktree_finds_the_main_checkout_without_machine_specific_paths(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -141,6 +142,10 @@ class PortalTests(unittest.TestCase):
                 directory.mkdir(parents=True)
                 for name in ['timeline.json', 'poster.jpg', 'captions.vtt', entry['video']['name']]:
                     (directory / name).write_bytes(b'verified fixture')
+            # Keep spoken numbers and entities in the single player's expandable transcript.
+            (demo / 'media/captions.vtt').write_text(
+                'WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\n3\n\n'
+                '2\n00:00:01.000 --> 00:00:02.000\nSound &amp; picture\n')
             output = Path(temporary) / 'public-site'
             poster = Path(temporary) / 'premiere'
             poster.mkdir()
@@ -153,7 +158,11 @@ class PortalTests(unittest.TestCase):
                 if style.get('public_assets'):
                     bundle = json.loads((ROOT / style['public_assets']).read_text())
                     source = Path(temporary) / style['id']
-                    for name in bundle['files']:
+                    files = set(style['landing'].get('bundle_files', bundle['files']))
+                    # A preserved release can contain a retired playlist.
+                    if 'media/films.json' in bundle['files']:
+                        files.add('media/films.json')
+                    for name in files:
                         p = source / name
                         p.parent.mkdir(parents=True, exist_ok=True)
                         p.write_bytes(b'public preview fixture')
@@ -198,9 +207,7 @@ class PortalTests(unittest.TestCase):
                 if source := published_roots.get(style['id']):
                     for manifest_file in source.rglob('films.json'):
                         relative=Path(style['landing']['page']).parent / manifest_file.relative_to(source)
-                        film=json.loads((output/relative).read_text())['films'][0]
-                        self.assertEqual(film['file'], 'https://github.com/leoguolabs/codex-film-studio/releases/download/sample/film.mp4')
-                        self.assertEqual(film['sha256'], 'unchanged-media-digest')
+                        self.assertFalse((output / relative).exists())
                         self.assertIn('github.com/visiontrail/',manifest_file.read_text())
             homepage = (output / 'index.html').read_text()
             for asset in ['catalog/studio.mjs', 'catalog/studio.css',
@@ -260,6 +267,22 @@ class PortalTests(unittest.TestCase):
                 for page in (original, translated):
                     document = page.read_text()
                     self.assertEqual(document.count('id="production-notes"'), 1, page)
+                    self.assertEqual(document.count('id="create"'), 1, page)
+                    self.assertEqual(len(re.findall(r'<studio-screening\b', document)), 1, page)
+                    self.assertEqual(len(re.findall(r'<video\b', document)), 1, page)
+                    self.assertNotIn('Films &amp; transcripts', document)
+                    self.assertNotIn('Animation Style: Sample Films', document)
+                    if style['id'] == 'whiteboard':
+                        self.assertIn('<p>3</p><p>Sound &amp; picture</p>', document)
+                        self.assertEqual(document.count('data-original-transcript'), 1)
+                    for bookmark in style.get('landing', {}).get('redirect_from', []):
+                        old = page.with_name(bookmark)
+                        if page == translated:
+                            old = old.with_suffix('.zh-hant.html')
+                        redirect = old.read_text()
+                        self.assertIn('noindex', redirect)
+                        self.assertIn(f'href="{page.name}#screening"', redirect)
+                        self.assertNotIn('<video', redirect)
                     page_url = 'https://leoguolabs.github.io/codex-film-studio/' + page.relative_to(output).as_posix()
                     base = re.search(r'<base\b[^>]*href="([^"]+)"', document)
                     document_url = urljoin(page_url, base[1]) if base else page_url
@@ -268,8 +291,8 @@ class PortalTests(unittest.TestCase):
                         if url.netloc == 'leoguolabs.github.io':
                             self.assertNotIn(url.path.removesuffix('index.html'), retired_paths, (page, href))
             whiteboard = output / 'styles/whiteboard/studio'
-            self.assertIn('showcase.zh-hant.mjs', (whiteboard / 'index.zh-hant.html').read_text())
-            self.assertIn('./showcase-i18n.zh-hant.mjs', (whiteboard / 'showcase.zh-hant.mjs').read_text())
+            self.assertIn('marker-journey.zh-hant.mjs', (whiteboard / 'index.zh-hant.html').read_text())
+            self.assertTrue((whiteboard / 'marker-journey.zh-hant.mjs').is_file())
             # A <base> from a retained film must not redirect the shared entry
             # module into that production's media directory on GitHub Pages.
             for relative in ['index.html', 'styles/whiteboard/studio/index.html',
@@ -282,13 +305,16 @@ class PortalTests(unittest.TestCase):
                 resolved = urlparse(urljoin(urljoin(page_url, base[1]) if base else page_url, module[1]))
                 self.assertEqual(resolved.path, '/codex-film-studio/catalog/agent-start.mjs', relative)
                 self.assertEqual(resolved.query, 'v=portal-test', relative)
-            self.assertIn('showcase.mjs', (output / 'styles/whiteboard/studio/index.html').read_text())
+            self.assertIn('marker-journey.mjs', (whiteboard / 'index.html').read_text())
             for asset in ['notebook.webp', 'marker-journey.mjs', 'src/board.mjs']:
                 self.assertTrue((output / 'styles/whiteboard/studio' / asset).is_file(), asset)
-            self.assertTrue((output / 'styles/whiteboard/studio/editions/long/media/captions.vtt').is_file())
-            self.assertEqual(len(list(output.rglob('*.mp4'))), len(manifest['editions']) + preview_movies)
+            self.assertFalse((whiteboard / 'editions').exists())
+            self.assertTrue((whiteboard / 'media/captions.vtt').is_file())
+            self.assertEqual(len(list(output.rglob('*.mp4'))), 1 + preview_movies)
             self.assertTrue((output / 'styles/caption-news/showcase/media/film.mp4').is_file())
+            # The editing guide links directly to the selected film's timings and SRT.
             self.assertTrue((output / 'styles/caption-news/showcase/media/manifest.json').is_file())
+            self.assertTrue((output / 'styles/caption-news/showcase/media/captions.srt').is_file())
             public_catalog = json.loads((output / 'styles.json').read_text())
             self.assertEqual([s['id'] for s in catalog['styles']], [s['id'] for s in public_catalog['styles']])
             availability = json.loads((output / 'catalog-availability.json').read_text())

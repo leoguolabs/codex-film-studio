@@ -4,12 +4,7 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
-[Open the Art Deco style page](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=en) · [中文独立风格页](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh)
-
-Explore a 16-second interactive material study, palette, drawing and motion rules,
-and prompts to start a film with your Agent. The original study uses the reusable toolkit; it is
-not a published production film.
+[The Last Frequency](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=en) · [最后的频率](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh)
 
 The [style guide](STYLE.md) explains the drawing, motion and review rules. The [blank starter](starter/) contains deterministic Canvas 2D materials, a projective camera and an articulated figure. It has no story, narration, finished scene sequence or production media.
 
@@ -28,12 +23,8 @@ Open the cloned studio in your coding Agent and paste:
 For an exact sample, give the Agent its title or link and ask it to check for the
 original source project and assets first. See [reproduction](../../methods/reproduction.md).
 
-
-The default output is outside this library. Author a new storyboard and extend the supplied scene renderer there; do not copy a prior film's cast, claims, script or scene content. Status: renderer-ready. The style page links published films; landscape editions remain local. Neither establishes exact style equivalence for a new production.
+The default output is outside this library. Author a new storyboard and extend the supplied scene renderer there; do not copy a prior film's cast, claims, script or scene content. Status: renderer-ready.
 
 ## Alternate aspect ratio
 
-The local studio links to the [16:9 landscape editions](showcase/landscape.html)
-when the retained production is available. The public style page screens the
-portrait films. See the [aspect-ratio workflow](../../methods/aspect-ratio-editions.md)
-for recomposition and edition-specific checks.
+For another aspect ratio, follow the [recomposition and review workflow](../../methods/aspect-ratio-editions.md).

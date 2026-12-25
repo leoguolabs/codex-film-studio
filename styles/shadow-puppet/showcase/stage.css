@@ -11,8 +11,12 @@
   --gold: #d5a05e;
   --ink: #4b2023;
   --muted: #cbb19e;
-  --serif: Cormorant, 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif Devanagari', Georgia, serif;
-  --sans: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
+  --serif:
+    Cormorant, 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Hiragino Mincho ProN', 'Yu Mincho',
+    'Noto Serif JP', 'Noto Serif Devanagari', Georgia, serif;
+  --sans:
+    'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', 'Noto Sans JP', 'Kohinoor Devanagari',
+    'Noto Sans Devanagari', sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -59,8 +63,8 @@ audio:focus-visible {
 }
 .journey {
   position: relative;
-  height: 335vh;
-  height: 335svh;
+  height: 260vh;
+  height: 260svh;
   --back: 0;
   --lamp: 68%;
   --travel: 0;
@@ -216,13 +220,7 @@ footer a:hover,
 }
 .beam:before {
   content: '';
-  background: radial-gradient(
-    ellipse at 66% 52%,
-    #dc9e57 0%,
-    #b16f3d 24%,
-    #805032 57%,
-    #61382b 100%
-  );
+  background: radial-gradient(ellipse at 66% 52%, #dc9e57 0%, #b16f3d 24%, #805032 57%, #61382b 100%);
   opacity: var(--back);
 }
 .beam:after {
@@ -406,198 +404,28 @@ h1 em {
 .marks [aria-current] {
   color: #fff2ce;
 }
-.screening {
-  padding: clamp(58px, 7vw, 105px) max(6vw, calc((100vw - 1370px) / 2));
-  background: linear-gradient(135deg, #2b181d, #27161b 56%, #391b23);
-  color: #f5dfb3;
-}
-.programme-head,
-.screening footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px;
-}
-.programme-head {
-  padding-bottom: 25px;
-  border-bottom: 1px solid #855d4c;
-}
-.eyebrow {
-  color: #dcab79;
-  margin-bottom: 12px;
-}
-.programme-head h2 {
-  font-size: clamp(50px, 5vw, 86px);
-  letter-spacing: -0.043em;
-  line-height: 1;
-}
-.backstage-link,
-.hd,
-.screening footer {
-  font-size: 0.84rem;
-  color: #e5b481;
-}
-.programme {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.77fr) minmax(0, 1.7fr);
-  gap: 5.5%;
-  padding: 36px 0 46px;
-  align-items: center;
-}
-.bill-list {
-  display: grid;
-}
-.bill-list a {
-  display: grid;
-  grid-template-columns: 18px 1fr 12px;
-  align-items: center;
-  gap: 11px;
-  padding: 15px 0;
-  border-bottom: 1px solid #644448;
-  color: #b9a296;
-}
-.bill-list a[aria-current] {
-  color: #ffe7bb;
-}
-.bill-list a > span:last-child {
-  color: var(--gold);
-}
-.film-mark {
-  font-size: 14px;
-  text-align: center;
-  color: transparent;
-}
-.bill-list a[aria-current] .film-mark {
-  color: #eaab6f;
-}
-.bill-list strong,
-.bill-list small {
-  display: block;
-}
-.bill-list strong {
-  font-size: clamp(21px, 2.3vw, 40px);
-  line-height: 1.02;
-}
-.bill-list small,
-.projection figcaption,
-.auditions small {
-  font: normal 0.74rem/1.4 var(--sans);
-  letter-spacing: 0.02em;
-  color: #c7aa94;
-}
-.bill-list small {
-  margin-top: 6px;
-}
-.playbill > p,
-.sounddesk p#sound-note {
-  margin: 20px 0;
-  max-width: 36ch;
-  color: #dfc9b4;
-}
-.hd {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.projection video {
-  background: #100a0c;
-  border: 1px solid #87684f;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-}
-.projection figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 8px;
-}
-.sounddesk {
-  border-top: 1px solid #855d4c;
-  display: grid;
-  grid-template-columns: minmax(220px, 0.77fr) minmax(0, 1.7fr);
-  gap: 5.5%;
-  padding: 34px 0;
-}
-.sounddesk h3 {
-  font-size: clamp(33px, 3vw, 53px);
-  line-height: 1;
-}
-.sounddesk p#sound-note {
-  font-size: 0.95rem;
-  margin: 12px 0;
-}
-.auditions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: center;
-}
-.auditions p {
-  font-size: clamp(22px, 2vw, 34px);
-  margin-bottom: 9px;
-}
-.auditions small {
-  color: #d9a678;
-}
-.auditions audio {
-  width: 100%;
-  height: 37px;
-}
-.screening footer {
-  border-top: 1px solid #65464a;
-  padding-top: 19px;
-}
-:is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) h1 {
+:is([lang='zh'], [lang^='zh-'], [lang='ja'], [lang='hi']) h1 {
   font-size: clamp(60px, 7vw, 128px);
   line-height: 1.04;
   letter-spacing: 0.01em;
 }
-:is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) h1 em {
+:is([lang='zh'], [lang^='zh-'], [lang='ja'], [lang='hi']) h1 em {
   font-style: normal;
   line-height: 1.06;
 }
-:is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) .stagecopy p#action-copy {
+:is([lang='zh'], [lang^='zh-'], [lang='ja'], [lang='hi']) .stagecopy p#action-copy {
   font-family: var(--serif);
   max-width: 19em;
   line-height: 1.65;
 }
-:is([lang='zh'], [lang='zh-CN'], [lang='ja']) .overtitle,
-:is([lang='zh'], [lang='zh-CN'], [lang='ja']) .eyebrow {
+:is([lang='zh'], [lang^='zh-'], [lang='ja']) .overtitle,
+:is([lang='zh'], [lang^='zh-'], [lang='ja']) .eyebrow {
   letter-spacing: 0.14em;
 }
 [lang='hi'] .overtitle,
 [lang='hi'] .eyebrow {
   letter-spacing: 0.06em;
   text-transform: none;
-}
-:is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) .programme-head h2 {
-  letter-spacing: 0.02em;
-  line-height: 1.15;
-}
-.credits {
-  max-width: 900px;
-  margin: auto;
-  padding: 44px 24px;
-  color: var(--paper);
-}
-.credits h1 {
-  font-size: clamp(44px, 6vw, 78px);
-  line-height: 1.03;
-  margin: 25px 0;
-}
-.credits h2 {
-  font-size: 34px;
-  margin: 32px 0 12px;
-}
-.credits a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.credits li {
-  margin: 8px 0;
-}
-.credits p {
-  margin: 15px 0;
 }
 @media (max-width: 720px) {
   .sticky {
@@ -655,13 +483,13 @@ h1 em {
   h1 span:after {
     content: ' ';
   }
-  :is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) h1 {
+  :is([lang='zh'], [lang^='zh-'], [lang='ja'], [lang='hi']) h1 {
     font-size: clamp(46px, 12vw, 76px);
   }
-  :is([lang='zh'], [lang='zh-CN'], [lang='ja']) h1 span:after {
+  :is([lang='zh'], [lang^='zh-'], [lang='ja']) h1 span:after {
     content: '';
   }
-  :is([lang='zh'], [lang='zh-CN'], [lang='ja'], [lang='hi']) .stagecopy p#action-copy,
+  :is([lang='zh'], [lang^='zh-'], [lang='ja'], [lang='hi']) .stagecopy p#action-copy,
   .stagecopy p#action-copy {
     font-size: 1rem;
     max-width: 31ch;
@@ -698,49 +526,6 @@ h1 em {
   }
   .scroll-hint {
     gap: 4px;
-  }
-  .programme,
-  .sounddesk {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .screening {
-    padding: 55px 6vw 40px;
-  }
-  .programme {
-    padding: 16px 0 30px;
-  }
-  .bill-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .bill-list a {
-    grid-template-columns: 9px 1fr;
-    gap: 5px;
-  }
-  .bill-list a > span:last-child {
-    display: none;
-  }
-  .bill-list strong {
-    font-size: 24px;
-  }
-  .playbill > p {
-    margin: 12px 0;
-  }
-  .programme-head {
-    align-items: center;
-  }
-  .auditions {
-    gap: 14px;
-  }
-  .auditions p {
-    font-size: 22px;
-  }
-  .screening footer {
-    gap: 12px;
-  }
-  .backstage-link {
-    font-size: 0.76rem;
   }
 }
 @media (max-width: 460px) {

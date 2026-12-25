@@ -3,15 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title data-en="Last Ferry · Rainlit Glass | Codex Film Studio" data-zh="末班渡船 · 雨街霓虹 | Codex Film Studio" data-ja="最後の渡し船 · 雨に光るネオン | Codex Film Studio" data-hi="आख़िरी नौका · बारिश में चमकता नियॉन | Codex Film Studio">Last Ferry · Rainlit Glass | Codex Film Studio</title>
-    <meta name="description" content="The far bank should wink back. Tonight its lamp is dark. Listen for the old storm bell.">
+    <title data-zh="再倒一杯 · 雨街霓虹 | Codex Film Studio" data-ja="もう一杯 · 雨のネオン | Codex Film Studio" data-hi="एक प्याला और · बारिश में नीयॉन | Codex Film Studio">One More Cup · Rainlit Glass | Codex Film Studio</title>
+    <meta name="description" content="A kettle, an owl and a bright arc of tea, traced in neon across two shop windows.">
     <link rel="icon" href="../../../catalog/mark.svg">
     <link rel="stylesheet" href="../../../catalog/scroll-screening.css">
     <link rel="stylesheet" href="showcase.css">
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
     <script type="module" src="../../../catalog/scroll-screening.mjs"></script>
-    <script type="module" src="../../../catalog/film-screening.mjs"></script>
-  </head>
+    <script type="module" src="../../../catalog/feature.mjs"></script>
+
+</head>
   <body class="neon-tubes">
     <main>
       <section class="journey" aria-label="Rainlit Glass" data-aria-zh="雨街霓虹" data-aria-ja="雨に光るネオン" data-aria-hi="बारिश में चमकता नियॉन">
@@ -22,86 +23,43 @@
           <div class="quayside">
             <div class="signboard">
               <div class="picture">
-                <img id="still" fetchpriority="high" src="media/ferry-still-1.webp" alt="">
+                <img id="still" fetchpriority="high" src="media/cup.webp" alt="">
                 <canvas id="sequence" width="640" height="360" aria-hidden="true"></canvas>
               </div>
             </div>
             <div class="marquee">
-              <p class="pier-name"><i></i><span data-zh="东岸渡口" data-ja="東岸の船着き場" data-hi="पूर्वी घाट">East Landing</span></p>
-              <h1><span data-zh="末班" data-ja="最後の" data-hi="आख़िरी">Last</span><em data-zh="渡船" data-ja="渡し船" data-hi="नौका">Ferry</em></h1>
-              <p class="brief" data-zh="对岸该闪一下灯了。可今晚灯管一直暗着。听，老钟响了。" data-ja="対岸から合図の光が返るはずなのに、今夜は灯りが消えたまま。耳を澄ますと、古い嵐の鐘が聞こえます。" data-hi="दूसरे किनारे की बत्ती को जवाब में चमकना था, पर आज रात वह बुझी है। सुनिए, तूफ़ान की पुरानी घंटी बज रही है।">The far bank should wink back. Tonight its lamp is dark. Listen for the old storm bell.</p><a class="watch" href="#screening" data-zh="观看双片 ↘" data-ja="2本の映画を見る ↘" data-hi="दोनों फ़िल्में देखें ↘">Watch the films ↘</a>
+              <p class="pier-name"><i></i><span data-zh="午夜茶铺" data-ja="真夜中の喫茶店" data-hi="आधी रात की चाय">Midnight tea</span></p>
+              <h1><span data-zh="再倒" data-ja="もう" data-hi="एक प्याला">One More</span> <em data-zh="一杯" data-ja="一杯" data-hi="और">Cup</em></h1>
+              <p class="brief" data-zh="隔壁的小猫头鹰，杯里的茶凉了。壶里剩下的，刚好再倒一杯。" data-ja="お隣のフクロウのお茶が冷めました。ポットに残っているのは、ちょうど一杯分。" data-hi="पड़ोस के उल्लू की चाय ठंडी हो गई। केतली में बस एक प्याला चाय बची है।">Next door, the night owl’s cup has gone cold. The kettle has just enough tea left.</p>
+              <a class="watch" href="#screening" data-zh="观看影片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film ↘</a>
             </div>
-            <div class="sign-caption"><i></i><span id="scene-name">Ferry</span>
+            <div class="sign-caption"><i></i><span id="scene-name">Kettle</span>
             </div>
           </div>
           <div class="journey-foot">
-            <p><span aria-hidden="true">↓</span><span data-zh="滚动穿过夜雨渡口" data-ja="スクロールして雨の船着き場へ" data-hi="घाट के किनारे आगे बढ़ने के लिए स्क्रॉल करें">Scroll along the waterfront</span></p>
+            <p><span aria-hidden="true">↓</span><span data-zh="滚动，倒茶" data-ja="スクロールしてお茶を注ぐ" data-hi="चाय डालने के लिए स्क्रॉल करें">Scroll to pour</span></p>
             <div class="stops" role="group" aria-label="Scroll scenes" data-aria-zh="滚动场景" data-aria-ja="スクロールで見る場面" data-aria-hi="स्क्रॉल वाले दृश्य">
-              <button type="button" data-stop="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="渡船" data-ja="渡し船" data-hi="नौका">Ferry</span></button>
-              <button type="button" data-stop="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="码头" data-ja="波止場" data-hi="घाट">Pier</span></button>
-              <button type="button" data-stop="2" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="老钟" data-ja="古い鐘" data-hi="पुरानी घंटी">Bell</span></button>
-              <button type="button" data-stop="3" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="水面" data-ja="水面" data-hi="पानी">Water</span></button>
+              <button type="button" data-stop="0" data-start="2.25" data-sheet="passage-1.webp" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="茶壶" data-ja="ポット" data-hi="केतली">Kettle</span></button>
+              <button type="button" data-stop="1" data-start="6.45" data-sheet="passage-2.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="夜猫子" data-ja="フクロウ" data-hi="उल्लू">Owl</span></button>
+              <button type="button" data-stop="2" data-start="18.5" data-sheet="passage-3.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="倒茶" data-ja="お茶を注ぐ" data-hi="चाय">Pour</span></button>
+              <button type="button" data-stop="3" data-start="26.9" data-sheet="passage-4.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="雨影" data-ja="雨の影" data-hi="बारिश">Rain</span></button>
             </div>
           </div>
         </div>
       </section>
-      <section id="screening" tabindex="-1" data-film-screening="media/films.json" class="room">
-        <div class="room-title">
-          <h2><span data-zh="渡口今夜放映" data-ja="今夜の船着き場で上映" data-hi="आज रात घाट पर">Tonight at the pier</span></h2>
-          <div data-film-choices>
-          </div>
-        </div>
-        <div class="projector">
-          <div class="screen">
-            <video controls playsinline preload="none" poster="media/ferry.webp"></video>
-          </div>
-          <aside>
-            <p class="meta" data-film-meta></p>
-            <h3 data-film-title>Last Ferry</h3>
-            <p id="synopsis"></p>
-            <p class="transport">
-            <button data-film-play type="button"><span data-zh="播放影片" data-ja="映画を再生" data-hi="फ़िल्म चलाएँ">Play film</span></button><a data-film-download><span data-zh="打开 MP4 ↗" data-ja="MP4を開く ↗" data-hi="MP4 खोलें ↗">Open MP4 ↗</span></a></p>
-            <p data-film-status hidden></p>
-            <h4><span data-zh="章节跳转" data-ja="チャプター選択" data-hi="दृश्य चुनें">Scene selection</span></h4>
-            <div id="chapters">
-            </div>
-          </aside>
-        </div>
-        <div class="companions">
-          <details id="transcript">
-            <summary><span data-zh="英文台词本" data-ja="英語の台本" data-hi="अंग्रेज़ी प्रतिलेख">English transcript</span></summary>
-            <ol></ol>
-          </details>
-          <details id="excerpt">
-            <summary><span data-zh="无声动态片段" data-ja="無音の映像抜粋" data-hi="बिना आवाज़ की झलक">Silent moving excerpt</span></summary>
-            <video muted loop controls playsinline preload="none"></video>
-          </details>
-        </div>
-        <div class="listening">
-          <h3><span data-zh="单听声轨" data-ja="音声トラックを聴く" data-hi="ऑडियो ट्रैक सुनें">Listen to the tracks</span></h3>
-          <div id="tracks">
-          </div>
-          <audio controls preload="none"></audio>
-        </div>
-      </section>
-      <section class="craft">
-        <img loading="lazy" src="media/ferry-still-4.webp" alt="">
-        <div>
-          <h2><span data-zh="熄灯后，玻璃还在" data-ja="灯りが消えてもガラスは残る" data-hi="बत्ती बुझने पर भी काँच रहता है">Glass remembers the dark</span></h2>
-          <p data-zh="沿着亮线往外看。断电后，电极套管、卡扣和招牌背板仍在原地。到了街面，同一块招牌又在流动的积水里碎成光。" data-ja="光る線の周囲を見てください。電源が切れても電極のカバー、留め具、看板の板はそのまま。通りでは同じ看板の光が、流れる水たまりに砕けて映ります。" data-hi="चमकती रेखा के आसपास देखें। बिजली कटने पर भी इलेक्ट्रोड के आवरण, क्लिप और बोर्ड वहीं रहते हैं। सड़क पर उसी बोर्ड का प्रतिबिंब बहते पानी में रोशनी के टुकड़ों में बिखरता है।">Look around the lit line. The sleeves, clips and painted board stay in place when the current cuts out. Down at street level the same sign breaks into light on moving water.</p>
-          <details>
-            <summary><span data-zh="用这个风格拍片" data-ja="このスタイルで映画を作る" data-hi="इस शैली में फ़िल्म बनाएँ">Make a film in this style</span></summary>
-            <film-agent-start style-id="neon-tubes"></film-agent-start>
-          </details>
-          <details>
-            <summary><span data-zh="制作与素材来源" data-ja="クレジットと出典" data-hi="श्रेय और स्रोत">Credits &amp; sources</span></summary>
-            <p data-zh="招牌与场景为原创，玻璃与倒影代码改编自 Lemomo（MIT）。两首 Gemini 配乐分别为《Bell Across the Water》和《Steeped in Midnight》。《末班渡船》将 joedeshon 的桌铃录音降调、叠加，并使用 rubberduck 的金属录音。" data-ja="看板と場面はオリジナル。ガラスと反射のコードはLemomo（MIT）から改変。Google Geminiの楽曲は「Bell Across the Water」と「Steeped in Midnight」。『最後の渡し船』ではjoedeshonの卓上ベル（CC BY 4.0）を低音にして重ね、rubberduckの金属音（CC0）を使用。" data-hi="बोर्ड और दृश्य मौलिक हैं। काँच और प्रतिबिंब का कोड Lemomo (MIT) से लिया गया है। Google Gemini ने Bell Across the Water और Steeped in Midnight की धुनें बनाईं। आख़िरी नौका में joedeshon की डेस्क घंटी (CC BY 4.0) का सुर नीचे करके उसे rubberduck की धातु की रिकॉर्डिंग (CC0) के साथ मिलाया गया है।">Original signs and scenes. Glass and reflection code adapted from Lemomo (MIT). Google Gemini composed Bell Across the Water and Steeped in Midnight. Last Ferry pitches and layers a desk bell by joedeshon (CC BY 4.0) with metal recordings by rubberduck (CC0).</p>
-            <p class="links"><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemomo · MIT</a> · <a href="https://freesound.org/people/joedeshon/sounds/78506/">joedeshon · Desk bell</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx">rubberduck · CC0</a></p>
-          </details>
-        </div>
-      </section>
-      <footer><a class="back" href="../../../?lang=en#library">← <span data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</span></a><a href="#screening"><span data-zh="回到放映区 ↑" data-ja="上映に戻る ↑" data-hi="फ़िल्मों पर लौटें ↑">Return to the films ↑</span></a>
-      </footer>
-    </main>
-  </body>
+
+<studio-screening id="screening" data-film="cup" data-seconds="33"
+  data-title-zh="再倒一杯"
+  data-title-ja="もう一杯"
+  data-title-hi="एक प्याला और"
+  style="--feature-paper: var(--ground); --feature-ink: var(--ink); --feature-accent: var(--accent); --feature-display: var(--display);">
+  <h2 slot="title">One More Cup</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="One More Cup"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/cup.mp4" poster="media/cup.webp">
+    <track kind="captions" srclang="en" label="English" src="media/cup.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="neon-tubes"></film-agent-start>
+</body>
 </html>

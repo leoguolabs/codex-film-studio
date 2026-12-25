@@ -327,28 +327,17 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
   color: var(--ink);
   background: var(--interactive);
 }
-#edition-reel:hover, .edition-choices a:hover { color: var(--accent); }
-.edition-choices {
-  display: grid;
-  margin-block: 18px;
-  gap: 5px;
-  font-size: 14px;
-}
-.edition-choices strong { color: var(--muted); margin-bottom: 5px; }
-.edition-choices a {
-  display: grid;
-  grid-template-columns: 80px 1fr auto;
+#edition-reel:hover, .feature-title:hover { color: var(--accent); }
+.feature-title {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 5px 12px 5px 5px;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 9px;
-  overflow-wrap: anywhere;
+  gap: .6em;
+  min-height: 44px;
+  margin-block: 8px;
   line-height: 1.4;
-  color: var(--ink);
+  overflow-wrap: anywhere;
 }
-.edition-choices img { width: 80px; height: 45px; object-fit: cover; border-radius: 5px; }
+.feature-title span { color: var(--accent); font-size: .8em; }
 .all-styles .library .library-toolbar {
   position: sticky;
   z-index: 4;
@@ -485,6 +474,20 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
   border-radius: 4px;
   white-space: nowrap;
 }
+.all-styles .library .card-actions .card-page {
+  flex: 1 1 8rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  text-align: start;
+}
+.all-styles .library .card-page .play-icon { color: var(--accent); font-size: .85em; }
+.all-styles .library .card-page time {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .all-styles .library .card-actions .card-page:hover { color: var(--accent); }
 .all-styles .library .card-actions .card-compare {
   margin-left: auto;
@@ -503,7 +506,7 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
 .all-styles .library .collection-note > a { border-color: var(--rule); gap: 6px; }
 @supports (grid-template-rows: subgrid) {
   .all-styles .library .style-card { grid-row: span 3; }
-  .all-styles .library .style-card:has(.card-capabilities) { grid-row: span 4; }
+  .all-styles .library .style-card:has(.card-page time) { grid-row: span 2; }
 }
 
 .all-styles .create {
@@ -522,14 +525,47 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
 .all-styles .footer { font-size: 12px; margin-top: 35px; }
 .all-styles .footer :is(p, .footer-links) { font-size: 12px; }
 
-.all-styles .detail-art { background: var(--panel); }
+.all-styles #style-dialog {
+  width: min(670px, calc(100% - 28px));
+  scrollbar-width: thin;
+}
+.all-styles .detail-art { max-height: none; background: var(--panel); }
+.all-styles .detail-copy { padding: clamp(18px, 4vw, 28px); }
+.all-styles .detail-copy h2 { margin-top: 0; }
+.all-styles .detail-description { font-size: 14px; line-height: 1.65; }
+.all-styles .detail-pages {
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 15px;
+}
+.all-styles .detail-section {
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+.all-styles .detail-section summary {
+  cursor: pointer;
+  padding-block: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.all-styles .detail-section .detail-links { margin-block: 10px; }
+.all-styles .detail-section summary::marker { color: var(--accent); }
 .all-styles .detail-copy .capability-facts { margin-block: 18px; }
 .all-styles .detail-copy .detail-pages a {
   min-height: 44px;
+  margin: 0;
+  font-weight: 600;
+  border-radius: 8px;
   color: var(--ink);
   background: var(--interactive);
   border-color: var(--rule);
 }
+.all-styles .detail-copy .detail-pages .primary-page {
+  border: 0;
+  background: none;
+  padding-inline: 0;
+}
+.all-styles .detail-copy .detail-pages a:hover { color: var(--accent); }
 .all-styles dialog { border-radius: 17px; overscroll-behavior: contain; }
 .all-styles .dialog-close { width: 44px; height: 44px; }
 .all-styles #compare-dialog { width: min(910px, calc(100% - 24px)); scrollbar-width: thin; }

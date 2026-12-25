@@ -1,13 +1,13 @@
 @font-face {
   font-family: Instrument;
-  src: url("../../urban-sketch/showcase/art/serif.woff2") format("woff2");
+  src: url('../../urban-sketch/showcase/art/serif.woff2') format('woff2');
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Instrument;
   font-style: italic;
-  src: url("../../impasto/showcase/fonts/instrument.woff2") format("woff2");
+  src: url('../../impasto/showcase/fonts/instrument.woff2') format('woff2');
   font-display: swap;
 }
 :root {
@@ -17,9 +17,9 @@
   --sepia: #695b45;
   --red: #a32f1e;
   --display:
-    Instrument, "Iowan Old Style", Georgia, "Songti SC", "Noto Serif CJK SC",
-    "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif Devanagari", serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    Instrument, 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Hiragino Mincho ProN',
+    'Noto Serif JP', 'Noto Serif Devanagari', serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --pad: clamp(20px, 4.1vw, 76px);
 }
 * {
@@ -30,13 +30,13 @@ body {
   color: var(--ink);
   background: var(--paper);
   font:
-    16px/1.55 "Helvetica Neue",
-    "PingFang SC",
-    "Microsoft YaHei",
-    "Hiragino Sans",
-    "Noto Sans JP",
-    "Noto Sans Devanagari",
-    "Kohinoor Devanagari",
+    16px/1.55 'Helvetica Neue',
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Hiragino Sans',
+    'Noto Sans JP',
+    'Noto Sans Devanagari',
+    'Kohinoor Devanagari',
     sans-serif;
 }
 .lang-switch {
@@ -53,7 +53,7 @@ body {
   line-height: 1.5;
   white-space: nowrap;
 }
-.lang-switch button[aria-pressed="true"] {
+.lang-switch button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -94,8 +94,8 @@ audio:focus-visible {
   top: 8px;
 }
 .journey {
-  height: 330vh;
-  height: 330svh;
+  height: 200vh;
+  height: 200svh;
 }
 .sticky {
   position: sticky;
@@ -105,9 +105,7 @@ audio:focus-visible {
   padding: 0 var(--pad);
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 4% 100%, #dfd3bd60, transparent 58%),
-    var(--paper);
+  background: radial-gradient(ellipse at 4% 100%, #dfd3bd60, transparent 58%), var(--paper);
   isolation: isolate;
 }
 .mast {
@@ -126,7 +124,7 @@ audio:focus-visible {
   gap: 0.7em;
   font:
     600 17px/1 Georgia,
-    "Songti SC",
+    'Songti SC',
     serif;
   letter-spacing: -0.055em;
 }
@@ -134,16 +132,10 @@ audio:focus-visible {
   display: inline-block;
   width: 21px;
   height: 22px;
-  background: repeating-linear-gradient(
-    112deg,
-    transparent 0 3px,
-    var(--red) 3px 5px,
-    transparent 5px 7px
-  );
+  background: repeating-linear-gradient(112deg, transparent 0 3px, var(--red) 3px 5px, transparent 5px 7px);
   clip-path: polygon(18% 0, 100% 0, 80% 72%, 26% 100%, 0 75%);
 }
-.mast nav,
-footer .wrap {
+.mast nav {
   display: flex;
   align-items: center;
   gap: clamp(14px, 2.7vw, 44px);
@@ -175,21 +167,14 @@ footer .wrap {
   align-items: flex-start;
 }
 .series,
-.kicker,
 .story-foot,
 .plate figcaption,
 .annotation,
-.film-switch i,
-.projection figcaption > span,
-.screen-notes a,
-.audition label,
 footer a {
   font: normal 11px/1.4 var(--mono);
   letter-spacing: 0.055em;
 }
-.series,
-.kicker,
-.audition label {
+.series {
   text-transform: uppercase;
 }
 .series {
@@ -213,8 +198,7 @@ figure {
 }
 h1,
 h2,
-h3,
-.foot-name {
+h3 {
   font-family: var(--display);
   font-weight: 400;
 }
@@ -224,12 +208,10 @@ h1 {
   letter-spacing: -0.052em;
 }
 h1 span,
-h1 em,
-.listening h2 > * {
+h1 em {
   display: block;
 }
-h1 em,
-.listening h2 em {
+h1 em {
   color: var(--red);
   font-weight: 400;
 }
@@ -238,13 +220,10 @@ html:lang(zh) h1 {
   letter-spacing: 0.025em;
   line-height: 1.03;
 }
-html:lang(zh) h1 em,
-html:lang(zh) .listening h2 em {
+html:lang(zh) h1 em {
   font-style: normal;
 }
-.lede,
-.sound-copy,
-.screen-notes p {
+.lede {
   max-width: 35ch;
   font-size: clamp(15px, 1.1vw, 20px);
   line-height: 1.65;
@@ -367,12 +346,7 @@ html:lang(zh) .listening h2 em {
   border-top: 1px solid var(--faint);
   height: 17px;
   flex: none;
-  background: repeating-linear-gradient(
-      90deg,
-      #99876b 0 1px,
-      transparent 1px 8px
-    )
-    0 0/100% 4px no-repeat;
+  background: repeating-linear-gradient(90deg, #99876b 0 1px, transparent 1px 8px) 0 0/100% 4px no-repeat;
 }
 .ruler i {
   display: block;
@@ -383,31 +357,12 @@ html:lang(zh) .listening h2 em {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: var(--red);
 }
-.wrap {
-  width: min(1280px, calc(100% - var(--pad) * 2));
-  margin: auto;
-}
-.screening,
-.listening {
+.screening {
   padding: clamp(65px, 9vw, 145px) 0;
 }
 .screening {
   background: #211e18;
   color: #f2eadb;
-}
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 36px;
-}
-.kicker {
-  color: var(--red);
-  margin-bottom: 16px;
-}
-.screening .kicker {
-  color: #e8a184;
 }
 h2 {
   font-size: clamp(48px, 6.2vw, 98px);
@@ -419,144 +374,10 @@ html:lang(zh) h2 {
   line-height: 1.15;
   letter-spacing: 0.02em;
 }
-.film-switch,
-.tracks {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.film-switch button,
-.tracks button {
-  background: none;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  padding: 8px 0;
-  color: inherit;
-  font-size: 14px;
-}
-.film-switch i {
-  color: #d6a58c;
-  margin-right: 6px;
-}
-.film-switch button {
-  color: #c3b7a4;
-}
-.film-switch button[aria-pressed="true"] {
-  color: #fff7e8;
-  border-color: #e8a184;
-}
-.projection video {
-  display: block;
-  width: 100%;
-  max-height: 74vh;
-  aspect-ratio: 16/9;
-  background: #0e0d0a;
-  object-fit: contain;
-}
-.projection figcaption,
-.screen-notes {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  align-items: baseline;
-}
-.projection figcaption {
-  margin: 24px 0 10px;
-}
-.projection h3 {
-  font-size: clamp(32px, 4vw, 64px);
-  line-height: 1.15;
-}
-.projection figcaption > span,
-.screen-notes a {
-  white-space: nowrap;
-  color: #d9c3a1;
-}
-.screen-notes p {
-  max-width: 62ch;
-  color: #ddd1be;
-}
-.extras {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 38px;
-}
-.extras details {
-  border-block: 1px solid #645943;
-  padding: 12px 0;
-}
-.extras summary {
-  cursor: pointer;
-}
-.extras button {
-  display: block;
-  background: none;
-  color: #e9d4b5;
-  border: 0;
-  text-align: left;
-  padding: 6px 0;
-}
-.extras p {
-  margin: 8px 0 11px;
-  color: #dfd3c2;
-}
-.extras time {
-  padding-right: 12px;
-  font: 12px var(--mono);
-  color: #e8a184;
-}
-.sound-grid {
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  gap: 9vw;
-  align-items: center;
-}
-.sound-copy {
-  margin-top: 24px;
-  max-width: 43ch;
-}
-.audition {
-  border-block: 1px solid #89775d;
-  padding: 25px 0;
-}
-.audition label {
-  display: block;
-  color: var(--sepia);
-}
-.audition select {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid var(--faint);
-  background: transparent;
-  font: 26px var(--display);
-  margin: 8px 0 12px;
-  padding: 6px 0;
-}
-.tracks button[aria-pressed="true"] {
-  border-bottom-color: var(--red);
-  color: var(--red);
-}
-#wave {
-  display: block;
-  width: 100%;
-  height: 80px;
-  margin: 6px 0;
-}
 audio {
   display: block;
   width: 100%;
   height: 35px;
-}
-.foot-name {
-  font-size: 27px;
-  margin-right: auto;
-}
-footer .wrap {
-  padding: 26px 0 34px;
-  border-top: 1px solid var(--ink);
-  flex-wrap: wrap;
 }
 footer a {
   letter-spacing: 0;
@@ -600,7 +421,7 @@ footer a {
     display: inline;
   }
   .story h1 span:after {
-    content: " ";
+    content: ' ';
   }
   .story h1 {
     grid-column: 1/-1;
@@ -610,7 +431,7 @@ footer a {
     line-height: 1.1;
   }
   html:lang(zh) .story h1 span:after {
-    content: "";
+    content: '';
   }
   .lede {
     margin-top: 10px;
@@ -652,30 +473,8 @@ footer a {
   .exposure canvas {
     object-position: 51% 50%;
   }
-  .section-head,
-  .projection figcaption,
-  .screen-notes {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .section-head {
-    margin-bottom: 18px;
-  }
-  .extras,
-  .sound-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .screening,
-  .listening {
+  .screening {
     padding: 60px 0;
-  }
-  .foot-name {
-    width: 100%;
-  }
-  footer .wrap {
-    gap: 16px;
   }
   .stock {
     font-size: 14px;
@@ -746,19 +545,6 @@ footer a {
 #next:hover {
   border-color: var(--red);
 }
-.make {
-  border-top: 1px solid var(--faint);
-  padding: 17px 0;
-}
-.make summary {
-  cursor: pointer;
-  font-size: 14px;
-}
-.make film-agent-start {
-  display: block;
-  max-width: 780px;
-  margin: 12px 0;
-}
 @media (max-width: 480px) {
   .mast {
     gap: 8px;
@@ -789,16 +575,20 @@ footer a {
     object-position: center;
   }
 }
-
-.audition .track-label {
-  margin: 1.15rem 0 0;
-  color: #624c39;
-  font-family: Georgia, "Songti SC", serif;
-  font-style: italic;
-}
-
 @media (max-width: 420px) {
-  .mast .brand { font-size: 13px }
-  .mast nav { gap: 7px }
-  .mast .brand-mark { display: none }
+  .mast .brand {
+    font-size: 13px;
+  }
+  .mast nav {
+    gap: 7px;
+  }
+  .mast .brand-mark {
+    display: none;
+  }
+}
+.exposure canvas[data-ready] {
+  opacity: 1;
+}
+.plate figcaption [hidden] {
+  display: none;
 }

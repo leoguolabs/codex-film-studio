@@ -10,8 +10,9 @@
     <link rel="stylesheet" href="showcase.css">
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
     <script type="module" src="../../../catalog/scroll-screening.mjs"></script>
-    <script type="module" src="../../../catalog/film-screening.mjs"></script>
-  </head>
+    <script type="module" src="../../../catalog/feature.mjs"></script>
+
+</head>
   <body class="pixel-rpg">
     <main>
       <section class="journey" aria-label="Cartridge Theatre" data-aria-zh="像素卡带剧场" data-aria-ja="カートリッジ劇場" data-aria-hi="कार्ट्रिज थिएटर">
@@ -26,7 +27,7 @@
               <div class="box-copy">
                 <img class="bell-icon" src="media/handbell.png" alt="">
                 <h1><span data-zh="雾" data-ja="霧の" data-hi="कोहरे की">The Fog</span><em data-zh="钟" data-ja="鐘" data-hi="घंटी">Bell</em></h1>
-                <p class="brief" data-zh="绞盘卡死，渡船还在雾里。玛拉握着手槌，还记得该怎样给船报信。" data-ja="巻き上げ機が動かず、渡し船は霧の中。マラは木槌を手に、船に合図を送る方法を思い出します。" data-hi="चरखी जाम है और नौका अब भी कोहरे में है। मारा के हाथ में हथौड़ा है और उसे संकेत देना अब भी याद है।">A hand striker, a jammed winch and a ferry somewhere in the fog. Mara still remembers the signal.</p><a class="watch" href="#screening" data-zh="观看双片 ↘" data-ja="2本の映画を見る ↘" data-hi="दोनों फ़िल्में देखें ↘">Watch the films ↘</a>
+                <p class="brief" data-zh="绞盘卡死，渡船还在雾里。玛拉握着手槌，还记得该怎样给船报信。" data-ja="巻き上げ機が動かず、渡し船は霧の中。マラは木槌を手に、船に合図を送る方法を思い出します。" data-hi="चरखी जाम है और नौका अब भी कोहरे में है। मारा के हाथ में हथौड़ा है और उसे संकेत देना अब भी याद है।">A hand striker, a jammed winch and a ferry somewhere in the fog. Mara still remembers the signal.</p><a class="watch" href="#screening" data-zh="观看影片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film ↘</a>
               </div>
               <div class="game">
                 <div class="game-edge"><i></i><span>CARTRIDGE THEATRE</span><i></i>
@@ -43,71 +44,27 @@
           <div class="journey-foot">
             <p><span aria-hidden="true">↓</span><span data-zh="滚动敲响雾钟" data-ja="スクロールして霧鐘を鳴らす" data-hi="घंटी बजाने के लिए स्क्रॉल करें">Scroll to ring the bell</span></p>
             <div class="stops" role="group" aria-label="Scroll scenes" data-aria-zh="滚动场景" data-aria-ja="スクロールで見る場面" data-aria-hi="स्क्रॉल वाले दृश्य">
-              <button type="button" data-stop="0" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="码头" data-ja="波止場" data-hi="घाट">Quay</span></button>
-              <button type="button" data-stop="1" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="领航卡" data-ja="水先案内カード" data-hi="मार्गदर्शन कार्ड">Pilot card</span></button>
-              <button type="button" data-stop="2" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="钟楼" data-ja="鐘楼" data-hi="घंटाघर">Tower</span></button>
-              <button type="button" data-stop="3" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="手槌" data-ja="鐘" data-hi="घंटी">Bell</span></button>
+              <button type="button" data-stop="0" data-start="3.7" data-sheet="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-1.webp" data-still="media/bell-still-1.webp" aria-pressed="true"><i aria-hidden="true"></i><span data-zh="码头" data-ja="波止場" data-hi="घाट">Quay</span></button>
+              <button type="button" data-stop="1" data-start="12" data-sheet="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-2.webp" data-still="media/bell-still-2.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="领航卡" data-ja="水先案内カード" data-hi="मार्गदर्शन कार्ड">Pilot card</span></button>
+              <button type="button" data-stop="2" data-start="39" data-sheet="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-3.webp" data-still="media/bell-still-3.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="钟楼" data-ja="鐘楼" data-hi="घंटाघर">Tower</span></button>
+              <button type="button" data-stop="3" data-start="42.7" data-sheet="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell-cut-4.webp" data-still="media/bell-still-4.webp" aria-pressed="false"><i aria-hidden="true"></i><span data-zh="手槌" data-ja="鐘" data-hi="घंटी">Bell</span></button>
             </div>
           </div>
         </div>
       </section>
-      <section id="screening" tabindex="-1" data-film-screening="media/films.json" class="room">
-        <div class="room-title">
-          <h2><span data-zh="选择一盘卡带" data-ja="カートリッジを選ぶ" data-hi="कार्ट्रिज चुनें">Select a cartridge</span></h2>
-          <div data-film-choices>
-          </div>
-        </div>
-        <div class="projector">
-          <div class="screen">
-            <video controls playsinline preload="none" poster="media/bell.webp"></video>
-          </div>
-          <aside>
-            <p class="meta" data-film-meta></p>
-            <h3 data-film-title>The Fog Bell</h3>
-            <p id="synopsis"></p>
-            <p class="transport">
-            <button data-film-play type="button"><span data-zh="播放影片" data-ja="映画を再生" data-hi="फ़िल्म चलाएँ">Play film</span></button><a data-film-download><span data-zh="打开 MP4 ↗" data-ja="MP4を開く ↗" data-hi="MP4 खोलें ↗">Open MP4 ↗</span></a></p>
-            <p data-film-status hidden></p>
-            <h4><span data-zh="章节跳转" data-ja="チャプター選択" data-hi="दृश्य चुनें">Scene selection</span></h4>
-            <div id="chapters">
-            </div>
-          </aside>
-        </div>
-        <div class="companions">
-          <details id="transcript">
-            <summary><span data-zh="英文台词本" data-ja="英語の台本" data-hi="अंग्रेज़ी प्रतिलेख">English transcript</span></summary>
-            <ol></ol>
-          </details>
-          <details id="excerpt">
-            <summary><span data-zh="无声动态片段" data-ja="無音の映像抜粋" data-hi="बिना आवाज़ की झलक">Silent moving excerpt</span></summary>
-            <video muted loop controls playsinline preload="none"></video>
-          </details>
-        </div>
-        <div class="listening">
-          <h3><span data-zh="单听声轨" data-ja="音声トラックを聴く" data-hi="ऑडियो ट्रैक सुनें">Listen to the tracks</span></h3>
-          <div id="tracks">
-          </div>
-          <audio controls preload="none"></audio>
-        </div>
-      </section>
-      <section class="craft">
-        <img loading="lazy" src="media/bell-still-2.webp" alt="">
-        <div>
-          <h2><span data-zh="钟响处，颜色回来" data-ja="鐘が鳴ると色が戻る" data-hi="घंटी बजते ही रंग लौटते हैं">Colour at the point of contact</span></h2>
-          <p data-zh="港口起初只有蓝灰色。童年的领航卡只用了四阶橄榄绿。手槌碰上钟，金色漫过钟楼，芯片配乐里也添回一个音。" data-ja="港は青みがかった灰色で始まり、幼い頃の水先案内カードには4段階のオリーブ色だけが使われます。木槌が鐘に当たると、金色が鐘楼に広がり、チップチューンに一音が戻ります。" data-hi="शुरू में बंदरगाह नीला-स्लेटी है। बचपन के मार्गदर्शन कार्ड में जैतूनी हरे के चार रंग हैं। हथौड़ा घंटी से टकराता है, तो घंटाघर पर सुनहरा रंग छा जाता है और चिप संगीत में एक सुर लौट आता है।">The harbour starts in blue-grey. A childhood pilot card fits into four olive tones. When the hand striker meets the bell, gold crosses the tower and a note rejoins the chip score.</p>
-          <details>
-            <summary><span data-zh="用这个风格拍片" data-ja="このスタイルで映画を作る" data-hi="इस शैली में फ़िल्म बनाएँ">Make a film in this style</span></summary>
-            <film-agent-start style-id="pixel-rpg"></film-agent-start>
-          </details>
-          <details>
-            <summary><span data-zh="制作与素材来源" data-ja="クレジットと出典" data-hi="श्रेय और स्रोत">Credits &amp; sources</span></summary>
-            <p data-zh="两片的港口故事、角色像素画和芯片编曲均为原创，英文配音使用 Kokoro。索引色绘图和点阵文字工具源自 Lemomo 以 MIT 许可发布的 Lemo-Opuscar。" data-ja="港の物語、スプライト、チップチューンはオリジナル。英語音声はKokoroを使用。インデックスカラーの作画とビットマップ文字のツールは、LemomoのMITライセンス版Lemo-Opuscarに由来します。" data-hi="बंदरगाह की कहानियाँ, स्प्राइट और चिप संगीत मौलिक हैं। अंग्रेज़ी आवाज़ों के लिए Kokoro का इस्तेमाल हुआ है। इंडेक्स्ड रंगों और बिटमैप अक्षरों के टूल, Lemomo के MIT-लाइसेंस वाले Lemo-Opuscar पर आधारित हैं।">Original harbour stories, sprites and chip arrangements. English voices use Kokoro. The indexed drawing and bitmap lettering toolkit derives from Lemomo’s MIT-licensed Lemo-Opuscar.</p>
-            <p class="links"><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar · MIT</a></p>
-          </details>
-        </div>
-      </section>
-      <footer><a class="back" href="../../../?lang=en#library">← <span data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</span></a><a href="#screening"><span data-zh="回到放映区 ↑" data-ja="上映に戻る ↑" data-hi="फ़िल्मों पर लौटें ↑">Return to the films ↑</span></a>
-      </footer>
-    </main>
-  </body>
+
+<studio-screening id="screening" data-film="bell" data-seconds="54"
+  data-title-zh="雾钟"
+  data-title-ja="霧鐘"
+  data-title-hi="धुंध की घंटी"
+  style="--feature-paper: var(--ground); --feature-ink: var(--ink); --feature-accent: var(--accent); --feature-display: var(--display);">
+  <h2 slot="title">The Fog Bell</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="The Fog Bell"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell.mp4" poster="media/bell.webp">
+    <track kind="captions" srclang="en" label="English" src="media/bell.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="pixel-rpg"></film-agent-start>
+</body>
 </html>

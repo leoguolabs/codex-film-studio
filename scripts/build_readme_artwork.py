@@ -70,6 +70,14 @@ def fit_font(draw, text, path, size, width, index=0):
     return font
 
 
+def retained_frame(record):
+    """Fit the whole selected frame on the preview canvas regardless of source resolution."""
+    with Image.open(ROOT / record['image']) as decoded:
+        if decoded.width * 9 != decoded.height * 16:
+            raise ValueError(f"Expected a 16:9 frame or strip for {record['style']}")
+        return decoded.convert('RGB').resize((1440, 810), Image.Resampling.LANCZOS)
+
+
 def preview(source, entry, ordinal, language, fonts):
     image = Image.new('RGB', (1440, 910), PAPER)
     image.paste(source, (0, 0))
@@ -279,13 +287,7 @@ def main():
         raise ValueError(f'No retained film frame for style: {args.style}')
     if args.covers is not None:
         cover_langs = args.covers or ['en', 'zh', LANGUAGE, 'ja', 'hi']
-        sources = []
-        for _, entry in entries[:6]:
-            with Image.open(ROOT / records[entry['id']]['image']) as decoded:
-                source = decoded.convert('RGB')
-            if source.size != (1440, 810):
-                raise ValueError(f"Unexpected source frame dimensions: {entry['id']}")
-            sources.append(source)
+        sources = [retained_frame(records[entry['id']]) for _, entry in entries[:6]]
         for language in cover_langs:
             cover(sources, language, fonts).save(ART / f'cover-{language}.png', optimize=True)
         print(f"Updated covers: {', '.join(cover_langs)}.")
@@ -294,11 +296,9 @@ def main():
     sources = []
     for ordinal, entry in entries:
         record = records[entry['id']]
-        with Image.open(ROOT/record['image']) as decoded:
-            source = decoded.convert('RGB')
-        if source.size != (1440, 810):
-            raise ValueError(f"Unexpected source frame dimensions: {entry['id']}")
-        sources.append(source)
+        source = retained_frame(record)
+        if len(sources) < 6:
+            sources.append(source)
         (ART/'previews').mkdir(exist_ok=True)
         for language in ('en', 'zh'):
             preview(source, entry, ordinal, language, fonts).save(ART/f'previews/{entry["id"]}.{language}.jpg', quality=94, subsampling=0)

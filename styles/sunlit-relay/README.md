@@ -1,7 +1,6 @@
 # Sunlit Card Relay
 
-[Explore the interactive desk and screen both films](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [中文展映页](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)
-
+[First in Line](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en) · [排在最前面](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=zh)
 
 Lay a real route over a pale dotted mat on an oak desk. Give each station a paper thickness and a legible printed interface whose state changes when the travelling object arrives. Frame a complete handheld interface, a broad work slip and a taller tool from different angles. Leave a clear front pocket for the final title. Add two or three incidental desk objects at the margins so low angles reveal their parallax.
 

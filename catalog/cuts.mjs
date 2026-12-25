@@ -113,13 +113,19 @@ async function mountCut(host, link) {
   const second = catalog.styles.find(style => style.id === nextId);
   const destination = second.landing ?? second.showcases[0];
   host.innerHTML = `
-    <div class="cut-player"></div>
     <div class="cut-caption">
       <span class="cut-kicker"></span>
       <a class="cut-next"></a>
+    </div>
+    <button type="button" class="cut-toggle" aria-expanded="false" aria-controls="cut-preview"></button>
+    <div id="cut-preview" hidden>
+      <div class="cut-player"></div>
       <a class="cut-all"></a>
     </div>`;
-  const player = await cutPlayer(host.querySelector('.cut-player'), first, second);
+  const toggle = host.querySelector('.cut-toggle');
+  const preview = host.querySelector('#cut-preview');
+  let player;
+  let pending;
   const next = host.querySelector('.cut-next');
   const all = host.querySelector('.cut-all');
   function localize() {
@@ -128,7 +134,7 @@ async function mountCut(host, link) {
     const name = entry => entry['name_' + code] || entry.name;
     const url = new URL(destination.page, root);
     url.searchParams.set('lang', code);
-    if (destination.anchor) url.hash = destination.anchor;
+    toggle.textContent = text[0];
     next.href = url.href;
     next.textContent = name(second) + ' ↗';
     const home = new URL(document.querySelector('script[data-library]').dataset.library, location.origin);
@@ -140,20 +146,40 @@ async function mountCut(host, link) {
     all.textContent = text[4] + ' →';
     host.querySelector('.cut-kicker').textContent = text[1];
     host.setAttribute('aria-label', text[0] + ' · ' + name(first) + ' → ' + name(second));
-    player.localize();
+    player?.localize();
   }
   localize();
   host.dataset.ready = '';
   new MutationObserver(localize).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-  document.addEventListener('visibilitychange', () => { if (document.hidden) player.stop(); });
-  // One pass when the spread comes into view. A manual seek always wins.
-  let firstView = true;
+
+  // Only load the canvas on request. The film should be the only moving image
+  // when somebody scrolls down to play it.
+  async function showPreview(show) {
+    preview.hidden = !show;
+    toggle.setAttribute('aria-expanded', String(show));
+    if (!show) return player?.stop();
+    if (!pending) {
+      pending = cutPlayer(host.querySelector('.cut-player'), first, second);
+    }
+    try {
+      player = await pending;
+    } catch {
+      // The link to the desk still works if either preview image is unavailable.
+      host.querySelector('.cut-player').hidden = true;
+      return;
+    }
+    if (preview.hidden) return;
+    player.localize();
+    preview.scrollIntoView({block:'nearest', behavior:'instant'});
+    if (player.untouched && !matchMedia('(prefers-reduced-motion: reduce)').matches) player.toggle();
+  }
+  toggle.addEventListener('click', () => showPreview(preview.hidden));
+  link.addEventListener('click', () => showPreview(true));
+  if (location.hash === '#style-transition') showPreview(true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) player?.stop(); });
   const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return player.stop();
-    if (entry.intersectionRatio < .45) return;
-    if (firstView && player.untouched && !matchMedia('(prefers-reduced-motion: reduce)').matches) player.toggle();
-    firstView = false;
-  }, {threshold: [0, .45]});
+    if (!entry.isIntersecting) player?.stop();
+  });
   observer.observe(host);
   link.hidden = false;
 }

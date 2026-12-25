@@ -9,6 +9,7 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_STUDIO = "https://codexfilmstudio.top/"
 IGNORE = shutil.ignore_patterns(
     "node_modules", ".venv", "media", "review", "reference", "__pycache__", "*.pyc", ".DS_Store")
 
@@ -117,7 +118,7 @@ def create(name, style, root=ROOT, output=None):
             text = project_text(path.read_text())
             if path.parent == style_root:
                 text = re.sub(r'\]\((showcase/[^)]+)\)',
-                              lambda m: f'](https://leoguolabs.github.io/codex-film-studio/styles/{style}/{m[1]})', text)
+                              lambda m: f']({PUBLIC_STUDIO}styles/{style}/{m[1]})', text)
             (destination / target).write_text(text, encoding="utf-8")
         else:
             (destination / target).parent.mkdir(parents=True, exist_ok=True)
@@ -128,6 +129,10 @@ def create(name, style, root=ROOT, output=None):
         html = page.read_text(encoding="utf-8")
         catalog_url = Path(os.path.relpath(root / "catalog", source)).as_posix()
         html = html.replace(f'"{catalog_url}/', '"catalog/')
+        # The independent project contains the player but no copy of the library homepage.
+        home = Path(os.path.relpath(root / "index.html", source)).as_posix()
+        html = html.replace(f'href="{home}"', f'href="{PUBLIC_STUDIO}"')
+        html = html.replace(f'href="{home}#library"', f'href="{PUBLIC_STUDIO}#library"')
         page.write_text(html, encoding="utf-8")
     if preset := entry.get("transition"):
         (destination / "transition.json").write_text(

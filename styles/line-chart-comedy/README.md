@@ -4,12 +4,11 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
 The [style guide](STYLE.md) describes an animated chart interface with expressive endpoint tokens, event cards and comic accents. The [starter](starter/) supplies an empty input contract and generic frame-review/encoder-coordination tools.
 
-Explore the [independent style page](https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html), with bilingual copy, an interactive motion study and a reusable authoring path. The motion study is schematic; the page separately links released films. The blank starter contains no subject data.
+[Eight Economies, 1950–2026](https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=en) · [八个经济体，1950–2026](https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh)
 
-Status: **renderer-ready**. A new production must author its data transformation, narration, chart events, camera plan and score using the included renderer. Published films and local original-source bundles are recorded separately from this blank package.
+Status: **renderer-ready**. A new production must author its data transformation, narration, chart events, camera plan and score using the included renderer.
 
 Create an external working copy through the repository's normal style entrypoint when that workflow is requested. Independent productions may use their own renderer and preserve only their general lessons here.
 

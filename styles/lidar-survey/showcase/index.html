@@ -1,62 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LiDAR Survey: point clouds, canopy peeling, raking-lit terrain and measured sections. Explore the bilingual film style and interactive study from Codex Film Studio.">
-  <meta name="theme-color" content="#080f12">
-  <title>LiDAR Survey — Codex Film Studio</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Explore the layers of a synthetic landscape and watch The Height of a Forest." name="description"/>
+<meta content="#080f12" name="theme-color"/>
+<title data-zh="一片森林的高度 · LiDAR Survey · Codex Film Studio" data-ja="森の高さ · LiDAR Survey · Codex Film Studio" data-hi="जंगल की ऊँचाई · LiDAR Survey · Codex Film Studio">The Height of a Forest · LiDAR Survey · Codex Film Studio</title>
+<link href="showcase.css" rel="stylesheet"/>
 
-  <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="../../../catalog/film-screening.css">
-  <script type="module" src="../../../catalog/film-screening.mjs"></script>
+
+
+<script src="../../../catalog/agent-start.mjs" type="module"></script>
+<link href="../../../catalog/studio-header.css" rel="stylesheet"/>
+<link href="../../../catalog/brand/studio-logo.svg" rel="icon" type="image/svg+xml"/><link href="../../../catalog/brand.css" rel="stylesheet"/>
+  <script type="module" src="../../../catalog/feature.mjs"></script>
+  <script type="module" src="../../../catalog/exhibit.mjs"></script>
   <script type="module" src="showcase.mjs"></script>
-<script type="module" src="../../../catalog/agent-start.mjs"></script>
-<link rel="stylesheet" href="../../../catalog/studio-header.css">
-<link rel="icon" href="../../../catalog/brand/studio-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../catalog/brand.css">
 </head>
 <body>
-  <a class="skip" href="#films" data-i18n="skip">Skip to the films</a>
-  <header class="masthead studio-has-x studio-page-header">
-    <a class="brand studio-brand-lockup" href="/" data-home aria-label="Codex Film Studio — All styles / 全部风格"><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span>CODEX<br>FILM STUDIO</span></a>
-    <nav aria-label="Main navigation" data-aria="navigation"><a href="#study" data-i18n="navStudy">The style</a><a href="#make" data-i18n="navMake">Make a film</a><a href="../../../index.html#library" data-home data-i18n="allStyles">All styles ↗</a></nav>
-    <div class="studio-header-actions"><div class="languages" role="group" aria-label="Page language" data-aria="language"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button><button type="button" data-language="ja" aria-pressed="false" lang="ja">日本語</button><button type="button" data-language="hi" aria-pressed="false" lang="hi">हिन्दी</button></div><a class="studio-x-link" href="https://x.com/LeoGuoLabs" target="_blank" rel="noopener noreferrer" aria-label="@LeoGuoLabs on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg><span>@LeoGuoLabs</span></a><a class="studio-github-link" href="https://github.com/leoguolabs/codex-film-studio" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-top"><p class="eyebrow"><span data-i18n="styleName">LiDAR Survey</span></p><span class="discipline" data-i18n="discipline">POINTS → SURFACE → EVIDENCE</span></div>
-      <div class="hero-body"><h1 id="title" data-i18n="title">Read the<br><em>hidden ground.</em></h1><div class="hero-intro"><span class="cross" aria-hidden="true">+</span><p data-i18n="intro">A landscape, one return at a time. Peel away the canopy. Follow a surface into the light. Let the place reveal its shape.</p><a class="text-link" href="#films" data-i18n="explore">Watch the films ↓</a></div></div>
-    </section>
-    <section class="final-screening" id="films" data-film-screening="media/films.json" aria-labelledby="final-film-title">
-      <div class="film-heading"><div><p class="film-kicker" data-film-en="LIDAR SURVEY / THE FINISHED FILM" data-film-zh="最终成片" data-film-ja="LIDAR測量 / 完成映像" data-film-hi="लिडार सर्वेक्षण / तैयार फ़िल्म">THE FINISHED FILM</p><h2 id="final-film-title" data-film-title>Watch the finished film.</h2></div><p class="film-meta" data-film-meta></p></div>
-      <div class="film-choices" data-film-choices role="group" aria-label="Films / 影片" hidden></div>
-      <div class="film-stage"><video id="final-film" controls playsinline preload="metadata" poster="media/film-01.jpg" src="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/lidar-survey-film-01.mp4" aria-label="Finished film / 最终成片"></video></div>
-      <div class="film-actions"><button type="button" class="film-play" data-film-play data-film-en="▶ Play film" data-film-zh="▶ 播放成片" data-film-ja="▶ 映画を再生" data-film-hi="▶ फ़िल्म चलाएँ">▶ Play film</button><a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/lidar-survey-film-01.mp4" data-film-download download data-film-en="Download MP4 ↗" data-film-zh="下载 MP4 ↗" data-film-ja="MP4をダウンロード ↗" data-film-hi="MP4 डाउनलोड करें ↗">Download MP4 ↗</a><a href="media/credits.html" data-film-en="Film credits ↗" data-film-zh="影片来源与鸣谢 ↗" data-film-ja="クレジット情報 ↗" data-film-hi="फ़िल्म श्रेय ↗">Film credits ↗</a><a class="study-jump" href="#study" data-film-en="Explore the interactive study ↓" data-film-zh="探索交互演示 ↓" data-film-ja="インタラクティブ習作を見る ↓" data-film-hi="इंटरैक्टिव अध्ययन देखें ↓">Explore the interactive study ↓</a></div>
-      <p class="film-status" data-film-status role="status" hidden></p>
-    </section>
-    <section class="study" id="study" aria-labelledby="study-title">
-      <div class="study-bar"><h2 id="study-title" data-i18n="studyTitle">THE SURVEY WINDOW</h2><span data-i18n="studyType">SYNTHETIC STYLE STUDY / 20 SEC / SILENT</span></div>
-      <div class="viewport"><img class="fallback" src="preview.en.svg" alt="Synthetic terrain illustrated with muted green points and an amber section" data-preview><canvas id="cloud" width="1440" height="720" role="img" aria-label="Synthetic terrain: a point cloud, canopy removal, surface reveal and section. Use the controls below to explore." data-aria="canvas"></canvas><div class="instrument top-left"><span data-i18n="instrument">LIDAR / MATERIAL LAB</span><strong id="phase-label">01 / RETURNS</strong></div><div class="instrument top-right"><span data-i18n="dataLabel">DATA TYPE</span><strong data-i18n="synthetic">SYNTHETIC</strong></div><div class="orientation" aria-hidden="true"><span>N</span><svg viewBox="0 0 40 50"><path d="M20 45V10M12 18l8-8 8 8M6 38h28"/></svg></div><div class="viewport-note" data-i18n="viewportNote">FORM & MOTION ONLY · NO REAL-WORLD MEASUREMENTS</div></div>
-      <div class="transport"><button id="play" type="button" aria-label="Play study" data-i18n="play">Play study ▷</button><button id="restart" type="button" aria-label="Restart study" data-aria="restart">↺</button><label class="sr-only" for="seek" data-i18n="timeline">Study timeline</label><input id="seek" type="range" min="0" max="20" step="0.01" value="3.5"><output id="time" for="seek">00:03 / 00:20</output></div>
-      <div class="chapters" role="group" aria-label="Study chapters" data-aria="chapters"><button data-chapter="0" aria-pressed="true"><small>01 / 00:02</small><span data-i18n="chapter0">Enter the returns</span></button><button data-chapter="1" aria-pressed="false"><small>02 / 00:06</small><span data-i18n="chapter1">Peel the canopy</span></button><button data-chapter="2" aria-pressed="false"><small>03 / 00:10</small><span data-i18n="chapter2">Resolve a surface</span></button><button data-chapter="3" aria-pressed="false"><small>04 / 00:14</small><span data-i18n="chapter3">Take a section</span></button><button data-chapter="4" aria-pressed="false"><small>05 / 00:18</small><span data-i18n="chapter4">Return the context</span></button></div>
-      <div class="study-caption"><p id="phase-description">Fixed points and a moving camera make volume legible. Colour separates the ground from the canopy.</p><p data-i18n="studyNote">An original procedural study of this style. The terrain and vegetation are synthetic; this is not a survey of a real place.</p></div>
-      <noscript><p class="noscript">Enable JavaScript for the interactive study. The static preview, style guide and creation instructions remain available.</p></noscript>
-    </section>
-    <section class="grammar" id="language" aria-labelledby="grammar-title">
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="grammarEyebrow">01 / THE VISUAL LANGUAGE</p><h2 id="grammar-title" data-i18n="grammarTitle">Quiet field.<br>Precise reveal.</h2></div><p data-i18n="grammarIntro">The camera discovers the space. A plane separates its layers. A single reading gives the image a reason to hold.</p></div>
-      <div class="principles"><article><span class="rule-number">01</span><h3 data-i18n="rule1Title">Keep the returns honest.</h3><p data-i18n="rule1">In a survey film, each point stays at its measured position. Sparse areas and missing returns are part of the evidence.</p></article><article><span class="rule-number">02</span><h3 data-i18n="rule2Title">Make a layer do the work.</h3><p data-i18n="rule2">A scan front, a descending canopy cut, a surface in raking light. Each transition explains a spatial relationship.</p></article><article><span class="rule-number">03</span><h3 data-i18n="rule3Title">Hold one reading.</h3><p data-i18n="rule3">Use a hairline section and an anchored label. Keep the source and method close to the number; label any display exaggeration.</p></article></div>
-      <div class="palette"><div style="--swatch:#080f12"><i></i><span data-i18n="swatch0">The field</span><small>#080F12</small></div><div style="--swatch:#659b83"><i></i><span data-i18n="swatch1">The returns</span><small>#659B83</small></div><div style="--swatch:#bdb5a6"><i></i><span data-i18n="swatch2">The surface</span><small>#BDB5A6</small></div><div style="--swatch:#d4fff0"><i></i><span data-i18n="swatch3">The front</span><small>#D4FFF0</small></div><div style="--swatch:#ffb347"><i></i><span data-i18n="swatch4">The reading</span><small>#FFB347</small></div></div>
-    </section>
-    <section class="make" id="make" aria-labelledby="make-title">
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="makeEyebrow">02 / MAKE IT YOURS</p><h2 id="make-title" data-i18n="makeTitle">Your place.<br>A new perspective.</h2></div><p data-i18n="makeIntro">Bring a site, a question and a survey. Shape a film around what the data can actually show.</p></div>
-      <a class="repository" href="https://github.com/leoguolabs/codex-film-studio"><span><small data-i18n="repoLabel">GET THE PROJECT ON GITHUB</small><strong>codex-film-studio</strong></span><span aria-hidden="true">↗</span></a>
-      <film-agent-start style-id="lidar-survey"><p>Open this repository in your coding Agent and describe your film. / 在 Agent 中打开仓库，描述你想制作的影片。</p><blockquote>Use the lidar-survey style to make a film about [subject]. Handle project setup, production and review, then deliver the MP4 and editable project. / 请用 lidar-survey 风格制作关于[主题]的视频，自动完成项目创建、制作与检查，交付 MP4 和可编辑工程。</blockquote></film-agent-start>
-      <div class="prompt"><p class="eyebrow" data-i18n="promptEyebrow">TRY THIS IN CODEX</p><blockquote data-i18n="prompt">Make a LiDAR Survey film about a place and survey dataset I provide. Use measured points, a deliberate canopy peel, a raking-lit surface and one clear section. Explain what the evidence supports. Keep camera, narration and sound on one timeline, then inspect and refine the result.</blockquote><a href="../prompt.txt" data-i18n="fullPrompt">Open the reusable prompt ↗</a></div>
-      <p class="package-note" data-i18n="packageNote">Included: a style guide, a blank survey-and-timeline contract and shared production methods. Each new film needs its own dataset, renderer and soundtrack.</p>
-    </section>
-    <section class="notes" id="notes" aria-labelledby="notes-title"><div class="section-heading"><div><p class="eyebrow" data-i18n="notesEyebrow">03 / INSIDE THE STUDIO</p><h2 id="notes-title" data-i18n="notesTitle">From a return<br>to a reason.</h2></div></div><div class="principles"><article><span class="rule-number">A</span><h3 data-i18n="note1Title">Establish the ground.</h3><p data-i18n="note1">Record the source, survey date, permission, classification, units and coordinate systems. Separate measured features from interpretation.</p></article><article><span class="rule-number">B</span><h3 data-i18n="note2Title">One shared clock.</h3><p data-i18n="note2">Plan the orbit, cutting plane, labels, quiet interval and reveal together. Fine ticks and soft sweeps give a spatial transition a sound.</p></article><article><span class="rule-number">C</span><h3 data-i18n="note3Title">Review at the output size.</h3><p data-i18n="note3">Inspect point clarity, occlusion, label holds and camera motion in the encoded film. Listen to narration and mix separately.</p></article></div><div class="links"><a href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/lidar-survey/starter" data-i18n="starter">Explore the starter ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/DIRECTOR.md" data-i18n="director">Director’s guide ↗</a><a href="https://github.com/leoguolabs/codex-film-studio/blob/main/TECHNIQUE.md" data-i18n="production">Production guide ↗</a></div></section>
-    <section class="credits" aria-labelledby="credits-title"><p class="eyebrow" data-i18n="creditsEyebrow">04 / REFERENCES & CREDITS</p><h2 id="credits-title" data-i18n="creditsTitle">A language of looking closer.</h2><p data-i18n="creditsBody">Inspired by the LiDAR Survey visual grammar in LemoLab / Lemomo’s lemo-opuscar: fixed returns, class peeling, continuous camera movement and fine measurements. This page’s interactive study and terrain are independently authored.</p><div class="links"><a href="https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/lidar-survey" data-i18n="reference">Explore the original style & film ↗</a><a href="../PROVENANCE.md" data-i18n="provenance">Provenance & licenses ↗</a><a href="../UPSTREAM-LICENSE.txt">LemoLab · MIT</a></div><p class="font-note" data-i18n="fontNote">Self-hosted Barlow Condensed by the Barlow Project Authors and IBM Plex Mono by IBM, under the SIL Open Font License.</p><div class="links font-links"><a href="fonts/OFL-barlowcondensed.txt">Barlow Condensed · OFL</a><a href="fonts/OFL-ibmplexmono.txt">IBM Plex Mono · OFL</a></div></section>
-  </main>
-  <footer><a class="brand studio-brand-lockup" href="../../../index.html" data-home><img class="studio-brand-logo" src="../../../catalog/brand/studio-logo.svg" alt="" width="48" height="48" aria-hidden="true"><span class="studio-brand-name">CODEX FILM STUDIO</span></a><span data-i18n="footer">A visual language for your next film.</span><a href="https://x.com/LeoGuoLabs">@LeoGuoLabs ↗</a><a href="../../../index.html#library" data-home data-i18n="allStyles">All styles ↗</a></footer>
+<a class="skip" data-en="Skip to the film" data-hi="सीधे फ़िल्म पर जाएँ" data-ja="本編へ" data-zh="跳到影片" href="#screening">Skip to the film</a>
+<header class="masthead studio-has-x studio-page-header">
+<a aria-label="Codex Film Studio — All styles / 全部风格" class="brand studio-brand-lockup" data-home="" href="../../../index.html"><img alt="" aria-hidden="true" class="studio-brand-logo" height="48" src="../../../catalog/brand/studio-logo.svg" width="48"/><span>CODEX<br/>FILM STUDIO</span></a>
+<nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-hi="मुख्य नेविगेशन" data-aria-ja="メインナビゲーション" data-aria-zh="主导航"><a data-en="All styles ↗" data-hi="सभी शैलियाँ ↗" data-home="" data-ja="すべてのスタイル ↗" data-library="" data-zh="全部风格 ↗" href="../../../index.html#library">All styles ↗</a></nav>
+<div class="studio-header-actions"><div aria-label="Page language" class="languages" data-aria-en="Page language" data-aria-hi="पृष्ठ भाषा" data-aria-ja="表示言語" data-aria-zh="页面语言" role="group"><button aria-pressed="true" data-lang="en" lang="en" type="button">EN</button><button aria-pressed="false" data-lang="zh" lang="zh-CN" type="button">中文</button><button aria-pressed="false" data-lang="ja" lang="ja" type="button">日本語</button><button aria-pressed="false" data-lang="hi" lang="hi" type="button">हिन्दी</button></div></div>
+</header>
+<main>
+<section aria-labelledby="title" class="hero">
+<div class="hero-top"><p class="eyebrow"><span data-en="LiDAR Survey" data-hi="LiDAR Survey · लिडार सर्वेक्षण" data-ja="LiDAR Survey · 点群測量" data-zh="LiDAR Survey · 点云测绘">LiDAR Survey</span></p><span class="discipline" data-en="POINTS → SURFACE → EVIDENCE" data-hi="बिंदु → सतह → प्रमाण" data-ja="点群 → 地表 → 根拠" data-zh="点云 → 地表 → 证据">POINTS → SURFACE → EVIDENCE</span></div>
+<div class="hero-body"><h1 id="title"><span data-en="Read the" data-hi="छिपी हुई ज़मीन को" data-ja="隠された地表を" data-zh="层层看见，">Read the</span><br/><em data-en="hidden ground." data-hi="पढ़ें।" data-ja="読み解く。" data-zh="地表的形状。">hidden ground.</em></h1><div class="hero-intro"><span aria-hidden="true" class="cross">+</span><p data-en="A landscape, one return at a time. Peel away the canopy. Follow a surface into the light. Let the place reveal its shape." data-hi="एक-एक रिटर्न से भूदृश्य उभरता है। पेड़ों की छतरी हटाएँ, तिरछी रोशनी में सतह देखें और स्थान का आकार समझें।" data-ja="ひとつの反射点から空間へ入る。樹冠をはぎ取り、斜光のもとで地形を浮かび上がらせ、そのかたちを明らかにする。" data-zh="从一个回波进入一片空间。剥开树冠，让地形在侧光下浮现，沿着剖面看清它的起伏。">A landscape, one return at a time. Peel away the canopy. Follow a surface into the light. Let the place reveal its shape.</p><a class="text-link" data-en="Watch the film ↓" data-hi="फ़िल्म देखें ↓" data-ja="本編を見る ↓" data-zh="观看影片 ↓" href="#screening">Watch the film ↓</a></div></div>
+</section>
+<section class="study" id="study">
+
+<div class="viewport"><img alt="Synthetic terrain illustrated with muted green points and an amber section" class="fallback" data-preview="" src="preview.en.svg"/><canvas aria-label="Synthetic terrain: a point cloud, canopy removal, surface reveal and section. Use the controls below to explore." data-aria-en="Synthetic terrain: a point cloud, canopy removal, surface reveal and section. Use the controls below to explore." data-aria-hi="सिंथेटिक भूभाग अध्ययन: पॉइंट क्लाउड, कैनोपी हटाना, सतह और सेक्शन। नीचे के नियंत्रणों से देखें।" data-aria-ja="合成地形の習作：点群、樹冠除去、地表の出現、断面。下の操作で探索できます。" data-aria-zh="合成地形演示：点云、树冠剥离、地表显现和剖面。使用下方控件探索。" height="720" id="cloud" role="img" width="1440"></canvas><div class="instrument top-left"><span data-en="LIDAR / MATERIAL LAB" data-hi="LIDAR / मटेरियल लैब" data-ja="LIDAR / マテリアルラボ" data-zh="LIDAR / 材质实验">LIDAR / MATERIAL LAB</span><strong id="phase-label">01 / RETURNS</strong></div><div class="instrument top-right"><span data-en="DATA TYPE" data-hi="डेटा प्रकार" data-ja="データ種別" data-zh="数据类型">DATA TYPE</span><strong data-en="SYNTHETIC" data-hi="सिंथेटिक" data-ja="合成データ" data-zh="合成示意">SYNTHETIC</strong></div><div aria-hidden="true" class="orientation"><span>N</span><svg viewBox="0 0 40 50"><path d="M20 45V10M12 18l8-8 8 8M6 38h28"></path></svg></div><div class="viewport-note" data-en="FORM &amp;amp; MOTION ONLY · NO REAL-WORLD MEASUREMENTS" data-hi="केवल रूप व गति · कोई वास्तविक माप नहीं" data-ja="造形と動きの習作 · 実測データではありません" data-zh="仅演示造型与运动 · 不含真实测绘数据">FORM &amp;amp; MOTION ONLY · NO REAL-WORLD MEASUREMENTS</div></div>
+
+<div aria-label="Study chapters" class="chapters" data-aria-en="Study chapters" data-aria-hi="अध्ययन अध्याय" data-aria-ja="習作チャプター" data-aria-zh="演示章节" role="group"><button data-pose=""><span data-en="Enter the returns" data-hi="रिटर्न में प्रवेश" data-ja="点群へ入る" data-zh="进入点云">Enter the returns</span></button><button data-pose=""><span data-en="Peel the canopy" data-hi="छतरी हटाएँ" data-ja="樹冠をはぐ" data-zh="剥离树冠">Peel the canopy</span></button><button data-pose=""><span data-en="Resolve a surface" data-hi="सतह उभारें" data-ja="地表を現す" data-zh="显现地表">Resolve a surface</span></button><button data-pose=""><span data-en="Take a section" data-hi="सेक्शन लें" data-ja="断面をとる" data-zh="读取剖面">Take a section</span></button><button data-pose=""><span data-en="Return the context" data-hi="संदर्भ लौटाएँ" data-ja="文脈を戻す" data-zh="回归环境">Return the context</span></button></div>
+
+
+</section>
+
+<studio-screening id="screening" data-credits="credits.html" data-film="film-01" data-seconds="180"
+  data-title-zh="一片森林的高度"
+  data-title-ja="森の高さ"
+  data-title-hi="जंगल की ऊँचाई"
+  style="--feature-paper: var(--ink); --feature-ink: var(--text); --feature-accent: var(--amber); --feature-display: var(--display);">
+  <h2 slot="title">The Height of a Forest</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="The Height of a Forest"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/lidar-survey-film-01.mp4" poster="media/film-01.jpg">
+    <track kind="captions" srclang="en" label="English" src="media/film-01.en.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="lidar-survey"></film-agent-start>
 </body>
 </html>

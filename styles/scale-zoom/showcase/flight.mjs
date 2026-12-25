@@ -231,11 +231,13 @@ export function mountFlight(getLang) {
       strength * (0.65 + 0.35 * lock),
     );
     if (strength > 0.65 && height > 215) {
-      const name = [
-        ['RING PLANE', '环面'],
-        ['ICE SURFACE', '冰面'],
-        ['OXYGEN', '氧原子'],
-      ][scene][getChinese() ? 1 : 0];
+      const labels = {
+        en: ['RING PLANE', 'ICE SURFACE', 'OXYGEN'],
+        zh: ['环面', '冰面', '氧原子'],
+        ja: ['環の面', '氷の表面', '酸素原子'],
+        hi: ['छल्लों का तल', 'बर्फ़ की सतह', 'ऑक्सीजन'],
+      };
+      const name = (labels[getLang()] || labels.en)[scene];
       ctx.save();
       ctx.globalAlpha = strength;
       ctx.font = '600 ' + Math.max(10, Math.min(13, width * 0.015)) + 'px Jost, sans-serif';
@@ -331,5 +333,8 @@ export function mountFlight(getLang) {
     })
     .catch(() => {});
   updateText(0);
-  return () => updateText(Math.max(0, active), true);
+  return () => {
+    updateText(Math.max(0, active), true);
+    sync();
+  };
 }

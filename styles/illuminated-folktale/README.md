@@ -1,6 +1,6 @@
 # Illuminated Folktale · 彩饰手抄本动画
 
-[Explore the painted coast](showcase/index.html?lang=en) · [进入中文展映页](showcase/index.html?lang=zh)
+[The Bell Under the Tide](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en) · [潮水下的钟](https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=zh)
 
 Draw a folk story into one painted landscape. A hand closes, a foot takes the weight, a face appears between leaves. Let that small movement change what happens in the wider picture.
 

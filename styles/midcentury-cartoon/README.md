@@ -4,7 +4,6 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
 **Package status: renderer-ready / 可执行制作包.** Misregistered flat colour, broken ink, held poses, purposeful hand actions and jazz.
 
 This package provides reusable rules, blank inputs and generic tools. Author the
@@ -13,10 +12,7 @@ The catalog records local showcase pages separately from a published demo.
 
 ## Independent style page
 
-[Open the bilingual style page](https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html).
-Watch the short or long film, explore an original hand-to-switch print study,
-and use the style notes, Agent prompts to start a new film.
-The retained frame comparison and motion review are linked from the page.
+[Does AI Help You Learn?](https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=en) · [AI 能让你学得更好吗？](https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh)
 
 Use the [visual reference library](reference/README.md) to compare reference
 frames and calibrate motion with your new subject before building the full film.

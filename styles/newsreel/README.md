@@ -1,6 +1,6 @@
 # Newsreel
 
-[Watch the double feature and explore the style](https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/).
+[The Weekend Machine](https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=en) · [周末机器](https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh)
 
 Warm monochrome, spinning headlines, nine-card paper montages, left-spine page turns and period transitions. See [STYLE.md](STYLE.md) for the visual rules and [PROVENANCE.md](PROVENANCE.md) for the reference.
 
@@ -21,11 +21,4 @@ Open the cloned studio in your coding Agent and paste:
 For an exact sample, give the Agent its title or link and ask it to check for the
 original source project and assets first. See [reproduction](../../methods/reproduction.md).
 
-
-The independent page contains two complete English-language 720p web films, chapters, bilingual transcripts, a silent interactive effect study and a reusable creative prompt. Production-specific media, titles and narration live in a checksum-pinned Release bundle, not in the starter. The 1080p masters and detailed production reviews remain local.
-
-The complete Newsreel MP4s stream directly from the pinned GitHub Release;
-posters, captions, chapters and credits are installed from its verified small
-archive. This keeps the existing Pages site under its 1 GB build budget without
-recompressing or removing other styles. Video byte counts and SHA-256 hashes
-are recorded in `styles/newsreel/demo-assets.json` (`external_media`).
+The player streams the film from a checksum-pinned GitHub Release. See the library’s `demo-assets.json` for the source and archive hashes.

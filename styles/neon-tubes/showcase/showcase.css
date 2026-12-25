@@ -10,7 +10,7 @@ header { background:#080e0f; border-bottom:1px solid #263234; }
 .marquee { width:42%; padding-left:var(--gutter); color:#f2e8d3; }
 .pier-name,.sign-caption { display:flex; align-items:center; gap:.8em; color:#b4d9cd; font:.75rem/1.25 var(--mono); text-transform:uppercase; letter-spacing:.13em; }
 .pier-name i,.sign-caption i { border-radius:50%; width:6px; height:6px; background:#7be7d2; box-shadow:0 0 8px #7be7d2; }
-.marquee h1 { font:italic 400 clamp(6rem,11.7vw,14rem)/.65 Marquee,Georgia,serif; letter-spacing:-.06em; margin:.22em 0 .28em -.04em; }
+.marquee h1 { font:italic 400 clamp(4.6rem,8.9vw,12rem)/.65 Marquee,Georgia,serif; letter-spacing:-.06em; margin:.22em 0 .28em -.04em; }
 .marquee h1 em { font:inherit; color:#c1e7d9; margin-left:.16em; }
 .marquee .brief { color:#cbcec2; max-width:28ch; }
 .marquee .watch { color:#eab491; margin-top:1.2em; }
@@ -18,21 +18,27 @@ header { background:#080e0f; border-bottom:1px solid #263234; }
 .journey-foot { border-top:1px solid #364445; background:#0b1314; }
 .stops i { border-radius:50%; }
 .stops [aria-pressed=true] i { box-shadow:0 0 7px #87e0d3; }
-.room h2,.craft h2 { font-family:Marquee,Georgia,"Songti SC",serif; font-style:italic; font-size:clamp(2.8rem,6vw,7.2rem); }
-:lang(zh-CN) .marquee h1 { font-family:"Songti SC",SimSun,serif; font-size:clamp(4.6rem,8.1vw,10rem); font-style:normal; line-height:.98; }
-:lang(zh-CN) .marquee h1 em { margin-left:.34em; }
+:lang(zh) .marquee h1 { font-family:"Songti SC",SimSun,serif; font-size:clamp(4.6rem,8.1vw,10rem); font-style:normal; line-height:.98; }
+:lang(zh) .marquee h1 em { margin-left:.34em; }
 @media(max-width:760px) {
   .quayside { flex-direction:column; align-items:stretch; justify-content:center; }
   .marquee { width:100%; padding:10px var(--gutter); position:relative; }
-  .marquee h1 { margin:.14em 0 .13em; font-size:clamp(4.2rem,17.5vw,6.4rem); line-height:.9; }
+  .marquee h1 { margin:.14em 0 .13em; font-size:clamp(4.2rem,14vw,6.4rem); line-height:.9; }
   .marquee h1 span,.marquee h1 em { display:inline; }
-  .marquee h1 em { margin-left:.12em; }
+  .marquee h1 em { margin-left:0; }
   .marquee .brief { font-size:.88rem; max-width:39ch; }
   .marquee .watch { margin-top:.48em; font-size:.81rem; }
   .signboard { position:relative; inset:auto; width:100%; order:2; z-index:0; }
   .signboard .picture { height:auto; }
   .signboard::after { background:linear-gradient(180deg,#060b0c 0%,transparent 17%,transparent 90%,#060b0c); }
   .sign-caption { z-index:1; bottom:.5em; font-size:.62rem; }
-  :lang(zh-CN) .marquee h1 { font-size:clamp(2.8rem,12vw,4.7rem); }
-  :lang(zh-CN) .marquee h1 em { margin:0; }
+  :lang(zh) .marquee h1 { font-size:clamp(2.8rem,12vw,4.7rem); }
+  :lang(zh) .marquee h1 em { margin:0; }
+}
+:lang(ja) .marquee h1, :lang(hi) .marquee h1 {
+  font: 500 clamp(3.5rem, 6.5vw, 8rem)/1.08 Georgia, serif;
+  letter-spacing: -.02em;
+}
+@media (max-width:760px) {
+  :lang(hi) .marquee h1, :lang(ja) .marquee h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
 }

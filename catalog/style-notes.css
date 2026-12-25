@@ -1,3 +1,6 @@
+/* A direct link to the film should leave its controls in place for the first tap. */
+:root:has(studio-screening:target) { scroll-behavior: auto; }
+
 .studio-style-notes {
   box-sizing: border-box;
   width: min(88%, 72ch);
@@ -7,7 +10,17 @@
   font: 1rem/1.65 system-ui, sans-serif;
   text-align: start;
 }
-.studio-style-notes > summary { cursor: pointer; font-weight: 650; }
+.studio-style-notes > summary {
+  display: list-item;
+  min-height: 44px;
+  padding: .5em 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+}
+.studio-style-notes > summary > [data-notes-lang] { transform: none; }
 .studio-style-notes dl { margin: 1em 0; }
 .studio-style-notes dt { margin-top: 0.8em; font-weight: 650; }
 .studio-style-notes dd { margin: 0; }
@@ -18,36 +31,47 @@ html:not(:lang(zh), :lang(ja), :lang(hi)) :is(.studio-style-notes, .studio-style
 html:lang(zh) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="zh"],
 html:lang(ja) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="ja"],
 html:lang(hi) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="hi"] { display: revert; }
-.studio-style-links {
-  box-sizing: border-box;
-  width: min(88%, 72ch);
-  margin: 0 auto 2.5rem;
-  font: 0.92rem/1.6 system-ui, sans-serif;
-  text-align: start;
+.studio-transcript { max-width: 72ch; margin-block: 1rem; }
+.studio-transcript > summary {
+  display: list-item;
+  font: inherit;
+  font-weight: 600;
+  padding-block: .6em;
+  cursor: pointer;
 }
-#style-transition ~ .studio-style-links { width: min(88%, 1200px); font-family: inherit; }
+.studio-transcript [data-original-transcript] {
+  font: 1rem/1.65 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+}
+.studio-transcript [data-original-transcript] p { font: inherit; margin: .6em 0; }
+.studio-style-links {
+  margin: 1em 0 .5em;
+  font-size: .92rem;
+  line-height: 1.6;
+}
 .studio-hub-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 0.75rem; }
 .studio-style-links a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
 .studio-related-styles { margin: 0; opacity: 0.88; }
 
-/* A final cut leads into the next film. Keep the host page's paper,
-   ink and heading face, even inside a programme with global controls. */
+/* Keep the onward link visible. A transition is a separate, optional study. */
 #style-transition {
   box-sizing: border-box;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  width: min(88%, 1200px);
-  margin: clamp(48px, 8vw, 124px) auto 0;
-  padding: clamp(32px, 4.5vw, 72px) 0 0;
-  gap: clamp(28px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: min(88%, 1080px);
+  margin: clamp(16px, 2vw, 32px) auto 0;
+  padding-top: clamp(18px, 2.5vw, 36px);
+  gap: 1.25rem;
   align-items: center;
   color: inherit;
   border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   scroll-margin-top: 12vh;
   text-align: start;
 }
-#style-transition:not([data-ready]) { min-height: 28vw; visibility: hidden }
+#style-transition:not([data-ready]) { min-height: 96px; visibility: hidden }
 #style-transition[hidden] { display:none }
 :is(#style-transition, .cut-player) * { box-sizing: border-box }
 .cut-player { min-width: 0 }
@@ -98,28 +122,68 @@ html:lang(hi) :is(.studio-style-notes, .studio-style-links) [data-notes-lang="hi
   flex: 1;
   accent-color: var(--cut-pigment);
 }
-#style-transition .cut-kicker, #style-transition .cut-all {
+#style-transition .cut-kicker, #style-transition .cut-all, #style-transition .cut-toggle {
   font: 600 14px/1.5 "Avenir Next", "PingFang SC", sans-serif;
   letter-spacing: .03em;
 }
+#style-transition .cut-kicker { opacity: .78; }
 #style-transition .cut-next {
-  margin: 18px 0 30px;
-  font-size: clamp(32px, 4.1vw, 68px);
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  margin-top: 6px;
+  font-size: clamp(23px, 2.4vw, 36px);
+  line-height: 1.18;
+  letter-spacing: -.02em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+#style-transition .cut-toggle {
+  padding: 0 1em;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 99px;
+  min-height: 42px;
+  position: static;
+  width: auto;
+  height: auto;
+  transform: none;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+}
+#style-transition .cut-toggle::before { content: '+'; font-size: 18px; }
+#style-transition .cut-toggle[aria-expanded=true]::before { content: '−'; }
+#style-transition .cut-toggle:hover { border-color: currentColor; }
+#style-transition #cut-preview {
+  width: min(100%, 640px);
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+#style-transition [hidden] { display: none !important; }
+#style-transition .cut-all { margin-top: 1em; text-align: end; }
 #style-transition a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em }
 #style-transition ~ .studio-style-notes {
-  width: min(88%,1200px);
+  width: min(88%,1080px);
   font-family: inherit;
   border-color: color-mix(in srgb, currentColor 25%, transparent);
-  margin: 2em auto 4em;
+  margin: 1.25em auto 0;
+  padding-block: .45em;
+}
+#style-transition ~ .studio-create {
+  margin: 0 auto 3em;
+  border-top: none;
+}
+.studio-create > film-agent-start {
+  display: block;
+  max-width: 72ch;
+  width: 100%;
+  margin: 0 0 .8em;
+  padding: 0;
+  color: inherit;
 }
 #style-transition ~ .studio-style-notes dl { max-width: 64ch }
-@media (max-width: 700px) {
-  #style-transition { grid-template-columns: minmax(0,1fr); gap: 14px }
-  #style-transition .cut-next { margin: 8px 0 16px }
+@media (max-width: 600px) {
+  #style-transition { gap: 12px; }
+  #style-transition .cut-toggle { max-width: 36vw; overflow-wrap: anywhere; }
 }
 @media print { #style-transition { display:none } }

@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Visual Investigation · Codex Film Studio</title>
-    <meta
-      name="description"
-      content="A helicopter’s shadow on Mars. A planet crossing the Sun. Trace two pieces of photographic evidence, then watch the English films that put them to the test."
-    />
+    <title data-zh="三十九秒 · Visual Investigation · Codex Film Studio" data-ja="39秒 · Visual Investigation · Codex Film Studio" data-hi="उनतालीस सेकंड · Visual Investigation · Codex Film Studio">Thirty-Nine Seconds · Visual Investigation · Codex Film Studio</title>
+    <meta name="description" content="Inspect the shadow of Ingenuity in a navigation camera photograph and watch Thirty-Nine Seconds.">
     <meta name="theme-color" content="#101113" />
     <link rel="icon" href="../../../catalog/mark.svg" />
     <link rel="stylesheet" href="showcase.css" />
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
     <script type="module" src="showcase.mjs"></script>
-  </head>
+    <script type="module" src="../../../catalog/feature.mjs"></script>
+  <script type="module" src="../../../catalog/exhibit.mjs"></script>
+</head>
   <body>
     <header class="mast">
       <a class="brand" href="../../../" data-home
         ><i class="sight" aria-hidden="true"></i>Codex Film Studio</a
       >
       <nav aria-label="Site navigation">
-        <a href="../../../?lang=en#library" data-all data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a
-        ><a href="#screening" data-zh="看正片" data-ja="作品を見る" data-hi="फ़िल्में देखें">Watch films</a
+        <a href="../../../?lang=en#library" data-library data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a
+        ><a href="#screening" data-zh="观看影片" data-ja="本編を見る" data-hi="फ़िल्म देखें">Watch the film</a
         ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
       </nav>
     </header>
@@ -32,7 +31,7 @@
           <div class="art" aria-hidden="true">
             <div class="rear">
               <img
-                src="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/showcase/rotors.webp"
+                src="rotors.webp"
                 alt=""
               /><span>MASTCAM-Z &nbsp; / &nbsp; 08 APR 2021</span>
             </div>
@@ -46,32 +45,6 @@
               </div>
               <div class="credit"><b>PIA24584</b><span>INGENUITY / NAVCAM</span></div>
             </div>
-            <div class="print sun-print">
-              <div class="photograph">
-                <img src="sun.webp" alt="" /><canvas
-                  id="transit-plate"
-                  width="448"
-                  height="448"
-                  hidden
-                ></canvas
-                ><svg viewBox="0 0 1024 1024" class="sun-ink">
-                  <g id="mercury-track">
-                    <path d="M438 483 H475 M528 483 H565 M502 421 V453 M502 511 V543" />
-                    <circle cx="502" cy="483" r="23" pathLength="1" class="trace" />
-                  </g>
-                </svg>
-              </div>
-              <div class="credit"><b id="exposure-time">15:20:25 UTC</b><span>SDO / HMI</span></div>
-            </div>
-            <div class="detail">
-              <div class="crop-photo">
-                <img src="sun-crop.webp" alt="" /><svg viewBox="0 0 139 139">
-                  <path d="M60 74.5 H83 M71.5 63 V86" />
-                  <circle cx="62" cy="46" r="7" />
-                </svg>
-              </div>
-              <div class="credit"><b>15:20:25</b><span>UTC</span></div>
-            </div>
           </div>
           <div class="copybox">
             <section class="scene intro">
@@ -82,15 +55,7 @@
                 <span data-zh="视觉" data-ja="ビジュアル" data-hi="दृश्य">Visual</span
                 ><span><span data-zh="调查" data-ja="調査報道" data-hi="जाँच">Investigation</span><em>.</em></span>
               </h1>
-              <p
-                class="dek"
-                data-zh="火星地面的一道影子。太阳面前的一个黑点。两部短片，追问照片究竟拍到了什么。"
-                data-ja="火星の地表に落ちた影。太陽の前の小さな点。写真が何を証明できるのかを問う2本の短編。"
-                data-hi="मंगल की ज़मीन पर एक परछाई। सूर्य के सामने एक बिंदु। दो लघु फ़िल्में पूछती हैं कि तस्वीर क्या साबित कर सकती है।"
-              >
-                A shadow on Mars. A speck against the Sun. Two short films ask what a photograph can prove.
-              </p>
-              <a class="scroll-cue" href="#mars-study"
+<p class="dek" data-zh="火星的地面上多了一道影子。凭这张照片，能看出直升机飞起来了吗？" data-ja="火星の地面に落ちた影。写真1枚から、ヘリコプターが飛んだとわかるだろうか。" data-hi="मंगल की ज़मीन पर एक परछाई है। क्या अकेली तस्वीर से पता चलता है कि हेलिकॉप्टर उड़ा था?">A dark shape crosses the Martian soil. Can one photograph show that the helicopter flew?</p>              <a class="scroll-cue" href="#mars-study"
                 ><i>↓</i><span data-zh="滚动，检查照片" data-ja="スクロールで写真を検証" data-hi="तस्वीर जाँचने के लिए स्क्रॉल करें">Scroll to examine the print</span></a
               >
             </section>
@@ -113,162 +78,29 @@
                 Height at this exposure. The flight itself reached 3 metres.
               </p>
             </section>
-            <section class="scene reading" id="solar-study">
-              <p class="slug">
-                <i></i><span data-zh="太阳 · HMI 连续谱像" data-ja="太陽 · HMI連続光画像" data-hi="सूर्य · HMI सातत्य चित्र">Sun · HMI continuum image</span>
-              </p>
-              <h2 data-zh="水星经过圆心了吗？" data-ja="水星は中心を通ったか？" data-hi="क्या बुध केंद्र से गुज़रा?">Did it cross the centre?</h2>
-              <p
-                class="dek"
-                data-zh="十字标出日面圆心，红圈圈住水星。在同一张曝光里，两点仍然分开。地心星历则从另一视角给出最近距离。"
-                data-ja="十字が太陽の中心、赤い円が水星を示します。同じ露光の中で2点は離れています。地心暦表がもう一つの視点を与えます。"
-                data-hi="क्रॉस सूर्य का केंद्र दिखाता है और घेरा बुध को। एक ही फ़्रेम में दोनों बिंदु अलग हैं। भूकेंद्रीय तालिका दूसरा दृष्टिकोण देती है।"
-              >
-                The cross marks the Sun’s centre. The ring picks out Mercury. Two points remain separate in
-                the same exposure. A geocentric catalog gives a second view.
-              </p>
-              <p class="measure">75.9<small>″</small></p>
-              <p class="aside" data-zh="星历表给出的最小角距，单位为角秒。" data-ja="暦表に記された最小角距離（秒角）。" data-hi="तालिका में न्यूनतम कोणीय दूरी, आर्कसेकंड में।">
-                Minimum angular separation in the catalog, in arcseconds.
-              </p>
-            </section>
           </div>
           <div class="stage-foot">
             <div class="steps" aria-label="Photographic studies">
               <a href="#journey" data-step="0"><b>01</b> <span data-zh="原图" data-ja="原版写真" data-hi="मूल चित्र">Prints</span></a
               ><a href="#mars-study" data-step="1"><b>02</b> <span data-zh="影子" data-ja="影" data-hi="परछाई">Shadow</span></a
-              ><a href="#solar-study" data-step="2"><b>03</b> <span data-zh="黑点" data-ja="太陽面通過" data-hi="पारगमन">Transit</span></a>
-            </div>
-            <span class="source-line">NASA / JPL-Caltech · NASA SVS</span>
+>            </div>
+            <span class="source-line">NASA / JPL-Caltech</span>
           </div>
         </section>
       </div>
-      <section class="screening" id="screening">
-        <div class="section-head">
-          <p class="slug">
-            <i></i><span data-zh="正片放映 · 英文原声" data-ja="試写室 · 英語音声" data-hi="स्क्रीनिंग रूम · अंग्रेज़ी ऑडियो">Screening room · English audio</span>
-          </p>
-          <h2 data-zh="两份影像记录" data-ja="2本の記録映像" data-hi="अभिलेख पर दो फ़िल्में">Two films on record</h2>
-        </div>
-        <article class="film" data-film="mars">
-          <div class="frame">
-            <video
-              controls
-              playsinline
-              preload="none"
-              poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/showcase/mars-poster.webp"
-              aria-label="Thirty-Nine Seconds"
-            >
-              <source
-                src="https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4"
-                type="video/mp4"
-              />
-              <track kind="captions" srclang="en" label="English" src="media/mars.vtt" />
-            </video>
-          </div>
-          <div class="program">
-            <p class="folio">01 <i></i> 01:05</p>
-            <h3 lang="en">Thirty-Nine Seconds</h3>
-            <p
-              class="syn"
-              data-zh="毅力号在远处记录升空，机智号从空中拍下自己的影子。哪一份记录能告诉我们它飞了多久、飞了多高？"
-              data-ja="パーサヴィアランスが遠くから離陸を撮り、インジェニュイティが空から自らの影を撮った。飛行時間と高度を語るのはどちらの記録か？"
-              data-hi="पर्सिवियरेंस ने दूर से उड़ान दर्ज की, इंजेनुइटी ने हवा से अपनी परछाई खींची। कौन सा रिकॉर्ड बताता है कि वह कितनी देर और कितनी ऊँची उड़ी?"
-            >
-              Perseverance filmed the lift-off from a distance. Ingenuity photographed its own shadow from
-              the air. Which record tells us how long it flew, and how high?
-            </p>
-            <div class="chapters" aria-label="Film chapters">
-              <button data-seek="8.9">
-                <time>00:09</time> <span data-zh="飞行时钟" data-ja="飛行時計" data-hi="उड़ान की घड़ी">The flight clock</span></button
-              ><button data-seek="26.9">
-                <time>00:27</time> <span data-zh="核对两种视角" data-ja="2つの視点" data-hi="दो दृष्टिकोण">Two viewpoints</span></button
-              ><button data-seek="41.7">
-                <time>00:42</time> <span data-zh="任务记录" data-ja="ミッション記録" data-hi="मिशन रिकॉर्ड">The mission record</span>
-              </button>
-            </div>
-          </div>
-        </article>
-        <article class="film" data-film="mercury">
-          <div class="frame">
-            <video
-              controls
-              playsinline
-              preload="none"
-              poster="https://raw.githubusercontent.com/leoguolabs/codex-film-studio/dbe4b15fd8331d12c82a76d8aa7adcd6284c92bc/styles/visual-investigation/showcase/mercury-poster.webp"
-              aria-label="Off Center"
-            >
-              <source
-                src="https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mercury.mp4"
-                type="video/mp4"
-              />
-              <track kind="captions" srclang="en" label="English" src="media/mercury.vtt" />
-            </video>
-          </div>
-          <div class="program">
-            <p class="folio">02 <i></i> 01:17</p>
-            <h3 lang="en">Off Center</h3>
-            <p
-              class="syn"
-              data-zh="2019 年 11 月 11 日，水星用五个多小时横过日面。跟着黑点走到最近处，再用另一台望远镜和一行星历表核对。"
-              data-ja="2019年11月11日、水星は5時間以上かけて太陽面を横切りました。黒い点を最接近まで追い、別の望遠鏡と天文暦表で照合します。"
-              data-hi="11 नवंबर 2019 को बुध पाँच घंटे से अधिक समय तक सूर्य के पार गया। बिंदु को सबसे नज़दीकी दूरी तक देखें, फिर दूसरी दूरबीन और खगोलीय तालिका से जाँचें।"
-            >
-              On 11 November 2019, Mercury spent over five hours crossing the Sun. Follow the dot to its
-              closest approach, then check a second telescope and a line in an astronomical catalog.
-            </p>
-            <div class="chapters" aria-label="Film chapters">
-              <button data-seek="18.5">
-                <time>00:19</time> <span data-zh="找日面圆心" data-ja="太陽の中心を探す" data-hi="केंद्र खोजें">Find the centre</span></button
-              ><button data-seek="33.233">
-                <time>00:33</time> <span data-zh="放大同一帧" data-ja="1コマを拡大" data-hi="एक फ़्रेम बड़ा करें">Enlarge one frame</span></button
-              ><button data-seek="51.167">
-                <time>00:51</time> <span data-zh="核对星历" data-ja="暦表を読む" data-hi="तालिका पढ़ें">Read the catalog</span>
-              </button>
-            </div>
-          </div>
-        </article>
-      </section>
-      <section class="sound" id="sound">
-        <div class="section-head">
-          <p class="slug">
-            <i></i><span data-zh="独立音轨 · Google Gemini" data-ja="単独スコア · Google Gemini" data-hi="अलग संगीत ट्रैक · Google Gemini">Isolated scores · Google Gemini</span>
-          </p>
-          <h2 data-zh="在旁白的间隙" data-ja="語りの合間に" data-hi="शब्दों के बीच">Between the words</h2>
-        </div>
-        <div class="tracks">
-          <div>
-            <p class="folio">A <i></i> MARS</p>
-            <h3>Thirty-Nine Seconds</h3>
-            <p data-zh="毡音钢琴用两颗音符数着时间，让开的位置留给英文旁白。" data-ja="フェルトピアノが2音ずつ時を刻み、ナレーションのための余白を残します。" data-hi="फ़ेल्ट पियानो दो-दो स्वरों में समय गिनता है और नैरेशन के लिए जगह छोड़ता है।">
-              A felt piano counts in pairs, leaving room for the narrator.
-            </p>
-            <audio
-              controls
-              preload="none"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars-score.m4a"
-              aria-label="Thirty-Nine Seconds isolated score"
-            ></audio>
-          </div>
-          <div>
-            <p class="folio">B <i></i> MERCURY</p>
-            <h3>Across the Solar Disc</h3>
-            <p data-zh="水星越过日面的几小时，在这条按影片时长剪辑的配乐里走完。" data-ja="水星が太陽面を渡る数時間が、本編の尺に合わせたこのスコアの中で進みます。" data-hi="सूर्य के पार बुध के घंटों की गति फ़िल्म की घड़ी के अनुसार इस संगीत में सिमटी है।">
-              Hours of solar motion pass in this score, cut to the clock of the film.
-            </p>
-            <audio
-              controls
-              preload="none"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mercury-score.m4a"
-              aria-label="Across the Solar Disc isolated score"
-            ></audio>
-          </div>
-        </div>
-      </section>
-      <section class="notes">
-        <div>
-          <p class="slug"><i></i><span data-zh="原始记录" data-ja="一次資料" data-hi="प्राथमिक अभिलेख">Primary records</span></p>
-          <h2 data-zh="查阅原件" data-ja="原資料を確認する" data-hi="मूल अभिलेख देखें">Check the originals</h2>
+
+<studio-screening id="screening" data-film="mars" data-seconds="64.6"
+  data-title-zh="三十九秒"
+  data-title-ja="39秒"
+  data-title-hi="उनतालीस सेकंड"
+  style="--feature-paper: var(--ink); --feature-ink: var(--cream); --feature-accent: var(--red);">
+  <h2 slot="title">Thirty-Nine Seconds</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="Thirty-Nine Seconds"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4" poster="mars-poster.webp">
+    <track kind="captions" srclang="en" label="English" src="media/mars.vtt">
+  </video>
+</studio-screening>
+<details class="records"><summary data-zh="查阅 NASA 原始记录" data-ja="NASAの原資料を見る" data-hi="NASA के मूल अभिलेख देखें">View NASA records</summary>
           <ul>
             <li>
               <a
@@ -281,47 +113,8 @@
                 >NASA <span data-zh="飞行团队日志 ↗" data-ja="飛行チームの記録 ↗" data-hi="उड़ान टीम का विवरण ↗">Flight team’s account ↗</span></a
               >
             </li>
-            <li>
-              <a href="https://svs.gsfc.nasa.gov/4763/"
-                >NASA SVS <span data-zh="水星凌日影像 ↗" data-ja="太陽面通過映像 ↗" data-hi="पारगमन दृश्य ↗">Transit imagery ↗</span></a
-              >
-            </li>
-            <li>
-              <a href="https://eclipse.gsfc.nasa.gov/transit/catalog/MercuryCatalog.html"
-                >NASA / GSFC <span data-zh="水星凌日星历表 ↗" data-ja="水星太陽面通過暦表 ↗" data-hi="बुध पारगमन तालिका ↗">Catalog of Mercury transits ↗</span></a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="slug"><i></i><span data-zh="制作方法" data-ja="制作手法" data-hi="निर्माण विधि">Production method</span></p>
-          <h2 data-zh="自己做一部" data-ja="調査映像を作る" data-hi="अपनी जाँच फ़िल्म बनाएँ">Make an investigation</h2>
-          <p
-            data-zh="从两份独立记录和一个可以检验的问题开始。空白工程提供画面裁切、红圈与引线；时间标记跟随各自的原始记录。"
-            data-ja="2つの独立した記録と検証可能な問いから始めましょう。スターターにはトリミング、赤円、引出線が揃っています。時刻表示はそれぞれの原資料に紐づけてください。"
-            data-hi="दो स्वतंत्र अभिलेखों और एक परखने योग्य सवाल से शुरू करें। खाली प्रोजेक्ट में क्रॉप, घेरे और संकेतक रेखाएँ मिलती हैं; हर घड़ी को उसके स्रोत से जोड़े रखें।"
-          >
-            Start with two independent records and a question they can test. The blank project supplies
-            crops, rings and leaders. Keep each clock attached to its own source.
-          </p>
-          <a
-            class="method"
-            href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/visual-investigation/STYLE.md"
-            data-zh="打开风格手册 ↗"
-            data-ja="スタイルガイドを読む ↗"
-            data-hi="शैली मार्गदर्शिका पढ़ें ↗"
-            >Read the style guide ↗</a
-          >
-          <details>
-            <summary data-zh="用此风格制作短片" data-ja="このスタイルで制作を始める" data-hi="इस शैली में फ़िल्म शुरू करें">Start a film in this style</summary>
-            <film-agent-start style-id="visual-investigation"></film-agent-start>
-          </details>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <a href="../../../?lang=en#library" data-all data-zh="← 返回全部风格" data-ja="← すべてのスタイルへ戻る" data-hi="← सभी शैलियों पर लौटें">← Back to all styles</a
-      ><span>Codex Film Studio</span>
-    </footer>
-  </body>
+</ul></details>
+</main>
+<film-agent-start style-id="visual-investigation"></film-agent-start>
+</body>
 </html>

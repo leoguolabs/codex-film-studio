@@ -9,10 +9,12 @@ import json
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 import subprocess
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
+from feature_media import (WHITEBOARD_MEDIA, WHITEBOARD_ROOT, caption_text, read_screening,
+                           screening_links, selected_files, showcase_asset)
 from local_edition import LocalEdition
 from showcase_languages import (showcase_documents, LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
-                                localized_document, localized_source)
+                                localized_document, localized_source, screening_redirects)
 from style_pages import add_style_notes, primary_page
 from traditional_chinese import with_traditional_copy
 
@@ -88,16 +90,14 @@ def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
           or route.startswith('/docs/readme/')
           or route in ('/', '/index.html', '/styles.json', '/README.md', '/README.zh-CN.md',
                        '/README.zh-Hant.md', '/README.ja.md', '/README.hi.md')):
-        if path := contained_file(root, 'index.html' if route == '/' else route.lstrip('/')):
-            return path
-        # Share only the legacy player's ignored media, never another checkout's
-        # HTML/scripts: local previews must render this worktree's source edits.
-        for prefix in ('/styles/whiteboard/studio/media/',
-                       '/styles/whiteboard/studio/editions/long/media/'):
-            if route.startswith(prefix):
-                for checkout in source_roots(root, retained_root):
-                    if path := contained_file(checkout / prefix.strip('/'), route[len(prefix):]):
-                        return path
+        name = 'index.html' if route == '/' else route.lstrip('/')
+        if showcase_asset(name, catalog):
+            if path := contained_file(root, name):
+                return path
+        if name.startswith(WHITEBOARD_ROOT) and name[len(WHITEBOARD_ROOT):] in WHITEBOARD_MEDIA:
+            for checkout in source_roots(root, retained_root):
+                if path := contained_file(checkout / WHITEBOARD_ROOT, name[len(WHITEBOARD_ROOT):]):
+                    return path
     else:
         return None
     # Release media lives outside the library. Serve only the bundle's explicit
@@ -118,7 +118,7 @@ def resolve_resource(url, root, catalog, media_root=None, retained_root=None):
             continue
         relative = route[len(prefix):]
         manifest = json.loads((root / style['public_assets']).read_text())
-        if relative in manifest['files']:
+        if relative in selected_files(style, manifest):
             for directory in media_roots(root, media_root, retained_root):
                 if path := contained_file(directory / style['id'], relative):
                     return path
@@ -130,7 +130,16 @@ def catalog_availability(root, catalog, media_root=None, retained_root=None):
     pages = {}
     for style in catalog['styles']:
         for page in style.get('showcases', []):
-            if page.get('project'):
+            if page.get('film'):
+                path = root / page['page']
+                if not path.is_file():
+                    pages[page['id']] = False
+                    continue
+                video = read_screening(path, page)['src']
+                resource = '/' + (Path(page['page']).parent / video).as_posix()
+                pages[page['id']] = video.startswith('https://') or resolve_resource(
+                    resource, root, catalog, media_root, retained_root) is not None
+            elif page.get('project'):
                 pages[page['id']] = resolve_resource(
                     f"/_projects/{page['id']}/{page['source_page']}",
                     root, catalog, media_root, retained_root) is not None
@@ -142,7 +151,6 @@ def catalog_availability(root, catalog, media_root=None, retained_root=None):
                     '/styles/whiteboard/studio/' + path, root, catalog, media_root, retained_root)
                     is not None for path in [
                     'media/does-ai-help-you-learn-3min.mp4',
-                    'editions/long/media/does-ai-help-you-learn-long.mp4',
                 ])
     return {'mode': 'local', 'pages': pages}
 
@@ -157,10 +165,18 @@ def local_video_overrides(root, catalog, media_root=None, retained_root=None):
         if not bundle.get('videos'):
             continue
         prefix = '/' + str(Path(style['landing']['page']).parent) + '/'
-        films_path = resolve_resource(prefix + 'media/films.json', root, catalog,
-                                      media_root, retained_root)
-        films = json.loads(films_path.read_text()).get('films', []) if films_path else []
+        entries = style.get('showcases', [])
+        selection = None
+        if entries and entries[0].get('film'):
+            selection = read_screening(root / entries[0]['page'], entries[0])
+            films = [{'id': selection['id'], 'file': selection['src']}]
+        else:
+            films_path = resolve_resource(prefix + 'media/films.json', root, catalog,
+                                          media_root, retained_root)
+            films = json.loads(films_path.read_text()).get('films', []) if films_path else []
         for video in bundle['videos']:
+            if selection and selection['src'] != video['url']:
+                continue
             relative = 'media/' + video['name']
             route = prefix + relative
             aliases = [relative, video['name']]
@@ -190,6 +206,7 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
     local_videos, replacements = local_video_overrides(root, catalog, media_root, retained_root)
     style_entries = {primary_page(style): style for style in catalog['styles'] if primary_page(style)}
     registered_pages = set(showcase_documents(catalog))
+    redirects = screening_redirects(catalog)
     notes = json.loads((root / 'catalog/search-content.json').read_text()) if style_entries else {}
 
     class Handler(media_server.MediaHandler):
@@ -205,11 +222,21 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
                     self.send_error(404, 'Local edition file is unavailable')
                     return None
                 return super().send_head()
+            if target := redirects.get(route.removeprefix('/')):
+                destination = urlunsplit(('', '', '/' + target, urlsplit(self.path).query, 'screening'))
+                self.send_response(302)
+                self.send_header('Location', destination)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return None
             self.catalog = json.loads((root / 'styles.json').read_text())
             if route == '/catalog-availability.json':
                 info = catalog_availability(root, self.catalog, media_root, retained_root)
                 if edition:
                     info['edition'] = edition.summary
+                    for entry in style_entries.values():
+                        if entry['id'] in edition.features:
+                            info['pages'][entry['showcases'][0]['id']] = True
                 return self.send_content(
                     json.dumps(info),
                     'application/json; charset=utf-8')
@@ -221,6 +248,13 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
                     pass
                 return self.send_content(json.dumps(reel, ensure_ascii=False), 'application/json; charset=utf-8')
             if route == '/styles.json':
+                if edition:
+                    for style in self.catalog['styles']:
+                        film = edition.features.get(style['id'])
+                        if film:
+                            # Transition previews must use the same master as the local player.
+                            style['preview'] = '_edition/' + (film.get('cover') or film['poster'])
+                            style['preview_zh'] = style['preview']
                 try:
                     catalog_copy = with_traditional_copy(self.catalog)
                 except ModuleNotFoundError:
@@ -245,9 +279,19 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
                         body = body.replace(remote.encode(), local.encode())
                 if variant or is_showcase:
                     document = body.decode('utf-8')
+                    if route.endswith('/showcase/media/credits.html'):
+                        document = screening_links(document)
                     entry = style_entries.get(route.lstrip('/'))
                     if entry:
-                        document = add_style_notes(document, entry, notes[entry['id']], '/')
+                        transcript = []
+                        if edition:
+                            document = edition.feature_document(entry['id'], document)
+                            row = edition.features.get(entry['id'], {})
+                            if row.get('captions') and (path := edition.resolve(row['captions'])):
+                                transcript = caption_text(path)
+                        # The guide hub is generated by the static site build only.
+                        document = add_style_notes(document, entry, notes[entry['id']], '/',
+                                                   include_guides=False, transcript=transcript)
                     is_page = self.resource.suffix == '.html' and (route.lstrip('/') in registered_pages or LANGUAGE_CONTROL.search(document))
                     shared = route.startswith('/catalog/') and self.resource.name in SHARED_ASSETS
                     if variant and not (is_page or ((is_showcase or shared) and self.resource.suffix in TEXT_ASSETS)):
@@ -256,9 +300,10 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
                     if variant:
                         relative = route.lstrip('/')
                         folder = Path(relative).parent
-                        candidates = {str(folder / path.name) for path in (root / folder).glob('*')
-                                      if path.is_file() and path.suffix in TEXT_ASSETS}
-                        candidates.update(f'catalog/{name}' for name in SHARED_ASSETS)
+                        candidates = {f'catalog/{name}' for name in SHARED_ASSETS}
+                        if not shared:
+                            candidates.update(str(folder / path.name) for path in (root / folder).glob('*')
+                                              if path.is_file() and path.suffix in TEXT_ASSETS)
                         try:
                             document = localized_source(document, relative, '/', candidates)
                         except ModuleNotFoundError:
@@ -286,8 +331,10 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
             return str(self.resource)
 
         def end_headers(self):
+            # Revalidate authored pages and scripts after an edit. In particular,
+            # a cached playlist script cannot drive a single-film page.
+            self.send_header('Cache-Control', 'no-cache')
             if edition and self.path.startswith(('/_edition/', '/catalog-availability.json')):
-                self.send_header('Cache-Control', 'no-cache')
                 self.send_header('X-Content-Type-Options', 'nosniff')
                 self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
             super().end_headers()

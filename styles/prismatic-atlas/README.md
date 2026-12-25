@@ -3,8 +3,8 @@
 A reusable vocabulary for saturated vector science films: inhabited environments,
 isometric volumes, clear mechanisms and purposeful changes of scale.
 
-- [Independent style page](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en) · [中文独立页面](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh)
-- [Watch the complete sample](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en#screening)
+[The Secret Life of a Snowflake](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en) · [雪花的秘密一生](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh)
+
 - [Style guide](STYLE.md)
 - [Generic geometry and timing helpers](starter/lib/atlas.mjs)
 - [Generic motion and attachment helpers](starter/lib/motion.mjs)
@@ -16,7 +16,4 @@ Status: **renderer-ready**. The [scene renderer](starter/lib/scene.mjs) draws is
 scene code, films, provider jobs or acceptance records. Each film is an independent
 external project. The helpers do not create a finished story automatically.
 
-The public page includes a complete English film, chapter navigation, captions,
-a transcript, an interactive scale study and an Agent prompt entry. Story-specific
-media and metadata are pinned Release assets described by `demo-assets.json`.
-They are kept separate from the generic starter and methodology.
+The film uses the verified release assets. New projects start with their own story and media.

@@ -25,18 +25,18 @@ function detectLanguage() {
 export function filmPrompt(style, language = 'en', mode = 'new') {
   if (mode === 'replay') {
     if (language === 'zh-Hant') {
-      return `請用 Codex Film Studio 原樣復刻 ${style} 的樣片：[樣片標題或連結]。請你查詢可用的原始工程、素材和配音，建立獨立製作專案，完成環境準備、渲染與檢查，交付 MP4 和可編輯工程。如果缺少源工程或素材，請明確告訴我缺什麼；不要用新編內容代替原片。`;
+      return `請原樣復刻 Codex Film Studio 的 ${style} 風格頁上展示的影片。請你查詢可用的原始工程、素材和配音，建立獨立製作專案，完成環境準備、渲染與檢查，交付 MP4 和可編輯工程。如果缺少源工程或素材，請明確告訴我缺什麼；不要用新編內容代替原片。`;
     }
     if (language === 'zh') {
-      return `请用 Codex Film Studio 原样复刻 ${style} 的样片：[样片标题或链接]。请你查找可用的原始工程、素材和配音，创建独立制作项目，完成环境准备、渲染与检查，交付 MP4 和可编辑工程。如果缺少源工程或素材，请明确告诉我缺什么；不要用新编内容代替原片。`;
+      return `请原样复刻 Codex Film Studio 的 ${style} 风格页上展示的影片。请你查找可用的原始工程、素材和配音，创建独立制作项目，完成环境准备、渲染与检查，交付 MP4 和可编辑工程。如果缺少源工程或素材，请明确告诉我缺什么；不要用新编内容代替原片。`;
     }
     if (language === 'ja') {
-      return `Codex Film Studio を使って ${style} のサンプル映像を忠実に再現してください：[サンプルのタイトルまたはリンク]。利用可能な元のプロジェクト、素材、収録済み音声を確認し、独立した制作プロジェクトを作成して環境構築、レンダリング、検証を行い、MP4 と編集可能なプロジェクトを納品してください。元のソースや素材が不足している場合は、別の内容に差し替えず、何が足りないかを具体的に教えてください。`;
+      return `Codex Film Studio の ${style} ページで上映している作品を忠実に再現してください。利用可能な元のプロジェクト、素材、収録済み音声を確認し、独立した制作プロジェクトを作成して環境構築、レンダリング、検証を行い、MP4 と編集可能なプロジェクトを納品してください。元のソースや素材が不足している場合は、別の内容に差し替えず、何が足りないかを具体的に教えてください。`;
     }
     if (language === 'hi') {
-      return `Codex Film Studio के साथ इस ${style} सैंपल को हूबहू रीक्रिएट करें: [सैंपल शीर्षक या लिंक]। उपलब्ध मूल प्रोजेक्ट, एसेट्स और रिकॉर्ड किए गए ऑडियो की जाँच करें, एक स्वतंत्र प्रोडक्शन प्रोजेक्ट बनाएँ, वातावरण तैयार करें, रेंडर व समीक्षा करें, और फिर MP4 व संपादन-योग्य प्रोजेक्ट दें। यदि मूल स्रोत या एसेट्स उपलब्ध न हों, तो नई कहानी से बदलने के बजाय स्पष्ट बताएँ कि क्या आवश्यक है।`;
+      return `Codex Film Studio में ${style} के पेज पर दिखाई गई फ़िल्म हूबहू दोबारा बनाएँ। उपलब्ध मूल प्रोजेक्ट, एसेट्स और रिकॉर्ड किए गए ऑडियो की जाँच करें, एक स्वतंत्र प्रोडक्शन प्रोजेक्ट बनाएँ, वातावरण तैयार करें, रेंडर व समीक्षा करें, और फिर MP4 व संपादन-योग्य प्रोजेक्ट दें। यदि मूल स्रोत या एसेट्स उपलब्ध न हों, तो नई कहानी से बदलने के बजाय स्पष्ट बताएँ कि क्या आवश्यक है।`;
     }
-    return `Recreate this ${style} sample with Codex Film Studio: [sample title or link]. Find the available original project, assets and recorded audio, create an independent production, prepare the environment, render and review it, then deliver an MP4 and editable project. If original sources or assets are missing, tell me exactly what is needed; do not substitute a new story.`;
+    return `Recreate the film featured on the ${style} page of Codex Film Studio. Find the available original project, assets and recorded audio, create an independent production, prepare the environment, render and review it, then deliver an MP4 and editable project. If original sources or assets are missing, list exactly what is needed and keep the original story.`;
   }
   if (language === 'zh-Hant') {
     return `請用 Codex Film Studio 的 ${style} 風格，為[目標觀眾]製作一部關於[主題]的[時長]影片，使用[語言]配音和字幕。請先閱讀倉庫中的 AGENTS.md 和對應風格的 STYLE.md，自動建立獨立專案、準備環境，完成指令碼、畫面、動畫與聲音。檢查最終畫面、運動和音軌，修復發現的問題，交付 1080p MP4 和可編輯工程，並說明實際檢查範圍。`;
@@ -137,6 +137,7 @@ const css = `
   .languages { display:flex; flex-wrap:wrap; gap:6px; }
   .languages button { padding:6px 8px; font-size:12px; }
   :host([compact]) .panel { padding:20px; }
+  :host-context(.studio-create) .panel { padding:18px 0 0; border:0; }
   :host([compact]) h3, :host([compact]) .eyebrow, :host([compact]) .next { display:none; }
   @media(max-width:480px) { .top { align-items:flex-start; } .modes button { flex:1; } }
 `;

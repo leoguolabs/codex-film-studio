@@ -1,6 +1,6 @@
 # Build a Midnight Keynote film
 
-[Enter the scrolling star field](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) · [进入滚动星空展厅](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh)
+[Slatefold](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) · [Slatefold](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=zh)
 
 Run `npm ci` then `npm run proof` for the blank stage. Author the new film in scene.mjs. Export fps, frames, async prepare() and draw(frame). Draw to g from lib/stage.mjs at 1920 × 1080. The kit includes layer(), panel(), label(), box(), caret(), stage(), toast(), turn() and lightPass(). Its colour argument for glow and caret is a six-digit hex string. Use a fresh drawing for each new product. Cache objects with layer(); keep dynamic cue timing in the project.
 

@@ -9,6 +9,7 @@ import subprocess
 from urllib.parse import quote, urlsplit
 import xml.etree.ElementTree as ET
 
+from feature_media import caption_text, read_screening
 from style_pages import REPO, add_style_notes, primary_page, style_route
 from update_style_index import production_kit_summary
 
@@ -321,6 +322,8 @@ def static_cards(catalog, base, lang, strings):
         href = base + style_route(style, lang)
         preview = loc(style, 'preview', lang) or style.get('preview', '') or style.get('poster', '')
         kind = strings['frame' if style.get('preview_kind') == 'frame' else 'sketch']
+        sample = next((item for item in style.get('showcases', []) if item['access'] == 'release'), None)
+        action = loc(sample, 'title', lang) if sample else strings['stylePage']
         badge = f'<span class="preview-kind">{escape(kind)}</span>' if style.get('preview_kind') != 'frame' else ''
         image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy" decoding="async">' if preview else ''
         status = loc(catalog['statuses'][style['status']], 'name', lang)
@@ -328,7 +331,7 @@ def static_cards(catalog, base, lang, strings):
 <a class="card-open" href="{href}"><div class="card-art">{image}{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
 <div class="card-meta"><span>{escape(status)}</span></div>
 <details class="card-capabilities"><summary>{escape(strings['cardCapabilities'])}</summary>{capability_facts(style, strings)}</details>
-<div class="card-actions"><a class="card-page" href="{href}">{escape(strings['stylePage'])} <span aria-hidden="true">→</span></a></div></article>''')
+<div class="card-actions"><a class="card-page" href="{href}">{escape(action)} <span aria-hidden="true">→</span></a></div></article>''')
     return ''.join(cards)
 
 
@@ -492,7 +495,7 @@ def render_case(case, base, prefix, lang, date, revision, style_urls):
         if section.get('code'): body += '<pre><code>' + escape(section['code']) + '</code></pre>'
         sections.append(f'<section id="{section["id"]}"><h2>{escape(section["heading"])}</h2>{body}</section>')
     manifest = json.loads((ROOT / case['media']['manifest']).read_text())['editions'][case['media']['edition']]
-    resources = [(base + 'styles/whiteboard/studio/index.html?edition=short&lang=' + lang, ui['watch_short']),
+    resources = [(base + 'styles/whiteboard/studio/index.html?lang=' + lang + '#screening', ui['watch_short']),
                  (manifest['video']['url'], ui['download_mp4']),
                  (manifest['inputs']['url'], ui['download_inputs']),
                  (style_urls['whiteboard'], ui['wb_style'])]
@@ -1177,21 +1180,10 @@ def asset_url(output, base, value, *roots):
     if value.startswith('https://'): return value
     top = output.resolve()
     for root in roots:
-        candidate = (root / value).resolve()
+        candidate = (root / urlsplit(value).path).resolve()
         if candidate.is_file() and candidate.is_relative_to(top):
             return base + candidate.relative_to(top).as_posix()
     return None
-
-
-def caption_text(path):
-    """Spoken lines from a WebVTT file, for films whose manifest has no transcript."""
-    lines = []
-    for block in re.split(r'\n\s*\n', path.read_text(encoding='utf-8', errors='replace').replace('\r', '')):
-        rows = [row.strip() for row in block.split('\n') if row.strip()]
-        if not rows or rows[0].startswith(('WEBVTT', 'NOTE', 'STYLE', 'REGION')): continue
-        cue = ' '.join(re.sub(r'<[^>]+>', '', row) for row in rows if '-->' not in row and not re.fullmatch(r'\d+', row)).strip()
-        if cue and (not lines or lines[-1] != cue): lines.append(cue)
-    return lines
 
 
 def normalize_film(film, output, base, roots, style, separate_transcript=None):
@@ -1258,6 +1250,15 @@ def whiteboard_films(style, output, base, page_dir):
 def page_films(style, output, base, relative):
     """Finished films declared by a public page's verified media manifest or showcase sources."""
     page_dir = (output / relative).parent
+    entries = style.get('showcases', [])
+    if entries and entries[0].get('film'):
+        if len(entries) != 1:
+            raise ValueError(f"Multiple screenings registered for {style['id']}")
+        selection = read_screening(output / relative, entries[0])
+        film = normalize_film(selection, output, base, [page_dir], style)
+        if not film:
+            raise ValueError(f"Missing player media or poster in {relative}")
+        return [film]
     if style['id'] == 'whiteboard':
         return whiteboard_films(style, output, base, page_dir)
     media = page_dir / 'media'
@@ -1339,6 +1340,9 @@ def film_notes(films):
 
 def landing_title(style, title):
     """Replace a bare page name with one that says what the page offers."""
+    entries = style.get('showcases', [])
+    if len(entries) == 1 and entries[0].get('film'):
+        return f'{entries[0]["title"]} · {style["name"]} | Codex Film Studio'
     if len(title) >= 45: return title
     caps = style['capabilities']
     offer = ('Sample Films & Screening' if caps.get('published_film', caps.get('published_demo'))
@@ -1613,9 +1617,12 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             page = metadata(source,title,desc,url,image,lang=language,graph=graph,
                             image_alt=f'{style["name"]} — Codex Film Studio' if films or preview else SITE_IMAGE_ALT,
                             og_type='video.other' if films else 'website', extra_og=extra_og)
+            screening = relative == primary and '<studio-screening' in source
             if relative == primary:
-                page = add_style_notes(page, style, content[style['id']], prefix, revision, related=group_peers.get(style['id']))
-            if films:
+                transcript = films[0]['transcript'] if screening and films else []
+                page = add_style_notes(page, style, content[style['id']], prefix, revision,
+                                       related=group_peers.get(style['id']), transcript=transcript)
+            if films and not screening:
                 page = re.sub(r'</body\s*>', lambda m: '<aside>' + film_notes(films) + '</aside>' + m[0],
                               page, count=1, flags=re.I)
             public_urls.add(url)

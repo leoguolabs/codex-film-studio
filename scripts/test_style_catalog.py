@@ -13,6 +13,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from feature_media import read_screening
 from new_film import ROOT, create
 from serve_styles import handler_for, resolve_resource
 from update_style_index import render, render_readme_gallery, replace_block
@@ -26,6 +27,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         reel = json.loads((ROOT / "catalog/desk-reel.json").read_text())
         self.assertCountEqual(reel["transitions"], ids)
+        self.assertEqual([cut["id"] for cut in reel["cuts"]], reel["transitions"])
+        sources = {cut["id"]: cut["source"] for cut in reel["cuts"]}
         for style in entries:
             preset = style["transition"]
             self.assertTrue(0 < preset["durationMs"] < 1000 * reel["secondsPerCut"])
@@ -51,8 +54,19 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(entry["capabilities"]["project_creation"])
                 self.assertIn(entry['capabilities']['original_source'], ['public-inputs-and-repository','public-source-bundle','local-source-bundle','unavailable','not-audited'])
                 self.assertIn(entry['capabilities']['sample_rebuild'], ['full','clip','not-yet-revalidated'])
-                if entry['capabilities']['published_film']:
-                    self.assertTrue(any(p['access']=='release' for p in entry['showcases']))
+                if entry["capabilities"]["published_film"]:
+                    self.assertEqual(len(entry["showcases"]), 1)
+                    screening = entry["showcases"][0]
+                    self.assertEqual(screening["access"], "release")
+                    self.assertEqual(screening["anchor"], "screening")
+                    page = Path(screening["page"])
+                    feature = read_screening(ROOT / page, screening)
+                    video = feature["src"]
+                    if not video.startswith("https://"):
+                        video = (page.parent / video).as_posix()
+                    self.assertEqual(sources[entry["id"]], video)
+                    for title in ("title", "title_zh", "title_ja", "title_hi"):
+                        self.assertTrue(screening[title].strip())
                 if entry["capabilities"]["published_demo"]:
                     self.assertEqual(entry["status"], "demo-ready")
                     self.assertTrue((ROOT / entry["demo"]).is_file())

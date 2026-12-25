@@ -4,27 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f1eadb" />
-    <title>Follow the Red Line · Lamplit Plotter | Codex Film Studio</title>
-    <meta
-      name="description"
-      content="Turn the wheel and follow a real plotted line through two short films about ripples and a wandering gear."
-    />
+    <title data-zh="两道涟漪之间的静默 · Lamplit Plotter · Codex Film Studio" data-ja="二つの波紋の間の静けさ · Lamplit Plotter · Codex Film Studio" data-hi="दो लहरों के बीच का सन्नाटा · Lamplit Plotter · Codex Film Studio">The Quiet Between Two Ripples · Lamplit Plotter · Codex Film Studio</title>
+    <meta name="description" content="Watch two plotted waves rise from the paper. Shift them half a wavelength apart to find The Quiet Between Two Ripples.">
     <link rel="stylesheet" href="showcase.css" />
-  </head>
+    <script type="module" src="../../../catalog/feature.mjs"></script>
+  <script type="module" src="../../../catalog/exhibit.mjs"></script><script type="module" src="showcase.mjs"></script>
+  <script type="module" src="../../../catalog/agent-start.mjs"></script>
+</head>
   <body>
-    <a href="#screening" class="skip" data-zh="跳到放映区" data-ja="上映室へスキップ" data-hi="फ़िल्मों पर जाएँ">Skip to the films</a>
+    <a href="#screening" class="skip" data-zh="跳到放映区" data-ja="上映室へスキップ" data-hi="फ़िल्म पर जाएँ">Skip to the film</a>
     <main>
       <section id="journey" class="journey" aria-labelledby="title">
         <div class="sticky">
           <header class="mast">
-            <a class="brand" href="../../../?lang=en#library"
+            <a class="brand" data-library href="../../../?lang=en#library"
               ><i class="brand-mark" aria-hidden="true"></i>Codex Film Studio</a
             >
             <nav>
-              <a class="all" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ"
+              <a class="all" data-library href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ"
                 >All styles</a
               ><a href="#screening" data-zh="放映" data-ja="上映" data-hi="स्क्रीनिंग">Screening</a
-              ><a href="#sound" data-zh="声音" data-ja="音響" data-hi="ध्वनि">Sound</a
               ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </nav>
           </header>
@@ -37,38 +36,24 @@
                 <span data-zh="循着" data-ja="赤い線を" data-hi="लाल रेखा का">Follow the</span
                 ><em data-zh="红线" data-ja="たどる。" data-hi="अनुसरण करें।">red line.</em>
               </h1>
-              <p class="lede" id="lede">
-                A red nib touches the paper. A flower takes shape, one loop at a time.
-              </p>
-              <div class="specimen" aria-hidden="true">
+<p class="lede" data-zh="两根针同时点水。一道波峰遇上另一道波谷，水面就静了下来。" data-ja="2本の針が水面をたたく。波の山と谷が出会うところで、水面が静かになる。" data-hi="दो सुइयाँ पानी को छूती हैं। जहाँ एक लहर का शिखर दूसरी के गर्त से मिलता है, वहाँ पानी शांत हो जाता है।">Two needles tap the water. Where one ripple has a crest and the other a trough, the water goes quiet.</p>              <div class="specimen" aria-hidden="true">
                 <canvas id="drawing" width="600" height="212"></canvas>
                 <div class="annotation">
-                  <span id="spec-name">Offset pen</span
-                  ><small id="spec-measure">60 / 21 T</small>
+<span  data-zh="两道涟漪" data-ja="二つの波紋" data-hi="दो लहरें">Two ripples</span><small>λ = 30 mm</small>
                 </div>
               </div>
               <div class="story-foot">
                 <span class="arrow" aria-hidden="true">↓</span
-                ><span id="gesture" data-zh="滚动，跟着笔尖走" data-ja="スクロールしてペン先を追う" data-hi="पेन के साथ स्क्रॉल करें"
-                  >Scroll with the pen</span
-                ><a href="#screening" data-zh="直接看片 ↗" data-ja="映像を見る ↗" data-hi="फ़िल्में देखें ↗"
-                  >Watch the films ↗</a
+                ><span id="gesture" data-zh="滚动，让墨线隆起" data-ja="スクロールで墨線を浮かす" data-hi="स्याही उभारने के लिए स्क्रॉल करें"
+                  >Scroll to lift the ink</span
+                ><a href="#screening" data-zh="直接看片 ↗" data-ja="映像を見る ↗" data-hi="फ़िल्म देखें ↗"
+                  >Watch the film ↗</a
                 >
               </div>
             </div>
             <figure class="plate">
               <div class="exposure">
-                <img
-                  id="opening"
-                  src="art/opening.jpg"
-                  srcset="art/opening.jpg 480w, https://raw.githubusercontent.com/leoguolabs/codex-film-studio/4e1622e97e9ddc53b0bbe29d87d0e53bd2e07ab6/styles/pen-plotter/showcase/art/opening.jpg 1280w"
-                  sizes="(max-width: 750px) 100vw, 58vw"
-                  alt="Vermilion plotter nib over overlapping sepia gear curves"
-                  width="1280"
-                  height="720"
-                  fetchpriority="high"
-                /><canvas
-                  id="frames"
+<img src="art/water.webp" alt="" fetchpriority="high"><canvas                   id="frames"
                   width="800"
                   height="450"
                   aria-hidden="true"
@@ -76,11 +61,8 @@
                 <div class="viewfinder" aria-hidden="true"></div>
               </div>
               <figcaption>
-                <span
-                  ><b id="plate-no">01</b><i></i
-                  ><span id="plate-name">Pen on paper</span></span
-                ><span class="stock" id="plate-source">The Seventh Lap</span
-                ><button id="next" type="button" aria-label="Next exposure">
+<span><b id="plate-no">01</b><i></i><span data-page="0" data-zh="墨线" data-ja="墨線" data-hi="स्याही">Ink</span><span data-page="1" hidden data-zh="涟漪" data-ja="波紋" data-hi="लहरें">Ripples</span><span data-page="2" hidden data-zh="静线" data-ja="静かな線" data-hi="शांत रेखा">A quiet line</span></span><span class="stock" id="plate-source">λ / 2 = 15 mm</span>
+                ><button id="next" data-next data-aria-zh="下一幅" data-aria-ja="次の図へ" data-aria-hi="अगला चित्र" type="button" aria-label="Next exposure">
                   →
                 </button>
               </figcaption>
@@ -89,153 +71,19 @@
           <div class="ruler" aria-hidden="true"><i id="ruler-mark"></i></div>
         </div>
       </section>
-      <section
-        class="screening"
-        id="screening"
-        aria-labelledby="screen-heading"
-        tabindex="-1"
-      >
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <p class="kicker" data-zh="灯下放映" data-ja="試写室" data-hi="स्क्रीनिंग रूम">The screening room</p>
-              <h2 id="screen-heading" data-zh="两张图纸" data-ja="2枚の図面。" data-hi="काग़ज़ के दो पन्ने।">
-                Two sheets of paper.
-              </h2>
-            </div>
-            <div class="film-switch" role="group" aria-label="Films">
-              <button data-film="water" aria-pressed="true">
-                <i>01</i><span data-zh="两道水波之间" data-ja="ふたつの波紋" data-hi="दो लहरें">Two Ripples</span></button
-              ><button data-film="gear" aria-pressed="false">
-                <i>02</i><span data-zh="第七圈" data-ja="7周目" data-hi="सातवाँ चक्कर">The Seventh Lap</span>
-              </button>
-            </div>
-          </div>
-          <figure class="projection">
-            <video
-              id="film"
-              controls
-              playsinline
-              preload="none"
-              poster="art/water.webp"
-              aria-label="The Quiet Between Two Ripples"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
-            >
-              <track
-                kind="captions"
-                srclang="en"
-                label="English"
-                src="media/water.vtt"
-              />
-            </video>
-            <figcaption>
-              <h3 id="film-title">The Quiet Between Two Ripples</h3>
-              <span id="runtime">48.4 s · EN / CC</span>
-            </figcaption>
-          </figure>
-          <div class="screen-notes">
-            <p id="synopsis">
-              Two needles tap the water together. Where one crest meets an equal
-              trough, the red pen finds a line of still water.
-            </p>
-            <a
-              id="mp4"
-              href="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4"
-              data-zh="打开 MP4 ↗" data-ja="MP4 を開く ↗" data-hi="MP4 खोलें ↗"
-              >Open MP4 ↗</a
-            >
-          </div>
-          <div class="extras">
-            <details>
-              <summary data-zh="选看一幕" data-ja="場面へジャンプ" data-hi="दृश्य पर जाएँ">Jump to a scene</summary>
-              <div id="chapters"></div>
-            </details>
-            <details>
-              <summary data-zh="读英文旁白" data-ja="英語ナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">Read the English narration</summary>
-              <div id="transcript" lang="en"></div>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section class="listening" id="sound" aria-labelledby="sound-heading">
-        <div class="wrap sound-grid">
-          <div>
-            <p class="kicker" data-zh="绘图台原声" data-ja="製図台から" data-hi="ड्राफ्टिंग मेज़ से">At the drafting table</p>
-            <h2 id="sound-heading">
-              <span data-zh="听，笔在" data-ja="キャリッジの" data-hi="कैरिज की आवाज़">Listen to</span
-              ><em data-zh="纸上走。" data-ja="音を聴く。" data-hi="सुनें।">the carriage.</em>
-            </h2>
-            <p
-              class="sound-copy"
-              data-zh="先听夹爪合拢的轻响。笔尖悬空时，只有滑架在走；一落到纸上，就多了一层细细的摩擦声。切换到配乐，可以单独听 Gemini 为这张图纸写的曲子。"
-              data-ja="ペンを掴む爪の音を聴いてみてください。ペン先が浮いている間はキャリッジだけが動き、紙に触れた瞬間に繊細な擦過音が加わります。トラックを切り替えれば、各図面のための Gemini 音楽も聴けます。"
-              data-hi="पेन को पकड़ने वाले जबड़ों की आवाज़ सुनें। जब तक निब काग़ज़ को नहीं छूती, केवल कैरिज चलता है; छूते ही काग़ज़ की हल्की सरसराहट जुड़ जाती है। हर रेखाचित्र का Gemini संगीत सुनने के लिए ट्रैक बदलें।"
-            >
-              Listen for the jaws catching the pen. The carriage runs alone until the nib
-              touches down and the paper starts to rasp. Switch tracks to hear
-              the Gemini score for each drawing.
-            </p>
-          </div>
-          <div class="audition">
-            <label for="sound-film" data-zh="选一张图纸" data-ja="図面を選ぶ" data-hi="शीट चुनें">Choose a sheet</label
-            ><select id="sound-film">
-              <option value="water" data-zh="两道水波之间" data-ja="ふたつの波紋のあいだの静けさ" data-hi="दो लहरों के बीच की शांति">
-                The Quiet Between Two Ripples
-              </option>
-              <option value="gear" data-zh="第七圈" data-ja="7周目" data-hi="सातवाँ चक्कर">The Seventh Lap</option>
-            </select>
-            <div class="tracks">
-              <button
-                data-track="machine"
-                aria-pressed="true"
-                data-zh="电机与笔尖" data-ja="モーターとペン先" data-hi="मोटर और निब"
-              >
-                Motors &amp; nib</button
-              ><button data-track="score" aria-pressed="false" data-zh="配乐" data-ja="映画音楽" data-hi="फ़िल्म संगीत">
-                Film score
-              </button>
-            </div>
-            <p id="track-label" class="track-label" aria-live="polite"></p>
-            <canvas
-              id="wave"
-              width="800"
-              height="95"
-              aria-hidden="true"
-            ></canvas>
-            <audio
-              controls
-              preload="none"
-              id="audio"
-              aria-label="Plotter sounds"
-              src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/water-machine.m4a"
-            ></audio>
-          </div>
-        </div>
-      </section>
-      <footer>
-        <details class="make wrap">
-          <summary data-zh="用灯下绘图仪拍一部短片" data-ja="ランプ下プロッターで短編を作る" data-hi="लैंपलाइट प्लॉटर फ़िल्म बनाएँ">
-            Make a Lamplit Plotter film
-          </summary>
-          <film-agent-start style-id="pen-plotter"></film-agent-start>
-        </details>
-        <div class="wrap">
-          <span class="foot-name" data-zh="灯下绘图仪" data-ja="ランプ下プロッター" data-hi="लैंपलाइट प्लॉटर">Lamplit Plotter</span
-          ><a
-            href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/pen-plotter/STYLE.md"
-            data-zh="绘图手记 ↗" data-ja="プロット手記 ↗" data-hi="प्लॉटिंग नोट्स ↗"
-            >Plotting notes ↗</a
-          ><a
-            href="https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter"
-            data-zh="绘图机原作 · LemoLab ↗" data-ja="オリジナルプロッター · LemoLab ↗" data-hi="मूल प्लॉटर · LemoLab ↗"
-            >Original plotter · LemoLab ↗</a
-          ><a class="all" href="../../../?lang=en#library" data-zh="全部风格 ↗" data-ja="すべてのスタイル ↗" data-hi="सभी शैलियाँ ↗"
-            >All styles ↗</a
-          >
-        </div>
-      </footer>
-    </main>
-    <script type="module" src="../../../catalog/agent-start.mjs"></script>
-    <script type="module" src="showcase.mjs?v=sound-v2"></script>
-  </body>
+
+<studio-screening id="screening" data-film="water" data-seconds="48.4"
+  data-title-zh="两道涟漪之间的静默"
+  data-title-ja="二つの波紋の間の静けさ"
+  data-title-hi="दो लहरों के बीच का सन्नाटा"
+  style="--feature-paper: var(--paper); --feature-ink: var(--ink); --feature-accent: var(--red); --feature-display: var(--display);">
+  <h2 slot="title">The Quiet Between Two Ripples</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="The Quiet Between Two Ripples"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/lamplit-plotter-sound-v2/The-Quiet-Between-Two-Ripples.mp4" poster="art/water.webp">
+    <track kind="captions" srclang="en" label="English" src="media/water.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="pen-plotter"></film-agent-start>
+</body>
 </html>

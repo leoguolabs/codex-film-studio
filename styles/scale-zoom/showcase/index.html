@@ -4,11 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1d2052" />
-    <title>Into the Rings · Scale Zoom · Codex Film Studio</title>
-    <meta
-      name="description"
-      content="Fly through Saturn’s rings, down to a single water molecule. An interactive illustration and two English short films in the Scale Zoom style."
-    />
+    <title data-zh="土星环里的冰 · Scale Zoom · Codex Film Studio" data-ja="土星の環の氷 · Scale Zoom · Codex Film Studio" data-hi="शनि के छल्लों की बर्फ़ · Scale Zoom · Codex Film Studio">A Ring in Pieces · Scale Zoom · Codex Film Studio</title>
+    <meta name="description" content="Fly through Saturn’s rings, from a band of ice particles down to one water molecule.">
     <meta property="og:title" content="Into the Rings · Scale Zoom" />
     <meta
       property="og:image"
@@ -17,9 +14,11 @@
     <link rel="icon" href="../../../catalog/mark.svg" />
     <link rel="preload" as="image" href="saturn.webp" />
     <link rel="stylesheet" href="orbit.css" />
-    <script type="module" src="orbit.mjs?v=gemini-1"></script>
+    <script type="module" src="orbit.mjs"></script>
     <script type="module" src="../../../catalog/agent-start.mjs"></script>
-  </head>
+    <script type="module" src="../../../catalog/feature.mjs"></script>
+  <script type="module" src="../../../catalog/exhibit.mjs"></script>
+</head>
   <body>
     <main>
       <section class="journey" id="orbit" aria-labelledby="journey-heading">
@@ -29,7 +28,7 @@
               ><i class="studio-mark" aria-hidden="true"></i>Codex Film Studio</a
             >
             <nav aria-label="Page">
-              <a class="library" href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a
+              <a class="library" data-library href="../../../?lang=en#library" data-zh="全部风格" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">All styles</a
               ><span aria-hidden="true">/</span
               ><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
             </nav>
@@ -59,7 +58,7 @@
                   >Swipe up to follow the lens</span
                 ></span
               >
-              <a href="#screening" data-zh="直接看片 ↘" data-ja="作品へスキップ ↘" data-hi="सीधे फ़िल्मों पर जाएँ ↘">Skip to films ↘</a>
+              <a href="#screening" data-zh="直接看片 ↘" data-ja="作品へスキップ ↘" data-hi="सीधे फ़िल्म पर जाएँ ↘">Skip to film ↘</a>
             </div>
             <div class="ruler" role="group" aria-label="Scale stops" data-aria-zh="尺度站点" data-aria-ja="スケール地点" data-aria-hi="स्केल पड़ाव">
               <div class="ticks" aria-hidden="true"></div>
@@ -77,161 +76,19 @@
           </div>
         </div>
       </section>
-      <section id="screening" class="cinema" aria-labelledby="cinema-heading">
-        <div class="programme">
-          <div class="section-lead">
-            <p class="medium"><i></i><span data-zh="短片放映" data-ja="上映室" data-hi="स्क्रीनिंग रूम">The screening room</span></p>
-            <h2 id="cinema-heading" data-zh="两次近看" data-ja="ふたつの接近観察。" data-hi="दो क़रीबी झलकियाँ।">Two closer looks.</h2>
-          </div>
-          <div class="screen-layout">
-            <div class="film-list" role="group" aria-label="Choose a film" data-aria-zh="选择影片" data-aria-ja="作品を選ぶ" data-aria-hi="फ़िल्म चुनें">
-              <button data-film="ring" aria-pressed="true">
-                <span class="film-dot"></span
-                ><span
-                  ><small data-zh="行星科学 · 59 秒" data-ja="惑星科学 · 59秒" data-hi="ग्रह विज्ञान · 59 सेकंड">Planetary science · 59 s</small
-                  ><b data-zh="土星环里的冰" data-ja="かけらの環" data-hi="टुकड़ों का छल्ला">A Ring in Pieces</b></span
-                ><em aria-hidden="true">↗</em>
-              </button>
-              <button data-film="cat" aria-pressed="false">
-                <span class="film-dot"></span
-                ><span
-                  ><small data-zh="自然观察 · 54.5 秒" data-ja="自然観察 · 54.5秒" data-hi="प्राकृतिक इतिहास · 54.5 सेकंड">Natural history · 54.5 s</small
-                  ><b data-zh="猫舔一下的秘密" data-ja="猫のひと舐めの内側" data-hi="बिल्ली की जीभ के भीतर">Inside a Cat’s Lick</b></span
-                ><em aria-hidden="true">↗</em>
-              </button>
-              <p id="synopsis">
-                Follow a dark stripe across Saturn’s rings until the ice resolves into a single water
-                molecule.
-              </p>
-            </div>
-            <div class="projection">
-              <div class="screen">
-                <video
-                  id="teaser"
-                  muted
-                  loop
-                  playsinline
-                  aria-hidden="true"
-                  poster="ring-poster.webp"
-                  preload="none"
-                ></video>
-                <button id="play" type="button">
-                  <span class="play-icon" aria-hidden="true">▶</span
-                  ><span data-zh="播放完整短片" data-ja="本編を再生" data-hi="पूरी फ़िल्म चलाएँ">Play the full film</span>
-                </button>
-                <video
-                  id="film"
-                  controls
-                  playsinline
-                  hidden
-                  preload="none"
-                  poster="ring-poster.webp"
-                  aria-label="A Ring in Pieces"
-                >
-                  <track kind="subtitles" src="media/ring.vtt" label="English" srclang="en" />
-                </video>
-              </div>
-              <div class="printline">
-                <span data-zh="英文配音 · 英文字幕" data-ja="英語音声 · 英語字幕" data-hi="अंग्रेज़ी स्वर · अंग्रेज़ी उपशीर्षक">English voice · English captions</span
-                ><a
-                  id="download"
-                  href="https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4"
-                  data-zh="打开 MP4 ↗"
-                  data-ja="MP4 を開く ↗"
-                  data-hi="MP4 खोलें ↗"
-                  >Open MP4 ↗</a
-                >
-              </div>
-              <p
-                id="film-error"
-                role="status"
-                hidden
-                data-zh="播放器未能加载影片。可以使用上面的 MP4 链接。"
-                data-ja="動画を読み込めませんでした。上の MP4 リンクをご利用ください。"
-                data-hi="प्लेयर फ़िल्म लोड नहीं कर सका। ऊपर दिए गए MP4 लिंक का उपयोग करें।"
-              >
-                The player could not load the film. Use the MP4 link above.
-              </p>
-              <details>
-                <summary data-zh="选看一幕" data-ja="シーンへ移動" data-hi="किसी दृश्य पर जाएँ">Jump to a scene</summary>
-                <div class="chapters" id="chapters"></div>
-              </details>
-              <details>
-                <summary data-zh="读英文旁白" data-ja="英語ナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">Read the English narration</summary>
-                <div class="lines" id="transcript" lang="en"></div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="music" class="sound" aria-labelledby="sound-head">
-        <div class="sound-inner">
-          <div class="listen-copy">
-            <p class="medium"><i></i><span data-zh="片中原声" data-ja="サウンドトラック" data-hi="साउंडट्रैक से">From the soundtrack</span></p>
-            <h2 id="sound-head">
-              <span data-zh="听镜头" data-ja="レンズの" data-hi="लेंस की">Hear the</span><em data-zh="合焦。" data-ja="合焦音を聴く。" data-hi="क्लिक सुनें।">lens click.</em>
-            </h2>
-            <p
-              data-zh="Google Gemini 为土星环生成了《Glass in Orbit》，为猫舌生成了《Velvet Comb》。这里可以单独听两首曲子的片中剪辑，也可以切换到镜头拟音。"
-              data-ja="Google Gemini が土星の環に『Glass in Orbit』、猫の毛づくろいに『Velvet Comb』を制作しました。本編編集版を聴くか、レンズ効果音へ切り替えて聴き比べられます。"
-              data-hi="Google Gemini ने शनि के छल्लों के लिए “Glass in Orbit” और बिल्ली की सफ़ाई के लिए “Velvet Comb” संगीत बनाया। फ़िल्म संपादन सुनें या लेंस इफ़ेक्ट्स पर स्विच करें।"
-            >
-              Google Gemini scored the trip through Saturn’s rings with “Glass in Orbit” and the tabby’s grooming with “Velvet Comb.” Listen to the film edits, or switch to the lens effects.
-            </p>
-          </div>
-          <div class="record">
-            <label for="sound-film" data-zh="选择影片原声" data-ja="サウンドトラック" data-hi="साउंडट्रैक चुनें">Soundtrack from</label>
-            <select id="sound-film">
-              <option value="ring" data-zh="土星环里的冰" data-ja="かけらの環" data-hi="टुकड़ों का छल्ला">A Ring in Pieces</option>
-              <option value="cat" data-zh="猫舔一下的秘密" data-ja="猫のひと舐めの内側" data-hi="बिल्ली की जीभ के भीतर">Inside a Cat’s Lick</option>
-            </select>
-            <div id="waveform" aria-hidden="true"></div>
-            <div class="stems" role="group" aria-label="Track" data-aria-zh="选择声轨" data-aria-ja="トラックを選ぶ" data-aria-hi="ट्रैक चुनें">
-              <button data-stem="score" aria-pressed="true" data-zh="片中配乐" data-ja="音楽" data-hi="फ़िल्म संगीत">Film score</button
-              ><button data-stem="effects" aria-pressed="false" data-zh="镜头拟音" data-ja="レンズ効果音" data-hi="लेंस इफ़ेक्ट्स">Lens effects</button>
-            </div>
-            <audio id="audio" controls preload="none" aria-label="Selected soundtrack"></audio>
-          </div>
-        </div>
-      </section>
-      <footer>
-        <details>
-          <summary data-zh="画面、声音与创作来源" data-ja="作画・音響・クレジット" data-hi="चित्रण, ध्वनि और श्रेय">Illustration, sound &amp; credits</summary>
-          <p
-            data-zh="本页的土星、冰粒、水分子和飞行镜头取自《土星环里的冰》的可编辑矢量画稿。两部影片使用 Jost 字体、Kokoro 英文配音，两首配乐由 Google Gemini 生成，再按画面和旁白剪辑混音。镜头拟音独立制作。"
-            data-ja="このページの土星、氷粒、水分子、飛行レンズは『A Ring in Pieces』の編集可能なベクター原画から取っています。2作品とも Jost 書体、Kokoro 英語ナレーション、オリジナルレンズ効果音を使用。各スコアは Google Gemini で生成し、映像とナレーションに合わせて編集・ミックスしました。"
-            data-hi="इस पृष्ठ पर शनि, बर्फ़ का कण, जल अणु और उड़ता लेंस A Ring in Pieces की संपादन योग्य कलाकृति से लिए गए हैं। दोनों फ़िल्मों में Jost फ़ॉन्ट, Kokoro अंग्रेज़ी नैरेशन और मूल लेंस इफ़ेक्ट्स हैं। संगीत Google Gemini से बनाकर चित्र व नैरेशन के साथ मिलाया गया है।"
-          >
-            Saturn, the ice particle, the water molecule and the flying lens come from the editable
-            artwork for A Ring in Pieces. Both films use Jost type, Kokoro English narration and original lens effects. Each score was generated with Google Gemini, then edited and mixed to the picture and narration.
-          </p>
-          <p>
-            <a
-              href="https://lemomo-ai.github.io/lemo-opuscar/styles/flat-space-explainer/"
-              data-zh="风格参考 · LemoLab ↗"
-              data-ja="スタイル参考 · LemoLab ↗"
-              data-hi="शैली संदर्भ · LemoLab ↗"
-              >Style reference · LemoLab ↗</a
-            >
-            ·
-            <a
-              href="https://github.com/leoguolabs/codex-film-studio/tree/main/styles/scale-zoom"
-              data-zh="尺度漫游制作指南 ↗"
-              data-ja="スケールズーム制作ガイド ↗"
-              data-hi="स्केल ज़ूम निर्माण गाइड ↗"
-              >Scale Zoom production guide ↗</a
-            >
-          </p>
-        </details>
-        <details>
-          <summary data-zh="用这个风格拍片" data-ja="スケールズーム映画を作る" data-hi="स्केल ज़ूम फ़िल्म बनाएँ">Make a Scale Zoom film</summary>
-          <film-agent-start style-id="scale-zoom"></film-agent-start>
-        </details>
-        <div class="back">
-          <a class="library" href="../../../?lang=en#library" data-zh="← 全部风格" data-ja="← すべてのスタイル" data-hi="← सभी शैलियाँ">← All styles</a
-          ><a href="#orbit" data-zh="回到土星环 ↑" data-ja="土星の環へ戻る ↑" data-hi="छल्लों पर लौटें ↑">Back to the rings ↑</a>
-        </div>
-      </footer>
-    </main>
-  </body>
+
+<studio-screening id="screening" data-film="ring" data-seconds="59"
+  data-title-zh="土星环里的冰"
+  data-title-ja="土星の環の氷"
+  data-title-hi="शनि के छल्लों की बर्फ़"
+  style="--feature-paper: var(--night); --feature-ink: var(--paper); --feature-accent: var(--gold);">
+  <h2 slot="title">A Ring in Pieces</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="A Ring in Pieces"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4" poster="ring-poster.webp">
+    <track kind="captions" srclang="en" label="English" src="media/ring.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="scale-zoom"></film-agent-start>
+</body>
 </html>

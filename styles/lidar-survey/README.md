@@ -1,8 +1,6 @@
 # LiDAR Survey · 点云测绘
 
-Explore the [independent style page](https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html),
-with English and Chinese copy, an interactive synthetic point-cloud study,
-visual principles, creation steps and source credits.
+[The Height of a Forest](https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=en) · [一片森林的高度](https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh)
 
 The [style guide](STYLE.md) covers measured returns, canopy peeling, a surface
 reveal, anchored sections, camera movement and sound. The [starter](starter/)
@@ -11,8 +9,7 @@ contains an empty survey and timeline contract. Source credit is recorded in
 
 Status: **renderer-ready**. [TOOLS.md](TOOLS.md) covers the included CSV importer,
 point/surface renderer, licensed fonts and audio/export pipeline. New films need
-verified survey data, scenes, narration and soundtrack. The silent browser study is not a finished
-survey film and its synthetic terrain is not a measurement of a real place.
+verified survey data, scenes, narration and soundtrack.
 
 Give your Agent the subject, audience, language, duration and dataset. It creates
 the independent project and continues production in the same conversation.

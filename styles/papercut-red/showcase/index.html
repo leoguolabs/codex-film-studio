@@ -4,24 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f1e4c9">
-  <title>纸里有光 · 朱红窗花剪纸</title>
-  <meta name="description" content="让滚轮带动剪刀、展开纸鸢、点亮一扇窗。观看两部朱红窗花剪纸短片，独听 Gemini 原创配乐。">
+  <title data-zh="风的两条尾巴 · Vermilion Paper Cut · Codex Film Studio" data-ja="風の二本のしっぽ · Vermilion Paper Cut · Codex Film Studio" data-hi="हवा की दो पूँछें · Vermilion Paper Cut · Codex Film Studio">The Wind’s Two Tails · Vermilion Paper Cut · Codex Film Studio</title>
+  <meta name="description" content="Cut and unfold a pair of red paper kite tails. Turn an indigo night into morning with a fold of paper.">
   <link rel="icon" href="../../../catalog/mark.svg">
   <link rel="preload" as="image" href="media/opening.webp">
   <link rel="stylesheet" href="showcase.css">
   <script type="module" src="../../../catalog/agent-start.mjs"></script>
   <script type="module" src="showcase.mjs"></script>
+  <script type="module" src="../../../catalog/feature.mjs"></script>
+  <script type="module" src="../../../catalog/exhibit.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#screening" data-en="Skip to the films" data-ja="映画へスキップ" data-hi="फ़िल्मों पर जाएँ">跳至影片</a>
+  <a class="skip" href="#screening" data-en="Skip to the film" data-ja="映画へスキップ" data-hi="फ़िल्म पर जाएँ">跳至影片</a>
   <header class="mast wrap">
-    <a class="imprint" href="../../../?lang=zh#library">
+    <a class="imprint" data-library href="../../../?lang=zh#library">
       <img src="../../../catalog/brand/studio-logo.svg" width="34" height="34" alt="">
       <span>Codex Film Studio</span>
     </a>
     <nav class="navigation" aria-label="Page navigation">
-      <a class="to-library" href="../../../?lang=zh#library" data-en="All styles" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">全部风格</a>
-      <a href="#screening" data-en="Films" data-ja="映像" data-hi="फ़िल्में">影片</a>
+      <a class="to-library" data-library href="../../../?lang=zh#library" data-en="All styles" data-ja="すべてのスタイル" data-hi="सभी शैलियाँ">全部风格</a>
+      <a href="#screening" data-en="Film" data-ja="映像" data-hi="फ़िल्म">影片</a>
       <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></span>
     </nav>
   </header>
@@ -30,8 +32,7 @@
       <div class="cover-type">
         <p class="medium" data-en="Vermilion Paper Cut" data-ja="朱色の切り絵" data-hi="सिंदूरी पेपर कट">朱红窗花剪纸</p>
         <h1 id="cover-title"><span data-en="Paper" data-ja="紙に" data-hi="काग़ज़ में">纸里</span><em data-en="holds light" data-ja="宿る光" data-hi="रोशनी है">有光</em></h1>
-        <p class="dek" data-en="A pair of scissors makes two tails for a kite and an arrow for a ferry. In both stories, the part of the paper that’s missing matters most." data-ja="一丁のハサミが凧に二本の尾を切り出し、フェリーに矢印を与える。ふたつの物語で最も大切なのは、紙から切り抜かれた空白です。" data-hi="एक कैंची पतंग के लिए दो पूँछें और नौका के लिए एक तीर काटती है। दोनों कहानियों में काग़ज़ का वह हिस्सा सबसे अहम है जो काटकर निकाल दिया गया है।">一把剪刀，剪出纸鸢的两条尾巴，也剪出渡船返航的方向。两则故事里，最要紧的都是纸上留下的空处。</p>
-        <div class="opening-path">
+<p class="dek" data-zh="米娜看着两只燕子并肩转弯。她把一条红纸对折，给纸鸢剪出一对尾巴。" data-ja="並んで向きを変えるツバメを見て、ミナは赤い紙を二つに折り、凧の尾を二本切り出す。" data-hi="मीना दो अबाबीलों को एक साथ मुड़ते देखती है। वह लाल काग़ज़ मोड़कर अपनी पतंग के लिए दो पूँछें काटती है।">Mina watches two swallows turn together. She folds a strip of red paper and cuts her kite a pair of tails.</p>        <div class="opening-path">
           <a class="ink-action" href="#paper-motion"><span data-en="Follow the cut" data-ja="ハサミをたどる" data-hi="कटाई देखें">跟着剪刀走</span><span aria-hidden="true">↓</span></a>
           <a class="quiet-link" href="#screening" data-en="Watch ↗" data-ja="映像を見る ↗" data-hi="देखें ↗">直接看片 ↗</a>
         </div>
@@ -71,83 +72,27 @@
             </figure>
             <div class="seam" aria-hidden="true"><span></span></div>
             <nav class="paper-tabs" aria-label="Paper studies">
-              <button type="button" data-study="cut" aria-pressed="true" data-en="Cut" data-ja="切る" data-hi="कटाई">剪口</button>
-              <button type="button" data-study="fold" aria-pressed="false" data-en="Unfold" data-ja="開く" data-hi="खोलना">展开</button>
-              <button type="button" data-study="light" aria-pressed="false" data-en="Backlight" data-ja="透光" data-hi="रोशनी">透光</button>
-              <button type="button" data-study="turn" aria-pressed="false" data-en="Turn" data-ja="めくる" data-hi="पलटना">翻页</button>
+              <button type="button" data-step="0" aria-pressed="true" data-en="Cut" data-ja="切る" data-hi="कटाई">剪口</button>
+              <button type="button" data-step="1" aria-pressed="false" data-en="Unfold" data-ja="開く" data-hi="खोलना">展开</button>
+              <button type="button" data-step="2" aria-pressed="false" data-en="Turn" data-ja="めくる" data-hi="पलटना">翻页</button>
             </nav>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="screening wrap" id="screening" aria-labelledby="screening-title" tabindex="-1">
-      <div class="screen-heading">
-        <h2 id="screening-title" data-en="The screening" data-ja="2本立て上映" data-hi="स्क्रीनिंग">双片放映</h2>
-        <p data-en="English narration and captions" data-ja="英語ナレーション・英語字幕" data-hi="अंग्रेज़ी नैरेशन और कैप्शन">英文旁白与字幕</p>
-      </div>
-      <div class="screen-spread">
-        <div class="projection">
-          <video id="film" controls playsinline preload="none" poster="media/wind-poster.webp" aria-label="The Wind’s Two Tails" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/wind.mp4">
-            <track kind="captions" srclang="en" label="English" src="media/wind.vtt">
-          </video>
-        </div>
-        <div class="program">
-          <nav class="film-choices" aria-label="Choose a film">
-            <button type="button" data-film="wind" aria-pressed="true">
-              <img src="media/wind-poster.webp" width="160" height="90" loading="lazy" alt="">
-              <span><b data-en="The Wind’s Two Tails" data-ja="風の二本の尾" data-hi="हवा की दो पूँछें">风的两条尾巴</b><small>00:49</small></span>
-            </button>
-            <button type="button" data-film="ferry" aria-pressed="false">
-              <img src="media/ferry-poster.webp" width="160" height="90" loading="lazy" alt="">
-              <span><b data-en="The Ferry Light" data-ja="渡し船の灯り" data-hi="नौका का दीया">渡船灯</b><small>00:47</small></span>
-            </button>
-          </nav>
-          <h3 id="film-title">风的两条尾巴</h3>
-          <p id="synopsis">米娜的纸鸢总往一边打转。两只并飞的燕子，让她想到了只剪一刀的办法。</p>
-          <p class="film-error" role="status" hidden data-en="The film couldn’t load here. Open the MP4 below." data-ja="ここで映像を読み込めませんでした。下の MP4 を開いてください。" data-hi="फ़िल्म यहाँ लोड नहीं हो सकी। नीचे MP4 खोलें।">影片暂时未能加载，可以打开下方的 MP4。</p>
-          <a class="quiet-link" id="direct" href="https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/wind.mp4" data-en="Open the MP4 ↗" data-ja="MP4 を開く ↗" data-hi="MP4 खोलें ↗">打开 MP4 ↗</a>
-        </div>
-      </div>
-      <div class="film-margins">
-        <details open><summary data-en="Scenes from the film" data-ja="場面を選ぶ" data-hi="फ़िल्म के दृश्य">选看一幕</summary><div class="chapters" id="chapters"></div></details>
-        <details><summary data-en="Read the English narration" data-ja="英語ナレーションを読む" data-hi="अंग्रेज़ी नैरेशन पढ़ें">读英文旁白</summary><div class="transcript" id="transcript" lang="en"></div></details>
-      </div>
-    </section>
-
-    <section class="listening" id="music" aria-labelledby="sound-title">
-      <div class="sound-spread wrap">
-        <div class="sound-picture">
-          <figure><img src="media/glowing-arrow.webp" loading="lazy" width="1280" height="720" alt=""></figure>
-          <h2 id="sound-title"><span data-en="Listen" data-ja="聴いてみる" data-hi="सुनें">听一听</span><em data-en="to the paper" data-ja="紙の音を" data-hi="काग़ज़ की आवाज़">纸的声音</em></h2>
-          <p data-en="Both scores were generated in Google Gemini. The snips, creases and flutter sit on separate Foley tracks." data-ja="2曲の音楽は Google Gemini で生成しました。ハサミの音、折り目、紙の羽ばたきは独立したフォーリートラックに収録しています。" data-hi="दोनों संगीत Google Gemini में तैयार किए गए हैं। कैंची की कतरन, तह और फड़फड़ाहट अलग फ़ोली ट्रैक पर हैं।">两首配乐来自 Google Gemini。剪刀合刃、折纸与纸翼拍动的声音，留在独立的拟音轨里。</p>
-        </div>
-        <div class="record">
-          <label class="sound-select"><span data-en="Soundtrack from" data-ja="作品を選ぶ" data-hi="साउंडट्रैक चुनें">选一部影片</span><select id="sound-film"><option value="wind" data-en="The Wind’s Two Tails" data-ja="風の二本の尾" data-hi="हवा की दो पूँछें">风的两条尾巴</option><option value="ferry" data-en="The Ferry Light" data-ja="渡し船の灯り" data-hi="नौका का दीया">渡船灯</option></select></label>
-          <h3 id="score-title" lang="en">Two Tails in the Air</h3>
-          <div class="auditions">
-            <button type="button" data-track="original" aria-pressed="false" data-en="Gemini original" data-ja="Gemini 原曲" data-hi="Gemini मूल">Gemini 原曲</button>
-            <button type="button" data-track="score" aria-pressed="true" data-en="Film edit" data-ja="本編編集" data-hi="फ़िल्म संपादन">片中配乐</button>
-            <button type="button" data-track="foley" aria-pressed="false" data-en="Foley alone" data-ja="フォーリーのみ" data-hi="केवल फ़ोली">只听拟音</button>
-          </div>
-          <audio id="audio" controls preload="none" aria-label="Two Tails in the Air" src="https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/wind-score.m4a"></audio>
-          <details><summary data-en="The music edit and prompt" data-ja="音楽編集とプロンプト" data-hi="संगीत संपादन और प्रॉम्प्ट">配乐怎么进片</summary><p id="sound-edit"></p><blockquote id="music-prompt" lang="en"></blockquote></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="make wrap" id="make" aria-labelledby="make-title">
-      <div><h2 id="make-title" data-en="Cut a story of your own" data-ja="あなた自身の物語を切る" data-hi="अपनी खुद की कहानी काटें">剪一个自己的故事</h2><p data-en="Start with something that must be folded, opened or held up to the light." data-ja="折ったり、開いたり、光にかざしたくなるものから始めましょう。" data-hi="किसी ऐसी चीज़ से शुरू करें जिसे मोड़ा, खोला या रोशनी के सामने रखा जा सके।">从一件需要折起、展开，或举起来透光的东西开始。</p></div>
-      <div class="make-prompt"><film-agent-start style-id="papercut-red"></film-agent-start></div>
-    </section>
-  </main>
-  <footer class="foot wrap">
-    <p><a class="to-library" href="../../../?lang=zh#library" data-en="← All styles" data-ja="← すべてのスタイル" data-hi="← सभी शैलियाँ">← 全部风格</a><a href="#cover" data-en="Back to the paper ↑" data-ja="紙面へ戻る ↑" data-hi="काग़ज़ पर लौटें ↑">回到纸面 ↑</a></p>
-    <details><summary data-en="Film notes and credits" data-ja="制作ノートとクレジット" data-hi="फ़िल्म नोट्स और श्रेय">创作与署名</summary>
-      <p data-en="The opening image and each scroll frame come from the two original films. The English voices use Kokoro. The music was generated in Google Gemini." data-ja="冒頭画像と各スクロールフレームは2本のオリジナル短編から取り出しました。英語音声は Kokoro、音楽は Google Gemini で生成しています。" data-hi="प्रारंभिक चित्र और हर स्क्रॉल फ़्रेम दोनों मौलिक फ़िल्मों से हैं। अंग्रेज़ी आवाज़ Kokoro से है और संगीत Google Gemini में बना है।">开场画面和滚动的每一帧都取自这两部原创短片。英文旁白来自 Kokoro，配乐由 Google Gemini 生成。</p>
-      <a href="https://lemomo-ai.github.io/lemo-opuscar/styles/papercut-red/" data-en="Red Paper-cut inspiration by Lemomo (LemoLab) ↗" data-ja="Lemomo（LemoLab）の切り絵スタイル参照 ↗" data-hi="Lemomo (LemoLab) से रेड पेपर-कट प्रेरणा ↗">Lemomo（LemoLab）的剪纸风格参考 ↗</a>
-      <a href="https://github.com/leoguolabs/codex-film-studio/blob/main/styles/papercut-red/STYLE.md" data-en="Style guide ↗" data-ja="スタイルガイド ↗" data-hi="शैली गाइड ↗">风格指南 ↗</a>
-    </details>
-  </footer>
+<studio-screening id="screening" data-film="wind" data-seconds="49"
+  data-title-zh="风的两条尾巴"
+  data-title-ja="風の二本のしっぽ"
+  data-title-hi="हवा की दो पूँछें"
+  style="--feature-paper: var(--rice); --feature-ink: var(--ink); --feature-accent: var(--red-ink); --feature-display: var(--display);">
+  <h2 slot="title">The Wind’s Two Tails</h2>
+  <video slot="picture" controls playsinline preload="none" aria-label="The Wind’s Two Tails"
+    src="https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/wind.mp4" poster="media/wind-poster.webp">
+    <track kind="captions" srclang="en" label="English" src="media/wind.vtt">
+  </video>
+</studio-screening>
+</main>
+<film-agent-start style-id="papercut-red"></film-agent-start>
 </body>
 </html>

@@ -40,6 +40,9 @@ class SearchTests(unittest.TestCase):
         shutil.copyfile(ROOT/'catalog/studio.mjs',output/'catalog/studio.mjs')
         shutil.copyfile(ROOT/'catalog/social-card.jpg',output/'catalog/social-card.jpg')
         for s in catalog['styles']:
+            # These fixtures exercise legacy players that only supply a media manifest.
+            for page in s.get('showcases', []):
+                page.pop('film', None)
             for key in ['preview','preview_zh','poster']:
                 if s.get(key):
                     target=output/s[key]; target.parent.mkdir(parents=True,exist_ok=True)
@@ -440,7 +443,7 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(strings[lang]['sourceDownload'], doc.text)
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
-                self.assertIn(base+'styles/whiteboard/studio/index.html?edition=short&lang='+lang,
+                self.assertIn(base+'styles/whiteboard/studio/index.html?lang='+lang+'#screening',
                               [a['href'] for a in case.attrs('a')])
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')
                 self.assertEqual(case.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/cases/whiteboard-rebuild/')
@@ -452,10 +455,16 @@ class SearchTests(unittest.TestCase):
                 self.assertFalse(any(node['@type']=='FAQPage' for node in doc.json[0]['@graph']))
 
     def test_legacy_implicit_heads_keep_media_and_gain_head_metadata(self):
-        for name in ['midcentury-cartoon/showcase/motion.html',
-                     'satellite-briefing/showcase/comparison.html', 'scifi-sitcom/showcase/index.html']:
+        examples = {
+            'implicit': ('<!doctype html><html><meta charset="utf-8">'
+                         '<base href="/_projects/sample/"><link rel="stylesheet" href="page.css">'
+                         '<title>Test</title><main><video src="sample.mp4"></video></main></html>'),
+            'inline': ('<!doctype html><html><title>Play</title><style>video{width:100%}</style>'
+                       '<header>Film</header><video controls></video><script src="play.js"></script></html>'),
+            'explicit': (ROOT / 'styles/scifi-sitcom/showcase/index.html').read_text(),
+        }
+        for name, source in examples.items():
             with self.subTest(name=name):
-                source=(ROOT/'styles'/name).read_text()
                 before=Document(source)
                 result=metadata(source,'A title','A description','https://films.example/sample/',
                                 'https://films.example/image.jpg')

@@ -14,12 +14,47 @@ SOURCE_REF = re.compile(r"""(?P<quote>["'])(?P<url>[^"'\s<>?#]+\.(?:m?js|json|cs
 LANGUAGE_CONTROL = re.compile(
     r'<(?P<tag>a|button)\b[^>]*(?:data-lang(?:uage)?|lang|hreflang)="zh(?:-CN)?"[^>]*>[^<>]*</(?P=tag)\s*>')
 TEXT_ASSETS = {'.js', '.mjs', '.json', '.css'}
-SHARED_ASSETS = {'agent-start.mjs', 'film-screening.mjs', 'scroll-screening.mjs'}
+SHARED_ASSETS = {'agent-start.mjs', 'feature.mjs', 'exhibit.mjs', 'scroll-screening.mjs'}
 
 
 def variant_path(path):
     path = PurePosixPath(path)
     return path.with_suffix(SUFFIX + path.suffix).as_posix()
+
+
+def screening_redirects(catalog):
+    """Old player URLs lead to the one feature, never to additional media."""
+    redirects = {}
+    for style in catalog['styles']:
+        landing = style.get('landing', {})
+        for name in landing.get('redirect_from', ()):
+            player = PurePosixPath(landing['page'])
+            if player.name != 'index.html' or not re.fullmatch(r'[a-z0-9-]+\.html', name):
+                raise ValueError(f'Invalid former player path: {name}')
+            old = player.with_name(name).as_posix()
+            if old == landing['page'] or old in redirects or old in landing['assets']:
+                raise ValueError(f'Conflicting former player: {old}')
+            redirects[old] = landing['page']
+            redirects[variant_path(old)] = variant_path(landing['page'])
+    return redirects
+
+
+def publish_screening_redirects(output, catalog):
+    for old, target in screening_redirects(catalog).items():
+        if not (output / target).is_file():
+            raise FileNotFoundError(f'Missing destination for {old}')
+        # The destination is always a fixed sibling name, including under a project prefix.
+        name = PurePosixPath(target).name
+        href = name + '#screening'
+        with (output / old).open('x', encoding='utf-8') as page:
+            page.write(
+                '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                '<meta name="robots" content="noindex, follow"><link rel="canonical" href="./">'
+                '<title>Codex Film Studio</title>'
+                f'<script>location.replace("{name}" + location.search + "#screening")</script>'
+                f'<noscript><meta http-equiv="refresh" content="0; url={href}"></noscript>'
+                f'</head><body><a href="{href}">Codex Film Studio</a></body></html>\n'
+            )
 
 
 def showcase_documents(catalog):

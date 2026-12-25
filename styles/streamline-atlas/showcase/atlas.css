@@ -77,12 +77,9 @@ nav,
 .skip,
 .turn,
 .kicker,
-.rule,
-.filmfoot,
 figcaption,
 footer,
-.chart-stamp,
-#now {
+.chart-stamp {
   font-family: var(--type);
   font-size: 11px;
   letter-spacing: 0.055em;
@@ -159,7 +156,6 @@ nav a[aria-current] {
   width: 100%;
 }
 .kicker,
-.rule,
 .chart-stamp {
   text-transform: uppercase;
 }
@@ -178,9 +174,7 @@ nav a[aria-current] {
   border-top: 1px solid;
 }
 .leaf h1,
-.leaf h2,
-.inner h2,
-.film h3 {
+.leaf h2 {
   font-weight: 400;
   margin: 0;
   letter-spacing: -0.057em;
@@ -395,148 +389,19 @@ figcaption {
 .inks i:nth-child(6) {
   background: #ab4530;
 }
-.inner {
-  max-width: 1470px;
-  margin: auto;
-  padding: 0 clamp(22px, 6vw, 100px);
-}
-.screening,
-.sound,
-.colophon {
+.screening {
   padding: clamp(48px, 7.5vw, 116px) 0;
 }
 .screening {
   background: #262e2d;
   color: #f0e4c7;
 }
-.rule {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-transform: uppercase;
-}
-.rule > i {
-  flex: 1;
-  border-top: 1px solid currentColor;
-  opacity: 0.45;
-}
-.inner h2 {
-  font-size: clamp(46px, 6.3vw, 101px);
-  line-height: 1.04;
-  margin: 27px 0 34px;
-}
 .screening h2 em {
   color: #e4b881;
-}
-.filmgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(22px, 4.1vw, 75px);
-}
-.filmhead {
-  margin: 12px 0 15px;
-}
-.filmhead .kicker {
-  color: #d2b484;
-  margin: 0 0 6px;
-}
-.film h3 {
-  font-size: clamp(29px, 3.3vw, 55px);
-}
-.film video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #151b19;
-  border: 1px solid #c3b48b80;
-}
-.filmfoot {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid #ddd0a950;
-  padding: 12px 0;
-}
-.film p:not(.kicker),
-.sound p,
-.notes p {
-  font-size: clamp(17px, 1.5vw, 23px);
-  line-height: 1.55;
-  max-width: 53ch;
-}
-.filmfoot a:hover {
-  color: #edd2a0;
-}
-.sound {
-  background: #e4dbc3;
-}
-.soundgrid,
-.notes {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: clamp(24px, 6vw, 108px);
-}
-.soundgrid {
-  align-items: center;
-}
-.sound .sounddesk {
-  margin-top: 32px;
-}
-.sound h2,
-.notes h2 {
-  margin-bottom: 12px;
-}
-.tracks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.tracks button {
-  border: 0;
-  border-top: 1px solid #8c8168;
-  background: transparent;
-  text-align: left;
-  padding: 14px 10px;
-  color: var(--ink);
-}
-.tracks button b,
-.tracks button span {
-  display: block;
-}
-.tracks button b {
-  font: 22px var(--body);
-}
-.tracks button > span {
-  font: 11px var(--type);
-  margin-top: 4px;
-}
-.tracks button span[lang] {
-  display: inline;
-}
-.tracks button[aria-pressed="true"] {
-  background: #c9b99166;
-  color: #72341f;
-}
-.tracks i {
-  font: 14px var(--body);
-}
-.soundgraph {
-  margin: 13px 0 0;
-}
-.soundgraph canvas {
-  display: block;
-  width: 100%;
-  height: 54px;
 }
 audio {
   width: 100%;
   height: 36px;
-}
-#now {
-  min-height: 16px;
-  margin: 6px 0;
-}
-.notes > div:nth-child(2) {
-  padding-top: 12px;
 }
 details {
   border-top: 1px solid var(--line);
@@ -546,9 +411,6 @@ summary {
   cursor: pointer;
   font-size: 18px;
 }
-.notes details p {
-  font-size: 16px;
-}
 footer {
   border-top: 1px solid var(--line);
   display: flex;
@@ -556,19 +418,6 @@ footer {
   gap: 12px;
   align-items: center;
   min-height: 66px;
-}
-html:lang(zh) .inner h2 {
-  font-size: clamp(36px, 4.5vw, 72px);
-  letter-spacing: 0.015em;
-}
-html:lang(zh) .film h3 {
-  font-size: clamp(27px, 2.7vw, 42px);
-}
-html:lang(zh) .film p:not(.kicker),
-html:lang(zh) .sound p,
-html:lang(zh) .notes p {
-  line-height: 1.8;
-  font-size: clamp(15px, 1.18vw, 19px);
 }
 @media (min-width: 761px) {
   .scrollbook {
@@ -683,24 +532,6 @@ html:lang(zh) .notes p {
     padding: 7px 0 4px;
     font-size: 9px;
   }
-  .filmgrid,
-  .soundgrid,
-  .notes {
-    grid-template-columns: 1fr;
-  }
-  .filmgrid {
-    gap: 30px;
-  }
-  .soundgrid,
-  .notes {
-    gap: 5px;
-  }
-  .inner h2 {
-    margin: 22px 0;
-  }
-  .sound .sounddesk {
-    margin-top: 0;
-  }
   html:lang(zh) .leaf h1,
   html:lang(zh) .leaf h2 {
     font-size: clamp(32px, 8.1vw, 49px);
@@ -713,9 +544,6 @@ html:lang(zh) .notes p {
   }
   html:lang(zh) .leaf em:before {
     content: none;
-  }
-  .tracks button b {
-    font-size: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -748,7 +576,6 @@ html:lang(zh) .notes p {
     margin-top: 10px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .turn {
     display: flex;

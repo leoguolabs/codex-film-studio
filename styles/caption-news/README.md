@@ -4,7 +4,6 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
 **Package status: renderer-ready / 可执行制作包.** A subject-empty authoring package
 for large editorial captions, selective emphasis, ledger graphics and kinetic
 entrances. The included renderer, audio pipeline and preview/export commands accept authored scenes and recordings.
@@ -24,7 +23,6 @@ Open the cloned studio in your coding Agent and paste:
 For an exact sample, give the Agent its title or link and ask it to check for the
 original source project and assets first. See [reproduction](../../methods/reproduction.md).
 
-
 The independent project contains [the style guide](STYLE.md),
 [empty inputs](starter/INPUTS.md), [caption motion helpers](starter/lib/caption.mjs),
 the shared methods and frame-review tools. Creation does not install packages,
@@ -38,19 +36,9 @@ preview is available on the style page.
 
 ## Explore the style
 
-Open the library's `styles/caption-news/showcase/index.html` for an original type study,
-visual rules, bilingual navigation and a screening room. Watch the
-[complete online film preview](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html#screening).
-For local production playback, from the library
-root, run `python3 scripts/serve_styles.py --port 8249`, then open
-<http://127.0.0.1:8249/styles/caption-news/showcase/index.html>.
+[The Week in Tech + AI](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=en) · [科技与 AI 周报](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh)
 
-The public build downloads a checksum-pinned Release bundle containing the
-complete web preview, poster, captions, chapters and credits. Local playback can
-still use the retained production registered in `styles.json`. The original
-schematic artwork is labelled separately from the video. Production-specific
-media and metadata stay in the Release bundle and Pages artifact; they are not
-copied into new-film starters or reusable methods.
+The verified Release bundle contains the complete preview, poster, caption files and credits. The public editing guide links to its VTT, SRT and timing data. New productions supply their own media.
 
 Reference influence: the editorial visual grammar of
 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)'s Caption News style.

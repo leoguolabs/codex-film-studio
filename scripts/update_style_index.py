@@ -96,29 +96,15 @@ def page_url(page, language='en'):
 
 
 def page_actions(entry, language='en'):
-    """Link every distinct page; prefer a release over the same local player."""
-    primary = style_page(entry)
-    if not primary:
+    """Offer the selected film once, or the style guide if there is no film."""
+    sample = next((page for page in entry.get('showcases', []) if page['access'] == 'release'), None)
+    if sample:
+        return [(page_url(sample, language), loc(sample, 'title', language))]
+    page = style_page(entry)
+    if not page:
         return []
-    key = lambda p: (p['page'], p.get('anchor', ''))
-    pages = {key(p): p for p in sorted(entry.get('showcases', []),
-                                     key=lambda p: p['access'] == 'release')}
-    local_labels = {'en': 'Local style page', 'zh': '本地风格页', 'ja': 'ローカルスタイルページ', 'hi': 'लोकल स्टाइल पेज'}
-    public_labels = {'en': 'Style page', 'zh': '独立风格页', 'ja': 'スタイルページ', 'hi': 'स्टाइल पेज'}
-    local_suffix = {'en': ' (local)', 'zh': '（本地）', 'ja': '（ローカル）', 'hi': ' (लोकल)'}
-    preview_labels = {'en': 'Local preview', 'zh': '本地预览', 'ja': 'ローカルプレビュー', 'hi': 'लोकल प्रीव्यू'}
-    label = (local_labels if primary.get('access') == 'local' else public_labels).get(language, 'Style page')
-    actions = [(page_url(primary, language), label)]
-    for page in pages.values():
-        if key(page) != key(primary):
-            title = loc(page, 'title', language)
-            if page['access'] == 'local':
-                title += local_suffix.get(language, ' (local)')
-            actions.append((page_url(page, language), title))
-    if primary.get('project') and primary.get('access') == 'release':
-        local = {**primary, 'access': 'local'}
-        actions.append((page_url(local, language), preview_labels.get(language, 'Local preview')))
-    return actions
+    labels = {'en': 'Style page', 'zh': '风格页', 'ja': 'スタイルページ', 'hi': 'शैली पृष्ठ'}
+    return [(page_url(page, language), labels.get(language, labels['en']))]
 
 
 def production_kit_summary(catalog, language):
@@ -165,9 +151,7 @@ def render_summary(catalog, language):
 
 def gallery_preview(entry, language, prefix='', width=320, readme_card=False):
     primary = style_page(entry)
-    preview_page = next((page for page in entry.get('showcases', [])
-                         if page['id'] == entry.get('preview_showcase')), None)
-    target = primary if entry.get('landing', {}).get('readme_cover_to_landing') else preview_page or primary
+    target = primary
     if readme_card and (not target or target.get('access') == 'local'):
         target = primary if primary and primary.get('access') != 'local' else None
     href = page_url(target, language) if target else prefix + entry['guide']
@@ -209,8 +193,6 @@ def render_readme_gallery(catalog, language):
     cat_idx = {'en': 0, 'zh': 1, 'ja': 2, 'hi': 3}.get(language, 0)
     groups = [(row[cat_idx], row[4]) for row in README_CATEGORIES]
     navigation = ' · '.join(f'[{name}](#{github_slug(name)})' for name, _ in groups)
-    watch_labels = {'en': 'Watch sample', 'zh': '播放样片', 'ja': 'サンプルを見る', 'hi': 'सैंपल देखें'}
-    watch = watch_labels.get(language, 'Watch sample')
     lines = [navigation, '']
     columns = 3
     for name, style_ids in groups:
@@ -219,19 +201,19 @@ def render_readme_gallery(catalog, language):
             lines.append('<tr>')
             for style_id in style_ids[start:start + columns]:
                 entry = entries[style_id]
-                title = loc(entry.get('landing', {}), 'readme_title', language) or loc(entry, 'name', language)
+                title = loc(entry, 'name', language)
                 primary = style_page(entry)
-                href = page_url(primary, language) if primary and primary.get('access') != 'local' else entry['guide']
                 visual = gallery_preview(entry, language, width=240, readme_card=True)
                 lines += [
                     '<td width="33%" valign="top">',
                     f'{visual}<br>',
-                    f'<a href="{escape(href, quote=True)}"><strong>{escape(title)}</strong></a>',
+                    f'<strong>{escape(title)}</strong>',
                 ]
                 sample = next((page for page in entry.get('showcases', []) if page['access'] == 'release'), None)
                 if sample:
                     sample_url = escape(page_url(sample, language), quote=True)
-                    lines.append(f'<br><sub><a href="{sample_url}">{watch}</a></sub>')
+                    film = escape(loc(sample, 'title', language))
+                    lines.append(f'<br><sub><a href="{sample_url}">▶ {film}</a></sub>')
                 lines.append('</td>')
             lines.append('</tr>')
         lines += ['</table>', '']
@@ -248,7 +230,7 @@ def render_gallery(catalog, language='en', prefix=''):
         description = loc(entry, 'description', language)
         state = loc(catalog['statuses'][entry['status']], 'name', language)
         visual = gallery_preview(entry, language, prefix)
-        actions = page_actions(entry, language) + [
+        actions = [
             (entry['guide'], '风格说明' if zh else 'Style guide'),
             (entry['prompt'], '提示词' if zh else 'Prompt'),
             (entry['template'], '创作工程' if zh else 'Project files'),
@@ -259,12 +241,8 @@ def render_gallery(catalog, language='en', prefix=''):
         if public_pages:
             page = public_pages[0]
             player = page_url(page, language)
-            availability = '<a href="' + player + '">' + ('▶ 在线播放' if zh else '▶ Watch online') + '</a>'
-            landing = entry.get('landing', {})
-            stage_action = loc(landing, 'readme_action', language)
-            if stage_action:
-                stage_url = escape(page_url(landing, language), quote=True)
-                availability = f'<a href="{stage_url}">{escape(stage_action)}</a> · {availability}'
+            title = escape(loc(page, 'title', language))
+            availability = f'<a href="{escape(player, quote=True)}">▶ {title}</a>'
         elif local_pages:
             availability = '<a href="' + escape(prefix + 'docs/pages.md#local-style-catalog', quote=True) + '">' + ('本地影片与审阅页' if zh else 'Local films & review pages') + '</a>'
         elif entry.get('preview_kind') == 'frame':
@@ -304,11 +282,8 @@ def render(catalog):
         '已有本地影片网页、公开样片与新影片验收分别记录。', '',
         render_summary(catalog, 'en'), '',
         '## Visual index / 风格一览', '',
-        'Film frames and original style studies are labelled separately.',
-        '影片截图与原创风格示意分别标注；缺少预览的风格保留占位说明。',
-        'A displayed frame does not change package completion or full-film publication.', '',
-        'Ask your Agent to open local showcases and check their retained project files.',
-        '本地展示由 Agent 启动并检查制作素材；公开页面可以直接访问。', '',
+        'Select a still to open its style page, or a film title to start at the player.',
+        '点画面进入风格页，点片名直接到播放器。每种风格展示一部影片。', '',
         render_gallery(catalog, prefix='../'), '',
         '## Capabilities / 能力与网页', '',
         '| Style / 风格 | Package / 制作包 | Renderer / 渲染 | Public film / 公开影片 | Original source / 原工程 | Rebuild / 重建验证 |',
@@ -357,11 +332,9 @@ def render(catalog):
         '## Open existing pages / 打开已有网页', '',
         'Ask your Agent: “Open the local style catalog and check the available films.”',
         '告诉 Agent：“打开本地风格片库，并检查哪些影片可以观看。”', '',
-        'The HTML entrypoints are in each style package. Local showcases read media,',
-        'fonts and review data from the retained projects listed in `styles.json`.',
-        'A fresh clone without those projects shows their missing-resource status.',
-        'Published style pages also work online with pinned Release assets. Retained projects',
-        'provide the original local media. Neither is copied into new-film starters.', '',
+        'Each style has one screening. The local catalog can mount an external sound edition with',
+        'matching posters and captions. Public pages use the selected Release assets.',
+        'See [preview and packaging](../docs/pages.md#local-style-catalog).', '',
         '## Previous paths / 旧路径', '',
         'The five former `methods/<style>/` packages moved to `styles/<style>/`.',
         'Use `scripts/new_film.py --style <id>` for all of them. `--method <id>` remains',

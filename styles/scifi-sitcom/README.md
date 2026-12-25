@@ -4,7 +4,6 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-
 **Package status: renderer-ready / 可执行制作包.** Flat cartoon drawing, contrasting performances, camera continuity and spatial comedy.
 
 This package provides reusable rules, blank inputs and generic tools. Author the
@@ -13,12 +12,7 @@ The catalog records local showcase pages separately from a published demo.
 
 ## Explore the style
 
-[Open the Sci-Fi Sitcom Toon page](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html)
-for the finished English sample, a bilingual visual guide, an interactive expression
-study and copyable creation prompts. The original reference and frame controls
-remain on the [comparison page](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/comparison.html).
-The study illustrates generic expression and timing; its figures are not a required
-cast for new productions.
+[The House Gets Coffee](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=en) · [庄家有咖啡喝](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh)
 
 Contours are now stable across frames. The ink helper keeps fixed hand-drawn
 roughness without line boil, and the motion guide excludes default camera shake,

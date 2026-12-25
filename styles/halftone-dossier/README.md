@@ -1,9 +1,9 @@
 # Halftone Dossier / 复古半调案卷
 
 Warm paper, spot-ink dots, offset headlines and physical stamps turn a story into
-a sequence of exhibits. Explore the [independent style page](https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html),
-including a complete English-narrated sample, visual grammar and an interactive
-print study. Page explanations support English and Chinese; the film stays English.
+a sequence of exhibits.
+
+[The Coffee Case](https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=en) · [消失的咖啡时间案](https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh)
 
 Status: **renderer-ready**. The scene renderer draws screened spot-ink shapes and timed stamp impressions. Use the [blank timeline](starter/content/production.json) and [layer guide](starter/README.md) to compose a new subject. The sample credits document the published film's review scope.
 

@@ -13,11 +13,6 @@ requirements apply to the delivered result.
 
 ## Independent style page
 
-[Open the style page](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en) ·
-[中文风格页](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh) ·
-[Watch the film](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en#screening)
+[The Ocean’s Night Shift](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en) · [海洋的夜班](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh)
 
-The bilingual page brings together a finished-film screening, chapters, an
-English transcript, original generic style studies and the prompt-first creation
-entry. Film-specific media and metadata are held in a checksum-pinned Release
-bundle; the source package remains reusable and story-free.
+The film uses the verified release assets. New projects start with their own story and media.

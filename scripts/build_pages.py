@@ -14,8 +14,9 @@ import tempfile
 import urllib.request
 from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
+from feature_media import WHITEBOARD_MEDIA, WHITEBOARD_ROOT, WHITEBOARD_SOURCES, screening_links, selected_files
 from build_search import build_search, DEFAULT_ORIGIN, REPO
-from showcase_languages import publish_showcase_languages
+from showcase_languages import publish_screening_redirects, publish_showcase_languages
 from traditional_chinese import with_traditional_copy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,16 +170,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     if output.exists():
         raise FileExistsError(output)
     published_roots = published_roots or {}
-    source_files = [
-        "index.html", "showcase.css", "showcase.mjs", "showcase-i18n.mjs",
-        "marker-journey.mjs", "src/board.mjs", "notebook.webp",
-        "fonts/ArchitectsDaughter-Regular.ttf", "fonts/WhiteboardHandSC-Regular.woff2",
-        "fonts/OFL-Xiaolai.txt", "fonts/README-WhiteboardHandSC.md", "src/comparison.mjs",
-        "content/comparison.json", "content/sources.json",
-        "editions/long/content/comparison.json", "editions/long/content/sources.json",
-    ]
-    player_prefix = "styles/whiteboard/studio/"
-    files = [(STUDIO / name, player_prefix + name) for name in source_files]
+    files = [(STUDIO / name, WHITEBOARD_ROOT + name) for name in WHITEBOARD_SOURCES]
     # Keep the portal independent of the retained local productions. Only generic
     # library artwork and approved Release samples enter the Pages artifact.
     files.extend((ROOT / name, name) for name in [
@@ -187,7 +179,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/premiere.css", "catalog/premiere.mjs",
         "catalog/homepage.css", "catalog/edit-desk.css", "catalog/edit-desk.mjs",
         "catalog/desk-reel.json", "catalog/mark.svg", "catalog/studio-header.css", "catalog/strings.mjs", "catalog/social-card.jpg",
-        "catalog/film-screening.css", "catalog/film-screening.mjs",
+        "catalog/feature.mjs", "catalog/feature.css", "catalog/sources.css", "catalog/exhibit.mjs", "catalog/strip.mjs",
         "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/exhibition.css", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
         "methods/transition.mjs", "catalog/cuts.mjs",
@@ -216,10 +208,10 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 raise FileNotFoundError(f"Verified public preview required: {style['id']}")
             mounts.update({key: str(Path(style['landing']['page']).parent / value)
                            for key, value in bundle.get('mounts', {}).items()})
-            if bundle.get('mounts'):
+            if bundle.get('mounts') and 'bundle_files' not in style['landing']:
                 public_pages.extend(p['page'] for p in style.get('showcases', []))
             files.extend((source / name, str(Path(style['landing']['page']).parent / name))
-                         for name in bundle['files'])
+                         for name in selected_files(style, bundle))
         # A generic style landing page can ship independently of its local film.
         # Only these explicitly registered sources enter the public artifact.
         if landing := style.get("landing"):
@@ -264,11 +256,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         files.append((ROOT / frame["image"], frame["image"]))
     files = list(dict.fromkeys(files))
     manifest = json.loads((ROOT / "styles/whiteboard/demo-assets.json").read_text())
-    for edition, entry in manifest["editions"].items():
-        prefix = "editions/long/" if edition == "long" else ""
-        for name in ["timeline.json", "poster.jpg", "captions.vtt", entry["video"]["name"]]:
-            relative = f"{prefix}media/{name}"
-            files.append((demo_root / relative, player_prefix + relative))
+    files.extend((demo_root / name, WHITEBOARD_ROOT + name) for name in WHITEBOARD_MEDIA)
     for source, _ in files:
         if not source.is_file():
             raise FileNotFoundError(source)
@@ -295,6 +283,8 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 archive_raw + '1c0b10808aee30633dd2c8aecfb4b3fa817d8f23/',
                 archive_raw + '28dada0136d2a8d9ff498a9a70843a2754e033fc/')
             relative = str(path.relative_to(output))
+            if relative.endswith('/showcase/media/credits.html'):
+                migrated = screening_links(migrated)
             web_preview = path.suffix == '.html' and (
                 relative in public_pages or any(relative.startswith(prefix.rstrip('/') + '/')
                                                 for prefix in mounts.values()))
@@ -332,21 +322,26 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 for asset in landing["assets"]:
                     if Path(asset).parent == Path(landing["page"]).parent:
                         html = html.replace(f'"{Path(asset).name}"', f'"{Path(asset).name}?{query}"')
-                for asset in ['film-screening.css', 'film-screening.mjs', 'scroll-screening.css', 'scroll-screening.mjs']:
+                for asset in ['scroll-screening.css', 'scroll-screening.mjs']:
                     html = html.replace(f'"../../../catalog/{asset}"', f'"../../../catalog/{asset}?{query}"')
                 page.write_text(html, encoding="utf-8")
         # The shared prompt entry also appears on the legacy player and pages
         # with an external-project <base>, so version every HTML reference.
         for page in output.rglob('*.html'):
             html = page.read_text(encoding='utf-8')
-            for asset in ['agent-start.mjs', 'studio-header.css', 'brand.css', 'brand/studio-logo.svg', 'mark.svg']:
+            for asset in ['agent-start.mjs', 'feature.mjs', 'exhibit.mjs', 'strip.mjs', 'sources.css',
+                          'studio-header.css', 'brand.css', 'brand/studio-logo.svg', 'mark.svg']:
                 html = html.replace(f'catalog/{asset}"', f'catalog/{asset}?{query}"')
+            if page == output / WHITEBOARD_ROOT / 'index.html':
+                for asset in ('showcase.css', 'marker-journey.mjs'):
+                    html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
             page.write_text(html, encoding='utf-8')
     reel = output / "catalog/desk-reel.json"
     reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
     build_search(output, catalog, site_origin, base_path, revision)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     publish_showcase_languages(output, catalog, prefix, revision)
+    publish_screening_redirects(output, catalog)
     (output / ".nojekyll").touch()
     (output / "styles.json").write_text(json.dumps(with_traditional_copy(catalog), ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "docs/readme").mkdir(parents=True, exist_ok=True)
@@ -363,7 +358,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "revision": revision,
         "release": manifest["release"],
         "premiere": premiere["archive"],
-        "videos": {edition: entry["video"] for edition, entry in manifest["editions"].items()},
+        "videos": {"short": manifest["editions"]["short"]["video"]},
         "previews": {style['id']: json.loads((ROOT / style['public_assets']).read_text())['archive']
                      for style in catalog['styles'] if style.get('public_assets')},
     }, indent=2) + "\n")
@@ -422,7 +417,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="codex-film-pages-") as temporary:
         demo_root = Path(temporary) / "demo"
         command = [sys.executable, str(ROOT / "scripts/fetch_demo.py"),
-                   "--edition", "all", "--target", str(demo_root)]
+                   "--edition", "short", "--target", str(demo_root)]
         if args.asset_dir:
             command.extend(["--asset-dir", str(args.asset_dir.resolve())])
         subprocess.run(command, check=True)

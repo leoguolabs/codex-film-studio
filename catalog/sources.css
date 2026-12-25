@@ -1,0 +1,25 @@
+/* The compact source sheets accompany one screening at a time. */
+:root {
+  color-scheme: light dark;
+  --paper: #f8f5eb;
+  --ink: #232325;
+  --link: #87412b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #191917; --ink: #f4efe1; --link: #ffba97; }
+}
+body {
+  max-width: 68ch;
+  padding: clamp(28px, 7vw, 88px) 6vw;
+  margin: auto;
+  font: 1rem/1.65 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-underline-offset: .17em; }
+a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+h1 { margin: 2rem auto 1rem; font: 600 clamp(24px, 4vw, 36px)/1.2 Georgia, serif; }
+h2 { margin-top: 2rem; font-size: 1.125rem; }
+ul { padding-inline-start: 1.25rem; }
+li + li { margin-top: .65rem; }

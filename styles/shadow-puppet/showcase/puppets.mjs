@@ -30,7 +30,7 @@ export async function lightTheatre(canvas) {
     ctx.rotate(angle);
     ctx.scale(scale, scaleY);
     ctx.drawImage(atlas, sx, sy, sw, sh, dx, dy, w, h);
-    if (shadow > 0.001) {
+    if (shadow > 0.001 && name !== 'hand') {
       ctx.globalAlpha *= shadow;
       ctx.drawImage(reverseAtlas, sx, sy, sw, sh, dx, dy, w, h);
     }
@@ -43,93 +43,6 @@ export async function lightTheatre(canvas) {
     ctx.lineWidth = 1.8;
     ctx.strokeStyle = `rgba(66,38,26,${alpha})`;
     ctx.stroke();
-  }
-  function pin(x, y, radius) {
-    ctx.fillStyle = '#8a4724';
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.fillStyle = '#e5b661';
-    ctx.beginPath();
-    ctx.arc(x - 0.45, y - 0.6, radius * 0.53, 0, 2 * Math.PI);
-    ctx.fill();
-  }
-  function arm(x, y, tx, ty) {
-    const dx = tx - x,
-      dy = ty - y,
-      d = clamp(Math.hypot(dx, dy), 7, 131.9);
-    const a =
-      Math.atan2(dy, dx) + Math.acos(clamp((d * d + 69 * 69 - 63 * 63) / (2 * d * 69), -1, 1));
-    const ex = x + 69 * Math.cos(a),
-      ey = y + 69 * Math.sin(a),
-      b = Math.atan2(ty - ey, tx - ex);
-    const wx = ex + 63 * Math.cos(b),
-      wy = ey + 63 * Math.sin(b);
-    piece('sleeve', x, y, a);
-    piece('lower', ex, ey, b);
-    piece('palm', wx, wy, b * 0.42);
-    pin(x, y, 4.2);
-    pin(ex, ey, 3.7);
-    pin(wx, wy, 3.2);
-    return [wx, wy];
-  }
-  function miller(x, y, q) {
-    const reach = ease(0.015, 0.15, q),
-      pull = ease(0.16, 0.28, q);
-    const tx = 92 + 46 * reach - 39 * pull,
-      ty = -52 - 19 * reach - 51 * pull;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(1.07, 1.07);
-    ctx.rotate(0.015 + 0.045 * reach - 0.092 * pull);
-    rod(-1, -108, -104, 247);
-    rod(tx, ty, tx - 43, 254);
-    rod(-29, -40, -67, 253, 0.39);
-    for (const [hx, lean, bend] of [
-      [-12, 0.09, 0.09],
-      [14, -0.1, -0.06]
-    ]) {
-      ctx.save();
-      ctx.translate(hx, 0);
-      ctx.rotate(lean);
-      piece('leg', 0, 0);
-      piece('boot', 0, 73, bend);
-      pin(0, 73, 3);
-      ctx.restore();
-    }
-    arm(-9, -90, -30, -40);
-    piece('skirt', 0, 2);
-    piece('torso', 0, 0);
-    ctx.save();
-    ctx.translate(-1, -116);
-    ctx.rotate(0.08 + 0.13 * reach - 0.25 * pull);
-    piece('ribbon', -51, -76, 0.29 + 0.28 * pull);
-    piece('ribbon', -48, -77, -0.27, 1.15);
-    piece('head', 0, 0);
-    ctx.restore();
-    const wrist = arm(20, -91, tx, ty);
-    piece(
-      'twig',
-      q < 0.15 ? 157 : wrist[0] + 19,
-      q < 0.15 ? -69 : wrist[1] + 2,
-      -0.18 - 0.43 * pull,
-      0.66
-    );
-    ctx.restore();
-  }
-  function landscape(p, back) {
-    ctx.save();
-    ctx.globalAlpha *= 0.34 * (1 - back * 0.48);
-    piece('hills', -80 - p * 21, 418, 0, 0.55, 0.24);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha *= 0.4;
-    piece('willow', 717 - p * 24, 427, -0.08, 0.52);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha *= 0.63;
-    piece('rail', -5, 488, 0, 0.45, 0.28);
-    ctx.restore();
   }
   function footlight(x, y, p) {
     ctx.save();
@@ -160,37 +73,9 @@ export async function lightTheatre(canvas) {
     ctx.fill();
     ctx.restore();
   }
-  function millScene(p, back) {
-    const turn = ease(0.21, 0.52, p) * 2.35,
-      x = 529,
-      y = 316;
-    landscape(p, back);
-    // Axle bearer passes through the wheel hub and rests on the lower rail.
-    ctx.fillStyle = '#6b472b';
-    ctx.beginPath();
-    ctx.moveTo(x - 7, y);
-    ctx.lineTo(x + 7, y);
-    ctx.lineTo(x + 12, 488);
-    ctx.lineTo(x - 15, 488);
-    ctx.closePath();
-    ctx.fill();
-    piece('wheel', x, y, turn, 0.93);
-    miller(249 + 6 * ease(0.03, 0.16, p), 344, p);
-    if (back > 0) {
-      ctx.save();
-      ctx.globalAlpha *= back * 0.95;
-      const gripY = 510 - 32 * back;
-      rod(255, 232, 140, gripY - 67, 0.83);
-      piece('hand', 138, gripY, 0.12, 0.73);
-      rod(372, 225, 403, gripY - 56, 0.85);
-      piece('hand', 403, gripY, -0.2, -0.57, 0.57);
-      footlight(530, 440, p);
-      ctx.restore();
-    }
-  }
-  function harbour(p) {
-    const q = ease(0.55, 0.98, p),
-      leave = ease(0.75, 0.95, p);
+  function harbour(p, back) {
+    const q = ease(0, 1, p),
+      leave = ease(0.52, 0.8, p);
     ctx.save();
     ctx.globalAlpha *= 0.34;
     piece('hills', -65 - 18 * q, 421, 0, 0.54, 0.22);
@@ -199,16 +84,25 @@ export async function lightTheatre(canvas) {
     for (const x of [-33, 0, 33]) piece('lantern', 80 + 84 * q + x, 418, 0, 0.4);
     piece('bracket', 593, 87, 0, 0.89, 0.9);
     const swing =
-      Math.sin(11 * ease(0.89, 1, p)) *
-      Math.exp(-2.7 * ease(0.89, 1, p)) *
+      Math.sin(11 * ease(0.75, 1, p)) *
+      Math.exp(-2.7 * ease(0.75, 1, p)) *
       0.15 *
-      ease(0.88, 0.92, p);
+      ease(0.745, 0.8, p);
     piece('striker', 447, 119, -swing * 0.76, 0.83);
     piece('bell', 447, 115, swing, 0.95);
     const bx = 204 + 8 * q,
       by = 284;
-    rod(bx + 5, by - 45, bx - 61, 520);
-    rod(bx + 111, by - 66, bx + 62, 520);
+    const grip = 510 - 24 * back;
+    rod(bx + 5, by - 45, bx - 61, grip - 65 * back);
+    rod(bx + 111, by - 66, bx + 110, grip - 52 * back);
+    if (back) {
+      ctx.save();
+      ctx.globalAlpha *= back;
+      piece('hand', bx - 61, grip, 0.12, 0.73);
+      piece('hand', bx + 110, grip, -0.2, -0.57, 0.57);
+      footlight(530, 440, p);
+      ctx.restore();
+    }
     piece('ada', bx, by, 0, 1.02);
     const fromX = bx + 144,
       fromY = by - 75;
@@ -236,8 +130,8 @@ export async function lightTheatre(canvas) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, pw, ph);
     const close = w < 520,
-      left = close ? 104 : 0,
-      viewWidth = close ? 635 : 744;
+      left = close ? 28 : 0,
+      viewWidth = close ? 680 : 744;
     const k = Math.min(w / viewWidth, h / 508);
     ctx.setTransform(
       k * density,
@@ -248,21 +142,7 @@ export async function lightTheatre(canvas) {
       (h - 508 * k) * (close ? 0.39 : 0.56) * density
     );
     const reverse = ease(0.34, 0.46, progress) * (1 - ease(0.52, 0.63, progress));
-    const shift = ease(0.5, 0.67, progress);
     shadow = reverse;
-    if (shift < 1) {
-      ctx.save();
-      ctx.globalAlpha = 1 - shift;
-      ctx.translate(-shift * 82, 0);
-      millScene(progress, reverse);
-      ctx.restore();
-    }
-    if (shift > 0) {
-      ctx.save();
-      ctx.globalAlpha = shift;
-      ctx.translate((1 - shift) * 88, 0);
-      harbour(progress);
-      ctx.restore();
-    }
+    harbour(progress, reverse);
   };
 }

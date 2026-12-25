@@ -47,10 +47,10 @@ function draw(ctx, progress) {
   return tip
 }
 
-export function mountMarkerJourney() {
+function mountMarkerJourney() {
   const cover = document.querySelector('.journey'), stage = cover.querySelector('.board-stage')
   const paper = cover.querySelector('.art-paper'), canvas = document.getElementById('drawing-ink')
-  const ctx = canvas.getContext('2d'), screen = document.getElementById('screen')
+  const ctx = canvas.getContext('2d'), screen = document.getElementById('screening')
   if (!ctx) return
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const header = document.querySelector('.masthead')
@@ -137,7 +137,7 @@ export function mountMarkerJourney() {
     }
   }
   function arrive() {
-    if (location.hash !== '#screen') history.pushState(null, '', '#screen')
+    if (location.hash !== '#screening') history.pushState(null, '', '#screening')
     screen.scrollIntoView({behavior: 'instant', block: 'start'})
     screen.focus({preventScroll: true})
   }
@@ -195,3 +195,5 @@ export function mountMarkerJourney() {
   for (const element of [header, cover, stage, canvas]) resize.observe(element)
   measure()
 }
+
+mountMarkerJourney()

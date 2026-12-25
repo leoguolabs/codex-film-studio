@@ -1,6 +1,6 @@
 # Render an original pen-and-wash page
 
-[Quayside Sketchbook](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en) · [北岸速写簿](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh)
+[The Bread Lift](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en) · [升上楼的面包](https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=zh)
 
 Edit `src/film.js`. Export W, H, duration (seconds), sources (arrival origins with x,y,t,v and optional R), paint(page), camera(t), action(ctx,t,{wet,cam}), optionally edge(x,y) (positive inside) and spatter (RGB). A 3200–4500 px sheet gives room to move. Camera z is calculated for a 1920-wide picture. The world moves on ones. For the figures quantize pose and boil to floor(t*12); anchor props with the returned projected hand.
 
