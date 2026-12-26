@@ -13,12 +13,6 @@
   ],
   "streams": [
     {
-      "name": "before-the-bounce.mp4",
-      "bytes": 17281088,
-      "sha256": "e52ccf8f3bb0477e2a6ad71e580a7c9713c6035946afad3fdce4bd7cb9131442",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/sports-telestrator-court-line-v1/before-the-bounce.mp4"
-    },
-    {
       "name": "between-the-lines.m4a",
       "bytes": 1139753,
       "sha256": "cdd9546da4630ce78ec696fea7deada0910386e37fb3c39f3eaf09e4656b1b53",

@@ -13,12 +13,5 @@
     "media/film-02.jpg",
     "media/films.json"
   ],
-  "videos": [
-    {
-      "name": "microgame-film-02.mp4",
-      "bytes": 8379419,
-      "sha256": "c8344e3f64aedeb975a17487b0eb4e1fca854d04c3bdbcf73fcbcfe6ea1085c3",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/microgame-film-02.mp4"
-    }
-  ]
+  "videos": []
 }

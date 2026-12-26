@@ -23,12 +23,6 @@
       "bytes": 13215686,
       "sha256": "bb3a937db30dbd1d1ddf1d5151204b33dab8da7fb220eac5bb167f32f6492764",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/runway.mp4"
-    },
-    {
-      "name": "mars.mp4",
-      "bytes": 17647163,
-      "sha256": "1e677c63ed7bbf92800a8e67174dd34c509a30afd841a69c81a7dbf1f6d44962",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars.mp4"
     }
   ],
   "streams": [

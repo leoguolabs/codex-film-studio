@@ -64,7 +64,9 @@ def main():
             temp = Path(temporary)
             stage = temp / "stage"
             stage.mkdir()
-            for kind in ["inputs", "video"]:
+            # Some retired screenings retain only their reproducible inputs.
+            kinds = ["inputs", "video"] if "video" in entry else ["inputs"]
+            for kind in kinds:
                 asset = entry[kind]
                 downloaded = temp / asset["name"]
                 if args.asset_dir:

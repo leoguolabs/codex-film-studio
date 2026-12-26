@@ -42,12 +42,6 @@
   ],
   "streams": [
     {
-      "name": "the-last-blue-letter.mp4",
-      "bytes": 62524917,
-      "sha256": "38fc91d8550490b9eb0cd39b42d949b04f820b241caf7ee2afed8ce486044382",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-last-blue-letter.mp4"
-    },
-    {
       "name": "the-button-ferry.mp4",
       "bytes": 96764152,
       "sha256": "a68052f1ffb65186a23dcb1e9ffe65ff325b119f02672a4af6b02b9ead40529b",

@@ -19,12 +19,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/ring-gemini.mp4"
     },
     {
-      "name": "cat-gemini.mp4",
-      "bytes": 7613758,
-      "sha256": "269f139323ea0a2486e9d8b5cccda5975a717bf1fd32696c4fdd3a5d0080f86e",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/scale-zoom-orbit-v1/cat-gemini.mp4"
-    },
-    {
       "name": "cat-effects.m4a",
       "bytes": 302048,
       "sha256": "d052868e626972e044ab915af155f356c126eb376c1d4022379da24fbed3ffac",

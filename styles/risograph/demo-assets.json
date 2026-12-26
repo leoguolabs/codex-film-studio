@@ -23,12 +23,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-gemini-scores-v1/bell-score.m4a"
     },
     {
-      "name": "bell.mp4",
-      "bytes": 16120883,
-      "sha256": "23a73fc5b3c6570a777f706ac929d8695329bb800203f6290b86392d2db574b5",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/risograph-gemini-scores-v1/bell.mp4"
-    },
-    {
       "name": "turn-effects.m4a",
       "bytes": 182837,
       "sha256": "b82ce42f46d41741ea1f393e75e3e781ca69b07737e4df1af2666f317d821d00",

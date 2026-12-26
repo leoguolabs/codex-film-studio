@@ -19,12 +19,6 @@
   ],
   "videos": [
     {
-      "name": "ferry.mp4",
-      "bytes": 9428395,
-      "sha256": "c16865c322d30e7b31e4711954735d84d4a83c19357397928174872671ded886",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/ferry.mp4"
-    },
-    {
       "name": "cup.mp4",
       "bytes": 9717305,
       "sha256": "31a0930472e9655b8742df7e4965173436aa28671d46cc5bf4d93d4e0775baf3",

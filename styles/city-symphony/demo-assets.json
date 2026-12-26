@@ -14,12 +14,6 @@
   ],
   "external_media": [
     {
-      "name": "chongqing.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/city-symphony-screenings-v1/chongqing.mp4",
-      "bytes": 25474822,
-      "sha256": "fae000fcdd64dd35a28d485a1907b2b3e12b5050f38fb6e971e9542351621faf"
-    },
-    {
       "name": "chongqing-score.m4a",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/city-symphony-screenings-v1/chongqing-score.m4a",
       "bytes": 1057253,
@@ -48,12 +42,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/city-symphony-screenings-v1/san-francisco-coda.m4a",
       "bytes": 317288,
       "sha256": "9376b556d702bbe24de475245f3798290d39115cb130b2e4ddd782e7b1489efd"
-    },
-    {
-      "name": "new-york.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/city-symphony-screenings-v1/new-york.mp4",
-      "bytes": 20280746,
-      "sha256": "395e4650f18b9585d228345a5d427716d045b7bff53d756196832f54855bf46e"
     },
     {
       "name": "new-york-score.m4a",

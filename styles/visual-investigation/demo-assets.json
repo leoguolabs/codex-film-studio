@@ -25,12 +25,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars-score.m4a"
     },
     {
-      "name": "mercury.mp4",
-      "bytes": 8771290,
-      "sha256": "c7355e11703ca199b1db7c772ad2a2707c2bae4fd7fa0e53ea685320dddaad07",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mercury.mp4"
-    },
-    {
       "name": "mercury-score.m4a",
       "bytes": 1382020,
       "sha256": "bbb0dc8db4b841b30ad0c3631fe3789c994c44e2fda24c8bf627101e395c8107",

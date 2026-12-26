@@ -41,12 +41,6 @@
       "bytes": 1107601,
       "sha256": "e97147a0485cb30ce30c2d120ab771b6f7c31257fd8701af601028ae110a1271",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/vacancy-score.m4a"
-    },
-    {
-      "name": "vacancy.mp4",
-      "bytes": 19158200,
-      "sha256": "63b8b769f0599d1a81bb4ec48e0e2c320b39ccaf16c7cac40689109889d024cc",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/stick-explainer-gemini-sound-v2/vacancy.mp4"
     }
   ]
 }

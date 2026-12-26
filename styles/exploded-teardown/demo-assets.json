@@ -27,12 +27,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/exploded-teardown-films-v1/inside-an-imaging-satellite.mp4",
       "bytes": 63115045,
       "sha256": "9e101c5fc95ace1f8a82b5ea8c46cfcc397037bc8f207d94c1a8ff843feeba13"
-    },
-    {
-      "name": "inside-a-keystroke.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/exploded-teardown-films-v1/inside-a-keystroke.mp4",
-      "bytes": 68101896,
-      "sha256": "254a7611510ef9729d99f62031eea8751b8043198a96248cd4bb7e1c171e61a1"
     }
   ]
 }

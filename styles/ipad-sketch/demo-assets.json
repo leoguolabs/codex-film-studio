@@ -19,12 +19,6 @@
   ],
   "external_media": [
     {
-      "name": "kernel-hd.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-hd.mp4",
-      "bytes": 102801577,
-      "sha256": "13c282159070f474607ae2c5771ba73049753f807b984214a5802434c0143b25"
-    },
-    {
       "name": "maple-hd.mp4",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/maple-hd.mp4",
       "bytes": 99809914,

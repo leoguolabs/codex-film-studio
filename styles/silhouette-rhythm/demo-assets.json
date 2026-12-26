@@ -25,12 +25,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery-score.m4a"
     },
     {
-      "name": "delivery.mp4",
-      "bytes": 46669894,
-      "sha256": "c42fd1e811ab9e84b4db99cc481300c6438f0ee832c6dedc6176a16d089d29c9",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/silhouette-rhythm-gemini-v1/delivery.mp4"
-    },
-    {
       "name": "lift-foley.m4a",
       "bytes": 848791,
       "sha256": "c904f1a22c3e49fbaa01b46e384baf8eb1df0902685240cdf2cc6e6e4505f0e4",

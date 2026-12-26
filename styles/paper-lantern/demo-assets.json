@@ -95,12 +95,6 @@
       "bytes": 974596,
       "sha256": "35c25b909a5d3cd5daf2c92ce89038d1ae14460c62c0141472e93bfd9c7e8d6e",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-lightbox-night-windows-v1/wren-score.m4a"
-    },
-    {
-      "name": "wren.mp4",
-      "bytes": 21909296,
-      "sha256": "cf6df2ffed2baa372dd09a64a05af6d1bc0c81a1e9a12bb3927dade7a65b436f",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-lightbox-night-windows-v1/wren.mp4"
     }
   ]
 }

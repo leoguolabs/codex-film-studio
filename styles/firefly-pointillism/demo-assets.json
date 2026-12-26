@@ -19,12 +19,6 @@
   ],
   "videos": [
     {
-      "name": "a-passenger-of-gold.mp4",
-      "bytes": 33090032,
-      "sha256": "25655965994c0746268d7fc58a0402ec40652ab6c03d8a39b729ba10b53e057b",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/firefly-nocturne-screenings-v1/a-passenger-of-gold.mp4"
-    },
-    {
       "name": "the-night-catch.mp4",
       "bytes": 13259251,
       "sha256": "1c4c69105fd683fdbcb74abfdd0f55cbb317fc13c6cbada1d2ec39d252f731a4",

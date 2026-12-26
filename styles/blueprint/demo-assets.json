@@ -53,12 +53,6 @@
       "bytes": 1321902,
       "sha256": "1619fd8d95987f83d768ac8db85dc439d806dbcb6f8dcf7e021340aacf52e6bc",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide-score.m4a"
-    },
-    {
-      "name": "tide.mp4",
-      "bytes": 100064439,
-      "sha256": "e0b46d49852ddfcb819f657aa6bf0170ed3dd3aff977ef649b2f9eecb6abe626",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/blueprint-drawing-office-sound-v2/tide.mp4"
     }
   ]
 }

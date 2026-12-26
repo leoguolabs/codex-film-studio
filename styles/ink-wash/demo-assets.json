@@ -47,12 +47,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ink-wash-handscroll-v1/fox-score.m4a"
     },
     {
-      "name": "fox.mp4",
-      "bytes": 10490901,
-      "sha256": "dc718a3117337a51106ca29359876e94ae2b58501e147dd99558751bf12f4ff6",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ink-wash-handscroll-v1/fox.mp4"
-    },
-    {
       "name": "moon-foley.m4a",
       "bytes": 742746,
       "sha256": "9d45f42ede38e537b301bab6395ef31383043d5cc9b06986943bc925f830a5ab",

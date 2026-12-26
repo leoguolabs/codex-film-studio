@@ -1235,6 +1235,8 @@ def whiteboard_films(style, output, base, page_dir):
     title = next((f['title'] for f in frames if f['style'] == style['id'] and f.get('title')), style['name'])
     films = []
     for edition, entry in manifest['editions'].items():
+        if 'video' not in entry:
+            continue
         media = page_dir / ('editions/long/' if edition == 'long' else '') / 'media'
         data = read_json(media / 'timeline.json')
         data = data if isinstance(data, dict) else {}

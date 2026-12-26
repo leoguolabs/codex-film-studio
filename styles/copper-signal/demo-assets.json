@@ -19,12 +19,6 @@
   ],
   "videos": [
     {
-      "name": "second-hand.mp4",
-      "bytes": 98134279,
-      "sha256": "c3dada8b0394ffde9b7f0f3f753af4c070058ee2aa0c384432293eed4afdf6ee",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/copper-signal-screening-v1/second-hand.mp4"
-    },
-    {
       "name": "return-path.mp4",
       "bytes": 76558345,
       "sha256": "2963993b69866d31f18b6dd4f476a4a4261d23e9f96cae642504caa109c18d06",

@@ -138,6 +138,8 @@ class PortalTests(unittest.TestCase):
             catalog = json.loads((ROOT / 'styles.json').read_text())
             manifest = json.loads((ROOT / 'styles/whiteboard/demo-assets.json').read_text())
             for edition, entry in manifest['editions'].items():
+                if 'video' not in entry:
+                    continue
                 directory = demo / ('editions/long/media' if edition == 'long' else 'media')
                 directory.mkdir(parents=True)
                 for name in ['timeline.json', 'poster.jpg', 'captions.vtt', entry['video']['name']]:

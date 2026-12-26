@@ -14,12 +14,6 @@
   ],
   "streams": [
     {
-      "name": "pass.mp4",
-      "bytes": 47279922,
-      "sha256": "1447466e41bf71374a59a7657342734524cd3724318c6ffc63dbf1139ce58f24",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/woodcut-gemini-sound-v2/pass.mp4"
-    },
-    {
       "name": "wick.mp4",
       "bytes": 42992164,
       "sha256": "879b3fa04af585ec6cfe0c0ae7996549e85c76e1cd8c82ab7009f18a96703efa",

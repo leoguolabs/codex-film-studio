@@ -24,12 +24,6 @@
       "bytes": 9642899,
       "sha256": "e3b0e8ad7493161024c09bd7eeb079cc8febb10bd74e7a2163e9a5baa1ae86a5",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/bell.mp4"
-    },
-    {
-      "name": "hermit.mp4",
-      "bytes": 10338285,
-      "sha256": "62207bd158611f245684368037503b8bf4ca433b3a5a86ad3775716f753805b3",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit.mp4"
     }
   ],
   "streams": [

@@ -41,12 +41,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/ferry-score.m4a"
     },
     {
-      "name": "ferry.mp4",
-      "bytes": 24321557,
-      "sha256": "a0a087251272caae304b0cc525696b4c4f75973ce2ff878c9f785fa6714cd41d",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/vermilion-papercut-screening-v1/ferry.mp4"
-    },
-    {
       "name": "wind-foley.m4a",
       "bytes": 540553,
       "sha256": "368a3a563c32ef62fa23e24cc357fda1d120f45e4051a45657e153773549e5b6",

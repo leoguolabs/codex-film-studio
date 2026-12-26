@@ -32,12 +32,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4"
     },
     {
-      "name": "mute-witness.mp4",
-      "bytes": 15431537,
-      "sha256": "eec6395a5563891bb0ab110f3b721e387da91adfcd4dadc0cc8f096caf4e0165",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/mute-witness.mp4"
-    },
-    {
       "name": "witness-effects.m4a",
       "bytes": 167528,
       "sha256": "6da025aab21b69b1974db63b0bf64433a73640d443dd81c70b7ed2c482cfa925",
