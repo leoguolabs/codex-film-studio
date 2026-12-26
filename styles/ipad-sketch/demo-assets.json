@@ -25,12 +25,6 @@
       "sha256": "ca048854b2edfb3b28bd72636af71e4459a433495bf705ba0dfd4a5479db6d4b"
     },
     {
-      "name": "kernel.mp4",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel.mp4",
-      "bytes": 23124244,
-      "sha256": "631e88a6bce24bba3211880e29a3e71a5e11f4eedbc77d4ad5b2b36f397aa5c3"
-    },
-    {
       "name": "kernel-music.m4a",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/ipad-sketch-film-pair-v1/kernel-music.m4a",
       "bytes": 4222162,

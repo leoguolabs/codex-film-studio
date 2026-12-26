@@ -79,12 +79,6 @@
       "bytes": 1206269,
       "sha256": "b2e344409a225a49fa2db920497f81963f2f5244369294504bc2235e916faec0",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars-effects.m4a"
-    },
-    {
-      "name": "mars-excerpt.mp4",
-      "bytes": 184559,
-      "sha256": "fc256622d73d5cde5ef080842c736e6103793618e884cc7fef80c309c94dde52",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/mars-excerpt.mp4"
     }
   ]
 }

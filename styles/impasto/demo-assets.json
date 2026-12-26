@@ -1,10 +1,10 @@
 {
   "release": "impasto-screening-v1",
   "archive": {
-    "name": "impasto-screening-v1.tar.gz",
-    "bytes": 129343475,
-    "sha256": "4ffba6f3148daeb2fbbd8af2b8ac20356b2d268ebcd2d10d983045151344a43e",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/impasto-screening-v1/impasto-screening-v1.tar.gz"
+    "name": "impasto-single.tar.gz",
+    "bytes": 66888702,
+    "sha256": "e73f1dd77b896310b9cd01fc35541dffcb1d95591762a6abfadac879a78d714b",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/impasto-single.tar.gz"
   },
   "files": [
     "media/ferry-foley.m4a",
@@ -18,7 +18,6 @@
     "media/fish-gemini.m4a",
     "media/fish-score.m4a",
     "media/fish.jpg",
-    "media/fish.mp4",
     "media/fish.vtt",
     "media/lantern.jpg",
     "media/ribbon.jpg",

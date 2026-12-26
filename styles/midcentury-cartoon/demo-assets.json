@@ -1,10 +1,10 @@
 {
   "release": "style-showcases-v1",
   "archive": {
-    "name": "midcentury-cartoon-showcase-v1.tar.gz",
-    "bytes": 326860964,
-    "sha256": "15eab900d9fce81188d82dd6bb52635f1ee34069d0f6407b9e2417291df80c8f",
-    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-showcases-v1/midcentury-cartoon-showcase-v1.tar.gz"
+    "name": "midcentury-cartoon-single.tar.gz",
+    "bytes": 240670136,
+    "sha256": "0e4bc50c002278792df5ccc238b06a7bb74347ba10310ae9333ac796f471e44b",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/midcentury-cartoon-single.tar.gz"
   },
   "mounts": {
     "midcentury-short": "_assets",
@@ -25,7 +25,6 @@
     "_assets/editions/long/assets/fonts/OleoScript.ttf",
     "_assets/editions/long/content/sources.json",
     "_assets/editions/long/content/timeline.json",
-    "_assets/editions/long/media/Does-AI-Help-You-Learn-Midcentury-Long.mp4",
     "_assets/editions/long/media/narration.en.srt",
     "_assets/editions/long/media/narration.en.vtt",
     "_assets/editions/long/release.json",

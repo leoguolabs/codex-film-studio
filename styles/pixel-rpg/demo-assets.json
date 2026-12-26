@@ -80,12 +80,6 @@
       "bytes": 437389,
       "sha256": "ea00ea9c7dac3a17f0cd858edece231f4d68fabcaf7f7d2210c416648920e0ff",
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit-effects.m4a"
-    },
-    {
-      "name": "hermit-excerpt.mp4",
-      "bytes": 81816,
-      "sha256": "df36ee151dd1a40898dd5e87c599139ed47410370837ee8af7f0fd7ac378f83e",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/three-screening-rooms-v1/hermit-excerpt.mp4"
     }
   ]
 }

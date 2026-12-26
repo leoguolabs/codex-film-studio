@@ -48,12 +48,6 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/the-button-ferry.mp4"
     },
     {
-      "name": "letter-web.mp4",
-      "bytes": 10437074,
-      "sha256": "aeaf118256c4b490ad179f5a034c7db7af5e68bcbc9413d049397a3cb6cac423",
-      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/paper-coast-gemini-v2/letter-web.mp4"
-    },
-    {
       "name": "button-web.mp4",
       "bytes": 16520215,
       "sha256": "6599e4dcdbbd34d727ae65d2f870168706458cd1f31c87e8a5232e2cafced1ba",
