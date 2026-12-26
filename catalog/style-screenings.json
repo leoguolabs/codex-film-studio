@@ -1,0 +1,806 @@
+{
+  "archive": {
+    "name": "screening-assets.tar.gz",
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/screening-assets.tar.gz",
+    "bytes": 27477535,
+    "sha256": "767133cf9fdf11c5bb1a40a32a0a90f89560820ea3f69ebc999a548ed7fd5ec3"
+  },
+  "files": [
+    "whiteboard/poster.webp",
+    "whiteboard/en.vtt",
+    "art-collage/poster.webp",
+    "art-collage/en.vtt",
+    "midcentury-cartoon/poster.webp",
+    "midcentury-cartoon/en.vtt",
+    "satellite-briefing/poster.webp",
+    "satellite-briefing/en.vtt",
+    "scifi-sitcom/poster.webp",
+    "scifi-sitcom/en.vtt",
+    "microgame/poster.webp",
+    "microgame/en.vtt",
+    "art-deco/poster.webp",
+    "art-deco/en.vtt",
+    "caption-news/poster.webp",
+    "caption-news/en.vtt",
+    "line-chart-comedy/poster.webp",
+    "line-chart-comedy/en.vtt",
+    "lidar-survey/poster.webp",
+    "lidar-survey/en.vtt",
+    "newsreel/poster.webp",
+    "newsreel/en.vtt",
+    "exploded-teardown/poster.webp",
+    "exploded-teardown/en.vtt",
+    "halftone-dossier/poster.webp",
+    "halftone-dossier/en.vtt",
+    "prismatic-atlas/poster.webp",
+    "prismatic-atlas/en.vtt",
+    "prismatic-atlas/passage-0.webp",
+    "hologram-hud/poster.webp",
+    "hologram-hud/en.vtt",
+    "hologram-hud/passage-0.webp",
+    "luminous-worlds/poster.webp",
+    "luminous-worlds/en.vtt",
+    "luminous-worlds/passage-0.webp",
+    "vivid-science/poster.webp",
+    "vivid-science/en.vtt",
+    "ukiyoe/poster.webp",
+    "ukiyoe/en.vtt",
+    "impasto/poster.webp",
+    "impasto/en.vtt",
+    "colored-pencil/poster.webp",
+    "colored-pencil/en.vtt",
+    "workbench-clay/poster.webp",
+    "workbench-clay/en.vtt",
+    "marker-paper/poster.webp",
+    "marker-paper/en.vtt",
+    "ipad-sketch/poster.webp",
+    "ipad-sketch/en.vtt",
+    "city-symphony/poster.webp",
+    "city-symphony/en.vtt",
+    "city-symphony/passage-0.webp",
+    "city-symphony/passage-1.webp",
+    "city-symphony/passage-2.webp",
+    "ink-wash/poster.webp",
+    "ink-wash/en.vtt",
+    "papercut-red/poster.webp",
+    "papercut-red/en.vtt",
+    "papercut-red/passage-0.webp",
+    "papercut-red/passage-1.webp",
+    "papercut-red/passage-2.webp",
+    "paper-lantern/poster.webp",
+    "paper-lantern/en.vtt",
+    "paper-lantern/passage-0.webp",
+    "paper-lantern/passage-1.webp",
+    "paper-lantern/passage-2.webp",
+    "popup-storybook/poster.webp",
+    "popup-storybook/en.vtt",
+    "line-cutaway/poster.webp",
+    "line-cutaway/en.vtt",
+    "sketchnote/poster.webp",
+    "sketchnote/en.vtt",
+    "woodcut/poster.webp",
+    "woodcut/en.vtt",
+    "risograph/poster.webp",
+    "risograph/en.vtt",
+    "scale-zoom/poster.webp",
+    "scale-zoom/en.vtt",
+    "vintage-collage/poster.webp",
+    "vintage-collage/en.vtt",
+    "bauhaus-shapes/poster.webp",
+    "bauhaus-shapes/en.vtt",
+    "shadow-puppet/poster.webp",
+    "shadow-puppet/en.vtt",
+    "stained-glass/poster.webp",
+    "stained-glass/en.vtt",
+    "pop-art/poster.webp",
+    "pop-art/en.vtt",
+    "pictogram-motion/poster.webp",
+    "pictogram-motion/en.vtt",
+    "silhouette-rhythm/poster.webp",
+    "silhouette-rhythm/en.vtt",
+    "visual-investigation/poster.webp",
+    "visual-investigation/en.vtt",
+    "molecular-stage/poster.webp",
+    "molecular-stage/en.vtt",
+    "telestrator/poster.webp",
+    "telestrator/en.vtt",
+    "one-bit-inquiry/poster.webp",
+    "one-bit-inquiry/en.vtt",
+    "urban-sketch/poster.webp",
+    "urban-sketch/en.vtt",
+    "score-track/poster.webp",
+    "score-track/en.vtt",
+    "watercolor/poster.webp",
+    "watercolor/en.vtt",
+    "illuminated-folktale/poster.webp",
+    "illuminated-folktale/en.vtt",
+    "silkscreen-poster/poster.webp",
+    "silkscreen-poster/en.vtt",
+    "gilded-miniature/poster.webp",
+    "gilded-miniature/en.vtt",
+    "spy-titles/poster.webp",
+    "spy-titles/en.vtt",
+    "stick-explainer/poster.webp",
+    "stick-explainer/en.vtt",
+    "copperplate/poster.webp",
+    "copperplate/en.vtt",
+    "isometric-route/poster.webp",
+    "isometric-route/en.vtt",
+    "isometric-route/passage-0.webp",
+    "isometric-route/passage-1.webp",
+    "isometric-route/passage-2.webp",
+    "isometric-route/passage-3.webp",
+    "precise-mechanism/poster.webp",
+    "precise-mechanism/en.vtt",
+    "iso-infographic/poster.webp",
+    "iso-infographic/en.vtt",
+    "blueprint/poster.webp",
+    "blueprint/en.vtt",
+    "pen-plotter/poster.webp",
+    "pen-plotter/en.vtt",
+    "assembly-line-diagram/poster.webp",
+    "assembly-line-diagram/en.vtt",
+    "rubber-hose/poster.webp",
+    "rubber-hose/en.vtt",
+    "foldout-manual/poster.webp",
+    "foldout-manual/en.vtt",
+    "foldout-manual/passage-0.webp",
+    "foldout-manual/passage-1.webp",
+    "foldout-manual/passage-2.webp",
+    "manga-panels/poster.webp",
+    "manga-panels/en.vtt",
+    "night-shift-cels/poster.webp",
+    "night-shift-cels/en.vtt",
+    "comic-history/poster.webp",
+    "comic-history/en.vtt",
+    "countdown/poster.webp",
+    "countdown/en.vtt",
+    "countdown/passage-0.webp",
+    "countdown/passage-1.webp",
+    "countdown/passage-2.webp",
+    "countdown/passage-3.webp",
+    "pixel-rpg/poster.webp",
+    "pixel-rpg/en.vtt",
+    "pixel-rpg/passage-0.webp",
+    "pixel-rpg/passage-1.webp",
+    "pixel-rpg/passage-2.webp",
+    "pixel-rpg/passage-3.webp",
+    "dark-keynote/poster.webp",
+    "dark-keynote/en.vtt",
+    "scratch-film/poster.webp",
+    "scratch-film/en.vtt",
+    "double-exposure/poster.webp",
+    "double-exposure/en.vtt",
+    "desktop-pixel/poster.webp",
+    "desktop-pixel/en.vtt",
+    "sunlit-relay/poster.webp",
+    "sunlit-relay/en.vtt",
+    "copper-signal/poster.webp",
+    "copper-signal/en.vtt",
+    "firefly-pointillism/poster.webp",
+    "firefly-pointillism/en.vtt",
+    "firefly-pointillism/passage-0.webp",
+    "firefly-pointillism/passage-1.webp",
+    "firefly-pointillism/passage-2.webp",
+    "streamline-atlas/poster.webp",
+    "streamline-atlas/en.vtt",
+    "phosphor-scope/poster.webp",
+    "phosphor-scope/en.vtt",
+    "neon-tubes/poster.webp",
+    "neon-tubes/en.vtt",
+    "neon-tubes/passage-0.webp",
+    "neon-tubes/passage-1.webp",
+    "neon-tubes/passage-2.webp",
+    "neon-tubes/passage-3.webp"
+  ],
+  "films": {
+    "whiteboard": {
+      "bytes": 42684632,
+      "sha256": "49018b60deb2e3a073f8267637c74b006510c1dda1bdedbbb6882aa690330923",
+      "seconds": 180.0,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/01a.mp4"
+    },
+    "art-collage": {
+      "bytes": 231035794,
+      "sha256": "a5a645607b7d00dbd3bd81a8f2121de561793477e6c19ca35c38560337a050ee",
+      "seconds": 586.48,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/02a.mp4"
+    },
+    "midcentury-cartoon": {
+      "bytes": 98787852,
+      "sha256": "e0b10def832720c138c44fb28552c1b4b6371baace80038c2c1ae3075784183d",
+      "seconds": 198.0,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/03a.mp4"
+    },
+    "satellite-briefing": {
+      "bytes": 202517011,
+      "sha256": "b4d068ae58046fe57ab4f759e191cfc69e7fd9216f8701c9b7dda42510f0ed77",
+      "seconds": 108.70833333333333,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/04a.mp4"
+    },
+    "scifi-sitcom": {
+      "bytes": 43461274,
+      "sha256": "a7b05f992e72130f5ef8a9c766a6c2694b6a782717961eebe7fea1ae96061369",
+      "seconds": 328.7083333333333,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/05a.mp4"
+    },
+    "microgame": {
+      "bytes": 130543779,
+      "sha256": "80f06a42944919115299b7403036c0aae094293f1b1e18165cccd852a7d8aebf",
+      "seconds": 167.06666666666666,
+      "film": "film-01",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/06a.mp4"
+    },
+    "art-deco": {
+      "bytes": 619278209,
+      "sha256": "f7441ccb992acb6d6dc39d2431fdfff769e9d1d569392242b5453cfc97cbc97d",
+      "seconds": 178.0,
+      "film": "film-01",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/07a.mp4"
+    },
+    "caption-news": {
+      "bytes": 92189052,
+      "sha256": "5391ec2cc00764cfca1a0ec2ba749713b9c12c2d212cdd6f5a1d7a367b689f00",
+      "seconds": 170.23333333333332,
+      "film": "main",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/08a.mp4"
+    },
+    "line-chart-comedy": {
+      "bytes": 17947798,
+      "sha256": "df2c92d0a492b4f809523f116ee9d86c256ea629aee4e3285b59f667bcc3a8c8",
+      "seconds": 44.9,
+      "film": "film-01",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/09a.mp4"
+    },
+    "lidar-survey": {
+      "bytes": 868883741,
+      "sha256": "6235010bc326649473cde5ce2e5cc19d7861f5254e86225a90ff5b0c93a3bc34",
+      "seconds": 180.0,
+      "film": "film-01",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/10a.mp4"
+    },
+    "newsreel": {
+      "bytes": 266918539,
+      "sha256": "421981663501e8d2bd9f9cd8f29fde50373300a8482ddac40bd18637a2cb6d14",
+      "seconds": 180.0,
+      "film": "weekend",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/11b.mp4"
+    },
+    "exploded-teardown": {
+      "bytes": 125623296,
+      "sha256": "80a051a07d1681113b7feb3408f9521dd7e2d0c68f46dcb6c6142af0f00a063e",
+      "seconds": 195.0,
+      "film": "satellite",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/12a.mp4"
+    },
+    "halftone-dossier": {
+      "bytes": 156948024,
+      "sha256": "ea49072c32a08b9de6aeac54f09ddd5c971b6913be207a2215b33b5e523264eb",
+      "seconds": 180.0,
+      "film": "coffee-case-en",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/13a.mp4"
+    },
+    "prismatic-atlas": {
+      "bytes": 76018271,
+      "sha256": "c60aaddddb0a736925f8a5901a81ef6e0b228a79691146163b30c9c015252aa0",
+      "seconds": 182.5,
+      "film": "snowflake-atlas-v16",
+      "passages": 1,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/14a.mp4"
+    },
+    "hologram-hud": {
+      "bytes": 201481998,
+      "sha256": "88f58f3d273fa1f21023bc987c77430366db2d1a9a1d6a0e552c1683a35fc1b6",
+      "seconds": 191.0,
+      "film": "lyra-v60",
+      "passages": 1,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/15a.mp4"
+    },
+    "luminous-worlds": {
+      "bytes": 94029845,
+      "sha256": "ff00f063fcb15c2c88462ae42f24b061b6bc07ce643ce3758e99aae95a6f32fe",
+      "seconds": 235.31666666666666,
+      "film": "luminous-worlds-film",
+      "passages": 1,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/16a.mp4"
+    },
+    "vivid-science": {
+      "bytes": 60762538,
+      "sha256": "3288f7ec5bd75bd7c67d80e357c09b9bb83be5f9788613f2000af172eb8f9a11",
+      "seconds": 97.7,
+      "film": "vivid-science-film",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/17a.mp4"
+    },
+    "ukiyoe": {
+      "bytes": 183495446,
+      "sha256": "1de0893a90aa330d13f28f38430c08a637ae3c087f41e3efe9d1710e9b54c6da",
+      "seconds": 181.0,
+      "film": "orchard",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/18b.mp4"
+    },
+    "impasto": {
+      "bytes": 758214954,
+      "sha256": "881500442143b2cbb6ba2539e00fd3464f3dfd979b0cdba29fe3e4bec6443f12",
+      "seconds": 183.0,
+      "film": "ferry",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/19a.mp4"
+    },
+    "colored-pencil": {
+      "bytes": 362975340,
+      "sha256": "39f88b6b91cd136469b9b93165adc3c5b88aebfa2bb680e0acf33393a7e5cbd9",
+      "seconds": 167.83333333333334,
+      "film": "pine",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/20b.mp4"
+    },
+    "workbench-clay": {
+      "bytes": 138943971,
+      "sha256": "836db044833bfb797b1494dcd6f985d736595fa864325db20c6e25fce7abc7d0",
+      "seconds": 132.2,
+      "film": "ring-quietly",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/21a.mp4"
+    },
+    "marker-paper": {
+      "bytes": 36403131,
+      "sha256": "5c4385c12bc9c32d0dc1d61fd86e8271f3cdbe72f8731e846af94a85145edad4",
+      "seconds": 56.0,
+      "film": "pizza",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/22a.mp4"
+    },
+    "ipad-sketch": {
+      "bytes": 216743835,
+      "sha256": "7961a9090500b13ea6d82b18b80c65c982fc27962fe85b6ac7c640fad2a01480",
+      "seconds": 180.0,
+      "film": "maple",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/23b.mp4"
+    },
+    "city-symphony": {
+      "bytes": 60137728,
+      "sha256": "d1944faa1a201e4c793051362d154ca050d646f6b35b48db469cee3013066d63",
+      "seconds": 51.6,
+      "film": "san-francisco",
+      "passages": 3,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/24b.mp4"
+    },
+    "ink-wash": {
+      "bytes": 36242826,
+      "sha256": "3daead5d69c269a7ad1958787c4c49ef0d57f846afe642b639a2713867e35b2a",
+      "seconds": 46.0,
+      "film": "moon",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/25a.mp4"
+    },
+    "papercut-red": {
+      "bytes": 40894384,
+      "sha256": "fc01def083186d08622acba26c4496c20903c9ae4da4aa82ff319ef3276d269e",
+      "seconds": 49.0,
+      "film": "wind",
+      "passages": 3,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/26a.mp4"
+    },
+    "paper-lantern": {
+      "bytes": 42656382,
+      "sha256": "4615e365fcd30b7ddbd8ee0780982669f85b1250a1d07ccf075604bc7b8ac72a",
+      "seconds": 48.0,
+      "film": "bell",
+      "passages": 3,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/27a.mp4"
+    },
+    "popup-storybook": {
+      "bytes": 148214150,
+      "sha256": "7c55b34f2b8f3cce24a121d6592cbe74ee627d5e14c58c0297486cedfd604c52",
+      "seconds": 50.0,
+      "film": "button",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/28b.mp4"
+    },
+    "line-cutaway": {
+      "bytes": 22680716,
+      "sha256": "f17ada20cbd169ff3074613ac2e4057fe2dd66f519d786bf50c593d2568dde65",
+      "seconds": 65.125,
+      "film": "valve",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/29b.mp4"
+    },
+    "sketchnote": {
+      "bytes": 52871845,
+      "sha256": "550aebcb5122a2a69736e5b8ac2b20bf5d43d2f0d217fba3119bfd103a829333",
+      "seconds": 53.0,
+      "film": "popcorn",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/30b.mp4"
+    },
+    "woodcut": {
+      "bytes": 187056618,
+      "sha256": "1ba523dff3e1deeb1ec7f9724ee7e06b5321cca02b2a1abb726fa55a98f63647",
+      "seconds": 48.0,
+      "film": "wick",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/31a.mp4"
+    },
+    "risograph": {
+      "bytes": 325807681,
+      "sha256": "434f8340fa94531fd6343c4a542d501cbb89c59979c56a04d7e059654a07bfc2",
+      "seconds": 40.0,
+      "film": "turn",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/32a.mp4"
+    },
+    "scale-zoom": {
+      "bytes": 15784549,
+      "sha256": "3e6243bec1edf7179546b1ddcb537631ee7f50ff9a81d3ee642b32e6f4484ee8",
+      "seconds": 59.0,
+      "film": "ring",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/33a.mp4"
+    },
+    "vintage-collage": {
+      "bytes": 21740130,
+      "sha256": "e6e0101f5a55b9d11b7c21f38566abc11af50fe7aea508a52cd4a3cd5b9259ac",
+      "seconds": 48.5,
+      "film": "horse",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/34c.mp4"
+    },
+    "bauhaus-shapes": {
+      "bytes": 14067599,
+      "sha256": "ee2b823295bff3170136f3ad47fd6f45380cd1832377bdae5bda7329e3ac127a",
+      "seconds": 54.0,
+      "film": "square",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/35b.mp4"
+    },
+    "shadow-puppet": {
+      "bytes": 157513633,
+      "sha256": "31a65ce2c8e380d5751936d4cc5a7fe1e1c031192ff784d5d337c90f159da17b",
+      "seconds": 55.0,
+      "film": "bell",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/36b.mp4"
+    },
+    "stained-glass": {
+      "bytes": 115114839,
+      "sha256": "65fb3a74811a66bdf607e94c1ab5f030dcf62e30b9a5aa7fdf994a58f211c29f",
+      "seconds": 54.5,
+      "film": "moon",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/37a.mp4"
+    },
+    "pop-art": {
+      "bytes": 115233481,
+      "sha256": "a19d4998d1456a01e5edb39add7c23176433e7ae1003f96732da023946f4e8f1",
+      "seconds": 40.5,
+      "film": "domino",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/38b.mp4"
+    },
+    "pictogram-motion": {
+      "bytes": 32605820,
+      "sha256": "7ee202018a5f2c1968a57be3f1e3ed0375e6fec2156ce9474cb6804d14f68022",
+      "seconds": 50.0,
+      "film": "last",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/39a.mp4"
+    },
+    "silhouette-rhythm": {
+      "bytes": 48599085,
+      "sha256": "afbaba5345b172f1d4d8cb6104d85c6790329ab1ecba921affe3f73e3027f2c6",
+      "seconds": 30.0,
+      "film": "lift",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/40b.mp4"
+    },
+    "visual-investigation": {
+      "bytes": 39642669,
+      "sha256": "6b5f5d9bff897aea0848446d8c016ee8cca02d366d4e99cbbc530cea12744c14",
+      "seconds": 64.6,
+      "film": "mars",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/41a.mp4"
+    },
+    "molecular-stage": {
+      "bytes": 74410398,
+      "sha256": "bbbeec2d869f4cd8d177c05ce7a474cf491bb9aa898ccc5c8b2f4e31149b6007",
+      "seconds": 84.08333333333333,
+      "film": "folding-chamber-1080p",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/42a.mp4"
+    },
+    "telestrator": {
+      "bytes": 21934798,
+      "sha256": "a2655bb22c1d0807dfde7071fc039631533f822093bbb5238e960cc8f16fcf59",
+      "seconds": 55.9,
+      "film": "wrong-foot",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/43b.mp4"
+    },
+    "one-bit-inquiry": {
+      "bytes": 238820966,
+      "sha256": "ed2ba1ea6b202e2dae7406e2e5d278c6e4edf3b0c8e66db506b0481c5defd829",
+      "seconds": 132.66666666666666,
+      "film": "black-fell",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/44a.mp4"
+    },
+    "urban-sketch": {
+      "bytes": 55078996,
+      "sha256": "57888221abcfef7bac3a7ebad326f0b85b4c3fa483b5ab5a9db0c672a1888589",
+      "seconds": 36.0,
+      "film": "bread",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/45a.mp4"
+    },
+    "score-track": {
+      "bytes": 39390670,
+      "sha256": "16586933c8fddd3e88d7f115659d4f8bc4e8eb60915e92d2eec1c2533f14d3da",
+      "seconds": 66.39966666666666,
+      "film": "the-clockmakers-run-steep-cut",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/46a.mp4"
+    },
+    "watercolor": {
+      "bytes": 41489089,
+      "sha256": "5066324a6bcf00ae929c75cacaa1785d7cbca4ddb5dd47b90d3b2cf42cb7a3f7",
+      "seconds": 54.0,
+      "film": "raindrop",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/47b.mp4"
+    },
+    "illuminated-folktale": {
+      "bytes": 303938029,
+      "sha256": "c9cd1208c1545c1baac2ec53ced46273ed057001b3b8d100c3cea197a820d6d8",
+      "seconds": 85.0,
+      "film": "the-bell-under-the-tide",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/48a.mp4"
+    },
+    "silkscreen-poster": {
+      "bytes": 44625866,
+      "sha256": "953f33679773a668c7d44d0c5c7691f00a040c178966bc723315a635d29d752f",
+      "seconds": 44.0,
+      "film": "canal",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/49b.mp4"
+    },
+    "gilded-miniature": {
+      "bytes": 156010322,
+      "sha256": "60ec0a20ccbf58d4c95fd35daf6a04e77927a9a83039ab22fcd40a641de1f036",
+      "seconds": 50.0,
+      "film": "heron",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/50b.mp4"
+    },
+    "spy-titles": {
+      "bytes": 24729556,
+      "sha256": "a29b6410431bc6101dd2a9379dec30126616b710e8c2e0120f7701710bdd5670",
+      "seconds": 44.0,
+      "film": "downbeat",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/51a.mp4"
+    },
+    "stick-explainer": {
+      "bytes": 30036367,
+      "sha256": "1fa76adc3fa9c7c77e2381624c103db40a9d4c8ee705e1a7cf46869b7638878b",
+      "seconds": 61.2,
+      "film": "middle",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/52a.mp4"
+    },
+    "copperplate": {
+      "bytes": 74505811,
+      "sha256": "4b61ea7d6ffc5a10982db6d7cecd4dd176141d330693d2f24d4913fb56078a0d",
+      "seconds": 40.0,
+      "film": "maple",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/53a.mp4"
+    },
+    "isometric-route": {
+      "bytes": 37230585,
+      "sha256": "20f451b8a0d33d041ab2a13792bb0e50daea452d52f5855debc695b05df0e154",
+      "seconds": 58.0,
+      "film": "round-trip",
+      "passages": 4,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/54b.mp4"
+    },
+    "precise-mechanism": {
+      "bytes": 52768352,
+      "sha256": "8e490030bda725e0ab7d78327260b16e4b0f44c526800bfc88039111a4cd1a9a",
+      "seconds": 49.083333333333336,
+      "film": "picture",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/55a.mp4"
+    },
+    "iso-infographic": {
+      "bytes": 46572524,
+      "sha256": "11d2de7bd158a9c462968fbb8217cb6e4ec3496588b4e7c288b82623a56ccabd",
+      "seconds": 68.0,
+      "film": "paper",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/56b.mp4"
+    },
+    "blueprint": {
+      "bytes": 136199167,
+      "sha256": "06c4c3a26182b73dc39465e6b20f648423858698780be9916ddf4669748396f8",
+      "seconds": 54.5,
+      "film": "moth",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/57b.mp4"
+    },
+    "pen-plotter": {
+      "bytes": 149421135,
+      "sha256": "a390bd9935a791c940c254cefbb1c3b91d9ee6f7cf52c6407ebfada5066a79b3",
+      "seconds": 48.4,
+      "film": "water",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/58a.mp4"
+    },
+    "assembly-line-diagram": {
+      "bytes": 58609355,
+      "sha256": "7f0ad83fb1adefab741e404e3d9170896d1887feeb1877063a3c57dac08a2cd3",
+      "seconds": 49.333333333333336,
+      "film": "clockwork",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/59a.mp4"
+    },
+    "rubber-hose": {
+      "bytes": 47185060,
+      "sha256": "d16042af471d1ec62471c72555eca9ae0b71fd0c873fb07b03a774d5dafd2692",
+      "seconds": 46.0,
+      "film": "dot",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/60a.mp4"
+    },
+    "foldout-manual": {
+      "bytes": 28378676,
+      "sha256": "9d8c958505a8dcb9b892d525c392187ddc2067da858eb83405a3a031abed43ce",
+      "seconds": 54.0,
+      "film": "sparrows",
+      "passages": 3,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/61b.mp4"
+    },
+    "manga-panels": {
+      "bytes": 222708867,
+      "sha256": "e8001df62bd65d5db454796343bf0385484ba73167217bfb62ee9faeb6b2bee5",
+      "seconds": 70.5,
+      "film": "one-more-click",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/62a.mp4"
+    },
+    "night-shift-cels": {
+      "bytes": 36342832,
+      "sha256": "f3be2b3217d65541c71f3fbb3b448b409b30f59ac6601e5d3eb8d612c4552c17",
+      "seconds": 40.0,
+      "film": "the-dark-mile",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/63b.mp4"
+    },
+    "comic-history": {
+      "bytes": 37361824,
+      "sha256": "66a0dcf9c9beb6a16e04c119c769a06201b0fc5d82e8d704c82d29eb6e8e285d",
+      "seconds": 40.625,
+      "film": "breakfast",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/64a.mp4"
+    },
+    "countdown": {
+      "bytes": 22536949,
+      "sha256": "5c917cf045ea9afd69ac25d85f93b17afac5d8b5a73ea9326dd56c22d2f89882",
+      "seconds": 59.5,
+      "film": "runway",
+      "passages": 4,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/65a.mp4"
+    },
+    "pixel-rpg": {
+      "bytes": 12014943,
+      "sha256": "36871c52fd8b171c7aa3d0869b20c872f6d65a48ae9a44b2c3d06f5b2d141f53",
+      "seconds": 54.0,
+      "film": "bell",
+      "passages": 4,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/66a.mp4"
+    },
+    "dark-keynote": {
+      "bytes": 17438353,
+      "sha256": "56917d9314a044cf636ed41a90ddec1febdfb7a0f75d6eb569168aff55124a26",
+      "seconds": 39.0,
+      "film": "slatefold",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/67a.mp4"
+    },
+    "scratch-film": {
+      "bytes": 215970048,
+      "sha256": "61d368559aabaf85327c7f7a6ae5b85417398d6c27ae7b54b3ef351ed87be220",
+      "seconds": 45.0,
+      "film": "wing",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/68b.mp4"
+    },
+    "double-exposure": {
+      "bytes": 126356045,
+      "sha256": "e8851a6ef363780ef23663275f07212322b4d441f44886d9b47919186712c0b6",
+      "seconds": 46.0,
+      "film": "mail",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/69a.mp4"
+    },
+    "desktop-pixel": {
+      "bytes": 27000201,
+      "sha256": "8f4c382e03fd0c395500e763469c7a1e4bd0bbd3baf6ab55d692de8baf0d1d81",
+      "seconds": 59.4,
+      "film": "slipnote",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/70a.mp4"
+    },
+    "sunlit-relay": {
+      "bytes": 55576653,
+      "sha256": "522294bb8326378a741d4aff8237ce5e8ed61b9ca9168e43e21283dc9704a606",
+      "seconds": 42.0,
+      "film": "library",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/71a.mp4"
+    },
+    "copper-signal": {
+      "bytes": 109842522,
+      "sha256": "4b9a5859f4e952b2b09c3ebc4724c72bc96ff7b4f29c1aad0de139397d2daf87",
+      "seconds": 56.0,
+      "film": "return-path",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/72b.mp4"
+    },
+    "firefly-pointillism": {
+      "bytes": 19386710,
+      "sha256": "a3280585b000e5ad68f674b19d35bfb09d8e695d268da0bd928828948d80e25a",
+      "seconds": 30.0,
+      "film": "catch",
+      "passages": 3,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/73b.mp4"
+    },
+    "streamline-atlas": {
+      "bytes": 272064639,
+      "sha256": "616689d96ec7d55371105117c796ce193d26aa475be95af54eb2f51c8242c9e2",
+      "seconds": 38.0,
+      "film": "the-tidal-throat",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/74b.mp4"
+    },
+    "phosphor-scope": {
+      "bytes": 33146616,
+      "sha256": "6b66838a571dea24f8d668ff79a5cd7c2be4152f9f88c014b76f143a1b43f4f6",
+      "seconds": 55.0,
+      "film": "beats",
+      "passages": 0,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/75a.mp4"
+    },
+    "neon-tubes": {
+      "bytes": 63623052,
+      "sha256": "41dc27e4c9fc4a48b97eefdd009a4a7355ad4940fa4ef877006e00100066bcc3",
+      "seconds": 33.0,
+      "film": "cup",
+      "passages": 4,
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/76b.mp4"
+    }
+  }
+}

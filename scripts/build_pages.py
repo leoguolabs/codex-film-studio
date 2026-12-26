@@ -14,7 +14,7 @@ import tempfile
 import urllib.request
 from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
-from feature_media import WHITEBOARD_MEDIA, WHITEBOARD_ROOT, WHITEBOARD_SOURCES, screening_links, selected_files
+from feature_media import WHITEBOARD_MEDIA, WHITEBOARD_ROOT, WHITEBOARD_SOURCES, read_screening, screening_links, selected_files
 from build_search import build_search, DEFAULT_ORIGIN, REPO
 from showcase_languages import publish_screening_redirects, publish_showcase_languages
 from traditional_chinese import with_traditional_copy
@@ -163,6 +163,37 @@ def optimize_large_pngs(output, target):
             if saved >= target:
                 break
     return saved
+
+
+def publish_style_films(output, catalog, assets):
+    """Install the sound masters only on style pages, before indexing and localization."""
+    films = json.loads((ROOT / "catalog/style-screenings.json").read_text())["films"]
+    if set(films) != {style["id"] for style in catalog["styles"]}:
+        raise ValueError("The screening release must cover every style exactly once")
+    for style in catalog["styles"]:
+        slug = style["id"]
+        film = films[slug]
+        entry, = style["showcases"]
+        page = output / entry["page"]
+        if film["film"] != entry["film"]:
+            raise ValueError(f"Unexpected screening for {slug}")
+        shutil.copytree(assets / slug, page.parent / "sound")
+        document = page.read_text(encoding="utf-8")
+        current = read_screening(page, entry)
+        document = document.replace(f'src="{current["src"]}"', f'src="{film["url"]}"')
+        document = document.replace(f'poster="{current["poster"]}"', 'poster="sound/poster.webp"')
+        attributes = f'data-seconds="{film["seconds"]}"'
+        if film["passages"]:
+            sheets = [f"sound/passage-{i}.webp" for i in range(film["passages"])]
+            attributes += f' data-passages="{" ".join(sheets)}"'
+        document = document.replace(f'data-seconds="{current["seconds"]}"', attributes, 1)
+        captions = '<track kind="captions" srclang="en" label="English" src="sound/en.vtt">'
+        document = re.sub(r'(<video\b[^>]*>).*?</video>', rf'\1\n    {captions}\n  </video>',
+                          document, count=1, flags=re.S)
+        page.write_text(document, encoding="utf-8")
+        selected = read_screening(page, entry)
+        if selected["src"] != film["url"] or selected["poster"] != "sound/poster.webp":
+            raise ValueError(f"Unable to install screening for {slug}")
 
 
 def build_site(demo_root, output, revision="", published_roots=None, base_path="/codex-film-studio/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
@@ -338,6 +369,8 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             page.write_text(html, encoding='utf-8')
     reel = output / "catalog/desk-reel.json"
     reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
+    if "screenings" in published_roots:
+        publish_style_films(output, catalog, published_roots["screenings"])
     build_search(output, catalog, site_origin, base_path, revision)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     publish_showcase_languages(output, catalog, prefix, revision)
@@ -422,7 +455,9 @@ def main():
             command.extend(["--asset-dir", str(args.asset_dir.resolve())])
         subprocess.run(command, check=True)
         premiere = json.loads((ROOT / "catalog/premiere.json").read_text())
+        screenings = json.loads((ROOT / "catalog/style-screenings.json").read_text())
         published_roots = {
+            "screenings": fetch_showcase_bundle(screenings, Path(temporary) / "screenings", args.asset_dir),
             "premiere": fetch_showcase_bundle(premiere, Path(temporary) / "premiere", args.asset_dir),
         }
         for style in json.loads((ROOT / 'styles.json').read_text())['styles']:
