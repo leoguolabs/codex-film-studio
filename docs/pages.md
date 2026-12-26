@@ -34,11 +34,23 @@ font, licence and subtitle files that the builder serves from the site. For
 local playback, unpack the verified archive under `premiere/` in the media
 directory used by `scripts/serve_styles.py`.
 
-The editing desk joins a sequence of stills. Each entry lasts four seconds
-including its transition. Play, step a frame, scrub or jump to a cut. With a
-local sound reel mounted, switch between stills and moving pictures at the
-current style. The reel uses the start and end frames of each chapter. Sound
-starts muted until the visitor enables it. Reduced motion starts paused.
+The editing desk plays a silent video loop with three seconds from each of
+76 films (3:48 at 24 fps). It starts when the desk comes into view and pauses
+when the visitor leaves. Small screens use 540p and larger screens use 720p.
+Reduced motion and data saving start paused. Play, scrub or jump to a cut.
+Choose Transitions for the still-frame previews. A mounted sound reel adds a
+third choice with its own chapter times and a mute button. Switching modes
+keeps the selected style.
+
+To rebuild the two MP4s from the remastered films, run
+`python3 scripts/build_desk_reel.py /path/to/media-root/desk --edition /path/to/screening-room`.
+The script matches the edition to the registry and uses the order and in-points
+in `catalog/desk-reel.json`. Omitting `--edition` selects the public sources,
+which can differ from the remasters. Record the two Release URLs, byte counts
+and SHA-256 values in `video` and `mobileVideo`. The preview server uses
+matching files under `desk/` in the media root. Keep the MP4s outside Git.
+For an authorized deployment, upload and verify both Release assets before
+publishing the homepage.
 
 Each style supplies a shape, inks and a duration in `styles.json`. The
 `transitions` list in `catalog/desk-reel.json` determines the order, with the

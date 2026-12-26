@@ -214,6 +214,12 @@ class PortalTests(unittest.TestCase):
                           'catalog/brand.css', 'catalog/brand/studio-logo.svg']:
                 self.assertIn(f'{asset}?v=portal-test', homepage)
             reel = json.loads((output / 'catalog/desk-reel.json').read_text())
+            for key, height in [('video', 720), ('mobileVideo', 540)]:
+                video = reel[key]
+                self.assertGreater(video['bytes'], 0)
+                self.assertRegex(video['sha256'], r'^[0-9a-f]{64}$')
+                self.assertTrue(video['url'].endswith(
+                    f"/style-reel-{height}p-{video['sha256'][:12]}.mp4"))
             cut_ids = [cut['id'] for cut in reel['cuts']]
             self.assertEqual(len(cut_ids), len(set(cut_ids)))
             registered_ids = [entry['id'] for entry in catalog['styles']]
@@ -229,6 +235,8 @@ class PortalTests(unittest.TestCase):
                 html = (output / relative).read_text()
                 self.assertLess(html.index('id="premiere"'), html.index('id="edit-desk"'))
                 self.assertLess(html.index('id="edit-desk"'), html.index('id="library"'))
+                self.assertIn('data-mode="films" aria-pressed="true"', html)
+                self.assertIn('data-mode="cuts" aria-pressed="false"', html)
                 captions = re.findall(r'<track .*?src="([^"]+)"', html)
                 self.assertCountEqual(captions, [
                     f'/codex-film-studio/catalog/premiere/{lang}.vtt?v=portal-test'

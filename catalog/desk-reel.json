@@ -1,11 +1,21 @@
 {
-  "secondsPerCut": 4,
+  "video": {
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-720p-0402e243c5f9.mp4",
+    "bytes": 50919252,
+    "sha256": "0402e243c5f9745fe0f10832dee6581549b75510daf2e7270eb6f2163204a0ba"
+  },
+  "mobileVideo": {
+    "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/style-reel-540p-cf1b3e28cc00.mp4",
+    "bytes": 22935584,
+    "sha256": "cf1b3e28cc00b65b0e71650b4a1f4c249bb3dd046355df337e911f72084bce3a"
+  },
+  "secondsPerCut": 3,
   "fps": 24,
   "cuts": [
     {
       "id": "ukiyoe",
       "source": "styles/ukiyoe/showcase/media/orchard.mp4",
-      "in": 119.318
+      "in": 132.6
     },
     {
       "id": "ink-wash",
@@ -30,7 +40,7 @@
     {
       "id": "spy-titles",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/spy-titles-gemini-v2/lost-downbeat.mp4",
-      "in": 37.109
+      "in": 18.2
     },
     {
       "id": "silhouette-rhythm",
@@ -95,12 +105,12 @@
     {
       "id": "line-cutaway",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/line-cutaway-gemini-sound-v2/valve.mp4",
-      "in": 49.592
+      "in": 53.4
     },
     {
       "id": "exploded-teardown",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/exploded-teardown-films-v1/inside-an-imaging-satellite.mp4",
-      "in": 21.8
+      "in": 138.6
     },
     {
       "id": "hologram-hud",
@@ -195,12 +205,12 @@
     {
       "id": "bauhaus-shapes",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/bauhaus-geometry-films-v1/square.mp4",
-      "in": 25.7
+      "in": 32.6
     },
     {
       "id": "pictogram-motion",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/pictogram-gemini-sound-v1/last.mp4",
-      "in": 6.508
+      "in": 37.4
     },
     {
       "id": "pop-art",
@@ -220,7 +230,7 @@
     {
       "id": "halftone-dossier",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/halftone-dossier-preview-v1/coffee-case-en.mp4",
-      "in": 0.6
+      "in": 158.6
     },
     {
       "id": "vintage-collage",
@@ -240,12 +250,12 @@
     {
       "id": "visual-investigation",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/visual-investigation-screening-v1/mars.mp4",
-      "in": 33.333
+      "in": 3.4
     },
     {
       "id": "satellite-briefing",
       "source": "styles/satellite-briefing/showcase/_assets/media/final.mp4",
-      "in": 38.655
+      "in": 4.6
     },
     {
       "id": "lidar-survey",
@@ -275,7 +285,7 @@
     {
       "id": "line-chart-comedy",
       "source": "styles/line-chart-comedy/showcase/media/film-01.mp4",
-      "in": 30.8
+      "in": 23.8
     },
     {
       "id": "dark-keynote",
@@ -340,12 +350,12 @@
     {
       "id": "midcentury-cartoon",
       "source": "styles/midcentury-cartoon/showcase/_assets/media/Does-AI-Help-You-Learn-Midcentury.mp4",
-      "in": 4.464
+      "in": 81.4
     },
     {
       "id": "scifi-sitcom",
       "source": "styles/scifi-sitcom/showcase/_assets/media/the-house-gets-coffee-stable-v10.mp4",
-      "in": 18.8
+      "in": 17.4
     },
     {
       "id": "rubber-hose",
@@ -380,7 +390,7 @@
     {
       "id": "copperplate",
       "source": "https://github.com/leoguolabs/codex-film-studio/releases/download/copperplate-gemini-sound-v2/maple-1080p.mp4",
-      "in": 20.484
+      "in": 9.4
     }
   ],
   "transitions": [

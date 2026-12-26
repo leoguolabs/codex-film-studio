@@ -1,7 +1,7 @@
-// The interactive transitions are evenly spaced. When a sound edition is
-// mounted, its player follows the frame boundaries of the actual soundtrack.
+// The style reel and transitions have even cuts. The optional sound edition
+// follows its own chapter boundaries.
 const {framePair} = await import('./cuts.mjs' + new URL(import.meta.url).search);
-export function mountDesk(reel, describe, translate, entries, sequence) {
+export function mountDesk(reel, describe, translate, entries, soundReel) {
   const desk = document.querySelector('.desk-hero');
   const screen = desk.querySelector('.desk-screen');
   const video = screen.querySelector('video');
@@ -19,6 +19,15 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
   const clock = desk.querySelector('.desk-timecode');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {secondsPerCut} = reel;
+  const small = matchMedia('(max-width: 760px)').matches || navigator.connection?.saveData;
+  const framesPerCut = secondsPerCut * reel.fps;
+  const styleReel = {
+    video: (small ? reel.mobileVideo : reel.video).url,
+    fps: reel.fps,
+    frames: framesPerCut * reel.cuts.length,
+    cuts: reel.cuts.map(({id}, index) => ({id, frame: index * framesPerCut})),
+  };
+  let sequence = styleReel;
   let fps = reel.fps;
   const sound = desk.querySelector('.desk-sound');
   const transitionCuts = (reel.transitions ?? []).map(id => entries.get(id)).filter(entry => entry?.transition);
@@ -71,9 +80,7 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
     button.append(art, caption);
     return button;
   }
-  const stillClips = transitionCuts.map(makeClip);
-  const filmClips = sequence?.cuts.map(makeClip) ?? [];
-  if (!sequence) desk.querySelector('.desk-program-head').hidden = true;
+  desk.querySelector('[data-mode="sound"]').hidden = !soundReel;
 
   function cutStart(index) {
     return exhibition ? index * secondsPerCut * fps : cuts[index].frame;
@@ -97,21 +104,22 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
   for (const control of desk.querySelectorAll('button:disabled,input:disabled')) control.disabled = false;
   expand.hidden = false;
 
-  function switchMode(toCuts, id) {
+  function switchMode(mode, id) {
     cancelAnimationFrame(tick);
     tick = 0;
     video.pause();
     pending = requestedTime = null;
     pair = null;
     canvas?.remove();
-    exhibition = toCuts;
+    exhibition = mode === 'cuts';
+    sequence = mode === 'sound' ? soundReel : styleReel;
     desk.toggleAttribute('data-transitions', exhibition);
     warning.hidden = true;
     screen.dataset.picture = 'poster';
     cuts = exhibition ? transitionCuts : sequence.cuts;
-    clips = exhibition ? stillClips : filmClips;
+    clips = cuts.map(makeClip);
     strip.replaceChildren(...clips);
-    sound.hidden = exhibition;
+    sound.hidden = mode !== 'sound';
     fps = exhibition ? reel.fps : sequence.fps;
     maxFrame = (exhibition ? secondsPerCut * cuts.length * fps : sequence.frames) - 1;
     total = (maxFrame + 1) / fps;
@@ -120,12 +128,13 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
     rail.style.setProperty('--cut-width', (100 / cuts.length) + '%');
     scrub.max = maxFrame;
     for (const button of modeButtons) {
-      button.setAttribute('aria-pressed', String((button.dataset.mode === 'cuts') === exhibition));
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
       if (button.dataset.mode === 'cuts') button.hidden = !transitionCuts.length;
     }
     active = frame = -1;
     const index = Math.max(0, cuts.findIndex(item => item.id === id));
-    if (exhibition) paint(cutStart(index) / fps);
+    // Keep the opening film's bandwidth until the desk comes into view.
+    if (exhibition || (index === 0 && !video.hasAttribute('src'))) paint(cutStart(index) / fps);
     else select(index);
     localize();
     revealClip(index, true);
@@ -134,7 +143,7 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
-      switchMode(button.dataset.mode === 'cuts', cuts[active].id);
+      switchMode(button.dataset.mode, cuts[active].id);
     });
   }
 
@@ -231,7 +240,7 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
     play.title = label;
   }
   function load() {
-    if (video.hasAttribute('src') && !needsRetry) return;
+    if (video.getAttribute('src') === sequence.video && !needsRetry) return;
     video.preload = 'auto';
     video.src = sequence.video;
     video.load();
@@ -309,7 +318,7 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
       button.setAttribute('aria-pressed', String(index === active));
     });
     soundLabel();
-    strip.setAttribute('aria-label', translate(exhibition ? 'deskTransitions' : 'deskClips'));
+    strip.setAttribute('aria-label', desk.querySelector('[data-mode][aria-pressed="true"]').textContent);
     watch.querySelector('span').textContent = translate(exhibition ? 'stylePage' : 'deskWatch');
     desk.querySelector('.desk-transport').setAttribute('aria-label', translate('deskTransport'));
     expand.querySelector('span').textContent = translate(desk.hasAttribute('data-expanded') ? 'deskCollapse' : 'deskExpand');
@@ -408,6 +417,7 @@ export function mountDesk(reel, describe, translate, entries, sequence) {
   }, {threshold: .35}).observe(desk);
   document.addEventListener('visibilitychange', syncPlayback);
   reduced.addEventListener('change', () => { wantsPlay = !reduced.matches; syncPlayback(); });
-  switchMode(transitionCuts.length > 0, requested);
+  const previewTransition = transitionCuts.some(cut => cut.id === requested);
+  switchMode(previewTransition ? 'cuts' : 'films', requested);
   return {localize};
 }

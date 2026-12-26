@@ -2,7 +2,6 @@
 """Preview the unified style catalog and retained local showcase media."""
 import argparse
 from functools import lru_cache
-import hashlib
 import importlib.util
 import io
 import json
@@ -12,6 +11,7 @@ import subprocess
 from urllib.parse import unquote, urlsplit, urlunsplit
 from feature_media import (WHITEBOARD_MEDIA, WHITEBOARD_ROOT, caption_text, read_screening,
                            screening_links, selected_files, showcase_asset)
+from fetch_demo import sha
 from local_edition import LocalEdition
 from showcase_languages import (showcase_documents, LANGUAGE_CONTROL, SHARED_ASSETS, SUFFIX, TEXT_ASSETS,
                                 localized_document, localized_source, screening_redirects)
@@ -158,6 +158,23 @@ def catalog_availability(root, catalog, media_root=None, retained_root=None):
 def local_video_overrides(root, catalog, media_root=None, retained_root=None):
     """Keep pinned remote-film URLs local without modifying public bundle files."""
     files, replacements = {}, {}
+    directories = media_roots(root, media_root, retained_root)
+
+    def register(video, route, folder, aliases):
+        for directory in directories:
+            for alias in aliases:
+                path = contained_file(directory / folder, alias)
+                if path and path.stat().st_size == video['bytes'] and sha(path) == video['sha256']:
+                    files[route] = path
+                    replacements[video['url']] = route
+                    return
+
+    manifest = root / 'catalog/desk-reel.json'
+    if manifest.is_file():
+        reel = json.loads(manifest.read_text())
+        for video in (reel['video'], reel['mobileVideo']):
+            name = Path(urlsplit(video['url']).path).name
+            register(video, '/catalog/desk/' + name, 'desk', [name])
     for style in catalog['styles']:
         if not style.get('public_assets') or not style.get('landing'):
             continue
@@ -182,20 +199,7 @@ def local_video_overrides(root, catalog, media_root=None, retained_root=None):
             aliases = [relative, video['name']]
             aliases.extend('media/' + film['id'] + '.mp4' for film in films
                            if film.get('file') == video['url'])
-            for directory in media_roots(root, media_root, retained_root):
-                for alias in aliases:
-                    path = contained_file(directory / style['id'], alias)
-                    if path and path.stat().st_size == video['bytes']:
-                        digest = hashlib.sha256()
-                        with path.open('rb') as handle:
-                            for chunk in iter(lambda: handle.read(1024 * 1024), b''):
-                                digest.update(chunk)
-                        if digest.hexdigest() == video['sha256']:
-                            files[route] = path
-                            replacements[video['url']] = route
-                            break
-                if route in files:
-                    break
+            register(video, route, style['id'], aliases)
     return files, replacements
 
 
@@ -242,6 +246,8 @@ def handler_for(root=ROOT, media_root=None, retained_root=None, edition_root=Non
                     'application/json; charset=utf-8')
             if route == '/catalog/desk-reel.json':
                 reel = json.loads((root / 'catalog/desk-reel.json').read_text())
+                for video in (reel['video'], reel['mobileVideo']):
+                    video['url'] = replacements.get(video['url'], video['url'])
                 try:
                     reel = with_traditional_copy(reel)
                 except ModuleNotFoundError:

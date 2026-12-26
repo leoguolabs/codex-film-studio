@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the two silent homepage previews from the released films and their edit points."""
+"""Prepare silent homepage previews from the selected releases or a local edition."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +12,7 @@ import tempfile
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://leoguolabs.github.io/codex-film-studio/'
+SITE = 'https://codexfilmstudio.top/'
 # Short GOPs make scrubbing responsive. Bound the bitrate of grain and textured cuts on phones.
 PROFILES = [(960, 540, 26, '850k'), (1280, 720, 24, '2300k')]
 
@@ -33,9 +33,14 @@ def published_source(path, site, cache):
     return target
 
 
-def build_reel(output, site, cache):
+def build_reel(output, site, cache, edition_root=None):
     reel = json.loads((ROOT / 'catalog/desk-reel.json').read_text())
     fps, seconds = reel['fps'], reel['secondsPerCut']
+    if edition_root:
+        from local_edition import LocalEdition
+        edition = LocalEdition(edition_root, json.loads((ROOT / 'styles.json').read_text()))
+        if set(edition.features) != {cut['id'] for cut in reel['cuts']}:
+            raise ValueError('The edition must include every style in the reel')
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as temporary:
         work = Path(temporary)
@@ -43,7 +48,10 @@ def build_reel(output, site, cache):
         cache.mkdir(parents=True, exist_ok=True)
 
         def cut(item):
-            source = published_source(item['source'], site, cache)
+            if edition_root:
+                source = edition.resolve(edition.features[item['id']]['video'])
+            else:
+                source = published_source(item['source'], site, cache)
             for width, height, quality, rate in PROFILES:
                 clip = work / f"{item['id']}-{height}.mp4"
                 subprocess.run([
@@ -69,16 +77,18 @@ def build_reel(output, site, cache):
             result = work / f'reel-{height}.mp4'
             subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-f', 'concat', '-i', listing,
                             '-c', 'copy', '-movflags', '+faststart', result], check=True)
-            digest = hashlib.sha256(result.read_bytes()).hexdigest()[:12]
-            destination = output / f'style-reel-{height}p-{digest}.mp4'
+            digest = hashlib.sha256(result.read_bytes()).hexdigest()
+            destination = output / f'style-reel-{height}p-{digest[:12]}.mp4'
             result.replace(destination)
-            print(destination, flush=True)
+            print(destination, destination.stat().st_size, digest, flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='Directory for the finished web assets outside the library')
-    parser.add_argument('--site-dir', type=Path, help='Use a Pages build for same-origin films')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--site-dir', type=Path, help='Use a Pages build for same-origin films')
+    source.add_argument('--edition', type=Path, help='Use matching masters from a local screening room')
     parser.add_argument('--cache-dir', type=Path, help='Reuse downloaded source films between encodes')
     args = parser.parse_args()
-    build_reel(args.output, args.site_dir, args.cache_dir)
+    build_reel(args.output, args.site_dir, args.cache_dir, args.edition)
