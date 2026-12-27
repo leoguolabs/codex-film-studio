@@ -164,6 +164,13 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(guide.attrs('section', id='subtitles'))
                 self.assertTrue(guide.attrs('a', href=media + 'captions.vtt'))
                 self.assertTrue(guide.attrs('a', href=media + 'manifest.json'))
+                retimer = home + 'tools/srt-subtitle-retimer/'
+                self.assertIn(retimer, sitemap & home_links)
+                self.assertTrue(guide.attrs('a', href=retimer))
+                editor = Document((out / prefix / 'tools/srt-subtitle-retimer/index.html').read_text())
+                self.assertTrue(editor.attrs('link', rel='canonical', href=retimer))
+                self.assertTrue(editor.attrs('script', src='/studio/catalog/subtitle-retimer.mjs?v=test-revision'))
+                self.assertTrue(editor.attrs('a', href=home + 'guides/how-to-edit-a-video-with-codex/#subtitles'))
     def test_new_styles_are_discoverable_before_editorial_grouping(self):
         catalog = json.loads((ROOT / 'styles.json').read_text())
         groups = json.loads((ROOT / 'catalog/style-selection.json').read_text())
@@ -379,7 +386,7 @@ class SearchTests(unittest.TestCase):
                                           'ja':base+'ja/','hi':base+'hi/','x-default':base})
             paired=[u for u,links in nodes.items() if links]
             for section in [SELECTION_PATH, 'guides/make-a-film-with-codex/', 'cases/whiteboard-rebuild/',
-                            'tools/style-finder/']:
+                            'tools/style-finder/', 'tools/srt-subtitle-retimer/']:
                 self.assertTrue(nodes[base + section], section)
             for url in paired:
                 links=nodes[url]

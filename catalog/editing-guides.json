@@ -315,6 +315,10 @@
           ],
           "links": [
             {
+              "label": "Shift SRT and WebVTT subtitle timing",
+              "href": "{home}tools/srt-subtitle-retimer/"
+            },
+            {
               "label": "Read the actual WebVTT cues",
               "href": "{base}styles/caption-news/showcase/media/captions.vtt"
             },
@@ -397,6 +401,10 @@
             "打开字幕新闻样片的 WebVTT，第一条从 00:00:00.467 到 00:00:03.533，第二条从 00:00:03.733 开始，两条相隔 0.200 秒。如果只删掉开头 0.400 秒，两条字幕都完整保留，第一条就该从 00:00:00.067 开始。先试听这一句，再决定后面的字幕是否都能按相同偏移量调整。"
           ],
           "links": [
+            {
+              "label": "调整 SRT 和 WebVTT 字幕时间轴",
+              "href": "{home}tools/srt-subtitle-retimer/"
+            },
             {
               "label": "对照样片的 WebVTT 时间码",
               "href": "{base}styles/caption-news/showcase/media/captions.vtt"
@@ -481,6 +489,10 @@
           ],
           "links": [
             {
+              "label": "SRT・WebVTT 字幕のタイミングを調整",
+              "href": "{home}tools/srt-subtitle-retimer/"
+            },
+            {
               "label": "実際の WebVTT キューを読む",
               "href": "{base}styles/caption-news/showcase/media/captions.vtt"
             },
@@ -563,6 +575,10 @@
             "प्रकाशित Caption News WebVTT में क्यू 1 00:00:00.467 पर शुरू होकर 00:00:03.533 पर समाप्त होता है और क्यू 2 00:00:03.733 पर शुरू होता है (0.200 सेकंड का अंतर)। यदि शुरुआत से 0.400 सेकंड हटाए जाएँ और दोनों क्यू बने रहें, तो पहला क्यू 00:00:00.067 पर शुरू होगा। बाकी क्यू पर वही ऑफ़सेट लगाने से पहले आवाज़ के साथ इसकी जाँच करें।"
           ],
           "links": [
+            {
+              "label": "SRT और WebVTT सबटाइटल का समय बदलें",
+              "href": "{home}tools/srt-subtitle-retimer/"
+            },
             {
               "label": "वास्तविक WebVTT क्यू पढ़ें",
               "href": "{base}styles/caption-news/showcase/media/captions.vtt"

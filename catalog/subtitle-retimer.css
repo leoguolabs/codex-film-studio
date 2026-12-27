@@ -1,0 +1,280 @@
+/* Match the Studio guide typography. Keep source text and both time ranges visible together. */
+#guide {
+  max-width: 1400px;
+}
+.rt-intro {
+  margin: clamp(28px, 4vw, 54px) 0 30px;
+}
+.rt-intro h1 {
+  font: 400 clamp(36px, 5.4vw, 72px) / 1.1 var(--serif);
+  letter-spacing: -.035em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.rt-intro p {
+  color: var(--muted);
+  font-size: clamp(16px, 1.45vw, 19px);
+  margin: 0;
+}
+.rt-workbench:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+}
+.rt-source, .rt-adjust, .rt-output {
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 34px);
+}
+.rt-source, .rt-adjust {
+  display: flex;
+  flex-direction: column;
+}
+.rt-source {
+  border-right: 1px solid var(--line);
+}
+.rt-source-head, .rt-source-foot, .rt-controls, .rt-comparison, .rt-row, .rt-amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rt-source-head, .rt-adjust legend, .rt-comparison {
+  font-size: 17px;
+  font-weight: 600;
+}
+.rt-workbench textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #bacfb138;
+  border-radius: 4px;
+  color: var(--ink);
+  background: #0c1411;
+  font: 14px/1.75 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  margin: 14px 0;
+  resize: vertical;
+  tab-size: 2;
+}
+.rt-workbench :is(input, select, textarea, summary, button):focus-visible,
+.rt-open:focus-within, .rt-switch input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.rt-workbench button, .rt-open, .rt-workbench summary {
+  cursor: pointer;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  color: var(--green);
+}
+.rt-workbench button:hover, .rt-open:hover, .rt-workbench summary:hover {
+  color: var(--ink);
+}
+.rt-open, .rt-switch label {
+  position: relative;
+}
+.rt-open input, .rt-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.rt-open {
+  padding: 6px 14px;
+  border: 1px solid #b5c7a07a;
+  border-radius: 4px;
+}
+#rt-name {
+  min-width: 0;
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rt-privacy, #rt-precision, #rt-status {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+.rt-workbench fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.rt-adjust legend {
+  padding: 0;
+  margin-bottom: 14px;
+}
+.rt-controls {
+  align-items: stretch;
+}
+.rt-switch {
+  display: flex;
+  background: #0d1512;
+  border-radius: 5px;
+  padding: 4px;
+  flex: 1 0 auto;
+}
+.rt-switch label {
+  flex: 1;
+}
+.rt-switch span {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  padding: 7px 12px;
+  border-radius: 3px;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rt-switch input:checked + span {
+  background: var(--green);
+  color: #102016;
+}
+.rt-amount {
+  color: var(--muted);
+  gap: 8px;
+  background: #0d1512;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+#rt-seconds {
+  width: 7ch;
+  border: 0;
+  color: var(--ink);
+  text-align: right;
+  background: none;
+  font: 18px/1.5 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+#rt-precision {
+  margin: 6px 0 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rt-comparison {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+#rt-point {
+  border: 0;
+  background: var(--panel);
+  color: var(--green);
+  font: 500 14px/1.6 var(--sans);
+  padding-block: 5px;
+  max-width: 100%;
+}
+.rt-row {
+  gap: 3px 10px;
+  margin: 12px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.rt-row output {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font: 14px/1.5 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+.rt-line {
+  background: #0c1411;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.rt-line i:not([hidden]) {
+  display: block;
+  background: #78897e;
+  min-width: 2px;
+  height: 100%;
+}
+#rt-new {
+  background: var(--green);
+}
+#rt-status {
+  margin: 18px 0;
+  min-height: 1.6em;
+}
+#rt-status[data-state=error] {
+  color: #ffb19c;
+}
+#rt-download {
+  width: 100%;
+  background: var(--accent);
+  color: #191a13;
+  font-size: 16px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  margin-top: auto;
+}
+#rt-download:enabled:hover {
+  background: #ffb59b;
+}
+#rt-download:disabled {
+  cursor: default;
+}
+.rt-output {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.rt-guide {
+  margin: 20px auto;
+}
+.rt-guide h2 {
+  text-wrap: balance;
+}
+.rt-guide p.search-credit {
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .rt-workbench:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rt-source {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rt-workbench textarea {
+    flex: auto;
+    height: 175px;
+    min-height: 120px;
+    font-size: 16px;
+  }
+  .rt-source-foot {
+    gap: 5px 14px;
+  }
+  .rt-switch {
+    min-height: 44px;
+  }
+  .rt-controls {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .rt-source, .rt-adjust, .rt-output {
+    padding-inline: 15px;
+  }
+  .rt-amount {
+    padding-inline: 8px;
+    flex-grow: 1;
+    min-height: 44px;
+  }
+  .rt-row output {
+    font-size: 12px;
+  }
+  .rt-switch span {
+    padding-inline: 9px;
+  }
+  #rt-seconds {
+    flex: 1;
+    min-width: 6ch;
+    font-size: 16px;
+  }
+}

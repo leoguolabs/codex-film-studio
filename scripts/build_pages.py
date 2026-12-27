@@ -213,6 +213,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/feature.mjs", "catalog/feature.css", "catalog/sources.css", "catalog/exhibit.mjs", "catalog/strip.mjs",
         "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/exhibition.css", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
+        "catalog/subtitle-retimer.css", "catalog/subtitle-retimer.mjs",
         "methods/transition.mjs", "catalog/cuts.mjs",
     ])
     premiere = json.loads((ROOT / "catalog/premiere.json").read_text())

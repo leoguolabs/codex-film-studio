@@ -576,6 +576,7 @@ def render_selection(groups, content, base, prefix, lang, date, revision):
 
 
 STYLE_FINDER_PATH = 'tools/style-finder/'
+RETIMER_PATH = 'tools/srt-subtitle-retimer/'
 
 STYLE_FINDER_COPY = {
     'en': {
@@ -728,14 +729,7 @@ STYLE_FINDER_COPY = {
 def render_style_finder(groups, base, prefix, lang, date, revision):
     translations = with_traditional_copy(STYLE_FINDER_COPY)
     c = translations[lang]
-    ui = with_traditional_copy(GUIDE_UI)[lang]
-    home = base + LANG_PREFIX.get(lang, '')
-    url = home + STYLE_FINDER_PATH
-    title = c['heading'] + ' | Codex Film Studio'
-    alts = all_alternates(base, STYLE_FINDER_PATH)
-    version = '?v=' + revision if revision else ''
-    image = f'{base}docs/readme/frames/line-cutaway.jpg'
-    library = ui['library']
+    home = base + LANG_PREFIX[lang]
     style_items = []
     group_pills = [f'<button type="button" class="sf-pill active" data-group="all">{escape(c["all_groups"])}</button>']
     for idx, group in enumerate(groups):
@@ -1000,22 +994,108 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   render();
 }})();
 </script>"""
+    heading = f"""<section class="tool-hero">
+<p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['tool_header'].format(count=len(style_items)))}</p>
+<h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
+{credit(lang, date, REPO+'/commits/main/scripts/build_search.py')}</section>"""
+    return tool_page(base, prefix, lang, date, revision, STYLE_FINDER_PATH, c,
+                     heading + tool_html, 'line-cutaway')
+
+
+def render_subtitle_retimer(base, prefix, lang, date, revision, copy):
+    home = base + LANG_PREFIX[lang]
+    assets = f'{base}styles/caption-news/showcase/media/'
+    version = '?v=' + revision if revision else ''
+    sample = (f"1\n00:00:00,467 --> 00:00:03,533\n{copy['sample'][0]}\n\n"
+              f"2\n00:00:03,733 --> 00:00:06,000\n{copy['sample'][1]}\n")
+    messages = escape(json.dumps(copy['messages'], ensure_ascii=False), quote=True)
+    lessons = ''.join(f'<section><h2>{escape(question)}</h2><p>{escape(answer)}</p></section>'
+                      for question, answer in copy['lessons'])
+    label = {key: escape(value) for key, value in copy.items() if isinstance(value, str)}
+    body = f"""<header class="rt-intro">
+<h1>{label['heading']}</h1><p>{label['intro']}</p>
+</header>
+<noscript><p>{label['noscript']}</p></noscript>
+<div class="rt-workbench" id="retimer" data-messages="{messages}" hidden>
+  <section class="rt-source">
+    <div class="rt-source-head">
+      <label for="rt-source">{label['label']}</label>
+      <label class="rt-open">{label['open']}<input id="rt-file" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"></label>
+    </div>
+    <textarea id="rt-source" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10" dir="auto">{escape(sample)}</textarea>
+    <div class="rt-source-foot">
+      <span id="rt-name"></span>
+      <button type="button" id="rt-example">{label['example']}</button>
+      <button type="button" id="rt-clear">{label['clear']}</button>
+    </div>
+    <p class="rt-privacy">{label['privacy']}</p>
+  </section>
+  <section class="rt-adjust">
+    <fieldset>
+      <legend>{label['shift']}</legend>
+      <div class="rt-controls">
+        <div class="rt-switch">
+          <label><input type="radio" name="direction" value="earlier" checked><span>{label['earlier']}</span></label>
+          <label><input type="radio" name="direction" value="later"><span>{label['later']}</span></label>
+        </div>
+        <label class="rt-amount"><input type="text" inputmode="decimal" id="rt-seconds" value="0.400"
+          aria-describedby="rt-precision" autocomplete="off" spellcheck="false">{label['seconds']}</label>
+      </div>
+    </fieldset>
+    <p id="rt-precision">{label['precision']}</p>
+    <div class="rt-comparison">
+      <label for="rt-point">{label['preview']}</label>
+      <select id="rt-point"><option value="first">{label['first']}</option><option value="last">{label['last']}</option></select>
+    </div>
+    <div class="rt-row"><span>{label['before']}</span><output id="rt-before"></output></div>
+    <div class="rt-line" aria-hidden="true"><i id="rt-old"></i></div>
+    <div class="rt-row"><span>{label['after']}</span><output id="rt-after"></output></div>
+    <div class="rt-line" aria-hidden="true"><i id="rt-new"></i></div>
+    <p id="rt-status" role="status" aria-live="polite"></p>
+    <button type="button" id="rt-download" disabled>{label['download']} <span id="rt-format"></span></button>
+  </section>
+  <details class="rt-output">
+    <summary>{label['output']}</summary>
+    <textarea readonly rows="8" id="rt-result" aria-label="{label['output']}" spellcheck="false"></textarea>
+    <button type="button" id="rt-select">{label['select']}</button>
+  </details>
+</div>
+<script type="module" src="{prefix}catalog/subtitle-retimer.mjs{version}"></script>
+<article class="case-body rt-guide">
+{lessons}
+<p>{label['files']} · <a href="{assets}captions.srt">SRT</a> · <a href="{assets}captions.vtt">WebVTT</a></p>
+<p>{label['sources']} · <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml">SubRip</a> · <a href="https://www.w3.org/TR/webvtt/">WebVTT</a></p>
+<p><a href="{home}{EDIT_PATH}#subtitles">{label['guide']} →</a></p>
+{credit(lang, date, REPO+'/commits/main/catalog/subtitle-retimer.mjs')}
+</article>"""
+    return tool_page(base, prefix, lang, date, revision, RETIMER_PATH, copy,
+                     body, 'caption-news', stylesheet='subtitle-retimer.css')
+
+
+def tool_page(base, prefix, lang, date, revision, path, copy, body, frame, stylesheet=None):
+    ui = with_traditional_copy(GUIDE_UI)[lang]
+    home = base + LANG_PREFIX[lang]
+    url = home + path
+    title = copy.get('title', copy['heading']) + ' | Codex Film Studio'
+    alts = all_alternates(base, path)
+    version = '?v=' + revision if revision else ''
+    image = f'{base}docs/readme/frames/{frame}.jpg'
+    library = ui['library']
+    extra_css = f'<link rel="stylesheet" href="{prefix}catalog/{stylesheet}{version}">' if stylesheet else ''
     page = f"""<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}">
-<link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
+<link rel="stylesheet" href="{prefix}catalog/brand.css{version}">{extra_css}</head><body class="guide-page">
 <a class="skip-link" href="#guide">{ui['skip']}</a>
 <header class="guide-header section-wrap">{guide_brand(home, prefix, version)}
 {lang_nav(alts, lang, ' · ')}</header>
-<main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(c['heading'])}</nav>
-<section class="tool-hero"><p class="tool-eyebrow"><span class="live-dot" aria-hidden="true"></span>{escape(c['tool_header'].format(count=len(style_items)))}</p><h1>{escape(c['heading'])}</h1><p class="tool-intro">{escape(c['intro'])}</p>
-{credit(lang,date,REPO+'/commits/main/scripts/build_search.py')}</section>
-{tool_html}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
-    graph = schema(base, url, title, c['description'], lang, date)
+<main id="guide" class="section-wrap"><nav class="breadcrumbs"><a href="{home}">{library}</a> / {escape(copy['heading'])}</nav>
+{body}</main><footer class="footer section-wrap"><a href="{home}">{library}</a><a href="{REPO}">GitHub ↗</a></footer></body></html>"""
+    graph = schema(base, url, title, copy['description'], lang, date)
     graph.append({
         '@type': 'WebApplication',
-        'name': c['heading'],
+        'name': copy['heading'],
         'url': url,
         'applicationCategory': 'MultimediaApplication',
         'operatingSystem': 'Any',
@@ -1023,8 +1103,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     })
     graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': library, 'item': home},
-        {'@type': 'ListItem', 'position': 2, 'name': c['heading'], 'item': url}]})
-    return metadata(page, title, c['description'], url, image, lang, alts, graph, image_alt=c['heading'])
+        {'@type': 'ListItem', 'position': 2, 'name': copy['heading'], 'item': url}]})
+    return metadata(page, title, copy['description'], url, image, lang, alts, graph, image_alt=copy['heading'])
 
 
 def render_guide(guide, base, prefix, lang, date, revision, style_urls, source):
@@ -1301,6 +1381,7 @@ def write_llms(output, catalog, cases, base, strings):
              f'- [AI Coding Agents vs Remotion, Manim & AI Video Generators]({base}guides/codex-vs-remotion-manim-ai-video/): open-source programmatic video comparison',
              f'- [How to choose an animation style by subject]({base}guides/choose-a-film-style/): compare all {len(catalog["styles"])} styles by topic',
              f'- [76-Style Film Finder & Universal Agent Prompt Generator]({base}tools/style-finder/): interactive style selector and copy-paste brief builder',
+             f'- [Shift SRT and WebVTT subtitles]({base}{RETIMER_PATH}): adjust a caption track after trimming a video',
              f'- [Repository]({REPO}): MIT-licensed source; use the complete checkout, not the Skill folder alone']
     for path, label in [('AGENTS.md', 'Rules for agents working in the repository'), ('DIRECTOR.md', 'Direction rules for every film'),
                         ('TECHNIQUE.md', 'Shared production technique'),
@@ -1377,6 +1458,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
               for guide in with_traditional_copy(json.loads((ROOT / editing_file).read_text()))]
     film_guide = with_traditional_copy(json.loads((ROOT / film_file).read_text()))
     guides.append((film_guide, film_file, modified(film_file)))
+    retimer_copy = with_traditional_copy(json.loads((ROOT / 'catalog/subtitle-retimer.json').read_text()))
+    retimer_date = modified('catalog/subtitle-retimer.json', 'catalog/subtitle-retimer.mjs')
     groups = with_traditional_copy(selection_sections(catalog))
     style_urls = {lang: {s['id']: base + style_route(s, lang) for s in catalog['styles']} for lang in LANGUAGES}
     selection_date = modified('catalog/style-selection.json', 'catalog/search-content.json', 'styles.json', 'scripts/build_search.py')
@@ -1440,6 +1523,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
         guide_link = f'<p class="film-tutorial-link section-wrap" data-locale-section="film-tutorial"><a href="{guide_url}">{hl["tutorial"]} →</a></p>'
         guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="comparison-guide"><a href="{url}guides/codex-vs-remotion-manim-ai-video/">{hl["compare"]} →</a></p>'
         guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="editing-tutorial"><a href="{url}{EDIT_PATH}">{hl["edit"]} →</a></p>'
+        guide_link += f'<p class="film-tutorial-link section-wrap" data-locale-section="subtitle-tool"><a href="{url}{RETIMER_PATH}">{escape(retimer_copy[lang]["link"])} →</a></p>'
         selection_link = f'<p class="style-selection-link" data-locale-section="style-guide"><a class="text-link" href="{url}{SELECTION_PATH}">{hl["selection"]} →</a></p>'
         page = page.replace('<div class="library-toolbar">', selection_link + '<div class="library-toolbar">')
         page = page.replace('</main>', home_answers(lang,date,catalog,base)+guide_link+'</main>')
@@ -1495,6 +1579,11 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
         finder_target.write_text(render_style_finder(groups, base, prefix, lang, selection_date, revision))
         public_urls.add(base + finder_rel)
         url_lastmod[base + finder_rel] = selection_date
+        retimer = output / lang_dir / RETIMER_PATH / 'index.html'
+        retimer.parent.mkdir(parents=True, exist_ok=True)
+        retimer.write_text(render_subtitle_retimer(base, prefix, lang, retimer_date, revision, retimer_copy[lang]))
+        public_urls.add(url + RETIMER_PATH)
+        url_lastmod[url + RETIMER_PATH] = retimer_date
     for case in cases:
         case_date = modified('catalog/case-studies.json',case['media']['manifest'],'scripts/build_search.py')
         for lang in LANGUAGES:

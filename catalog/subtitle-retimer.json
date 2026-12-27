@@ -1,0 +1,250 @@
+{
+  "en": {
+    "heading": "Shift SRT and WebVTT subtitles",
+    "title": "Subtitle Time Shifter for SRT & WebVTT",
+    "description": "Sync SRT or WebVTT subtitles after a trim. Move captions earlier or later in milliseconds, check the first and last cues, and download the adjusted file locally.",
+    "intro": "Move every caption by the same amount. Try the sample or open your own UTF-8 file.",
+    "privacy": "Your subtitles stay in this browser.",
+    "label": "Subtitle text",
+    "open": "Open file",
+    "example": "Try the sample",
+    "clear": "Clear",
+    "sample": [
+      "First caption",
+      "Second caption"
+    ],
+    "shift": "Move captions",
+    "earlier": "Earlier",
+    "later": "Later",
+    "seconds": "Seconds",
+    "precision": "0.001 s = 1 ms",
+    "preview": "Check timing",
+    "first": "First kept cue",
+    "last": "Last kept cue",
+    "before": "Before",
+    "after": "After",
+    "download": "Download",
+    "output": "View adjusted text",
+    "select": "Select all",
+    "noscript": "Turn on JavaScript for the editor. You can still check the example below.",
+    "lessons": [
+      [
+        "How do I sync subtitles after trimming the start?",
+        "Subtract the length of the cut from every timestamp. In the original Caption News file the first line runs from 0.467 to 3.533 seconds. Cut 0.400 seconds and it moves to 0.067–3.133. The next line starts at 3.333 seconds, keeping the 0.200-second gap. The editor uses these times with sample text."
+      ],
+      [
+        "Should I shift earlier or later?",
+        "If the words appear after you hear them, choose Earlier. If you inserted a two-second intro, choose Later and enter 2. Check a cue near each end of the film. If the gap grows or changes after a cut, align the affected sections separately."
+      ],
+      [
+        "What happens at zero?",
+        "A caption ending at or before zero is removed. A caption crossing zero starts at zero and keeps its adjusted end time. Check short captions before publishing. Save the result alongside your original."
+      ],
+      [
+        "Which files work?",
+        "Use UTF-8 SRT or WebVTT with a blank line between cues. The tool preserves multiline text and WebVTT cue settings. For an HLS timestamp map or word-by-word karaoke timing, use the original timeline editor."
+      ]
+    ],
+    "guide": "Edit footage, captions and music",
+    "files": "Use the original Caption News files",
+    "sources": "Format references",
+    "link": "Shift SRT and WebVTT subtitle timing",
+    "messages": {
+      "summary": "{format} · {count} kept · {removed} removed · {clipped} shortened",
+      "empty": "Open a file or paste a subtitle track.",
+      "invalid": "Check the timing and cue breaks near line {line}.",
+      "encoding": "Open a plain UTF-8 subtitle file.",
+      "offset": "Enter a non-negative number of seconds with up to three decimal places.",
+      "mapped": "This file uses a timestamp map. Edit it on the original timeline.",
+      "inline": "This file uses word-level timing. Edit it on the original timeline.",
+      "gone": "Every caption ends before the new start. Reduce the shift.",
+      "reading": "Reading on this device…"
+    }
+  },
+  "zh": {
+    "heading": "调整 SRT 和 WebVTT 字幕时间",
+    "title": "字幕时间轴调整工具，支持 SRT 与 WebVTT",
+    "description": "剪掉片头后，按毫秒批量提前或延后 SRT、WebVTT 字幕。对比首尾两条字幕的时间码，在浏览器内下载调整后的文件。",
+    "intro": "让所有字幕提前或延后相同的时间。可以先试试示例，也可以打开自己的 UTF-8 字幕文件。",
+    "privacy": "字幕内容只在当前浏览器内处理。",
+    "label": "字幕文本",
+    "open": "打开文件",
+    "example": "试用示例",
+    "clear": "清空",
+    "sample": [
+      "第一条字幕",
+      "第二条字幕"
+    ],
+    "shift": "移动字幕",
+    "earlier": "提前",
+    "later": "延后",
+    "seconds": "秒",
+    "precision": "0.001 秒 = 1 毫秒",
+    "preview": "核对时间",
+    "first": "保留的首条",
+    "last": "保留的末条",
+    "before": "原时间",
+    "after": "新时间",
+    "download": "下载",
+    "output": "查看调整后的文本",
+    "select": "全选",
+    "noscript": "启用 JavaScript 即可使用编辑器。也可以直接阅读下面的计算示例。",
+    "lessons": [
+      [
+        "剪掉片头后，字幕怎么对齐？",
+        "从每个时间码减去剪掉的时长。字幕新闻原版的第一条从 0.467 秒开始，到 3.533 秒结束。剪去片头 0.400 秒后，这条字幕应从 0.067 秒显示到 3.133 秒。下一条从 3.333 秒开始，两条之间仍相隔 0.200 秒。上面的示例用了这组时间和演示文字。"
+      ],
+      [
+        "该提前还是延后？",
+        "听到声音后字幕才出现，就选“提前”。如果在开头加了 2 秒片头，就选“延后”，输入 2。分别核对片头和片尾的一句。如果越往后偏差越大，或从某个剪切点开始错位，请按片段分别调整。"
+      ],
+      [
+        "字幕移到零秒之前会怎样？",
+        "调整后在零秒或更早结束的字幕会被移除。跨过零秒的字幕从零秒开始，结束时间按原偏移量计算。检查被缩短的字幕是否来得及读，另存结果并保留原文件。"
+      ],
+      [
+        "支持哪些字幕文件？",
+        "支持 UTF-8 编码的 SRT 和 WebVTT，每条字幕之间要留空行。会保留多行文本和 WebVTT 的位置等设置。带有 HLS 时间戳映射或逐字卡拉 OK 时间码的文件，请回到原时间轴编辑。"
+      ]
+    ],
+    "guide": "剪辑视频、添加字幕和配乐",
+    "files": "试用字幕新闻原版文件",
+    "sources": "字幕格式参考",
+    "link": "调整 SRT 和 WebVTT 字幕时间轴",
+    "messages": {
+      "summary": "{format} · 保留 {count} 条 · 移除 {removed} 条 · 缩短 {clipped} 条",
+      "empty": "请打开文件或粘贴字幕。",
+      "invalid": "检查第 {line} 行附近的时间码和字幕之间的空行。",
+      "encoding": "请打开 UTF-8 编码的纯文本字幕文件。",
+      "offset": "请输入非负秒数，最多保留三位小数。",
+      "mapped": "文件含时间戳映射，请回到原时间轴编辑。",
+      "inline": "文件含逐字时间码，请回到原时间轴编辑。",
+      "gone": "所有字幕都在新起点之前结束，请减少提前的时间。",
+      "reading": "正在本机读取文件…"
+    }
+  },
+  "ja": {
+    "heading": "SRT・WebVTT 字幕の時間を調整",
+    "title": "SRT・WebVTT 字幕タイミング調整ツール",
+    "description": "カット後の SRT と WebVTT 字幕をミリ秒単位で前後に移動。最初と最後のタイムコードを確認し、ブラウザ内で調整したファイルを保存できます。",
+    "intro": "すべての字幕を同じ時間だけ移動します。サンプルを試すか、UTF-8 の字幕ファイルを開いてください。",
+    "privacy": "字幕はこのブラウザ内で処理します。",
+    "label": "字幕テキスト",
+    "open": "ファイルを開く",
+    "example": "サンプルを試す",
+    "clear": "消去",
+    "sample": [
+      "最初の字幕",
+      "次の字幕"
+    ],
+    "shift": "字幕を移動",
+    "earlier": "早める",
+    "later": "遅らせる",
+    "seconds": "秒",
+    "precision": "0.001 秒 = 1 ミリ秒",
+    "preview": "時刻を確認",
+    "first": "残る最初の字幕",
+    "last": "残る最後の字幕",
+    "before": "変更前",
+    "after": "変更後",
+    "download": "保存",
+    "output": "調整後のテキストを見る",
+    "select": "すべて選択",
+    "noscript": "エディターを使うには JavaScript を有効にしてください。計算例は下にあります。",
+    "lessons": [
+      [
+        "冒頭をカットした後、字幕をどう合わせますか？",
+        "すべての時刻からカットした長さを引きます。元の Caption News ファイルの最初の字幕は 0.467 秒から 3.533 秒までです。0.400 秒削ると 0.067 秒から 3.133 秒までになり、次の字幕は 3.333 秒に始まります。間隔は 0.200 秒のままです。上のサンプルはこの時刻に例文を入れたものです。"
+      ],
+      [
+        "早めるか、遅らせるか",
+        "声を聞いた後に字幕が出る場合は「早める」を選びます。冒頭に 2 秒の映像を足したら「遅らせる」を選んで 2 と入力します。最初と最後でずれを確認します。ずれが広がる場合やカットの後で変わる場合は、区間ごとに調整してください。"
+      ],
+      [
+        "0 秒より前に移動した字幕はどうなりますか？",
+        "0 秒以前に終わる字幕は削除します。0 秒をまたぐ字幕は 0 秒から始まり、移動後の終了時刻は変えません。短くなった字幕を読めるか確認し、元のファイルも残してください。"
+      ],
+      [
+        "対応する字幕ファイル",
+        "各字幕の間に空行のある UTF-8 の SRT または WebVTT を使用してください。複数行の字幕と WebVTT の表示設定を維持します。HLS のタイムスタンプマップや単語単位のカラオケ字幕は、元のタイムラインで編集してください。"
+      ]
+    ],
+    "guide": "映像の編集と字幕・音楽の追加",
+    "files": "元の Caption News ファイルで試す",
+    "sources": "字幕形式の資料",
+    "link": "SRT・WebVTT 字幕のタイミングを調整",
+    "messages": {
+      "summary": "{format} · 残り {count} 件 · 削除 {removed} 件 · 短縮 {clipped} 件",
+      "empty": "ファイルを開くか字幕を貼り付けてください。",
+      "invalid": "{line} 行目付近の時刻と空行を確認してください。",
+      "encoding": "UTF-8 の字幕テキストを開いてください。",
+      "offset": "0 以上の秒数を小数点以下 3 桁までで入力してください。",
+      "mapped": "タイムスタンプマップを含みます。元のタイムラインで編集してください。",
+      "inline": "単語ごとの時刻を含みます。元のタイムラインで編集してください。",
+      "gone": "すべての字幕が開始前に終わります。移動量を減らしてください。",
+      "reading": "この端末で読み込んでいます…"
+    }
+  },
+  "hi": {
+    "heading": "SRT और WebVTT सबटाइटल का समय बदलें",
+    "title": "SRT और WebVTT सबटाइटल टाइम शिफ्टर",
+    "description": "वीडियो काटने के बाद SRT और WebVTT सबटाइटल मिलीसेकंड में आगे या पीछे करें। पहले और आखिरी क्यू का समय जाँचें और बदली हुई फ़ाइल ब्राउज़र में डाउनलोड करें।",
+    "intro": "सभी सबटाइटल का समय एक साथ बदलें। नमूना आज़माएँ या अपनी UTF-8 फ़ाइल खोलें।",
+    "privacy": "आपके सबटाइटल इसी ब्राउज़र में रहते हैं।",
+    "label": "सबटाइटल टेक्स्ट",
+    "open": "फ़ाइल खोलें",
+    "example": "नमूना आज़माएँ",
+    "clear": "साफ़ करें",
+    "sample": [
+      "पहला सबटाइटल",
+      "दूसरा सबटाइटल"
+    ],
+    "shift": "सबटाइटल का समय",
+    "earlier": "पहले",
+    "later": "बाद में",
+    "seconds": "सेकंड",
+    "precision": "0.001 सेकंड = 1 मिलीसेकंड",
+    "preview": "समय जाँचें",
+    "first": "पहला बचा क्यू",
+    "last": "आखिरी बचा क्यू",
+    "before": "पुराना",
+    "after": "नया",
+    "download": "डाउनलोड",
+    "output": "बदला हुआ टेक्स्ट देखें",
+    "select": "सभी चुनें",
+    "noscript": "एडिटर के लिए JavaScript चालू करें। नीचे समय बदलने का उदाहरण पढ़ सकते हैं।",
+    "lessons": [
+      [
+        "वीडियो की शुरुआत काटने के बाद सबटाइटल कैसे मिलाएँ?",
+        "हर टाइमकोड से कट की अवधि घटाएँ। मूल Caption News फ़ाइल की पहली पंक्ति 0.467 से 3.533 सेकंड तक है। शुरू के 0.400 सेकंड हटाने पर वह 0.067 से 3.133 सेकंड तक दिखेगी। अगली पंक्ति 3.333 पर शुरू होगी और बीच में 0.200 सेकंड का अंतर रहेगा। ऊपर के नमूने में यही समय है।"
+      ],
+      [
+        "सबटाइटल पहले दिखाएँ या बाद में?",
+        "अगर आवाज़ सुनने के बाद शब्द दिखते हैं तो “पहले” चुनें। अगर शुरुआत में दो सेकंड का परिचय जोड़ा है तो “बाद में” चुनकर 2 डालें। दोनों सिरों पर एक-एक क्यू जाँचें। अगर अंतर बढ़ता जाता है या किसी कट के बाद बदलता है तो हर हिस्से को अलग मिलाएँ।"
+      ],
+      [
+        "शून्य से पहले वाले क्यू का क्या होगा?",
+        "शून्य या उससे पहले खत्म होने वाले क्यू हट जाते हैं। शून्य को पार करने वाले क्यू की शुरुआत शून्य हो जाती है और अंत बदले हुए समय पर ही रहता है। जाँचें कि छोटी हुई पंक्तियाँ पढ़ने का समय है। मूल फ़ाइल भी रखें।"
+      ],
+      [
+        "कौन सी फ़ाइलें चलेंगी?",
+        "UTF-8 की SRT या WebVTT फ़ाइल में दो क्यू के बीच खाली पंक्ति रखें। एक से अधिक पंक्तियों का टेक्स्ट और WebVTT की सेटिंग बनी रहती हैं। HLS टाइमस्टैम्प मैप या हर शब्द की अलग टाइमिंग हो तो मूल टाइमलाइन एडिटर इस्तेमाल करें।"
+      ]
+    ],
+    "guide": "फ़ुटेज, सबटाइटल और संगीत का संपादन",
+    "files": "Caption News की मूल फ़ाइलें आज़माएँ",
+    "sources": "फ़ाइल प्रारूप के संदर्भ",
+    "link": "SRT और WebVTT सबटाइटल का समय बदलें",
+    "messages": {
+      "summary": "{format} · {count} रखे · {removed} हटाए · {clipped} छोटे किए",
+      "empty": "फ़ाइल खोलें या सबटाइटल पेस्ट करें।",
+      "invalid": "पंक्ति {line} के पास समय और खाली पंक्ति जाँचें।",
+      "encoding": "सादा UTF-8 सबटाइटल टेक्स्ट खोलें।",
+      "offset": "शून्य या अधिक सेकंड डालें। दशमलव के बाद अधिकतम तीन अंक लिखें।",
+      "mapped": "इस फ़ाइल में टाइमस्टैम्प मैप है। मूल टाइमलाइन पर बदलें।",
+      "inline": "इसमें हर शब्द का समय है। मूल टाइमलाइन पर बदलें।",
+      "gone": "सभी क्यू नई शुरुआत से पहले खत्म होते हैं। कम समय घटाएँ।",
+      "reading": "इस डिवाइस पर फ़ाइल पढ़ी जा रही है…"
+    }
+  }
+}
