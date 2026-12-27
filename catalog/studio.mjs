@@ -154,7 +154,7 @@ function preview(entry, eager = false) {
   const artwork = eager && film?.cover ? film.cover : film?.poster;
   const path = artwork ? '_edition/' + artwork : state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
   const alt = film ? localized(film, 'title') : t(entry.preview_kind === 'frame' ? 'frame' : 'sketch');
-  return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" loading="${eager ? 'eager' : 'lazy'}">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
+  return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" width="960" height="540" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
 }
 function samplePage(entry) {
   return entry.showcases?.find(page => page.access === 'release');
@@ -277,7 +277,7 @@ async function startDesk() {
       description: localized(entry, 'description'),
       film: localized(sample ?? film ?? entry, 'title') ?? '',
       poster: assetURL(poster),
-      thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(poster),
+      thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(cut.thumbnail ?? poster),
       href: page && pageURL(page),
     };
   }, t, entries, localEdition()?.sequence);

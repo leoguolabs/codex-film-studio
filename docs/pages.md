@@ -43,6 +43,11 @@ Choose Transitions for the still-frame previews. A mounted sound reel adds a
 third choice with its own chapter times and a mute button. Switching modes
 keeps the selected style.
 
+The public build derives 288 × 162 WebP thumbnails for the timeline from
+the existing gallery frames. The server-rendered strip and the interactive
+desk read the same thumbnail paths from the published reel manifest. The
+main viewer, transitions and detail cards still use the larger frames.
+
 To rebuild the two MP4s from the remastered films, run
 `python3 scripts/build_desk_reel.py /path/to/media-root/desk --edition /path/to/screening-room`.
 The script matches the edition to the registry and uses the order and in-points

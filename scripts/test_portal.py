@@ -226,6 +226,12 @@ class PortalTests(unittest.TestCase):
             cut_ids = [cut['id'] for cut in reel['cuts']]
             self.assertEqual(len(cut_ids), len(set(cut_ids)))
             registered_ids = [entry['id'] for entry in catalog['styles']]
+            thumbnails = [cut['thumbnail'] for cut in reel['cuts']
+                          if cut['id'] in registered_ids and not cut.get('poster')]
+            self.assertEqual(len(thumbnails), len(set(thumbnails)))
+            for thumbnail in thumbnails:
+                self.assertTrue((output / thumbnail).is_file())
+                self.assertTrue(thumbnail.startswith('catalog/desk-thumbnails/'))
             premieres = {cut['id']: cut for cut in reel['cuts'] if cut['id'] not in registered_ids}
             desk_assets = ['catalog/home-theme.css', 'catalog/home-theme.js', 'catalog/homepage.css',
                            'catalog/edit-desk.css', 'catalog/edit-desk.mjs',
@@ -249,6 +255,9 @@ class PortalTests(unittest.TestCase):
                 self.assertEqual([base64.b64decode(data).decode() for data in inline],
                                  [Path(url.split('?')[0]).name for url in captions])
                 self.assertIn('src="/codex-film-studio/catalog/premiere/dot.webp?v=portal-test"', html)
+                self.assertIn('href="/codex-film-studio/catalog/premiere/stars.webp" as="image"', html)
+                for thumbnail in thumbnails:
+                    self.assertIn(f'src="/codex-film-studio/{thumbnail}?v=portal-test"', html)
                 self.assertEqual(re.findall(r'class="desk-clip" data-shot="([^"]+)"', html), cut_ids)
                 extras = re.findall(r'class="desk-clip" data-desk-extra="([^"]+)"', html)
                 self.assertCountEqual(cut_ids + extras, [*registered_ids, *premieres])

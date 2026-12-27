@@ -325,7 +325,7 @@ def static_cards(catalog, base, lang, strings):
         sample = next((item for item in style.get('showcases', []) if item['access'] == 'release'), None)
         action = loc(sample, 'title', lang) if sample else strings['stylePage']
         badge = f'<span class="preview-kind">{escape(kind)}</span>' if style.get('preview_kind') != 'frame' else ''
-        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" loading="lazy" decoding="async">' if preview else ''
+        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" width="960" height="540" loading="lazy" decoding="async">' if preview else ''
         status = loc(catalog['statuses'][style['status']], 'name', lang)
         cards.append(f'''<article class="style-card">
 <a class="card-open" href="{href}"><div class="card-art">{image}{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
@@ -341,7 +341,8 @@ def desk_clips(reel, catalog, lang, prefix, revision):
     for index, cut in enumerate(reel['cuts']):
         style = entries.get(cut['id']) or cut['stylePreview']
         name = escape(loc(style, 'name', lang))
-        poster = cut.get('poster') or loc(style, 'preview', lang) or style.get('preview') or style.get('poster') or cut['stylePreview']['preview']
+        poster = (cut.get('thumbnail') or cut.get('poster') or loc(style, 'preview', lang)
+                  or style.get('preview') or style.get('poster') or cut['stylePreview']['preview'])
         if not poster.startswith('https://'):
             poster = prefix + poster
             if revision:
@@ -1536,7 +1537,10 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
     content = with_traditional_copy(json.loads((ROOT/'catalog/search-content.json').read_text()))
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = with_traditional_copy(json.loads((ROOT/'catalog/case-studies.json').read_text()))
-    reel = with_traditional_copy(json.loads((ROOT/'catalog/desk-reel.json').read_text()))
+    reel_path = output / 'catalog/desk-reel.json'
+    if not reel_path.is_file():
+        reel_path = ROOT / 'catalog/desk-reel.json'
+    reel = with_traditional_copy(json.loads(reel_path.read_text()))
     premiere = with_traditional_copy(json.loads((ROOT / 'catalog/premiere.json').read_text()))
     screenings = json.loads((ROOT / 'catalog/style-screenings.json').read_text())
     editing_file = 'catalog/editing-guides.json'

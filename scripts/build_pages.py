@@ -104,6 +104,24 @@ def write_gallery_preview(source, destination, edge=960, quality=83):
         shutil.copyfile(source, destination)
 
 
+def write_desk_thumbnails(reel, frames, output):
+    """Use the original frame once per cut. The larger stills remain available for transitions."""
+    from PIL import Image
+
+    sources = {frame["style"]: ROOT / frame["image"] for frame in frames}
+    folder = output / "catalog/desk-thumbnails"
+    folder.mkdir(parents=True, exist_ok=True)
+    for cut in reel["cuts"]:
+        source = sources.get(cut["id"])
+        if source is None or cut.get("poster"):
+            continue
+        target = folder / (cut["id"] + ".webp")
+        with Image.open(source) as image:
+            image.thumbnail((288, 162), Image.Resampling.LANCZOS)
+            image.save(target, "WEBP", quality=78, method=5)
+        cut["thumbnail"] = target.relative_to(output).as_posix()
+
+
 def optimize_large_jpegs(output, progressive_target=0):
     """Keep the DCT coefficients and metadata, optimizing only the web copies."""
     jpegtran = shutil.which("jpegtran")
@@ -388,8 +406,11 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
                 for asset in ('showcase.css', 'marker-journey.mjs'):
                     html = html.replace(f'"{asset}"', f'"{asset}?{query}"')
             page.write_text(html, encoding='utf-8')
-    reel = output / "catalog/desk-reel.json"
-    reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
+    reel_path = output / "catalog/desk-reel.json"
+    reel = with_traditional_copy(json.loads(reel_path.read_text()))
+    if web_gallery:
+        write_desk_thumbnails(reel, frames, output)
+    reel_path.write_text(json.dumps(reel, ensure_ascii=False))
     if "screenings" in published_roots:
         for stream in premiere["streams"].values():
             target = output / "catalog/premiere" / Path(stream["url"]).name
