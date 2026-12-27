@@ -57,6 +57,10 @@ class SearchTests(unittest.TestCase):
                 p=output/name; p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text('<html><head><title>A sample</title><meta name="description" content="A real sample."></head><body><h1>A sample</h1></body></html>')
         if films:
+            premiere = json.loads((ROOT / 'catalog/premiere.json').read_text())
+            (output / 'catalog/premiere').mkdir()
+            for stream in premiere['streams'].values():
+                (output / 'catalog/premiere' / Path(stream['url']).name).write_bytes(b'mp4')
             # A hosted asset uses project-relative player URLs and absolute schema URLs.
             master = json.loads((ROOT/'catalog/style-screenings.json').read_text())['films']['line-cutaway']
             valve = output / 'styles/line-cutaway/showcase'
@@ -316,6 +320,15 @@ class SearchTests(unittest.TestCase):
             valve = base + 'styles/line-cutaway/showcase/'
             watch = base + 'watch/how-a-ball-check-valve-works/'
             pages = {n.findtext('s:loc', namespaces=ns): n for n in ET.parse(out/'sitemap.xml').findall('s:url',ns)}
+            trailer, = pages[base].findall('v:video', ns)
+            for language in ('', 'zh/', 'zh-hant/', 'ja/', 'hi/'):
+                home = Document((out / language / 'index.html').read_text())
+                sources = [s['src'] for s in home.attrs('source', type='video/mp4') if 'full-stop-' in s['src']]
+                self.assertEqual(len(sources), 2)
+                self.assertTrue(all(src.startswith('/studio/catalog/premiere/') and '?' not in src for src in sources))
+                film = next(n for n in home.json[0]['@graph'] if n['@type'] == 'VideoObject')
+                self.assertEqual(film['contentUrl'], 'https://films.example' + next(s for s in sources if '1080p' in s))
+                self.assertEqual(film['contentUrl'], trailer.findtext('v:content_loc', namespaces=ns))
             self.assertFalse(pages[valve].findall('v:video', ns))
             item, = pages[watch].findall('v:video', ns)
             player = Document((out/'watch/how-a-ball-check-valve-works/index.html').read_text())

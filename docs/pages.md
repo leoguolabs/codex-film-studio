@@ -20,8 +20,9 @@ collection, visitors scroll normally. The section links, arrow keys and Page Up
 and Page Down also move between screens.
 
 The poster opens *The Full Stop* from the beginning or from a selected frame.
-Playback pauses when the visitor scrolls away. The MP4s stream from the Release
-on demand. Each page includes the five small subtitle tracks so the opening
+Playback pauses when the visitor scrolls away. The public site streams both
+MP4s on demand and keeps a link to the original release for playback errors.
+Each page includes the five small subtitle tracks so the opening
 line can appear while the gallery is still loading. The standalone files stay
 available if a browser blocks inline tracks. Small screens, data saving and
 slow connections use 720p. If 1080p
@@ -272,7 +273,9 @@ use the original released MP4 bytes. The builder checks size and SHA-256 and
 writes the file once under the corresponding exhibit's `sound/` directory.
 When using `--asset-dir`, also supply these masters at the top level of the
 asset directory, named `<style-id>-<first 12 hex characters of sha256>.mp4`.
-The normal Pages build fetches each entry directly from its pinned release.
+Also include the two MP4s in the `streams` section of `catalog/premiere.json`
+under their release filenames. The normal Pages build fetches all six from
+the pinned releases and checks the byte counts and SHA-256 digests.
 Keep these binaries outside Git.
 
 Entries with a `watch` object get a single-film page with the English

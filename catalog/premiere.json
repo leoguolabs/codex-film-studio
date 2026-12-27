@@ -1,5 +1,17 @@
 {
   "published_at": "2026-12-24T13:07:01Z",
+  "streams": {
+    "1080p": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4",
+      "bytes": 61764964,
+      "sha256": "80addfa028b5fa78f99c7b5d2854f5c7ea87bc60c85411143a660c49f327c7fb"
+    },
+    "720p": {
+      "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-720p-9f1f328ab299.mp4",
+      "bytes": 27933583,
+      "sha256": "9f1f328ab299b4bdc05c9bed7ef1f4e084b8ebc0c4cf6a1daf31e70d287282f3"
+    }
+  },
   "description": {
     "en": "A red full stop travels through 76 animation styles in 108 seconds. Follow the dot as the scene changes around it.",
     "zh": "一个红色句号在 108 秒里穿过 76 种动画画风。盯住这个小红点，看它身边的世界如何变换。",

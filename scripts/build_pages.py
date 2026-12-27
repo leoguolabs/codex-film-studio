@@ -391,6 +391,9 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     reel = output / "catalog/desk-reel.json"
     reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
     if "screenings" in published_roots:
+        for stream in premiere["streams"].values():
+            target = output / "catalog/premiere" / Path(stream["url"]).name
+            install_screening_video(stream, target, asset_dir)
         publish_style_films(output, catalog, published_roots["screenings"], asset_dir)
     build_search(output, catalog, site_origin, base_path, revision)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'

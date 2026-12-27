@@ -1570,7 +1570,17 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
         'hi': 'स्टाइल फ़ाइंडर',
     }
     home_source = (output/'index.html').read_text()
-    date = modified('styles.json','catalog/search-content.json','index.html','catalog/strings.mjs','scripts/build_search.py')
+    premiere_video = premiere['streams']['1080p']['url']
+    for quality, stream in premiere['streams'].items():
+        source = stream['url']
+        path = 'catalog/premiere/' + Path(source).name
+        if (output / path).is_file():
+            if home_source.count(f'src="{source}"') != 1:
+                raise ValueError(f'Expected one {quality} premiere source in index.html')
+            home_source = home_source.replace(f'src="{source}"', f'src="{path}"')
+            if quality == '1080p':
+                premiere_video = base + path
+    date = modified('styles.json','catalog/search-content.json','catalog/premiere.json','index.html','catalog/strings.mjs','scripts/build_search.py')
     home_alts = all_alternates(base)
     for lang in LANGUAGES:
         lang_dir = LANG_PREFIX[lang]
@@ -1630,7 +1640,7 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
         premiere_film = {
             'name': f'{strings[lang]["premiereName"]} — {strings[lang]["premiereLineOne"]} {strings[lang]["premiereLineTwo"]}',
             'description': premiere['description'][lang],
-            'content': 'https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4',
+            'content': premiere_video,
             'thumbnail': premiere_thumb,
             'duration': 108,
             'width': 1920,

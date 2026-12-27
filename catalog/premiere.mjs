@@ -94,8 +94,9 @@ function playFilm(event) {
 
 function mediaError() {
   loading.hidden = true;
+  // The poster also provides a direct link to the original release if the
+  // site's copy fails. Keep the link independent of the failed currentSrc.
   errorMessage.hidden = false;
-  errorMessage.querySelector('a').href = film.currentSrc || fullHD.src;
 }
 fullHD.addEventListener('error', mediaError);
 film.addEventListener('error', mediaError);
