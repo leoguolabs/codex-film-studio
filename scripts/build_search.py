@@ -827,7 +827,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .sf-browser{{min-width:0}}
 .sf-toolbar{{background:var(--panel);border:1px solid #b5c7a038;border-radius:10px;padding:16px;margin-bottom:18px;display:flex;flex-direction:column;gap:14px}}
 .sf-search-row{{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}}
-.sf-search-box{{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:#09110d;border:1px solid #b5c7a055;border-radius:6px;padding:9px 13px}}
+.sf-search-box{{flex:1;min-width:min(220px,100%);display:flex;align-items:center;gap:10px;background:#09110d;border:1px solid #b5c7a055;border-radius:6px;padding:9px 13px}}
 .sf-search-box:focus-within{{border-color:var(--accent)}}
 .sf-search-box input{{width:100%;background:none;border:0;color:var(--ink);font-size:14px;outline:none}}
 .sf-search-box input::placeholder{{color:var(--muted)}}
@@ -851,7 +851,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .sf-card-head strong{{font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}}
 .sf-card-id{{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);opacity:.85}}
 .sf-card-desc{{margin:0;font-size:12px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
-.sf-card-foot{{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between}}
+.sf-card-foot{{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}}
 .sf-card-foot a{{font-size:12px;color:var(--accent);text-decoration:none}}
 .sf-card-foot a:hover{{text-decoration:underline;text-underline-offset:3px}}
 .sf-composer{{background:var(--panel);border:1px solid #b5c7a047;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px #00000040}}
@@ -893,14 +893,28 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
 .sf-samples{{columns:3 220px;line-height:1.7}}
 .sf-samples li:target{{background:var(--panel);color:var(--accent)}}
 @media(max-width:1024px){{
+  html{{scroll-behavior:auto}}
   .tool-notes{{grid-template-columns:1fr}}
   .sf-workbench{{scroll-margin-block-start:12px}}
   .sf-workbench[data-composing] .sf-browser,
   .sf-workbench:not([data-composing]) .sf-composer{{display:none}}
   .sf-mobile-action{{display:block;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--accent);font-size:14px;font-weight:600}}
-  #sf-change{{margin:12px 16px}}
+  #sf-change{{margin:8px 14px}}
+  .sf-preview-bar{{display:flex;align-items:center;gap:12px;padding:6px 14px 14px;aspect-ratio:auto;background:var(--panel)}}
+  .sf-preview-bar img{{width:34%;height:auto;aspect-ratio:16/9;border-radius:5px}}
+  .sf-preview-overlay{{position:static;display:grid;gap:4px;padding:0;background:none;overflow-wrap:anywhere}}
+  .sf-preview-overlay h2{{font-size:20px}}
+  .sf-preview-overlay a{{white-space:normal}}
+  .sf-composer-body{{gap:12px;padding:14px}}
+  .sf-form-row{{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:end}}
+  .sf-form-row > div,.sf-composer select,.sf-search-box input{{min-width:0}}
+  .sf-field-label{{letter-spacing:.055em}}
+  .sf-prompt-box{{min-height:125px}}
+  .sf-card-head strong{{overflow-wrap:anywhere}}
+  .sf-composer input,.sf-composer select,.sf-search-box input{{font-size:16px}}
 }}
-@media(max-width:600px){{.sf-cards{{grid-template-columns:1fr 1fr;gap:10px}}.sf-form-row{{grid-template-columns:1fr}}}}
+@media(max-width:600px){{.sf-cards{{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}}}
+@media(max-width:350px){{.sf-cards{{grid-template-columns:minmax(0,1fr)}}}}
 </style>
 <noscript><style>.sf-workbench{{display:none}}</style>
   <p>{escape(c['no_script'])}</p><ul class="sf-samples">{sample_links}</ul>
@@ -1020,9 +1034,13 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   }};
   function openPrompt() {{
     workbench.setAttribute('data-composing', '');
+    const url = new URL(location.href);
+    url.searchParams.delete('style');
+    url.hash = 'style-' + selectedId;
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
     if (narrow.matches) {{
       $('sf-change').focus({{preventScroll:true}});
-      workbench.scrollIntoView({{block:'start'}});
+      workbench.scrollIntoView({{block:'start',behavior:'instant'}});
     }}
   }}
   function selectCard(card, id) {{
@@ -1065,8 +1083,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   $('sf-edit').addEventListener('click', openPrompt);
   $('sf-change').addEventListener('click', () => {{
     workbench.removeAttribute('data-composing');
-    $('sf-q').focus({{preventScroll:true}});
-    workbench.scrollIntoView({{block:'start'}});
+    $('sf-edit').focus({{preventScroll:true}});
+    workbench.scrollIntoView({{block:'start',behavior:'instant'}});
   }});
   window.addEventListener('hashchange', () => {{
     if (!location.hash.startsWith('#style-')) return;
@@ -1100,9 +1118,11 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     $('sf-ratios').querySelectorAll('.sf-chip').forEach(b => b.classList.toggle('active', b === btn));
     updatePrompt();
   }});
-  ['sf-q','sf-topic','sf-dur','sf-lang'].forEach(id => {{
-    $(id).addEventListener('input', id === 'sf-q' ? render : updatePrompt);
-    $(id).addEventListener('change', id === 'sf-q' ? render : updatePrompt);
+  // Rebuilding the list a second time on blur would detach the card receiving focus.
+  $('sf-q').addEventListener('input', render);
+  ['sf-topic','sf-dur','sf-lang'].forEach(id => {{
+    $(id).addEventListener('input', updatePrompt);
+    $(id).addEventListener('change', updatePrompt);
   }});
   $('sf-copy').addEventListener('click', async () => {{
     try {{
@@ -1115,7 +1135,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     setTimeout(() => {{ $('sf-status').textContent = ''; }}, 2500);
   }});
   render();
-  if (preset && narrow.matches) workbench.scrollIntoView({{block:'start'}});
+  if (preset && narrow.matches) workbench.scrollIntoView({{block:'start',behavior:'instant'}});
 }})();
 </script>"""
     heading = f"""<section class="tool-hero">
