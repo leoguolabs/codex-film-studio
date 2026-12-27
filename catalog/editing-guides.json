@@ -667,9 +667,13 @@
           "heading": "Remotion for a recurring data graphic",
           "paragraphs": [
             "Say you publish the same chart every Friday. Put its values in a prop and animate the React component against the frame number. Change one value and render a test frame with the longest label. Remotion documents a workflow for coding agents, so you can use Codex here too.",
-            "If the next episode needs a different visual explanation, try drafting the diagram in a Studio project instead. Compare how much you can reuse in the second episode."
+            "For a timing test, pause the Studio valve animation at 0:43 and 0:52. The graph reads 2.0 mm with the ball off its seat and 0.0 mm when it returns to its seat. In your own scene, delay that return by half a second. Check the ball, the graph marker, the close-up and the spoken line. How many places did you have to edit?"
           ],
           "links": [
+            {
+              "label": "Watch the ball and the travel graph in the valve cutaway",
+              "href": "{base}watch/how-a-ball-check-valve-works/"
+            },
             {
               "label": "Remotion compositions and frames",
               "href": "https://www.remotion.dev/docs/basics"
@@ -751,9 +755,13 @@
           "heading": "用 Remotion 做每周更新的图表",
           "paragraphs": [
             "假设每周五都要发同一张图表。可以把数值作为参数传入 React 组件，根据帧号控制动作。改一个数，渲染标签最长的那一帧，看文字会不会挤在一起。Remotion 也提供使用编程智能体制作视频的说明，可以用 Codex 编辑。",
-            "如果下期需要换一种画法讲解，试着用 Studio 工程重新画一张图。做完第二期，对比哪些东西确实能沿用。"
+            "试着在 0:43 和 0:52 暂停 Studio 的止回阀动画。钢球离开阀座时，图上读数为 2.0 毫米，落回阀座时归零。假设你要让自己画的钢球晚半秒落回去，逐一检查钢球、曲线上的标记、放大图和旁白。总共要改几处？"
           ],
           "links": [
+            {
+              "label": "对照止回阀剖面中的钢球和位移曲线（英文）",
+              "href": "{base}watch/how-a-ball-check-valve-works/"
+            },
             {
               "label": "Remotion 合成与帧",
               "href": "https://www.remotion.dev/docs/basics"
@@ -835,9 +843,13 @@
           "heading": "毎週変わるグラフを Remotion で作る",
           "paragraphs": [
             "毎週金曜に同じグラフを発表するとします。React コンポーネントに値を渡し、フレーム番号に応じて動かします。値を一つ変え、一番長いラベルのフレームを確認しましょう。Remotion にもコーディングエージェントのガイドがあり、Codex で編集できます。",
-            "次回は違う図で説明したい場合、Studio のプロジェクトで図を描いてみます。2 本目でどこまで再利用できるかを比較します。"
+            "Studio の逆止弁の動画を 0:43 と 0:52 で止めてみましょう。球が弁座から離れたときの変位は 2.0 mm で、弁座に戻ると 0.0 mm になります。自分のシーンで球が戻る時刻を 0.5 秒遅らせたら、球、グラフ上の点、拡大図、ナレーションのうち、何か所を直す必要があるでしょうか。"
           ],
           "links": [
+            {
+              "label": "逆止弁の断面図で球の動きと変位グラフを見比べる（英語）",
+              "href": "{base}watch/how-a-ball-check-valve-works/"
+            },
             {
               "label": "Remotion のコンポジションとフレーム",
               "href": "https://www.remotion.dev/docs/basics"
@@ -919,9 +931,13 @@
           "heading": "Remotion में हर हफ़्ते बदलने वाला चार्ट",
           "paragraphs": [
             "मान लें कि हर शुक्रवार एक ही चार्ट दिखाना है। React कंपोनेंट को मान दें और फ़्रेम नंबर के अनुसार एनीमेशन बनाएँ। एक मान बदलें और सबसे लंबे लेबल वाला फ़्रेम जाँचें। Remotion में कोडिंग एजेंट के लिए निर्देश हैं, इसलिए यहाँ भी Codex इस्तेमाल कर सकते हैं।",
-            "अगले एपिसोड में नया चित्र चाहिए तो Studio प्रोजेक्ट में उसे बनाएँ। देखें कि दूसरे एपिसोड में कितना काम दोबारा इस्तेमाल कर सकते हैं।"
+            "Studio के चेक वाल्व वाले वीडियो को 0:43 और 0:52 पर रोकें। जब गेंद अपनी सीट से उठी हुई है, तब ग्राफ़ पर 2.0 मिमी दिखता है। सीट पर लौटने पर यह 0.0 मिमी हो जाता है। अपने दृश्य में गेंद की वापसी आधा सेकंड देर से दिखाएँ। गेंद, ग्राफ़ के बिंदु, क्लोज़-अप और आवाज़ को मिलाने के लिए कितनी जगह बदलाव करना पड़ा?"
           ],
           "links": [
+            {
+              "label": "वाल्व के अंदर गेंद की चाल और उसका ग्राफ़ देखें (अंग्रेज़ी में)",
+              "href": "{base}watch/how-a-ball-check-valve-works/"
+            },
             {
               "label": "Remotion कंपोज़िशन और फ़्रेम",
               "href": "https://www.remotion.dev/docs/basics"

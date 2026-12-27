@@ -62,6 +62,10 @@
             "href": "{styles[whiteboard]}"
           },
           {
+            "label": "Find “Then the answer disappears” in the English transcript",
+            "href": "{base}watch/does-ai-help-you-learn/"
+          },
+          {
             "label": "Inspect the English WebVTT timecodes",
             "href": "{base}styles/whiteboard/studio/sound/en.vtt"
           },
@@ -172,6 +176,10 @@
           {
             "label": "播放白板样片",
             "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "在英文逐字稿中查找 “Then the answer disappears”",
+            "href": "{base}watch/does-ai-help-you-learn/"
           },
           {
             "label": "核对英文 WebVTT 时间码",
@@ -286,6 +294,10 @@
             "href": "{styles[whiteboard]}"
           },
           {
+            "label": "英語の文字起こしで「Then the answer disappears」を探す",
+            "href": "{base}watch/does-ai-help-you-learn/"
+          },
+          {
             "label": "英語 WebVTT の時刻を見る",
             "href": "{base}styles/whiteboard/studio/sound/en.vtt"
           },
@@ -396,6 +408,10 @@
           {
             "label": "व्हाइटबोर्ड फ़िल्म चलाएँ",
             "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "अंग्रेज़ी ट्रांसक्रिप्ट में “Then the answer disappears” खोजें",
+            "href": "{base}watch/does-ai-help-you-learn/"
           },
           {
             "label": "अंग्रेज़ी WebVTT में समय देखें",
