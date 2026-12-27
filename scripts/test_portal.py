@@ -10,7 +10,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse
 
-from build_pages import ROOT, build_site, fetch_showcase_bundle, rewrite_public_routes
+from build_pages import ROOT, build_site, fetch_showcase_bundle, install_screening_video, rewrite_public_routes
 from fetch_demo import sha
 from style_pages import primary_page
 from showcase_languages import localized_document
@@ -398,6 +398,20 @@ class PortalTests(unittest.TestCase):
             self.assertIn(f'<a href="{base}">', result)
             self.assertIn(f'href="{base}styles/example/index.html"', result)
             self.assertIn(f'src="{base}catalog/agent-start.mjs"', result)
+
+    def test_hosted_master_must_match_the_released_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            assets = root / 'assets'
+            assets.mkdir()
+            source = assets / 'sample.mp4'
+            source.write_bytes(b'clip')
+            master = {'bytes': 4, 'sha256': sha(source)}
+            install_screening_video(master, root/source.name, assets)
+            self.assertEqual((root/source.name).read_bytes(), b'clip')
+            source.write_bytes(b'edit')
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                install_screening_video(master, root/source.name, assets)
 
     def test_preview_download_verifies_checksum_and_approved_contents(self):
         import io

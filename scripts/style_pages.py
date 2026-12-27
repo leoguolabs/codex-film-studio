@@ -49,7 +49,7 @@ def style_route(style, lang):
 
 
 def add_style_notes(source, style, content, prefix, revision='', related=None, include_guides=True,
-                    transcript=()):
+                    transcript=(), watch_url=None):
     """Keep notes in the page's reading flow and follow the player's own language."""
     summaries, panels, hubs = [], [], []
     for lang, labels in NOTES_LABELS.items():
@@ -93,6 +93,14 @@ def add_style_notes(source, style, content, prefix, revision='', related=None, i
                   f'<div data-original-transcript lang="en">{lines}</div></details>')
     notes = ('<details class="studio-style-notes" id="production-notes"><summary>'
              + ''.join(summaries) + '</summary>' + ''.join(panels) + script + guides + '</details>')
+    if watch_url:
+        watch_labels = {'en': 'Watch with chapters and searchable transcript',
+                        'zh': '按章节观看，搜索英文字幕', 'ja': 'チャプター再生と英語字幕の検索',
+                        'hi': 'अध्यायों के साथ देखें और अंग्रेज़ी सबटाइटल खोजें'}
+        watch_link = ''.join(f'<span data-notes-lang="{lang}">{label} →</span>'
+                             for lang, label in watch_labels.items())
+        notes = (f'<p class="studio-style-notes"><a href="{escape(watch_url, quote=True)}">'
+                 + watch_link + '</a></p>' + notes)
     # Keep the complete authoring controls one click away from a screening.
     create = ''.join(f'<span data-notes-lang="{code}">{text}</span>'
                      for code, text in CREATE_LABELS.items())

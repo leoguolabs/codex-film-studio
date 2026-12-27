@@ -196,6 +196,23 @@
   ],
   "films": {
     "whiteboard": {
+      "host_on_site": true,
+      "width": 1920,
+      "height": 1080,
+      "watch": {
+        "path": "watch/does-ai-help-you-learn/",
+        "heading": "Does AI Help You Learn?",
+        "description": "Watch a three-minute whiteboard animation about AI tutoring. Jump to the math and physics studies or follow the learning exercise with the transcript.",
+        "chapters": [
+          [0, "When the answer disappears"],
+          [17, "Four ways to measure learning"],
+          [34, "The mathematics study"],
+          [75, "The physics experiment"],
+          [94, "Which steps did you choose?"],
+          [125, "Try without the answer"],
+          [155, "When to ask for help"]
+        ]
+      },
       "bytes": 42684632,
       "sha256": "49018b60deb2e3a073f8267637c74b006510c1dda1bdedbbb6882aa690330923",
       "seconds": 180.0,
@@ -420,6 +437,21 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/28b.mp4"
     },
     "line-cutaway": {
+      "host_on_site": true,
+      "width": 1920,
+      "height": 1080,
+      "watch": {
+        "path": "watch/how-a-ball-check-valve-works/",
+        "heading": "How a Ball Check Valve Works",
+        "description": "Watch the steel ball lift, let air through and reseat in a 65-second cutaway animation. Jump to the spring, valve seat or reverse flow with the transcript.",
+        "chapters": [
+          [0, "A one-way air line"],
+          [13, "The spring, ball and seat"],
+          [24, "Where the ball seals"],
+          [34, "Forward flow"],
+          [49, "How the valve stops backflow"]
+        ]
+      },
       "bytes": 22680716,
       "sha256": "f17ada20cbd169ff3074613ac2e4057fe2dd66f519d786bf50c593d2568dde65",
       "seconds": 65.125,
@@ -452,6 +484,9 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/32a.mp4"
     },
     "scale-zoom": {
+      "host_on_site": true,
+      "width": 1920,
+      "height": 1080,
       "bytes": 15784549,
       "sha256": "3e6243bec1edf7179546b1ddcb537631ee7f50ff9a81d3ee642b32e6f4484ee8",
       "seconds": 59.0,
@@ -468,6 +503,9 @@
       "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/34c.mp4"
     },
     "bauhaus-shapes": {
+      "host_on_site": true,
+      "width": 1920,
+      "height": 1080,
       "bytes": 14067599,
       "sha256": "ee2b823295bff3170136f3ad47fd6f45380cd1832377bdae5bda7329e3ac127a",
       "seconds": 54.0,

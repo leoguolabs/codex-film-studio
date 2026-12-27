@@ -14,9 +14,13 @@ WHITEBOARD_SOURCES = (
 WHITEBOARD_MEDIA = ('media/poster.jpg', 'media/captions.vtt', 'media/does-ai-help-you-learn-3min.mp4')
 
 
-def caption_text(path):
-    """Read WebVTT cues, excluding cue IDs and timing but preserving spoken numbers."""
-    lines = []
+def hosted_filename(slug, film):
+    """Give replacement masters distinct file URLs without changing page addresses."""
+    return f"{slug}-{film['sha256'][:12]}.mp4"
+
+
+def caption_cues(path):
+    """Read WebVTT cue times and text, excluding identifiers and cue settings."""
     for block in re.split(r'\n\s*\n', path.read_text(encoding='utf-8-sig', errors='replace')):
         rows = block.strip().splitlines()
         if not rows or rows[0].startswith(('WEBVTT', 'NOTE', 'STYLE', 'REGION')):
@@ -26,7 +30,15 @@ def caption_text(path):
             continue
         cue = ' '.join(re.sub(r'<[^>]+>', '', row).strip() for row in rows[timing+1:])
         text = unescape(cue).strip()
-        if text and (not lines or lines[-1] != text):
+        if text:
+            yield rows[timing].split('-->')[0].strip(), text
+
+
+def caption_text(path):
+    """Keep the transcript readable across adjacent repeated cues."""
+    lines = []
+    for _, text in caption_cues(path):
+        if not lines or lines[-1] != text:
             lines.append(text)
     return lines
 

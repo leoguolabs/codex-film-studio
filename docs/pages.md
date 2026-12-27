@@ -265,6 +265,28 @@ Approved Release archives keep their original checksums. During site assembly,
 repository links in their published media manifests are updated to the current
 repository; the input archives and media digests remain unchanged.
 
+### Hosted videos and chapter navigation
+
+The four entries marked `host_on_site` in `catalog/style-screenings.json`
+use the original released MP4 bytes. The builder checks size and SHA-256 and
+writes the file once under the corresponding exhibit's `sound/` directory.
+When using `--asset-dir`, also supply these masters at the top level of the
+asset directory, named `<style-id>-<first 12 hex characters of sha256>.mp4`.
+The normal Pages build fetches each entry directly from its pinned release.
+Keep these binaries outside Git.
+
+Entries with a `watch` object get a single-film page with the English
+caption track, chapter links and a searchable transcript. Maintain chapter
+starts and titles against the same released edit. A dedicated page takes
+the exhibit's place in the video sitemap. Both pages keep independent
+canonical URLs and an ordinary link between them. Verify chapter deep links
+such as [the first study](https://codexfilmstudio.top/watch/does-ai-help-you-learn/?t=34)
+and check range responses for the MP4 after deployment.
+
+The five editions of the [subtitle time shifter](https://codexfilmstudio.top/tools/srt-subtitle-retimer/)
+share one local parser. Run `node --test scripts/test_subtitle_retimer.mjs` when
+changing how it reads SRT, WebVTT or offsets. No upload is needed.
+
 Robots rules apply at the **origin root**. Check
 `https://codexfilmstudio.top/robots.txt` and the sitemap it declares.
 For a project-prefix preview the host controls the root crawler policy.

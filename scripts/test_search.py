@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 from style_pages import primary_page, style_route
+from feature_media import hosted_filename
 from build_search import ROOT, build_search, site_base, metadata, renderer_summary, selection_sections, SELECTION_PATH
 
 
@@ -42,7 +43,8 @@ class SearchTests(unittest.TestCase):
         for s in catalog['styles']:
             # These fixtures exercise legacy players that only supply a media manifest.
             for page in s.get('showcases', []):
-                page.pop('film', None)
+                if not (films and s['id'] == 'line-cutaway'):
+                    page.pop('film', None)
             for key in ['preview','preview_zh','poster']:
                 if s.get(key):
                     target=output/s[key]; target.parent.mkdir(parents=True,exist_ok=True)
@@ -55,6 +57,21 @@ class SearchTests(unittest.TestCase):
                 p=output/name; p.parent.mkdir(parents=True,exist_ok=True)
                 p.write_text('<html><head><title>A sample</title><meta name="description" content="A real sample."></head><body><h1>A sample</h1></body></html>')
         if films:
+            # A hosted asset uses project-relative player URLs and absolute schema URLs.
+            master = json.loads((ROOT/'catalog/style-screenings.json').read_text())['films']['line-cutaway']
+            valve = output / 'styles/line-cutaway/showcase'
+            sound = valve / 'sound'
+            sound.mkdir()
+            filename = hosted_filename('line-cutaway', master)
+            (sound / filename).write_bytes(b'mp4')
+            (sound / 'poster.webp').write_bytes(b'webp')
+            (sound / 'en.vtt').write_text('WEBVTT\n\n00:00:00.500 --> 00:00:02.167\nFirst line.\n')
+            (valve/'index.html').write_text(
+                '<html lang="en"><head><title>Valve</title></head><body><main><h1>Valve</h1>'
+                f'<studio-screening data-film="{master["film"]}" data-seconds="{master["seconds"]}">'
+                f'<video src="sound/{filename}" poster="sound/poster.webp">'
+                '<track kind="captions" srclang="en" src="sound/en.vtt"></video>'
+                '</studio-screening></main></body></html>')
             media=output/'styles/newsreel/showcase/media'; media.mkdir(parents=True,exist_ok=True)
             (media/'fixture.jpg').write_bytes(b'jpeg')
             (media/'films.json').write_text(json.dumps({'films':[
@@ -296,6 +313,19 @@ class SearchTests(unittest.TestCase):
             self.assertEqual(doc.attrs('meta',property='og:image')[0]['content'],url+'media/fixture.jpg')
             self.assertIn(style['name']+' Animation Style: Sample Films',doc.attrs('title') and ''.join(doc.text))
             ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','v':'http://www.google.com/schemas/sitemap-video/1.1'}
+            valve = base + 'styles/line-cutaway/showcase/'
+            watch = base + 'watch/how-a-ball-check-valve-works/'
+            pages = {n.findtext('s:loc', namespaces=ns): n for n in ET.parse(out/'sitemap.xml').findall('s:url',ns)}
+            self.assertFalse(pages[valve].findall('v:video', ns))
+            item, = pages[watch].findall('v:video', ns)
+            player = Document((out/'watch/how-a-ball-check-valve-works/index.html').read_text())
+            film = next(n for n in player.json[0]['@graph'] if n['@type'] == 'VideoObject')
+            self.assertEqual(film['contentUrl'], item.findtext('v:content_loc', namespaces=ns))
+            self.assertEqual(film['contentUrl'], 'https://films.example' + player.attrs('video')[0]['src'])
+            self.assertEqual(player.attrs('link', rel='canonical')[0]['href'], watch)
+            self.assertIn('First line.', film['transcript'])
+            self.assertEqual([clip['url'] for clip in film['hasPart']],
+                             [watch + a['href'] for a in player.attrs('a') if 'data-time' in a])
             node=next(n for n in ET.parse(out/'sitemap.xml').findall('s:url',ns) if n.find('s:loc',ns).text==url)
             entries=node.findall('v:video',ns)
             self.assertEqual(len(entries),1)

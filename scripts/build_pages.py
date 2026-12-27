@@ -14,7 +14,8 @@ import tempfile
 import urllib.request
 from urllib.parse import urlencode, urlsplit
 from fetch_demo import sha
-from feature_media import WHITEBOARD_MEDIA, WHITEBOARD_ROOT, WHITEBOARD_SOURCES, read_screening, screening_links, selected_files
+from feature_media import (WHITEBOARD_MEDIA, WHITEBOARD_ROOT, WHITEBOARD_SOURCES, hosted_filename,
+                           read_screening, screening_links, selected_files)
 from build_search import build_search, DEFAULT_ORIGIN, REPO
 from showcase_languages import publish_screening_redirects, publish_showcase_languages
 from traditional_chinese import with_traditional_copy
@@ -166,7 +167,19 @@ def optimize_large_pngs(output, target):
     return saved
 
 
-def publish_style_films(output, catalog, assets):
+def install_screening_video(film, destination, asset_dir):
+    """Use the same pinned bytes for the public player and its video sitemap."""
+    if asset_dir:
+        shutil.copyfile(asset_dir / destination.name, destination)
+    else:
+        request = urllib.request.Request(film['url'], headers={'User-Agent': 'codex-film-studio'})
+        with urllib.request.urlopen(request, timeout=120) as response, destination.open('xb') as handle:
+            shutil.copyfileobj(response, handle)
+    if destination.stat().st_size != film['bytes'] or sha(destination) != film['sha256']:
+        raise ValueError(f"Screening checksum mismatch: {destination.name}")
+
+
+def publish_style_films(output, catalog, assets, asset_dir=None):
     """Install the sound masters only on style pages, before indexing and localization."""
     films = json.loads((ROOT / "catalog/style-screenings.json").read_text())["films"]
     if set(films) != {style["id"] for style in catalog["styles"]}:
@@ -181,7 +194,11 @@ def publish_style_films(output, catalog, assets):
         shutil.copytree(assets / slug, page.parent / "sound")
         document = page.read_text(encoding="utf-8")
         current = read_screening(page, entry)
-        document = document.replace(f'src="{current["src"]}"', f'src="{film["url"]}"')
+        video_url = film['url']
+        if film.get('host_on_site'):
+            video_url = 'sound/' + hosted_filename(slug, film)
+            install_screening_video(film, page.parent / video_url, asset_dir)
+        document = document.replace(f'src="{current["src"]}"', f'src="{video_url}"')
         document = document.replace(f'poster="{current["poster"]}"', 'poster="sound/poster.webp"')
         attributes = f'data-seconds="{film["seconds"]}"'
         if film["passages"]:
@@ -193,11 +210,12 @@ def publish_style_films(output, catalog, assets):
                           document, count=1, flags=re.S)
         page.write_text(document, encoding="utf-8")
         selected = read_screening(page, entry)
-        if selected["src"] != film["url"] or selected["poster"] != "sound/poster.webp":
+        if selected["src"] != video_url or selected["poster"] != "sound/poster.webp":
             raise ValueError(f"Unable to install screening for {slug}")
 
 
-def build_site(demo_root, output, revision="", published_roots=None, base_path="/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
+def build_site(demo_root, output, revision="", published_roots=None, base_path="/", site_origin=DEFAULT_ORIGIN,
+               web_gallery=False, asset_dir=None):
     """Copy only the files needed by the public player, never a whole studio."""
     if output.exists():
         raise FileExistsError(output)
@@ -215,6 +233,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/exhibition.css", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
         "catalog/subtitle-retimer.css", "catalog/subtitle-retimer.mjs",
+        "catalog/watch.css", "catalog/watch.mjs",
         "methods/transition.mjs", "catalog/cuts.mjs",
     ])
     premiere = json.loads((ROOT / "catalog/premiere.json").read_text())
@@ -372,7 +391,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     reel = output / "catalog/desk-reel.json"
     reel.write_text(json.dumps(with_traditional_copy(json.loads(reel.read_text())), ensure_ascii=False))
     if "screenings" in published_roots:
-        publish_style_films(output, catalog, published_roots["screenings"])
+        publish_style_films(output, catalog, published_roots["screenings"], asset_dir)
     build_search(output, catalog, site_origin, base_path, revision)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     publish_showcase_languages(output, catalog, prefix, revision)
@@ -468,7 +487,8 @@ def main():
                 print(f"Downloading verified {style['id']} preview…", flush=True)
                 published_roots[style['id']] = fetch_showcase_bundle(
                     bundle, Path(temporary) / style['id'], args.asset_dir)
-        build_site(demo_root, args.output.resolve(), args.revision, published_roots, args.base_path, args.site_origin, web_gallery=True)
+        build_site(demo_root, args.output.resolve(), args.revision, published_roots, args.base_path,
+                   args.site_origin, web_gallery=True, asset_dir=args.asset_dir)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ import subprocess
 from urllib.parse import quote, urlsplit
 import xml.etree.ElementTree as ET
 
-from feature_media import caption_text, read_screening
+from feature_media import caption_cues, caption_text, hosted_filename, read_screening
 from style_pages import REPO, add_style_notes, primary_page, style_route
 from update_style_index import SITE, production_kit_summary
 
@@ -1341,6 +1341,94 @@ def video_nodes(films, url, base, uploaded):
     return nodes
 
 
+def render_watch_page(base, prefix, revision, style, showcase, film, master, uploaded, captions):
+    """Build a single-film player with cue-level navigation from the released English track."""
+    watch = master['watch']
+    url = base + watch['path']
+    title = watch['heading'] + ' | ' + style['name'] + ' Film'
+    version = '?v=' + revision if revision else ''
+    starts = [time for time, _ in watch['chapters']]
+    if (not starts or starts[0] != 0 or starts != sorted(set(starts))
+            or starts[-1] >= film['duration'] or not film['transcript']):
+        raise ValueError(f"Missing transcript or invalid chapter times for {url}")
+    chapters = []
+    clips = []
+    for index, (seconds, label) in enumerate(watch['chapters']):
+        end = starts[index + 1] if index + 1 < len(starts) else round(film['duration'])
+        clips.append({'@type': 'Clip', 'name': label, 'startOffset': seconds, 'endOffset': end,
+                      'url': f'{url}?t={seconds}'})
+        chapters.append(f'<li><a href="?t={seconds}" data-time="{seconds}">'
+                        f'<time datetime="{iso_duration(seconds)}">{clock(seconds)}</time>{escape(label)}</a></li>')
+    transcript = []
+    for stamp, text in caption_cues(captions):
+        seconds = sum(float(value) * 60 ** exponent
+                      for exponent, value in enumerate(reversed(stamp.split(':'))))
+        if not 0 <= seconds < film['duration']:
+            raise ValueError(f"Caption outside the film at {stamp} in {url}")
+        transcript.append(f'<li data-time="{seconds:.3f}"><time datetime="PT{seconds:.3f}S">'
+                          f'{clock(seconds)}</time><span>{escape(text)}</span></li>')
+    poster = escape(film['thumbnail'].removeprefix(base), quote=True)
+    source = escape(film['content'].removeprefix(base), quote=True)
+    track = escape(showcase.removeprefix(base), quote=True) + 'sound/en.vtt'
+    style_name = escape(style['name'])
+    heading = escape(watch['heading'])
+    html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}" type="image/svg+xml">
+<link rel="stylesheet" href="{prefix}catalog/studio.css{version}">
+<link rel="stylesheet" href="{prefix}catalog/brand.css{version}">
+<link rel="stylesheet" href="{prefix}catalog/watch.css{version}">
+<script type="module" src="{prefix}catalog/watch.mjs{version}"></script>
+</head><body>
+<a class="skip-link" href="#film">Skip to the film</a>
+<header class="screen-header">{guide_brand(base, prefix, version)}
+<a href="{showcase}">{style_name} style ↗</a></header>
+<main>
+<div class="screen-title"><h1>{heading}</h1><p>{clock(film["duration"])} · English · CC</p></div>
+<div class="screen-layout">
+<section aria-label="Film and chapters" class="screen-film">
+  <video id="film" src="{prefix}{source}" poster="{prefix}{poster}" aria-label="{heading}"
+         controls playsinline preload="none" width="{film['width']}" height="{film['height']}">
+    <track kind="captions" srclang="en" label="English" src="{prefix}{track}">
+    <a href="{prefix}{source}">Open the MP4</a>
+  </video>
+  <p>{escape(film['description'])}</p>
+  <nav aria-label="Chapters"><h2>Chapters</h2><ol class="screen-chapters">{''.join(chapters)}</ol></nav>
+  <noscript><p>Use the player controls to jump to the times listed here.</p></noscript>
+</section>
+<section aria-labelledby="words" class="screen-transcript">
+  <h2 id="words">Transcript</h2>
+  <div class="screen-filter" hidden>
+    <label for="find-line">Find a line</label>
+    <input type="search" id="find-line" placeholder="Search transcript" autocomplete="off">
+    <output id="matches" for="find-line"></output>
+  </div>
+  <ol id="lines">{''.join(transcript)}</ol>
+</section>
+</div>
+<footer class="screen-footer">
+  <a href="{prefix}{source}" download>Download MP4</a>
+  <a href="{prefix}{track}" download>English captions (.vtt)</a>
+  <a href="{base}{STYLE_FINDER_PATH}?style={style['id']}">Make a {style_name} film →</a>
+</footer>
+</main></body></html>"""
+    graph = schema(base, url, title, watch['description'], 'en')
+    video = video_nodes([film], url, base, uploaded)[0]
+    video.update(name=watch['heading'], description=watch['description'], hasPart=clips)
+    graph[-1]['mainEntity'] = {'@id': video['@id']}
+    graph.append(video)
+    graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Style library', 'item': base},
+        {'@type': 'ListItem', 'position': 2, 'name': style['name'], 'item': showcase},
+        {'@type': 'ListItem', 'position': 3, 'name': watch['heading'], 'item': url}]})
+    return metadata(html, title, watch['description'], url, film['thumbnail'], graph=graph,
+                    og_type='video.other', image_alt=watch['heading'],
+                    extra_og={'og:video': film['content'], 'og:video:type': 'video/mp4',
+                              'og:video:width': film['width'], 'og:video:height': film['height']})
+
+
+
 def film_notes(films):
     """Crawlable film text; interactive players load the same manifest with JavaScript."""
     blocks = []
@@ -1624,7 +1712,12 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
             # An exhibit's artwork can predate the actual film by several weeks.
             # Use the release time only for the master installed in the player.
             master = screenings['films'].get(style['id'])
-            if films and master and films[0]['content'] == master['url']:
+            hosted = (master and master.get('host_on_site') and films
+                      and films[0]['content'] == url + 'sound/' + hosted_filename(style['id'], master))
+            watch = master.get('watch') if hosted and relative == primary else None
+            if hosted:
+                films[0].update(width=master['width'], height=master['height'])
+            if hosted or (films and master and films[0]['content'] == master['url']):
                 uploaded = master.get('published_at', screenings['published_at'])
             else:
                 uploaded = git_time(pinned or style['guide'])
@@ -1646,13 +1739,25 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
                 graph.extend(video_nodes(films, url, base, uploaded))
                 page_node = next(n for n in graph if n['@id'] == url + '#page')
                 page_node['video'] = [{'@id': f'{url}#film-{i}'} for i in range(1, len(films) + 1)]
-                if len(films) == 1 and '<studio-screening' in source:
+                if not watch and len(films) == 1 and '<studio-screening' in source:
                     page_node['mainEntity'] = page_node['video'][0]
                 first = films[0]
                 extra_og = {'og:video': first['content'], 'og:video:secure_url': first['content'], 'og:video:type': 'video/mp4'}
                 if first['width'] and first['height']:
                     extra_og.update({'og:video:width': int(first['width']), 'og:video:height': int(first['height'])})
-                videos[url] = [dict(film, uploaded=uploaded) for film in films]
+                if watch:
+                    # Keep the exhibit discoverable, but give the video one primary watch URL.
+                    watch_url = base + watch['path']
+                    watch_target = output / watch['path'] / 'index.html'
+                    watch_target.parent.mkdir(parents=True, exist_ok=True)
+                    watch_target.write_text(render_watch_page(
+                        base, prefix, revision, style, url, first, master, uploaded, path.parent/'sound/en.vtt'))
+                    public_urls.add(watch_url)
+                    url_lastmod[watch_url] = modified('catalog/style-screenings.json', 'scripts/build_search.py')
+                    videos[watch_url] = [dict(first, uploaded=uploaded, name=watch['heading'],
+                                              description=watch['description'])]
+                else:
+                    videos[url] = [dict(film, uploaded=uploaded) for film in films]
             page = metadata(source,title,desc,url,image,lang=language,graph=graph,
                             image_alt=f'{style["name"]} — Codex Film Studio' if films or preview else SITE_IMAGE_ALT,
                             og_type='video.other' if films else 'website', extra_og=extra_og)
@@ -1660,7 +1765,8 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
             if relative == primary:
                 transcript = films[0]['transcript'] if screening and films else []
                 page = add_style_notes(page, style, content[style['id']], prefix, revision,
-                                       related=group_peers.get(style['id']), transcript=transcript)
+                                       related=group_peers.get(style['id']), transcript=transcript,
+                                       watch_url=prefix + watch['path'] if watch else None)
             if films and not screening:
                 page = re.sub(r'</body\s*>', lambda m: '<aside>' + film_notes(films) + '</aside>' + m[0],
                               page, count=1, flags=re.I)
