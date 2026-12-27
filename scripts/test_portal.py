@@ -415,6 +415,7 @@ class PortalTests(unittest.TestCase):
                                     'sha256': sha(archive)},
                         'files': ['media/film.mp4', '_assets/fonts/sample.ttf']}
             stage = fetch_showcase_bundle(manifest, root / 'verified', assets)
+            self.assertFalse((root / archive.name).exists())
             self.assertEqual((stage / 'media/film.mp4').read_bytes(), b'film')
             self.assertEqual((stage / '_assets/fonts/sample.ttf').read_bytes(), b'font')
             manifest['archive']['sha256'] = '0' * 64

@@ -27,10 +27,11 @@ def fetch_showcase_bundle(manifest, destination, asset_dir=None):
     """Install a pinned public preview archive, separate from production sources."""
     asset = manifest['archive']
     destination.mkdir(parents=True, exist_ok=False)
-    archive = destination.parent / asset['name']
     if asset_dir:
-        shutil.copyfile(asset_dir / asset['name'], archive)
+        # Extract from the verified local archive without staging another copy of every film.
+        archive = asset_dir / asset['name']
     else:
+        archive = destination.parent / asset['name']
         request = urllib.request.Request(asset['url'], headers={'User-Agent': 'codex-film-studio'})
         with urllib.request.urlopen(request, timeout=120) as response, archive.open('wb') as handle:
             shutil.copyfileobj(response, handle)
