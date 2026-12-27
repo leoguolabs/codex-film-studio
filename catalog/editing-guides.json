@@ -323,8 +323,8 @@
               "href": "{base}styles/caption-news/showcase/media/captions.srt"
             },
             {
-              "label": "Watch the captioned film",
-              "href": "{base}styles/caption-news/showcase/#screening"
+              "label": "Play the original cut that matches these cues",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=0,6"
             }
           ]
         },
@@ -406,8 +406,8 @@
               "href": "{base}styles/caption-news/showcase/media/captions.srt"
             },
             {
-              "label": "观看带字幕的样片",
-              "href": "{base}styles/caption-news/showcase/#screening"
+              "label": "播放和这组字幕配套的原版片段",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=0,6"
             }
           ]
         },
@@ -489,8 +489,8 @@
               "href": "{base}styles/caption-news/showcase/media/captions.srt"
             },
             {
-              "label": "字幕付きサンプル映像を見る",
-              "href": "{base}styles/caption-news/showcase/#screening"
+              "label": "この字幕に対応する元の映像を見る",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=0,6"
             }
           ]
         },
@@ -572,8 +572,8 @@
               "href": "{base}styles/caption-news/showcase/media/captions.srt"
             },
             {
-              "label": "कैप्शन वाली सैंपल फ़िल्म देखें",
-              "href": "{base}styles/caption-news/showcase/#screening"
+              "label": "इन सबटाइटल से मेल खाने वाला मूल वीडियो देखें",
+              "href": "{base}styles/caption-news/showcase/media/film.mp4#t=0,6"
             }
           ]
         },
@@ -619,17 +619,17 @@
     "path": "guides/codex-vs-remotion-manim-ai-video/",
     "frame": "whiteboard",
     "en": {
-      "heading": "AI Coding Agents (Codex, Claude Code, Cursor) vs Remotion, Manim & AI Video Generators",
-      "description": "Compare Codex Film Studio (works with OpenAI Codex, Claude Code, Cursor, Gemini CLI) against Remotion, Manim, VideoScribe and Runway/Sora for editable animated videos.",
-      "intro": "Codex Film Studio works with any coding agent that can read files and run commands—including OpenAI Codex, Claude Code, Cursor, Windsurf and Gemini CLI. Here is how an agent-driven open-source film studio compares to Remotion, Manim and black-box AI video generators.",
+      "heading": "Codex Film Studio vs Remotion, Manim and AI Video Tools",
+      "description": "Choose a video workflow by what you need to edit next. Compare a narrated explainer, a reusable React template, a mathematical proof and a generated shot.",
+      "intro": "Suppose the last number on screen is wrong. Which file would you open to fix it? Try that edit before you choose a video workflow. The answer depends on whether you’re changing a drawing, data, an equation or a shot.",
       "caption": "Editable whiteboard explainer rendered from local project files",
       "sections": [
         {
           "id": "quick-answer",
-          "heading": "Quick answer: which tool fits your video?",
+          "heading": "Which part of the film will change?",
           "paragraphs": [
-            "Choose Codex Film Studio when you want to describe a film in natural language and receive both a reviewed MP4 and an editable local project across 76 pre-engineered visual styles—without writing rendering boilerplate from scratch.",
-            "Choose Remotion if your team already builds custom React web UIs and wants full programmatic control inside a TypeScript app. Choose Manim for pure mathematical proofs and symbolic equations. Choose black-box generative models (Runway, Sora, Kling) only for short photorealistic B-roll where exact text, diagrams and frame-accurate subtitle sync are not required."
+            "For a narrated diagram, start with a whiteboard project and keep the drawing, captions and voice track together. For a weekly video where only the figures change, try a Remotion composition with data passed in as props. For an equation that transforms line by line, try Manim. For an atmospheric cutaway, you can use generated footage and keep labels in your editor.",
+            "Codex can help edit files in several of these workflows. Codex Film Studio supplies style kits and production methods. You still need to write the scene, check the result and verify the rights to what goes into it."
           ],
           "links": [
             {
@@ -648,46 +648,50 @@
         },
         {
           "id": "vs-remotion",
-          "heading": "Codex Film Studio vs Remotion",
+          "heading": "Remotion for a recurring data graphic",
           "paragraphs": [
-            "Remotion is a powerful React framework for programmatic video, ideal when you are building a SaaS video renderer or data-driven templates in TypeScript. However, you still have to design the visual language, camera grammar, audio-sync workflow and QA process yourself.",
-            "Codex Film Studio is a style and direction library built specifically for coding agents. Each style ships with tested framing rules, typography, sound spotting and verification scripts, so your agent turns a plain-English brief into a finished, editable project in one session—and you can still edit every timing or scene file locally afterwards."
+            "Say you publish the same chart every Friday. Put its values in a prop and animate the React component against the frame number. Change one value and render a test frame with the longest label. Remotion documents a workflow for coding agents, so you can use Codex here too.",
+            "If the next episode needs a different visual explanation, try drafting the diagram in a Studio project instead. Compare how much you can reuse in the second episode."
           ],
           "links": [
             {
-              "label": "Whiteboard Explainer",
-              "href": "{styles[whiteboard]}"
+              "label": "Remotion compositions and frames",
+              "href": "https://www.remotion.dev/docs/basics"
             },
             {
-              "label": "Explore the open-source repository on GitHub",
-              "href": "{repo}"
+              "label": "Remotion with coding agents",
+              "href": "https://www.remotion.dev/docs/agents"
             }
           ]
         },
         {
           "id": "vs-manim",
-          "heading": "Codex Film Studio vs Manim and VideoScribe",
+          "heading": "Manim for a mathematical proof",
           "paragraphs": [
-            "Manim excels at vector mathematics and 3Blue1Brown-style proofs, but stepping outside math visuals into ukiyo-e prints, Chinese shadow puppetry, engineering cutaways or news graphics requires heavy custom Python code. Commercial whiteboard apps like VideoScribe or Doodly lock your project inside proprietary subscriptions and fixed clip-art libraries.",
-            "Codex Film Studio is MIT-licensed and open source, covering hand-drawn explainers, paper theatre, maps, retro pixel art and broadcast graphics on a unified local timeline. Narration duration drives camera pacing and subtitles automatically, and you own every source file."
+            "Use a Python Scene and MathTex to typeset an equation. Identify the terms you want to keep visible while the next expression appears. Render a short section and check that the viewer can follow each transformation.",
+            "For a physical explanation, try drawing the mechanism on a whiteboard. You can also render a formula sequence in Manim and cut it into the larger film. Check the frame size, rate and audio timing at the join."
           ],
           "links": [
             {
-              "label": "Chinese Shadow Puppet animation style",
-              "href": "{styles[shadow-puppet]}"
+              "label": "Manim scenes and animation",
+              "href": "https://docs.manim.community/en/stable/tutorials/quickstart.html"
             },
             {
-              "label": "Whiteboard sample production walkthrough",
-              "href": "{home}cases/whiteboard-rebuild/"
+              "label": "Manim MathTex reference",
+              "href": "https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html"
+            },
+            {
+              "label": "Follow a whiteboard scene in source code",
+              "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
             }
           ]
         },
         {
           "id": "vs-blackbox-ai",
-          "heading": "Codex Film Studio vs black-box AI video generators (Runway, Sora, Kling)",
+          "heading": "Generated footage for a single shot",
           "paragraphs": [
-            "Diffusion video models generate impressive 5–10 second cinematic clips, yet they struggle with crisp on-screen text, factual diagrams, consistent pacing across a 90-second script, and surgical revisions. Changing one word in the voiceover usually means regenerating the whole shot.",
-            "With Codex Film Studio, every title, chart, puppet joint and subtitle cue is deterministic and editable. Need to trim 3 seconds off the intro, adjust a diagram label or switch from 16:9 to 9:16 vertical? Update the local project and re-render."
+            "For a background shot, try a short visual prompt and inspect adjacent frames for changes in shape or continuity. Keep any exact number, product label or caption on a separate layer. Then you can correct a typo in the edit without asking for a new image sequence.",
+            "Compare the same ten-second shot across your shortlist. Change the last label, replace one sentence and export again. Record editing time, render cost, permissions and the files you can keep. This gives you a comparison for your own footage."
           ],
           "links": [
             {
@@ -699,17 +703,17 @@
       ]
     },
     "zh": {
-      "heading": "用 AI Coding Agent（Codex / Claude Code / Cursor）做视频 vs Remotion、Manim 与黑盒 AI 视频工具",
-      "description": "全面对比支持任意 Coding Agent（OpenAI Codex、Claude Code、Cursor、Gemini CLI）的 Codex Film Studio 与 Remotion、Manim、Runway/Sora，选出最佳可编辑动画制作工作流。",
-      "intro": "Codex Film Studio 并不局限于单一工具——任何能读写文件并执行命令的 AI Coding Agent（包括 OpenAI Codex、Claude Code、Cursor、Windsurf、Gemini CLI 等）都可直接驱动全套 76 种开源风格。本文帮你对比它与 Remotion、Manim 和黑盒生成模型的适用边界。",
+      "heading": "Codex Film Studio、Remotion、Manim 和 AI 视频工具怎么选",
+      "description": "用实际修改来选择动画工具。对照旁白图解、每周更新的数据模板、公式推导和生成镜头，看看哪些文件能改，哪些内容需要重做。",
+      "intro": "如果画面最后一个数字写错了，你会打开哪个文件改？先试着改一次，再决定整部片用什么做。改一张图、换一组数据、推导一个公式和替换一段镜头，各有适合的做法。",
       "caption": "由本地可编辑工程渲染的白板解说样片帧",
       "sections": [
         {
           "id": "quick-answer",
-          "heading": "一句话选型结论",
+          "heading": "下次要改的是哪一部分",
           "paragraphs": [
-            "想用自然语言直接描述需求，并同时拿到可复查 MP4 和可编辑本地工程（覆盖 76 种现成视觉风格），首选 Codex Film Studio。",
-            "如果你已在 TypeScript/React 项目里自建自动化视频 SaaS 模板，选 Remotion；专注纯数学公式推导动画，选 Manim；只需要 5–10 秒写实空镜且不要求精准文字与字幕对齐，再考虑 Runway / Sora / 可灵等黑盒生成模型。"
+            "讲解一幅图时，可以先用白板工程把绘图、旁白和字幕放在一起。每周只换一次数据的图表，适合试试用参数传入数据的 Remotion 模板。公式逐行推导可以试 Manim。只需要一段气氛镜头时，可以用生成画面，把文字留在剪辑软件里。",
+            "这些流程都可以让 Codex 帮忙改文件。Codex Film Studio 提供风格工具和制作方法，分镜创作、成片检查和素材授权仍需要落实。"
           ],
           "links": [
             {
@@ -728,46 +732,50 @@
         },
         {
           "id": "vs-remotion",
-          "heading": "Codex Film Studio 对比 Remotion",
+          "heading": "用 Remotion 做每周更新的图表",
           "paragraphs": [
-            "Remotion 是优秀的 React 编程视频框架，但你仍需要从零设计镜头语法、美术风格、配音时间轴对齐以及视听质检流程。",
-            "Codex Film Studio 专为 Coding Agent 打造：每种风格内置经过验证的构图规范、渲染器与校验脚本，让 Agent 一次交付完整成片与可编辑工程，后续仍可按代码或自然语言精细修改任意一帧。"
+            "假设每周五都要发同一张图表。可以把数值作为参数传入 React 组件，根据帧号控制动作。改一个数，渲染标签最长的那一帧，看文字会不会挤在一起。Remotion 也提供使用编程智能体制作视频的说明，可以用 Codex 编辑。",
+            "如果下期需要换一种画法讲解，试着用 Studio 工程重新画一张图。做完第二期，对比哪些东西确实能沿用。"
           ],
           "links": [
             {
-              "label": "白板讲解风格页",
-              "href": "{styles[whiteboard]}"
+              "label": "Remotion 合成与帧",
+              "href": "https://www.remotion.dev/docs/basics"
             },
             {
-              "label": "在 GitHub 查看开源仓库",
-              "href": "{repo}"
+              "label": "用编程智能体制作 Remotion 视频",
+              "href": "https://www.remotion.dev/docs/agents"
             }
           ]
         },
         {
           "id": "vs-manim",
-          "heading": "Codex Film Studio 对比 Manim 与 VideoScribe",
+          "heading": "用 Manim 表现公式推导",
           "paragraphs": [
-            "Manim 擅长数学公式与几何证明，但要做浮世绘、中国皮影、工程剖面或新闻字幕片就需要写大量底层代码；而 VideoScribe、Doodly 等商业白板软件将工程锁死在付费订阅与固定素材库中。",
-            "Codex Film Studio 采用 MIT 开源协议，覆盖手绘科普、纸艺皮影、地理信息、像素剧场等 76 种风格，以真实旁白时长驱动镜头与字幕，全部源码与资产完全归你所有。"
+            "可以用 Python 的 Scene 和 MathTex 排版公式。先标出下一行出现时哪些项要留在原处，再渲染一小段，看看观众能不能跟上每次变化。",
+            "讲解实物原理时，可以在白板上画出机构，也可以用 Manim 做好公式推导再剪进整片。拼接时核对画幅、帧率和声音。"
           ],
           "links": [
             {
-              "label": "皮影动画风格页",
-              "href": "{styles[shadow-puppet]}"
+              "label": "Manim 场景与动画",
+              "href": "https://docs.manim.community/en/stable/tutorials/quickstart.html"
             },
             {
-              "label": "查看真实白板样片制作案例",
-              "href": "{home}cases/whiteboard-rebuild/"
+              "label": "Manim 公式排版 MathTex",
+              "href": "https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html"
+            },
+            {
+              "label": "查看白板场景源代码",
+              "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
             }
           ]
         },
         {
           "id": "vs-blackbox-ai",
-          "heading": "Codex Film Studio 对比黑盒 AI 视频工具（Runway / Sora / 可灵）",
+          "heading": "为一个镜头生成画面",
           "paragraphs": [
-            "黑盒扩散模型擅长生成短时视觉奇观，但在 60–120 秒的知识讲解、准确图表文字、多镜头角色一致性和局部修改上痛点明显——改一句旁白往往得整段抽卡重生成。",
-            "在 Codex Film Studio 中，标题、图表、影人关节与字幕时间轴全部确定可控。剪掉片头 3 秒或修改字幕只需在本地工程调整后重新渲染。"
+            "做背景镜头时，先用简短描述生成一小段，逐帧看形状和动作能否接上。把必须准确的数字、产品名和字幕放在独立图层。发现错字时，直接改文字就能继续剪。",
+            "给候选工具同一个 10 秒镜头，改最后一个标签，换一句旁白，再导出一次。记下改动耗时、渲染费用、授权范围和能保留的文件。这样得出的结果才适合自己的素材。"
           ],
           "links": [
             {
@@ -779,17 +787,17 @@
       ]
     },
     "ja": {
-      "heading": "AI コーディング Agent（Codex・Claude Code・Cursor）動画制作 vs Remotion・Manim・AI動画生成",
-      "description": "OpenAI Codex、Claude Code、Cursor、Gemini CLI などあらゆるコーディング Agent で使える Codex Film Studio と Remotion・Manim・Runway/Sora を徹底比較。",
-      "intro": "Codex Film Studio は特定のエージェントに限定されず、ファイル操作とコマンド実行ができるあらゆる AI コーディング Agent（Codex・Claude Code・Cursor・Windsurf・Gemini CLI）で利用できます。",
+      "heading": "Codex Film Studio・Remotion・Manim・AI 動画ツールの選び方",
+      "description": "図解、週ごとに変わるデータ、数式の証明、生成映像の 4 つの例から、編集したい箇所に合う動画制作ツールを選びます。",
+      "intro": "最後に映る数字が間違っていたら、どのファイルを開いて直しますか。一度試してから制作手順を選びましょう。絵、データ、数式、映像では、直し方が変わります。",
       "caption": "ローカルの編集可能プロジェクトから書き出したホワイトボード解説フレーム",
       "sections": [
         {
           "id": "quick-answer",
-          "heading": "結論：どのツールを選ぶべきか",
+          "heading": "次に変更するのはどこか",
           "paragraphs": [
-            "自然言語で指示して 76 種類のスタイルから MP4 と編集可能なローカルプロジェクトを同時に得たいなら Codex Film Studio が最適です。",
-            "既存の React アプリ内でテンプレート動画を量産するなら Remotion、数式証明なら Manim、短い実写風 B ロールだけなら Runway や Sora を選ぶのが合理的です。"
+            "図解なら絵と字幕と音声を一緒に管理できるホワイトボードから始めましょう。毎週数値が変わる動画なら props でデータを渡す Remotion、数式が一行ずつ変わる証明なら Manim を試します。雰囲気を伝える短いカットには生成映像を使い、文字は編集ソフトで重ねられます。",
+            "いずれの作業でも Codex にファイルの編集を頼めます。Codex Film Studio はスタイル別の素材や制作手順を提供します。シーンの作成、映像の確認、素材の権利の確認は別途行ってください。"
           ],
           "links": [
             {
@@ -808,46 +816,50 @@
         },
         {
           "id": "vs-remotion",
-          "heading": "Codex Film Studio と Remotion の違い",
+          "heading": "毎週変わるグラフを Remotion で作る",
           "paragraphs": [
-            "Remotion は React によるプログラマティック動画に強い一方、映像スタイル・カメラワーク・音声同期・品質チェック体制は自前で構築する必要があります。",
-            "Codex Film Studio はコーディング Agent 専用に設計された 76 種のスタイルと検証手順を備え、1 セッションで編集可能なプロジェクトと検証済み MP4 を納品します。"
+            "毎週金曜に同じグラフを発表するとします。React コンポーネントに値を渡し、フレーム番号に応じて動かします。値を一つ変え、一番長いラベルのフレームを確認しましょう。Remotion にもコーディングエージェントのガイドがあり、Codex で編集できます。",
+            "次回は違う図で説明したい場合、Studio のプロジェクトで図を描いてみます。2 本目でどこまで再利用できるかを比較します。"
           ],
           "links": [
             {
-              "label": "ホワイトボード解説のスタイルページ",
-              "href": "{styles[whiteboard]}"
+              "label": "Remotion のコンポジションとフレーム",
+              "href": "https://www.remotion.dev/docs/basics"
             },
             {
-              "label": "GitHub でオープンソースリポジトリを見る",
-              "href": "{repo}"
+              "label": "Remotion とコーディングエージェント",
+              "href": "https://www.remotion.dev/docs/agents"
             }
           ]
         },
         {
           "id": "vs-manim",
-          "heading": "Manim・VideoScribe との比較",
+          "heading": "数式の証明を Manim で見せる",
           "paragraphs": [
-            "Manim は数学アニメーションに特化しており、影絵芝居や浮世絵・断面図解説へ広げるには多大なコードが必要です。VideoScribe などの商用ツールは独自形式に縛られます。",
-            "Codex Film Studio は MIT ライセンスで、ナレーション尺に同期した単一タイムラインと完全なローカルソースを提供します。"
+            "Python の Scene と MathTex を使って式を組みます。次の式を出すときに残す項を決め、短くレンダリングして変形を一つずつ追えるか確認します。",
+            "機構の解説にはホワイトボードが使えます。数式の部分だけ Manim で作って本編につなぐこともできます。接続点の画面サイズ、フレームレート、音声を確認しましょう。"
           ],
           "links": [
             {
-              "label": "影絵芝居のスタイルページ",
-              "href": "{styles[shadow-puppet]}"
+              "label": "Manim のシーンとアニメーション",
+              "href": "https://docs.manim.community/en/stable/tutorials/quickstart.html"
             },
             {
-              "label": "ホワイトボード制作ウォークスルー",
-              "href": "{home}cases/whiteboard-rebuild/"
+              "label": "Manim の MathTex",
+              "href": "https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html"
+            },
+            {
+              "label": "ホワイトボードの作画コード",
+              "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
             }
           ]
         },
         {
           "id": "vs-blackbox-ai",
-          "heading": "ブラックボックス型 AI 動画生成ツール（Runway / Sora）との比較",
+          "heading": "一つのカットに生成映像を使う",
           "paragraphs": [
-            "拡散型動画モデルは短い映像表現に優れますが、正確な文字・図解・90 秒規模の一貫性・1 カットだけの修正には不向きです。",
-            "Codex Film Studio ならタイトルも字幕もローカルで編集できます。"
+            "背景用の短い映像を生成し、前後のフレームで形や動きがつながるか確認します。数字、製品名、字幕は別のレイヤーにしておけば、後で文字だけ直せます。",
+            "候補ごとに同じ 10 秒のカットを使い、最後のラベルと音声の一文を変えて再出力します。編集時間、費用、利用条件、保存できるファイルを記録して選びましょう。"
           ],
           "links": [
             {
@@ -859,17 +871,17 @@
       ]
     },
     "hi": {
-      "heading": "AI कोडिंग एजेंट्स (Codex, Claude Code, Cursor) बनाम Remotion, Manim और AI वीडियो जनरेटर",
-      "description": "OpenAI Codex, Claude Code, Cursor और Gemini CLI के साथ चलने वाले Codex Film Studio की तुलना Remotion, Manim और Runway/Sora से करें।",
-      "intro": "Codex Film Studio केवल एक एजेंट तक सीमित नहीं है—यह OpenAI Codex, Claude Code, Cursor, Windsurf और Gemini CLI जैसे किसी भी कोडिंग एजेंट के साथ काम करता है।",
+      "heading": "Codex Film Studio, Remotion, Manim और AI वीडियो टूल में से क्या चुनें",
+      "description": "चित्रों वाली व्याख्या, बार-बार बदलने वाले आँकड़े, गणितीय प्रमाण और एक शॉट के लिए वीडियो बनाने के तरीके चुनें। देखें कि अगली बार कौन सी फ़ाइल बदलनी होगी।",
+      "intro": "अगर स्क्रीन पर आखिरी संख्या गलत हो तो आप उसे किस फ़ाइल में ठीक करेंगे? अपना तरीका चुनने से पहले यह बदलाव करके देखें। चित्र, आँकड़े, समीकरण और फ़ुटेज के लिए अलग-अलग तरीके उपयोगी होते हैं।",
       "caption": "लोकल संपादन-योग्य प्रोजेक्ट से रेंडर किया गया व्हाइटबोर्ड फ़्रेम",
       "sections": [
         {
           "id": "quick-answer",
-          "heading": "संक्षिप्त उत्तर: कौन-सा टूल कब चुनें?",
+          "heading": "वीडियो का कौन सा हिस्सा बाद में बदलेगा?",
           "paragraphs": [
-            "यदि आप सहज भाषा में ब्रीफ़ लिखकर 76 पूर्व-निर्मित शैलियों में MP4 और संपादन-योग्य लोकल प्रोजेक्ट पाना चाहते हैं, तो Codex Film Studio चुनें।",
-            "कस्टम React वीडियो ऐप के लिए Remotion, गणितीय प्रूफ़ के लिए Manim और छोटे सिनेमैटिक B-roll क्लिप के लिए Runway या Sora चुनें।"
+            "किसी चित्र को समझाने के लिए व्हाइटबोर्ड प्रोजेक्ट में चित्र, सबटाइटल और आवाज़ साथ रखें। हर हफ़्ते आँकड़े बदलें तो Remotion में props से डेटा दें। एक-एक पंक्ति में बदलता समीकरण दिखाने के लिए Manim आज़माएँ। माहौल दिखाने वाले छोटे शॉट में जनरेट की गई फ़ुटेज पर टेक्स्ट अलग से जोड़ें।",
+            "कई तरीकों में Codex फ़ाइलें बदलने में मदद कर सकता है। Codex Film Studio शैली की किट और बनाने के तरीके देता है। सीन लिखें, नतीजा जाँचें और इस्तेमाल की अनुमति की पुष्टि करें।"
           ],
           "links": [
             {
@@ -888,46 +900,50 @@
         },
         {
           "id": "vs-remotion",
-          "heading": "Codex Film Studio बनाम Remotion",
+          "heading": "Remotion में हर हफ़्ते बदलने वाला चार्ट",
           "paragraphs": [
-            "Remotion React डेवलपर्स के लिए शानदार है, लेकिन विज़ुअल स्टाइल, कैमरा नियम और ऑडियो-सिंक QA आपको ख़ुद बनाना पड़ता है।",
-            "Codex Film Studio कोडिंग एजेंट्स के लिए तैयार 76 शैलियों और QA वर्कफ़्लो के साथ आता है ताकि आप सीधे संपादन-योग्य प्रोजेक्ट और MP4 प्राप्त करें।"
+            "मान लें कि हर शुक्रवार एक ही चार्ट दिखाना है। React कंपोनेंट को मान दें और फ़्रेम नंबर के अनुसार एनीमेशन बनाएँ। एक मान बदलें और सबसे लंबे लेबल वाला फ़्रेम जाँचें। Remotion में कोडिंग एजेंट के लिए निर्देश हैं, इसलिए यहाँ भी Codex इस्तेमाल कर सकते हैं।",
+            "अगले एपिसोड में नया चित्र चाहिए तो Studio प्रोजेक्ट में उसे बनाएँ। देखें कि दूसरे एपिसोड में कितना काम दोबारा इस्तेमाल कर सकते हैं।"
           ],
           "links": [
             {
-              "label": "व्हाइटबोर्ड एक्सप्लेनर स्टाइल पेज",
-              "href": "{styles[whiteboard]}"
+              "label": "Remotion कंपोज़िशन और फ़्रेम",
+              "href": "https://www.remotion.dev/docs/basics"
             },
             {
-              "label": "GitHub पर ओपन-सोर्स रिपॉज़िटरी देखें",
-              "href": "{repo}"
+              "label": "कोडिंग एजेंट के साथ Remotion",
+              "href": "https://www.remotion.dev/docs/agents"
             }
           ]
         },
         {
           "id": "vs-manim",
-          "heading": "Manim और VideoScribe से तुलना",
+          "heading": "Manim में गणितीय प्रमाण",
           "paragraphs": [
-            "Manim गणितीय एनिमेशन के लिए बेहतरीन है, लेकिन शैडो पपेट, कटअवे या समाचार शैलियों के लिए भारी कस्टम कोड चाहिए। VideoScribe जैसे पेड टूल आपकी फ़ाइलों को बंद प्रारूप में लॉक रखते हैं।",
-            "Codex Film Studio MIT-लाइसेंस प्राप्त ओपन-सोर्स टूलकिट है जिसमें सभी सोर्स फ़ाइलें आपके नियंत्रण में रहती हैं।"
+            "Python के Scene और MathTex से समीकरण लिखें। तय करें कि अगली पंक्ति आने पर कौन से पद दिखते रहेंगे। छोटा हिस्सा रेंडर करके देखें कि हर बदलाव समझ में आता है या नहीं।",
+            "किसी मशीन को समझाने के लिए व्हाइटबोर्ड पर उसका चित्र बनाएँ। समीकरण Manim में बनाकर मुख्य वीडियो में भी जोड़ सकते हैं। जोड़ पर फ़्रेम का आकार, फ़्रेम दर और आवाज़ का समय जाँचें।"
           ],
           "links": [
             {
-              "label": "शैडो पपेट एनिमेशन स्टाइल पेज",
-              "href": "{styles[shadow-puppet]}"
+              "label": "Manim सीन और एनीमेशन",
+              "href": "https://docs.manim.community/en/stable/tutorials/quickstart.html"
             },
             {
-              "label": "व्हाइटबोर्ड प्रोडक्शन वॉकथ्रू",
-              "href": "{home}cases/whiteboard-rebuild/"
+              "label": "Manim MathTex के निर्देश",
+              "href": "https://docs.manim.community/en/stable/reference/manim.mobject.text.tex_mobject.MathTex.html"
+            },
+            {
+              "label": "व्हाइटबोर्ड सीन का कोड पढ़ें",
+              "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
             }
           ]
         },
         {
           "id": "vs-blackbox-ai",
-          "heading": "ब्लैक-बॉक्स AI वीडियो टूल्स (Runway, Sora) से तुलना",
+          "heading": "एक शॉट के लिए जनरेट की गई फ़ुटेज",
           "paragraphs": [
-            "ब्लैक-बॉक्स मॉडल छोटे विज़ुअल क्लिप तो बना देते हैं, लेकिन सटीक टेक्स्ट, आरेख और एक ही सीन में छोटे बदलाव करना कठिन होता है।",
-            "Codex Film Studio में हर सीन और सबटाइटल नियंत्रित व संपादन-योग्य होता है।"
+            "पृष्ठभूमि के लिए छोटा शॉट बनाएँ और आस-पास के फ़्रेम में आकार और गति की निरंतरता देखें। सही संख्या, उत्पाद का नाम और सबटाइटल अलग परत पर रखें ताकि बाद में केवल शब्द बदल सकें।",
+            "हर टूल में एक ही दस सेकंड का शॉट आज़माएँ। आखिरी लेबल और एक वाक्य बदलकर फिर एक्सपोर्ट करें। समय, रेंडर का खर्च, उपयोग की अनुमति और बची हुई फ़ाइलें दर्ज करें।"
           ],
           "links": [
             {

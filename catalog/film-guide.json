@@ -1,0 +1,452 @@
+{
+  "path": "guides/make-a-film-with-codex/",
+  "frame": "whiteboard",
+  "en": {
+    "heading": "How to Make an Animated Video with Codex",
+    "description": "Build a 30-second whiteboard animation with Codex. Start with an editable project and a sample prompt, time a drawing to a voice track, then check the MP4.",
+    "intro": "Start with one drawing that changes. In this walkthrough you’ll give Codex a 30-second brief, time a reveal to a recorded sentence and keep the project files so you can change one scene later.",
+    "caption": "Whiteboard Explainer · Does AI Help You Learn?",
+    "sections": [
+      {
+        "id": "setup",
+        "heading": "Open the film kit in Codex",
+        "paragraphs": [
+          "Open the full Codex Film Studio repository in a local Codex chat, or install the plugin and start a chat in your own workspace. With either route, skip to the prompt below and let Codex prepare the project.",
+          "For manual setup on macOS, Linux or WSL2, start in a directory with room for two folders. Whiteboard uses Python 3.11 or newer with venv and pip, Node.js 22 or newer, npm, FFmpeg and FFprobe. These commands create a working copy in first-explainer. Open that folder for production. The MP4 comes after you author and render the scenes."
+        ],
+        "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py first-explainer --style whiteboard --output ../first-explainer",
+        "links": [
+          {
+            "label": "Get the full repository",
+            "href": "{repo}"
+          },
+          {
+            "label": "Install the plugin or check system requirements",
+            "href": "{repo}/blob/main/docs/plugin.md"
+          }
+        ]
+      },
+      {
+        "id": "prompt",
+        "heading": "A 30-second whiteboard animation prompt",
+        "paragraphs": [
+          "Replace the two bracketed phrases. For example, use “why a longer handle helps” and “first-time mechanics”. If you already created first-explainer, tell Codex to use that folder.",
+          "A whiteboard works well when the viewer needs to follow a diagram. If a character’s silhouette tells the story, preview Shadow Puppet before choosing. Check the renderer and source notes on the style card. Some styles supply materials for you to animate."
+        ],
+        "example": "Make a 30-second, 16:9 whiteboard animation about [one idea] for [audience] with Codex Film Studio. Work in a separate project. Draw the starting state, show one change, then ask viewers to predict the result before revealing it. Write original English narration and captions. Use my recording if supplied, or confirm a voice source before synthesis. Review the picture, motion and sound. Deliver the MP4, editable project and checks performed.",
+        "links": [
+          {
+            "label": "Customize the whiteboard brief",
+            "href": "{home}tools/style-finder/?style=whiteboard"
+          },
+          {
+            "label": "Compare styles by subject",
+            "href": "{home}guides/choose-a-film-style/"
+          },
+          {
+            "label": "Preview the shadow puppet film",
+            "href": "{styles[shadow-puppet]}"
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "heading": "Time one drawing to the voice",
+        "paragraphs": [
+          "Record the line first. Listen for the word that changes what the audience should see. Put the end of the pen stroke on that word, then give the viewer time to read the result.",
+          "Open the English captions for the public whiteboard film. The first cue runs from 00:01.167 to 00:02.167, exactly one second. The fourth starts at 00:05.417 and ends at 00:07.000. A drawing that needs two seconds would run past either cue. Start it earlier or simplify it. If every caption is late by the same amount, shift the track once. If the delay grows, check timing at each cut."
+        ],
+        "links": [
+          {
+            "label": "Watch the whiteboard film",
+            "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "Inspect the English WebVTT timecodes",
+            "href": "{base}styles/whiteboard/studio/sound/en.vtt"
+          },
+          {
+            "label": "Record and align narration",
+            "href": "{repo}/blob/main/methods/narration.md"
+          }
+        ]
+      },
+      {
+        "id": "revise",
+        "heading": "Change a scene without losing the rest",
+        "paragraphs": [
+          "In the whiteboard working copy, match the narration entries in content/narration.json to the scenes in src/film.mjs. These are the template files. The public screening has its own audio and timing. To make a new film, replace the sample writing and drawings together.",
+          "Ask Codex to hold the result for one extra second and take that second out of the following pause. Check both sides of the cut. With no pause available, either shorten the line or move the later cues and check the final duration again."
+        ],
+        "links": [
+          {
+            "label": "Inspect the narration format",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/content/narration.json"
+          },
+          {
+            "label": "See how whiteboard scenes are drawn",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
+          },
+          {
+            "label": "Review the original sample inputs and rebuild limits",
+            "href": "{home}cases/whiteboard-rebuild/"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "heading": "Check the exported MP4",
+        "paragraphs": [
+          "Play the beginning, each changed cut and the ending at normal speed with audio. Then mute it and check that the captions still explain the drawings. For a 9:16 edition, reframe the art and check the smallest labels on a phone.",
+          "Keep the editable project, recordings, captions and final MP4 together. Record which passages you watched and heard. If you already have footage, the editing guide covers trimming, subtitles and music."
+        ],
+        "links": [
+          {
+            "label": "Use the picture and sound checklist",
+            "href": "{repo}/blob/main/methods/REVIEW.md"
+          },
+          {
+            "label": "Edit existing footage with Codex",
+            "href": "{home}guides/how-to-edit-a-video-with-codex/"
+          }
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "heading": "如何用 Codex 制作动画视频",
+    "description": "用一段 30 秒白板动画学会用 Codex 做视频。从创建可编辑工程和写提示词开始，按实录旁白安排落笔和字幕，再检查导出的 MP4。",
+    "intro": "先试着把一张图讲明白。用下面的提示词做一段 30 秒白板动画，把关键一笔落在旁白说出答案的那一刻。保留工程，下次改一个镜头就能接着做。",
+    "caption": "白板讲解 · Does AI Help You Learn?",
+    "sections": [
+      {
+        "id": "setup",
+        "heading": "在 Codex 中打开制作工具",
+        "paragraphs": [
+          "在本地 Codex 对话里打开完整的 Codex Film Studio 仓库，或安装插件后在自己的工作目录里新建对话。两种方式都可以直接用下一节的提示词，让 Codex 准备工程。",
+          "也可以手动操作。在 macOS、Linux 或 WSL2 上选一个能放下两个文件夹的目录。白板项目需要 Python 3.11 及以上版本、venv、pip、Node.js 22 及以上版本、npm、FFmpeg 和 FFprobe。运行以下命令后，打开同级目录 first-explainer，就能编辑工程。完成分镜、绘制和渲染后才会得到 MP4。"
+        ],
+        "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py first-explainer --style whiteboard --output ../first-explainer",
+        "links": [
+          {
+            "label": "获取完整仓库",
+            "href": "{repo}"
+          },
+          {
+            "label": "查看插件安装方法和环境要求",
+            "href": "{repo}/blob/main/docs/plugin.md"
+          }
+        ]
+      },
+      {
+        "id": "prompt",
+        "heading": "一段能直接修改的 30 秒白板动画提示词",
+        "paragraphs": [
+          "替换方括号里的两处内容。比如主题填“为什么扳手的手柄越长越省力”，观众填“刚学修车的人”。如果已经建好 first-explainer，告诉 Codex 直接用这个目录。",
+          "需要一步步画图讲清原理时，先试白板。要靠人物的轮廓和动作讲故事，可以先看片库里的皮影戏。选择前看一下风格卡里的渲染器和源工程说明，有些风格提供的是素材工具，需要自己编排动作。"
+        ],
+        "example": "用 Codex Film Studio 的 whiteboard 风格，为[观众]制作一段 30 秒的 16:9 白板动画，讲清[一个概念]。使用独立工程。先画出初始状态，再改变一个条件，留时间让观众猜结果，然后揭晓。重新创作画面、中文旁白和字幕。优先使用我提供的录音，需要合成时先确认音源。检查画面、动作和声音，交付 MP4、可编辑工程及实际检查范围。",
+        "links": [
+          {
+            "label": "定制白板动画提示词",
+            "href": "{home}tools/style-finder/?style=whiteboard"
+          },
+          {
+            "label": "按题材选风格",
+            "href": "{home}guides/choose-a-film-style/"
+          },
+          {
+            "label": "观看皮影戏样片",
+            "href": "{styles[shadow-puppet]}"
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "heading": "让关键一笔跟上旁白",
+        "paragraphs": [
+          "先录好一句话，听听说到哪个词时画面应该发生变化。把最后一笔落在那个词上，再留一点时间让观众看清结果。",
+          "打开白板样片的英文字幕。第一句从 00:01.167 到 00:02.167，刚好 1 秒。第四句从 00:05.417 到 00:07.000，只有 1.583 秒。两句都装不下一个需要 2 秒的绘图动作。可以提前起笔，也可以简化图形。如果整条字幕都慢了相同的时间，整体平移一次即可。如果越往后越慢，要逐个检查剪切点。"
+        ],
+        "links": [
+          {
+            "label": "播放白板样片",
+            "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "核对英文 WebVTT 时间码",
+            "href": "{base}styles/whiteboard/studio/sound/en.vtt"
+          },
+          {
+            "label": "查看录音与旁白对齐方法",
+            "href": "{repo}/blob/main/methods/narration.md"
+          }
+        ]
+      },
+      {
+        "id": "revise",
+        "heading": "改一个镜头时保住后面的节奏",
+        "paragraphs": [
+          "在白板工作副本中，对照 content/narration.json 里的旁白条目和 src/film.mjs 里的场景代码。这是模板里的文件，线上放映版有自己的音轨和时间轴。做新主题时，旁白和图画都要重新创作。",
+          "试着让 Codex 把答案多停留 1 秒，并从紧接着的停顿里减掉 1 秒。回看这个剪切点的前后。如果原本没有停顿，就精简台词，或把后面的字幕一起顺延，再检查总时长。"
+        ],
+        "links": [
+          {
+            "label": "查看旁白数据格式",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/content/narration.json"
+          },
+          {
+            "label": "查看白板绘图代码",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
+          },
+          {
+            "label": "核对原样片的公开输入和复现范围",
+            "href": "{home}cases/whiteboard-rebuild/"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "heading": "导出 MP4 后再看一遍",
+        "paragraphs": [
+          "按正常速度，开着声音检查片头、改动过的转场和片尾。再静音看一次，试试只读字幕能不能跟上图解。制作 9:16 竖屏版时，要重新构图，并在手机上检查最小的文字。",
+          "把可编辑工程、录音、字幕和成片一起保存，记下实际看过和听过的片段。如果已经拍好了素材，可以接着看剪辑、字幕和配乐教程。"
+        ],
+        "links": [
+          {
+            "label": "查看画面与声音检查清单",
+            "href": "{repo}/blob/main/methods/REVIEW.md"
+          },
+          {
+            "label": "用 Codex 剪辑现有素材",
+            "href": "{home}guides/how-to-edit-a-video-with-codex/"
+          }
+        ]
+      }
+    ]
+  },
+  "ja": {
+    "heading": "Codex でアニメーション動画を作る方法",
+    "description": "30 秒のホワイトボード動画を例に、Codex のプロジェクト作成、プロンプト、音声に合わせた作画と字幕、MP4 の確認までを解説します。",
+    "intro": "まずは、一枚の図が変化するところを描いてみましょう。30 秒の動画を Codex に依頼し、答えを示す一筆をナレーションに合わせます。編集用ファイルを残せば、後から一つのカットを直せます。",
+    "caption": "ホワイトボード解説 · Does AI Help You Learn?",
+    "sections": [
+      {
+        "id": "setup",
+        "heading": "Codex で制作環境を開く",
+        "paragraphs": [
+          "Codex のローカルチャットで Codex Film Studio のリポジトリ全体を開きます。プラグインを導入した場合は、作業用フォルダで新しいチャットを開始します。どちらの場合も次のプロンプトで Codex に準備を任せられます。",
+          "手動で準備する場合は、macOS、Linux、WSL2 のいずれかで二つのフォルダを置ける場所から始めます。必要な環境は Python 3.11 以上、venv、pip、Node.js 22 以上、npm、FFmpeg、FFprobe です。次のコマンドで作成した first-explainer を開き、シーンを作ってレンダリングすると MP4 が得られます。"
+        ],
+        "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py first-explainer --style whiteboard --output ../first-explainer",
+        "links": [
+          {
+            "label": "リポジトリを入手する",
+            "href": "{repo}"
+          },
+          {
+            "label": "プラグインの導入と動作環境",
+            "href": "{repo}/blob/main/docs/plugin.md"
+          }
+        ]
+      },
+      {
+        "id": "prompt",
+        "heading": "30 秒のホワイトボード動画のプロンプト",
+        "paragraphs": [
+          "角括弧の二か所を、例えば「レンチの柄が長いと楽になる理由」と「整備を初めて学ぶ人」に置き換えます。すでに first-explainer を作った場合は、そのフォルダを使うように伝えます。",
+          "図を追って仕組みを学ぶならホワイトボード、登場人物の輪郭と動きで物語を伝えるなら影絵を試しましょう。各スタイルのレンダラーとソースの説明を確認してください。素材から動きを組み立てるものもあります。"
+        ],
+        "example": "Codex Film Studio の whiteboard を使い、[視聴者] に [一つの概念] を説明する 30 秒の 16:9 動画を独立したプロジェクトで制作してください。最初の状態を描き、条件を一つ変え、視聴者が結果を予想する時間を置いてから答えを示します。絵と日本語のナレーション、字幕を新しく作ります。提供した録音を優先し、合成する場合は音声の入手先を事前に確認してください。画面、動き、音声を確認し、MP4、編集用プロジェクト、実際に確認した範囲を納品してください。",
+        "links": [
+          {
+            "label": "プロンプトを調整する",
+            "href": "{home}tools/style-finder/?style=whiteboard"
+          },
+          {
+            "label": "題材ごとにスタイルを比較する",
+            "href": "{home}guides/choose-a-film-style/"
+          },
+          {
+            "label": "影絵のサンプルを見る",
+            "href": "{styles[shadow-puppet]}"
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "heading": "一筆のタイミングを声に合わせる",
+        "paragraphs": [
+          "先に一文を録音します。絵を変えるきっかけになる言葉を聞き取り、その言葉で線を描き終えます。見る人が結果を読める間を残します。",
+          "公開版の英語字幕では最初の行が 00:01.167 から 00:02.167 までの 1 秒、4 行目は 00:05.417 から 00:07.000 までの 1.583 秒です。2 秒かかる絵はどちらにも収まりません。描き始めを早めるか、線を減らします。字幕が一定時間遅れる場合はまとめて移動し、ずれが大きくなる場合はカットごとに確認します。"
+        ],
+        "links": [
+          {
+            "label": "ホワイトボード動画を再生する",
+            "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "英語 WebVTT の時刻を見る",
+            "href": "{base}styles/whiteboard/studio/sound/en.vtt"
+          },
+          {
+            "label": "ナレーションの録音と同期",
+            "href": "{repo}/blob/main/methods/narration.md"
+          }
+        ]
+      },
+      {
+        "id": "revise",
+        "heading": "前後のリズムを保ってカットを直す",
+        "paragraphs": [
+          "作業用コピーで content/narration.json のナレーションと src/film.mjs のシーンを照らし合わせます。これはテンプレートのファイルです。公開版には別の音声とタイミングがあります。新しい題材なら絵と原稿の両方を書き直します。",
+          "答えの表示を 1 秒延ばし、直後の間を 1 秒縮めるよう Codex に依頼してみましょう。編集点の前後を確認します。間がなければ台詞を短くするか、後続の字幕も移動して全体の長さを再確認します。"
+        ],
+        "links": [
+          {
+            "label": "ナレーションの形式を見る",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/content/narration.json"
+          },
+          {
+            "label": "作画コードを読む",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
+          },
+          {
+            "label": "元のサンプルの公開データと再現範囲",
+            "href": "{home}cases/whiteboard-rebuild/"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "heading": "書き出した MP4 を確認する",
+        "paragraphs": [
+          "冒頭、変更したカット、最後を音声付きで等速再生し、次に消音して字幕だけで絵を追えるか確かめます。縦長の 9:16 版では構図を調整し、スマートフォンで一番小さい文字も確認します。",
+          "プロジェクト、録音、字幕、MP4 を一緒に保存し、見た箇所と聞いた箇所を記録します。撮影済みの映像がある場合は、編集ガイドでカット、字幕、音楽の付け方を確認できます。"
+        ],
+        "links": [
+          {
+            "label": "映像と音声の確認項目",
+            "href": "{repo}/blob/main/methods/REVIEW.md"
+          },
+          {
+            "label": "Codex で撮影済みの映像を編集する",
+            "href": "{home}guides/how-to-edit-a-video-with-codex/"
+          }
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "heading": "Codex से एनिमेटेड वीडियो कैसे बनाएँ",
+    "description": "Codex से 30 सेकंड का व्हाइटबोर्ड वीडियो बनाएँ। प्रोजेक्ट और प्रॉम्प्ट से शुरुआत करें, आवाज़ के साथ चित्र और सबटाइटल मिलाएँ और एक्सपोर्ट की गई MP4 जाँचें।",
+    "intro": "एक ऐसे चित्र से शुरू करें जिसमें एक बदलाव दिखता हो। इस उदाहरण में आप Codex को 30 सेकंड के वीडियो का निर्देश देंगे और आखिरी रेखा को आवाज़ के साथ मिलाएँगे। प्रोजेक्ट सँभालकर रखने से बाद में एक सीन भी बदल सकेंगे।",
+    "caption": "व्हाइटबोर्ड वीडियो · Does AI Help You Learn?",
+    "sections": [
+      {
+        "id": "setup",
+        "heading": "Codex में फ़िल्म किट खोलें",
+        "paragraphs": [
+          "Codex की लोकल चैट में Codex Film Studio की पूरी रिपॉज़िटरी खोलें। यदि आपने प्लगइन इंस्टॉल किया है तो अपने वर्कस्पेस में नई चैट खोलें। दोनों तरीकों में आप अगले भाग का प्रॉम्प्ट देकर Codex से प्रोजेक्ट तैयार करवा सकते हैं।",
+          "खुद सेटअप करने के लिए macOS, Linux या WSL2 में ऐसी जगह से शुरू करें जहाँ दो फ़ोल्डर रख सकें। व्हाइटबोर्ड के लिए Python 3.11 या नया संस्करण, venv, pip, Node.js 22 या नया संस्करण, npm, FFmpeg और FFprobe चाहिए। इन कमांड से first-explainer नाम का फ़ोल्डर बनेगा। उसमें सीन बनाकर रेंडर करने के बाद MP4 मिलेगी।"
+        ],
+        "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py first-explainer --style whiteboard --output ../first-explainer",
+        "links": [
+          {
+            "label": "पूरी रिपॉज़िटरी पाएँ",
+            "href": "{repo}"
+          },
+          {
+            "label": "प्लगइन इंस्टॉल करने और सिस्टम की ज़रूरतें देखें",
+            "href": "{repo}/blob/main/docs/plugin.md"
+          }
+        ]
+      },
+      {
+        "id": "prompt",
+        "heading": "30 सेकंड के व्हाइटबोर्ड वीडियो का प्रॉम्प्ट",
+        "paragraphs": [
+          "कोष्ठक में दी गई दोनों बातें बदलें। उदाहरण के लिए विषय रखें “लंबे हैंडल वाले रिंच से नट खोलना आसान क्यों है” और दर्शक रखें “नए मैकेनिक”। यदि आपने first-explainer बना लिया है तो Codex से उसी फ़ोल्डर में काम करने को कहें।",
+          "किसी चित्र को एक-एक कदम समझाने के लिए व्हाइटबोर्ड चुनें। यदि पात्रों की परछाइयों और हरकतों से कहानी कहनी है तो शैडो पपेट देखें। हर शैली के कार्ड पर रेंडरर और सोर्स की जानकारी पढ़ें। कुछ शैलियों में सामग्री मिलती है और उसकी गति खुद तय करनी होती है।"
+        ],
+        "example": "Codex Film Studio की whiteboard शैली में [दर्शक] को [एक विचार] समझाने के लिए 30 सेकंड का 16:9 वीडियो अलग प्रोजेक्ट में बनाएँ। पहले शुरुआती स्थिति दिखाएँ, फिर एक चीज़ बदलें। नतीजा दिखाने से पहले दर्शक को अनुमान लगाने का समय दें। नए चित्र, हिंदी वॉइसओवर और सबटाइटल बनाएँ। मेरी दी हुई रिकॉर्डिंग का इस्तेमाल करें। आवाज़ बनानी हो तो पहले उसका स्रोत तय करें। चित्र, गति और ध्वनि जाँचें। MP4, संपादन योग्य प्रोजेक्ट और जाँच का ब्योरा दें।",
+        "links": [
+          {
+            "label": "व्हाइटबोर्ड प्रॉम्प्ट बदलें",
+            "href": "{home}tools/style-finder/?style=whiteboard"
+          },
+          {
+            "label": "विषय के हिसाब से शैलियाँ देखें",
+            "href": "{home}guides/choose-a-film-style/"
+          },
+          {
+            "label": "शैडो पपेट फ़िल्म देखें",
+            "href": "{styles[shadow-puppet]}"
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "heading": "आखिरी रेखा को आवाज़ से मिलाएँ",
+        "paragraphs": [
+          "पहले वाक्य रिकॉर्ड करें। वह शब्द सुनें जिस पर चित्र बदलना चाहिए। उसी शब्द पर रेखा पूरी करें और दर्शक को नतीजा पढ़ने का समय दें।",
+          "सार्वजनिक व्हाइटबोर्ड फ़िल्म के अंग्रेज़ी सबटाइटल में पहला वाक्य 00:01.167 से 00:02.167 तक एक सेकंड है। चौथा 00:05.417 से 00:07.000 तक 1.583 सेकंड है। दोनों में दो सेकंड का चित्र पूरा नहीं होगा। पहले बनाना शुरू करें या रेखाएँ घटाएँ। सभी सबटाइटल एक ही समय से पीछे हैं तो पूरी ट्रैक खिसकाएँ। अंतर बढ़ता जाए तो हर कट की टाइमिंग जाँचें।"
+        ],
+        "links": [
+          {
+            "label": "व्हाइटबोर्ड फ़िल्म चलाएँ",
+            "href": "{styles[whiteboard]}"
+          },
+          {
+            "label": "अंग्रेज़ी WebVTT में समय देखें",
+            "href": "{base}styles/whiteboard/studio/sound/en.vtt"
+          },
+          {
+            "label": "वॉइसओवर रिकॉर्ड करें और मिलाएँ",
+            "href": "{repo}/blob/main/methods/narration.md"
+          }
+        ]
+      },
+      {
+        "id": "revise",
+        "heading": "एक सीन बदलते समय बाकी वीडियो की लय बनाए रखें",
+        "paragraphs": [
+          "वर्किंग कॉपी में content/narration.json की पंक्तियों को src/film.mjs के सीन से मिलाएँ। ये टेम्पलेट की फ़ाइलें हैं। सार्वजनिक फ़िल्म की आवाज़ और टाइमिंग अलग हैं। नए विषय के लिए चित्र और स्क्रिप्ट दोनों बदलें।",
+          "Codex से नतीजा एक सेकंड अधिक दिखाने और उसके बाद का विराम एक सेकंड घटाने को कहें। कट के दोनों ओर देखें। विराम न हो तो वाक्य छोटा करें या बाद के सबटाइटल भी खिसकाकर कुल अवधि फिर जाँचें।"
+        ],
+        "links": [
+          {
+            "label": "नैरेशन की फ़ाइल का प्रारूप देखें",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/content/narration.json"
+          },
+          {
+            "label": "चित्र का कोड पढ़ें",
+            "href": "{repo}/blob/main/styles/whiteboard/studio/src/film.mjs"
+          },
+          {
+            "label": "मूल उदाहरण और उसे दोबारा बनाने की सीमाएँ",
+            "href": "{home}cases/whiteboard-rebuild/"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "heading": "एक्सपोर्ट की गई MP4 जाँचें",
+        "paragraphs": [
+          "शुरुआत, हर बदला हुआ कट और अंत सामान्य गति से आवाज़ के साथ देखें। फिर आवाज़ बंद करके जाँचें कि सबटाइटल से चित्र समझ आते हैं। 9:16 वीडियो के लिए फ़्रेम फिर जमाएँ और सबसे छोटे अक्षर फ़ोन पर देखें।",
+          "प्रोजेक्ट, रिकॉर्डिंग, सबटाइटल और MP4 साथ रखें। जो हिस्से देखे और सुने उनका ब्योरा लिखें। अगर शूट की हुई फ़ुटेज है तो कट, सबटाइटल और संगीत के लिए संपादन गाइड पढ़ें।"
+        ],
+        "links": [
+          {
+            "label": "चित्र और ध्वनि की जाँच सूची",
+            "href": "{repo}/blob/main/methods/REVIEW.md"
+          },
+          {
+            "label": "Codex से मौजूदा फ़ुटेज एडिट करें",
+            "href": "{home}guides/how-to-edit-a-video-with-codex/"
+          }
+        ]
+      }
+    ]
+  }
+}
