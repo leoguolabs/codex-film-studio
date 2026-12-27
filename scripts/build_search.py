@@ -858,7 +858,7 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   </div>
   <aside class="sf-composer" aria-label="{escape(c['prompt_label'])}">
     <div class="sf-preview-bar">
-      <img id="sf-preview-img" src="{escape(image)}" alt="">
+      <img id="sf-preview-img" src="{escape(style_items[0]['img'])}" alt="">
       <div class="sf-preview-overlay">
         <h2 id="sf-preview-name"></h2>
         <a id="sf-preview-link" href="{home}">{escape(c['open_style'])}</a>
