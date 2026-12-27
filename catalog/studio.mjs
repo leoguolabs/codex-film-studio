@@ -265,6 +265,8 @@ async function startDesk() {
   if (!response.ok) throw new Error('Edit sequence HTTP ' + response.status);
   const reel = await response.json();
   const entries = new Map(state.catalog.styles.map(entry => [entry.id, entry]));
+  // The desk builds its own frame records for both the film and transition strips.
+  const thumbnails = new Map(reel.cuts.map(cut => [cut.id, cut.thumbnail]));
 
   deskController = module.mountDesk(reel, cut => {
     const entry = entries.get(cut.id);
@@ -277,7 +279,7 @@ async function startDesk() {
       description: localized(entry, 'description'),
       film: localized(sample ?? film ?? entry, 'title') ?? '',
       poster: assetURL(poster),
-      thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(cut.thumbnail ?? poster),
+      thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(thumbnails.get(cut.id) ?? poster),
       href: page && pageURL(page),
     };
   }, t, entries, localEdition()?.sequence);

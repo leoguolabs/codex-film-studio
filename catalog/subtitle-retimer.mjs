@@ -277,7 +277,7 @@ function mountEditor(editor) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   });
   read(source.value);
-  editor.hidden = false;
+  editor.removeAttribute('inert');
 }
 
 if (typeof document !== 'undefined') {

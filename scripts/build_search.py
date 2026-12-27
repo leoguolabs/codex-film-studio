@@ -1010,6 +1010,7 @@ def render_subtitle_retimer(base, prefix, lang, date, revision, copy):
     sample = (f"1\n00:00:00,467 --> 00:00:03,533\n{copy['sample'][0]}\n\n"
               f"2\n00:00:03,733 --> 00:00:06,000\n{copy['sample'][1]}\n")
     messages = escape(json.dumps(copy['messages'], ensure_ascii=False), quote=True)
+    sample_summary = copy['messages']['summary'].format(format='SRT', count=2, removed=0, clipped=0)
     lessons = ''.join(f'<section><h2>{escape(question)}</h2><p>{escape(answer)}</p></section>'
                       for question, answer in copy['lessons'])
     label = {key: escape(value) for key, value in copy.items() if isinstance(value, str)}
@@ -1017,7 +1018,7 @@ def render_subtitle_retimer(base, prefix, lang, date, revision, copy):
 <h1>{label['heading']}</h1><p>{label['intro']}</p>
 </header>
 <noscript><p>{label['noscript']}</p></noscript>
-<div class="rt-workbench" id="retimer" data-messages="{messages}" hidden>
+<div class="rt-workbench" id="retimer" data-messages="{messages}" inert>
   <section class="rt-source">
     <div class="rt-source-head">
       <label for="rt-source">{label['label']}</label>
@@ -1048,12 +1049,12 @@ def render_subtitle_retimer(base, prefix, lang, date, revision, copy):
       <label for="rt-point">{label['preview']}</label>
       <select id="rt-point"><option value="first">{label['first']}</option><option value="last">{label['last']}</option></select>
     </div>
-    <div class="rt-row"><span>{label['before']}</span><output id="rt-before"></output></div>
+    <div class="rt-row"><span>{label['before']}</span><output id="rt-before">00:00:00,467 → 00:00:03,533</output></div>
     <div class="rt-line" aria-hidden="true"><i id="rt-old"></i></div>
-    <div class="rt-row"><span>{label['after']}</span><output id="rt-after"></output></div>
+    <div class="rt-row"><span>{label['after']}</span><output id="rt-after">00:00:00,067 → 00:00:03,133</output></div>
     <div class="rt-line" aria-hidden="true"><i id="rt-new"></i></div>
-    <p id="rt-status" role="status" aria-live="polite"></p>
-    <button type="button" id="rt-download" disabled>{label['download']} <span id="rt-format"></span></button>
+    <p id="rt-status" role="status" aria-live="polite">{escape(sample_summary)}</p>
+    <button type="button" id="rt-download" disabled>{label['download']} <span id="rt-format">SRT</span></button>
   </section>
   <details class="rt-output">
     <summary>{label['output']}</summary>

@@ -191,6 +191,10 @@ class SearchTests(unittest.TestCase):
                 editor = Document((out / prefix / 'tools/srt-subtitle-retimer/index.html').read_text())
                 self.assertTrue(editor.attrs('link', rel='canonical', href=retimer))
                 self.assertTrue(editor.attrs('script', src='/studio/catalog/subtitle-retimer.mjs?v=test-revision'))
+                workbench, = editor.attrs('div', id='retimer')
+                self.assertIn('inert', workbench)
+                self.assertNotIn('hidden', workbench)
+                self.assertIn('00:00:00,067 → 00:00:03,133', editor.text)
                 self.assertTrue(editor.attrs('a', href=home + 'guides/how-to-edit-a-video-with-codex/#subtitles'))
     def test_new_styles_are_discoverable_before_editorial_grouping(self):
         catalog = json.loads((ROOT / 'styles.json').read_text())

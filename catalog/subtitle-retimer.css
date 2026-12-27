@@ -16,11 +16,17 @@
   font-size: clamp(16px, 1.45vw, 19px);
   margin: 0;
 }
-.rt-workbench:not([hidden]) {
+.rt-workbench {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   border-block: 1px solid var(--line);
   background: var(--panel);
+}
+.rt-workbench[inert] {
+  opacity: .75;
+}
+@media (scripting: none) {
+  .rt-workbench[inert] { display: none; }
 }
 .rt-source, .rt-adjust, .rt-output {
   min-width: 0;
@@ -234,7 +240,7 @@
   font-size: 13px;
 }
 @media (max-width: 860px) {
-  .rt-workbench:not([hidden]) {
+  .rt-workbench {
     grid-template-columns: minmax(0, 1fr);
   }
   .rt-source {
