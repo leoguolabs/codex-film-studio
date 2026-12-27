@@ -1,6 +1,6 @@
 # LiDAR Survey · 点云测绘
 
-[The Height of a Forest](https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=en) · [一片森林的高度](https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=zh)
+[The Height of a Forest](https://codexfilmstudio.top/styles/lidar-survey/showcase/) · [一片森林的高度](https://codexfilmstudio.top/styles/lidar-survey/showcase/?lang=zh)
 
 The [style guide](STYLE.md) covers measured returns, canopy peeling, a surface
 reveal, anchored sections, camera movement and sound. The [starter](starter/)

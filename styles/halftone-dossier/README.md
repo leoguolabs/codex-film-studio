@@ -3,7 +3,7 @@
 Warm paper, spot-ink dots, offset headlines and physical stamps turn a story into
 a sequence of exhibits.
 
-[The Coffee Case](https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=en) · [消失的咖啡时间案](https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=zh)
+[The Coffee Case](https://codexfilmstudio.top/styles/halftone-dossier/showcase/) · [消失的咖啡时间案](https://codexfilmstudio.top/styles/halftone-dossier/showcase/?lang=zh)
 
 Status: **renderer-ready**. The scene renderer draws screened spot-ink shapes and timed stamp impressions. Use the [blank timeline](starter/content/production.json) and [layer guide](starter/README.md) to compose a new subject. The sample credits document the published film's review scope.
 

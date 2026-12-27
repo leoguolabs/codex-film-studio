@@ -1,6 +1,6 @@
 # Drawing a new chart
 
-[The Tidal Throat](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en) · [潮水的咽喉](https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=zh)
+[The Tidal Throat](https://codexfilmstudio.top/styles/streamline-atlas/showcase/) · [潮水的咽喉](https://codexfilmstudio.top/styles/streamline-atlas/showcase/?lang=zh)
 
 Use Python 3.11 and the packages in requirements.txt. Supply your own scene.py with FPS, FRAMES and picture(t), which returns a PIL RGB image. Place your authored or sourced terrain and velocity data in the production. For a flat map use a north-up uint8 RGB array and its (west,south,east,north) bounds in consistent planar units. A few thousand pixels across preserves shore detail. Use layered contours, hatching and fine double coastlines.
 

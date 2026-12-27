@@ -4,6 +4,6 @@ Use the registered style ID `spy-titles` to create an independent production. Th
 
 Draw each new cast and location in the new production. Its [starter instructions](starter/README.md) describe the scene API, voice files, score notation and render commands. The [provenance record](PROVENANCE.md) identifies the visual reference and font licences.
 
-[The Lost Downbeat](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en) · [消失的强拍](https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=zh)
+[The Lost Downbeat](https://codexfilmstudio.top/styles/spy-titles/showcase/) · [消失的强拍](https://codexfilmstudio.top/styles/spy-titles/showcase/?lang=zh)
 
 [Sound method](starter/SOUND.md)

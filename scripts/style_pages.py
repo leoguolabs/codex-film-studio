@@ -4,7 +4,7 @@ from html import escape
 import re
 from urllib.parse import quote
 
-from update_style_index import style_page
+from update_style_index import page_path, style_page
 
 REPO = 'https://github.com/leoguolabs/codex-film-studio'
 NOTES_LABELS = {
@@ -45,10 +45,7 @@ def style_route(style, lang):
     if not page or page.get('access') == 'local':
         directory = '' if lang == 'en' else lang.lower() + '/'
         return directory + '?style=' + quote(style['id']) + '#library'
-    path = page['page'].removesuffix('index.html')
-    query = '' if lang == 'en' else f'?lang={lang}'
-    anchor = '#' + quote(page['anchor'], safe='') if page.get('anchor') else ''
-    return f'{path}{query}{anchor}'
+    return page_path(page, lang)
 
 
 def add_style_notes(source, style, content, prefix, revision='', related=None, include_guides=True,

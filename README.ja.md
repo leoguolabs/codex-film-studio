@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | **日本語** | [हिन्दी](README.hi.md)
 
-[![スタイルライブラリ](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/ja/)
+[![スタイルライブラリ](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://codexfilmstudio.top/ja/)
 [![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)
 [![コードライセンス](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![メディアライセンス](https://img.shields.io/badge/media-CC%20BY%204.0-green)](MEDIA-LICENSE.md)
@@ -20,10 +20,10 @@ https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
 
 <p>
   <strong>『句点』（The Full Stop）</strong> — <em>ひとつの点、76の画風。</em>（全 76 スタイルをコードで描いた 108 秒プロモーション短編）<br>
-  <a href="https://leoguolabs.github.io/codex-film-studio/ja/#premiere"><strong>▶ 1080p プレミア上映を観る（日本語字幕対応）</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 をダウンロード</a>
+  <a href="https://codexfilmstudio.top/ja/#premiere"><strong>▶ 1080p プレミア上映を観る（日本語字幕対応）</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 をダウンロード</a>
 </p>
 
-[**カテゴリ別にスタイルを見る**](#スタイル一覧) · [**▶ オンライン・スタイルライブラリを開く**](https://leoguolabs.github.io/codex-film-studio/ja/) · [**🎬 ホワイトボード制作解説を見る**](https://leoguolabs.github.io/codex-film-studio/ja/cases/whiteboard-rebuild/) · [**🤝 新しいスタイルをコントリビュート**](CONTRIBUTING.md)
+[**カテゴリ別にスタイルを見る**](#スタイル一覧) · [**▶ オンライン・スタイルライブラリを開く**](https://codexfilmstudio.top/ja/) · [**🎬 ホワイトボード制作解説を見る**](https://codexfilmstudio.top/ja/cases/whiteboard-rebuild/) · [**🤝 新しいスタイルをコントリビュート**](CONTRIBUTING.md)
 
 </div>
 
@@ -33,7 +33,7 @@ Codex やお手元のコーディングエージェントに、「滑車の仕�
 
 これはブラックボックス型の AI 動画生成モデルでは**ありません**。すべてのフレーム、カメラワーク、字幕、効果音のタイミングが単一のタイムライン上でコードによって駆動されるため、文字は常に鮮明で、音と絵の同期もずれません。後から特定のセリフ1行、図解1枚、間の取り方だけをピンポイントで修正させることも簡単です。
 
-すでに実写の撮影素材をお持ちの場合は、[用途に合った動画編集ソフトの選び方](https://leoguolabs.github.io/codex-film-studio/ja/guides/choose-video-editing-software/) や [Codex で実写動画をカット編集・字幕付け・BGM ミックスする方法](https://leoguolabs.github.io/codex-film-studio/ja/guides/how-to-edit-a-video-with-codex/) のガイドもご覧ください。
+すでに実写の撮影素材をお持ちの場合は、[用途に合った動画編集ソフトの選び方](https://codexfilmstudio.top/ja/guides/choose-video-editing-software/) や [Codex で実写動画をカット編集・字幕付け・BGM ミックスする方法](https://codexfilmstudio.top/ja/guides/how-to-edit-a-video-with-codex/) のガイドもご覧ください。
 
 ## 最新アップデート
 
@@ -41,9 +41,9 @@ Codex やお手元のコーディングエージェントに、「滑車の仕�
 > ### 🎬 映像スタイルと Codex プラグイン同梱パッケージャー
 > [スタイル一覧](#スタイル一覧)から、ホワイトボード解説、孔版印刷アニメーション、セルアニメなどの制作キットを探せます。ローカル Codex プラグインをワンステップで生成するパッケージャーも同梱しています。
 
-- **プレミア公開：[*『句点』（The Full Stop）*](https://leoguolabs.github.io/codex-film-studio/ja/#premiere)** · 赤い句点がスクリーンへ飛び出し、108 秒で全 76 の映像スタイルを旅するプロモーション短編。上のプレーヤーでそのまま再生できるほか、[オンライン上映ページ](https://leoguolabs.github.io/codex-film-studio/ja/#premiere)では日本語字幕付きの 1080p 本編を鑑賞できます。
-- 各スタイルで短編を一本ずつ紹介しています。まずは[『Slipnote・消えた一拍』](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=ja#screening)、[『列の先頭』](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=ja#screening)、[『わずかな差』](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=ja#screening)からどうぞ。
-- **新しい試写室とスタイルを追加** · [*エマルジョン・ニードル（フィルム直彫り）*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=ja)（`scratch-film`）、[*銀塩ダブルエクスポージャー*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=ja)（`double-exposure`）、[*ミッドナイト・キーノート*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=ja)（`dark-keynote`）を公開。フレーム単位のフォーリー音響とオンラインプレビューを備えています。
+- **プレミア公開：[*『句点』（The Full Stop）*](https://codexfilmstudio.top/ja/#premiere)** · 赤い句点がスクリーンへ飛び出し、108 秒で全 76 の映像スタイルを旅するプロモーション短編。上のプレーヤーでそのまま再生できるほか、[オンライン上映ページ](https://codexfilmstudio.top/ja/#premiere)では日本語字幕付きの 1080p 本編を鑑賞できます。
+- 各スタイルで短編を一本ずつ紹介しています。まずは[『Slipnote・消えた一拍』](https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=ja#screening)、[『列の先頭』](https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=ja#screening)、[『わずかな差』](https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=ja#screening)からどうぞ。
+- **新しい試写室とスタイルを追加** · [*エマルジョン・ニードル（フィルム直彫り）*](https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=ja)（`scratch-film`）、[*銀塩ダブルエクスポージャー*](https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=ja)（`double-exposure`）、[*ミッドナイト・キーノート*](https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=ja)（`dark-keynote`）を公開。フレーム単位のフォーリー音響とオンラインプレビューを備えています。
 - **統一されたプロジェクト操作コマンド** · 生成される各プロジェクトに `doctor`、`check`、`preview`、`build`、`verify`、`serve` スクリプトを標準装備。
 - **明確な機能・再現範囲ラベル** · 各スタイルにシーンレンダラー、公開サンプル映像、元ソースバンドルの有無を明記しています（[一覧表を見る](styles/README.md#capabilities--能力与网页)）。
 
@@ -118,36 +118,36 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=ja"><img src="docs/readme/motion/caption-news.gif" alt="字幕ニュース — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/caption-news/showcase/?lang=ja"><img src="docs/readme/motion/caption-news.gif" alt="字幕ニュース — サンプル映像プレビュー" width="240"></a><br>
 <strong>字幕ニュース</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=ja#screening">▶ 今週のテクノロジーとAI</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/caption-news/showcase/?lang=ja#screening">▶ 今週のテクノロジーとAI</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=ja"><img src="docs/readme/motion/newsreel.gif" alt="ニュース映画 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/newsreel/showcase/?lang=ja"><img src="docs/readme/motion/newsreel.gif" alt="ニュース映画 — サンプル映像プレビュー" width="240"></a><br>
 <strong>ニュース映画</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=ja#screening">▶ 週末のからくり</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/newsreel/showcase/?lang=ja#screening">▶ 週末のからくり</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=ja"><img src="docs/readme/motion/countdown.gif" alt="ライブ・カウントダウン分割画面 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/countdown/showcase/?lang=ja"><img src="docs/readme/motion/countdown.gif" alt="ライブ・カウントダウン分割画面 — サンプル映像プレビュー" width="240"></a><br>
 <strong>ライブ・カウントダウン分割画面</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=ja#screening">▶ 最後の滑走路</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/countdown/showcase/?lang=ja#screening">▶ 最後の滑走路</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=ja"><img src="docs/readme/motion/city-symphony.gif" alt="都市交響曲 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/city-symphony/showcase/?lang=ja"><img src="docs/readme/motion/city-symphony.gif" alt="都市交響曲 — サンプル映像プレビュー" width="240"></a><br>
 <strong>都市交響曲</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=ja#screening">▶ 西の門、ゴールデンゲート</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/city-symphony/showcase/?lang=ja#screening">▶ 西の門、ゴールデンゲート</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=ja"><img src="docs/readme/motion/visual-investigation.gif" alt="ビジュアル調査報道 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/?lang=ja"><img src="docs/readme/motion/visual-investigation.gif" alt="ビジュアル調査報道 — サンプル映像プレビュー" width="240"></a><br>
 <strong>ビジュアル調査報道</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=ja#screening">▶ 39秒</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/?lang=ja#screening">▶ 39秒</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=ja"><img src="docs/readme/motion/telestrator.gif" alt="スポーツ・テレストレーター（戦術ボード） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/telestrator/showcase/?lang=ja"><img src="docs/readme/motion/telestrator.gif" alt="スポーツ・テレストレーター（戦術ボード） — サンプル映像プレビュー" width="240"></a><br>
 <strong>スポーツ・テレストレーター（戦術ボード）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=ja#screening">▶ 逆を突く</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/telestrator/showcase/?lang=ja#screening">▶ 逆を突く</a></sub>
 </td>
 </tr>
 </table>
@@ -157,43 +157,43 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=ja"><img src="docs/readme/motion/watercolor.gif" alt="水彩フィールドジャーナル — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/watercolor/showcase/?lang=ja"><img src="docs/readme/motion/watercolor.gif" alt="水彩フィールドジャーナル — サンプル映像プレビュー" width="240"></a><br>
 <strong>水彩フィールドジャーナル</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=ja#screening">▶ 雨粒の乗客</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/watercolor/showcase/?lang=ja#screening">▶ 雨粒の乗客</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=ja"><img src="docs/readme/motion/impasto.gif" alt="インパスト厚塗り油彩 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/impasto/showcase/?lang=ja"><img src="docs/readme/motion/impasto.gif" alt="インパスト厚塗り油彩 — サンプル映像プレビュー" width="240"></a><br>
 <strong>インパスト厚塗り油彩</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=ja#screening">▶ 最終の渡し舟</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/impasto/showcase/?lang=ja#screening">▶ 最終の渡し舟</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=ja"><img src="docs/readme/motion/urban-sketch.gif" alt="アーバンスケッチ・ペンと淡彩 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/?lang=ja"><img src="docs/readme/motion/urban-sketch.gif" alt="アーバンスケッチ・ペンと淡彩 — サンプル映像プレビュー" width="240"></a><br>
 <strong>アーバンスケッチ・ペンと淡彩</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=ja#screening">▶ パンの昇降機</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/?lang=ja#screening">▶ パンの昇降機</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=ja"><img src="docs/readme/motion/colored-pencil.gif" alt="色鉛筆サイエンス図解 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/?lang=ja"><img src="docs/readme/motion/colored-pencil.gif" alt="色鉛筆サイエンス図解 — サンプル映像プレビュー" width="240"></a><br>
 <strong>色鉛筆サイエンス図解</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=ja#screening">▶ 雨上がりの松ぼっくり</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/?lang=ja#screening">▶ 雨上がりの松ぼっくり</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=ja"><img src="docs/readme/motion/luminous-worlds.gif" alt="ルミナス・ワールド — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/?lang=ja"><img src="docs/readme/motion/luminous-worlds.gif" alt="ルミナス・ワールド — サンプル映像プレビュー" width="240"></a><br>
 <strong>ルミナス・ワールド</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=ja#screening">▶ 眠る世界</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/?lang=ja#screening">▶ 眠る世界</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=ja"><img src="docs/readme/motion/vivid-science.gif" alt="ビビッド・サイエンス — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vivid-science/showcase/?lang=ja"><img src="docs/readme/motion/vivid-science.gif" alt="ビビッド・サイエンス — サンプル映像プレビュー" width="240"></a><br>
 <strong>ビビッド・サイエンス</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=ja#screening">▶ 海の夜勤</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vivid-science/showcase/?lang=ja#screening">▶ 海の夜勤</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=ja"><img src="docs/readme/motion/firefly-pointillism.gif" alt="ファイアフライ・ノクターン（蛍火点描） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/?lang=ja"><img src="docs/readme/motion/firefly-pointillism.gif" alt="ファイアフライ・ノクターン（蛍火点描） — サンプル映像プレビュー" width="240"></a><br>
 <strong>ファイアフライ・ノクターン（蛍火点描）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=ja#screening">▶ 夜の郵袋受け取り</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/?lang=ja#screening">▶ 夜の郵袋受け取り</a></sub>
 </td>
 </tr>
 </table>
@@ -203,31 +203,31 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=ja#screening"><img src="docs/readme/motion/whiteboard.gif" alt="ホワイトボード解説 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/whiteboard/studio/?lang=ja#screening"><img src="docs/readme/motion/whiteboard.gif" alt="ホワイトボード解説 — サンプル映像プレビュー" width="240"></a><br>
 <strong>ホワイトボード解説</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=ja#screening">▶ AIは学びを助ける？</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/whiteboard/studio/?lang=ja#screening">▶ AIは学びを助ける？</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=ja"><img src="docs/readme/motion/marker-paper.gif" alt="紙とマーカーの速写 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/marker-paper/showcase/?lang=ja"><img src="docs/readme/motion/marker-paper.gif" alt="紙とマーカーの速写 — サンプル映像プレビュー" width="240"></a><br>
 <strong>紙とマーカーの速写</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=ja#screening">▶ どっちのピザが多い？</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/marker-paper/showcase/?lang=ja#screening">▶ どっちのピザが多い？</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=ja"><img src="docs/readme/motion/ipad-sketch.gif" alt="タブレット・スケッチ解説 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/?lang=ja"><img src="docs/readme/motion/ipad-sketch.gif" alt="タブレット・スケッチ解説 — サンプル映像プレビュー" width="240"></a><br>
 <strong>タブレット・スケッチ解説</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=ja#screening">▶ 地面までの長い旅</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/?lang=ja#screening">▶ 地面までの長い旅</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=ja"><img src="docs/readme/motion/sketchnote.gif" alt="スケッチノート（図解ノート） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sketchnote/showcase/?lang=ja"><img src="docs/readme/motion/sketchnote.gif" alt="スケッチノート（図解ノート） — サンプル映像プレビュー" width="240"></a><br>
 <strong>スケッチノート（図解ノート）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=ja#screening">▶ ポップコーンの粒の中</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sketchnote/showcase/?lang=ja#screening">▶ ポップコーンの粒の中</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=ja"><img src="docs/readme/motion/stick-explainer.gif" alt="棒人間エクスプレイナー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/?lang=ja"><img src="docs/readme/motion/stick-explainer.gif" alt="棒人間エクスプレイナー — サンプル映像プレビュー" width="240"></a><br>
 <strong>棒人間エクスプレイナー</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=ja#screening">▶ 真ん中は誰？</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/?lang=ja#screening">▶ 真ん中は誰？</a></sub>
 </td>
 </tr>
 </table>
@@ -237,43 +237,43 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=ja"><img src="docs/readme/motion/ink-wash.gif" alt="宣紙水墨画 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ink-wash/showcase/?lang=ja"><img src="docs/readme/motion/ink-wash.gif" alt="宣紙水墨画 — サンプル映像プレビュー" width="240"></a><br>
 <strong>宣紙水墨画</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=ja#screening">▶ ひとくちの月</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ink-wash/showcase/?lang=ja#screening">▶ ひとくちの月</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=ja"><img src="docs/readme/motion/shadow-puppet.gif" alt="灯下の影絵芝居 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/?lang=ja"><img src="docs/readme/motion/shadow-puppet.gif" alt="灯下の影絵芝居 — サンプル映像プレビュー" width="240"></a><br>
 <strong>灯下の影絵芝居</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=ja#screening">▶ 鐘が鳴る前に</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/?lang=ja#screening">▶ 鐘が鳴る前に</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=ja"><img src="docs/readme/motion/papercut-red.gif" alt="朱色の切り紙（剪紙） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/papercut-red/showcase/?lang=ja"><img src="docs/readme/motion/papercut-red.gif" alt="朱色の切り紙（剪紙） — サンプル映像プレビュー" width="240"></a><br>
 <strong>朱色の切り紙（剪紙）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=ja#screening">▶ 風の二本のしっぽ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/papercut-red/showcase/?lang=ja#screening">▶ 風の二本のしっぽ</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=ja"><img src="docs/readme/motion/paper-lantern.gif" alt="ペーパー・ライトボックス — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/?lang=ja"><img src="docs/readme/motion/paper-lantern.gif" alt="ペーパー・ライトボックス — サンプル映像プレビュー" width="240"></a><br>
 <strong>ペーパー・ライトボックス</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=ja#screening">▶ 霧の中の鐘</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/?lang=ja#screening">▶ 霧の中の鐘</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=ja"><img src="docs/readme/motion/stained-glass.gif" alt="ステンドグラス — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stained-glass/showcase/?lang=ja"><img src="docs/readme/motion/stained-glass.gif" alt="ステンドグラス — サンプル映像プレビュー" width="240"></a><br>
 <strong>ステンドグラス</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=ja#screening">▶ 潮の中の月</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stained-glass/showcase/?lang=ja#screening">▶ 潮の中の月</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=ja"><img src="docs/readme/motion/gilded-miniature.gif" alt="金箔ミニアチュール細密画 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/?lang=ja"><img src="docs/readme/motion/gilded-miniature.gif" alt="金箔ミニアチュール細密画 — サンプル映像プレビュー" width="240"></a><br>
 <strong>金箔ミニアチュール細密画</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=ja#screening">▶ サギが見つけた留めピン</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/?lang=ja#screening">▶ サギが見つけた留めピン</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=ja"><img src="docs/readme/motion/illuminated-folktale.gif" alt="彩飾写本フォークテイル — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/?lang=ja"><img src="docs/readme/motion/illuminated-folktale.gif" alt="彩飾写本フォークテイル — サンプル映像プレビュー" width="240"></a><br>
 <strong>彩飾写本フォークテイル</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=ja#screening">▶ 潮の下の鐘</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/?lang=ja#screening">▶ 潮の下の鐘</a></sub>
 </td>
 </tr>
 </table>
@@ -283,53 +283,53 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=ja"><img src="docs/readme/motion/woodcut.gif" alt="簀の目紙の木版画 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/woodcut/showcase/?lang=ja"><img src="docs/readme/motion/woodcut.gif" alt="簀の目紙の木版画 — サンプル映像プレビュー" width="240"></a><br>
 <strong>簀の目紙の木版画</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=ja#screening">▶ 海風に立つ灯芯</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/woodcut/showcase/?lang=ja#screening">▶ 海風に立つ灯芯</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=ja"><img src="docs/readme/motion/ukiyoe.gif" alt="浮世絵木版画 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/?lang=ja"><img src="docs/readme/motion/ukiyoe.gif" alt="浮世絵木版画 — サンプル映像プレビュー" width="240"></a><br>
 <strong>浮世絵木版画</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=ja#screening">▶ 四つ目の角</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/?lang=ja#screening">▶ 四つ目の角</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=ja"><img src="docs/readme/motion/copperplate.gif" alt="銅版画ナチュラルヒストリー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copperplate/showcase/?lang=ja"><img src="docs/readme/motion/copperplate.gif" alt="銅版画ナチュラルヒストリー — サンプル映像プレビュー" width="240"></a><br>
 <strong>銅版画ナチュラルヒストリー</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=ja#screening">▶ カエデの翼果・図版 IX</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copperplate/showcase/?lang=ja#screening">▶ カエデの翼果・図版 IX</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=ja"><img src="docs/readme/motion/risograph.gif" alt="リソグラフ孔版印刷 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/risograph/showcase/?lang=ja"><img src="docs/readme/motion/risograph.gif" alt="リソグラフ孔版印刷 — サンプル映像プレビュー" width="240"></a><br>
 <strong>リソグラフ孔版印刷</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=ja#screening">▶ もうひとまわり</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/risograph/showcase/?lang=ja#screening">▶ もうひとまわり</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=ja"><img src="docs/readme/motion/silkscreen-poster.gif" alt="シルクスクリーン旅行ポスター — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/?lang=ja"><img src="docs/readme/motion/silkscreen-poster.gif" alt="シルクスクリーン旅行ポスター — サンプル映像プレビュー" width="240"></a><br>
 <strong>シルクスクリーン旅行ポスター</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=ja#screening">▶ 水の階段</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/?lang=ja#screening">▶ 水の階段</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=ja"><img src="docs/readme/motion/pop-art.gif" alt="ポップアート・シルクスクリーン — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pop-art/showcase/?lang=ja"><img src="docs/readme/motion/pop-art.gif" alt="ポップアート・シルクスクリーン — サンプル映像プレビュー" width="240"></a><br>
 <strong>ポップアート・シルクスクリーン</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=ja#screening">▶ ひと押し</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pop-art/showcase/?lang=ja#screening">▶ ひと押し</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=ja"><img src="docs/readme/motion/halftone-dossier.gif" alt="ハーフトーン調査ファイル — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/?lang=ja"><img src="docs/readme/motion/halftone-dossier.gif" alt="ハーフトーン調査ファイル — サンプル映像プレビュー" width="240"></a><br>
 <strong>ハーフトーン調査ファイル</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=ja#screening">▶ 消えたコーヒー休憩事件</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/?lang=ja#screening">▶ 消えたコーヒー休憩事件</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja"><img src="docs/readme/motion/art-collage.gif" alt="アートコラージュ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-collage/showcase/?lang=ja"><img src="docs/readme/motion/art-collage.gif" alt="アートコラージュ — サンプル映像プレビュー" width="240"></a><br>
 <strong>アートコラージュ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=ja#screening">▶ AIで学べる？ それとも課題が終わるだけ？</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-collage/showcase/?lang=ja#screening">▶ AIで学べる？ それとも課題が終わるだけ？</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=ja"><img src="docs/readme/motion/vintage-collage.gif" alt="ヴィンテージ銅版画コラージュ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/?lang=ja"><img src="docs/readme/motion/vintage-collage.gif" alt="ヴィンテージ銅版画コラージュ — サンプル映像プレビュー" width="240"></a><br>
 <strong>ヴィンテージ銅版画コラージュ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=ja#screening">▶ 四つのひづめが浮く瞬間</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/?lang=ja#screening">▶ 四つのひづめが浮く瞬間</a></sub>
 </td>
 </tr>
 </table>
@@ -339,36 +339,36 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=ja"><img src="docs/readme/motion/art-deco.gif" alt="アール・デコ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-deco/showcase/?lang=ja"><img src="docs/readme/motion/art-deco.gif" alt="アール・デコ — サンプル映像プレビュー" width="240"></a><br>
 <strong>アール・デコ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=ja#screening">▶ 最後の周波数</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-deco/showcase/?lang=ja#screening">▶ 最後の周波数</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=ja"><img src="docs/readme/motion/spy-titles.gif" alt="切り紙スパイ映画タイトル — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/spy-titles/showcase/?lang=ja"><img src="docs/readme/motion/spy-titles.gif" alt="切り紙スパイ映画タイトル — サンプル映像プレビュー" width="240"></a><br>
 <strong>切り紙スパイ映画タイトル</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=ja#screening">▶ 消えた一拍目</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/spy-titles/showcase/?lang=ja#screening">▶ 消えた一拍目</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=ja"><img src="docs/readme/motion/pictogram-motion.gif" alt="ピクトグラム・モーション — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/?lang=ja"><img src="docs/readme/motion/pictogram-motion.gif" alt="ピクトグラム・モーション — サンプル映像プレビュー" width="240"></a><br>
 <strong>ピクトグラム・モーション</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=ja#screening">▶ 最後の集荷</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/?lang=ja#screening">▶ 最後の集荷</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=ja"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="バウハウス幾何 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/?lang=ja"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="バウハウス幾何 — サンプル映像プレビュー" width="240"></a><br>
 <strong>バウハウス幾何</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=ja#screening">▶ 面積が2倍の正方形</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/?lang=ja#screening">▶ 面積が2倍の正方形</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=ja"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="シルエット・リズム — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/?lang=ja"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="シルエット・リズム — サンプル映像プレビュー" width="240"></a><br>
 <strong>シルエット・リズム</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=ja#screening">▶ ちょっとひと助け</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/?lang=ja#screening">▶ ちょっとひと助け</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=ja"><img src="docs/readme/motion/scale-zoom.gif" alt="スケール・ズーム — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/?lang=ja"><img src="docs/readme/motion/scale-zoom.gif" alt="スケール・ズーム — サンプル映像プレビュー" width="240"></a><br>
 <strong>スケール・ズーム</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=ja#screening">▶ 土星の環の氷</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/?lang=ja#screening">▶ 土星の環の氷</a></sub>
 </td>
 </tr>
 </table>
@@ -378,48 +378,48 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=ja"><img src="docs/readme/motion/blueprint.gif" alt="サイアノタイプ青写真製図室 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/blueprint/showcase/?lang=ja"><img src="docs/readme/motion/blueprint.gif" alt="サイアノタイプ青写真製図室 — サンプル映像プレビュー" width="240"></a><br>
 <strong>サイアノタイプ青写真製図室</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=ja#screening">▶ 蛾を刻むプレス機</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/blueprint/showcase/?lang=ja#screening">▶ 蛾を刻むプレス機</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=ja"><img src="docs/readme/motion/line-cutaway.gif" alt="線画カットアウェイ断面図 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/?lang=ja"><img src="docs/readme/motion/line-cutaway.gif" alt="線画カットアウェイ断面図 — サンプル映像プレビュー" width="240"></a><br>
 <strong>線画カットアウェイ断面図</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=ja#screening">▶ ボール式逆止弁</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/?lang=ja#screening">▶ ボール式逆止弁</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=ja"><img src="docs/readme/motion/exploded-teardown.gif" alt="分解図ティアダウン — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/?lang=ja"><img src="docs/readme/motion/exploded-teardown.gif" alt="分解図ティアダウン — サンプル映像プレビュー" width="240"></a><br>
 <strong>分解図ティアダウン</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=ja#screening">▶ 撮像衛星の中へ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/?lang=ja#screening">▶ 撮像衛星の中へ</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=ja"><img src="docs/readme/motion/precise-mechanism.gif" alt="メカニズム・アトラス（分色機構図譜） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/?lang=ja"><img src="docs/readme/motion/precise-mechanism.gif" alt="メカニズム・アトラス（分色機構図譜） — サンプル映像プレビュー" width="240"></a><br>
 <strong>メカニズム・アトラス（分色機構図譜）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=ja#screening">▶ 静止するひとコマ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/?lang=ja#screening">▶ 静止するひとコマ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=ja"><img src="docs/readme/motion/foldout-manual.gif" alt="折り畳み組立マニュアル — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/?lang=ja"><img src="docs/readme/motion/foldout-manual.gif" alt="折り畳み組立マニュアル — サンプル映像プレビュー" width="240"></a><br>
 <strong>折り畳み組立マニュアル</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=ja#screening">▶ お弁当のスズメたち</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/?lang=ja#screening">▶ お弁当のスズメたち</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=ja"><img src="docs/readme/motion/pen-plotter.gif" alt="ランプの下のペンプロッター — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/?lang=ja"><img src="docs/readme/motion/pen-plotter.gif" alt="ランプの下のペンプロッター — サンプル映像プレビュー" width="240"></a><br>
 <strong>ランプの下のペンプロッター</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=ja#screening">▶ 二つの波紋の間の静けさ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/?lang=ja#screening">▶ 二つの波紋の間の静けさ</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=ja"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="工場カットアウェイ劇場 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/?lang=ja"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="工場カットアウェイ劇場 — サンプル映像プレビュー" width="240"></a><br>
 <strong>工場カットアウェイ劇場</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=ja#screening">▶ ぜんまい仕掛けの楽団</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/?lang=ja#screening">▶ ぜんまい仕掛けの楽団</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=ja"><img src="docs/readme/motion/copper-signal.gif" alt="カッパー・シグナル（基板回路ドキュメンタリー） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copper-signal/showcase/?lang=ja"><img src="docs/readme/motion/copper-signal.gif" alt="カッパー・シグナル（基板回路ドキュメンタリー） — サンプル映像プレビュー" width="240"></a><br>
 <strong>カッパー・シグナル（基板回路ドキュメンタリー）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=ja#screening">▶ エコーの帰り道</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copper-signal/showcase/?lang=ja#screening">▶ エコーの帰り道</a></sub>
 </td>
 </tr>
 </table>
@@ -429,36 +429,36 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=ja"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="ミッドセンチュリー・カートゥーン — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/?lang=ja"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="ミッドセンチュリー・カートゥーン — サンプル映像プレビュー" width="240"></a><br>
 <strong>ミッドセンチュリー・カートゥーン</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=ja#screening">▶ AIは学びを助ける？</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/?lang=ja#screening">▶ AIは学びを助ける？</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=ja"><img src="docs/readme/motion/rubber-hose.gif" alt="ラバーホース・マチネ劇場 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/?lang=ja"><img src="docs/readme/motion/rubber-hose.gif" alt="ラバーホース・マチネ劇場 — サンプル映像プレビュー" width="240"></a><br>
 <strong>ラバーホース・マチネ劇場</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=ja#screening">▶ 点にご用心！</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/?lang=ja#screening">▶ 点にご用心！</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=ja"><img src="docs/readme/motion/night-shift-cels.gif" alt="ナイトシフト・セルアニメ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/?lang=ja"><img src="docs/readme/motion/night-shift-cels.gif" alt="ナイトシフト・セルアニメ — サンプル映像プレビュー" width="240"></a><br>
 <strong>ナイトシフト・セルアニメ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=ja#screening">▶ 暗闇の1マイル</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/?lang=ja#screening">▶ 暗闇の1マイル</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=ja"><img src="docs/readme/motion/scifi-sitcom.gif" alt="SFシットコム・トゥーン — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/?lang=ja"><img src="docs/readme/motion/scifi-sitcom.gif" alt="SFシットコム・トゥーン — サンプル映像プレビュー" width="240"></a><br>
 <strong>SFシットコム・トゥーン</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=ja#screening">▶ 胴元のコーヒー</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/?lang=ja#screening">▶ 胴元のコーヒー</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=ja"><img src="docs/readme/motion/manga-panels.gif" alt="動くモノクロ漫画コマ割り — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/manga-panels/showcase/?lang=ja"><img src="docs/readme/motion/manga-panels.gif" alt="動くモノクロ漫画コマ割り — サンプル映像プレビュー" width="240"></a><br>
 <strong>動くモノクロ漫画コマ割り</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=ja#screening">▶ もう一度、カチッ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/manga-panels/showcase/?lang=ja#screening">▶ もう一度、カチッ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=ja"><img src="docs/readme/motion/comic-history.gif" alt="真鍮ピン地図コミック劇場 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/comic-history/showcase/?lang=ja"><img src="docs/readme/motion/comic-history.gif" alt="真鍮ピン地図コミック劇場 — サンプル映像プレビュー" width="240"></a><br>
 <strong>真鍮ピン地図コミック劇場</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=ja#screening">▶ 朝食の前に</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/comic-history/showcase/?lang=ja#screening">▶ 朝食の前に</a></sub>
 </td>
 </tr>
 </table>
@@ -468,26 +468,26 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=ja"><img src="docs/readme/motion/pixel-rpg.gif" alt="カートリッジ・シアター（16ビットRPG） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/?lang=ja"><img src="docs/readme/motion/pixel-rpg.gif" alt="カートリッジ・シアター（16ビットRPG） — サンプル映像プレビュー" width="240"></a><br>
 <strong>カートリッジ・シアター（16ビットRPG）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=ja#screening">▶ 霧鐘</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/?lang=ja#screening">▶ 霧鐘</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja"><img src="docs/readme/motion/microgame.gif" alt="マイクロゲーム・フレンジー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/microgame/showcase/?lang=ja"><img src="docs/readme/motion/microgame.gif" alt="マイクロゲーム・フレンジー — サンプル映像プレビュー" width="240"></a><br>
 <strong>マイクロゲーム・フレンジー</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=ja#screening">▶ 真夜中のパン屋</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/microgame/showcase/?lang=ja#screening">▶ 真夜中のパン屋</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=ja"><img src="docs/readme/motion/score-track.gif" alt="スコア・トラック（楽譜レール） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/score-track/showcase/?lang=ja"><img src="docs/readme/motion/score-track.gif" alt="スコア・トラック（楽譜レール） — サンプル映像プレビュー" width="240"></a><br>
 <strong>スコア・トラック（楽譜レール）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=ja#screening">▶ 時計職人の疾走</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/score-track/showcase/?lang=ja#screening">▶ 時計職人の疾走</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=ja"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="1ビット二色ミステリー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/?lang=ja"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="1ビット二色ミステリー — サンプル映像プレビュー" width="240"></a><br>
 <strong>1ビット二色ミステリー</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=ja#screening">▶ ブラック・フェルの消えた1分</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/?lang=ja#screening">▶ ブラック・フェルの消えた1分</a></sub>
 </td>
 </tr>
 </table>
@@ -497,19 +497,19 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=ja"><img src="docs/readme/motion/scratch-film.gif" alt="エマルジョン・ニードル（フィルム直彫り） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=ja"><img src="docs/readme/motion/scratch-film.gif" alt="エマルジョン・ニードル（フィルム直彫り） — サンプル映像プレビュー" width="240"></a><br>
 <strong>エマルジョン・ニードル（フィルム直彫り）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=ja#screening">▶ 片翼で舞い降りる</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=ja#screening">▶ 片翼で舞い降りる</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=ja"><img src="docs/readme/motion/double-exposure.gif" alt="シルバー・ウィンドウ二重露光 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=ja"><img src="docs/readme/motion/double-exposure.gif" alt="シルバー・ウィンドウ二重露光 — サンプル映像プレビュー" width="240"></a><br>
 <strong>シルバー・ウィンドウ二重露光</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=ja#screening">▶ 明かりをつけておいて</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=ja#screening">▶ 明かりをつけておいて</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=ja"><img src="docs/readme/motion/neon-tubes.gif" alt="レインリット・グラス（雨夜のネオン管） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/?lang=ja"><img src="docs/readme/motion/neon-tubes.gif" alt="レインリット・グラス（雨夜のネオン管） — サンプル映像プレビュー" width="240"></a><br>
 <strong>レインリット・グラス（雨夜のネオン管）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=ja#screening">▶ もう一杯</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/?lang=ja#screening">▶ もう一杯</a></sub>
 </td>
 </tr>
 </table>
@@ -519,19 +519,19 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=ja"><img src="docs/readme/motion/dark-keynote.gif" alt="ミッドナイト・キーノート — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=ja"><img src="docs/readme/motion/dark-keynote.gif" alt="ミッドナイト・キーノート — サンプル映像プレビュー" width="240"></a><br>
 <strong>ミッドナイト・キーノート</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=ja#screening">▶ Slatefold</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=ja#screening">▶ Slatefold</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=ja"><img src="docs/readme/motion/desktop-pixel.gif" alt="デスクトップ・ピクセルシアター — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=ja"><img src="docs/readme/motion/desktop-pixel.gif" alt="デスクトップ・ピクセルシアター — サンプル映像プレビュー" width="240"></a><br>
 <strong>デスクトップ・ピクセルシアター</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=ja#screening">▶ Slipnote・消えた一拍</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=ja#screening">▶ Slipnote・消えた一拍</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=ja"><img src="docs/readme/motion/hologram-hud.gif" alt="SFホログラム HUD — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/?lang=ja"><img src="docs/readme/motion/hologram-hud.gif" alt="SFホログラム HUD — サンプル映像プレビュー" width="240"></a><br>
 <strong>SFホログラム HUD</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=ja#screening">▶ LYRA・宇宙のシステム</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/?lang=ja#screening">▶ LYRA・宇宙のシステム</a></sub>
 </td>
 </tr>
 </table>
@@ -541,19 +541,19 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=ja"><img src="docs/readme/motion/workbench-clay.gif" alt="ワークベンチ・クレイ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/?lang=ja"><img src="docs/readme/motion/workbench-clay.gif" alt="ワークベンチ・クレイ — サンプル映像プレビュー" width="240"></a><br>
 <strong>ワークベンチ・クレイ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=ja#screening">▶ そっと鳴らして</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/?lang=ja#screening">▶ そっと鳴らして</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=ja"><img src="docs/readme/motion/popup-storybook.gif" alt="飛び出す絵本（ポップアップ・ブック） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/?lang=ja"><img src="docs/readme/motion/popup-storybook.gif" alt="飛び出す絵本（ポップアップ・ブック） — サンプル映像プレビュー" width="240"></a><br>
 <strong>飛び出す絵本（ポップアップ・ブック）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=ja#screening">▶ ボタンの渡し舟</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/?lang=ja#screening">▶ ボタンの渡し舟</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=ja"><img src="docs/readme/motion/sunlit-relay.gif" alt="サンリット・カードリレー — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=ja"><img src="docs/readme/motion/sunlit-relay.gif" alt="サンリット・カードリレー — サンプル映像プレビュー" width="240"></a><br>
 <strong>サンリット・カードリレー</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=ja#screening">▶ 列の先頭</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=ja#screening">▶ 列の先頭</a></sub>
 </td>
 </tr>
 </table>
@@ -563,26 +563,26 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=ja"><img src="docs/readme/motion/satellite-briefing.gif" alt="衛星ブリーフィング — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/?lang=ja"><img src="docs/readme/motion/satellite-briefing.gif" alt="衛星ブリーフィング — サンプル映像プレビュー" width="240"></a><br>
 <strong>衛星ブリーフィング</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=ja#screening">▶ シンガポールの三日間</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/?lang=ja#screening">▶ シンガポールの三日間</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=ja"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR 点群測量 — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/?lang=ja"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR 点群測量 — サンプル映像プレビュー" width="240"></a><br>
 <strong>LiDAR 点群測量</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=ja#screening">▶ 森の高さ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/?lang=ja#screening">▶ 森の高さ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=ja"><img src="docs/readme/motion/molecular-stage.gif" alt="モレキュラー・ステージ（分子劇場） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/?lang=ja"><img src="docs/readme/motion/molecular-stage.gif" alt="モレキュラー・ステージ（分子劇場） — サンプル映像プレビュー" width="240"></a><br>
 <strong>モレキュラー・ステージ（分子劇場）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=ja#screening">▶ タンパク質が折りたたまれる部屋</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/?lang=ja#screening">▶ タンパク質が折りたたまれる部屋</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=ja"><img src="docs/readme/motion/phosphor-scope.gif" alt="フォスファー・スコープ（蛍光オシロスコープ） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=ja"><img src="docs/readme/motion/phosphor-scope.gif" alt="フォスファー・スコープ（蛍光オシロスコープ） — サンプル映像プレビュー" width="240"></a><br>
 <strong>フォスファー・スコープ（蛍光オシロスコープ）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=ja#screening">▶ わずかな差</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=ja#screening">▶ わずかな差</a></sub>
 </td>
 </tr>
 </table>
@@ -592,31 +592,31 @@ Codex（またはクローンしたリポジトリ内）でワークスペース
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=ja"><img src="docs/readme/motion/line-chart-comedy.gif" alt="アニメーション折れ線チャート・コメディ — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/?lang=ja"><img src="docs/readme/motion/line-chart-comedy.gif" alt="アニメーション折れ線チャート・コメディ — サンプル映像プレビュー" width="240"></a><br>
 <strong>アニメーション折れ線チャート・コメディ</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=ja#screening">▶ 8つの経済圏、1950–2026年</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/?lang=ja#screening">▶ 8つの経済圏、1950–2026年</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=ja"><img src="docs/readme/motion/isometric-route.gif" alt="アイソメトリック・ルートアトラス — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/isometric-route/showcase/?lang=ja"><img src="docs/readme/motion/isometric-route.gif" alt="アイソメトリック・ルートアトラス — サンプル映像プレビュー" width="240"></a><br>
 <strong>アイソメトリック・ルートアトラス</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=ja#screening">▶ ひとめぐり</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/isometric-route/showcase/?lang=ja#screening">▶ ひとめぐり</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=ja"><img src="docs/readme/motion/iso-infographic.gif" alt="アイソメトリック図解（インフォグラフィック） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/?lang=ja"><img src="docs/readme/motion/iso-infographic.gif" alt="アイソメトリック図解（インフォグラフィック） — サンプル映像プレビュー" width="240"></a><br>
 <strong>アイソメトリック図解（インフォグラフィック）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=ja#screening">▶ 一本の青い糸</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/?lang=ja#screening">▶ 一本の青い糸</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=ja"><img src="docs/readme/motion/prismatic-atlas.gif" alt="プリズマティック・アトラス — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/?lang=ja"><img src="docs/readme/motion/prismatic-atlas.gif" alt="プリズマティック・アトラス — サンプル映像プレビュー" width="240"></a><br>
 <strong>プリズマティック・アトラス</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=ja#screening">▶ 雪の結晶のひみつ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/?lang=ja#screening">▶ 雪の結晶のひみつ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=ja"><img src="docs/readme/motion/streamline-atlas.gif" alt="ストリームライン・アトラス（流線海図） — サンプル映像プレビュー" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/?lang=ja"><img src="docs/readme/motion/streamline-atlas.gif" alt="ストリームライン・アトラス（流線海図） — サンプル映像プレビュー" width="240"></a><br>
 <strong>ストリームライン・アトラス（流線海図）</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=ja#screening">▶ 潮の通り道</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/?lang=ja#screening">▶ 潮の通り道</a></sub>
 </td>
 </tr>
 </table>

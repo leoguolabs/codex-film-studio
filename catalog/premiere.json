@@ -1,4 +1,11 @@
 {
+  "published_at": "2026-12-24T13:07:01Z",
+  "description": {
+    "en": "A red full stop travels through 76 animation styles in 108 seconds. Follow the dot as the scene changes around it.",
+    "zh": "一个红色句号在 108 秒里穿过 76 种动画画风。盯住这个小红点，看它身边的世界如何变换。",
+    "ja": "赤い句点が108秒で76種類のアニメーションを旅します。点を目で追うと、周りの景色が次々に変わります。",
+    "hi": "एक लाल बिंदु 108 सेकंड में 76 एनीमेशन शैलियों से गुज़रता है। उस पर नज़र टिकाएँ और उसके आसपास बदलती दुनिया देखें।"
+  },
   "archive": {
     "name": "full-stop-poster-e7e7eb953cff.tar.gz",
     "url": "https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-poster-e7e7eb953cff.tar.gz",

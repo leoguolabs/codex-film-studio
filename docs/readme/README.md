@@ -68,7 +68,7 @@ Credits retained from the production records:
   LemoLab's [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar), by
   [@lemomo_ai](https://x.com/lemomo_ai). These are the new productions' frames.
 
-Caption News footage and reporting credits remain in the [film source notes](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/media/credits.html).
+Caption News footage and reporting credits remain in the [film source notes](https://codexfilmstudio.top/styles/caption-news/showcase/media/credits.html).
 For other films, follow the source notes on the corresponding screening page
 or the credits in the released material. The preview manifest identifies the
 source by URL or archive member, digest and frame number.

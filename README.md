@@ -6,7 +6,7 @@
 
 **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [हिन्दी](README.hi.md)
 
-[![Style Library](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/)
+[![Style Library](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://codexfilmstudio.top/)
 [![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)
 [![Code License](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Media License](https://img.shields.io/badge/media-CC%20BY%204.0-green)](MEDIA-LICENSE.md)
@@ -20,10 +20,10 @@ https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
 
 <p>
   <strong>The Full Stop</strong> — <em>One dot. 76 styles.</em> (108s promo film rendered in code across all 76 styles)<br>
-  <a href="https://leoguolabs.github.io/codex-film-studio/#premiere"><strong>▶ Watch 1080p Premiere (5-language subtitles)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">Download 1080p MP4</a>
+  <a href="https://codexfilmstudio.top/#premiere"><strong>▶ Watch 1080p Premiere (5-language subtitles)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">Download 1080p MP4</a>
 </p>
 
-[**Browse styles by category**](#the-styles) · [**▶ Open the online style library**](https://leoguolabs.github.io/codex-film-studio/) · [**🎬 Watch the Whiteboard walkthrough**](https://leoguolabs.github.io/codex-film-studio/cases/whiteboard-rebuild/) · [**🤝 Contribute a style**](CONTRIBUTING.md)
+[**Browse styles by category**](#the-styles) · [**▶ Open the online style library**](https://codexfilmstudio.top/) · [**🎬 Watch the Whiteboard walkthrough**](https://codexfilmstudio.top/cases/whiteboard-rebuild/) · [**🤝 Contribute a style**](CONTRIBUTING.md)
 
 </div>
 
@@ -33,7 +33,7 @@ Tell Codex or your coding agent: *"Make a 3-minute whiteboard explainer about ho
 
 This is **not** a black-box AI video generator. Every frame, camera move, caption, and sound cue is driven by code on a single timeline—so text stays sharp, timing stays locked to the voice, and you can ask the agent to tweak any single line, drawing, or beat afterward.
 
-Already shooting real video? Check out our guides on [choosing video editing software](https://leoguolabs.github.io/codex-film-studio/guides/choose-video-editing-software/) or [editing footage with Codex, subtitles, and music](https://leoguolabs.github.io/codex-film-studio/guides/how-to-edit-a-video-with-codex/).
+Already shooting real video? Check out our guides on [choosing video editing software](https://codexfilmstudio.top/guides/choose-video-editing-software/) or [editing footage with Codex, subtitles, and music](https://codexfilmstudio.top/guides/how-to-edit-a-video-with-codex/).
 
 ## What's new
 
@@ -41,9 +41,9 @@ Already shooting real video? Check out our guides on [choosing video editing sof
 > ### 🎬 Film Styles & Bundled Codex Plugin
 > Browse the [style categories](#the-styles) to find production kits for whiteboard explainers, print animation, cel cartoons, and more. The library also includes a one-step Codex plugin packager.
 
-- **Premiere: [*The Full Stop*](https://leoguolabs.github.io/codex-film-studio/#premiere) (*One dot. 76 styles.*)** · A 108-second promo film following the red Full Stop through all 76 visual styles in one continuous story, now playing above and in the [online premiere](https://leoguolabs.github.io/codex-film-studio/#premiere) with 5-language subtitles and 1080p streaming.
-- Each style has one featured film. Start with [Slipnote · The Missing Beat](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening), then try [First in Line](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening) and [A Hair Apart](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening).
-- **New screening rooms & styles** · Added [*Emulsion Needle*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en) (`scratch-film`), [*Silver Window Double Exposure*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en) (`double-exposure`), and [*Midnight Keynote*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en) (`dark-keynote`) with frame-accurate Foley and online previews.
+- **Premiere: [*The Full Stop*](https://codexfilmstudio.top/#premiere) (*One dot. 76 styles.*)** · A 108-second promo film following the red Full Stop through all 76 visual styles in one continuous story, now playing above and in the [online premiere](https://codexfilmstudio.top/#premiere) with 5-language subtitles and 1080p streaming.
+- Each style has one featured film. Start with [Slipnote · The Missing Beat](https://codexfilmstudio.top/styles/desktop-pixel/showcase/#screening), then try [First in Line](https://codexfilmstudio.top/styles/sunlit-relay/showcase/#screening) and [A Hair Apart](https://codexfilmstudio.top/styles/phosphor-scope/showcase/#screening).
+- **New screening rooms & styles** · Added [*Emulsion Needle*](https://codexfilmstudio.top/styles/scratch-film/showcase/) (`scratch-film`), [*Silver Window Double Exposure*](https://codexfilmstudio.top/styles/double-exposure/showcase/) (`double-exposure`), and [*Midnight Keynote*](https://codexfilmstudio.top/styles/dark-keynote/showcase/) (`dark-keynote`) with frame-accurate Foley and online previews.
 - **Standardized project commands** · Generated projects come with `doctor`, `check`, `preview`, `build`, `verify`, and `serve` scripts out of the box.
 - **Clear capability & replay labels** · Every style clearly states whether it includes a scene renderer, a public sample film, and downloadable original source files ([see full table](styles/README.md#capabilities--能力与网页)).
 
@@ -118,36 +118,36 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=en"><img src="docs/readme/motion/caption-news.gif" alt="Caption News — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/caption-news/showcase/"><img src="docs/readme/motion/caption-news.gif" alt="Caption News — animated film preview" width="240"></a><br>
 <strong>Caption News</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=en#screening">▶ The Week in Tech + AI</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/caption-news/showcase/#screening">▶ The Week in Tech + AI</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=en"><img src="docs/readme/motion/newsreel.gif" alt="Newsreel — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/newsreel/showcase/"><img src="docs/readme/motion/newsreel.gif" alt="Newsreel — animated film preview" width="240"></a><br>
 <strong>Newsreel</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=en#screening">▶ The Weekend Machine</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/newsreel/showcase/#screening">▶ The Weekend Machine</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en"><img src="docs/readme/motion/countdown.gif" alt="Live Countdown Split-screen — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/countdown/showcase/"><img src="docs/readme/motion/countdown.gif" alt="Live Countdown Split-screen — animated film preview" width="240"></a><br>
 <strong>Live Countdown Split-screen</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=en#screening">▶ One Last Runway</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/countdown/showcase/#screening">▶ One Last Runway</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=en"><img src="docs/readme/motion/city-symphony.gif" alt="City Symphony — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/city-symphony/showcase/"><img src="docs/readme/motion/city-symphony.gif" alt="City Symphony — animated film preview" width="240"></a><br>
 <strong>City Symphony</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=en#screening">▶ At the Western Gate</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/city-symphony/showcase/#screening">▶ At the Western Gate</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en"><img src="docs/readme/motion/visual-investigation.gif" alt="Visual Investigation — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/"><img src="docs/readme/motion/visual-investigation.gif" alt="Visual Investigation — animated film preview" width="240"></a><br>
 <strong>Visual Investigation</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=en#screening">▶ Thirty-Nine Seconds</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/#screening">▶ Thirty-Nine Seconds</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en"><img src="docs/readme/motion/telestrator.gif" alt="Sports Telestrator — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/telestrator/showcase/"><img src="docs/readme/motion/telestrator.gif" alt="Sports Telestrator — animated film preview" width="240"></a><br>
 <strong>Sports Telestrator</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=en#screening">▶ Wrong Foot</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/telestrator/showcase/#screening">▶ Wrong Foot</a></sub>
 </td>
 </tr>
 </table>
@@ -157,43 +157,43 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en"><img src="docs/readme/motion/watercolor.gif" alt="Watercolor Field Journal — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/watercolor/showcase/"><img src="docs/readme/motion/watercolor.gif" alt="Watercolor Field Journal — animated film preview" width="240"></a><br>
 <strong>Watercolor Field Journal</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=en#screening">▶ A Raindrop’s Passenger</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/watercolor/showcase/#screening">▶ A Raindrop’s Passenger</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=en"><img src="docs/readme/motion/impasto.gif" alt="Impasto Oil Painting — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/impasto/showcase/"><img src="docs/readme/motion/impasto.gif" alt="Impasto Oil Painting — animated film preview" width="240"></a><br>
 <strong>Impasto Oil Painting</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=en#screening">▶ The Last Ferry</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/impasto/showcase/#screening">▶ The Last Ferry</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en"><img src="docs/readme/motion/urban-sketch.gif" alt="Urban Sketch · Pen and Wash — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/"><img src="docs/readme/motion/urban-sketch.gif" alt="Urban Sketch · Pen and Wash — animated film preview" width="240"></a><br>
 <strong>Urban Sketch · Pen and Wash</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=en#screening">▶ The Bread Lift</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/#screening">▶ The Bread Lift</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en"><img src="docs/readme/motion/colored-pencil.gif" alt="Colored-Pencil Science Illustration — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/"><img src="docs/readme/motion/colored-pencil.gif" alt="Colored-Pencil Science Illustration — animated film preview" width="240"></a><br>
 <strong>Colored-Pencil Science Illustration</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=en#screening">▶ After the Rain</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/#screening">▶ After the Rain</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=en"><img src="docs/readme/motion/luminous-worlds.gif" alt="Luminous Worlds — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/"><img src="docs/readme/motion/luminous-worlds.gif" alt="Luminous Worlds — animated film preview" width="240"></a><br>
 <strong>Luminous Worlds</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=en#screening">▶ The Sleeping World</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/#screening">▶ The Sleeping World</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en"><img src="docs/readme/motion/vivid-science.gif" alt="Vivid Science — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vivid-science/showcase/"><img src="docs/readme/motion/vivid-science.gif" alt="Vivid Science — animated film preview" width="240"></a><br>
 <strong>Vivid Science</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en#screening">▶ The Ocean’s Night Shift</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vivid-science/showcase/#screening">▶ The Ocean’s Night Shift</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en"><img src="docs/readme/motion/firefly-pointillism.gif" alt="Firefly Nocturne — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/"><img src="docs/readme/motion/firefly-pointillism.gif" alt="Firefly Nocturne — animated film preview" width="240"></a><br>
 <strong>Firefly Nocturne</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=en#screening">▶ The Night Catch</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/#screening">▶ The Night Catch</a></sub>
 </td>
 </tr>
 </table>
@@ -203,31 +203,31 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=en#screening"><img src="docs/readme/motion/whiteboard.gif" alt="Whiteboard Explainer — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/whiteboard/studio/#screening"><img src="docs/readme/motion/whiteboard.gif" alt="Whiteboard Explainer — animated film preview" width="240"></a><br>
 <strong>Whiteboard Explainer</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=en#screening">▶ Does AI Help You Learn?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/whiteboard/studio/#screening">▶ Does AI Help You Learn?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en"><img src="docs/readme/motion/marker-paper.gif" alt="Marker on Paper — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/marker-paper/showcase/"><img src="docs/readme/motion/marker-paper.gif" alt="Marker on Paper — animated film preview" width="240"></a><br>
 <strong>Marker on Paper</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=en#screening">▶ Which Pizza Wins?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/marker-paper/showcase/#screening">▶ Which Pizza Wins?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en"><img src="docs/readme/motion/ipad-sketch.gif" alt="Tablet Sketch Explainer — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/"><img src="docs/readme/motion/ipad-sketch.gif" alt="Tablet Sketch Explainer — animated film preview" width="240"></a><br>
 <strong>Tablet Sketch Explainer</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=en#screening">▶ The Long Way Down</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/#screening">▶ The Long Way Down</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en"><img src="docs/readme/motion/sketchnote.gif" alt="Sketchnote — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sketchnote/showcase/"><img src="docs/readme/motion/sketchnote.gif" alt="Sketchnote — animated film preview" width="240"></a><br>
 <strong>Sketchnote</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=en#screening">▶ Inside a Popcorn Kernel</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sketchnote/showcase/#screening">▶ Inside a Popcorn Kernel</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en"><img src="docs/readme/motion/stick-explainer.gif" alt="Stick-figure Explainer — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/"><img src="docs/readme/motion/stick-explainer.gif" alt="Stick-figure Explainer — animated film preview" width="240"></a><br>
 <strong>Stick-figure Explainer</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=en#screening">▶ Who’s in the Middle?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/#screening">▶ Who’s in the Middle?</a></sub>
 </td>
 </tr>
 </table>
@@ -237,43 +237,43 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=en"><img src="docs/readme/motion/ink-wash.gif" alt="Xuan Ink Wash — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ink-wash/showcase/"><img src="docs/readme/motion/ink-wash.gif" alt="Xuan Ink Wash — animated film preview" width="240"></a><br>
 <strong>Xuan Ink Wash</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=en#screening">▶ A Mouthful of Moon</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ink-wash/showcase/#screening">▶ A Mouthful of Moon</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en"><img src="docs/readme/motion/shadow-puppet.gif" alt="Shadow Puppetry — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/"><img src="docs/readme/motion/shadow-puppet.gif" alt="Shadow Puppetry — animated film preview" width="240"></a><br>
 <strong>Shadow Puppetry</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=en#screening">▶ The Quiet Bell</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/#screening">▶ The Quiet Bell</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=en"><img src="docs/readme/motion/papercut-red.gif" alt="Vermilion Paper Cut — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/papercut-red/showcase/"><img src="docs/readme/motion/papercut-red.gif" alt="Vermilion Paper Cut — animated film preview" width="240"></a><br>
 <strong>Vermilion Paper Cut</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=en#screening">▶ The Wind’s Two Tails</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/papercut-red/showcase/#screening">▶ The Wind’s Two Tails</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=en"><img src="docs/readme/motion/paper-lantern.gif" alt="Paper Lightbox — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/"><img src="docs/readme/motion/paper-lantern.gif" alt="Paper Lightbox — animated film preview" width="240"></a><br>
 <strong>Paper Lightbox</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=en#screening">▶ The Bell in the Fog</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/#screening">▶ The Bell in the Fog</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en"><img src="docs/readme/motion/stained-glass.gif" alt="Stained Glass — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stained-glass/showcase/"><img src="docs/readme/motion/stained-glass.gif" alt="Stained Glass — animated film preview" width="240"></a><br>
 <strong>Stained Glass</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=en#screening">▶ The Moon in the Tide</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stained-glass/showcase/#screening">▶ The Moon in the Tide</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en"><img src="docs/readme/motion/gilded-miniature.gif" alt="Gilded Miniature — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/"><img src="docs/readme/motion/gilded-miniature.gif" alt="Gilded Miniature — animated film preview" width="240"></a><br>
 <strong>Gilded Miniature</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=en#screening">▶ The Heron’s Pin</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/#screening">▶ The Heron’s Pin</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en"><img src="docs/readme/motion/illuminated-folktale.gif" alt="Illuminated Folktale — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/"><img src="docs/readme/motion/illuminated-folktale.gif" alt="Illuminated Folktale — animated film preview" width="240"></a><br>
 <strong>Illuminated Folktale</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=en#screening">▶ The Bell Under the Tide</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/#screening">▶ The Bell Under the Tide</a></sub>
 </td>
 </tr>
 </table>
@@ -283,53 +283,53 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en"><img src="docs/readme/motion/woodcut.gif" alt="Woodcut on Laid Paper — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/woodcut/showcase/"><img src="docs/readme/motion/woodcut.gif" alt="Woodcut on Laid Paper — animated film preview" width="240"></a><br>
 <strong>Woodcut on Laid Paper</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=en#screening">▶ A Wick Against the Sea</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/woodcut/showcase/#screening">▶ A Wick Against the Sea</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=en"><img src="docs/readme/motion/ukiyoe.gif" alt="Ukiyo-e Woodblock — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/"><img src="docs/readme/motion/ukiyoe.gif" alt="Ukiyo-e Woodblock — animated film preview" width="240"></a><br>
 <strong>Ukiyo-e Woodblock</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=en#screening">▶ The Fourth Corner</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/#screening">▶ The Fourth Corner</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en"><img src="docs/readme/motion/copperplate.gif" alt="Copperplate Studies — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copperplate/showcase/"><img src="docs/readme/motion/copperplate.gif" alt="Copperplate Studies — animated film preview" width="240"></a><br>
 <strong>Copperplate Studies</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=en#screening">▶ The Maple Keys, Plate IX</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copperplate/showcase/#screening">▶ The Maple Keys, Plate IX</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en"><img src="docs/readme/motion/risograph.gif" alt="Risograph Print — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/risograph/showcase/"><img src="docs/readme/motion/risograph.gif" alt="Risograph Print — animated film preview" width="240"></a><br>
 <strong>Risograph Print</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=en#screening">▶ One More Turn</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/risograph/showcase/#screening">▶ One More Turn</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en"><img src="docs/readme/motion/silkscreen-poster.gif" alt="Silkscreen Travel Poster — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/"><img src="docs/readme/motion/silkscreen-poster.gif" alt="Silkscreen Travel Poster — animated film preview" width="240"></a><br>
 <strong>Silkscreen Travel Poster</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=en#screening">▶ A Stair in the Water</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/#screening">▶ A Stair in the Water</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en"><img src="docs/readme/motion/pop-art.gif" alt="Pop Art — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pop-art/showcase/"><img src="docs/readme/motion/pop-art.gif" alt="Pop Art — animated film preview" width="240"></a><br>
 <strong>Pop Art</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en#screening">▶ A Little Push</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pop-art/showcase/#screening">▶ A Little Push</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=en"><img src="docs/readme/motion/halftone-dossier.gif" alt="Halftone Dossier — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/"><img src="docs/readme/motion/halftone-dossier.gif" alt="Halftone Dossier — animated film preview" width="240"></a><br>
 <strong>Halftone Dossier</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=en#screening">▶ The Coffee Case</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/#screening">▶ The Coffee Case</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en"><img src="docs/readme/motion/art-collage.gif" alt="Art Collage — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-collage/showcase/"><img src="docs/readme/motion/art-collage.gif" alt="Art Collage — animated film preview" width="240"></a><br>
 <strong>Art Collage</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=en#screening">▶ Does AI Help You Learn or Just Finish?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-collage/showcase/#screening">▶ Does AI Help You Learn or Just Finish?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en"><img src="docs/readme/motion/vintage-collage.gif" alt="Vintage Engraving Collage — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/"><img src="docs/readme/motion/vintage-collage.gif" alt="Vintage Engraving Collage — animated film preview" width="240"></a><br>
 <strong>Vintage Engraving Collage</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=en#screening">▶ Four Hooves in the Air</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/#screening">▶ Four Hooves in the Air</a></sub>
 </td>
 </tr>
 </table>
@@ -339,36 +339,36 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=en"><img src="docs/readme/motion/art-deco.gif" alt="Art Deco — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-deco/showcase/"><img src="docs/readme/motion/art-deco.gif" alt="Art Deco — animated film preview" width="240"></a><br>
 <strong>Art Deco</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=en#screening">▶ The Last Frequency</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-deco/showcase/#screening">▶ The Last Frequency</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en"><img src="docs/readme/motion/spy-titles.gif" alt="Cut-Paper Spy Titles — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/spy-titles/showcase/"><img src="docs/readme/motion/spy-titles.gif" alt="Cut-Paper Spy Titles — animated film preview" width="240"></a><br>
 <strong>Cut-Paper Spy Titles</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=en#screening">▶ The Lost Downbeat</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/spy-titles/showcase/#screening">▶ The Lost Downbeat</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en"><img src="docs/readme/motion/pictogram-motion.gif" alt="Pictogram Motion — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/"><img src="docs/readme/motion/pictogram-motion.gif" alt="Pictogram Motion — animated film preview" width="240"></a><br>
 <strong>Pictogram Motion</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=en#screening">▶ Last Post</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/#screening">▶ Last Post</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="Bauhaus Shapes — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="Bauhaus Shapes — animated film preview" width="240"></a><br>
 <strong>Bauhaus Shapes</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=en#screening">▶ Double the Square</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/#screening">▶ Double the Square</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="Silhouette Rhythm — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="Silhouette Rhythm — animated film preview" width="240"></a><br>
 <strong>Silhouette Rhythm</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=en#screening">▶ A Little Lift</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/#screening">▶ A Little Lift</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en"><img src="docs/readme/motion/scale-zoom.gif" alt="Scale Zoom — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/"><img src="docs/readme/motion/scale-zoom.gif" alt="Scale Zoom — animated film preview" width="240"></a><br>
 <strong>Scale Zoom</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=en#screening">▶ A Ring in Pieces</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/#screening">▶ A Ring in Pieces</a></sub>
 </td>
 </tr>
 </table>
@@ -378,48 +378,48 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en"><img src="docs/readme/motion/blueprint.gif" alt="Cyanotype Drawing Office — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/blueprint/showcase/"><img src="docs/readme/motion/blueprint.gif" alt="Cyanotype Drawing Office — animated film preview" width="240"></a><br>
 <strong>Cyanotype Drawing Office</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=en#screening">▶ The Moth Press</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/blueprint/showcase/#screening">▶ The Moth Press</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=en"><img src="docs/readme/motion/line-cutaway.gif" alt="Line Cutaway — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/"><img src="docs/readme/motion/line-cutaway.gif" alt="Line Cutaway — animated film preview" width="240"></a><br>
 <strong>Line Cutaway</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=en#screening">▶ Ball Check Valve</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/#screening">▶ Ball Check Valve</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=en"><img src="docs/readme/motion/exploded-teardown.gif" alt="Exploded Teardown — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/"><img src="docs/readme/motion/exploded-teardown.gif" alt="Exploded Teardown — animated film preview" width="240"></a><br>
 <strong>Exploded Teardown</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=en#screening">▶ Inside an Imaging Satellite</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/#screening">▶ Inside an Imaging Satellite</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en"><img src="docs/readme/motion/precise-mechanism.gif" alt="Mechanism Atlas — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/"><img src="docs/readme/motion/precise-mechanism.gif" alt="Mechanism Atlas — animated film preview" width="240"></a><br>
 <strong>Mechanism Atlas</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=en#screening">▶ One Picture at Rest</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/#screening">▶ One Picture at Rest</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en"><img src="docs/readme/motion/foldout-manual.gif" alt="Foldout Manual — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/"><img src="docs/readme/motion/foldout-manual.gif" alt="Foldout Manual — animated film preview" width="240"></a><br>
 <strong>Foldout Manual</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=en#screening">▶ Lunchbox Sparrows</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/#screening">▶ Lunchbox Sparrows</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en"><img src="docs/readme/motion/pen-plotter.gif" alt="Lamplit Plotter — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/"><img src="docs/readme/motion/pen-plotter.gif" alt="Lamplit Plotter — animated film preview" width="240"></a><br>
 <strong>Lamplit Plotter</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=en#screening">▶ The Quiet Between Two Ripples</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/#screening">▶ The Quiet Between Two Ripples</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="Factory Cutaway Theatre — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="Factory Cutaway Theatre — animated film preview" width="240"></a><br>
 <strong>Factory Cutaway Theatre</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=en#screening">▶ The Clockwork Orchestra</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/#screening">▶ The Clockwork Orchestra</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en"><img src="docs/readme/motion/copper-signal.gif" alt="Copper Signal — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copper-signal/showcase/"><img src="docs/readme/motion/copper-signal.gif" alt="Copper Signal — animated film preview" width="240"></a><br>
 <strong>Copper Signal</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=en#screening">▶ Return Path</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copper-signal/showcase/#screening">▶ Return Path</a></sub>
 </td>
 </tr>
 </table>
@@ -429,36 +429,36 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=en"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="Mid-century Cartoon — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="Mid-century Cartoon — animated film preview" width="240"></a><br>
 <strong>Mid-century Cartoon</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=en#screening">▶ Does AI Help You Learn?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/#screening">▶ Does AI Help You Learn?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en"><img src="docs/readme/motion/rubber-hose.gif" alt="Rubber Hose Matinee — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/"><img src="docs/readme/motion/rubber-hose.gif" alt="Rubber Hose Matinee — animated film preview" width="240"></a><br>
 <strong>Rubber Hose Matinee</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=en#screening">▶ Mind the Dot!</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/#screening">▶ Mind the Dot!</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en"><img src="docs/readme/motion/night-shift-cels.gif" alt="Night Shift Cels — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/"><img src="docs/readme/motion/night-shift-cels.gif" alt="Night Shift Cels — animated film preview" width="240"></a><br>
 <strong>Night Shift Cels</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=en#screening">▶ The Dark Mile</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/#screening">▶ The Dark Mile</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=en"><img src="docs/readme/motion/scifi-sitcom.gif" alt="Sci-Fi Sitcom Toon — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/"><img src="docs/readme/motion/scifi-sitcom.gif" alt="Sci-Fi Sitcom Toon — animated film preview" width="240"></a><br>
 <strong>Sci-Fi Sitcom Toon</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=en#screening">▶ The House Gets Coffee</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/#screening">▶ The House Gets Coffee</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en"><img src="docs/readme/motion/manga-panels.gif" alt="Moving Manga Panels — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/manga-panels/showcase/"><img src="docs/readme/motion/manga-panels.gif" alt="Moving Manga Panels — animated film preview" width="240"></a><br>
 <strong>Moving Manga Panels</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=en#screening">▶ One More Click</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/manga-panels/showcase/#screening">▶ One More Click</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en"><img src="docs/readme/motion/comic-history.gif" alt="Brass-Pin Atlas Theatre — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/comic-history/showcase/"><img src="docs/readme/motion/comic-history.gif" alt="Brass-Pin Atlas Theatre — animated film preview" width="240"></a><br>
 <strong>Brass-Pin Atlas Theatre</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=en#screening">▶ Before Breakfast</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/comic-history/showcase/#screening">▶ Before Breakfast</a></sub>
 </td>
 </tr>
 </table>
@@ -468,26 +468,26 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en"><img src="docs/readme/motion/pixel-rpg.gif" alt="Cartridge Theatre — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/"><img src="docs/readme/motion/pixel-rpg.gif" alt="Cartridge Theatre — animated film preview" width="240"></a><br>
 <strong>Cartridge Theatre</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=en#screening">▶ The Fog Bell</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/#screening">▶ The Fog Bell</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en"><img src="docs/readme/motion/microgame.gif" alt="Microgame Frenzy — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/microgame/showcase/"><img src="docs/readme/motion/microgame.gif" alt="Microgame Frenzy — animated film preview" width="240"></a><br>
 <strong>Microgame Frenzy</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en#screening">▶ Midnight Bakery</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/microgame/showcase/#screening">▶ Midnight Bakery</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en"><img src="docs/readme/motion/score-track.gif" alt="Score Track — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/score-track/showcase/"><img src="docs/readme/motion/score-track.gif" alt="Score Track — animated film preview" width="240"></a><br>
 <strong>Score Track</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en#screening">▶ The Clockmaker’s Run</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/score-track/showcase/#screening">▶ The Clockmaker’s Run</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="One-Bit Inquiry — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="One-Bit Inquiry — animated film preview" width="240"></a><br>
 <strong>One-Bit Inquiry</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en#screening">▶ The Missing Minute at Black Fell</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/#screening">▶ The Missing Minute at Black Fell</a></sub>
 </td>
 </tr>
 </table>
@@ -497,19 +497,19 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en"><img src="docs/readme/motion/scratch-film.gif" alt="Emulsion Needle — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scratch-film/showcase/"><img src="docs/readme/motion/scratch-film.gif" alt="Emulsion Needle — animated film preview" width="240"></a><br>
 <strong>Emulsion Needle</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=en#screening">▶ One Wing Down</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scratch-film/showcase/#screening">▶ One Wing Down</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en"><img src="docs/readme/motion/double-exposure.gif" alt="Silver Window Double Exposure — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/double-exposure/showcase/"><img src="docs/readme/motion/double-exposure.gif" alt="Silver Window Double Exposure — animated film preview" width="240"></a><br>
 <strong>Silver Window Double Exposure</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=en#screening">▶ Leave the Light On</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/double-exposure/showcase/#screening">▶ Leave the Light On</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en"><img src="docs/readme/motion/neon-tubes.gif" alt="Rainlit Glass — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/"><img src="docs/readme/motion/neon-tubes.gif" alt="Rainlit Glass — animated film preview" width="240"></a><br>
 <strong>Rainlit Glass</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=en#screening">▶ One More Cup</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/#screening">▶ One More Cup</a></sub>
 </td>
 </tr>
 </table>
@@ -519,19 +519,19 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en"><img src="docs/readme/motion/dark-keynote.gif" alt="Midnight Keynote — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/"><img src="docs/readme/motion/dark-keynote.gif" alt="Midnight Keynote — animated film preview" width="240"></a><br>
 <strong>Midnight Keynote</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=en#screening">▶ Slatefold</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/#screening">▶ Slatefold</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en"><img src="docs/readme/motion/desktop-pixel.gif" alt="Desktop Pixel Theatre — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/"><img src="docs/readme/motion/desktop-pixel.gif" alt="Desktop Pixel Theatre — animated film preview" width="240"></a><br>
 <strong>Desktop Pixel Theatre</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=en#screening">▶ Slipnote · The Missing Beat</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/#screening">▶ Slipnote · The Missing Beat</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=en"><img src="docs/readme/motion/hologram-hud.gif" alt="Sci-fi Hologram HUD — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/"><img src="docs/readme/motion/hologram-hud.gif" alt="Sci-fi Hologram HUD — animated film preview" width="240"></a><br>
 <strong>Sci-fi Hologram HUD</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=en#screening">▶ LYRA · Systems in Space</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/#screening">▶ LYRA · Systems in Space</a></sub>
 </td>
 </tr>
 </table>
@@ -541,19 +541,19 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=en"><img src="docs/readme/motion/workbench-clay.gif" alt="Workbench Clay — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/"><img src="docs/readme/motion/workbench-clay.gif" alt="Workbench Clay — animated film preview" width="240"></a><br>
 <strong>Workbench Clay</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=en#screening">▶ Ring Quietly</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/#screening">▶ Ring Quietly</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en"><img src="docs/readme/motion/popup-storybook.gif" alt="Pop-Up Storybook — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/"><img src="docs/readme/motion/popup-storybook.gif" alt="Pop-Up Storybook — animated film preview" width="240"></a><br>
 <strong>Pop-Up Storybook</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=en#screening">▶ The Button Ferry</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/#screening">▶ The Button Ferry</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en"><img src="docs/readme/motion/sunlit-relay.gif" alt="Sunlit Card Relay — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/"><img src="docs/readme/motion/sunlit-relay.gif" alt="Sunlit Card Relay — animated film preview" width="240"></a><br>
 <strong>Sunlit Card Relay</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=en#screening">▶ First in Line</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/#screening">▶ First in Line</a></sub>
 </td>
 </tr>
 </table>
@@ -563,26 +563,26 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=en"><img src="docs/readme/motion/satellite-briefing.gif" alt="Satellite Briefing — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/"><img src="docs/readme/motion/satellite-briefing.gif" alt="Satellite Briefing — animated film preview" width="240"></a><br>
 <strong>Satellite Briefing</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=en#screening">▶ Three Days in Singapore</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/#screening">▶ Three Days in Singapore</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=en"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR Survey — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR Survey — animated film preview" width="240"></a><br>
 <strong>LiDAR Survey</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=en#screening">▶ The Height of a Forest</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/#screening">▶ The Height of a Forest</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en"><img src="docs/readme/motion/molecular-stage.gif" alt="Molecular Stage — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/"><img src="docs/readme/motion/molecular-stage.gif" alt="Molecular Stage — animated film preview" width="240"></a><br>
 <strong>Molecular Stage</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=en#screening">▶ The Folding Chamber</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/#screening">▶ The Folding Chamber</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en"><img src="docs/readme/motion/phosphor-scope.gif" alt="Phosphor Scope — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/"><img src="docs/readme/motion/phosphor-scope.gif" alt="Phosphor Scope — animated film preview" width="240"></a><br>
 <strong>Phosphor Scope</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=en#screening">▶ A Hair Apart</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/#screening">▶ A Hair Apart</a></sub>
 </td>
 </tr>
 </table>
@@ -592,31 +592,31 @@ Choose a category, click a preview to explore the style, or click the title to w
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=en"><img src="docs/readme/motion/line-chart-comedy.gif" alt="Animated Line Chart Comedy — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/"><img src="docs/readme/motion/line-chart-comedy.gif" alt="Animated Line Chart Comedy — animated film preview" width="240"></a><br>
 <strong>Animated Line Chart Comedy</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=en#screening">▶ Eight Economies, 1950–2026</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/#screening">▶ Eight Economies, 1950–2026</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en"><img src="docs/readme/motion/isometric-route.gif" alt="Isometric Route Atlas — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/isometric-route/showcase/"><img src="docs/readme/motion/isometric-route.gif" alt="Isometric Route Atlas — animated film preview" width="240"></a><br>
 <strong>Isometric Route Atlas</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=en#screening">▶ Round Trip</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/isometric-route/showcase/#screening">▶ Round Trip</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en"><img src="docs/readme/motion/iso-infographic.gif" alt="Isometric Infographic — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/"><img src="docs/readme/motion/iso-infographic.gif" alt="Isometric Infographic — animated film preview" width="240"></a><br>
 <strong>Isometric Infographic</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=en#screening">▶ One Blue Thread</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/#screening">▶ One Blue Thread</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en"><img src="docs/readme/motion/prismatic-atlas.gif" alt="Prismatic Atlas — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/"><img src="docs/readme/motion/prismatic-atlas.gif" alt="Prismatic Atlas — animated film preview" width="240"></a><br>
 <strong>Prismatic Atlas</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en#screening">▶ The Secret Life of a Snowflake</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/#screening">▶ The Secret Life of a Snowflake</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en"><img src="docs/readme/motion/streamline-atlas.gif" alt="Streamline Atlas — animated film preview" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/"><img src="docs/readme/motion/streamline-atlas.gif" alt="Streamline Atlas — animated film preview" width="240"></a><br>
 <strong>Streamline Atlas</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=en#screening">▶ The Tidal Throat</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/#screening">▶ The Tidal Throat</a></sub>
 </td>
 </tr>
 </table>

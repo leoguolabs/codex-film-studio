@@ -4,7 +4,7 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-[Midnight Bakery](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=en) · [午夜烘焙坊](https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=zh)
+[Midnight Bakery](https://codexfilmstudio.top/styles/microgame/showcase/) · [午夜烘焙坊](https://codexfilmstudio.top/styles/microgame/showcase/?lang=zh)
 
 Independent Canvas 2D material, character, action and UI helpers. No example
 story, narration, provider jobs or films are packaged in this library.

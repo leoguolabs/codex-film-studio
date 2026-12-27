@@ -11,12 +11,12 @@ import xml.etree.ElementTree as ET
 
 from feature_media import caption_text, read_screening
 from style_pages import REPO, add_style_notes, primary_page, style_route
-from update_style_index import production_kit_summary
+from update_style_index import SITE, production_kit_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 from traditional_chinese import DIRECTORY, LANGUAGE, traditional, with_traditional_copy
 
-DEFAULT_ORIGIN = 'https://leoguolabs.github.io'
+DEFAULT_ORIGIN = SITE.rstrip('/')
 AUTHOR = 'https://x.com/LeoGuoLabs'
 SELECTION_PATH = 'guides/choose-a-film-style/'
 EDITOR_PATH = 'guides/choose-video-editing-software/'
@@ -495,10 +495,11 @@ def render_case(case, base, prefix, lang, date, revision, style_urls):
         if section.get('code'): body += '<pre><code>' + escape(section['code']) + '</code></pre>'
         sections.append(f'<section id="{section["id"]}"><h2>{escape(section["heading"])}</h2>{body}</section>')
     manifest = json.loads((ROOT / case['media']['manifest']).read_text())['editions'][case['media']['edition']]
-    resources = [(base + 'styles/whiteboard/studio/index.html?lang=' + lang + '#screening', ui['watch_short']),
+    whiteboard = style_urls['whiteboard'].split('#')[0]
+    resources = [(whiteboard + '#screening', ui['watch_short']),
                  (manifest['video']['url'], ui['download_mp4']),
                  (manifest['inputs']['url'], ui['download_inputs']),
-                 (style_urls['whiteboard'], ui['wb_style'])]
+                 (whiteboard + '#production-notes', ui['wb_style'])]
     links = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)} ↗</a></li>' for href,label in resources)
     sources = ''.join(f'<li><a href="{escape(s["url"], quote=True)}">{escape(s.get(lang, s["en"]))} ↗</a></li>' for s in case['sources'])
     page = f'''<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101816"><link rel="icon" href="{prefix}catalog/brand/studio-logo.svg{version}"><link rel="stylesheet" href="{prefix}catalog/studio.css{version}"><link rel="stylesheet" href="{prefix}catalog/studio-header.css{version}"><link rel="stylesheet" href="{prefix}catalog/brand.css{version}"></head><body class="guide-page">
@@ -1257,6 +1258,7 @@ def page_films(style, output, base, relative):
         if len(entries) != 1:
             raise ValueError(f"Multiple screenings registered for {style['id']}")
         selection = read_screening(output / relative, entries[0])
+        selection['description'] = style['description']
         film = normalize_film(selection, output, base, [page_dir], style)
         if not film:
             raise ValueError(f"Missing player media or poster in {relative}")
@@ -1424,13 +1426,15 @@ HOME_LINKS_COPY = {
 }
 
 
-def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-studio/', revision=''):
+def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision=''):
     base,prefix = site_base(origin,base_path)
     catalog = with_traditional_copy(catalog)
     content = with_traditional_copy(json.loads((ROOT/'catalog/search-content.json').read_text()))
     strings = json.loads((ROOT/'catalog/strings.mjs').read_text().split('export default ',1)[1].strip().removesuffix(';'))
     cases = with_traditional_copy(json.loads((ROOT/'catalog/case-studies.json').read_text()))
     reel = with_traditional_copy(json.loads((ROOT/'catalog/desk-reel.json').read_text()))
+    premiere = with_traditional_copy(json.loads((ROOT / 'catalog/premiere.json').read_text()))
+    screenings = json.loads((ROOT / 'catalog/style-screenings.json').read_text())
     editing_guides = with_traditional_copy(json.loads((ROOT / 'catalog/editing-guides.json').read_text()))
     editing_date = modified('catalog/editing-guides.json')
     groups = with_traditional_copy(selection_sections(catalog))
@@ -1509,11 +1513,11 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
                       'compareStyles', 'compareClose', 'close']:
             page = page.replace(f'aria-label="{strings["en"][label]}"', f'aria-label="{strings[lang][label]}"')
         graph = schema(base,url,title,desc,lang,date,[(loc(s,'name',lang),base+style_route(s,lang)) for s in catalog['styles']])
-        premiere_uploaded = git_time('catalog/premiere.json') or (f'{date}T00:00:00Z' if date else '2026-12-24T00:00:00Z')
+        premiere_uploaded = premiere['published_at']
         premiere_thumb = f'{base}catalog/premiere/shot-1.webp' if (output / 'catalog/premiere/shot-1.webp').is_file() else f'{base}{SITE_IMAGE}'
         premiere_film = {
             'name': f'{strings[lang]["premiereName"]} — {strings[lang]["premiereLineOne"]} {strings[lang]["premiereLineTwo"]}',
-            'description': strings[lang]['productDefinition'],
+            'description': premiere['description'][lang],
             'content': 'https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4',
             'thumbnail': premiere_thumb,
             'duration': 108,
@@ -1594,8 +1598,16 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             if not is_public:
                 path.write_text(metadata(source,title,desc,url,base+SITE_IMAGE,lang=language,noindex=True)); continue
             pinned = style.get('public_assets') or ('styles/whiteboard/demo-assets.json' if style['id'] == 'whiteboard' else None)
-            uploaded = git_time(pinned) if pinned else git_time(style['guide'])
-            films = page_films(style, output, base, relative) if uploaded else []
+            films = page_films(style, output, base, relative)
+            # An exhibit's artwork can predate the actual film by several weeks.
+            # Use the release time only for the master installed in the player.
+            master = screenings['films'].get(style['id'])
+            if films and master and films[0]['content'] == master['url']:
+                uploaded = master.get('published_at', screenings['published_at'])
+            else:
+                uploaded = git_time(pinned or style['guide'])
+            if not uploaded:
+                films = []
             if relative == primary: title = landing_title(style, title)
             preview = style_image(style, 'en', output)
             image = films[0]['thumbnail'] if films else base + (preview or SITE_IMAGE)
@@ -1610,7 +1622,10 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
             extra_og = None
             if films:
                 graph.extend(video_nodes(films, url, base, uploaded))
-                next(n for n in graph if n['@id'] == url + '#page')['video'] = [{'@id': f'{url}#film-{i}'} for i in range(1, len(films) + 1)]
+                page_node = next(n for n in graph if n['@id'] == url + '#page')
+                page_node['video'] = [{'@id': f'{url}#film-{i}'} for i in range(1, len(films) + 1)]
+                if len(films) == 1 and '<studio-screening' in source:
+                    page_node['mainEntity'] = page_node['video'][0]
                 first = films[0]
                 extra_og = {'og:video': first['content'], 'og:video:secure_url': first['content'], 'og:video:type': 'video/mp4'}
                 if first['width'] and first['height']:
@@ -1628,10 +1643,10 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/codex-film-
                 page = re.sub(r'</body\s*>', lambda m: '<aside>' + film_notes(films) + '</aside>' + m[0],
                               page, count=1, flags=re.I)
             public_urls.add(url)
-            url_lastmod[url] = (uploaded[:10] if uploaded else modified(style['guide'], 'styles.json'))
+            url_lastmod[url] = modified(relative, 'catalog/style-screenings.json', 'scripts/style_pages.py')
             path.write_text(page)
         # Existing bookmarks are redirects only. Keep them out of discovery and the sitemap.
-        canonical_dest = escape(base + style_route(style, 'en'), quote=True)
+        canonical_dest = escape(base + style_route(style, 'en').split('#')[0], quote=True)
         for lang in LANGUAGES:
             target = output / LANG_PREFIX[lang] / 'styles' / style['id'] / 'index.html'
             target.parent.mkdir(parents=True, exist_ok=True)

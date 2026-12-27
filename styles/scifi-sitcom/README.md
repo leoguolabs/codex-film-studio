@@ -12,7 +12,7 @@ The catalog records local showcase pages separately from a published demo.
 
 ## Explore the style
 
-[The House Gets Coffee](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=en) · [庄家有咖啡喝](https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=zh)
+[The House Gets Coffee](https://codexfilmstudio.top/styles/scifi-sitcom/showcase/) · [庄家有咖啡喝](https://codexfilmstudio.top/styles/scifi-sitcom/showcase/?lang=zh)
 
 Contours are now stable across frames. The ink helper keeps fixed hand-drawn
 roughness without line boil, and the motion guide excludes default camera shake,

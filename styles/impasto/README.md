@@ -4,4 +4,4 @@ A WebGL2 material and plate builder, with a blank setup function for an original
 
 [Physical staging, grips and supported poses](starter/PHYSICAL-CONTINUITY.md)
 
-[The Last Ferry](https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=en) · [最后一班渡船](https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=zh)
+[The Last Ferry](https://codexfilmstudio.top/styles/impasto/showcase/) · [最后一班渡船](https://codexfilmstudio.top/styles/impasto/showcase/?lang=zh)

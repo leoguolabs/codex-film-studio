@@ -235,10 +235,12 @@ real text and links. The interactive catalog then enhances that same content.
   generic, source-linked and honest about reusable package capabilities.
 - `catalog/strings.mjs` is a JSON object exported as an ES module, shared by the
   build and the interactive catalog. Keep the object valid JSON.
-- Displayed documentation dates come from the relevant Git content history,
-  not the current build time. Actions checks out full history for this reason.
-  The sitemap omits optional modification dates because a shared catalog or
-  template commit can touch the recorded date for many unrelated URLs.
+- Page modification dates use the relevant Git history. Actions checks out
+  full history for this reason. Keep video publication dates separate. The
+  premiere uses the first public upload of the 1080p file. For a new screening
+  release, record its public timestamp in the screening manifest and override
+  individual film entries with their original publication time when reusing a
+  master. Changing artwork or text must not change a film's publication time.
 - `sitemap.xml` lists canonical public destinations only. Internal HTML inside
   release asset bundles gets `noindex, follow` and stays out of the sitemap.
   A missing page returns the Pages 404 status with a `noindex` error document.
@@ -253,27 +255,19 @@ no-JavaScript reading and desktop/mobile layout.
 
 ### Canonical origin and crawler policy
 
-Defaults are `--site-origin https://leoguolabs.github.io` and
-`--base-path /codex-film-studio/`. The Pages workflow explicitly supplies this
-origin so the deployed canonical URLs match the current account. A custom-domain
-deployment can build with
-`--site-origin https://your-domain.example --base-path /`. Configuring DNS,
-GitHub Pages' custom-domain setting and redirects is a separate deployment
-change; changing these build arguments alone does not register a domain.
+The Pages workflow and local builder default to
+`--site-origin https://codexfilmstudio.top --base-path /`. Project-prefix
+hosting remains available with explicit overrides. Use the directory URL
+for a public screening and append `#screening` to jump to the film. Keep
+revision queries on assets so a new release preserves existing page URLs.
 
 Approved Release archives keep their original checksums. During site assembly,
 repository links in their published media manifests are updated to the current
 repository; the input archives and media digests remain unchanged.
 
-Robots rules apply at the **origin root**. For the current project site, crawlers
-read `https://leoguolabs.github.io/robots.txt`, not
-`https://leoguolabs.github.io/codex-film-studio/robots.txt`. The retired account's
-origin-root URL returned HTTP 404 during the 2026-10-26 audit. Recheck the current
-origin when diagnosing crawl restrictions.
-The generated project robots file documents the intended policy and works when
-this artifact is deployed at an origin root. It cannot override a future
-origin-wide restriction. Do not change another repository's root policy as
-part of a project-only deploy.
+Robots rules apply at the **origin root**. Check
+`https://codexfilmstudio.top/robots.txt` and the sitemap it declares.
+For a project-prefix preview the host controls the root crawler policy.
 
 The intended policy allows search crawlers, including OAI-SearchBot. No separate
 GPTBot training policy is introduced. Search crawling and model-training
@@ -282,18 +276,21 @@ HTTP fetch do not establish indexing or citation by an AI answer.
 
 ### Google Search Console
 
-Use the URL-prefix property `https://leoguolabs.github.io/codex-film-studio/`.
+Use the URL-prefix property `https://codexfilmstudio.top/`. Compare the
+former GitHub Pages project property separately during the migration.
 `site-verification/google4f5a2a3073124a07.html` is the public verification document
 provided by Google for the owner's property; the build copies it to the site
 root unchanged. It is public ownership proof, not an API key. Keep it deployed
 after verification.
 
-After a successful deployment, verify that property and submit
-`https://leoguolabs.github.io/codex-film-studio/sitemap.xml`. Use URL Inspection
+After a successful deployment, check the latest read of
+`https://codexfilmstudio.top/sitemap.xml`. Use URL Inspection
 for the English/Chinese homepages and representative style pages. Check Page
 indexing and the Search results performance report after Google processes data.
 Track impressions, clicks, queries and landing pages; do not infer ranking or
-AI citations from deployment success. No Analytics tracker is added.
+AI citations from deployment success. The deployment supports optional
+Cloudflare Web Analytics and Plausible. Report those visits separately from
+Search Console clicks.
 
 References: [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics),
 [localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions),

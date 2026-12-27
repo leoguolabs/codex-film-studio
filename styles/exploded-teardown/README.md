@@ -1,6 +1,6 @@
 # Exploded Teardown · 爆炸拆解
 
-[Inside an Imaging Satellite](https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=en) · [打开一颗成像卫星](https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=zh)
+[Inside an Imaging Satellite](https://codexfilmstudio.top/styles/exploded-teardown/showcase/) · [打开一颗成像卫星](https://codexfilmstudio.top/styles/exploded-teardown/showcase/?lang=zh)
 
 Dark-studio product photography, functional layer separation, material close-ups and projected engineering annotations.
 

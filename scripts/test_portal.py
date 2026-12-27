@@ -174,7 +174,8 @@ class PortalTests(unittest.TestCase):
                                 'sha256': 'unchanged-media-digest'}]}))
                         preview_movies += name.endswith('.mp4')
                     published_roots[style['id']] = source
-            build_site(demo, output, 'portal-test', published_roots, web_gallery=True)
+            build_site(demo, output, 'portal-test', published_roots, web_gallery=True,
+                       site_origin='https://leoguolabs.github.io', base_path='/codex-film-studio/')
             # Older showcases use mark.svg for both the favicon and the wordmark.
             logo = (ROOT / 'catalog/brand/studio-logo.svg').read_bytes()
             self.assertEqual((output / 'catalog/mark.svg').read_bytes(), logo)

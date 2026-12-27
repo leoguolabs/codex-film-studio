@@ -3,7 +3,7 @@
 Luminous wireframes, scanning planes, target locks and local exploded views
 explain an object one system at a time.
 
-[LYRA · Systems in Space](https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=en) · [LYRA · 太空中的系统](https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=zh)
+[LYRA · Systems in Space](https://codexfilmstudio.top/styles/hologram-hud/showcase/) · [LYRA · 太空中的系统](https://codexfilmstudio.top/styles/hologram-hud/showcase/?lang=zh)
 
 Status: **renderer-ready**. The scene renderer projects authored mesh edges with depth, orbit and a scan band. Use the [layer guide](starter/README.md) to compose the new object's geometry and sound in an independent project.
 

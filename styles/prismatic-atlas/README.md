@@ -3,7 +3,7 @@
 A reusable vocabulary for saturated vector science films: inhabited environments,
 isometric volumes, clear mechanisms and purposeful changes of scale.
 
-[The Secret Life of a Snowflake](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=en) · [雪花的秘密一生](https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=zh)
+[The Secret Life of a Snowflake](https://codexfilmstudio.top/styles/prismatic-atlas/showcase/) · [雪花的秘密一生](https://codexfilmstudio.top/styles/prismatic-atlas/showcase/?lang=zh)
 
 - [Style guide](STYLE.md)
 - [Generic geometry and timing helpers](starter/lib/atlas.mjs)

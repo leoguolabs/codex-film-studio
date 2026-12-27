@@ -36,7 +36,7 @@ preview is available on the style page.
 
 ## Explore the style
 
-[The Week in Tech + AI](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=en) · [科技与 AI 周报](https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=zh)
+[The Week in Tech + AI](https://codexfilmstudio.top/styles/caption-news/showcase/) · [科技与 AI 周报](https://codexfilmstudio.top/styles/caption-news/showcase/?lang=zh)
 
 The verified Release bundle contains the complete preview, poster, caption files and credits. The public editing guide links to its VTT, SRT and timing data. New productions supply their own media.
 

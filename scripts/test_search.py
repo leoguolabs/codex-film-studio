@@ -181,8 +181,8 @@ class SearchTests(unittest.TestCase):
         # for a retired account. Exercise the actual default, not a test origin.
         with tempfile.TemporaryDirectory() as directory:
             out=Path(directory)
-            self.make_site(out,None,'/codex-film-studio/')
-            base='https://leoguolabs.github.io/codex-film-studio/'
+            self.make_site(out,None,'/')
+            base='https://codexfilmstudio.top/'
             urls=[n.text for n in ET.parse(out/'sitemap.xml').findall(
                 '{http://www.sitemaps.org/schemas/sitemap/0.9}url/'
                 '{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
@@ -443,8 +443,9 @@ class SearchTests(unittest.TestCase):
                         self.assertIn(strings[lang]['sourceDownload'], doc.text)
                 case=Document((out/prefix/'cases/whiteboard-rebuild/index.html').read_text())
                 self.assertEqual(len(case.attrs('h1')),1)
-                self.assertIn(base+'styles/whiteboard/studio/index.html?lang='+lang+'#screening',
-                              [a['href'] for a in case.attrs('a')])
+                watch = base + 'styles/whiteboard/studio/' + ('' if lang == 'en' else '?lang=' + lang)
+                self.assertIn(watch + '#screening', [a['href'] for a in case.attrs('a')])
+                self.assertIn(watch + '#production-notes', [a['href'] for a in case.attrs('a')])
                 self.assertEqual(case.attrs('link',rel='canonical')[0]['href'],base+prefix+'cases/whiteboard-rebuild/')
                 self.assertEqual(case.attrs('link',rel='alternate',hreflang='zh-CN')[0]['href'],base+'zh/cases/whiteboard-rebuild/')
                 manifest=json.loads((ROOT/'styles/whiteboard/demo-assets.json').read_text())['editions']['short']

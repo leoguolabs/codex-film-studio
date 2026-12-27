@@ -1,6 +1,6 @@
 # Satellite Briefing · 卫星影像／地理简报
 
-[Three Days in Singapore](https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=en) · [新加坡三日](https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=zh)
+[Three Days in Singapore](https://codexfilmstudio.top/styles/satellite-briefing/showcase/) · [新加坡三日](https://codexfilmstudio.top/styles/satellite-briefing/showcase/?lang=zh)
 
 Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay

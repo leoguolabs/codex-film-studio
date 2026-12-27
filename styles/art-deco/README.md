@@ -4,7 +4,7 @@ Executable tooling is now included: see [TOOLS.md](TOOLS.md). New subjects still
 need authored scenes, source assets and accepted audio. Original-sample replay
 uses an external source bundle, as described in [reproduction](../../methods/reproduction.md).
 
-[The Last Frequency](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=en) · [最后的频率](https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=zh)
+[The Last Frequency](https://codexfilmstudio.top/styles/art-deco/showcase/) · [最后的频率](https://codexfilmstudio.top/styles/art-deco/showcase/?lang=zh)
 
 The [style guide](STYLE.md) explains the drawing, motion and review rules. The [blank starter](starter/) contains deterministic Canvas 2D materials, a projective camera and an articulated figure. It has no story, narration, finished scene sequence or production media.
 

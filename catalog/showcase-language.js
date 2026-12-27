@@ -87,7 +87,12 @@
         url.searchParams.delete('lang');
       }
     } else if (url.pathname.startsWith(homePath + 'styles/') && /(?:\.html|\/)$/.test(url.pathname)) {
-      url.searchParams.set('lang', code);
+      if (!base.searchParams.has('lang') && /\/(?:studio|showcase)\/(?:index\.html)?$/.test(url.pathname)) {
+        url.pathname = path;
+        url.searchParams.delete('v');
+      }
+      if (code === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', code);
     } else return;
     if (link.href !== url.href) link.href = url;
   }

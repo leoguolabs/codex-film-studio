@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | **हिन्दी**
 
-[![शैली संग्रह](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://leoguolabs.github.io/codex-film-studio/hi/)
+[![शैली संग्रह](https://img.shields.io/badge/Style%20Library-live%20previews-ed9a7d)](https://codexfilmstudio.top/hi/)
 [![GitHub stars](https://img.shields.io/github/stars/leoguolabs/codex-film-studio)](https://github.com/leoguolabs/codex-film-studio/stargazers)
 [![कोड लाइसेंस](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![मीडिया लाइसेंस](https://img.shields.io/badge/media-CC%20BY%204.0-green)](MEDIA-LICENSE.md)
@@ -20,10 +20,10 @@ https://github.com/user-attachments/assets/3ae09892-3570-41f6-99c5-66b27878ef8e
 
 <p>
   <strong>पूर्ण विराम (The Full Stop)</strong> — <em>एक बिंदु। 76 शैलियाँ।</em> (कोड से रचित 108 सेकंड की प्रोमो फ़िल्म, सभी 76 विज़ुअल शैलियों में)<br>
-  <a href="https://leoguolabs.github.io/codex-film-studio/hi/#premiere"><strong>▶ 1080p प्रीमियर देखें (हिन्दी सबटाइटल सहित)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 डाउनलोड करें</a>
+  <a href="https://codexfilmstudio.top/hi/#premiere"><strong>▶ 1080p प्रीमियर देखें (हिन्दी सबटाइटल सहित)</strong></a> · <a href="https://github.com/leoguolabs/codex-film-studio/releases/download/finished-style-films-v1/full-stop-1080p-80addfa028b5.mp4">1080p MP4 डाउनलोड करें</a>
 </p>
 
-[**श्रेणी के अनुसार शैलियाँ देखें**](#शैली-संग्रह) · [**▶ ऑनलाइन शैली संग्रह खोलें**](https://leoguolabs.github.io/codex-film-studio/hi/) · [**🎬 व्हाइटबोर्ड केस स्टडी देखें**](https://leoguolabs.github.io/codex-film-studio/hi/cases/whiteboard-rebuild/) · [**🤝 नई शैली जोड़ें**](CONTRIBUTING.md)
+[**श्रेणी के अनुसार शैलियाँ देखें**](#शैली-संग्रह) · [**▶ ऑनलाइन शैली संग्रह खोलें**](https://codexfilmstudio.top/hi/) · [**🎬 व्हाइटबोर्ड केस स्टडी देखें**](https://codexfilmstudio.top/hi/cases/whiteboard-rebuild/) · [**🤝 नई शैली जोड़ें**](CONTRIBUTING.md)
 
 </div>
 
@@ -33,7 +33,7 @@ Codex या अपने कोडिंग एजेंट से सीधे
 
 यह कोई ब्लैक-बॉक्स AI वीडियो जनरेटर **नहीं** है। हर फ़्रेम, कैमरा मूव, सबटाइटल और साउंड क्यू एक ही टाइमलाइन पर कोड से संचालित होता है—इसलिए अक्षर हमेशा साफ़ रहते हैं, आवाज़ और दृश्य का तालमेल सटीक रहता है, और बाद में आप एजेंट से किसी भी एक पंक्ति, चित्र या बीट में सटीक बदलाव करवा सकते हैं।
 
-क्या आपके पास पहले से शूट किया हुआ वास्तविक वीडियो फ़ुटेज है? हमारे ये गाइड देखें: [अपनी ज़रूरत के अनुसार वीडियो एडिटिंग सॉफ़्टवेयर कैसे चुनें](https://leoguolabs.github.io/codex-film-studio/hi/guides/choose-video-editing-software/) या [Codex से वीडियो एडिट करना, सबटाइटल जोड़ना और संगीत मिक्स करना](https://leoguolabs.github.io/codex-film-studio/hi/guides/how-to-edit-a-video-with-codex/)।
+क्या आपके पास पहले से शूट किया हुआ वास्तविक वीडियो फ़ुटेज है? हमारे ये गाइड देखें: [अपनी ज़रूरत के अनुसार वीडियो एडिटिंग सॉफ़्टवेयर कैसे चुनें](https://codexfilmstudio.top/hi/guides/choose-video-editing-software/) या [Codex से वीडियो एडिट करना, सबटाइटल जोड़ना और संगीत मिक्स करना](https://codexfilmstudio.top/hi/guides/how-to-edit-a-video-with-codex/)।
 
 ## नया क्या है
 
@@ -41,9 +41,9 @@ Codex या अपने कोडिंग एजेंट से सीधे
 > ### 🎬 फ़िल्म शैलियाँ और बंडल्ड Codex प्लगइन
 > व्हाइटबोर्ड एक्सप्लेनर, प्रिंटमेकिंग एनिमेशन, सेल कार्टून और अन्य प्रोडक्शन किट खोजने के लिए [शैली संग्रह](#शैली-संग्रह) देखें। साथ ही एक-चरणीय लोकल Codex प्लगइन पैकेजर भी शामिल है।
 
-- **प्रीमियर: [*पूर्ण विराम (The Full Stop)*](https://leoguolabs.github.io/codex-film-studio/hi/#premiere)** · एक लाल बिंदु 108 सेकंड की एक ही कहानी में सभी 76 विज़ुअल शैलियों की यात्रा करता है—ऊपर सीधे चलाएँ या [ऑनलाइन प्रीमियर](https://leoguolabs.github.io/codex-film-studio/hi/#premiere) पर हिन्दी सबटाइटल के साथ 1080p में देखें।
-- हर शैली में एक चुनी हुई फ़िल्म है। शुरुआत [Slipnote · एक ग़ायब ताल](https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=hi#screening), [कतार में सबसे पहले](https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=hi#screening) और [बाल भर का फ़ासला](https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=hi#screening) से करें।
-- **नए स्क्रीनिंग रूम और शैलियाँ** · [*इमल्शन नीडल (स्क्रैच फ़िल्म)*](https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=hi) (`scratch-film`), [*सिल्वर विंडो डबल एक्सपोज़र*](https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=hi) (`double-exposure`) और [*मिडनाइट कीनोट*](https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=hi) (`dark-keynote`) फ़्रेम-सटीक फ़ोली साउंड और ऑनलाइन प्रीव्यू के साथ जोड़े गए हैं।
+- **प्रीमियर: [*पूर्ण विराम (The Full Stop)*](https://codexfilmstudio.top/hi/#premiere)** · एक लाल बिंदु 108 सेकंड की एक ही कहानी में सभी 76 विज़ुअल शैलियों की यात्रा करता है—ऊपर सीधे चलाएँ या [ऑनलाइन प्रीमियर](https://codexfilmstudio.top/hi/#premiere) पर हिन्दी सबटाइटल के साथ 1080p में देखें।
+- हर शैली में एक चुनी हुई फ़िल्म है। शुरुआत [Slipnote · एक ग़ायब ताल](https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=hi#screening), [कतार में सबसे पहले](https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=hi#screening) और [बाल भर का फ़ासला](https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=hi#screening) से करें।
+- **नए स्क्रीनिंग रूम और शैलियाँ** · [*इमल्शन नीडल (स्क्रैच फ़िल्म)*](https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=hi) (`scratch-film`), [*सिल्वर विंडो डबल एक्सपोज़र*](https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=hi) (`double-exposure`) और [*मिडनाइट कीनोट*](https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=hi) (`dark-keynote`) फ़्रेम-सटीक फ़ोली साउंड और ऑनलाइन प्रीव्यू के साथ जोड़े गए हैं।
 - **मानकीकृत प्रोजेक्ट कमांड** · हर जनरेट किए गए प्रोजेक्ट में `doctor`, `check`, `preview`, `build`, `verify` और `serve` स्क्रिप्ट पहले से तैयार मिलती हैं।
 - **स्पष्ट क्षमता और रीप्ले लेबल** · हर शैली स्पष्ट रूप से बताती है कि उसमें सीन रेंडरर, सार्वजनिक सैंपल फ़िल्म और मूल सोर्स बंडल उपलब्ध हैं या नहीं ([पूरी तालिका देखें](styles/README.md#capabilities--能力与网页))।
 
@@ -118,36 +118,36 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=hi"><img src="docs/readme/motion/caption-news.gif" alt="कैप्शन न्यूज़ — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/caption-news/showcase/?lang=hi"><img src="docs/readme/motion/caption-news.gif" alt="कैप्शन न्यूज़ — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>कैप्शन न्यूज़</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/index.html?lang=hi#screening">▶ इस हफ़्ते की टेक और AI ख़बरें</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/caption-news/showcase/?lang=hi#screening">▶ इस हफ़्ते की टेक और AI ख़बरें</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=hi"><img src="docs/readme/motion/newsreel.gif" alt="न्यूज़रील — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/newsreel/showcase/?lang=hi"><img src="docs/readme/motion/newsreel.gif" alt="न्यूज़रील — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>न्यूज़रील</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=hi#screening">▶ सप्ताहांत की मशीन</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/newsreel/showcase/?lang=hi#screening">▶ सप्ताहांत की मशीन</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=hi"><img src="docs/readme/motion/countdown.gif" alt="लाइव काउंटडाउन स्प्लिट-स्क्रीन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/countdown/showcase/?lang=hi"><img src="docs/readme/motion/countdown.gif" alt="लाइव काउंटडाउन स्प्लिट-स्क्रीन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>लाइव काउंटडाउन स्प्लिट-स्क्रीन</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/countdown/showcase/index.html?lang=hi#screening">▶ आख़िरी रनवे</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/countdown/showcase/?lang=hi#screening">▶ आख़िरी रनवे</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=hi"><img src="docs/readme/motion/city-symphony.gif" alt="सिटी सिम्फनी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/city-symphony/showcase/?lang=hi"><img src="docs/readme/motion/city-symphony.gif" alt="सिटी सिम्फनी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सिटी सिम्फनी</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/city-symphony/showcase/index.html?lang=hi#screening">▶ पश्चिम का सुनहरा द्वार</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/city-symphony/showcase/?lang=hi#screening">▶ पश्चिम का सुनहरा द्वार</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=hi"><img src="docs/readme/motion/visual-investigation.gif" alt="विज़ुअल इन्वेस्टिगेशन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/?lang=hi"><img src="docs/readme/motion/visual-investigation.gif" alt="विज़ुअल इन्वेस्टिगेशन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>विज़ुअल इन्वेस्टिगेशन</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/visual-investigation/showcase/index.html?lang=hi#screening">▶ उनतालीस सेकंड</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/visual-investigation/showcase/?lang=hi#screening">▶ उनतालीस सेकंड</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=hi"><img src="docs/readme/motion/telestrator.gif" alt="स्पोर्ट्स टेलीस्ट्रेटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/telestrator/showcase/?lang=hi"><img src="docs/readme/motion/telestrator.gif" alt="स्पोर्ट्स टेलीस्ट्रेटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्पोर्ट्स टेलीस्ट्रेटर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/telestrator/showcase/index.html?lang=hi#screening">▶ ग़लत ओर की छलाँग</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/telestrator/showcase/?lang=hi#screening">▶ ग़लत ओर की छलाँग</a></sub>
 </td>
 </tr>
 </table>
@@ -157,43 +157,43 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=hi"><img src="docs/readme/motion/watercolor.gif" alt="वॉटरकलर फ़ील्ड जर्नल — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/watercolor/showcase/?lang=hi"><img src="docs/readme/motion/watercolor.gif" alt="वॉटरकलर फ़ील्ड जर्नल — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>वॉटरकलर फ़ील्ड जर्नल</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/watercolor/showcase/index.html?lang=hi#screening">▶ बूँद का मुसाफ़िर</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/watercolor/showcase/?lang=hi#screening">▶ बूँद का मुसाफ़िर</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=hi"><img src="docs/readme/motion/impasto.gif" alt="इम्पास्टो ऑयल पेंटिंग — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/impasto/showcase/?lang=hi"><img src="docs/readme/motion/impasto.gif" alt="इम्पास्टो ऑयल पेंटिंग — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>इम्पास्टो ऑयल पेंटिंग</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/impasto/showcase/index.html?lang=hi#screening">▶ आख़िरी नाव</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/impasto/showcase/?lang=hi#screening">▶ आख़िरी नाव</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=hi"><img src="docs/readme/motion/urban-sketch.gif" alt="अर्बन स्केच · पेन और वॉश — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/?lang=hi"><img src="docs/readme/motion/urban-sketch.gif" alt="अर्बन स्केच · पेन और वॉश — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>अर्बन स्केच · पेन और वॉश</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/urban-sketch/showcase/index.html?lang=hi#screening">▶ रोटी की लिफ़्ट</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/urban-sketch/showcase/?lang=hi#screening">▶ रोटी की लिफ़्ट</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=hi"><img src="docs/readme/motion/colored-pencil.gif" alt="रंगीन पेंसिल विज्ञान चित्रण — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/?lang=hi"><img src="docs/readme/motion/colored-pencil.gif" alt="रंगीन पेंसिल विज्ञान चित्रण — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>रंगीन पेंसिल विज्ञान चित्रण</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/colored-pencil/showcase/index.html?lang=hi#screening">▶ बारिश के बाद का चीड़ का शंकु</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/colored-pencil/showcase/?lang=hi#screening">▶ बारिश के बाद का चीड़ का शंकु</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=hi"><img src="docs/readme/motion/luminous-worlds.gif" alt="ल्यूमिनस वर्ल्ड्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/?lang=hi"><img src="docs/readme/motion/luminous-worlds.gif" alt="ल्यूमिनस वर्ल्ड्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>ल्यूमिनस वर्ल्ड्स</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/luminous-worlds/showcase/index.html?lang=hi#screening">▶ सोई हुई दुनिया</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/luminous-worlds/showcase/?lang=hi#screening">▶ सोई हुई दुनिया</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=hi"><img src="docs/readme/motion/vivid-science.gif" alt="विविड साइंस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vivid-science/showcase/?lang=hi"><img src="docs/readme/motion/vivid-science.gif" alt="विविड साइंस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>विविड साइंस</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=hi#screening">▶ समंदर की रात की पाली</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vivid-science/showcase/?lang=hi#screening">▶ समंदर की रात की पाली</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=hi"><img src="docs/readme/motion/firefly-pointillism.gif" alt="फ़ायरफ़्लाई नॉक्टर्न (जुगनू बिंदुचित्र) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/?lang=hi"><img src="docs/readme/motion/firefly-pointillism.gif" alt="फ़ायरफ़्लाई नॉक्टर्न (जुगनू बिंदुचित्र) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>फ़ायरफ़्लाई नॉक्टर्न (जुगनू बिंदुचित्र)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/firefly-pointillism/showcase/index.html?lang=hi#screening">▶ रात की डाक</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/firefly-pointillism/showcase/?lang=hi#screening">▶ रात की डाक</a></sub>
 </td>
 </tr>
 </table>
@@ -203,31 +203,31 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=hi#screening"><img src="docs/readme/motion/whiteboard.gif" alt="व्हाइटबोर्ड एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/whiteboard/studio/?lang=hi#screening"><img src="docs/readme/motion/whiteboard.gif" alt="व्हाइटबोर्ड एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>व्हाइटबोर्ड एक्सप्लेनर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/whiteboard/studio/index.html?lang=hi#screening">▶ क्या AI सीखने में मदद करता है?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/whiteboard/studio/?lang=hi#screening">▶ क्या AI सीखने में मदद करता है?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=hi"><img src="docs/readme/motion/marker-paper.gif" alt="काग़ज़ पर मार्कर स्केच — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/marker-paper/showcase/?lang=hi"><img src="docs/readme/motion/marker-paper.gif" alt="काग़ज़ पर मार्कर स्केच — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>काग़ज़ पर मार्कर स्केच</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/marker-paper/showcase/index.html?lang=hi#screening">▶ किस पिज़्ज़ा में ज़्यादा है?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/marker-paper/showcase/?lang=hi#screening">▶ किस पिज़्ज़ा में ज़्यादा है?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=hi"><img src="docs/readme/motion/ipad-sketch.gif" alt="टैबलेट स्केच एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/?lang=hi"><img src="docs/readme/motion/ipad-sketch.gif" alt="टैबलेट स्केच एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>टैबलेट स्केच एक्सप्लेनर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ipad-sketch/showcase/index.html?lang=hi#screening">▶ नीचे तक का लंबा सफ़र</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ipad-sketch/showcase/?lang=hi#screening">▶ नीचे तक का लंबा सफ़र</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=hi"><img src="docs/readme/motion/sketchnote.gif" alt="स्केचनोट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sketchnote/showcase/?lang=hi"><img src="docs/readme/motion/sketchnote.gif" alt="स्केचनोट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्केचनोट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sketchnote/showcase/index.html?lang=hi#screening">▶ पॉपकॉर्न के दाने के भीतर</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sketchnote/showcase/?lang=hi#screening">▶ पॉपकॉर्न के दाने के भीतर</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=hi"><img src="docs/readme/motion/stick-explainer.gif" alt="स्टिक-फ़िगर एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/?lang=hi"><img src="docs/readme/motion/stick-explainer.gif" alt="स्टिक-फ़िगर एक्सप्लेनर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्टिक-फ़िगर एक्सप्लेनर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stick-explainer/showcase/index.html?lang=hi#screening">▶ बीच में कौन है?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stick-explainer/showcase/?lang=hi#screening">▶ बीच में कौन है?</a></sub>
 </td>
 </tr>
 </table>
@@ -237,43 +237,43 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=hi"><img src="docs/readme/motion/ink-wash.gif" alt="शुआन इंक वॉश — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ink-wash/showcase/?lang=hi"><img src="docs/readme/motion/ink-wash.gif" alt="शुआन इंक वॉश — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>शुआन इंक वॉश</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ink-wash/showcase/index.html?lang=hi#screening">▶ चाँद का एक कौर</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ink-wash/showcase/?lang=hi#screening">▶ चाँद का एक कौर</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=hi"><img src="docs/readme/motion/shadow-puppet.gif" alt="छाया कठपुतली — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/?lang=hi"><img src="docs/readme/motion/shadow-puppet.gif" alt="छाया कठपुतली — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>छाया कठपुतली</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/shadow-puppet/showcase/index.html?lang=hi#screening">▶ घंटी बजने से पहले</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/shadow-puppet/showcase/?lang=hi#screening">▶ घंटी बजने से पहले</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=hi"><img src="docs/readme/motion/papercut-red.gif" alt="सिंदूरी पेपर कट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/papercut-red/showcase/?lang=hi"><img src="docs/readme/motion/papercut-red.gif" alt="सिंदूरी पेपर कट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सिंदूरी पेपर कट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/papercut-red/showcase/index.html?lang=hi#screening">▶ हवा की दो पूँछें</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/papercut-red/showcase/?lang=hi#screening">▶ हवा की दो पूँछें</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=hi"><img src="docs/readme/motion/paper-lantern.gif" alt="पेपर लाइटबॉक्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/?lang=hi"><img src="docs/readme/motion/paper-lantern.gif" alt="पेपर लाइटबॉक्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>पेपर लाइटबॉक्स</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/paper-lantern/showcase/index.html?lang=hi#screening">▶ धुंध में घंटी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/paper-lantern/showcase/?lang=hi#screening">▶ धुंध में घंटी</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=hi"><img src="docs/readme/motion/stained-glass.gif" alt="स्टेंड ग्लास — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/stained-glass/showcase/?lang=hi"><img src="docs/readme/motion/stained-glass.gif" alt="स्टेंड ग्लास — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्टेंड ग्लास</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/stained-glass/showcase/index.html?lang=hi#screening">▶ ज्वार में चाँद</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/stained-glass/showcase/?lang=hi#screening">▶ ज्वार में चाँद</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=hi"><img src="docs/readme/motion/gilded-miniature.gif" alt="गिल्डेड मिनिएचर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/?lang=hi"><img src="docs/readme/motion/gilded-miniature.gif" alt="गिल्डेड मिनिएचर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>गिल्डेड मिनिएचर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/gilded-miniature/showcase/index.html?lang=hi#screening">▶ बगुले की कील</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/gilded-miniature/showcase/?lang=hi#screening">▶ बगुले की कील</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=hi"><img src="docs/readme/motion/illuminated-folktale.gif" alt="इल्यूमिनेटेड लोककथा — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/?lang=hi"><img src="docs/readme/motion/illuminated-folktale.gif" alt="इल्यूमिनेटेड लोककथा — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>इल्यूमिनेटेड लोककथा</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/illuminated-folktale/showcase/index.html?lang=hi#screening">▶ लहरों के नीचे की घंटी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/illuminated-folktale/showcase/?lang=hi#screening">▶ लहरों के नीचे की घंटी</a></sub>
 </td>
 </tr>
 </table>
@@ -283,53 +283,53 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=hi"><img src="docs/readme/motion/woodcut.gif" alt="लेड पेपर पर वुडकट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/woodcut/showcase/?lang=hi"><img src="docs/readme/motion/woodcut.gif" alt="लेड पेपर पर वुडकट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>लेड पेपर पर वुडकट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/woodcut/showcase/index.html?lang=hi#screening">▶ समुद्री हवा से जूझती बाती</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/woodcut/showcase/?lang=hi#screening">▶ समुद्री हवा से जूझती बाती</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=hi"><img src="docs/readme/motion/ukiyoe.gif" alt="उकियो-ए वुडब्लॉक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/?lang=hi"><img src="docs/readme/motion/ukiyoe.gif" alt="उकियो-ए वुडब्लॉक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>उकियो-ए वुडब्लॉक</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/ukiyoe/showcase/index.html?lang=hi#screening">▶ चौथा कोना</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/ukiyoe/showcase/?lang=hi#screening">▶ चौथा कोना</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=hi"><img src="docs/readme/motion/copperplate.gif" alt="कॉपरप्लेट अध्ययन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copperplate/showcase/?lang=hi"><img src="docs/readme/motion/copperplate.gif" alt="कॉपरप्लेट अध्ययन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>कॉपरप्लेट अध्ययन</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copperplate/showcase/index.html?lang=hi#screening">▶ मेपल के पंखदार बीज · चित्रफलक IX</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copperplate/showcase/?lang=hi#screening">▶ मेपल के पंखदार बीज · चित्रफलक IX</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=hi"><img src="docs/readme/motion/risograph.gif" alt="रिसोग्राफ़ प्रिंट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/risograph/showcase/?lang=hi"><img src="docs/readme/motion/risograph.gif" alt="रिसोग्राफ़ प्रिंट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>रिसोग्राफ़ प्रिंट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/risograph/showcase/index.html?lang=hi#screening">▶ एक और चक्कर</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/risograph/showcase/?lang=hi#screening">▶ एक और चक्कर</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=hi"><img src="docs/readme/motion/silkscreen-poster.gif" alt="सिल्कस्क्रीन ट्रैवल पोस्टर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/?lang=hi"><img src="docs/readme/motion/silkscreen-poster.gif" alt="सिल्कस्क्रीन ट्रैवल पोस्टर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सिल्कस्क्रीन ट्रैवल पोस्टर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silkscreen-poster/showcase/index.html?lang=hi#screening">▶ पानी की सीढ़ी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silkscreen-poster/showcase/?lang=hi#screening">▶ पानी की सीढ़ी</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=hi"><img src="docs/readme/motion/pop-art.gif" alt="पॉप आर्ट स्क्रीनप्रिंट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pop-art/showcase/?lang=hi"><img src="docs/readme/motion/pop-art.gif" alt="पॉप आर्ट स्क्रीनप्रिंट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>पॉप आर्ट स्क्रीनप्रिंट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=hi#screening">▶ हल्का सा धक्का</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pop-art/showcase/?lang=hi#screening">▶ हल्का सा धक्का</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=hi"><img src="docs/readme/motion/halftone-dossier.gif" alt="हाफ़टोन डोज़ियर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/?lang=hi"><img src="docs/readme/motion/halftone-dossier.gif" alt="हाफ़टोन डोज़ियर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>हाफ़टोन डोज़ियर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/halftone-dossier/showcase/index.html?lang=hi#screening">▶ ग़ायब हुए कॉफ़ी ब्रेक का मामला</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/halftone-dossier/showcase/?lang=hi#screening">▶ ग़ायब हुए कॉफ़ी ब्रेक का मामला</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi"><img src="docs/readme/motion/art-collage.gif" alt="आर्ट कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-collage/showcase/?lang=hi"><img src="docs/readme/motion/art-collage.gif" alt="आर्ट कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>आर्ट कोलाज</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-collage/showcase/index.html?lang=hi#screening">▶ AI से सीखते हैं या बस काम निपटाते हैं?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-collage/showcase/?lang=hi#screening">▶ AI से सीखते हैं या बस काम निपटाते हैं?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=hi"><img src="docs/readme/motion/vintage-collage.gif" alt="विंटेज एनग्रेविंग कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/?lang=hi"><img src="docs/readme/motion/vintage-collage.gif" alt="विंटेज एनग्रेविंग कोलाज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>विंटेज एनग्रेविंग कोलाज</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/vintage-collage/showcase/index.html?lang=hi#screening">▶ चारों खुर हवा में</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/vintage-collage/showcase/?lang=hi#screening">▶ चारों खुर हवा में</a></sub>
 </td>
 </tr>
 </table>
@@ -339,36 +339,36 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=hi"><img src="docs/readme/motion/art-deco.gif" alt="आर्ट डेको — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/art-deco/showcase/?lang=hi"><img src="docs/readme/motion/art-deco.gif" alt="आर्ट डेको — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>आर्ट डेको</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/art-deco/showcase/index.html?lang=hi#screening">▶ आख़िरी फ़्रीक्वेंसी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/art-deco/showcase/?lang=hi#screening">▶ आख़िरी फ़्रीक्वेंसी</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=hi"><img src="docs/readme/motion/spy-titles.gif" alt="कट-पेपर स्पाई टाइटल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/spy-titles/showcase/?lang=hi"><img src="docs/readme/motion/spy-titles.gif" alt="कट-पेपर स्पाई टाइटल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>कट-पेपर स्पाई टाइटल्स</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/spy-titles/showcase/index.html?lang=hi#screening">▶ ग़ायब पहली ताल</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/spy-titles/showcase/?lang=hi#screening">▶ ग़ायब पहली ताल</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=hi"><img src="docs/readme/motion/pictogram-motion.gif" alt="पिक्टोग्राम मोशन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/?lang=hi"><img src="docs/readme/motion/pictogram-motion.gif" alt="पिक्टोग्राम मोशन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>पिक्टोग्राम मोशन</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pictogram-motion/showcase/index.html?lang=hi#screening">▶ आख़िरी डाक</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pictogram-motion/showcase/?lang=hi#screening">▶ आख़िरी डाक</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=hi"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="बाउहाउस ज्यामिति — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/?lang=hi"><img src="docs/readme/motion/bauhaus-shapes.gif" alt="बाउहाउस ज्यामिति — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>बाउहाउस ज्यामिति</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/bauhaus-shapes/showcase/index.html?lang=hi#screening">▶ दोगुने क्षेत्रफल का वर्ग</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/bauhaus-shapes/showcase/?lang=hi#screening">▶ दोगुने क्षेत्रफल का वर्ग</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=hi"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="सिल्हूट रिदम — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/?lang=hi"><img src="docs/readme/motion/silhouette-rhythm.gif" alt="सिल्हूट रिदम — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सिल्हूट रिदम</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/silhouette-rhythm/showcase/index.html?lang=hi#screening">▶ ज़रा सा सहारा</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/silhouette-rhythm/showcase/?lang=hi#screening">▶ ज़रा सा सहारा</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=hi"><img src="docs/readme/motion/scale-zoom.gif" alt="स्केल ज़ूम — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/?lang=hi"><img src="docs/readme/motion/scale-zoom.gif" alt="स्केल ज़ूम — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्केल ज़ूम</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scale-zoom/showcase/index.html?lang=hi#screening">▶ शनि के छल्लों की बर्फ़</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scale-zoom/showcase/?lang=hi#screening">▶ शनि के छल्लों की बर्फ़</a></sub>
 </td>
 </tr>
 </table>
@@ -378,48 +378,48 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=hi"><img src="docs/readme/motion/blueprint.gif" alt="सायनोटाइप ब्लूप्रिंट कक्ष — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/blueprint/showcase/?lang=hi"><img src="docs/readme/motion/blueprint.gif" alt="सायनोटाइप ब्लूप्रिंट कक्ष — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सायनोटाइप ब्लूप्रिंट कक्ष</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/blueprint/showcase/index.html?lang=hi#screening">▶ पतंगे की छाप</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/blueprint/showcase/?lang=hi#screening">▶ पतंगे की छाप</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=hi"><img src="docs/readme/motion/line-cutaway.gif" alt="लाइन कटअवे — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/?lang=hi"><img src="docs/readme/motion/line-cutaway.gif" alt="लाइन कटअवे — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>लाइन कटअवे</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-cutaway/showcase/index.html?lang=hi#screening">▶ गेंद वाला एकतरफ़ा वाल्व</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-cutaway/showcase/?lang=hi#screening">▶ गेंद वाला एकतरफ़ा वाल्व</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=hi"><img src="docs/readme/motion/exploded-teardown.gif" alt="एक्सप्लोडेड टियरडाउन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/?lang=hi"><img src="docs/readme/motion/exploded-teardown.gif" alt="एक्सप्लोडेड टियरडाउन — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>एक्सप्लोडेड टियरडाउन</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/exploded-teardown/showcase/index.html?lang=hi#screening">▶ इमेजिंग उपग्रह के भीतर</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/exploded-teardown/showcase/?lang=hi#screening">▶ इमेजिंग उपग्रह के भीतर</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=hi"><img src="docs/readme/motion/precise-mechanism.gif" alt="मैकेनिज़्म एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/?lang=hi"><img src="docs/readme/motion/precise-mechanism.gif" alt="मैकेनिज़्म एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>मैकेनिज़्म एटलस</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/precise-mechanism/showcase/index.html?lang=hi#screening">▶ एक ठहरा हुआ फ़्रेम</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/precise-mechanism/showcase/?lang=hi#screening">▶ एक ठहरा हुआ फ़्रेम</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=hi"><img src="docs/readme/motion/foldout-manual.gif" alt="फ़ोल्डआउट असेंबली मैनुअल — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/?lang=hi"><img src="docs/readme/motion/foldout-manual.gif" alt="फ़ोल्डआउट असेंबली मैनुअल — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>फ़ोल्डआउट असेंबली मैनुअल</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/foldout-manual/showcase/index.html?lang=hi#screening">▶ टिफ़िन की गौरैयाँ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/foldout-manual/showcase/?lang=hi#screening">▶ टिफ़िन की गौरैयाँ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=hi"><img src="docs/readme/motion/pen-plotter.gif" alt="लैम्पलिट पेन प्लॉटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/?lang=hi"><img src="docs/readme/motion/pen-plotter.gif" alt="लैम्पलिट पेन प्लॉटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>लैम्पलिट पेन प्लॉटर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pen-plotter/showcase/index.html?lang=hi#screening">▶ दो लहरों के बीच का सन्नाटा</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pen-plotter/showcase/?lang=hi#screening">▶ दो लहरों के बीच का सन्नाटा</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=hi"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="फ़ैक्ट्री कटअवे थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/?lang=hi"><img src="docs/readme/motion/assembly-line-diagram.gif" alt="फ़ैक्ट्री कटअवे थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>फ़ैक्ट्री कटअवे थिएटर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/assembly-line-diagram/showcase/index.html?lang=hi#screening">▶ घड़ी की कलों का वाद्यवृंद</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/assembly-line-diagram/showcase/?lang=hi#screening">▶ घड़ी की कलों का वाद्यवृंद</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=hi"><img src="docs/readme/motion/copper-signal.gif" alt="कॉपर सिग्नल (सर्किट बोर्ड) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/copper-signal/showcase/?lang=hi"><img src="docs/readme/motion/copper-signal.gif" alt="कॉपर सिग्नल (सर्किट बोर्ड) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>कॉपर सिग्नल (सर्किट बोर्ड)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/copper-signal/showcase/index.html?lang=hi#screening">▶ गूँज की वापसी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/copper-signal/showcase/?lang=hi#screening">▶ गूँज की वापसी</a></sub>
 </td>
 </tr>
 </table>
@@ -429,36 +429,36 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=hi"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="मिड-सेंचुरी कार्टून — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/?lang=hi"><img src="docs/readme/motion/midcentury-cartoon.gif" alt="मिड-सेंचुरी कार्टून — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>मिड-सेंचुरी कार्टून</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=hi#screening">▶ क्या AI सीखने में मदद करता है?</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/?lang=hi#screening">▶ क्या AI सीखने में मदद करता है?</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=hi"><img src="docs/readme/motion/rubber-hose.gif" alt="रबर होज़ मैटिनी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/?lang=hi"><img src="docs/readme/motion/rubber-hose.gif" alt="रबर होज़ मैटिनी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>रबर होज़ मैटिनी</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/rubber-hose/showcase/index.html?lang=hi#screening">▶ बिंदु से बचकर!</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/rubber-hose/showcase/?lang=hi#screening">▶ बिंदु से बचकर!</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=hi"><img src="docs/readme/motion/night-shift-cels.gif" alt="नाइट शिफ़्ट सेल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/?lang=hi"><img src="docs/readme/motion/night-shift-cels.gif" alt="नाइट शिफ़्ट सेल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>नाइट शिफ़्ट सेल्स</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/night-shift-cels/showcase/index.html?lang=hi#screening">▶ अँधेरे का एक मील</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/night-shift-cels/showcase/?lang=hi#screening">▶ अँधेरे का एक मील</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=hi"><img src="docs/readme/motion/scifi-sitcom.gif" alt="साइ-फ़ाई सिटकॉम टून — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/?lang=hi"><img src="docs/readme/motion/scifi-sitcom.gif" alt="साइ-फ़ाई सिटकॉम टून — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>साइ-फ़ाई सिटकॉम टून</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scifi-sitcom/showcase/index.html?lang=hi#screening">▶ कॉफ़ी तो सट्टेबाज़ को मिली</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scifi-sitcom/showcase/?lang=hi#screening">▶ कॉफ़ी तो सट्टेबाज़ को मिली</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=hi"><img src="docs/readme/motion/manga-panels.gif" alt="मूविंग मांगा पैनल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/manga-panels/showcase/?lang=hi"><img src="docs/readme/motion/manga-panels.gif" alt="मूविंग मांगा पैनल्स — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>मूविंग मांगा पैनल्स</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/manga-panels/showcase/index.html?lang=hi#screening">▶ एक और क्लिक</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/manga-panels/showcase/?lang=hi#screening">▶ एक और क्लिक</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=hi"><img src="docs/readme/motion/comic-history.gif" alt="ब्रास-पिन एटलस कॉमिक थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/comic-history/showcase/?lang=hi"><img src="docs/readme/motion/comic-history.gif" alt="ब्रास-पिन एटलस कॉमिक थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>ब्रास-पिन एटलस कॉमिक थिएटर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/comic-history/showcase/index.html?lang=hi#screening">▶ नाश्ते से पहले</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/comic-history/showcase/?lang=hi#screening">▶ नाश्ते से पहले</a></sub>
 </td>
 </tr>
 </table>
@@ -468,26 +468,26 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=hi"><img src="docs/readme/motion/pixel-rpg.gif" alt="कार्ट्रिज थिएटर (16-बिट RPG) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/?lang=hi"><img src="docs/readme/motion/pixel-rpg.gif" alt="कार्ट्रिज थिएटर (16-बिट RPG) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>कार्ट्रिज थिएटर (16-बिट RPG)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/pixel-rpg/showcase/index.html?lang=hi#screening">▶ धुंध की घंटी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/?lang=hi#screening">▶ धुंध की घंटी</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi"><img src="docs/readme/motion/microgame.gif" alt="माइक्रोगेम फ़्रेंज़ी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/microgame/showcase/?lang=hi"><img src="docs/readme/motion/microgame.gif" alt="माइक्रोगेम फ़्रेंज़ी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>माइक्रोगेम फ़्रेंज़ी</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/microgame/showcase/index.html?lang=hi#screening">▶ आधी रात की बेकरी</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/microgame/showcase/?lang=hi#screening">▶ आधी रात की बेकरी</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=hi"><img src="docs/readme/motion/score-track.gif" alt="स्कोर ट्रैक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/score-track/showcase/?lang=hi"><img src="docs/readme/motion/score-track.gif" alt="स्कोर ट्रैक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्कोर ट्रैक</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=hi#screening">▶ घड़ीसाज़ की दौड़</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/score-track/showcase/?lang=hi#screening">▶ घड़ीसाज़ की दौड़</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=hi"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="वन-बिट इन्क्वायरी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/?lang=hi"><img src="docs/readme/motion/one-bit-inquiry.gif" alt="वन-बिट इन्क्वायरी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>वन-बिट इन्क्वायरी</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=hi#screening">▶ ब्लैक फ़ेल का ग़ायब मिनट</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/?lang=hi#screening">▶ ब्लैक फ़ेल का ग़ायब मिनट</a></sub>
 </td>
 </tr>
 </table>
@@ -497,19 +497,19 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=hi"><img src="docs/readme/motion/scratch-film.gif" alt="इमल्शन नीडल (स्क्रैच फ़िल्म) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=hi"><img src="docs/readme/motion/scratch-film.gif" alt="इमल्शन नीडल (स्क्रैच फ़िल्म) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>इमल्शन नीडल (स्क्रैच फ़िल्म)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/scratch-film/showcase/index.html?lang=hi#screening">▶ एक पंख पर उतरना</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/scratch-film/showcase/?lang=hi#screening">▶ एक पंख पर उतरना</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=hi"><img src="docs/readme/motion/double-exposure.gif" alt="सिल्वर विंडो डबल एक्सपोज़र — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=hi"><img src="docs/readme/motion/double-exposure.gif" alt="सिल्वर विंडो डबल एक्सपोज़र — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सिल्वर विंडो डबल एक्सपोज़र</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/double-exposure/showcase/index.html?lang=hi#screening">▶ एक बत्ती जलती रहने देना</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/double-exposure/showcase/?lang=hi#screening">▶ एक बत्ती जलती रहने देना</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=hi"><img src="docs/readme/motion/neon-tubes.gif" alt="रेनलिट ग्लास (बरसाती निऑन) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/?lang=hi"><img src="docs/readme/motion/neon-tubes.gif" alt="रेनलिट ग्लास (बरसाती निऑन) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>रेनलिट ग्लास (बरसाती निऑन)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/neon-tubes/showcase/index.html?lang=hi#screening">▶ एक प्याला और</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/neon-tubes/showcase/?lang=hi#screening">▶ एक प्याला और</a></sub>
 </td>
 </tr>
 </table>
@@ -519,19 +519,19 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=hi"><img src="docs/readme/motion/dark-keynote.gif" alt="मिडनाइट कीनोट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=hi"><img src="docs/readme/motion/dark-keynote.gif" alt="मिडनाइट कीनोट — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>मिडनाइट कीनोट</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/dark-keynote/showcase/index.html?lang=hi#screening">▶ Slatefold</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/dark-keynote/showcase/?lang=hi#screening">▶ Slatefold</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=hi"><img src="docs/readme/motion/desktop-pixel.gif" alt="डेस्कटॉप पिक्सेल थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=hi"><img src="docs/readme/motion/desktop-pixel.gif" alt="डेस्कटॉप पिक्सेल थिएटर — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>डेस्कटॉप पिक्सेल थिएटर</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/desktop-pixel/showcase/index.html?lang=hi#screening">▶ Slipnote · एक ग़ायब ताल</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/desktop-pixel/showcase/?lang=hi#screening">▶ Slipnote · एक ग़ायब ताल</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=hi"><img src="docs/readme/motion/hologram-hud.gif" alt="साइ-फ़ाई होलोग्राम HUD — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/?lang=hi"><img src="docs/readme/motion/hologram-hud.gif" alt="साइ-फ़ाई होलोग्राम HUD — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>साइ-फ़ाई होलोग्राम HUD</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/hologram-hud/showcase/index.html?lang=hi#screening">▶ LYRA · अंतरिक्ष में प्रणालियाँ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/hologram-hud/showcase/?lang=hi#screening">▶ LYRA · अंतरिक्ष में प्रणालियाँ</a></sub>
 </td>
 </tr>
 </table>
@@ -541,19 +541,19 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=hi"><img src="docs/readme/motion/workbench-clay.gif" alt="वर्कबेंच क्ले — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/?lang=hi"><img src="docs/readme/motion/workbench-clay.gif" alt="वर्कबेंच क्ले — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>वर्कबेंच क्ले</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/workbench-clay/showcase/index.html?lang=hi#screening">▶ ज़रा धीरे घंटी बजाएँ</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/workbench-clay/showcase/?lang=hi#screening">▶ ज़रा धीरे घंटी बजाएँ</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=hi"><img src="docs/readme/motion/popup-storybook.gif" alt="पॉप-अप स्टोरीबुक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/?lang=hi"><img src="docs/readme/motion/popup-storybook.gif" alt="पॉप-अप स्टोरीबुक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>पॉप-अप स्टोरीबुक</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/popup-storybook/showcase/index.html?lang=hi#screening">▶ बटन की नाव</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/popup-storybook/showcase/?lang=hi#screening">▶ बटन की नाव</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=hi"><img src="docs/readme/motion/sunlit-relay.gif" alt="सनलिट कार्ड रिले — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=hi"><img src="docs/readme/motion/sunlit-relay.gif" alt="सनलिट कार्ड रिले — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सनलिट कार्ड रिले</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/sunlit-relay/showcase/index.html?lang=hi#screening">▶ कतार में सबसे पहले</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/sunlit-relay/showcase/?lang=hi#screening">▶ कतार में सबसे पहले</a></sub>
 </td>
 </tr>
 </table>
@@ -563,26 +563,26 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=hi"><img src="docs/readme/motion/satellite-briefing.gif" alt="सैटेलाइट ब्रीफ़िंग — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/?lang=hi"><img src="docs/readme/motion/satellite-briefing.gif" alt="सैटेलाइट ब्रीफ़िंग — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>सैटेलाइट ब्रीफ़िंग</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/satellite-briefing/showcase/index.html?lang=hi#screening">▶ सिंगापुर में तीन दिन</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/satellite-briefing/showcase/?lang=hi#screening">▶ सिंगापुर में तीन दिन</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=hi"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR सर्वेक्षण — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/?lang=hi"><img src="docs/readme/motion/lidar-survey.gif" alt="LiDAR सर्वेक्षण — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>LiDAR सर्वेक्षण</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/lidar-survey/showcase/index.html?lang=hi#screening">▶ जंगल की ऊँचाई</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/lidar-survey/showcase/?lang=hi#screening">▶ जंगल की ऊँचाई</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=hi"><img src="docs/readme/motion/molecular-stage.gif" alt="मॉलिक्यूलर स्टेज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/?lang=hi"><img src="docs/readme/motion/molecular-stage.gif" alt="मॉलिक्यूलर स्टेज — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>मॉलिक्यूलर स्टेज</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/molecular-stage/showcase/index.html?lang=hi#screening">▶ प्रोटीन की तहों का कक्ष</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/molecular-stage/showcase/?lang=hi#screening">▶ प्रोटीन की तहों का कक्ष</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=hi"><img src="docs/readme/motion/phosphor-scope.gif" alt="फ़ॉस्फ़र स्कोप (ऑसिलोस्कोप) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=hi"><img src="docs/readme/motion/phosphor-scope.gif" alt="फ़ॉस्फ़र स्कोप (ऑसिलोस्कोप) — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>फ़ॉस्फ़र स्कोप (ऑसिलोस्कोप)</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/phosphor-scope/showcase/index.html?lang=hi#screening">▶ बाल भर का फ़ासला</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/phosphor-scope/showcase/?lang=hi#screening">▶ बाल भर का फ़ासला</a></sub>
 </td>
 </tr>
 </table>
@@ -592,31 +592,31 @@ Codex में (या क्लोन की गई रिपॉज़िट�
 <table>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=hi"><img src="docs/readme/motion/line-chart-comedy.gif" alt="एनिमेटेड लाइन चार्ट कॉमेडी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/?lang=hi"><img src="docs/readme/motion/line-chart-comedy.gif" alt="एनिमेटेड लाइन चार्ट कॉमेडी — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>एनिमेटेड लाइन चार्ट कॉमेडी</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=hi#screening">▶ आठ अर्थव्यवस्थाएँ, 1950–2026</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/line-chart-comedy/showcase/?lang=hi#screening">▶ आठ अर्थव्यवस्थाएँ, 1950–2026</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=hi"><img src="docs/readme/motion/isometric-route.gif" alt="आइसोमेट्रिक रूट एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/isometric-route/showcase/?lang=hi"><img src="docs/readme/motion/isometric-route.gif" alt="आइसोमेट्रिक रूट एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>आइसोमेट्रिक रूट एटलस</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/isometric-route/showcase/index.html?lang=hi#screening">▶ जाना और लौटना</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/isometric-route/showcase/?lang=hi#screening">▶ जाना और लौटना</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=hi"><img src="docs/readme/motion/iso-infographic.gif" alt="आइसोमेट्रिक इन्फ़ोग्राफ़िक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/?lang=hi"><img src="docs/readme/motion/iso-infographic.gif" alt="आइसोमेट्रिक इन्फ़ोग्राफ़िक — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>आइसोमेट्रिक इन्फ़ोग्राफ़िक</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/iso-infographic/showcase/index.html?lang=hi#screening">▶ एक नीला धागा</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/iso-infographic/showcase/?lang=hi#screening">▶ एक नीला धागा</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=hi"><img src="docs/readme/motion/prismatic-atlas.gif" alt="प्रिज़्मैटिक एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/?lang=hi"><img src="docs/readme/motion/prismatic-atlas.gif" alt="प्रिज़्मैटिक एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>प्रिज़्मैटिक एटलस</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/prismatic-atlas/showcase/index.html?lang=hi#screening">▶ हिमकण की अनदेखी दुनिया</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/prismatic-atlas/showcase/?lang=hi#screening">▶ हिमकण की अनदेखी दुनिया</a></sub>
 </td>
 <td width="33%" valign="top">
-<a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=hi"><img src="docs/readme/motion/streamline-atlas.gif" alt="स्ट्रीमलाइन एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
+<a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/?lang=hi"><img src="docs/readme/motion/streamline-atlas.gif" alt="स्ट्रीमलाइन एटलस — एनिमेटेड फ़िल्म प्रीव्यू" width="240"></a><br>
 <strong>स्ट्रीमलाइन एटलस</strong>
-<br><sub><a href="https://leoguolabs.github.io/codex-film-studio/styles/streamline-atlas/showcase/index.html?lang=hi#screening">▶ ज्वार का सँकरा रास्ता</a></sub>
+<br><sub><a href="https://codexfilmstudio.top/styles/streamline-atlas/showcase/?lang=hi#screening">▶ ज्वार का सँकरा रास्ता</a></sub>
 </td>
 </tr>
 </table>

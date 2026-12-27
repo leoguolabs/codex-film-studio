@@ -132,12 +132,13 @@ async function mountCut(host, link) {
     const code = language();
     const text = labels[code];
     const name = entry => entry['name_' + code] || entry.name;
+    const home = new URL(document.querySelector('script[data-library]').dataset.library, location.origin);
     const url = new URL(destination.page, root);
-    url.searchParams.set('lang', code);
+    if (!home.searchParams.has('lang')) url.pathname = url.pathname.replace(/\/index\.html$/, '/');
+    if (code !== 'en') url.searchParams.set('lang', code);
     toggle.textContent = text[0];
     next.href = url.href;
     next.textContent = name(second) + ' ↗';
-    const home = new URL(document.querySelector('script[data-library]').dataset.library, location.origin);
     if (home.searchParams.has('lang')) home.searchParams.set('lang', code);
     else home.pathname = root.pathname + (code === 'en' ? '' : code.toLowerCase() + '/');
     home.searchParams.set('transition', first.id);

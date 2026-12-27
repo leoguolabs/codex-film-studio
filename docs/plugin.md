@@ -13,7 +13,7 @@ now use `leoguolabs`.
 
 Open a new local Codex chat in your film workspace. For example, ask “Make a short whiteboard film explaining how a pulley works. Include captions and give me the editable project.” In a local desktop chat you can also select Codex Film Studio from the plugin picker. The plugin contains its style catalog, templates, fonts, engines, production scripts and review tools. Codex creates an independent project in your workspace and installs its dependencies there.
 
-The [style catalog](https://leoguolabs.github.io/codex-film-studio/) distinguishes sample kits, executable production kits, authoring starters and material toolkits. New subjects require authored scenes. Exact sample replay depends on the published inputs or a supplied source bundle.
+The [style catalog](https://codexfilmstudio.top/) distinguishes sample kits, executable production kits, authoring starters and material toolkits. New subjects require authored scenes. Exact sample replay depends on the published inputs or a supplied source bundle.
 
 Use a style ID, its English, Chinese, Japanese or Hindi catalog name, or a Studio showcase link. The launcher resolves links locally. Its `new` command uses the same defaults as `scripts/new_film.py`, including the recorded style when you provide a replay bundle. Project destinations are relative to your workspace when using the installed plugin. Use `--output` to choose an explicit external destination in either workflow.
 

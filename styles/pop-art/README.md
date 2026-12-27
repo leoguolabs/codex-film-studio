@@ -10,4 +10,4 @@ Run python render.py --frames 0,24,72 --cache proof and inspect the JPEGs. Run p
 
 For a released film, see the score and recorded contact workflow in [STYLE.md](STYLE.md).
 
-[A Little Push](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=en) · [轻轻一推](https://leoguolabs.github.io/codex-film-studio/styles/pop-art/showcase/index.html?lang=zh)
+[A Little Push](https://codexfilmstudio.top/styles/pop-art/showcase/) · [轻轻一推](https://codexfilmstudio.top/styles/pop-art/showcase/?lang=zh)

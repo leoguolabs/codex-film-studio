@@ -5,11 +5,11 @@ from html import escape
 import json
 from pathlib import Path
 import unicodedata
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from traditional_chinese import LANGUAGE, traditional
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://leoguolabs.github.io/codex-film-studio/'
+SITE = 'https://codexfilmstudio.top/'
 LOCAL_SITE = 'http://127.0.0.1:8249/'
 
 # The root READMEs group styles by their primary visual treatment.
@@ -89,10 +89,18 @@ def style_page(entry):
             or next(iter(pages), None))
 
 
+def page_path(page, language='en'):
+    """The static catalog and the GitHub galleries should link to the same screening."""
+    local = page.get('access') == 'local'
+    path = page['page'] if local else page['page'].removesuffix('index.html')
+    query = '?' + urlencode({'lang': language}) if local or language != 'en' else ''
+    anchor = '#' + quote(page['anchor'], safe='') if page.get('anchor') else ''
+    return path + query + anchor
+
+
 def page_url(page, language='en'):
     base = LOCAL_SITE if page.get('access') == 'local' else SITE
-    return (base + page['page'] + '?' + urlencode({'lang': language})
-            + ('#' + page['anchor'] if page.get('anchor') else ''))
+    return base + page_path(page, language)
 
 
 def page_actions(entry, language='en'):

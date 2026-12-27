@@ -1,6 +1,6 @@
 # One-Bit Inquiry · 双色探案
 
-[The Missing Minute at Black Fell](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=en) · [黑山失踪的一分钟](https://leoguolabs.github.io/codex-film-studio/styles/one-bit-inquiry/showcase/index.html?lang=zh)
+[The Missing Minute at Black Fell](https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/) · [黑山失踪的一分钟](https://codexfilmstudio.top/styles/one-bit-inquiry/showcase/?lang=zh)
 
 A viewer walks through a motionless scene. A hand on a prop or a witness at the edge of the light supplies a clue. The same evidence turns up on a casebook page, where it can be read a second way.
 

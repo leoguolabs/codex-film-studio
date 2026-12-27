@@ -13,6 +13,6 @@ requirements apply to the delivered result.
 
 ## Independent style page
 
-[The Ocean’s Night Shift](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=en) · [海洋的夜班](https://leoguolabs.github.io/codex-film-studio/styles/vivid-science/showcase/index.html?lang=zh)
+[The Ocean’s Night Shift](https://codexfilmstudio.top/styles/vivid-science/showcase/) · [海洋的夜班](https://codexfilmstudio.top/styles/vivid-science/showcase/?lang=zh)
 
 The film uses the verified release assets. New projects start with their own story and media.

@@ -6,7 +6,7 @@ uses an external source bundle, as described in [reproduction](../../methods/rep
 
 The [style guide](STYLE.md) describes an animated chart interface with expressive endpoint tokens, event cards and comic accents. The [starter](starter/) supplies an empty input contract and generic frame-review/encoder-coordination tools.
 
-[Eight Economies, 1950–2026](https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=en) · [八个经济体，1950–2026](https://leoguolabs.github.io/codex-film-studio/styles/line-chart-comedy/showcase/index.html?lang=zh)
+[Eight Economies, 1950–2026](https://codexfilmstudio.top/styles/line-chart-comedy/showcase/) · [八个经济体，1950–2026](https://codexfilmstudio.top/styles/line-chart-comedy/showcase/?lang=zh)
 
 Status: **renderer-ready**. A new production must author its data transformation, narration, chart events, camera plan and score using the included renderer.
 

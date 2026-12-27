@@ -1,6 +1,6 @@
 # Newsreel
 
-[The Weekend Machine](https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=en) · [周末机器](https://leoguolabs.github.io/codex-film-studio/styles/newsreel/showcase/index.html?lang=zh)
+[The Weekend Machine](https://codexfilmstudio.top/styles/newsreel/showcase/) · [周末机器](https://codexfilmstudio.top/styles/newsreel/showcase/?lang=zh)
 
 Warm monochrome, spinning headlines, nine-card paper montages, left-spine page turns and period transitions. See [STYLE.md](STYLE.md) for the visual rules and [PROVENANCE.md](PROVENANCE.md) for the reference.
 

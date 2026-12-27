@@ -121,12 +121,12 @@ function readCollectionLocation() {
   $('#style-search').value = state.query;
 }
 function pageURL(page) {
-  const local = LOOPBACK || state.availability.mode === 'local';
+  // A statically built preview has the same directory routes as the live site.
+  const local = (LOOPBACK && !PAGE_LANGUAGE) || state.availability.mode === 'local';
   const base = page.access === 'local' && !local ? LOCAL_SITE : SITE_ROOT;
   const route = local ? page.page : page.page.replace(/index\.html$/, '');
   const url = new URL(route, base);
   if (state.language !== 'en') url.searchParams.set('lang', state.language);
-  if (assetRevision) url.searchParams.set('v', assetRevision);
   if (page.anchor) url.hash = page.anchor;
   return url.href;
 }
@@ -668,10 +668,8 @@ async function loadCollection() {
     startDesk().catch(error => { console.error(error); $('.desk-media-error').hidden = false; });
     // Old bookmarks now open the one whiteboard screening.
     if (params.has('edition') || location.hash === '#film') {
-      const target = new URL('styles/whiteboard/studio/index.html', SITE_ROOT);
-      target.searchParams.set('lang', state.language);
-      target.hash = 'screening';
-      location.replace(target.href);
+      const whiteboard = catalog.styles.find(entry => entry.id === 'whiteboard');
+      location.replace(pageURL(samplePage(whiteboard)));
     } else if (styleIds.has(params.get('style'))) showStyle(params.get('style'));
   } catch (error) {
     console.error(error);

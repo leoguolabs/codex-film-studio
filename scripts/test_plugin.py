@@ -203,6 +203,8 @@ class InstalledPluginTests(unittest.TestCase):
 
             caption = next(style for style in catalog["styles"] if style["id"] == "caption-news")
             for value in (caption["name_ja"], caption["name_hi"], caption["name_zh"],
+                          "https://codexfilmstudio.top/styles/caption-news/showcase/#screening",
+                          "https://codexfilmstudio.top/ja/?style=caption-news",
                           "https://leoguolabs.github.io/codex-film-studio/zh/?style=caption-news",
                           "https://leoguolabs.github.io/codex-film-studio/styles/caption-news/showcase/#film",
                           "https://github.com/leoguolabs/codex-film-studio/blob/main/styles/caption-news/STYLE.md"):

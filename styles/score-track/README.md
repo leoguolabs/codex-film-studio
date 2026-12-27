@@ -2,7 +2,7 @@
 
 A small rider plays a drawn line like an instrument. The grade changes its speed, a spring lifts its weight and a real attack in the score decides where the next rail begins.
 
-[The Clockmaker’s Run](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=en) · [钟表匠的疾驰](https://leoguolabs.github.io/codex-film-studio/styles/score-track/showcase/index.html?lang=zh)
+[The Clockmaker’s Run](https://codexfilmstudio.top/styles/score-track/showcase/) · [钟表匠的疾驰](https://codexfilmstudio.top/styles/score-track/showcase/?lang=zh)
 
 [Direct a musical track](STYLE.md) · [Blank authoring kit](starter/)
 

@@ -12,7 +12,7 @@ The catalog records local showcase pages separately from a published demo.
 
 ## Independent style page
 
-[Does AI Help You Learn?](https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=en) · [AI 能让你学得更好吗？](https://leoguolabs.github.io/codex-film-studio/styles/midcentury-cartoon/showcase/index.html?lang=zh)
+[Does AI Help You Learn?](https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/) · [AI 能让你学得更好吗？](https://codexfilmstudio.top/styles/midcentury-cartoon/showcase/?lang=zh)
 
 Use the [visual reference library](reference/README.md) to compare reference
 frames and calibrate motion with your new subject before building the full film.

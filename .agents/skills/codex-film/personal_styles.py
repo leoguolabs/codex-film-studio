@@ -89,7 +89,9 @@ def catalog_style(link):
     """Read the style ID from a Studio link without fetching or executing it."""
     url = urlsplit(link)
     path = unquote(url.path)
-    if url.hostname == "leoguolabs.github.io" and path.startswith("/codex-film-studio/"):
+    if url.hostname == "codexfilmstudio.top":
+        path = path.removeprefix("/")
+    elif url.hostname == "leoguolabs.github.io" and path.startswith("/codex-film-studio/"):
         path = path.removeprefix("/codex-film-studio/")
     elif url.hostname == "github.com":
         match = re.fullmatch(r"/leoguolabs/codex-film-studio/(?:blob|tree)/[^/]+/(styles/.*)", path)

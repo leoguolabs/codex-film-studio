@@ -196,7 +196,7 @@ def publish_style_films(output, catalog, assets):
             raise ValueError(f"Unable to install screening for {slug}")
 
 
-def build_site(demo_root, output, revision="", published_roots=None, base_path="/codex-film-studio/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
+def build_site(demo_root, output, revision="", published_roots=None, base_path="/", site_origin=DEFAULT_ORIGIN, web_gallery=False):
     """Copy only the files needed by the public player, never a whole studio."""
     if output.exists():
         raise FileExistsError(output)
@@ -441,7 +441,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".site")
     parser.add_argument("--asset-dir", type=Path, help="Use locally downloaded Release files.")
-    parser.add_argument("--base-path", default="/codex-film-studio/", help="Public URL prefix; use / for a root site.")
+    parser.add_argument("--base-path", default="/", help="Public URL prefix; use / for a root site.")
     parser.add_argument("--site-origin", default=DEFAULT_ORIGIN, help="Canonical HTTP(S) origin, without the project path.")
     parser.add_argument("--revision", default="", help="Source commit recorded in build-info.json.")
     args = parser.parse_args()
