@@ -1842,9 +1842,13 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
     group_peers = {}
     for grp in groups:
         members = grp['styles']
-        for idx, member in enumerate(members):
-            peers = [m for i, m in enumerate(members) if i != idx]
-            group_peers[member['id']] = peers[:4]
+        for member in members:
+            style_id = member['id']
+            peers = [other for other in members if other['id'] != style_id]
+            # Keep the four group suggestions and include editorial comparisons
+            # even when they appear further down the subject guide.
+            related = grp.get('related', {}).get(style_id, [])
+            group_peers[style_id] = peers[:4] + [other for other in peers[4:] if other['id'] in related]
     # Existing sample players keep their compositions. Index public entrypoints;
     # internal bundle HTML is a duplicate/implementation detail, not a search destination.
     for style in catalog['styles']:

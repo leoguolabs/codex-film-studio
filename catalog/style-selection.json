@@ -22,6 +22,12 @@
   },
   {
     "id": "engineering",
+    "related": {
+      "dark-keynote": ["desktop-pixel"],
+      "pictogram-motion": ["desktop-pixel"],
+      "iso-infographic": ["assembly-line-diagram"],
+      "exploded-teardown": ["assembly-line-diagram"]
+    },
     "heading": "How can I show what happens inside a product?",
     "heading_zh": "怎样让观众看见产品内部是怎么工作的？",
     "heading_ja": "製品の内部で起きている仕組みをどう見せればよいですか？",
@@ -46,6 +52,10 @@
   },
   {
     "id": "science",
+    "related": {
+      "copperplate": ["prismatic-atlas"],
+      "watercolor": ["prismatic-atlas"]
+    },
     "heading": "Which style makes an invisible scientific process easy to follow?",
     "heading_zh": "看不见的科学过程，适合怎么画？",
     "heading_ja": "目に見えない科学プロセスをわかりやすく描くには？",
@@ -88,6 +98,10 @@
   },
   {
     "id": "paper-theatre",
+    "related": {
+      "popup-storybook": ["sunlit-relay"],
+      "papercut-red": ["sunlit-relay"]
+    },
     "heading": "Should my story use a pop-up book, paper cutouts or shadow puppets?",
     "heading_zh": "讲一个寓言，选立体书、剪纸还是皮影？",
     "heading_ja": "物語には飛び出す絵本・切り絵・影絵のどれが合いますか？",
@@ -132,6 +146,11 @@
   },
   {
     "id": "editorial",
+    "related": {
+      "newsreel": ["visual-investigation", "countdown"],
+      "halftone-dossier": ["visual-investigation"],
+      "caption-news": ["countdown"]
+    },
     "heading": "How can I animate an archive, a news story or a data series?",
     "heading_zh": "档案、新闻和一组数据，各适合怎样剪成短片？",
     "heading_ja": "アーカイブ資料・ニュース・データ系列はどう映像化しますか？",
@@ -155,6 +174,12 @@
   },
   {
     "id": "performance",
+    "related": {
+      "midcentury-cartoon": ["art-deco"],
+      "score-track": ["art-deco"],
+      "workbench-clay": ["comic-history"],
+      "scifi-sitcom": ["comic-history"]
+    },
     "heading": "Which style will make a character’s timing or a visual gag read clearly?",
     "heading_zh": "笑点靠角色的动作和停顿，选哪种风格？",
     "heading_ja": "キャラクターの間（ま）や視覚ギャグを明快に見せるスタイルは？",
