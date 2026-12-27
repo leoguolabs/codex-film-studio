@@ -210,10 +210,13 @@ class SearchTests(unittest.TestCase):
         assignments = [style_id for group in groups for style_id in group['styles']]
         self.assertEqual(len(assignments), len(set(assignments)))
         self.assertTrue(set(assignments) <= {s['id'] for s in catalog['styles']})
+        reel = json.loads((ROOT / 'catalog/desk-reel.json').read_text())['transitions']
+        next_style = dict(zip(reel, reel[1:] + reel[:1]))
         for group in groups:
             for origin, comparisons in group.get('related', {}).items():
                 self.assertIn(origin, group['styles'])
                 self.assertNotIn(origin, comparisons)
+                self.assertNotIn(next_style.get(origin), comparisons)
                 self.assertEqual(len(comparisons), len(set(comparisons)))
                 self.assertTrue(set(comparisons) <= set(group['styles']))
         new_style = {'id': 'future-style'}

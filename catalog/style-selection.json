@@ -23,9 +23,8 @@
   {
     "id": "engineering",
     "related": {
-      "dark-keynote": ["desktop-pixel"],
       "pictogram-motion": ["desktop-pixel"],
-      "iso-infographic": ["assembly-line-diagram"],
+      "iso-infographic": ["assembly-line-diagram", "desktop-pixel"],
       "exploded-teardown": ["assembly-line-diagram"]
     },
     "heading": "How can I show what happens inside a product?",
@@ -147,7 +146,8 @@
   {
     "id": "editorial",
     "related": {
-      "newsreel": ["visual-investigation", "countdown"],
+      "newsreel": ["countdown"],
+      "vintage-collage": ["visual-investigation"],
       "halftone-dossier": ["visual-investigation"],
       "caption-news": ["countdown"]
     },
