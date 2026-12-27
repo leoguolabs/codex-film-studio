@@ -1346,7 +1346,8 @@ def landing_title(style, title):
     """Replace a bare page name with one that says what the page offers."""
     entries = style.get('showcases', [])
     if len(entries) == 1 and entries[0].get('film'):
-        return f'{entries[0]["title"]} · {style["name"]} | Codex Film Studio'
+        label = style.get('search_label', style['name'])
+        return f'{entries[0]["title"]} · {label} | Codex Film Studio'
     if len(title) >= 45: return title
     caps = style['capabilities']
     offer = ('Sample Films & Screening' if caps.get('published_film', caps.get('published_demo'))

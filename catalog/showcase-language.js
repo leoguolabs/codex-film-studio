@@ -142,11 +142,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Some cover scripts restore the exhibition's old title at startup.
+    // Keep the screening title in English and let each player translate it.
+    const screeningTitle = document.querySelector('studio-screening')
+      && document.querySelector('meta[property="og:title"]')?.content;
     const translatePage = () => {
-      const locale = languages.indexOf(currentCode());
+      const code = currentCode();
+      const locale = languages.indexOf(code);
       apply(document.body, locale);
       const title = document.querySelector('title');
-      if (title) apply(title, locale);
+      if (code === 'en' && screeningTitle) document.title = screeningTitle;
+      else if (title) apply(title, locale);
       updatePageLinks();
     };
     if (ownsMenu && window.self !== window.top) document.querySelector('[data-showcase-menu]').hidden = true;
@@ -168,6 +174,10 @@
   function editionURL(path, language) {
     const url = new URL(path, location.origin);
     url.search = location.search;
+    if (!base.searchParams.has('lang')) {
+      url.pathname = url.pathname.replace(/\/index\.html$/, '/');
+      url.searchParams.delete('v');
+    }
     url.hash = location.hash;
     if (language) url.searchParams.set('lang', language);
     else url.searchParams.delete('lang');

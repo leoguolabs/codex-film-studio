@@ -292,7 +292,8 @@ class PortalTests(unittest.TestCase):
                             old = old.with_suffix('.zh-hant.html')
                         redirect = old.read_text()
                         self.assertIn('noindex', redirect)
-                        self.assertIn(f'href="{page.name}#screening"', redirect)
+                        destination = './' if page == original else page.name
+                        self.assertIn(f'href="{destination}#screening"', redirect)
                         self.assertNotIn('<video', redirect)
                     page_url = 'https://leoguolabs.github.io/codex-film-studio/' + page.relative_to(output).as_posix()
                     base = re.search(r'<base\b[^>]*href="([^"]+)"', document)

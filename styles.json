@@ -776,6 +776,7 @@
     {
       "id": "lidar-survey",
       "name": "LiDAR Survey",
+      "search_label": "LiDAR Point Cloud Animation",
       "name_zh": "点云测绘",
       "description": "Peel back the canopy in a point cloud. The ground underneath is where a tree’s height begins.",
       "description_zh": "把点云里的树冠一层层揭开。树梢下面那片起伏的地面，才是量树高的起点。",
@@ -2863,6 +2864,7 @@
     {
       "id": "shadow-puppet",
       "name": "Shadow Puppetry",
+      "search_label": "Chinese Shadow Puppet Animation",
       "name_zh": "灯下皮影",
       "description": "The last ferry is due, but a moth sleeps on the bell. Step behind the shadow screen to see how Ada makes room for it.",
       "description_zh": "末班渡船快到了，一只飞蛾却睡在钟沿。转到皮影灯幕后，看阿达怎样让开这只小客人。",

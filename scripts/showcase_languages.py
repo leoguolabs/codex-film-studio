@@ -45,13 +45,17 @@ def publish_screening_redirects(output, catalog):
             raise FileNotFoundError(f'Missing destination for {old}')
         # The destination is always a fixed sibling name, including under a project prefix.
         name = PurePosixPath(target).name
+        if name == 'index.html':
+            name = './'
         href = name + '#screening'
         with (output / old).open('x', encoding='utf-8') as page:
             page.write(
                 '<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="robots" content="noindex, follow"><link rel="canonical" href="./">'
                 '<title>Codex Film Studio</title>'
-                f'<script>location.replace("{name}" + location.search + "#screening")</script>'
+                f'<script>const url = new URL("{name}", location.href);'
+                'url.search = location.search; url.searchParams.delete("v");'
+                'url.hash = "screening"; location.replace(url.href)</script>'
                 f'<noscript><meta http-equiv="refresh" content="0; url={href}"></noscript>'
                 f'</head><body><a href="{href}">Codex Film Studio</a></body></html>\n'
             )
