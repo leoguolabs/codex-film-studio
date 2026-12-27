@@ -104,11 +104,30 @@ def write_gallery_preview(source, destination, edge=960, quality=83):
         shutil.copyfile(source, destination)
 
 
-def write_desk_thumbnails(reel, frames, output):
-    """Use the original frame once per cut. The larger stills remain available for transitions."""
+def write_gallery_thumbnails(reel, frames, catalog, output):
+    """Derive card and timeline images from the original frame, leaving it intact."""
     from PIL import Image
 
     sources = {frame["style"]: ROOT / frame["image"] for frame in frames}
+    cards = output / "catalog/cards"
+    cards.mkdir(parents=True, exist_ok=True)
+    for style in catalog["styles"]:
+        slug = style["id"]
+        source = sources.get(slug)
+        if source is None or source != ROOT / style.get("preview", ""):
+            continue
+        previews = {}
+        with Image.open(source) as original:
+            for density, width in (("1x", 480), ("2x", 960)):
+                image = original.copy()
+                image.thumbnail((width, width), Image.Resampling.LANCZOS)
+                candidate = cards / f"{slug}-{density}.webp"
+                image.save(candidate, "WEBP", quality=82, method=4)
+                target = cards / f"{slug}-{density}-{sha(candidate)[:12]}.webp"
+                candidate.rename(target)
+                previews[density] = target.relative_to(output).as_posix()
+        style["card_images"] = previews
+
     folder = output / "catalog/desk-thumbnails"
     folder.mkdir(parents=True, exist_ok=True)
     for cut in reel["cuts"]:
@@ -409,7 +428,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
     reel_path = output / "catalog/desk-reel.json"
     reel = with_traditional_copy(json.loads(reel_path.read_text()))
     if web_gallery:
-        write_desk_thumbnails(reel, frames, output)
+        write_gallery_thumbnails(reel, frames, catalog, output)
     reel_path.write_text(json.dumps(reel, ensure_ascii=False))
     if "screenings" in published_roots:
         for stream in premiere["streams"].values():

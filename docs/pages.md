@@ -47,6 +47,14 @@ The public build derives 288 × 162 WebP thumbnails for the timeline from
 the existing gallery frames. The server-rendered strip and the interactive
 desk read the same thumbnail paths from the published reel manifest. The
 main viewer, transitions and detail cards still use the larger frames.
+The library grid serves responsive WebP versions at up to 480 and 960 pixels.
+The filenames change only with the image bytes. Both the initial markup
+and the interactive grid reference the same files, with the published JPEG
+as the fallback.
+The image sitemap uses the larger JPEGs in the library and editorial examples.
+It also lists posters that match a player in the video sitemap. When a film
+has its own watch page, the poster is associated with that page.
+Timeline thumbnails and decorative artwork stay out of the image sitemap.
 
 To rebuild the two MP4s from the remastered films, run
 `python3 scripts/build_desk_reel.py /path/to/media-root/desk --edition /path/to/screening-room`.

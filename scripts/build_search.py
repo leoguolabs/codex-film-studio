@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from feature_media import caption_cues, caption_text, hosted_filename, read_screening
@@ -91,6 +91,25 @@ class Head(HTMLParser):
 
     def handle_data(self, data):
         if self.in_title: self.title += data
+
+
+class PageImages(HTMLParser):
+    """Read images from the HTML actually served, including the JPEG fallback in picture."""
+
+    def __init__(self, page_url):
+        super().__init__()
+        self.page_url = page_url
+        self.frames = set()
+        self.posters = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ('img', 'video'):
+            return
+        attrs = dict(attrs)
+        if tag == 'img' and attrs.get('src') and (attrs.get('alt') or '').strip():
+            self.frames.add(urljoin(self.page_url, attrs['src']))
+        if tag == 'video' and attrs.get('poster'):
+            self.posters.add(urljoin(self.page_url, attrs['poster']))
 
 
 class ImplicitHead(HTMLParser):
@@ -325,7 +344,16 @@ def static_cards(catalog, base, lang, strings):
         sample = next((item for item in style.get('showcases', []) if item['access'] == 'release'), None)
         action = loc(sample, 'title', lang) if sample else strings['stylePage']
         badge = f'<span class="preview-kind">{escape(kind)}</span>' if style.get('preview_kind') != 'frame' else ''
-        image = f'<img src="{base + preview}" alt="{escape(name)} — {escape(kind)}" width="960" height="540" loading="lazy" decoding="async">' if preview else ''
+        image = ''
+        if preview:
+            frame = action if sample else kind
+            image = (f'<img src="{escape(base + preview)}" alt="{escape(name)} — {escape(frame)}" '
+                     'width="960" height="540" loading="lazy" decoding="async">')
+            choices = style.get('card_images')
+            if choices and preview == style['preview']:
+                prefix = urlsplit(base).path
+                variants = f"{prefix}{choices['1x']} 1x, {prefix}{choices['2x']} 2x"
+                image = f'<picture><source type="image/webp" srcset="{escape(variants)}">{image}</picture>'
         status = loc(catalog['statuses'][style['status']], 'name', lang)
         cards.append(f'''<article class="style-card">
 <a class="card-open" href="{href}"><div class="card-art">{image}{badge}</div><div class="card-heading"><h3>{escape(name)}</h3></div><p class="card-description">{escape(description)}</p></a>
@@ -1803,6 +1831,9 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns)
     xhtml='http://www.w3.org/1999/xhtml'; ET.register_namespace('xhtml',xhtml)
     video='http://www.google.com/schemas/sitemap-video/1.1'; ET.register_namespace('video',video)
+    image_ns = 'http://www.google.com/schemas/sitemap-image/1.1'
+    ET.register_namespace('image', image_ns)
+    gallery = {base + style['preview'] for style in catalog['styles'] if style.get('preview')}
     sitemap=ET.Element('{'+ns+'}urlset')
     non_en_prefixes = tuple(base + LANG_PREFIX[l] for l in LANGUAGES if l != 'en')
     for url in public_urls:
@@ -1820,6 +1851,22 @@ def build_search(output, catalog, origin=DEFAULT_ORIGIN, base_path='/', revision
             ET.SubElement(node,'{'+ns+'}lastmod').text=url_lastmod[url]
         for language, href in alternates.get(url, {}).items():
             ET.SubElement(node,'{'+xhtml+'}link',rel='alternate',hreflang=language,href=href)
+        relative = url.removeprefix(base)
+        page_path = output / relative
+        if page_path.is_dir():
+            page_path = page_path / 'index.html'
+        images = PageImages(url)
+        images.feed(page_path.read_text(encoding='utf-8'))
+        # List gallery frames once on the main library, plus the pages where
+        # an author chose them as examples. Prefer the watch page for posters.
+        examples = images.frames & gallery
+        if relative and relative in LANG_PREFIX.values():
+            examples.clear()
+        posters = images.posters & {film['thumbnail'] for film in videos.get(url, [])}
+        for address in sorted(examples | posters):
+            if address.startswith(base) and (output / address.removeprefix(base)).is_file():
+                item = ET.SubElement(node, f'{{{image_ns}}}image')
+                ET.SubElement(item, f'{{{image_ns}}}loc').text = address
         for film in videos.get(url, []):
             item=ET.SubElement(node,'{'+video+'}video')
             for key, value in [('thumbnail_loc',film['thumbnail']),('title',film['name']),('description',film['description'][:2048]),

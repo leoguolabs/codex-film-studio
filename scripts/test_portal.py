@@ -341,6 +341,14 @@ class PortalTests(unittest.TestCase):
             availability = json.loads((output / 'catalog-availability.json').read_text())
             self.assertEqual(availability['mode'], 'public')
             for style in public_catalog['styles']:
+                if 'card_images' in style:
+                    variants = style['card_images']
+                    self.assertEqual(set(variants), {'1x', '2x'})
+                    for density, filename in variants.items():
+                        data = (output / filename).read_bytes()
+                        self.assertEqual(data[8:12], b'WEBP')
+                        self.assertIn(hashlib.sha256(data).hexdigest()[:12], filename)
+                        self.assertIn(f'/codex-film-studio/{filename} {density}', homepage)
                 if landing := style.get('landing'):
                     for name in [landing['page'], *landing['assets']]:
                         self.assertTrue((output / name).is_file(), name)

@@ -154,7 +154,13 @@ function preview(entry, eager = false) {
   const artwork = eager && film?.cover ? film.cover : film?.poster;
   const path = artwork ? '_edition/' + artwork : state.frames[entry.id]?.image ?? localized(entry,'preview') ?? entry.poster;
   const alt = film ? localized(film, 'title') : t(entry.preview_kind === 'frame' ? 'frame' : 'sketch');
-  return path ? `<img src="${escape(assetURL(path))}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" width="960" height="540" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : `<div class="preview-placeholder">${t('previewMissing')}</div>`;
+  if (!path) return `<div class="preview-placeholder">${t('previewMissing')}</div>`;
+  const cards = !eager && path === entry.preview && entry.card_images;
+  const src = cards ? new URL(path, SITE_ROOT).href : assetURL(path);
+  const image = `<img src="${escape(src)}" alt="${escape(localized(entry,'name'))} — ${escape(alt)}" width="960" height="540" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  if (!cards) return image;
+  const variants = ['1x', '2x'].map(density => new URL(cards[density], SITE_ROOT).href + ' ' + density);
+  return `<picture><source type="image/webp" srcset="${escape(variants.join(', '))}">${image}</picture>`;
 }
 function samplePage(entry) {
   return entry.showcases?.find(page => page.access === 'release');

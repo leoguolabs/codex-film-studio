@@ -444,6 +444,7 @@ body:has(.desk-hero[data-expanded]) .screen-nav { display: none; }
   border-color: var(--rule);
 }
 .all-styles .card-art { border-radius: 12px; border: 1px solid var(--rule); background: var(--panel); }
+.all-styles .card-art picture { display: block; height: 100%; }
 .all-styles .card-art::after { content: none; }
 .all-styles .card-content { position: relative; }
 .all-styles .card-content:hover .card-art img { transform: scale(1.045); }

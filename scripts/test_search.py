@@ -335,6 +335,14 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(film['contentUrl'], trailer.findtext('v:content_loc', namespaces=ns))
             self.assertFalse(pages[valve].findall('v:video', ns))
             item, = pages[watch].findall('v:video', ns)
+            image_tag = '{http://www.google.com/schemas/sitemap-image/1.1}'
+
+            def images(entry):
+                return [i.text for i in entry.findall(image_tag + 'image/' + image_tag + 'loc')]
+
+            self.assertIn(base + 'docs/readme/frames/whiteboard.jpg', images(pages[base]))
+            self.assertEqual(images(pages[watch]), [valve + 'sound/poster.webp'])
+            self.assertNotIn(valve + 'sound/poster.webp', images(pages[valve]))
             player = Document((out/'watch/how-a-ball-check-valve-works/index.html').read_text())
             film = next(n for n in player.json[0]['@graph'] if n['@type'] == 'VideoObject')
             self.assertEqual(film['contentUrl'], item.findtext('v:content_loc', namespaces=ns))
