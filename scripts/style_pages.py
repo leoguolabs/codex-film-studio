@@ -66,7 +66,7 @@ def add_style_notes(source, style, content, prefix, revision='', related=None, i
         sid = quote(style['id'])
         links = [
             f'<a href="{prefix}{lp}guides/make-a-film-with-codex/">{make_l} →</a>',
-            f'<a href="{prefix}{lp}tools/style-finder/?style={sid}">{finder_l} →</a>',
+            f'<a href="{prefix}{lp}tools/style-finder/#style-{sid}">{finder_l} →</a>',
             f'<a href="{prefix}{lp}guides/codex-vs-remotion-manim-ai-video/">{vs_l} →</a>',
             f'<a href="{prefix}{lp}guides/choose-a-film-style/">{choose_l} →</a>',
         ]

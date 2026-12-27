@@ -37,7 +37,7 @@
         "links": [
           {
             "label": "Customize the whiteboard brief",
-            "href": "{home}tools/style-finder/?style=whiteboard"
+            "href": "{home}tools/style-finder/#style-whiteboard"
           },
           {
             "label": "Compare styles by subject",
@@ -149,7 +149,7 @@
         "links": [
           {
             "label": "定制白板动画提示词",
-            "href": "{home}tools/style-finder/?style=whiteboard"
+            "href": "{home}tools/style-finder/#style-whiteboard"
           },
           {
             "label": "按题材选风格",
@@ -261,7 +261,7 @@
         "links": [
           {
             "label": "プロンプトを調整する",
-            "href": "{home}tools/style-finder/?style=whiteboard"
+            "href": "{home}tools/style-finder/#style-whiteboard"
           },
           {
             "label": "題材ごとにスタイルを比較する",
@@ -373,7 +373,7 @@
         "links": [
           {
             "label": "व्हाइटबोर्ड प्रॉम्प्ट बदलें",
-            "href": "{home}tools/style-finder/?style=whiteboard"
+            "href": "{home}tools/style-finder/#style-whiteboard"
           },
           {
             "label": "विषय के हिसाब से शैलियाँ देखें",

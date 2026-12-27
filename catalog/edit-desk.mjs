@@ -1,7 +1,7 @@
 // The style reel and transitions have even cuts. The optional sound edition
 // follows its own chapter boundaries.
 const {framePair} = await import('./cuts.mjs' + new URL(import.meta.url).search);
-export function mountDesk(reel, describe, translate, entries, soundReel) {
+export function mountDesk(reel, describe, translate, entries, soundReel, requested) {
   const desk = document.querySelector('.desk-hero');
   const screen = desk.querySelector('.desk-screen');
   const video = screen.querySelector('video');
@@ -31,7 +31,6 @@ export function mountDesk(reel, describe, translate, entries, soundReel) {
   let fps = reel.fps;
   const sound = desk.querySelector('.desk-sound');
   const transitionCuts = (reel.transitions ?? []).map(id => entries.get(id)).filter(entry => entry?.transition);
-  const requested = new URL(location.href).searchParams.get('transition');
   const modeButtons = desk.querySelectorAll('[data-mode]');
   const duration = desk.querySelector('.desk-duration');
   let cuts = [];

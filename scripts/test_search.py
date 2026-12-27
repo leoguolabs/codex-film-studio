@@ -117,6 +117,12 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual({a['hreflang'] for a in page.attrs('link',rel='alternate')},
                                  {'en','zh-CN','zh-Hant','ja','hi','x-default'})
                 self.assertIn(base+prefix+'cases/whiteboard-rebuild/',[a['href'] for a in page.attrs('a')])
+                finder_address = base + prefix + 'tools/style-finder/'
+                self.assertIn(finder_address + '#style-whiteboard', [a['href'] for a in page.attrs('a')])
+                finder = Document((out / prefix / 'tools/style-finder/index.html').read_text())
+                self.assertEqual(finder.attrs('link', rel='canonical')[0]['href'], finder_address)
+                self.assertEqual(len(finder.attrs('li', id='style-whiteboard')), 1)
+                self.assertEqual(len(finder.attrs('button', id='sf-change')), 1)
                 self.assertTrue(page.json)
 
     def test_selection_links_to_style_pages_and_retired_guides_redirect(self):
@@ -281,7 +287,8 @@ class SearchTests(unittest.TestCase):
                         showcase_hrefs = ' '.join(a['href'] for a in showcase.attrs('a'))
                         self.assertIn(style['guide'], showcase_hrefs)
                         self.assertIn('guides/make-a-film-with-codex/', showcase_hrefs)
-                        self.assertIn('tools/style-finder/?style=' + style['id'], showcase_hrefs)
+                        self.assertIn('tools/style-finder/#style-' + style['id'], showcase_hrefs)
+                        self.assertNotIn('tools/style-finder/?style=', showcase_hrefs)
                     for attr in doc.attrs('link',rel='alternate'):
                         self.assertIn(attr['href'],urls)
                 private=Document((out/'styles/whiteboard/showcase/_assets/internal.html').read_text())

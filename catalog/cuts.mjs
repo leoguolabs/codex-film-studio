@@ -141,8 +141,7 @@ async function mountCut(host, link) {
     next.textContent = name(second) + ' ↗';
     if (home.searchParams.has('lang')) home.searchParams.set('lang', code);
     else home.pathname = root.pathname + (code === 'en' ? '' : code.toLowerCase() + '/');
-    home.searchParams.set('transition', first.id);
-    home.hash = 'edit-desk';
+    home.hash = 'transition=' + first.id;
     all.href = home.href;
     all.textContent = text[4] + ' →';
     host.querySelector('.cut-kicker').textContent = text[1];

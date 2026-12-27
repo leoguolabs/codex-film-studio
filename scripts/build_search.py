@@ -636,6 +636,10 @@ STYLE_FINDER_COPY = {
         'selected_label': 'Selected style',
         'prompt_label': 'Universal Agent Brief (copy & paste into your agent)',
         'copy': 'Copy prompt',
+        'edit_prompt': 'Edit prompt',
+        'change_style': 'Change style',
+        'no_script': 'Open a sample below. Turn on JavaScript to customize a prompt.',
+        'manual_copy': 'The prompt is selected. Use Copy on your device.',
         'copied': 'Prompt copied to clipboard.',
         'open_style': 'Open style page →',
         'count': '{n} matching styles',
@@ -672,6 +676,10 @@ STYLE_FINDER_COPY = {
         'selected_label': '当前选中风格',
         'prompt_label': '通用 Agent 制作简报（直接复制发给你的 Agent）',
         'copy': '一键复制 Prompt',
+        'edit_prompt': '编辑提示词',
+        'change_style': '更换风格',
+        'no_script': '可以直接打开下方的样片。要编辑提示词，请启用 JavaScript。',
+        'manual_copy': '已选中提示词，请用设备上的复制功能。',
         'copied': '已复制 Prompt 到剪贴板。',
         'open_style': '打开独立风格页 →',
         'count': '共匹配 {n} 种风格',
@@ -708,6 +716,10 @@ STYLE_FINDER_COPY = {
         'selected_label': '選択中のスタイル',
         'prompt_label': '汎用 Agent 制作ブリーフ（コピーしてそのまま実行）',
         'copy': 'プロンプトをコピー',
+        'edit_prompt': 'プロンプトを編集',
+        'change_style': 'スタイルを変更',
+        'no_script': '下のリンクから作品を開けます。プロンプトを編集するには JavaScript を有効にしてください。',
+        'manual_copy': '選択したプロンプトを端末のコピー機能でコピーしてください。',
         'copied': 'クリップボードにコピーしました。',
         'open_style': 'スタイルページを開く →',
         'count': '{n} 件のスタイルが一致',
@@ -744,6 +756,10 @@ STYLE_FINDER_COPY = {
         'selected_label': 'चयनित शैली',
         'prompt_label': 'यूनिवर्सल एजेंट ब्रीफ़ (कॉपी कर अपने एजेंट में पेस्ट करें)',
         'copy': 'प्रॉम्प्ट कॉपी करें',
+        'edit_prompt': 'प्रॉम्प्ट बदलें',
+        'change_style': 'शैली बदलें',
+        'no_script': 'नीचे दिए गए नमूने देखें। प्रॉम्प्ट बदलने के लिए JavaScript चालू करें।',
+        'manual_copy': 'प्रॉम्प्ट चुना गया है। अपने डिवाइस पर कॉपी विकल्प इस्तेमाल करें।',
         'copied': 'प्रॉम्प्ट कॉपी हो गया।',
         'open_style': 'स्टाइल पेज खोलें →',
         'count': '{n} मिलती-जुलती शैलियाँ',
@@ -781,6 +797,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     items_json = json.dumps(style_items, ensure_ascii=False).replace('<', '\\u003c')
     copy_json = json.dumps({
         'copied': c['copied'],
+        'manualCopy': c['manual_copy'],
+        'editPrompt': c['edit_prompt'],
         'count': c['count'],
         'openStyle': c['open_style'],
         'selected': c['selected'],
@@ -797,6 +815,9 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     language_options = ''.join(
         f'<option value="{code}"{" selected" if code == lang else ""}>{escape(label)}</option>'
         for code, label in zip(LANGUAGES, c['languages']))
+    sample_links = ''.join(
+        f'<li id="style-{escape(item["id"])}"><a href="{escape(item["url"])}">{escape(item["name"])}</a></li>'
+        for item in style_items)
     tool_html = f"""<style>
 .tool-hero{{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:28px}}
 .tool-eyebrow{{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 12px}}
@@ -868,10 +889,23 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     overflow-y:auto;
   }}
 }}
-@media(max-width:1024px){{.tool-notes{{grid-template-columns:1fr}}}}
+.sf-mobile-action{{display:none}}
+.sf-samples{{columns:3 220px;line-height:1.7}}
+.sf-samples li:target{{background:var(--panel);color:var(--accent)}}
+@media(max-width:1024px){{
+  .tool-notes{{grid-template-columns:1fr}}
+  .sf-workbench{{scroll-margin-block-start:12px}}
+  .sf-workbench[data-composing] .sf-browser,
+  .sf-workbench:not([data-composing]) .sf-composer{{display:none}}
+  .sf-mobile-action{{display:block;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--accent);font-size:14px;font-weight:600}}
+  #sf-change{{margin:12px 16px}}
+}}
 @media(max-width:600px){{.sf-cards{{grid-template-columns:1fr 1fr;gap:10px}}.sf-form-row{{grid-template-columns:1fr}}}}
 </style>
-<section class="sf-workbench" aria-label="{escape(c['heading'])}">
+<noscript><style>.sf-workbench{{display:none}}</style>
+  <p>{escape(c['no_script'])}</p><ul class="sf-samples">{sample_links}</ul>
+</noscript>
+<section id="sf-workbench" class="sf-workbench" aria-label="{escape(c['heading'])}">
   <div class="sf-browser">
     <div class="sf-toolbar">
       <div class="sf-search-row">
@@ -882,10 +916,12 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
         <p id="sf-count" class="sf-count" role="status"></p>
       </div>
       <div id="sf-pills" class="sf-pills" role="group" aria-label="{escape(c['group_label'])}">{"".join(group_pills)}</div>
+      <button class="sf-mobile-action" type="button" id="sf-edit">{escape(c['edit_prompt'])} →</button>
     </div>
     <div id="sf-cards" class="sf-cards" role="listbox" aria-label="{escape(c['selected_label'])}"></div>
   </div>
   <aside class="sf-composer" aria-label="{escape(c['prompt_label'])}">
+    <button class="sf-mobile-action" type="button" id="sf-change">← {escape(c['change_style'])}</button>
     <div class="sf-preview-bar">
       <img id="sf-preview-img" src="{escape(style_items[0]['img'])}" alt="">
       <div class="sf-preview-overlay">
@@ -948,8 +984,18 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
   const items = {items_json};
   const cfg = {copy_json};
   const $ = id => document.getElementById(id);
-  const urlStyle = new URLSearchParams(location.search).get('style');
-  let selectedId = (urlStyle && items.some(x => x.id === urlStyle)) ? urlStyle : (items[0] ? items[0].id : 'whiteboard');
+  const workbench = $('sf-workbench');
+  const narrow = matchMedia('(max-width:1024px)');
+  const composer = workbench.querySelector('.sf-composer');
+  const linkedStyle = () => {{
+    const id = location.hash.startsWith('#style-')
+      ? location.hash.slice('#style-'.length)
+      : new URLSearchParams(location.search).get('style');
+    return items.find(item => item.id === id);
+  }};
+  const preset = linkedStyle();
+  let selectedId = (preset || items[0]).id;
+  workbench.toggleAttribute('data-composing', Boolean(preset));
   let activeGroup = 'all';
   let activeAgent = $('sf-agents').querySelector('.active').dataset.agent;
   let activeRatio = '16:9 (1920x1080)';
@@ -959,6 +1005,8 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     $('sf-preview-img').src = st.img;
     $('sf-preview-img').alt = st.name;
     $('sf-preview-name').textContent = st.name;
+    composer.id = 'style-' + st.id;
+    $('sf-edit').textContent = st.name + ' → ' + cfg.editPrompt;
     $('sf-preview-link').href = st.url;
     const code = $('sf-lang').value;
     const prompt = cfg.prompts[code];
@@ -970,6 +1018,23 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     $('sf-out').lang = prompt.langTag;
     $('sf-out').value = prompt.brief.replace(/\\{{(\\w+)\\}}/g, (_, key) => fields[key]);
   }};
+  function openPrompt() {{
+    workbench.setAttribute('data-composing', '');
+    if (narrow.matches) {{
+      $('sf-change').focus({{preventScroll:true}});
+      workbench.scrollIntoView({{block:'start'}});
+    }}
+  }}
+  function selectCard(card, id) {{
+    const current = $('sf-cards').querySelector('.active');
+    current?.classList.remove('active');
+    current?.setAttribute('aria-selected', 'false');
+    card.classList.add('active');
+    card.setAttribute('aria-selected', 'true');
+    selectedId = id;
+    updatePrompt();
+    openPrompt();
+  }}
   const render = () => {{
     const q = ($('sf-q').value || '').trim().toLowerCase();
     const filtered = items.filter(it => (activeGroup === 'all' || it.group === activeGroup) && (!q || (it.name + ' ' + it.id + ' ' + it.desc + ' ' + it.groupName).toLowerCase().includes(q)));
@@ -984,12 +1049,36 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
       card.setAttribute('aria-selected', it.id === selectedId ? 'true' : 'false');
       card.tabIndex = 0;
       card.innerHTML = `<div class="sf-thumb"><img src="${{it.img}}" alt="" loading="lazy"><span class="sf-badge">${{cfg.selected}}</span></div><div class="sf-card-body"><div class="sf-card-head"><strong>${{it.name}}</strong></div><p class="sf-card-desc">${{it.desc}}</p><div class="sf-card-foot"><span class="sf-card-id">${{it.id}}</span><a href="${{it.url}}">${{cfg.openStyle}}</a></div></div>`;
-      card.addEventListener('click', e => {{ if (e.target.tagName === 'A') return; selectedId = it.id; render(); }});
-      card.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); selectedId = it.id; render(); }} }});
+      card.addEventListener('click', event => {{
+        if (!event.target.closest('a')) selectCard(card, it.id);
+      }});
+      card.addEventListener('keydown', event => {{
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {{
+          event.preventDefault();
+          selectCard(card, it.id);
+        }}
+      }});
       host.appendChild(card);
     }}
     updatePrompt();
   }};
+  $('sf-edit').addEventListener('click', openPrompt);
+  $('sf-change').addEventListener('click', () => {{
+    workbench.removeAttribute('data-composing');
+    $('sf-q').focus({{preventScroll:true}});
+    workbench.scrollIntoView({{block:'start'}});
+  }});
+  window.addEventListener('hashchange', () => {{
+    if (!location.hash.startsWith('#style-')) return;
+    const requested = linkedStyle();
+    if (!requested) return;
+    $('sf-q').value = '';
+    activeGroup = 'all';
+    $('sf-pills').querySelectorAll('.sf-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.group === 'all'));
+    selectedId = requested.id;
+    render();
+    openPrompt();
+  }});
   $('sf-pills').addEventListener('click', e => {{
     const btn = e.target.closest('button[data-group]');
     if (!btn) return;
@@ -1016,11 +1105,17 @@ def render_style_finder(groups, base, prefix, lang, date, revision):
     $(id).addEventListener('change', id === 'sf-q' ? render : updatePrompt);
   }});
   $('sf-copy').addEventListener('click', async () => {{
-    await navigator.clipboard.writeText($('sf-out').value);
-    $('sf-status').textContent = cfg.copied;
+    try {{
+      await navigator.clipboard.writeText($('sf-out').value);
+      $('sf-status').textContent = cfg.copied;
+    }} catch {{
+      $('sf-out').select();
+      $('sf-status').textContent = cfg.manualCopy;
+    }}
     setTimeout(() => {{ $('sf-status').textContent = ''; }}, 2500);
   }});
   render();
+  if (preset && narrow.matches) workbench.scrollIntoView({{block:'start'}});
 }})();
 </script>"""
     heading = f"""<section class="tool-hero">
@@ -1440,7 +1535,7 @@ def render_watch_page(base, prefix, revision, style, showcase, film, master, upl
 <footer class="screen-footer">
   <a href="{prefix}{source}" download>Download MP4</a>
   <a href="{prefix}{track}" download>English captions (.vtt)</a>
-  <a href="{base}{STYLE_FINDER_PATH}?style={style['id']}">Make a {style_name} film →</a>
+  <a href="{base}{STYLE_FINDER_PATH}#style-{style['id']}">Make a {style_name} film →</a>
 </footer>
 </main></body></html>"""
     graph = schema(base, url, title, watch['description'], 'en')

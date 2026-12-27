@@ -68,8 +68,9 @@ publishing the homepage.
 
 Each style supplies a shape, inks and a duration in `styles.json`. The
 `transitions` list in `catalog/desk-reel.json` determines the order, with the
-last entry leading back to the first. Use `?transition=ink-wash#edit-desk` to
-enter at a particular join. Each independent page previews its own transition
+last entry leading back to the first. Use `#transition=ink-wash` to enter at
+a particular join. Existing `?transition=ink-wash#edit-desk` bookmarks still
+work. Each independent page previews its own transition
 and links to the next style. Selecting two styles in the library also lets
 visitors try the transition in either direction. All three views use the
 same Canvas 2D compositor as new projects. See [Joining two shots](../TECHNIQUE.md#joining-two-shots).
@@ -298,6 +299,12 @@ the exhibit's place in the video sitemap. Both pages keep independent
 canonical URLs and an ordinary link between them. Verify chapter deep links
 such as [the first study](https://codexfilmstudio.top/watch/does-ai-help-you-learn/?t=34)
 and check range responses for the MP4 after deployment.
+
+Link to a preselected prompt with a fragment, for example
+[a whiteboard prompt](https://codexfilmstudio.top/tools/style-finder/#style-whiteboard).
+The style choice is local to the tool. Earlier `?style=whiteboard` links
+still work. Check the selected example, prompt and return to the picker on
+narrow screens. Without JavaScript the links open the examples directly.
 
 The five editions of the [subtitle time shifter](https://codexfilmstudio.top/tools/srt-subtitle-retimer/)
 share one local parser. Run `node --test scripts/test_subtitle_retimer.mjs` when

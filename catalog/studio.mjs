@@ -87,6 +87,9 @@ const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const compareButton = $('#open-comparison');
 const compareDialog = $('#compare-dialog');
 const searchParams = new URLSearchParams(location.search);
+// The selected cut is a player setting. Older shared links used the query string.
+const requestedTransition = new URLSearchParams(location.hash.slice(1)).get('transition')
+  || searchParams.get('transition');
 const requestedFilter = filterButtons.find(button => button.dataset.filter === searchParams.get('category'));
 const state = {
   catalog: null,
@@ -288,7 +291,7 @@ async function startDesk() {
       thumbnail: film?.poster ? assetURL('_edition/' + film.poster) : assetURL(thumbnails.get(cut.id) ?? poster),
       href: page && pageURL(page),
     };
-  }, t, entries, localEdition()?.sequence);
+  }, t, entries, localEdition()?.sequence, requestedTransition);
 }
 
 function normalizeSearch(value) {
@@ -669,7 +672,9 @@ async function loadCollection() {
     const target = ['#premiere', '#edit-desk', '#library', '#create'].includes(location.hash)
       ? $(location.hash) : null;
     if (target) target.scrollIntoView({behavior: 'instant'});
-    else if (!location.hash && params.has('transition')) $('#edit-desk').scrollIntoView({behavior: 'instant'});
+    else if (requestedTransition && (!location.hash || location.hash.startsWith('#transition='))) {
+      $('#edit-desk').scrollIntoView({behavior: 'instant'});
+    }
     else if (!location.hash && ['style', 'q', 'category', 'compare'].some(key => params.has(key))) {
       $('#library').scrollIntoView({behavior: 'instant'});
     }
@@ -702,7 +707,7 @@ function scheduleCollection() {
   };
   const params = new URLSearchParams(location.search);
   const needsImmediate = ['#edit-desk', '#library', '#create', '#film'].includes(location.hash)
-    || ['style', 'q', 'category', 'compare', 'transition', 'edition'].some(key => params.has(key));
+    || requestedTransition || ['style', 'q', 'category', 'compare', 'edition'].some(key => params.has(key));
   if (needsImmediate) { start(); return; }
   const io = new IntersectionObserver(entries => {
     if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
