@@ -79,6 +79,14 @@ def localized_document(source, path, prefix, edition, version='', library=None):
     if edition:
         source = re.sub(r'(<html\b[^>]*?\s+lang=)["\'][^"\']*["\']',
                         rf'\1"{LANGUAGE}"', source, count=1, flags=re.I)
+        # Keep the Traditional Chinese sibling functional for visitors while preventing
+        # search engines from overriding the canonical showcase URL with duplicate copies.
+        if re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*>', source, flags=re.I):
+            source = re.sub(r'<meta\b[^>]*name=["\']robots["\'][^>]*>',
+                            '<meta name="robots" content="noindex, follow">', source, count=1, flags=re.I)
+        else:
+            source = re.sub(r'(</head\s*>)', r'<meta name="robots" content="noindex, follow">\1',
+                            source, count=1, flags=re.I)
         label += ' aria-current="page"'
     label += '>繁體中文</a>'
     source, count = LANGUAGE_CONTROL.subn(

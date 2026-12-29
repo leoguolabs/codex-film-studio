@@ -87,7 +87,12 @@ export function parseTrack(source) {
 }
 
 export function shiftTrack(track, offset) {
+  return scaleTrack(track, offset, 1);
+}
+
+export function scaleTrack(track, offset, rate = 1) {
   if (!Number.isSafeInteger(offset)) throw new TrackError('offset');
+  if (!Number.isFinite(rate) || rate <= 0 || rate > 10) throw new TrackError('offset');
   const output = [];
   let retained = 0;
   let clipped = 0;
@@ -100,8 +105,9 @@ export function shiftTrack(track, offset) {
       output.push(block.metadata.join(newline));
       continue;
     }
-    const from = block.from + offset;
-    const to = block.to + offset;
+    const from = (rate === 1 ? block.from : Math.round(block.from * rate)) + offset;
+    const rawTo = (rate === 1 ? block.to : Math.round(block.to * rate)) + offset;
+    const to = rawTo <= from ? from + 1 : rawTo;
     if (!Number.isSafeInteger(to)) throw new TrackError('offset');
     if (to <= 0) {
       removed++;
@@ -132,6 +138,7 @@ function mountEditor(editor) {
   const status = get('status');
   const example = source.defaultValue;
   const seconds = get('seconds');
+  const rateSelect = get('rate');
   const download = get('download');
   const point = get('point');
   let filename = '';
@@ -183,7 +190,8 @@ function mountEditor(editor) {
     try {
       const direction = editor.querySelector('input[name="direction"]:checked').value;
       const offset = readOffset(seconds.value, direction);
-      shifted = shiftTrack(track, offset);
+      const rate = rateSelect ? Number(rateSelect.value || '1') : 1;
+      shifted = scaleTrack(track, offset, rate);
       const format = shifted.format.toUpperCase();
       status.dataset.state = 'ok';
       status.textContent = messages.summary.replace('{format}', format)
@@ -242,6 +250,7 @@ function mountEditor(editor) {
     request++;
     source.value = example;
     seconds.value = seconds.defaultValue;
+    if (rateSelect) rateSelect.value = '1';
     editor.querySelector('input[value="earlier"]').checked = true;
     point.value = 'first';
     read(example);
@@ -256,6 +265,7 @@ function mountEditor(editor) {
     if (source.value === example) source.select();
   });
   seconds.addEventListener('input', update);
+  if (rateSelect) rateSelect.addEventListener('change', update);
   for (const choice of editor.querySelectorAll('input[name="direction"]')) {
     choice.addEventListener('change', update);
   }

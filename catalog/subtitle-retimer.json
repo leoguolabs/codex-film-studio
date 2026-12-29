@@ -43,6 +43,18 @@
       [
         "Which files work?",
         "Use UTF-8 SRT or WebVTT with a blank line between cues. The tool preserves multiline text and WebVTT cue settings. For an HLS timestamp map or word-by-word karaoke timing, use the original timeline editor."
+      ],
+      [
+        "How do I fix gradual subtitle drift (23.976 fps vs 25 fps)?",
+        "When the opening line matches your speaker but captions slowly fall behind or race ahead over a 10-minute video, the culprit is almost always a frame-rate conversion (such as PAL 25 fps versus NTSC 23.976 fps, or 29.97 drop-frame versus 30 fps). Select the matching FPS multiplier in the Frame-rate / drift sync menu above, optionally pair it with a starting offset in seconds, and switch the timing check dropdown between First kept cue and Last kept cue to verify both ends of the file align."
+      ],
+      [
+        "How do I attach the adjusted SRT or WebVTT file to an MP4 with FFmpeg?",
+        "Once you download the adjusted subtitle track locally, mux it as a soft caption stream into an MP4 without re-encoding video by running: ffmpeg -i film.mp4 -i subtitles-shifted.srt -c copy -c:s mov_text -metadata:s:s:0 language=eng film-captioned.mp4. For HTML5 web video players and Codex Film Studio showcases, keep the WebVTT (.vtt) file external and reference it through a <track kind='captions'> element so search engines and screen readers can index every line."
+      ],
+      [
+        "Why does Codex Film Studio run subtitle retiming 100% inside the browser?",
+        "Client scripts, unreleased product launch transcripts, and private lecture captions often contain confidential material that should never be uploaded to third-party conversion servers. This tool parses UTF-8 bytes directly in browser memory using pure JavaScript, preserves Windows CRLF or Unix LF line endings and UTF-8 BOM headers, and generates the download blob locally on your machine."
       ]
     ],
     "guide": "Edit footage, captions and music",
@@ -59,6 +71,64 @@
       "inline": "This file uses word-level timing. Edit it on the original timeline.",
       "gone": "Every caption ends before the new start. Reduce the shift.",
       "reading": "Reading on this device…"
+    },
+    "rate_label": "Frame-rate / drift sync",
+    "rates": [
+      [
+        "1",
+        "1.000× Fixed offset only"
+      ],
+      [
+        "1.042709376",
+        "23.976 → 25 fps (PAL speedup, ×1.0427)"
+      ],
+      [
+        "0.95904",
+        "25 → 23.976 fps (NTSC slowdown, ×0.9590)"
+      ],
+      [
+        "1.001",
+        "23.976 → 24 fps / 29.97 → 30 fps (×1.001)"
+      ],
+      [
+        "0.999000999",
+        "24 → 23.976 fps / 30 → 29.97 fps (×0.999)"
+      ]
+    ],
+    "table": {
+      "caption": "Quick reference: matching your subtitle sync symptom to the exact setting",
+      "headers": [
+        "What You Hear vs See",
+        "Direction / Setting",
+        "Example Input",
+        "What Changes"
+      ],
+      "rows": [
+        [
+          "Trimmed 0.400s from video intro (captions arrive late)",
+          "Earlier + 1.000× Fixed",
+          "0.400 s",
+          "Subtracts 400 ms from every cue; drops cues ending <= 0"
+        ],
+        [
+          "Added a 2.5s title card (captions arrive early)",
+          "Later + 1.000× Fixed",
+          "2.500 s",
+          "Adds 2,500 ms to every cue cleanly across minute/hour boundaries"
+        ],
+        [
+          "Captions start synced, lag ~2.5s after 1 minute",
+          "23.976 → 25 fps (×1.0427)",
+          "0.000 s",
+          "Proportionally stretches timestamps to match PAL playback"
+        ],
+        [
+          "Captions start synced, run ~2.4s early after 1 minute",
+          "25 → 23.976 fps (×0.9590)",
+          "0.000 s",
+          "Compresses timestamps smoothly across the whole timeline"
+        ]
+      ]
     }
   },
   "zh": {
@@ -121,7 +191,30 @@
       "inline": "文件含逐字时间码，请回到原时间轴编辑。",
       "gone": "所有字幕都在新起点之前结束，请减少提前的时间。",
       "reading": "正在本机读取文件…"
-    }
+    },
+    "rate_label": "帧率与线性漂移校准",
+    "rates": [
+      [
+        "1",
+        "1.000× 仅固定偏移"
+      ],
+      [
+        "1.042709376",
+        "23.976 → 25 fps（PAL 加速 ×1.0427）"
+      ],
+      [
+        "0.95904",
+        "25 → 23.976 fps（NTSC 减速 ×0.9590）"
+      ],
+      [
+        "1.001",
+        "23.976 → 24 fps / 29.97 → 30 fps（×1.001）"
+      ],
+      [
+        "0.999000999",
+        "24 → 23.976 fps / 30 → 29.97 fps（×0.999）"
+      ]
+    ]
   },
   "ja": {
     "heading": "SRT・WebVTT 字幕の時間を調整",
@@ -183,7 +276,30 @@
       "inline": "単語ごとの時刻を含みます。元のタイムラインで編集してください。",
       "gone": "すべての字幕が開始前に終わります。移動量を減らしてください。",
       "reading": "この端末で読み込んでいます…"
-    }
+    },
+    "rate_label": "フレームレート・ドリフト補正",
+    "rates": [
+      [
+        "1",
+        "1.000× 固定オフセットのみ"
+      ],
+      [
+        "1.042709376",
+        "23.976 → 25 fps（PAL 変換 ×1.0427）"
+      ],
+      [
+        "0.95904",
+        "25 → 23.976 fps（NTSC 変換 ×0.9590）"
+      ],
+      [
+        "1.001",
+        "23.976 → 24 fps / 29.97 → 30 fps（×1.001）"
+      ],
+      [
+        "0.999000999",
+        "24 → 23.976 fps / 30 → 29.97 fps（×0.999）"
+      ]
+    ]
   },
   "hi": {
     "heading": "SRT और WebVTT सबटाइटल का समय बदलें",
@@ -245,6 +361,29 @@
       "inline": "इसमें हर शब्द का समय है। मूल टाइमलाइन पर बदलें।",
       "gone": "सभी क्यू नई शुरुआत से पहले खत्म होते हैं। कम समय घटाएँ।",
       "reading": "इस डिवाइस पर फ़ाइल पढ़ी जा रही है…"
-    }
+    },
+    "rate_label": "फ़्रेम-रेट / ड्रिफ़्ट सिंक",
+    "rates": [
+      [
+        "1",
+        "1.000× केवल निश्चित ऑफ़सेट"
+      ],
+      [
+        "1.042709376",
+        "23.976 → 25 fps (PAL ×1.0427)"
+      ],
+      [
+        "0.95904",
+        "25 → 23.976 fps (NTSC ×0.9590)"
+      ],
+      [
+        "1.001",
+        "23.976 → 24 fps / 29.97 → 30 fps (×1.001)"
+      ],
+      [
+        "0.999000999",
+        "24 → 23.976 fps / 30 → 29.97 fps (×0.999)"
+      ]
+    ]
   }
 }

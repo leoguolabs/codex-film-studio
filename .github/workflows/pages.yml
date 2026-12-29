@@ -33,8 +33,10 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Build showcase with verified sample films
         env:
-          CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
+          # Cloudflare Zone Auto-RUM already injects its beacon on codexfilmstudio.top;
+          # omitting CF_WEB_ANALYTICS_TOKEN avoids firing two beacons with separate tokens.
           PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+          MEDIA_ORIGIN: ${{ vars.MEDIA_ORIGIN }}
         run: python3 scripts/build_pages.py --revision "$GITHUB_SHA" --site-origin https://codexfilmstudio.top --base-path /
       - uses: actions/upload-pages-artifact@v4
         with:

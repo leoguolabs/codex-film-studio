@@ -30,6 +30,7 @@
     {
       "id": "whiteboard",
       "name": "Whiteboard Explainer",
+      "search_label": "Whiteboard Explainer Animation",
       "name_zh": "白板讲解",
       "description": "A marker draws the last step on the board. Could you do it again once the answer is gone?",
       "guide": "styles/whiteboard/STYLE.md",
@@ -95,6 +96,7 @@
     {
       "id": "art-collage",
       "name": "Art Collage",
+      "search_label": "Paper Cutout Art Collage Animation",
       "name_zh": "艺术拼贴",
       "description": "The spreadsheet works at midnight. Turn the paper cutouts over to see what sticks by morning.",
       "status": "renderer-ready",
@@ -187,6 +189,7 @@
     {
       "id": "midcentury-cartoon",
       "name": "Mid-century Cartoon",
+      "search_label": "Mid-Century Modern Cartoon Animation",
       "name_zh": "50 年代平涂卡通",
       "description": "Ada has handed in her homework. In a classroom of warm printed colors, she gets one more try from memory.",
       "status": "renderer-ready",
@@ -276,6 +279,7 @@
     {
       "id": "satellite-briefing",
       "name": "Satellite Briefing",
+      "search_label": "Satellite Map Briefing Animation",
       "name_zh": "卫星影像／地理简报",
       "description": "Drop from orbit to the Singapore Strait, where a three-day trip begins.",
       "status": "renderer-ready",
@@ -362,6 +366,7 @@
     {
       "id": "scifi-sitcom",
       "name": "Sci-Fi Sitcom Toon",
+      "search_label": "Sci-Fi Sitcom Cartoon Animation",
       "name_zh": "科幻情景喜剧卡通",
       "description": "Coffee just got more expensive. Watch the faces after the bet, drawn in thick ink and flat color.",
       "status": "renderer-ready",
@@ -438,6 +443,7 @@
     {
       "id": "microgame",
       "name": "Microgame Frenzy",
+      "search_label": "Pixel Microgame Frenzy Animation",
       "name_zh": "极速微游戏",
       "description": "Four bakery windows frame one last order. Scoop the flour, catch the pixel egg and stack the cake.",
       "description_zh": "四扇橱窗，四道工序。舀起面粉，接住像素鸡蛋，赶在打烊前叠好最后一块蛋糕。",
@@ -533,6 +539,7 @@
     {
       "id": "art-deco",
       "name": "Art Deco",
+      "search_label": "Art Deco Motion Graphics Style",
       "name_zh": "装饰艺术",
       "description": "One light still burns in the harbor. A brass dial glows as the needle hunts for a signal.",
       "description_zh": "港口只剩一盏灯。黄铜表盘亮起，指针在黑漆面板上寻找最后一个信号。",
@@ -616,6 +623,7 @@
     {
       "id": "caption-news",
       "name": "Caption News",
+      "search_label": "Kinetic Caption News Video Style",
       "name_zh": "字幕新闻",
       "description": "Headlines land on the cut. A streak of yellow picks out the key words in each story.",
       "description_zh": "新闻画面一切，醒目的大字就跟上来。每道黄线只强调一句话里的重点。",
@@ -698,6 +706,7 @@
     {
       "id": "line-chart-comedy",
       "name": "Animated Line Chart Comedy",
+      "search_label": "Animated Racing Line Chart Video",
       "name_zh": "动态折线图喜剧",
       "description": "Eight economies race across a chart. Watch the faces at the tips of the lines as they cross.",
       "description_zh": "把八个经济体画成八条线。每次交错，留意线头上小角色的表情。",
@@ -859,6 +868,7 @@
     {
       "id": "newsreel",
       "name": "Newsreel",
+      "search_label": "Vintage Black-and-White Newsreel Animation",
       "name_zh": "复古新闻片",
       "description": "A spinning headline drops us at Coney Island in 1903, just in time for the splash.",
       "description_zh": "翻开 1903 年的科尼岛影像。旧报头一转，游乐船就冲进了水里。",
@@ -937,6 +947,7 @@
     {
       "id": "exploded-teardown",
       "name": "Exploded Teardown",
+      "search_label": "Exploded View Hardware Teardown Animation",
       "name_zh": "爆炸拆解",
       "description": "What goes into a satellite photograph? Separate the layers of the spacecraft to find its imaging hardware.",
       "description_zh": "一张卫星照片是怎么拍出来的？把机身逐层拆开，跟着镜头找到成像部件。",
@@ -1013,6 +1024,7 @@
     {
       "id": "halftone-dossier",
       "name": "Halftone Dossier",
+      "search_label": "Halftone Print Documentary Animation",
       "name_zh": "复古半调案卷",
       "description": "Who let the coffee go cold? A halftone case file records every interruption.",
       "description_zh": "一杯热咖啡怎么就凉了？翻开网点印刷的案卷，一条条查清是谁打断了这几分钟。",
@@ -1088,6 +1100,7 @@
     {
       "id": "prismatic-atlas",
       "name": "Prismatic Atlas",
+      "search_label": "Prismatic Science Diagram Animation",
       "name_zh": "棱彩图谱",
       "description": "A snowflake lands on a glove. Zoom in on its six arms to trace its journey through a cloud.",
       "description_zh": "手套上落了一片雪。把六条冰枝放大，就能读出它在云里经过的冷暖。",
@@ -1163,6 +1176,7 @@
     {
       "id": "hologram-hud",
       "name": "Sci-fi Hologram HUD",
+      "search_label": "Sci-Fi Wireframe Hologram HUD Animation",
       "name_zh": "科幻全息 HUD",
       "description": "A scan lights up LYRA, a fictional spacecraft. Trace the wireframe to see its systems working together.",
       "description_zh": "一道扫描光划过，虚构探测器 LYRA 的轮廓亮起来。沿着线框，看各个系统如何协作。",
@@ -1243,6 +1257,7 @@
     {
       "id": "luminous-worlds",
       "name": "Luminous Worlds",
+      "search_label": "Painterly Science Explainer Animation",
       "name_zh": "明彩世界",
       "description": "A seed sleeps while the world turns. Broad strokes of color mark the passing seasons.",
       "description_zh": "一粒种子沉睡时，世界还在转。明亮的色块把休眠的日子铺展在眼前。",
@@ -1321,6 +1336,7 @@
     {
       "id": "vivid-science",
       "name": "Vivid Science",
+      "search_label": "Kurzgesagt-Inspired Flat Science Animation",
       "name_zh": "鲜彩科学动画",
       "description": "At sunset, tiny animals rise from the deep. Follow their night shift through bands of ocean color.",
       "description_zh": "太阳一落，深海里的小生物就开始向上游。穿过一道道色带，看它们如何赶夜班。",
@@ -1400,6 +1416,7 @@
     {
       "id": "ukiyoe",
       "name": "Ukiyo-e Woodblock",
+      "search_label": "Ukiyo-e Woodblock Print Animation",
       "name_zh": "浮世绘木版画",
       "description": "Pears ripen in a woodblock orchard. A cloth stretches between waiting hands beneath the branches.",
       "description_zh": "木版画里的梨熟了。几只手扯住一块布，等着果子从枝头落下来。",
@@ -1476,6 +1493,7 @@
     {
       "id": "impasto",
       "name": "Impasto Oil Painting",
+      "search_label": "Impasto Oil Painting Animation",
       "name_zh": "厚涂油画",
       "description": "A huge bell makes the smallest knock. Raking light catches a ferry emerging from fog in thick oil paint.",
       "description_zh": "那么大一口钟，拉响时却只有一声轻叩。侧光照亮厚油彩里的雾和渡船。",
@@ -1555,6 +1573,7 @@
     {
       "id": "colored-pencil",
       "name": "Colored-Pencil Science Illustration",
+      "search_label": "Colored-Pencil Science Animation",
       "name_zh": "彩铅科普插画",
       "description": "Rain closes the scales of a pine cone. Look for the seed inside a colored-pencil cross section.",
       "description_zh": "一场雨让松果合上了鳞片。沿着彩铅剖面，找找里面藏着的种子。",
@@ -1636,6 +1655,7 @@
     {
       "id": "workbench-clay",
       "name": "Workbench Clay",
+      "search_label": "Stop-Motion Claymation Animation Style",
       "name_zh": "工作台黏土定格",
       "description": "A tiny bell sits on a clay shop counter. The joke arrives half a beat after the ring.",
       "description_zh": "小小的黏土柜台上摆着一只铃。按铃只要一瞬，笑点却要再等半拍。",
@@ -1714,6 +1734,7 @@
     {
       "id": "marker-paper",
       "name": "Marker on Paper",
+      "search_label": "Hand-Drawn Marker Paper Explainer",
       "name_zh": "马克笔白纸速写",
       "description": "Two 8-inch pizzas or one 12-inch pizza? A blue marker measures the diameters and a red one circles the answer.",
       "description_zh": "两张 8 英寸披萨和一张 12 英寸披萨，选哪份？蓝笔量直径，红笔圈答案。",
@@ -1801,6 +1822,7 @@
     {
       "id": "ipad-sketch",
       "name": "Tablet Sketch Explainer",
+      "search_label": "iPad Sketch Note Explainer Animation",
       "name_zh": "平板速写讲解",
       "description": "A maple seed spins down. The camera follows a pencil line before pulling back to show the whole sheet.",
       "description_zh": "一枚槭果慢慢打着转。镜头沿铅笔线滑过纸面，最后展开整张画。",
@@ -1881,6 +1903,7 @@
     {
       "id": "city-symphony",
       "name": "City Symphony",
+      "search_label": "Documentary Footage Montage Style",
       "name_zh": "城市交响曲",
       "description": "Cross San Francisco to the Golden Gate as street scenes, lights and archive footage cut to the music.",
       "description_zh": "从旧金山街头走到金门。街景、灯光和档案胶片踩着同一段音乐换镜。",
@@ -1960,6 +1983,7 @@
     {
       "id": "ink-wash",
       "name": "Xuan Ink Wash",
+      "search_label": "Chinese Ink Wash Painting Animation",
       "name_zh": "宣纸写意水墨",
       "description": "A heron pecks at the moon in a pond. Unroll the paper to see a ring of ink break the reflection.",
       "description_zh": "苍鹭低头啄向水里的月亮。展开宣纸手卷，看一圈墨痕怎样把月亮打散。",
@@ -2047,6 +2071,7 @@
     {
       "id": "papercut-red",
       "name": "Vermilion Paper Cut",
+      "search_label": "Chinese Red Paper-Cut Animation",
       "name_zh": "朱红窗花剪纸",
       "description": "Snip a second tail from red paper. Will the kite stay aloft this time?",
       "description_zh": "剪开一张朱红纸，给风筝添上第二条尾巴。再放一次线，它还会一头栽下来吗？",
@@ -2131,6 +2156,7 @@
     {
       "id": "paper-lantern",
       "name": "Paper Lightbox",
+      "search_label": "Backlit Paper Lightbox Cutout Animation",
       "name_zh": "纸雕灯影",
       "description": "Fog swallows the pier. A bell deep inside a paper lightbox guides a boat home.",
       "description_zh": "雾遮住了码头。纸雕灯箱深处传来一声钟响，给小船指了路。",
@@ -2211,6 +2237,7 @@
     {
       "id": "popup-storybook",
       "name": "Pop-Up Storybook",
+      "search_label": "3D Pop-Up Storybook Paper Animation",
       "name_zh": "纸艺立体书",
       "description": "Open a pop-up book after the rain. A puddle becomes a river and a red button becomes a ferry.",
       "description_zh": "雨后翻开立体书。一摊水成了大河，一颗红纽扣成了渡船。",
@@ -2298,6 +2325,7 @@
     {
       "id": "line-cutaway",
       "name": "Line Cutaway",
+      "search_label": "Technical Line Cutaway Engineering Animation",
       "name_zh": "线稿剖面",
       "description": "How does an 8 mm ball stop backflow? A graphite cutaway shows where the steel meets the valve seat.",
       "description_zh": "一颗 8 毫米的钢球怎样挡住回流？沿石墨线切开阀体，看球和阀座怎样贴合。",
@@ -2376,6 +2404,7 @@
     {
       "id": "sketchnote",
       "name": "Sketchnote",
+      "search_label": "Visual Sketchnote Explainer Animation",
       "name_zh": "视觉笔记",
       "description": "Where did that hard golden fleck on your popcorn come from? A sketchbook takes us inside the kernel.",
       "description_zh": "爆米花上那片硬硬的金色碎屑从哪来？翻开图解笔记，从完整的玉米粒看起。",
@@ -2453,6 +2482,7 @@
     {
       "id": "woodcut",
       "name": "Woodcut on Laid Paper",
+      "search_label": "Woodcut Engraving Print Animation",
       "name_zh": "木刻版画",
       "description": "Lift the print to reveal a woodcut headland. Will the wick catch before the boat draws near?",
       "description_zh": "揭起印张，木刻的海岬从黑暗里浮现。灯芯能不能赶在船靠近前亮起来？",
@@ -2533,6 +2563,7 @@
     {
       "id": "risograph",
       "name": "Risograph Print",
+      "search_label": "Risograph Overprint Indie Animation",
       "name_zh": "孔版套色印刷",
       "description": "The carousel comes around and a girl reaches for the brass ring. Three layers of ink print the ride into view.",
       "description_zh": "木马绕到面前，女孩伸手去够铜环。三层油墨一色一色印出这趟旋转。",
@@ -2616,6 +2647,7 @@
     {
       "id": "scale-zoom",
       "name": "Scale Zoom",
+      "search_label": "Powers-of-Ten Infinite Scale Zoom Animation",
       "name_zh": "扁平尺度漫游",
       "description": "Saturn’s rings look solid from afar. Zoom through an ice grain until a water molecule comes into view.",
       "description_zh": "远看像一道实心圆环。一路放大，从土星环穿进一颗冰粒，再靠近一个水分子。",
@@ -2697,6 +2729,7 @@
     {
       "id": "vintage-collage",
       "name": "Vintage Engraving Collage",
+      "search_label": "Monty-Python Vintage Collage Animation",
       "name_zh": "复古版画拼贴",
       "description": "An old photographic sequence breaks a gallop into instants. Which frame catches all four hooves off the ground?",
       "description_zh": "把奔马的动作拆成一排老照片。翻到哪一格，四只蹄子才同时离地？",
@@ -2785,6 +2818,7 @@
     {
       "id": "bauhaus-shapes",
       "name": "Bauhaus Shapes",
+      "search_label": "Bauhaus Geometric Motion Graphics",
       "name_zh": "包豪斯几何",
       "description": "Can one line double a square’s area? Watch colored triangles fit together along a diagonal.",
       "description_zh": "只画一条线，能让正方形的面积变成两倍吗？看彩色三角形沿对角线重新拼合。",
@@ -2943,6 +2977,7 @@
     {
       "id": "stained-glass",
       "name": "Stained Glass",
+      "search_label": "Stained Glass Window Light Animation",
       "name_zh": "彩色玻璃窗",
       "description": "Pip finds a key and a button at low tide. By nightfall the stained-glass sea has brought her a silver moon.",
       "description_zh": "退潮时，皮普捡到钥匙和纽扣。天黑以后，彩窗里的海又送来一轮银月。",
@@ -3024,6 +3059,7 @@
     {
       "id": "pop-art",
       "name": "Pop Art",
+      "search_label": "Halftone Comic Pop Art Animation",
       "name_zh": "波普丝网印刷",
       "description": "Even the shadows are printed in dots. Tap the first domino and watch a ripple run through four colors of ink.",
       "description_zh": "凑近看，连影子都是用圆点印的。轻轻推倒第一块骨牌，看四色油墨怎样一路跳过去。",
@@ -3100,6 +3136,7 @@
     {
       "id": "pictogram-motion",
       "name": "Pictogram Motion",
+      "search_label": "Minimalist Pictogram Icon Animation",
       "name_zh": "象形运动图形",
       "description": "A birthday cake folds flat enough to fit an envelope. Moving pictograms race to catch the five o’clock mail.",
       "description_zh": "生日蛋糕折平了，刚好能塞进信封。跟着几个会动的小图标，赶上五点的邮车。",
@@ -3178,6 +3215,7 @@
     {
       "id": "silhouette-rhythm",
       "name": "Silhouette Rhythm",
+      "search_label": "Cutout Silhouette Rhythm Animation",
       "name_zh": "剪影律动",
       "description": "A downy seed lands in a pond. Three water striders skim across the ripples in silhouette to lend a hand.",
       "description_zh": "一粒带绒毛的种子落到池塘里。三只水黾的剪影踏着涟漪赶来帮忙。",
@@ -3261,6 +3299,7 @@
     {
       "id": "visual-investigation",
       "name": "Visual Investigation",
+      "search_label": "NYT-Style Visual Investigation Video",
       "name_zh": "视觉调查",
       "description": "Set two cameras to the same clock. Follow a shadow across Mars to reconstruct Ingenuity’s first flight.",
       "description_zh": "把两台相机拍到的画面对准同一只钟。循着火星地面上的影子，重看机智号的首飞。",
@@ -3342,6 +3381,7 @@
     {
       "id": "molecular-stage",
       "name": "Molecular Stage",
+      "search_label": "Molecular Biology & Chemistry Animation",
       "name_zh": "分子剧场",
       "description": "Two rings turn and a green cap closes. The camera slips through the wall to reveal a protein chain.",
       "description_zh": "双环转过来，绿色的盖子扣上。镜头穿过腔壁，露出里面的蛋白链。",
@@ -3427,6 +3467,7 @@
     {
       "id": "telestrator",
       "name": "Sports Telestrator",
+      "search_label": "Sports Broadcast Telestrator Breakdown",
       "name_zh": "体育战术板",
       "description": "Which way will the keeper dive? Trace the run-up on the replay and study the frames just before the kick.",
       "description_zh": "守门员往哪边扑？在点球录像上画出跑动路线，把起脚前的几帧再看一遍。",
@@ -3507,6 +3548,7 @@
     {
       "id": "one-bit-inquiry",
       "name": "One-Bit Inquiry",
+      "search_label": "1-Bit Dithered Pixel Mystery Animation",
       "name_zh": "双色探案",
       "description": "The noon ball at Black Fell failed to drop on time. Enter a two-color mountain station and start at the brake wheel.",
       "description_zh": "黑山的正午信号球没有按时落下。走进只有两种颜色的山站，从制动轮旁查起。",
@@ -3583,6 +3625,7 @@
     {
       "id": "urban-sketch",
       "name": "Urban Sketch · Pen and Wash",
+      "search_label": "Urban Sketch Ink & Watercolor Animation",
       "name_zh": "城市速写 · 钢笔淡彩",
       "description": "The first loaf is out. A pen draws the corner and a wash of blue picks out the shutters as the basket rises.",
       "description_zh": "第一炉面包出炉了。钢笔勾出街角，淡彩涂上蓝色百叶窗，一只篮子正往楼上升。",
@@ -3678,6 +3721,7 @@
     {
       "id": "score-track",
       "name": "Score Track",
+      "search_label": "Animated Musical Score Visualizer",
       "name_zh": "乐谱轨道",
       "description": "One minute to noon and the clock needs winding. A musical staff becomes a ski slope to the beat of Mozart.",
       "description_zh": "离正午还有一分钟，钟却忘了上弦。乐谱成了雪道，钟表匠踩着莫扎特的节拍往下冲。",
@@ -3747,6 +3791,7 @@
     {
       "id": "watercolor",
       "name": "Watercolor Field Journal",
+      "search_label": "Watercolor Illustration Animation",
       "name_zh": "水彩田野手记",
       "description": "A tiny nest hides in a fallen branch. Slow down a watercolor raindrop to follow the spore packet it launches.",
       "description_zh": "枯枝上藏着一座小小的“鸟巢”。把水彩画里的雨滴放慢，看它把孢子包弹向哪里。",
@@ -3841,6 +3886,7 @@
     {
       "id": "illuminated-folktale",
       "name": "Illuminated Folktale",
+      "search_label": "Medieval Illuminated Manuscript Animation",
       "name_zh": "彩饰手抄本动画",
       "description": "The sea took the tower, but the bell rope stayed ashore. Turn an illuminated page and listen through the fog.",
       "description_zh": "海水带走了钟楼，岸上还留着钟绳。翻开彩饰手抄本，听雾港里的那一声钟响。",
@@ -3915,6 +3961,7 @@
     {
       "id": "silkscreen-poster",
       "name": "Silkscreen Travel Poster",
+      "search_label": "Mid-Century Silkscreen Poster Animation",
       "name_zh": "丝印旅行海报",
       "description": "The canal is a flat blue line on the map. Four passes of screen ink reveal the step hidden in the water.",
       "description_zh": "地图上的运河只有一条蓝线。等四层油墨印齐了，船闸才露出水里的那级台阶。",
@@ -3999,6 +4046,7 @@
     {
       "id": "gilded-miniature",
       "name": "Gilded Miniature",
+      "search_label": "Persian-Inspired Gilded Miniature Animation",
       "name_zh": "金箔彩绘",
       "description": "A pin glints among the reeds. A heron lifts it and flies across a miniature landscape touched with gold leaf.",
       "description_zh": "一枚插销在芦苇里闪了一下。苍鹭衔起它，飞过一页点着金箔的山水。",
@@ -4084,6 +4132,7 @@
     {
       "id": "spy-titles",
       "name": "Cut-Paper Spy Titles",
+      "search_label": "Saul-Bass Retro Spy Title Sequence Animation",
       "name_zh": "剪纸谍影片头",
       "description": "The first beat has gone missing. A stage manager chases a chipped tuning fork through cut-paper opening credits.",
       "description_zh": "开场第一拍丢了。舞台监督冲进剪纸片头，追着一把缺角音叉穿过乐池。",
@@ -4167,6 +4216,7 @@
     {
       "id": "stick-explainer",
       "name": "Stick-figure Explainer",
+      "search_label": "Stick-Figure Animation Explainer Video",
       "name_zh": "火柴人讲解",
       "description": "Seven people hold hands. A squeeze starts at each end. Where will the two red signals meet?",
       "description_zh": "七个人手拉手，从两头同时传来一次轻握。看红色信号会在哪个人手里碰头。",
@@ -4253,6 +4303,7 @@
     {
       "id": "copperplate",
       "name": "Copperplate Studies",
+      "search_label": "Botanical Copperplate Engraving Animation",
       "name_zh": "铜版博物图谱",
       "description": "Follow the fine lines of a hand-colored engraving from a maple wingtip to the little case that holds its seed.",
       "description_zh": "沿着手工敷色的铜版细线，从槭果的翅尖一直走到藏着种子的小室。",
@@ -4330,6 +4381,7 @@
     {
       "id": "isometric-route",
       "name": "Isometric Route Atlas",
+      "search_label": "Isometric 3D Map Route Animation",
       "name_zh": "等距路线图",
       "description": "Remember the marble’s red stripe. A brass cup tips and sets it rolling through an isometric clockwork garden.",
       "description_zh": "记住弹珠上的红条纹。等距图里的铜杯一翻，弹珠就滚进了机关重重的花园。",
@@ -4408,6 +4460,7 @@
     {
       "id": "precise-mechanism",
       "name": "Mechanism Atlas",
+      "search_label": "Clockwork Mechanical Gear Diagram Animation",
       "name_zh": "分色机械图谱",
       "description": "The handle keeps turning while the film pauses. A color-coded cutaway catches the instant a frame holds still.",
       "description_zh": "手柄一直在转，胶片却要停一下。透过分色剖面，找出画面静止的那一瞬间。",
@@ -4490,6 +4543,7 @@
     {
       "id": "iso-infographic",
       "name": "Isometric Infographic",
+      "search_label": "Isometric 3D Infographic Animation",
       "name_zh": "等距信息图",
       "description": "A blue thread slips into the pulp. Follow it through an isometric paper mill to the finished sheet.",
       "description_zh": "一根蓝线混进了纸浆。沿等距图里的纸坊走一圈，看看它会留在纸的哪一面。",
@@ -4573,6 +4627,7 @@
     {
       "id": "blueprint",
       "name": "Cyanotype Drawing Office",
+      "search_label": "Technical Blueprint Schematic Animation",
       "name_zh": "蓝晒制图室",
       "description": "The library wants a moth bookplate. The ink tin stays shut. Tilt the blue print toward the light to reveal the wing veins.",
       "description_zh": "图书馆要一张飞蛾藏书票，油墨罐却没打开。把蓝晒纸转向侧光，看看翅脉怎样浮现。",
@@ -4657,6 +4712,7 @@
     {
       "id": "pen-plotter",
       "name": "Lamplit Plotter",
+      "search_label": "Mechanical Pen Plotter Drawing Animation",
       "name_zh": "灯下绘图仪",
       "description": "Two needles tap the water together. Follow the plotter’s red pen to the quiet spot between the ripples.",
       "description_zh": "两根针同时轻点水面。跟着灯下绘图仪的红笔，找到两圈水波相遇后最安静的地方。",
@@ -4735,6 +4791,7 @@
     {
       "id": "assembly-line-diagram",
       "name": "Factory Cutaway Theatre",
+      "search_label": "Assembly Line Industrial Diagram Animation",
       "name_zh": "剖面工厂剧场",
       "description": "Turn the key to start a music box. Follow the exposed gears and cylinder to the first note.",
       "description_zh": "拧一下钥匙，八音盒就开演了。沿着剖开的齿轮和滚筒，找到第一个音。",
@@ -4824,6 +4881,7 @@
     {
       "id": "rubber-hose",
       "name": "Rubber Hose Matinee",
+      "search_label": "1930s Rubber Hose Retro Cartoon Animation",
       "name_zh": "橡皮管动画小剧场",
       "description": "A dot escapes from a freshly printed exclamation mark. Rubber limbs stretch to a swing beat in a black-and-white chase.",
       "description_zh": "刚印好的感叹号少了一点。黑白卡通里的胳膊和腿跟着摇摆乐伸长，满场追它。",
@@ -4909,6 +4967,7 @@
     {
       "id": "foldout-manual",
       "name": "Foldout Manual",
+      "search_label": "Illustrated Foldout Technical Manual Animation",
       "name_zh": "折页装配说明书",
       "description": "Line up twelve sparrows from Dad’s notes. Assemble the drum from a foldout diagram and spin the birds into flight.",
       "description_zh": "把爸爸画的十二只麻雀排成一长条。照着折页说明装好转筒，转一圈，它们就飞了。",
@@ -4991,6 +5050,7 @@
     {
       "id": "manga-panels",
       "name": "Moving Manga Panels",
+      "search_label": "Black-and-White Manga Panel Animation",
       "name_zh": "黑白漫画分格",
       "description": "A ticket window is closing for good. Inked panels open one by one for the last click of the punch.",
       "description_zh": "售票窗即将永久关闭。黑白漫画的格子一格格打开，等着打孔钳再响一次。",
@@ -5069,6 +5129,7 @@
     {
       "id": "night-shift-cels",
       "name": "Night Shift Cels",
+      "search_label": "1980s Retro Anime Cel Animation",
       "name_zh": "夜班赛璐璐",
       "description": "Birds circle a glass tower. As the painted night darkens, moonlight shows them the way downriver.",
       "description_zh": "鸟群绕着玻璃塔打转。夜色一层层暗下来，月光给它们指出了顺河而去的路。",
@@ -5150,6 +5211,7 @@
     {
       "id": "comic-history",
       "name": "Brass-Pin Atlas Theatre",
+      "search_label": "Illustrated Comic History Map Animation",
       "name_zh": "铜钉地图漫画剧场",
       "description": "Sweden switched sides of the road before breakfast. Brass-pinned figures move traffic across a printed map.",
       "description_zh": "早餐之前，瑞典换了行车方向。铜钉纸偶在地图上挪动车辆，重现道路换边的清晨。",
@@ -5233,6 +5295,7 @@
     {
       "id": "countdown",
       "name": "Live Countdown Split-screen",
+      "search_label": "Split-Screen Countdown Documentary Video",
       "name_zh": "实时倒计时分屏",
       "description": "Several cameras share one runway and one clock. Count down to the moment Discovery’s main wheels touch down.",
       "description_zh": "几台相机对准同一条跑道。跟着倒计时，看“发现号”的主轮何时接地。",
@@ -5314,6 +5377,7 @@
     {
       "id": "pixel-rpg",
       "name": "Cartridge Theatre",
+      "search_label": "16-Bit Pixel Art RPG Cutscene Animation",
       "name_zh": "像素卡带剧场",
       "description": "Two bells warn of the reef. A third points home. Listen for an answer as fog covers a pixel coast.",
       "description_zh": "两声钟是暗礁，第三声才指向港口。雾盖住像素海岸时，听听远处有没有人回应。",
@@ -5396,6 +5460,7 @@
     {
       "id": "dark-keynote",
       "name": "Midnight Keynote",
+      "search_label": "Dark-Mode SaaS Software Launch Video",
       "name_zh": "暗夜软件发布",
       "description": "Four cameras, four clocks, one clap. On a dark stage, four waveform peaks slide into alignment.",
       "description_zh": "四台相机，四只钟，一声场记板。暗色舞台上，四条波形的尖峰滑到了一起。",
@@ -5472,6 +5537,7 @@
     {
       "id": "scratch-film",
       "name": "Emulsion Needle",
+      "search_label": "Direct-on-Film Scratch Animation",
       "name_zh": "胶片直刻",
       "description": "A winged maple seed spins downward. Lines scratched into film trace each turn of its descent.",
       "description_zh": "一枚槭树翅果打着转落下。刻在胶片上的细线，一圈圈描出它的下落轨迹。",
@@ -5548,6 +5614,7 @@
     {
       "id": "double-exposure",
       "name": "Silver Window Double Exposure",
+      "search_label": "Monochrome Double-Exposure Film Animation",
       "name_zh": "银盐双重曝光",
       "description": "The letter says only “Leave the light on.” A train crosses the hill as photographs develop inside a moving silhouette.",
       "description_zh": "信里只写了一句“留一盏灯”。火车翻过山，沿途的照片在剪影里慢慢显影。",
@@ -5624,6 +5691,7 @@
     {
       "id": "desktop-pixel",
       "name": "Desktop Pixel Theatre",
+      "search_label": "Pixel Character Desktop Screencast Animation",
       "name_zh": "像素桌面剧场",
       "description": "A pixel moth hears the missing beat between two captions. Follow it across the desktop to put the words back in time.",
       "description_zh": "两条字幕之间少了一拍。桌面上的像素飞蛾听见了，跟它一起把字幕移回拍点。",
@@ -5704,6 +5772,7 @@
     {
       "id": "sunlit-relay",
       "name": "Sunlit Card Relay",
+      "search_label": "Miniature Paper UI Desktop Animation",
       "name_zh": "日光纸卡接力",
       "description": "You put a book on hold. Follow a trail of sunlit cards from the returns desk to the front of the queue.",
       "description_zh": "点下“预约”以后，那本书去哪儿了？跟着阳光下的一张张纸卡，从还书台走到队伍最前面。",
@@ -5800,6 +5869,7 @@
     {
       "id": "copper-signal",
       "name": "Copper Signal",
+      "search_label": "Macro PCB Circuit Board Signal Animation",
       "name_zh": "铜迹信号",
       "description": "A pulse travels to the seabed. Move the loupe over copper traces to follow the returning echo.",
       "description_zh": "一束声波往海底去了。移动放大镜，顺着电路板上的铜线找回波经过的地方。",
@@ -5876,6 +5946,7 @@
     {
       "id": "firefly-pointillism",
       "name": "Firefly Nocturne",
+      "search_label": "Bioluminescent Particle Pointillism Animation",
       "name_zh": "萤光点彩",
       "description": "A mailbag hangs from a hook as the night train rounds the bend. Gold points of light trace the midair handoff.",
       "description_zh": "铁钩上吊着一袋信，夜车就要过弯。看金色光点怎样勾出半空中的交接。",
@@ -5951,6 +6022,7 @@
     {
       "id": "streamline-atlas",
       "name": "Streamline Atlas",
+      "search_label": "Vector Field Streamline Flow Map Animation",
       "name_zh": "流线图志",
       "description": "What happens to a rising tide as the channel narrows? Follow the streamlines between two headlands on an engraved chart.",
       "description_zh": "海峡越收越窄，潮水会怎样变化？跟着铜版海图上的流线，穿过两座岬角之间的狭口。",
@@ -6027,6 +6099,7 @@
     {
       "id": "phosphor-scope",
       "name": "Phosphor Scope",
+      "search_label": "Oscilloscope Vector Math Phosphor Animation",
       "name_zh": "荧光示波器",
       "description": "Play 220 and 222 hertz together. The pulse you hear takes shape on a green phosphor screen.",
       "description_zh": "让 220 赫兹和 222 赫兹一起响。耳朵听见的忽强忽弱，也能在深绿色示波屏上看见。",
@@ -6101,6 +6174,7 @@
     {
       "id": "neon-tubes",
       "name": "Rainlit Glass",
+      "search_label": "Rainy Street Neon Sign Tube Animation",
       "name_zh": "雨街霓虹",
       "description": "The cup next door has gone cold. A neon kettle tips and a second window warms the rain-washed street.",
       "description_zh": "午夜，隔壁的咖啡凉了。霓虹灯壶慢慢倾斜，雨后的街上多了一扇暖亮的窗。",

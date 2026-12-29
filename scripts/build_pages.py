@@ -252,7 +252,7 @@ def publish_style_films(output, catalog, assets, asset_dir=None):
 
 
 def build_site(demo_root, output, revision="", published_roots=None, base_path="/", site_origin=DEFAULT_ORIGIN,
-               web_gallery=False, asset_dir=None):
+               web_gallery=False, asset_dir=None, media_origin=None):
     """Copy only the files needed by the public player, never a whole studio."""
     if output.exists():
         raise FileExistsError(output)
@@ -270,6 +270,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
         "catalog/agent-start.mjs", "catalog/showcase-language.js", "catalog/exhibition.css", "catalog/style-notes.css",
         "catalog/brand.css", "catalog/brand/studio-logo.svg",
         "catalog/subtitle-retimer.css", "catalog/subtitle-retimer.mjs",
+        "catalog/script-timer.css", "catalog/script-timer.mjs",
         "catalog/watch.css", "catalog/watch.mjs",
         "methods/transition.mjs", "catalog/cuts.mjs",
     ])
@@ -435,7 +436,7 @@ def build_site(demo_root, output, revision="", published_roots=None, base_path="
             target = output / "catalog/premiere" / Path(stream["url"]).name
             install_screening_video(stream, target, asset_dir)
         publish_style_films(output, catalog, published_roots["screenings"], asset_dir)
-    build_search(output, catalog, site_origin, base_path, revision)
+    build_search(output, catalog, site_origin, base_path, revision, media_origin=media_origin)
     prefix = '/' + base_path.strip('/') + '/' if base_path.strip('/') else '/'
     publish_showcase_languages(output, catalog, prefix, revision)
     publish_screening_redirects(output, catalog)
@@ -508,6 +509,8 @@ def main():
     parser.add_argument("--base-path", default="/", help="Public URL prefix; use / for a root site.")
     parser.add_argument("--site-origin", default=DEFAULT_ORIGIN, help="Canonical HTTP(S) origin, without the project path.")
     parser.add_argument("--revision", default="", help="Source commit recorded in build-info.json.")
+    parser.add_argument("--media-origin", default=os.environ.get("MEDIA_ORIGIN", ""),
+                        help="Optional crawlable media origin (e.g. https://media.codexfilmstudio.top) replacing GitHub Release MP4 URLs.")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f"Output already exists; choose a new directory: {args.output}")
@@ -531,7 +534,8 @@ def main():
                 published_roots[style['id']] = fetch_showcase_bundle(
                     bundle, Path(temporary) / style['id'], args.asset_dir)
         build_site(demo_root, args.output.resolve(), args.revision, published_roots, args.base_path,
-                   args.site_origin, web_gallery=True, asset_dir=args.asset_dir)
+                   args.site_origin, web_gallery=True, asset_dir=args.asset_dir,
+                   media_origin=args.media_origin)
 
 
 if __name__ == "__main__":

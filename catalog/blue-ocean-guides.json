@@ -1,0 +1,937 @@
+[
+  {
+    "path": "guides/make-animated-videos-with-claude-code/",
+    "frame": "desktop-pixel",
+    "en": {
+      "heading": "How to Make Animated Videos with Claude Code and Open-Source Skills",
+      "description": "Use Claude Code with Codex Film Studio's MIT-licensed repo-local skill and 76 code-rendered animation styles to build deterministic 1080p MP4 explainer videos locally.",
+      "intro": "Claude Code excels at writing structured animation code, inspecting still frames, and iterating on timing without black-box video artifacts. Here is how to run all 76 Codex Film Studio styles directly inside Claude Code.",
+      "tldr": "Clone the full MIT-licensed Codex Film Studio repository, open it in Claude Code, and invoke the repo-local codex-film skill (or point Claude to AGENTS.md and your chosen STYLE.md). Claude creates an isolated project outside the library, binds drawings and captions to your voiceover timeline, inspects rendered stills, and exports a deterministic 1080p MP4 locally with zero video API fees.",
+      "caption": "Desktop Pixel Theatre · Code-rendered screencast animation",
+      "sections": [
+        {
+          "id": "why-claude-code",
+          "heading": "Why pair Claude Code with a 76-style open-source film library?",
+          "paragraphs": [
+            "Most developers start making videos with Claude Code by asking it to write a one-off Remotion component or raw HTML5 Canvas script from scratch. That works for a 10-second kinetic text card, but breaks down quickly on a 60-second narrated explainer: pacing drifts away from the voiceover, labels collide with captions, visual aesthetics look generic, and every new video repeats the same boilerplate debugging.",
+            "Codex Film Studio solves the direction and visual-craft layer while staying 100% tool-agnostic and MIT-licensed. Instead of inventing a visual style from zero in every prompt, Claude Code inherits 76 documented art specifications (STYLE.md), 68 verified scene renderers, synchronized narration/caption methods, and automated frame-inspection scripts. You keep full local ownership of every file and never pay commercial rendering seat fees."
+          ],
+          "table": {
+            "caption": "Claude Code animation stacks compared (2026)",
+            "headers": ["Approach", "License", "Built-in Visual Styles", "Audio & Caption Sync", "Best Fit"],
+            "rows": [
+              ["Claude Code + Codex Film Studio", "MIT (free commercial)", "76 illustrated, technical & editorial styles", "Narration-first single timeline + VTT/SRT verification", "Complete narrated explainers, product demos & educational shorts"],
+              ["Claude Code + Remotion Skills", "Source-available (>3 seats paid)", "Blank React canvas (custom UI)", "Manual frame math or audio hooks", "React teams building recurring SaaS UI templates"],
+              ["Claude Code + HyperFrames", "Apache 2.0", "HTML/CSS cards & GSAP kinetic motion", "Timeline config per clip", "Web-card marketing clips without React"],
+              ["Claude Code + Manim", "MIT", "Mathematical curves & LaTeX proofs", "manim-voiceover plugin", "Math, physics & algorithm lectures"]
+            ]
+          },
+          "links": [
+            {"label": "Compare all 7 programmatic & AI video tools", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "Browse all 76 styles by subject", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "claude-setup",
+          "heading": "Step 1: Clone the complete repository and start Claude Code",
+          "paragraphs": [
+            "Always clone the complete repository rather than copying only the .agents/skills/codex-film/ folder. Claude Code needs root scaffolding scripts (scripts/new_film.py), shared cinematography rules (DIRECTOR.md, TECHNIQUE.md), and the chosen style's starter renderer inside styles/<id>/starter/. Ensure Node.js 22+, Python 3.11+, and FFmpeg/FFprobe are installed on your machine.",
+            "When you launch Claude Code in the repository root, reference AGENTS.md and your chosen style explicitly in your opening prompt—or use the Universal Prompt Generator in the Style Finder to copy a pre-formatted Claude Code brief."
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\nclaude\n\n# Paste inside Claude Code:\nRead AGENTS.md, DIRECTOR.md, TECHNIQUE.md, and styles/whiteboard/STYLE.md.\nCreate a separate 45-second 16:9 Whiteboard Explainer project outside this repo\nexplaining how HTTP/3 QUIC eliminates head-of-line blocking for backend engineers.\nDraft narration first, time every stroke to the voice track, inspect rendered stills,\nand deliver the 1080p MP4 plus the editable project.",
+          "links": [
+            {"label": "Generate a ready-to-paste Claude Code prompt", "href": "{home}tools/style-finder/"},
+            {"label": "Read the repo-local SKILL.md", "href": "{repo}/blob/main/.agents/skills/codex-film/SKILL.md"}
+          ]
+        },
+        {
+          "id": "still-frame-loop",
+          "heading": "Step 2: Use the still-frame inspection loop for fast iteration",
+          "paragraphs": [
+            "The fastest way to waste tokens and wall-clock time when animating with Claude Code is rendering a full 1080p MP4 on every small layout tweak. Instead, instruct Claude Code to follow Codex Film Studio's draft-first QA workflow: bind narration cues first, render 640px draft windows or single keyframe PNGs at each scene's peak visual density, and actually inspect those rendered PNG images using Claude's vision capability before launching the final 1080p encode.",
+            "Checking five strategic still frames—0.5s opening frame, peak diagram density, mid-transition frame, caption-heavy lower third, and final hold frame—catches over 90% of text overlaps, clipped arrows, and contrast issues in seconds rather than minutes."
+          ],
+          "example": "# Inside the generated external project folder:\nnode scripts/render.mjs --draft --start 0 --end 4 --width 640 --out media/preview-s1.mp4\nffmpeg -y -ss 2.5 -i media/preview-s1.mp4 -frames:v 1 review/s1-peak.png",
+          "links": [
+            {"label": "Read the full visual and listening review method", "href": "{repo}/blob/main/methods/REVIEW.md"},
+            {"label": "Time your narration script before building scenes", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "best-styles-claude",
+          "heading": "Step 3: Best styles to start with in Claude Code",
+          "paragraphs": [
+            "If you are testing Claude Code video generation for the first time, pick a style with clear geometric grammar and an executable scene renderer so you reach a clean first render quickly: Whiteboard Explainer for teaching concepts step by step, Line Cutaway or Exploded Teardown for hardware and system internals, Midnight Keynote or Desktop Pixel Theatre for developer SaaS launches, and Animated Line Chart Comedy for data stories.",
+            "Once your first 30-second cut looks sharp, you can ask Claude Code to adjust individual cue durations, translate captions into Simplified Chinese, Traditional Chinese, Japanese, or Hindi, or export a reframed 9:16 vertical cut from the exact same editable project."
+          ],
+          "links": [
+            {"label": "Watch a complete Whiteboard film with chapters", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "Watch a complete Line Cutaway film with chapters", "href": "{base}watch/how-a-ball-check-valve-works/"},
+            {"label": "Shift SRT/WebVTT timing after trimming", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "如何用 Claude Code 搭配开源技能库制作动画视频",
+      "description": "在 Claude Code 中直接调用 MIT 开源的 Codex Film Studio 与 76 种代码渲染画风，本地生成音画同步的 1080p MP4 动画与可编辑工程。",
+      "intro": "Claude Code 极擅长编写结构化动画代码并结合看图能力审阅静帧。这篇指南展示如何直接用 Claude Code 驱动全套 76 种开源画风，本地交付确定性 1080p 动画短片。",
+      "tldr": "克隆完整 MIT 开源仓库后在根目录启动 Claude Code，让它读取 AGENTS.md、DIRECTOR.md 与所选风格的 STYLE.md（或调用仓库内置 codex-film 技能）。Claude 会在外部目录建立独立可编辑工程，先定旁白时间轴再逐帧绘制、抽帧自检，最终零视频生成 API 费用本地导出 1080p MP4。",
+      "caption": "像素小人桌面录屏 · 代码驱动演示动画",
+      "sections": [
+        {
+          "id": "why-claude-code",
+          "heading": "为什么把 Claude Code 与 76 种开源画风库结合？",
+          "paragraphs": [
+            "很多开发者用 Claude Code 做视频时从零手写一段 React 或 Canvas 代码，10 秒文字卡片没问题，但一到 60 秒有旁白的科普讲解就容易出现画风简陋、字幕遮挡图形、画面和语音错拍等问题。",
+            "Codex Film Studio 提供 76 套沉淀完整的艺术规格书（STYLE.md）、68 个可执行场景渲染器、旁白优先时间轴和标准化审片流程，且全部采用 100% MIT 开源协议，无商业渲染席位限制。"
+          ],
+          "links": [
+            {"label": "对比 Codex Film Studio、Remotion、HyperFrames 与 Manim", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "按题材挑选全部 76 种风格", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "claude-setup",
+          "heading": "第一步：克隆完整仓库并向 Claude Code 下达制作简报",
+          "paragraphs": [
+            "请克隆完整仓库（不要只复制 Skill 目录），并确认本机已安装 Node.js 22+、Python 3.11+ 和 FFmpeg。在仓库根目录运行 claude，给出时长、画幅、题材、目标受众与配音方式，也可以直接在风格选型器中一键生成适配 Claude Code 的通用提示词。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\nclaude",
+          "links": [
+            {"label": "打开 76 风格选型器生成 Claude Code 提示词", "href": "{home}tools/style-finder/"},
+            {"label": "查看仓库内置 SKILL.md", "href": "{repo}/blob/main/.agents/skills/codex-film/SKILL.md"}
+          ]
+        },
+        {
+          "id": "still-frame-loop",
+          "heading": "第二步：用“先抽帧后全片”工作流快速防翻车",
+          "paragraphs": [
+            "不要每次微调排版都渲染完整 1080p MP4。先让 Claude Code 跑 2 秒低分辨率草稿并抽取关键帧 PNG，用多模态视觉检查文字清晰度、字幕安全区和构图留白，确认无误后再执行全片编码。"
+          ],
+          "links": [
+            {"label": "查看画面与听感审阅方法", "href": "{repo}/blob/main/methods/REVIEW.md"},
+            {"label": "用脚本时长计算器规划旁白字数", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "best-styles-claude",
+          "heading": "第三步：最适合首战练手的 5 种风格",
+          "paragraphs": [
+            "初次在 Claude Code 中制作建议优先选结构清晰、带现成渲染器的风格：白板讲解（Whiteboard）、工程剖面线稿（Line Cutaway）、硬件爆炸图（Exploded Teardown）、暗黑 SaaS 发布会（Midnight Keynote）或像素桌面录屏（Desktop Pixel）。"
+          ],
+          "links": [
+            {"label": "观看完整白板样片与章节", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "观看完整工程剖面样片", "href": "{base}watch/how-a-ball-check-valve-works/"}
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "heading": "Claude Code とオープンソーススキルでアニメーション動画を制作する方法",
+      "description": "MIT ライセンスの Codex Film Studio と 76 種のコード描画スタイルを Claude Code から使い、音声同期済みの 1080p MP4 解説動画をローカルで制作します。",
+      "intro": "Claude Code は構造化されたアニメーションコードの記述と静止画レビューに非常に優れています。76 種類のスタイルを Claude Code からそのまま動かして解説動画を作る実践手順をまとめました。",
+      "tldr": "MIT オープンソースの Codex Film Studio リポジトリ全体をクローンして Claude Code を起動し、AGENTS.md と選択スタイルの STYLE.md を読ませます。外部プロジェクトを作成し、ナレーション基準のタイムラインで描画・静止画検査を行い、動画生成 API 課金なしで 1080p MP4 と編集可能コードを納品できます。",
+      "caption": "Desktop Pixel Theatre · コード描画スクリーンキャスト動画",
+      "sections": [
+        {
+          "id": "why-claude-code",
+          "heading": "なぜ Claude Code に 76 スタイルのオープンソース動画ライブラリを組み合わせるのか",
+          "paragraphs": [
+            "ゼロから React や Canvas で動画を書かせると、長尺の解説動画でデザインの一貫性や音声・字幕の同期が崩れやすくなります。Codex Film Studio は 76 種類の演出仕様（STYLE.md）と 68 種のシーンレンダラーを MIT ライセンスで提供するため、Claude Code が初手から高品質な映像文法を継承できます。"
+          ],
+          "links": [
+            {"label": "Remotion・HyperFrames・Manim との詳細比較を見る", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "全 76 スタイルをテーマ別に比較", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "claude-setup",
+          "heading": "ステップ 1：リポジトリ全体をクローンして Claude Code を起動",
+          "paragraphs": [
+            "Skill フォルダ単体ではなくリポジトリ全体をクローンし、Node.js 22+・Python 3.11+・FFmpeg を用意します。スタイル診断ツールから Claude Code 向けの共通プロンプトをワンクリックでコピーできます。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\nclaude",
+          "links": [
+            {"label": "76 スタイル診断で Claude Code プロンプトを作成", "href": "{home}tools/style-finder/"},
+            {"label": "同梱の SKILL.md を確認", "href": "{repo}/blob/main/.agents/skills/codex-film/SKILL.md"}
+          ]
+        },
+        {
+          "id": "still-frame-loop",
+          "heading": "ステップ 2：静止画チェックループで高速に品質を固める",
+          "paragraphs": [
+            "毎回フル尺を書き出す代わりに、2 秒のドラフト動画と主要フレームの PNG を出力して Claude の視覚検査で文字重なりや余白を確認してから 1080p 本書き出しを行います。"
+          ],
+          "links": [
+            {"label": "映像と音声のレビュー手順", "href": "{repo}/blob/main/methods/REVIEW.md"},
+            {"label": "原稿文字数から動画の尺を計算するツール", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "best-styles-claude",
+          "heading": "ステップ 3：最初におすすめのスタイル",
+          "paragraphs": [
+            "最初の 1 本には Whiteboard Explainer、Line Cutaway、Midnight Keynote、Desktop Pixel Theatre など構造が明快なスタイルが最適です。完成後は同じ編集可能コードから縦型 9:16 版や多言語字幕版へ展開できます。"
+          ],
+          "links": [
+            {"label": "ホワイトボード完成作品をチャプター付きで視聴", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "SRT・WebVTT 字幕タイミング調整ツール", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "heading": "Claude Code और ओपन-सोर्स स्किल्स से एनिमेटेड वीडियो कैसे बनाएँ",
+      "description": "MIT-लाइसेंस वाले Codex Film Studio और 76 कोड-रेंडर्ड शैलियों के साथ Claude Code में लोकल 1080p MP4 एक्सप्लेनर वीडियो बनाएँ।",
+      "intro": "Claude Code संरचित एनिमेशन कोड लिखने और स्टिल फ़्रेम जाँचने में बेहद सक्षम है। यहाँ पूरी 76-स्टाइल लाइब्रेरी को Claude Code में चलाने की विधि दी गई है।",
+      "tldr": "पूरी MIT रिपॉज़िटरी क्लोन करके Claude Code खोलें और AGENTS.md तथा चुनी हुई शैली की STYLE.md पढ़ाएँ। Claude अलग लोकल प्रोजेक्ट बनाकर वॉइस से सिंक 1080p MP4 और संपादन-योग्य कोड बिना किसी वीडियो API शुल्क के तैयार करता है।",
+      "caption": "Desktop Pixel Theatre · कोड-रेंडर्ड स्क्रीनकास्ट एनिमेशन",
+      "sections": [
+        {
+          "id": "why-claude-code",
+          "heading": "Claude Code के साथ 76-स्टाइल ओपन-सोर्स लाइब्रेरी क्यों उपयोग करें?",
+          "paragraphs": [
+            "शून्य से कैनवास या React वीडियो लिखने पर लंबी एक्सप्लेनर फ़िल्मों में टाइमिंग और विज़ुअल गुणवत्ता बिगड़ सकती है। Codex Film Studio 76 दृश्य गाइड और 68 रेंडरर MIT लाइसेंस में देता है।"
+          ],
+          "links": [
+            {"label": "Remotion, Manim और AI टूल्स से तुलना करें", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "सभी 76 शैलियाँ देखें", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "claude-setup",
+          "heading": "चरण 1: पूरी रिपॉज़िटरी क्लोन करें और Claude Code चलाएँ",
+          "paragraphs": [
+            "केवल Skill फ़ोल्डर के बजाय पूरी रिपॉज़िटरी क्लोन करें और Node.js 22+, Python 3.11+ व FFmpeg तैयार रखें। स्टाइल फ़ाइंडर से तैयार प्रॉम्प्ट कॉपी करें।"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\nclaude",
+          "links": [
+            {"label": "76-स्टाइल फ़ाइंडर से प्रॉम्प्ट बनाएँ", "href": "{home}tools/style-finder/"},
+            {"label": "रिपॉज़िटरी का SKILL.md पढ़ें", "href": "{repo}/blob/main/.agents/skills/codex-film/SKILL.md"}
+          ]
+        },
+        {
+          "id": "still-frame-loop",
+          "heading": "चरण 2: स्टिल फ़्रेम जाँच से तेज़ सुधार करें",
+          "paragraphs": [
+            "पूरी 1080p फ़िल्म बार-बार रेंडर करने के बजाय 2 सेकंड का ड्राफ़्ट और मुख्य PNG फ़्रेम निकालकर टेक्स्ट और लेआउट सत्यापित करें।"
+          ],
+          "links": [
+            {"label": "रिव्यू चेकलिस्ट पढ़ें", "href": "{repo}/blob/main/methods/REVIEW.md"},
+            {"label": "स्क्रिप्ट टाइमर टूल खोलें", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "best-styles-claude",
+          "heading": "चरण 3: शुरुआत के लिए सर्वश्रेष्ठ शैलियाँ",
+          "paragraphs": [
+            "पहली फ़िल्म के लिए Whiteboard Explainer, Line Cutaway या Midnight Keynote चुनें और तैयार प्रोजेक्ट से 16:9 व 9:16 दोनों संस्करण निकालें।"
+          ],
+          "links": [
+            {"label": "व्हाइटबोर्ड फ़िल्म देखें", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "सबटाइटल टाइम शिफ़्टर उपयोग करें", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "guides/open-source-whiteboard-animation/",
+    "frame": "whiteboard",
+    "en": {
+      "heading": "Open-Source Whiteboard Animation Without Watermarks (Free VideoScribe Alternative)",
+      "description": "Create hand-drawn 1080p whiteboard explainer videos with MIT open-source code instead of paid VideoScribe or Doodly subscriptions. Includes a verified 3-minute sample.",
+      "intro": "Commercial whiteboard apps lock exports behind monthly subscriptions, watermarks, and rigid clipart libraries. Codex Film Studio's MIT-licensed Whiteboard Studio draws custom vector strokes synchronized to your voiceover on one continuous board.",
+      "tldr": "Codex Film Studio includes a complete MIT-licensed whiteboard animation studio driven by Node.js, Python, and FFmpeg. Unlike VideoScribe or Doodly subscriptions, it exports unwatermarked 1080p MP4s locally, draws custom diagrams and characters instead of recycled clipart, locks every marker stroke to your audio cues, and ships a public 3-minute rebuildable reference film.",
+      "caption": "Whiteboard Explainer · Continuous marker canvas synchronized to voice",
+      "sections": [
+        {
+          "id": "whiteboard-comparison",
+          "heading": "How open-source whiteboard tools compare to VideoScribe and Doodly",
+          "paragraphs": [
+            "Creators searching for a free VideoScribe alternative usually run into two frustrations: web tools that slap a giant logo over free exports and cap duration at 30 seconds, or general-purpose 3D suites like Blender Grease Pencil that require weeks of manual keyframing just to draw a simple flowchart.",
+            "Codex Film Studio fills the missing middle for technical educators, researchers, YouTube explainers, and developers. You describe the teaching sequence in plain language to OpenAI Codex, Claude Code, or Cursor; the agent writes clean vector drawing routines on a shared board coordinate system, synchronizes marker stroke reveal order to your exact narration timestamps, and renders a crisp 1080p MP4 locally with zero watermarks."
+          ],
+          "table": {
+            "caption": "Whiteboard animation software compared: open-source vs commercial subscriptions (2026)",
+            "headers": ["Tool", "Cost & Watermark", "Custom Diagrams & People", "Audio-Locked Timing", "Editable Source"],
+            "rows": [
+              ["Codex Film Studio (Whiteboard)", "100% Free, MIT open source, zero watermark", "Unlimited custom vector art, charts, math & hand-drawn scenes", "Marker stroke cues locked to WAV/MP3 & WebVTT", "Plain JS/JSON project in Git"],
+              ["VideoScribe", "Paid monthly/annual subscription; watermarked trial", "Preset clipart library + manual SVG import", "Manual timeline drag", "Proprietary cloud/project file"],
+              ["Doodly", "Paid subscription; no open-source tier", "Stock doodle packs", "Manual duration sliders", "Proprietary project file"],
+              ["Blender Grease Pencil", "Free, GPL open source, zero watermark", "Unlimited (hand-drawn frame by frame)", "Manual timeline & dope sheet", "Binary .blend file"],
+              ["Inkplainer", "Free, open-source web utility", "Single-image SVG stroke reveal only", "No full voiceover/camera timeline", "Static SVG inputs"]
+            ]
+          },
+          "links": [
+            {"label": "Watch the full 3-minute public whiteboard film", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "Inspect the public whiteboard inputs and rebuild walkthrough", "href": "{home}cases/whiteboard-rebuild/"}
+          ]
+        },
+        {
+          "id": "how-the-board-works",
+          "heading": "Why one continuous board beats disconnected slides",
+          "paragraphs": [
+            "Great whiteboard explainers—from classic RSA Animate talks to memorable science lessons—work because spatial memory reinforces conceptual memory. When the camera pans right to introduce a counter-argument and later zooms back out to connect it to the first drawing, the viewer literally sees the architecture of the argument.",
+            "In Codex Film Studio's whiteboard studio, every element lives at persistent board coordinates rather than resetting on blank PowerPoint slides. Marker strokes draw in chronological reading order, ink stays dry on the board while the virtual camera glides smoothly to the next quadrant, and selective erasures highlight exactly what changed."
+          ],
+          "links": [
+            {"label": "Open the interactive Whiteboard studio showcase", "href": "{styles[whiteboard]}"},
+            {"label": "Read the Whiteboard STYLE.md specification", "href": "{repo}/blob/main/styles/whiteboard/STYLE.md"}
+          ]
+        },
+        {
+          "id": "start-whiteboard-project",
+          "heading": "Start your first unwatermarked whiteboard video in 3 commands",
+          "paragraphs": [
+            "Every new whiteboard project is scaffolded outside the shared library so your narration recordings, custom fonts, and brand colors stay cleanly separated. Use the Explainer Script Timer first to size a 60-second script (~150 English words), then run scripts/new_film.py and let your coding agent author the board scenes."
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py my-whiteboard-lesson --style whiteboard --output ../my-whiteboard-lesson",
+          "links": [
+            {"label": "Follow the complete step-by-step Codex animation tutorial", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "Size your script with the Explainer Script Timer", "href": "{home}tools/explainer-script-timer/"},
+            {"label": "Customize a whiteboard prompt in the Style Finder", "href": "{home}tools/style-finder/#style-whiteboard"}
+          ]
+        },
+        {
+          "id": "whiteboard-alternatives-in-studio",
+          "heading": "When to pick Sketchnote, Marker on Paper, or Stick-Figure instead",
+          "paragraphs": [
+            "Not every educational video needs a stark white dry-erase surface. Inside the same MIT repository you can switch visual texture without changing your production workflow: use Marker on Paper for warm notebook sketches, Tablet Sketch Explainer for dark-mode iPad lecture notes, Sketchnote for dense conference summaries, or Stick-figure Explainer when fast comedic character pacing drives the lesson."
+          ],
+          "links": [
+            {"label": "Compare all drawn-lesson styles by subject", "href": "{home}guides/choose-a-film-style/"},
+            {"label": "Use Claude Code for whiteboard animations", "href": "{home}guides/make-animated-videos-with-claude-code/"}
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "无水印开源白板动画制作指南（免费 VideoScribe 替代方案）",
+      "description": "用 100% MIT 开源代码制作 1080p 手绘白板讲解动画，告别 VideoScribe/Doodly 订阅费与水印，附 3 分钟公开可复现样片。",
+      "intro": "商业白板软件通常需要按月订阅、免费版带水印且受限于模板素材库。Codex Film Studio 内置 MIT 开源白板工作台，在同一块连续画板上按旁白精准手绘自定义图解并导出 1080p MP4。",
+      "tldr": "Codex Film Studio 提供基于 Node.js、Python 与 FFmpeg 的 MIT 开源白板动画方案。相比 VideoScribe/Doodly，它零订阅费、零水印本地导出 1080p MP4，支持任意定制图形与人物手绘，把每一笔马克笔轨迹锁定到旁白时间码，并附完整 3 分钟公开工程样片。",
+      "caption": "白板讲解风格 · 同一连续画板上的音画同步手绘",
+      "sections": [
+        {
+          "id": "whiteboard-comparison",
+          "heading": "开源白板动画方案对比 VideoScribe 与 Doodly",
+          "paragraphs": [
+            "寻找免费 VideoScribe 替代品时，在线免费版往往强加水印并限制时长，而 Blender Grease Pencil 手工逐帧门槛极高。Codex Film Studio 让 AI 编程助手在连续白板坐标系里编写矢量手绘路径，兼顾完全自由度与极低制作成本。"
+          ],
+          "links": [
+            {"label": "观看 3 分钟公开白板成片（含章节与字幕）", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "查看白板样片的公开输入与复现边界", "href": "{home}cases/whiteboard-rebuild/"}
+          ]
+        },
+        {
+          "id": "how-the-board-works",
+          "heading": "为什么一块连续白板胜过割裂的幻灯片？",
+          "paragraphs": [
+            "所有图形保留在持久白板坐标中，镜头先平移展开新论点，再拉远回看全局逻辑关系，让观众用空间记忆记住知识结构。"
+          ],
+          "links": [
+            {"label": "进入白板交互展页", "href": "{styles[whiteboard]}"},
+            {"label": "查看白板风格规则 STYLE.md", "href": "{repo}/blob/main/styles/whiteboard/STYLE.md"}
+          ]
+        },
+        {
+          "id": "start-whiteboard-project",
+          "heading": "三行命令启动你的第一个无水印白板项目",
+          "paragraphs": [
+            "先用脚本时长计算器评估 60 秒文案字数（中文约 240–260 字），再运行 scripts/new_film.py 在外部目录创建独立工程。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py my-whiteboard-lesson --style whiteboard --output ../my-whiteboard-lesson",
+          "links": [
+            {"label": "阅读完整 Codex 制作教程", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "使用讲解脚本时长计算器", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "whiteboard-alternatives-in-studio",
+          "heading": "更多同源手绘风格：纸面马克笔、涂鸦笔记与火柴人",
+          "paragraphs": [
+            "同一套开源工作流还内置了 Marker on Paper、Tablet Sketch、Sketchnote 与 Stick-figure Explainer 等多种手绘科普风格，可按课程调性一键切换。"
+          ],
+          "links": [
+            {"label": "按题材对比全部 76 种画风", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "heading": "透かしなしのオープンソース・ホワイトボードアニメーション制作（無料 VideoScribe 代替）",
+      "description": "MIT オープンソースのコード描画で 1080p ホワイトボード解説動画をローカル生成。有料サブスクや透かし不要、3 分間の公開サンプル付き。",
+      "intro": "商用ホワイトボードソフトの月額課金や透かし制限を避け、ナレーションに完全同期した手描き解説動画を MIT オープンソースで制作する方法を解説します。",
+      "tldr": "Codex Film Studio には Node.js・Python・FFmpeg で動く MIT ライセンスのホワイトボード制作スタジオが含まれます。透かしなしで 1080p MP4 をローカル書き出しでき、1 枚の連続ボード上でカスタム図解と音声タイムコードを同期できます。",
+      "caption": "Whiteboard Explainer · 連続ボード上の音声同期手描き解説",
+      "sections": [
+        {
+          "id": "whiteboard-comparison",
+          "heading": "オープンソース制作と VideoScribe・Doodly の比較",
+          "paragraphs": [
+            "既存の無料ツールの多くは透かしやクリップアート制限があり、Blender の手描きは学習コストが高いのが課題です。Codex Film Studio なら AI コーディング Agent がカスタム図解をコードで描き出し、Git で再編集できます。"
+          ],
+          "links": [
+            {"label": "3 分間の公開ホワイトボード作品を視聴", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "公開素材とリビルド検証ケースを見る", "href": "{home}cases/whiteboard-rebuild/"}
+          ]
+        },
+        {
+          "id": "how-the-board-works",
+          "heading": "スライド切り替えではなく 1 枚の連続ボードで描く強み",
+          "paragraphs": [
+            "図解を同じボード座標に保持し、カメラ移動で前の要素と新しい要素の関係を示すことで、視聴者の空間記憶に強く残る解説動画になります。"
+          ],
+          "links": [
+            {"label": "ホワイトボード展页を開く", "href": "{styles[whiteboard]}"},
+            {"label": "STYLE.md 仕様を読む", "href": "{repo}/blob/main/styles/whiteboard/STYLE.md"}
+          ]
+        },
+        {
+          "id": "start-whiteboard-project",
+          "heading": "3 コマンドで最初のホワイトボード動画を開始",
+          "paragraphs": [
+            "まずスクリプトタイマーで 60 秒原稿の文字数を確認し、独立プロジェクトを生成して Codex や Claude Code でシーンを作成します。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py my-whiteboard-lesson --style whiteboard --output ../my-whiteboard-lesson",
+          "links": [
+            {"label": "Codex 動画制作チュートリアル", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "スクリプト尺計算ツール", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "whiteboard-alternatives-in-studio",
+          "heading": "スケッチノートや棒人間スタイルへの展開",
+          "paragraphs": [
+            "同じ制作手順のまま Marker on Paper、Sketchnote、Stick-figure Explainer など他の手描き系スタイルにもすぐ切り替えられます。"
+          ],
+          "links": [
+            {"label": "テーマ別に 76 スタイルを比較", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "heading": "बिना वॉटरमार्क ओपन-सोर्स व्हाइटबोर्ड एनिमेशन (मुफ़्त VideoScribe विकल्प)",
+      "description": "MIT ओपन-सोर्स कोड से बिना सब्सक्रिप्शन या वॉटरमार्क के 1080p व्हाइटबोर्ड एक्सप्लेनर वीडियो बनाएँ। 3 मिनट का सार्वजनिक सैंपल शामिल।",
+      "intro": "पेड सब्सक्रिप्शन और वॉटरमार्क के बिना, अपनी आवाज़ से सिंक कस्टम व्हाइटबोर्ड एनिमेशन लोकल मशीन पर बनाएँ।",
+      "tldr": "Codex Film Studio में Node.js, Python और FFmpeg पर चलने वाला MIT ओपन-सोर्स व्हाइटबोर्ड स्टूडियो है। यह बिना वॉटरमार्क 1080p MP4 रेंडर करता है और हर मार्कर स्ट्रोक को नैरेशन टाइमलाइन से जोड़ता है।",
+      "caption": "Whiteboard Explainer · एक सतत बोर्ड पर वॉइस-सिंक्ड ड्राइंग",
+      "sections": [
+        {
+          "id": "whiteboard-comparison",
+          "heading": "VideoScribe और Doodly की तुलना में ओपन-सोर्स विकल्प",
+          "paragraphs": [
+            "कॉमर्शियल ऐप्स क्लिपआर्ट और मासिक शुल्क में बाँधते हैं, जबकि Codex Film Studio में AI कोडिंग एजेंट कस्टम आरेख व चार्ट सीधे कोड से रेंडर करता है।"
+          ],
+          "links": [
+            {"label": "3 मिनट की सार्वजनिक व्हाइटबोर्ड फ़िल्म देखें", "href": "{base}watch/does-ai-help-you-learn/"},
+            {"label": "सार्वजनिक इनपुट और रीबिल्ड गाइड देखें", "href": "{home}cases/whiteboard-rebuild/"}
+          ]
+        },
+        {
+          "id": "how-the-board-works",
+          "heading": "एक सतत बोर्ड स्लाइड्स से बेहतर क्यों है?",
+          "paragraphs": [
+            "एक ही बोर्ड पर पहले बनाए गए आरेखों पर कैमरा वापस लाकर जटिल विचारों के संबंध स्पष्ट रूप से दिखाए जा सकते हैं।"
+          ],
+          "links": [
+            {"label": "व्हाइटबोर्ड स्टूडियो खोलें", "href": "{styles[whiteboard]}"},
+            {"label": "STYLE.md पढ़ें", "href": "{repo}/blob/main/styles/whiteboard/STYLE.md"}
+          ]
+        },
+        {
+          "id": "start-whiteboard-project",
+          "heading": "3 कमांड में अपना पहला व्हाइटबोर्ड प्रोजेक्ट शुरू करें",
+          "paragraphs": [
+            "पहले स्क्रिप्ट टाइमर से अवधि जाँचें, फिर स्वतंत्र प्रोजेक्ट बनाकर दृश्य तैयार करें।"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py my-whiteboard-lesson --style whiteboard --output ../my-whiteboard-lesson",
+          "links": [
+            {"label": "Codex फ़िल्म गाइड पढ़ें", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "स्क्रिप्ट टाइमर खोलें", "href": "{home}tools/explainer-script-timer/"}
+          ]
+        },
+        {
+          "id": "whiteboard-alternatives-in-studio",
+          "heading": "अन्य हैंड-ड्रॉन शैलियाँ",
+          "paragraphs": [
+            "इसी वर्कफ़्लो में आप Marker on Paper, Sketchnote या Stick-figure Explainer भी चुन सकते हैं।"
+          ],
+          "links": [
+            {"label": "सभी 76 शैलियों की तुलना करें", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "guides/programmatic-video-guide/",
+    "frame": "line-cutaway",
+    "en": {
+      "heading": "Programmatic Video (Video-as-Code) Architecture Guide for Developers",
+      "description": "Learn how deterministic video-as-code pipelines render 1080p MP4s from Canvas, SVG, HTML, and FFmpeg with narration-locked timelines, captions, and automated QA.",
+      "intro": "Programmatic video treats every frame, camera move, sound cue, and caption as deterministic source code. This architecture guide breaks down how modern video-as-code pipelines work and when to combine code renderers with AI coding agents.",
+      "tldr": "A reliable programmatic video pipeline separates five layers: (1) narration audio & cue manifest as the single clock, (2) pure frame-rendering functions f(t) using Canvas, SVG, or headless DOM, (3) style-specific design tokens and motion rules, (4) FFmpeg muxing with loudness normalization and faststart metadata, and (5) automated still-frame and audio QA before release.",
+      "caption": "Line Cutaway · Deterministic engineering animation rendered from code",
+      "sections": [
+        {
+          "id": "what-is-video-as-code",
+          "heading": "What is programmatic video—and why it exploded in 2026?",
+          "paragraphs": [
+            "Programmatic video (often called video-as-code) replaces manual timeline clicking with executable scripts that compute exact pixel frames for any timestamp `t`. For years, video-as-code was restricted to specialized developers willing to hand-code React compositions in Remotion or Python scenes in Manim. Two shifts changed that equation: AI coding agents (OpenAI Codex, Claude Code, Cursor) can now author and debug complex Canvas/SVG/DOM animation modules in minutes, while teams grew frustrated by generative AI video models that warp typography and break factual accuracy.",
+            "When you treat a film as code, every edit becomes version-controlled, diffable, and repeatable. You can localize one script into five languages, regenerate 16:9 and 9:16 editions from shared scene logic, and verify exact numerical labels automatically in CI."
+          ],
+          "table": {
+            "caption": "The five layers of a deterministic video-as-code pipeline",
+            "headers": ["Pipeline Layer", "Responsibility", "Reference Files in Codex Film Studio", "Failure Mode Prevented"],
+            "rows": [
+              ["1. Master Clock (Audio + Cues)", "Narration recordings or TTS clips define exact scene start/end seconds", "content/narration.json, methods/narration.md", "Rushed speech and visual-to-voice desynchronization"],
+              ["2. Style Contract", "Color palette, typography, line weights, camera grammar & lighting rules", "styles/<id>/STYLE.md, DIRECTOR.md", "Generic corporate look or visual inconsistency between cuts"],
+              ["3. Pure Frame Renderer f(t)", "Deterministic draw function turning timestamp t into 1920x1080 RGBA frame", "styles/<id>/starter/scripts/render.mjs", "Non-reproducible renders and mid-scene flicker"],
+              ["4. Audio Mix & MP4 Mux", "Voice normalization (-16 LUFS), music ducking, H.264 yuv420p + faststart", "methods/music-continuity.md, FFmpeg pipe", "Unintelligible voice, unseekable MP4s, broken mobile playback"],
+              ["5. Visual & Listening QA", "Extract contact sheets & keyframe PNGs, verify captions & play at 1x", "methods/REVIEW.md, scripts/frame_review/", "Overlapping labels, clipped captions & silent regressions"]
+            ]
+          },
+          "links": [
+            {"label": "Compare Codex Film Studio vs Remotion, Revideo, Motion Canvas, HyperFrames & Manim", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "Watch the deterministic Ball Check Valve engineering film", "href": "{base}watch/how-a-ball-check-valve-works/"}
+          ]
+        },
+        {
+          "id": "deterministic-clock",
+          "heading": "Single-timeline design: lock frames, camera, and captions to one clock",
+          "paragraphs": [
+            "The most common bug in DIY programmatic video scripts is maintaining three separate clocks: a frame counter in JavaScript, a rough word estimate for captions, and an audio track glued on afterward in FFmpeg. Even a 1.5% clock mismatch turns into a full-second desync by the end of a 60-second film.",
+            "Instead, treat measured audio durations as immutable input data. Every cue record stores exact `start` and `end` seconds derived from the actual WAV/MP3 files; scene transitions, stroke progress (`clamp((t - cueStart) / drawDuration, 0, 1)`), and generated WebVTT/SRT subtitle tracks all read from that single cue array."
+          ],
+          "example": "// Pure deterministic progress helper bound to master narration cues\nexport function beatProgress(t, start, duration) {\n  const raw = Math.max(0, Math.min(1, (t - start) / duration));\n  return raw * raw * (3 - 2 * raw); // smoothstep easing\n}",
+          "links": [
+            {"label": "Explore narration and TTS alignment methods", "href": "{repo}/blob/main/methods/narration.md"},
+            {"label": "Fix existing SRT/WebVTT offsets or FPS drift", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "rendering-engines",
+          "heading": "Canvas/Skia vs Headless Browser vs Python Cairo: choosing your renderer",
+          "paragraphs": [
+            "Not every visual style needs a full Chromium instance per frame. In Codex Film Studio, styles pick the leanest renderer that faithfully executes their medium: lightweight 2D Canvas (`@napi-rs/canvas`) or SVG pipelines render crisp line art, whiteboards, blueprints, and data charts at high speed with low memory overhead; headless Chromium shines for complex CSS typography, UI mockups (`dark-keynote`, `desktop-pixel`), and WebGL shaders; Python/Pillow or procedural vector renderers excel for printmaking textures and scientific plots.",
+            "Whatever renderer outputs RGBA frames, pipe raw frames straight into FFmpeg stdin (`-f rawvideo -pix_fmt rgba -s 1920x1080 -r 24 -i -`) instead of dumping thousands of uncompressed PNGs to disk. Piping cuts I/O overhead dramatically and keeps project directories tiny."
+          ],
+          "links": [
+            {"label": "Inspect shared production technique rules", "href": "{repo}/blob/main/TECHNIQUE.md"},
+            {"label": "Browse all 76 renderable visual styles", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "scaling-with-agents",
+          "heading": "How to scale programmatic video across teams without license lock-in",
+          "paragraphs": [
+            "If you are designing an internal developer-relations, education, or product-marketing video system, separate reusable visual kits (versioned in one shared MIT repository) from individual film productions (isolated external directories created via `scripts/new_film.py`). That separation lets multiple engineers or coding agents produce brand-consistent explainers in parallel without merge conflicts or bloated Git histories."
+          ],
+          "links": [
+            {"label": "Start your first film with OpenAI Codex", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "Run Codex Film Studio in Claude Code", "href": "{home}guides/make-animated-videos-with-claude-code/"},
+            {"label": "Run Codex Film Studio in Cursor AI", "href": "{home}guides/make-videos-with-cursor-ai/"}
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "程序化视频（Video-as-Code）开发者架构指南",
+      "description": "拆解确定性代码视频管道：如何用 Canvas/SVG/HTML + FFmpeg 与 AI 编程助手构建单时间轴音画同步的 1080p MP4 生产线。",
+      "intro": "程序化视频把每一帧画面、镜头运动、配音和字幕都变成可版本控制的确定性代码。本指南系统拆解现代 Video-as-Code 的五层工程架构。",
+      "tldr": "可靠的程序化视频管线包含五层：（1）以实测旁白音频与时间码清单作为唯一时钟；（2）基于 Canvas/SVG/无头浏览器的纯函数帧渲染 f(t)；（3）独立画风规范文档 STYLE.md；（4）FFmpeg 响度标准化（-16 LUFS）与 faststart 封装；（5）发布前自动化抽帧与听感质检。",
+      "caption": "工程机械剖面线稿 · 代码确定性渲染动画",
+      "sections": [
+        {
+          "id": "what-is-video-as-code",
+          "heading": "什么是程序化视频（Video-as-Code），为何在 2026 年全面爆发？",
+          "paragraphs": [
+            "AI 编程助手（Codex、Claude Code、Cursor）消除了手写动画代码的高门槛，同时黑盒生成视频在文字清晰度与局部精修上的短板凸显，促使技术团队转向可 Git diff、零幻觉的确定性代码视频。"
+          ],
+          "links": [
+            {"label": "七款程序化与 AI 视频工具横向对比", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "观看球式止回阀确定性工程动画", "href": "{base}watch/how-a-ball-check-valve-works/"}
+          ]
+        },
+        {
+          "id": "deterministic-clock",
+          "heading": "单时间轴设计：把画面、镜头和字幕锁死在同一时钟",
+          "paragraphs": [
+            "先完成录音或 TTS 合成，再从真实音频时长派生所有场景起止时间与 WebVTT/SRT 字幕，彻底杜绝音画漂移。"
+          ],
+          "links": [
+            {"label": "查看旁白对齐方法", "href": "{repo}/blob/main/methods/narration.md"},
+            {"label": "在线调整 SRT/WebVTT 字幕偏移与帧率漂移", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "rendering-engines",
+          "heading": "Canvas、无头浏览器与 FFmpeg 管道选型",
+          "paragraphs": [
+            "矢量线稿与科普图优先用轻量 2D Canvas 直接管道输出 RGBA 帧至 FFmpeg stdin，界面演示与复杂排版选用无头浏览器，避免海量中间 PNG 占用磁盘。"
+          ],
+          "links": [
+            {"label": "查看共享制作技术文档 TECHNIQUE.md", "href": "{repo}/blob/main/TECHNIQUE.md"},
+            {"label": "浏览全部 76 种视觉风格", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "scaling-with-agents",
+          "heading": "团队协作与 MIT 零授权费架构",
+          "paragraphs": [
+            "将可复用画风库与具体影片外部工程分离，即可在零商业授权费前提下让多名开发者和 AI Agent 并行产片。"
+          ],
+          "links": [
+            {"label": "用 Codex 制作第一部动画", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "用 Claude Code 制作动画视频", "href": "{home}guides/make-animated-videos-with-claude-code/"}
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "heading": "開発者のためのプログラマティック動画（Video-as-Code）設計ガイド",
+      "description": "Canvas・SVG・HTML と FFmpeg、AI コーディング Agent を使って音声同期済みの 1080p MP4 を再現可能に生成する 5 層アーキテクチャを解説。",
+      "intro": "プログラマティック動画は、すべてのフレーム・カメラ・音声・字幕を決定的なソースコードとして管理します。現代の Video-as-Code パイプライン設計を解説します。",
+      "tldr": "堅牢な Video-as-Code パイプラインは（1）実測ナレーション基準の単一タイムライン、（2）純粋関数 f(t) によるフレーム描画、（3）STYLE.md による視覚仕様分離、（4）FFmpeg のラウドネス調整と faststart 出力、（5）静止画・音声 QA の 5 層で構成します。",
+      "caption": "Line Cutaway · コードによる決定的な機構アニメーション",
+      "sections": [
+        {
+          "id": "what-is-video-as-code",
+          "heading": "Video-as-Code の仕組みと 2026 年の広がり",
+          "paragraphs": [
+            "Codex や Claude Code などの AI エージェントが描画コードを高速に書けるようになり、文字化けや崩れのない決定的な動画制作が現実的な標準ワークフローになりました。"
+          ],
+          "links": [
+            {"label": "Remotion・Revideo・HyperFrames・Manim 比較", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "ボール逆止弁の解説動画を視聴", "href": "{base}watch/how-a-ball-check-valve-works/"}
+          ]
+        },
+        {
+          "id": "deterministic-clock",
+          "heading": "単一タイムライン設計で音ズレを防ぐ",
+          "paragraphs": [
+            "音声を先に確定させ、その実測タイムコードから全シーンと WebVTT/SRT 字幕を導出することで、フレーム落ちやドリフトを構造的に防ぎます。"
+          ],
+          "links": [
+            {"label": "ナレーション同期メソッド", "href": "{repo}/blob/main/methods/narration.md"},
+            {"label": "SRT・WebVTT タイミング調整ツール", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "rendering-engines",
+          "heading": "Canvas・ヘッドレスブラウザ・FFmpeg パイプの使い分け",
+          "paragraphs": [
+            "軽量な 2D Canvas から FFmpeg の標準入力へ生フレームをパイプすることで、大量の一時 PNG を作らず高速に 1080p MP4 を書き出せます。"
+          ],
+          "links": [
+            {"label": "共通制作技術 TECHNIQUE.md", "href": "{repo}/blob/main/TECHNIQUE.md"},
+            {"label": "76 スタイル一覧を見る", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "scaling-with-agents",
+          "heading": "MIT ライセンスでチーム運用する",
+          "paragraphs": [
+            "スタイルライブラリと個別作品フォルダを分離すれば、商用ライセンス制限なしで複数メンバーが並行して動画を制作できます。"
+          ],
+          "links": [
+            {"label": "Codex 制作ガイド", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "Claude Code 動画制作ガイド", "href": "{home}guides/make-animated-videos-with-claude-code/"}
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "heading": "डेवलपर्स के लिए प्रोग्रामैटिक वीडियो (Video-as-Code) आर्किटेक्चर गाइड",
+      "description": "Canvas, SVG, HTML और FFmpeg के साथ वॉइस-सिंक्ड 1080p MP4 बनाने की 5-स्तरीय Video-as-Code पाइपलाइन समझें।",
+      "intro": "प्रोग्रामैटिक वीडियो में हर फ़्रेम, कैमरा मूव और कैप्शन संपादन-योग्य कोड होता है। यह गाइड आधुनिक Video-as-Code आर्किटेक्चर समझाती है।",
+      "tldr": "एक विश्वसनीय Video-as-Code पाइपलाइन में 5 परतें होती हैं: सिंगल ऑडियो टाइमलाइन, शुद्ध f(t) फ़्रेम रेंडरर, STYLE.md विज़ुअल नियम, FFmpeg लाउडनेस व faststart मक्सिंग, और स्टिल-फ़्रेम QA।",
+      "caption": "Line Cutaway · कोड से रेंडर्ड इंजीनियरिंग एनिमेशन",
+      "sections": [
+        {
+          "id": "what-is-video-as-code",
+          "heading": "Video-as-Code क्या है और 2026 में इतना लोकप्रिय क्यों है?",
+          "paragraphs": [
+            "AI कोडिंग एजेंट्स अब जटिल एनिमेशन कोड मिनटों में लिख सकते हैं, जिससे बिना टेक्स्ट गड़बड़ी के सटीक 1080p वीडियो बनाना आसान हो गया है।"
+          ],
+          "links": [
+            {"label": "Remotion, Manim और अन्य टूल्स से तुलना", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"},
+            {"label": "बॉल चेक वाल्व फ़िल्म देखें", "href": "{base}watch/how-a-ball-check-valve-works/"}
+          ]
+        },
+        {
+          "id": "deterministic-clock",
+          "heading": "सिंगल टाइमलाइन: ऑडियो, दृश्य और कैप्शन को एक घड़ी से बाँधें",
+          "paragraphs": [
+            "पहले नैरेशन रिकॉर्ड या सिंथेसाइज़ करें और उसके वास्तविक सेकंड्स से सभी सीन और WebVTT/SRT कैप्शन बाँधें।"
+          ],
+          "links": [
+            {"label": "नैरेशन गाइड पढ़ें", "href": "{repo}/blob/main/methods/narration.md"},
+            {"label": "SRT सबटाइटल रीटाइमर खोलें", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "rendering-engines",
+          "heading": "Canvas, हेडलेस ब्राउज़र और FFmpeg पाइपलाइन",
+          "paragraphs": [
+            "RGBA फ़्रेम्स को सीधे FFmpeg stdin में पाइप करने से डिस्क I/O कम होता है और 1080p रेंडर तेज़ चलता है।"
+          ],
+          "links": [
+            {"label": "TECHNIQUE.md पढ़ें", "href": "{repo}/blob/main/TECHNIQUE.md"},
+            {"label": "सभी 76 शैलियाँ देखें", "href": "{home}guides/choose-a-film-style/"}
+          ]
+        },
+        {
+          "id": "scaling-with-agents",
+          "heading": "टीमों के लिए MIT ओपन-सोर्स स्केलिंग",
+          "paragraphs": [
+            "स्टाइल लाइब्रेरी को अलग रखकर और हर फ़िल्म को बाहरी प्रोजेक्ट में बनाकर बिना लाइसेंस शुल्क के तेज़ी से वीडियो तैयार करें।"
+          ],
+          "links": [
+            {"label": "Codex फ़िल्म गाइड", "href": "{home}guides/make-a-film-with-codex/"},
+            {"label": "Claude Code वीडियो गाइड", "href": "{home}guides/make-animated-videos-with-claude-code/"}
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "guides/make-videos-with-cursor-ai/",
+    "frame": "dark-keynote",
+    "en": {
+      "heading": "How to Make Animated Videos & Product Demos with Cursor AI",
+      "description": "Use Cursor Agent mode with Codex Film Studio's MIT-licensed 76-style kit to create dark-mode SaaS launch videos, pixel screencasts, and explainers in your IDE.",
+      "intro": "Cursor AI turns your code editor into an interactive animation studio. Inspect scene code on the left, preview rendered frames and draft MP4s on the right, and ship deterministic 1080p launch demos without touching After Effects.",
+      "tldr": "Open a cloned Codex Film Studio workspace in Cursor, run scripts/new_film.py to scaffold an isolated project for one of 76 styles (such as Midnight Keynote, Desktop Pixel Theatre, or Whiteboard Explainer), and use Cursor Agent mode to author scenes, bind narration cues, inspect PNG stills directly in the editor, and export a 1080p MP4.",
+      "caption": "Midnight Keynote · Dark-mode software launch video rendered from code",
+      "sections": [
+        {
+          "id": "cursor-advantage",
+          "heading": "Why Cursor AI is ideal for developer launch videos and technical demos",
+          "paragraphs": [
+            "Launching a developer tool, CLI, or SaaS feature usually stalls on one painful bottleneck: recording crisp screen demos, hiding sensitive tabs, animating callouts, and re-recording everything whenever a button label changes the night before launch. When your demo video is built as deterministic code in Cursor, changing a UI string, metric number, or pricing tier is a two-line diff followed by a 15-second re-render.",
+            "Because Cursor lets you view generated PNG inspection frames right inside editor tabs beside `src/film.mjs` and `content/narration.json`, you get tight visual feedback loops while keeping full Git version control over every frame and subtitle cue."
+          ],
+          "table": {
+            "caption": "Top Codex Film Studio styles for Cursor AI software & technical videos",
+            "headers": ["Style", "Visual Grammar", "Best Developer / SaaS Use Case", "Sample Showcase"],
+            "rows": [
+              ["Midnight Keynote", "Near-black stage, perspective UI reveal, kinetic metrics", "SaaS product launches, changelog trailers, funding announcements", "styles/dark-keynote/showcase/"],
+              ["Desktop Pixel Theatre", "Crisp redrawn app window with expressive pixel character", "Dev-tool walkthroughs, IDE plugins, playful feature demos", "styles/desktop-pixel/showcase/"],
+              ["Copper Signal", "Macro circuit-board traces, signal rides & comparison loupe", "Hardware, chips, networking, systems architecture explainers", "styles/copper-signal/showcase/"],
+              ["Sci-fi Hologram HUD", "Wireframe schematic scans & synchronized callout telemetry", "AI infrastructure, aerospace, observability & security products", "styles/hologram-hud/showcase/"],
+              ["Whiteboard Explainer", "Continuous dry-erase marker canvas synced to narration", "Concept tutorials, API mental models & onboarding lessons", "styles/whiteboard/studio/"]
+            ]
+          },
+          "links": [
+            {"label": "Preview Midnight Keynote software launch style", "href": "{styles[dark-keynote]}"},
+            {"label": "Preview Desktop Pixel Theatre screencast style", "href": "{styles[desktop-pixel]}"},
+            {"label": "Open the 76-Style Film Finder", "href": "{home}tools/style-finder/"}
+          ]
+        },
+        {
+          "id": "cursor-workflow",
+          "heading": "Step-by-step Cursor Agent workflow from repo to 1080p MP4",
+          "paragraphs": [
+            "Start by cloning Codex Film Studio locally and opening the folder in Cursor. In Cursor's Agent chat, tag `@AGENTS.md`, `@DIRECTOR.md`, `@TECHNIQUE.md`, and the chosen style's `@styles/<id>/STYLE.md` so Cursor loads the exact filmmaking contract instead of guessing generic HTML animations.",
+            "Ask Cursor to run `scripts/new_film.py` first to create your isolated production folder outside the library, then work inside that new project folder for script drafting, voiceover timing, draft frame renders, and final MP4 delivery."
+          ],
+          "example": "# 1. Clone library and create an isolated dark-keynote launch project\ngit clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py launch-trailer --style dark-keynote --output ../launch-trailer\n\n# 2. In Cursor Agent mode, tag @AGENTS.md @DIRECTOR.md @styles/dark-keynote/STYLE.md:\n\"Build a 45-second 16:9 Midnight Keynote launch film in ../launch-trailer introducing\n[Product Name] for [Target Developers]. Show the old pain in 8s, reveal the perspective\nUI in 15s, animate the benchmark metric from 19s to 1.1s, and close with the install\ncommand. Inspect PNG stills at 5s, 18s, 30s, and 42s before rendering 1080p MP4.\"",
+          "links": [
+            {"label": "Time your launch script with the Explainer Script Timer", "href": "{home}tools/explainer-script-timer/"},
+            {"label": "Read the full Codex video production tutorial", "href": "{home}guides/make-a-film-with-codex/"}
+          ]
+        },
+        {
+          "id": "cursor-iteration-tips",
+          "heading": "Pro tips for crisp IDE video iteration in Cursor",
+          "paragraphs": [
+            "First, lock your voiceover before polishing motion easing: a tight 45-second launch trailer holds roughly 105–115 English words so each UI reveal gets 2–3 seconds to breathe. Second, instruct Cursor to export key inspection PNGs into a `review/` directory inside your external project and open them in Cursor's split pane to verify contrast, kerning, and caption clearance.",
+            "Third, if you repurpose your horizontal 16:9 launch film into a 30-second vertical cut for X, LinkedIn, or YouTube Shorts, keep the original editable project and let Cursor generate a reframed 9:16 pass plus resynced SRT/WebVTT captions."
+          ],
+          "links": [
+            {"label": "Sync subtitles and audio across horizontal and vertical cuts", "href": "{home}guides/how-to-edit-a-video-with-codex/"},
+            {"label": "Resync SRT/WebVTT tracks in your browser", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "cursor-vs-other-agents",
+          "heading": "Switch seamlessly between Cursor, OpenAI Codex, and Claude Code",
+          "paragraphs": [
+            "Because Codex Film Studio projects store plain JavaScript, JSON cues, and Markdown guides with zero proprietary IDE lock-in, you can draft the first multi-scene cut in OpenAI Codex or Claude Code and fine-tune UI pixel alignment in Cursor—or vice versa—using the exact same MIT codebase."
+          ],
+          "links": [
+            {"label": "Use Claude Code with Codex Film Studio", "href": "{home}guides/make-animated-videos-with-claude-code/"},
+            {"label": "Compare Codex Film Studio vs Remotion, Manim & AI Video", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"}
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "heading": "如何用 Cursor AI 制作产品发布视频与技术动画",
+      "description": "在 Cursor Agent 模式中调用 MIT 开源的 Codex Film Studio 与 76 种画风，直接在 IDE 里制作暗黑 SaaS 发布视频、像素录屏与科普动画。",
+      "intro": "借助 Cursor 的分屏编辑器，左侧改动画代码与字幕时间码，右侧实时看抽帧 PNG 与草稿视频，无需打开 After Effects 即可本地交付 1080p 产品演示短片。",
+      "tldr": "在 Cursor 打开克隆后的 Codex Film Studio 仓库，通过 scripts/new_film.py 在外部目录生成独立项目，用 @AGENTS.md 和 @styles/<id>/STYLE.md 约束 Cursor Agent 编写场景、绑定旁白、查看抽帧并导出 1080p MP4。",
+      "caption": "暗黑发布会风格 · 代码驱动的 SaaS 产品演示视频",
+      "sections": [
+        {
+          "id": "cursor-advantage",
+          "heading": "为什么 Cursor AI 特别适合开发者产品发布视频？",
+          "paragraphs": [
+            "产品上线前文案或数字改一个字，传统录屏就得重录重剪；而用代码驱动的演示视频只需改两行数据即可 15 秒重新渲染出清晰 1080p 成片。"
+          ],
+          "links": [
+            {"label": "预览暗黑发布会风格（Midnight Keynote）", "href": "{styles[dark-keynote]}"},
+            {"label": "预览像素小人录屏风格（Desktop Pixel）", "href": "{styles[desktop-pixel]}"}
+          ]
+        },
+        {
+          "id": "cursor-workflow",
+          "heading": "Cursor Agent 从仓库到 1080p MP4 的标准流程",
+          "paragraphs": [
+            "先用 scripts/new_film.py 创建独立项目目录，在 Cursor 对话框中用 @ 引用 AGENTS.md、DIRECTOR.md 与对应风格 STYLE.md，即可生成可直接渲染的可编辑工程。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py launch-trailer --style dark-keynote --output ../launch-trailer",
+          "links": [
+            {"label": "用脚本时长计算器控制发布视频节奏", "href": "{home}tools/explainer-script-timer/"},
+            {"label": "阅读完整制作教程", "href": "{home}guides/make-a-film-with-codex/"}
+          ]
+        },
+        {
+          "id": "cursor-iteration-tips",
+          "heading": "在 IDE 中高效迭代画面的实用技巧",
+          "paragraphs": [
+            "先定配音再调缓动动画；在外部项目的 review/ 目录输出关键帧 PNG 直接分屏预览，确认文字对比度与字幕安全区后再跑最终编码。"
+          ],
+          "links": [
+            {"label": "了解剪辑、配乐与竖屏适配方法", "href": "{home}guides/how-to-edit-a-video-with-codex/"},
+            {"label": "在线调整 SRT/WebVTT 字幕时间", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "cursor-vs-other-agents",
+          "heading": "与 Codex 和 Claude Code 无缝互通",
+          "paragraphs": [
+            "所有工程均为纯文本 JS/JSON/Markdown 文件，你可以在 Codex、Claude Code 和 Cursor 之间自由接力，无任何 IDE 绑定。"
+          ],
+          "links": [
+            {"label": "查看 Claude Code 动画制作指南", "href": "{home}guides/make-animated-videos-with-claude-code/"},
+            {"label": "对比 Remotion、Manim 与 AI 视频工具", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"}
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "heading": "Cursor AI でアニメーション動画と製品デモを制作する方法",
+      "description": "Cursor の Agent モードと MIT オープンソースの Codex Film Studio（76 スタイル）を使い、SaaS ローンチ動画や解説動画を IDE 内で制作します。",
+      "intro": "Cursor なら左ペインでシーンコードを編集し、右ペインで書き出した静止画 PNG を確認しながら、After Effects なしで決定的な 1080p 製品デモ動画を制作できます。",
+      "tldr": "Codex Film Studio をクローンして Cursor で開き、scripts/new_film.py で独立プロジェクトを作成します。@AGENTS.md と @styles/<id>/STYLE.md を参照させてシーン・音声同期・静止画レビュー・1080p MP4 書き出しまで完結できます。",
+      "caption": "Midnight Keynote · コード描画のダークモード製品ローンチ動画",
+      "sections": [
+        {
+          "id": "cursor-advantage",
+          "heading": "Cursor AI が開発者向けローンチ動画に向いている理由",
+          "paragraphs": [
+            "リリース直前の文言修正や数値変更も、コード動画なら数行の差分で再レンダリングできます。Midnight Keynote や Desktop Pixel Theatre が SaaS 紹介に最適です。"
+          ],
+          "links": [
+            {"label": "Midnight Keynote スタイルを見る", "href": "{styles[dark-keynote]}"},
+            {"label": "Desktop Pixel Theatre スタイルを見る", "href": "{styles[desktop-pixel]}"}
+          ]
+        },
+        {
+          "id": "cursor-workflow",
+          "heading": "Cursor Agent で 1080p MP4 を作る手順",
+          "paragraphs": [
+            "scripts/new_film.py で外部プロジェクトを作成し、Cursor の Agent チャットで @AGENTS.md・@DIRECTOR.md・対象 STYLE.md を指定して制作を進めます。"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py launch-trailer --style dark-keynote --output ../launch-trailer",
+          "links": [
+            {"label": "原稿の尺をスクリプトタイマーで確認", "href": "{home}tools/explainer-script-timer/"},
+            {"label": "基本チュートリアルを読む", "href": "{home}guides/make-a-film-with-codex/"}
+          ]
+        },
+        {
+          "id": "cursor-iteration-tips",
+          "heading": "IDE 内での効率的なブラッシュアップ",
+          "paragraphs": [
+            "音声を先に確定させ、主要フレームの PNG を Cursor の分割タブで確認してから 1080p エンコードを実行します。"
+          ],
+          "links": [
+            {"label": "字幕・BGM・縦型動画の編集ガイド", "href": "{home}guides/how-to-edit-a-video-with-codex/"},
+            {"label": "SRT・WebVTT 字幕タイミング調整ツール", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "cursor-vs-other-agents",
+          "heading": "Codex や Claude Code とのシームレスな併用",
+          "paragraphs": [
+            "プロジェクトは標準的な JS と JSON で構成されるため、Cursor・Codex・Claude Code 間でそのまま引き継げます。"
+          ],
+          "links": [
+            {"label": "Claude Code 動画制作ガイド", "href": "{home}guides/make-animated-videos-with-claude-code/"},
+            {"label": "Remotion・Manim との比較", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"}
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "heading": "Cursor AI से एनिमेटेड वीडियो और प्रोडक्ट डेमो कैसे बनाएँ",
+      "description": "Cursor Agent मोड और MIT ओपन-सोर्स Codex Film Studio की 76 शैलियों के साथ अपने IDE में डार्क-मोड SaaS लॉन्च वीडियो और एक्सप्लेनर बनाएँ।",
+      "intro": "Cursor आपके कोड एडिटर को एनिमेशन स्टूडियो में बदल देता है। बाएँ तरफ़ कोड लिखें, दाएँ तरफ़ रेंडर हुए फ़्रेम जाँचें और बिना After Effects के 1080p डेमो वीडियो तैयार करें।",
+      "tldr": "Cursor में Codex Film Studio खोलें, scripts/new_film.py से अलग प्रोजेक्ट बनाएँ, और @AGENTS.md व @styles/<id>/STYLE.md टैग करके सीन, वॉइस सिंक और 1080p MP4 रेंडर कराएँ।",
+      "caption": "Midnight Keynote · कोड से रेंडर्ड डार्क-मोड प्रोडक्ट लॉन्च वीडियो",
+      "sections": [
+        {
+          "id": "cursor-advantage",
+          "heading": "डेवलपर प्रोडक्ट डेमो के लिए Cursor AI क्यों बेहतर है?",
+          "paragraphs": [
+            "लॉन्च से पहले UI टेक्स्ट या आँकड़ा बदलने पर पूरा वीडियो दोबारा रिकॉर्ड करने के बजाय केवल दो लाइन कोड बदलकर 1080p MP4 फिर से रेंडर किया जा सकता है।"
+          ],
+          "links": [
+            {"label": "Midnight Keynote शैली देखें", "href": "{styles[dark-keynote]}"},
+            {"label": "Desktop Pixel Theatre देखें", "href": "{styles[desktop-pixel]}"}
+          ]
+        },
+        {
+          "id": "cursor-workflow",
+          "heading": "Cursor Agent से 1080p MP4 तक का चरणबद्ध तरीका",
+          "paragraphs": [
+            "scripts/new_film.py से बाहरी प्रोजेक्ट बनाएँ और Cursor चैट में AGENTS.md, DIRECTOR.md और चुनी गई STYLE.md टैग करें।"
+          ],
+          "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py launch-trailer --style dark-keynote --output ../launch-trailer",
+          "links": [
+            {"label": "स्क्रिप्ट टाइमर से अवधि जाँचें", "href": "{home}tools/explainer-script-timer/"},
+            {"label": "Codex फ़िल्म गाइड पढ़ें", "href": "{home}guides/make-a-film-with-codex/"}
+          ]
+        },
+        {
+          "id": "cursor-iteration-tips",
+          "heading": "IDE में तेज़ दृश्य जाँच के सुझाव",
+          "paragraphs": [
+            "मोशन से पहले वॉइसओवर तय करें और मुख्य PNG स्टिल्स को Cursor के स्प्लिट पेन में जाँचकर अंतिम रेंडर चलाएँ।"
+          ],
+          "links": [
+            {"label": "वीडियो एडिटिंग और सबटाइटल गाइड", "href": "{home}guides/how-to-edit-a-video-with-codex/"},
+            {"label": "SRT सबटाइटल रीटाइमर खोलें", "href": "{home}tools/srt-subtitle-retimer/"}
+          ]
+        },
+        {
+          "id": "cursor-vs-other-agents",
+          "heading": "Codex और Claude Code के साथ सहज संगतता",
+          "paragraphs": [
+            "चूँकि प्रोजेक्ट शुद्ध JS और JSON फ़ाइलों में होता है, आप Cursor, Codex और Claude Code के बीच बिना किसी बाधा के काम बाँट सकते हैं।"
+          ],
+          "links": [
+            {"label": "Claude Code वीडियो गाइड", "href": "{home}guides/make-animated-videos-with-claude-code/"},
+            {"label": "Remotion और Manim से तुलना", "href": "{home}guides/codex-vs-remotion-manim-ai-video/"}
+          ]
+        }
+      ]
+    }
+  }
+]

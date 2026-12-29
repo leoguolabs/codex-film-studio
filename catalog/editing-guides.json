@@ -12,12 +12,18 @@
           "id": "trim",
           "heading": "I just need to trim one video. What should I use?",
           "paragraphs": [
-            "For a screen recording with three seconds of setup at the start, an online video editor such as Clipchamp is enough. Import the clip, drag the left trim handle past the setup, then play from the new first frame. To remove a mistake in the middle, split on both sides and listen across the join before exporting."
+            "For a screen recording with three seconds of setup at the start, an online video editor such as Clipchamp is enough. Import the clip, drag the left trim handle past the setup, then play from the new first frame. To remove a mistake in the middle, split on both sides and listen across the join before exporting.",
+            "Browser trimmers shine when your source video is already one continuous recording—such as a software bug reproduction, a short Loom-style walkthrough, or a webinar intro that simply has dead air at the start and end. Because you are not compositing multi-track audio or animated overlays, uploading or opening locally in a fast trimmer avoids spinning up a heavy desktop project.",
+            "Before exporting from any online trimmer, check two details: confirm whether the export forces a watermark or caps resolution at 720p on the free tier, and check whether your clip has external SRT/WebVTT captions. Cutting 3.2 seconds off the front of a video shifts every subtitle line out of sync by 3.2 seconds unless you shift the caption track by the same amount."
           ],
           "links": [
             {
               "label": "Clipchamp’s illustrated trimming steps",
               "href": "https://clipchamp.com/en/video-trimmer/"
+            },
+            {
+              "label": "Resync SRT/WebVTT captions after trimming",
+              "href": "{home}tools/srt-subtitle-retimer/"
             }
           ]
         },
@@ -25,21 +31,79 @@
           "id": "timeline",
           "heading": "Which free video editor gives me frame-by-frame control?",
           "paragraphs": [
-            "Shotcut is free, open-source video editing software with a multitrack timeline. Put two takes on the timeline, choose where to cut from the wide shot to the close-up, then play through with the dialogue audible. If the speaker repeats a word or a hand jumps position, move the cut. Choose this route when seeing each frame determines your next edit."
+            "Shotcut is free, open-source video editing software with a multitrack timeline. Put two takes on the timeline, choose where to cut from the wide shot to the close-up, then play through with the dialogue audible. If the speaker repeats a word or a hand jumps position, move the cut. Choose this route when seeing each frame determines your next edit.",
+            "When you are cutting between camera angles, syncing B-roll over an interview, or color-grading recorded footage, visual timeline software remains unbeatable. Both Shotcut (GPL open source, cross-platform, lightweight) and DaVinci Resolve Free (professional color and Fairlight audio suite) give you frame-accurate scrubbing, waveform zoom, and keyframed volume envelopes without monthly subscriptions.",
+            "The trade-off with GUI timelines appears when your content is text-heavy, data-driven, or published in multiple formats and languages. Updating five numbers across three charts, translating captions into four languages, and re-exporting both 16:9 YouTube and 9:16 vertical cuts inside a GUI timeline requires tedious manual keyframe surgery every time the script changes."
           ],
           "links": [
             {
               "label": "Shotcut’s supported editing features",
               "href": "https://www.shotcut.org/features/"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Free, open-source, and code-based video editors compared by task (2026)",
+            "headers": [
+              "Tool",
+              "License / Free Tier",
+              "Best Task",
+              "Code / AI Automation",
+              "Main Limitation"
+            ],
+            "rows": [
+              [
+                "Clipchamp / Browser Trimmers",
+                "Freemium web app",
+                "One-off trims & quick cuts on a single clip",
+                "None (manual UI)",
+                "Slow for multi-track revisions or repeatable templates"
+              ],
+              [
+                "Shotcut",
+                "Free, GPL open source",
+                "Lightweight multitrack timeline editing on any OS",
+                "XML project files (limited)",
+                "Manual keyframing for motion graphics & multi-language decks"
+              ],
+              [
+                "DaVinci Resolve (Free)",
+                "Free proprietary desktop",
+                "Color grading, multi-cam footage & broadcast audio",
+                "Python/Lua scripting API",
+                "Heavy GPU/RAM requirements; steep learning curve for diagrams"
+              ],
+              [
+                "FFmpeg CLI",
+                "Free, LGPL/GPL open source",
+                "Batch transcoding, loudness normalization, stream muxing",
+                "100% scriptable CLI",
+                "No visual layout engine for complex illustrations or animations"
+              ],
+              [
+                "Remotion",
+                "Source-available (paid company license >3 seats)",
+                "Recurring React/TypeScript data cards & SaaS templates",
+                "Strong React + agent workflow",
+                "Commercial license fees for larger teams; requires React boilerplate"
+              ],
+              [
+                "Codex Film Studio",
+                "100% MIT open source",
+                "Narrated explainers, 76 illustrated styles, synchronized multi-format cuts",
+                "Native Codex / Claude Code / Cursor workflow",
+                "Runs via local coding agent; not a drag-and-drop live footage NLE"
+              ]
+            ]
+          }
         },
         {
           "id": "ai-editor",
           "heading": "When would I use Codex for AI video editing?",
           "paragraphs": [
             "Use Codex Film Studio when an edit changes several parts of a film at once. Suppose your 90-second horizontal explainer needs a 30-second vertical version. Give Codex the source project, the sentence that must survive and the target frame. It can revise the shot order, caption timing and layout in a separate project and render an MP4. You can inspect and change the project again.",
-            "The studio runs through a local coding agent. Bring the footage or an editable project, any required fonts and usable audio. With only a flattened MP4, burned-in text and mixed audio are already part of that export. Recover the original tracks if you need to change an individual voice or title."
+            "The studio runs through a local coding agent. Bring the footage or an editable project, any required fonts and usable audio. With only a flattened MP4, burned-in text and mixed audio are already part of that export. Recover the original tracks if you need to change an individual voice or title.",
+            "Think of Codex Film Studio as version-controlled filmmaking for developers, educators, and technical creators. Because scenes, timing cues, typography, and audio mixes live as plain files in Git, you can diff a revision like software: inspect exactly which cue shifted by 400 milliseconds, review rendered PNG stills before the final encode, and regenerate both horizontal and vertical masters from one source of truth.",
+            "You can also combine traditional timelines with code-rendered segments. Many creators cut live-action camera footage in Shotcut or DaVinci Resolve, while using Codex Film Studio to render crisp 1080p animated diagrams, cutaway mechanics, racing data charts, and synchronized caption sequences that drop straight onto Track 2."
           ],
           "links": [
             {
@@ -49,6 +113,14 @@
             {
               "label": "How alternate aspect ratios are composed",
               "href": "{repo}/blob/main/methods/aspect-ratio-editions.md"
+            },
+            {
+              "label": "Compare Codex Film Studio vs Remotion, Manim & AI Video",
+              "href": "{home}guides/codex-vs-remotion-manim-ai-video/"
+            },
+            {
+              "label": "Read the Programmatic Video Architecture guide",
+              "href": "{home}guides/programmatic-video-guide/"
             }
           ]
         },
@@ -56,7 +128,9 @@
           "id": "from-scratch",
           "heading": "What if I have a script and no footage?",
           "paragraphs": [
-            "For a diagram that appears as the narrator explains it, begin with a whiteboard scene. For recorded street scenes cut to music, begin with footage. The whiteboard walkthrough lists exactly which recordings, timing files and editable scenes are available for the published three-minute film."
+            "For a diagram that appears as the narrator explains it, begin with a whiteboard scene. For recorded street scenes cut to music, begin with footage. The whiteboard walkthrough lists exactly which recordings, timing files and editable scenes are available for the published three-minute film.",
+            "If you only have an outline or technical document and no camera footage at all, start by choosing the visual grammar that makes your explanation clearest: whiteboard drawing for step-by-step arguments, engineering line cutaways or exploded teardowns for hardware mechanics, animated racing charts for historical trends, or dark-mode keynote frames for software launches.",
+            "Estimate your spoken script runtime first, generate a reusable brief in the Style Finder, and build a 30-second vertical slice before scaling up to a full 3-minute explainer."
           ],
           "links": [
             {
@@ -66,10 +140,44 @@
             {
               "label": "Choose an animation style for your subject",
               "href": "{home}guides/choose-a-film-style/"
+            },
+            {
+              "label": "Time your explainer script before animating",
+              "href": "{home}tools/explainer-script-timer/"
+            },
+            {
+              "label": "Build a brief in the 76-Style Film Finder",
+              "href": "{home}tools/style-finder/"
+            }
+          ]
+        },
+        {
+          "id": "decision-checklist",
+          "heading": "A practical decision checklist for developers and educators",
+          "paragraphs": [
+            "Still torn between a desktop timeline, an automated script, and a coding-agent video project? Walk through five concrete questions about how your footage behaves over the next month. First, will you re-export the same video in a second aspect ratio or language? If the answer is yes, keeping narration, captions, and visual layout in editable code saves hours on every revision.",
+            "Second, do your scenes rely primarily on camera movement and actor performances, or on diagrams, screen UI, charts, and synchronized text callouts? Camera-driven stories belong in Shotcut or DaVinci Resolve Free; diagram- and caption-driven explainers excel in Codex Film Studio or Remotion because every label renders crisp vector pixels at 1080p.",
+            "Third, check your licensing and team-size constraints before standardizing a workflow. If you are a startup or agency with more than three contributors building repeatable videos, verify whether a source-available framework requires paid seats or cloud rendering licenses—whereas Shotcut (GPL), FFmpeg (LGPL/GPL), and Codex Film Studio (MIT) have zero seat fees.",
+            "Fourth, verify your hardware and export pipeline. Browser trimmers struggle with 4 GB 4K recordings; DaVinci Resolve benefits from a dedicated GPU; local Node.js + FFmpeg pipelines run deterministically on standard laptops and CI runners without GPU driver headaches.",
+            "Finally, test one real 15-second edit—such as trimming an intro pause, shifting subtitles by 400 milliseconds, and exporting an MP4 with faststart metadata—before committing an entire channel or course curriculum to any tool."
+          ],
+          "links": [
+            {
+              "label": "Make your first 30-second animated film with Codex",
+              "href": "{home}guides/make-a-film-with-codex/"
+            },
+            {
+              "label": "Explore Open-Source Whiteboard Animation",
+              "href": "{home}guides/open-source-whiteboard-animation/"
+            },
+            {
+              "label": "Try the browser SRT & WebVTT Subtitle Retimer",
+              "href": "{home}tools/srt-subtitle-retimer/"
             }
           ]
         }
-      ]
+      ],
+      "tldr": "Match your video editor to the next change you will make: use a browser trimmer like Clipchamp for single-clip cuts, a free multitrack timeline like Shotcut or DaVinci Resolve for frame-by-frame footage assembly, FFmpeg for batch automation, and Codex Film Studio (MIT) when a narrated explainer needs synchronized script, caption, and multi-aspect-ratio edits in code."
     },
     "zh": {
       "heading": "视频剪辑软件怎么选？从手上的素材开始",
@@ -138,7 +246,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "按你下一步最常做的改动选剪辑软件：单条素材去首尾用在线裁剪工具，多轨实拍逐帧切点用 Shotcut 或达芬奇免费版，批量转码用 FFmpeg，而需要同时联动修改旁白、字幕、动画与横竖屏版本的讲解视频，最适合交给 MIT 开源的 Codex Film Studio 代码工程。"
     },
     "ja": {
       "heading": "手元の素材に合う動画編集ソフトの選び方",
@@ -207,7 +316,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "次に行う編集作業から動画編集ソフトを選びます。単一クリップのトリミングならオンラインツール、複数テイクのフレーム単位編集なら Shotcut や DaVinci Resolve 無料版、一括処理なら FFmpeg、原稿・字幕・アニメーション・横縦比を一括改訂する解説動画には MIT オープンソースの Codex Film Studio が最適です。"
     },
     "hi": {
       "heading": "अपने फुटेज के लिए सही वीडियो एडिटिंग सॉफ़्टवेयर कैसे चुनें",
@@ -276,7 +386,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "अगले बदलाव के हिसाब से वीडियो एडिटर चुनें: एक क्लिप काटने के लिए ऑनलाइन ट्रिमर, फ़्रेम-बाय-फ़्रेम फुटेज एडिट के लिए Shotcut या DaVinci Resolve फ्री, बैच प्रोसेसिंग के लिए FFmpeg, और स्क्रिप्ट, कैप्शन व एनिमेशन को साथ अपडेट करने के लिए MIT ओपन-सोर्स Codex Film Studio चुनें।"
     }
   },
   {
@@ -293,7 +404,9 @@
           "heading": "How do I turn existing footage into a rough cut?",
           "paragraphs": [
             "Open Codex Film Studio in your local agent and give it the source clips, their usable sound and your target length. Identify the action or sentence that must survive. For a ten-second demonstration, keep the hand reaching for the control, the press and the visible result. Trim the wait before the reach. If a step is still unclear, show it longer before adding a caption.",
-            "You can ask Codex, “Edit my clips into a 30-second vertical explainer. Keep the full demonstration and my final spoken sentence. Show me the rough cut before adding music. Deliver an MP4, editable project and a separate subtitle file.”"
+            "You can ask Codex, “Edit my clips into a 30-second vertical explainer. Keep the full demonstration and my final spoken sentence. Show me the rough cut before adding music. Deliver an MP4, editable project and a separate subtitle file.”",
+            "Before asking an agent to cut footage, run `ffprobe` on every source clip so the agent knows exact frame rates (23.976 vs 24 vs 30 vs 60 fps), pixel dimensions, audio sample rate (48 kHz vs 44.1 kHz), and stream durations. Mixing variable-frame-rate screen recordings with constant-frame-rate camera clips without normalizing to a shared CFR timebase is the #1 cause of gradual audio-subtitle drift later in an edit.",
+            "Write a concise cut list (start time, end time, spoken sentence kept, and transition type) into a tracked JSON or text file inside your external project directory. Having a human-readable cut list lets you revise beat #3 without re-explaining the entire video."
           ],
           "links": [
             {
@@ -304,14 +417,17 @@
               "label": "How to revise a cut and keep its source",
               "href": "{repo}/blob/main/methods/revision-delivery.md"
             }
-          ]
+          ],
+          "example": "# Normalize a variable-frame-rate screen capture to 30fps CFR + 48kHz audio\nffmpeg -y -i raw-capture.mp4 -vf \"fps=30,format=yuv420p\" -c:v libx264 -crf 18 -ar 48000 -c:a aac clip-norm.mp4\n\n# Trim 2.400 seconds of setup from the beginning cleanly (re-encode at cut boundary for frame accuracy)\nffmpeg -y -ss 2.400 -i clip-norm.mp4 -c:v libx264 -crf 18 -c:a aac -movflags +faststart cut-01.mp4"
         },
         {
           "id": "subtitles",
           "heading": "How do I add subtitles to a video and keep them in sync?",
           "paragraphs": [
             "Time each subtitle against the final spoken take. Split at a phrase boundary, keep names and numbers together, and play the first and last cue after every trim. Save SRT if another editor needs the text and timing. WebVTT can supply selectable captions to a web player.",
-            "In the released Caption News WebVTT, cue 1 starts at 00:00:00.467 and ends at 00:00:03.533. Cue 2 starts at 00:00:03.733. There is a 0.200-second gap. If you remove 0.400 seconds from the very start, and both cues survive the edit, the first cue now starts at 00:00:00.067. Check it against the voice before applying the same offset to the rest."
+            "In the released Caption News WebVTT, cue 1 starts at 00:00:00.467 and ends at 00:00:03.533. Cue 2 starts at 00:00:03.733. There is a 0.200-second gap. If you remove 0.400 seconds from the very start, and both cues survive the edit, the first cue now starts at 00:00:00.067. Check it against the voice before applying the same offset to the rest.",
+            "Subtitle synchronization problems fall into two distinct categories that require different math. First, a **constant offset** happens when you trim or insert material at the start (every caption is uniformly 400 ms late or 2.000 s early). Subtracting or adding one fixed millisecond value fixes the entire SRT or WebVTT track instantly. Second, **linear drift** happens when a video was conformed between frame rates (such as 23.976 fps to 25 fps, or 24 fps to 23.976 fps) or sped up by 1.05x: the first cue matches, but by minute 3 the captions lag by several seconds.",
+            "Our local browser-based Subtitle Time Shifter handles both fixed offsets and frame-rate / linear drift scaling without uploading your captions to any server. Always verify both the first kept cue and the last cue near the end of the timeline before burning subtitles into pixels or muxing a soft WebVTT track."
           ],
           "links": [
             {
@@ -330,27 +446,67 @@
               "label": "Play the original cut that matches these cues",
               "href": "{base}styles/caption-news/showcase/media/film.mp4#t=0,6"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Choosing the right subtitle repair operation after a video edit",
+            "headers": [
+              "Symptom During Playback",
+              "Likely Cause",
+              "Exact Fix",
+              "Verification Step"
+            ],
+            "rows": [
+              [
+                "Every line appears 0.400s too late from start to finish",
+                "Trimmed 400ms off intro without updating captions",
+                "Shift Earlier by 0.400s (constant offset)",
+                "Check first kept cue & last cue against spoken waveform"
+              ],
+              [
+                "Every line appears 2.000s too early across the whole cut",
+                "Inserted a 2s title card or cold open",
+                "Shift Later by 2.000s (constant offset)",
+                "Verify first spoken word matches cue #1 start"
+              ],
+              [
+                "Start is synced, but captions drift late by 2.5s at minute 1",
+                "Frame-rate mismatch (23.976 vs 25 fps) or playback speed change",
+                "Apply FPS conversion or linear drift rate in SRT Retimer",
+                "Verify cues at 0:05, midpoint, and final 10 seconds"
+              ],
+              [
+                "Sync jumps suddenly at 0:42 after a mid-video splice",
+                "Removed or inserted a middle segment",
+                "Split caption file at 0:42 and offset only cues after the cut",
+                "Play across the 0:40–0:45 join at 1.0x speed"
+              ]
+            ]
+          }
         },
         {
           "id": "music",
           "heading": "How do I add music without covering the voice?",
           "paragraphs": [
-            "Place a music track you have permission to use under the rough cut. Start lowering the music just before the first spoken word, then raise it over a musical phrase after the sentence. Let one passage continue across camera cuts. Play the export from several seconds before the join and listen for a doubled beat or a swallowed last word."
+            "Place a music track you have permission to use under the rough cut. Start lowering the music just before the first spoken word, then raise it over a musical phrase after the sentence. Let one passage continue across camera cuts. Play the export from several seconds before the join and listen for a doubled beat or a swallowed last word.",
+            "Music beds fail most explainers in two predictable ways: competing in the 1 kHz–4 kHz vocal intelligibility band, or cutting off abruptly at scene transitions instead of fading on a musical beat. Normalize your spoken narration first to roughly `-16 LUFS` (standard stereo web loudness, true peak `<= -1.5 dBTP`), then place instrumental background music 14 to 18 dB lower while speech is active.",
+            "With FFmpeg, sidechain compression automatically dips the music whenever narration speaks and lets the music swell gently during silent visual holds—producing broadcast-clean mixes repeatably from one command."
           ],
           "links": [
             {
               "label": "Music levels, fades and joins in the studio workflow",
               "href": "{repo}/blob/main/methods/music-continuity.md"
             }
-          ]
+          ],
+          "example": "# Normalize voice to -16 LUFS, duck music under speech, and fade out cleanly\nffmpeg -y -i voice.wav -i bgm.mp3 \\\n  -filter_complex \"[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,asplit=2[v1][v2]; \\\n  [1:a]volume=0.22[m]; \\\n  [m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=25:release=350[ducked]; \\\n  [v2][ducked]amix=inputs=2:duration=first:normalize=0[out]\" \\\n  -map \"[out]\" -c:a aac -b:a 192k mix.m4a"
         },
         {
           "id": "export",
           "heading": "What should I check in the vertical MP4?",
           "paragraphs": [
             "Reframe around the action and leave space for the longest caption. Watch the export at phone size. Can you read the line while still seeing what the hand does? Play through the first cut, seek into the middle, then watch the ending. Keep the accepted source project, the MP4 and subtitle file together.",
-            "For a concrete comparison, the published Caption News preview is 720 × 1280 at 30 fps. Its first chapter ends at 28.8 seconds. Open the clip around that boundary and compare the transition with the chapter times in the release manifest."
+            "For a concrete comparison, the published Caption News preview is 720 × 1280 at 30 fps. Its first chapter ends at 28.8 seconds. Open the clip around that boundary and compare the transition with the chapter times in the release manifest.",
+            "Vertical 9:16 exports (`1080x1920`) for YouTube Shorts, Reels, and TikTok cannot simply center-crop a 16:9 diagram without chopping off left/right labels or colliding with platform UI overlays. Reserve the top 14% for status bars and channel overlays, the bottom 22% for captions/titles, and the right 14% for like/comment/share buttons—keeping primary visual subjects and burned-in text cleanly inside the central safe rectangle.",
+            "Always encode web delivery MP4s with `yuv420p` pixel format, H.264 `high` or `main` profile, and `-movflags +faststart` so browsers and Googlebot-Video can read container metadata at the start of the file without downloading the entire MP4 first."
           ],
           "links": [
             {
@@ -364,10 +520,19 @@
             {
               "label": "Compare editing software for other jobs",
               "href": "{home}guides/choose-video-editing-software/"
+            },
+            {
+              "label": "Check spoken script pacing with the Explainer Script Timer",
+              "href": "{home}tools/explainer-script-timer/"
+            },
+            {
+              "label": "Automate video builds with Cursor AI",
+              "href": "{home}guides/make-videos-with-cursor-ai/"
             }
           ]
         }
-      ]
+      ],
+      "tldr": "Edit existing footage with OpenAI Codex, Claude Code, or Cursor by separating rough cuts, subtitle timing, music ducking (-16 LUFS voice / -14 to -18 dB background duck), and vertical 9:16 framing into reproducible steps. Keep source tracks intact, resync SRT/WebVTT timestamps mathematically after any trim, and inspect key frames before exporting the final MP4."
     },
     "zh": {
       "heading": "怎么用 Codex 剪视频、加字幕和配乐",
@@ -454,7 +619,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "用 Codex、Claude Code 或 Cursor 剪辑已有素材时，把粗剪拼接、字幕时间轴重对齐、人声与配乐响度压低（人声 -16 LUFS / 音乐压低 14–18 dB）以及 9:16 竖屏安全区拆成可复现步骤；保留分轨源文件，剪辑后用数学偏移对齐 SRT/WebVTT，导出前逐段抽帧复查。"
     },
     "ja": {
       "heading": "Codex で動画編集・字幕付け・BGMミックスを行う方法",
@@ -541,7 +707,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "Codex・Claude Code・Cursor で既存映像を編集する際は、ラフカット、字幕タイムコード再同期、BGM ダッキング（音声 -16 LUFS / BGM -14〜-18 dB）、9:16 縦型セーフエリア確認を再現可能な工程に分けます。元トラックを保持し、カット後は SRT/WebVTT を正確にシフトして書き出し前に確認します。"
     },
     "hi": {
       "heading": "Codex, सबटाइटल और संगीत के साथ वीडियो एडिट कैसे करें",
@@ -628,7 +795,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "Codex, Claude Code या Cursor से मौजूदा फुटेज एडिट करने के लिए रफ़ कट, सबटाइटल टाइमिंग सिंक, म्यूज़िक डकिंग (-16 LUFS वॉइस / -14 से -18 dB म्यूज़िक), और 9:16 वर्टिकल सेफ़-ज़ोन को दोहराने योग्य चरणों में बाँटें। मूल ट्रैक्स सुरक्षित रखें और अंतिम MP4 से पहले मुख्य फ़्रेम जाँचें।"
     }
   },
   {
@@ -645,7 +813,9 @@
           "heading": "Which part of the film will change?",
           "paragraphs": [
             "For a narrated diagram, start with a whiteboard project and keep the drawing, captions and voice track together. For a weekly video where only the figures change, try a Remotion composition with data passed in as props. For an equation that transforms line by line, try Manim. For an atmospheric cutaway, you can use generated footage and keep labels in your editor.",
-            "Codex can help edit files in several of these workflows. Codex Film Studio supplies style kits and production methods. You still need to write the scene, check the result and verify the rights to what goes into it."
+            "Codex can help edit files in several of these workflows. Codex Film Studio supplies style kits and production methods. You still need to write the scene, check the result and verify the rights to what goes into it.",
+            "In 2026, developers looking for an open-source Remotion alternative or an AI video-as-code stack usually face a false binary: either wrestle with blank programmatic frameworks where every single visual style must be built from scratch, or gamble on black-box generative video models that hallucinate labels, morph diagrams, and cannot edit one line without regenerating the whole shot.",
+            "The table below compares all seven mainstream workflows across license terms, rendering architecture, visual range, text sharpness, and suitability for AI coding agents so you can pick the right tool before writing a line of code."
           ],
           "links": [
             {
@@ -660,14 +830,85 @@
               "label": "Try the interactive 76-Style Finder & Universal Agent Prompt Generator",
               "href": "{home}tools/style-finder/"
             }
-          ]
+          ],
+          "table": {
+            "caption": "2026 Programmatic & AI Video Tools Compared: License, Architecture, and Agent Fit",
+            "headers": [
+              "Tool / Framework",
+              "License & Commercial Cost",
+              "Core Stack",
+              "Visual Style Range",
+              "Text & Diagram Precision",
+              "Best Primary Use Case"
+            ],
+            "rows": [
+              [
+                "Codex Film Studio",
+                "MIT (100% free commercial & local renders)",
+                "Canvas / SVG / HTML + Node / Python + FFmpeg",
+                "76 built-in styles (whiteboard, cutaway, ukiyo-e, pixel RPG, keynote, PCB, etc.)",
+                "Pixel-sharp deterministic vectors & timed captions",
+                "Complete narrated explainers, product demos & editorial shorts built by AI coding agents"
+              ],
+              [
+                "Remotion",
+                "Source-available (free <=3 people; paid company/render license above)",
+                "React + TypeScript + Headless Chrome",
+                "UI & SaaS motion graphics (custom React components)",
+                "Pixel-sharp DOM/CSS text",
+                "Recurring React-driven marketing videos & automated SaaS video templates"
+              ],
+              [
+                "Revideo",
+                "MIT open source",
+                "TypeScript + Canvas (Motion Canvas fork)",
+                "Procedural 2D graphics & backend templates",
+                "Pixel-sharp vector text",
+                "Open-source server-side programmatic video pipelines replacing Remotion"
+              ],
+              [
+                "Motion Canvas",
+                "MIT open source",
+                "TypeScript generator timelines + Canvas",
+                "Technical diagrams, algorithms, code tutorials",
+                "Pixel-sharp vector & code blocks",
+                "Hand-crafted developer explainers with real-time timeline preview"
+              ],
+              [
+                "HyperFrames",
+                "Apache 2.0 open source",
+                "Standard HTML + CSS + GSAP",
+                "Web card & kinetic typography layouts",
+                "Pixel-sharp DOM text",
+                "HTML/CSS-first video generation without React overhead"
+              ],
+              [
+                "Manim (CE)",
+                "MIT open source",
+                "Python + Cairo / OpenGL + LaTeX",
+                "Mathematical curves, equations, geometric proofs",
+                "Exact LaTeX typography",
+                "3Blue1Brown-style math, physics & CS theory animations"
+              ],
+              [
+                "Sora / Veo / Kling",
+                "Closed SaaS (per-second credit fees)",
+                "Diffusion / Transformer video models",
+                "Photorealistic cinema & imaginative B-roll",
+                "Prone to garbled text, unstable labels & drift",
+                "Standalone live-action or atmospheric shots requiring zero exact data edits"
+              ]
+            ]
+          }
         },
         {
           "id": "vs-remotion",
           "heading": "Remotion for a recurring data graphic",
           "paragraphs": [
             "Say you publish the same chart every Friday. Put its values in a prop and animate the React component against the frame number. Change one value and render a test frame with the longest label. Remotion documents a workflow for coding agents, so you can use Codex here too.",
-            "For a timing test, pause the Studio valve animation at 0:43 and 0:52. The graph reads 2.0 mm with the ball off its seat and 0.0 mm when it returns to its seat. In your own scene, delay that return by half a second. Check the ball, the graph marker, the close-up and the spoken line. How many places did you have to edit?"
+            "For a timing test, pause the Studio valve animation at 0:43 and 0:52. The graph reads 2.0 mm with the ball off its seat and 0.0 mm when it returns to its seat. In your own scene, delay that return by half a second. Check the ball, the graph marker, the close-up and the spoken line. How many places did you have to edit?",
+            "Two practical differences come up repeatedly for teams evaluating Remotion vs Codex Film Studio. First is **licensing**: Remotion uses a source-available license that is free for individuals and companies with up to 3 employees, but requires paid commercial licenses for larger companies and automated SaaS rendering. Codex Film Studio is 100% MIT-licensed—any solo creator, agency, or enterprise can clone it, modify renderers, and render unlimited 1080p MP4s locally with zero seat or per-render fees.",
+            "Second is **art direction out of the box**. Remotion gives you a powerful React video engine, plus agent skills, but starts from a blank canvas: if you want a hand-drawn whiteboard marker queue, an exploded engineering cutaway, a 1980s cel-shaded animation, or a Chinese shadow puppet theatre, you must design and debug the entire aesthetic system yourself. Codex Film Studio ships 76 documented visual specifications (`STYLE.md`), synchronized sound/caption methods, and 68 pre-built scene renderers so Codex, Claude Code, or Cursor immediately inherits a coherent artistic look."
           ],
           "links": [
             {
@@ -689,7 +930,9 @@
           "heading": "Manim for a mathematical proof",
           "paragraphs": [
             "Use a Python Scene and MathTex to typeset an equation. Identify the terms you want to keep visible while the next expression appears. Render a short section and check that the viewer can follow each transformation.",
-            "For a physical explanation, try drawing the mechanism on a whiteboard. You can also render a formula sequence in Manim and cut it into the larger film. Check the frame size, rate and audio timing at the join."
+            "For a physical explanation, try drawing the mechanism on a whiteboard. You can also render a formula sequence in Manim and cut it into the larger film. Check the frame size, rate and audio timing at the join.",
+            "Where does **Motion Canvas**, **Revideo**, or **HyperFrames** fit beside Manim? If your team already writes TypeScript generators or pure HTML/CSS/GSAP and wants a general-purpose library for custom engineering pipelines, Revideo (MIT) and HyperFrames (Apache 2.0) are strong open-source Remotion alternatives. Where Codex Film Studio differentiates itself from all lower-level engines is its **complete filmmaking methodology**: narration-first timeline binding (`methods/narration.md`), structured audiovisual QA (`methods/REVIEW.md`), and 76 diverse artistic renderers ready for non-abstract storytelling.",
+            "You do not have to pick exclusively. A Python-heavy physics course can render complex LaTeX derivations in Manim while using Codex Film Studio for illustrated whiteboard introductions, engineering cutaways, and synchronized multilingual caption editions."
           ],
           "links": [
             {
@@ -711,16 +954,31 @@
           "heading": "Generated footage for a single shot",
           "paragraphs": [
             "For a background shot, try a short visual prompt and inspect adjacent frames for changes in shape or continuity. Keep any exact number, product label or caption on a separate layer. Then you can correct a typo in the edit without asking for a new image sequence.",
-            "Compare the same ten-second shot across your shortlist. Change the last label, replace one sentence and export again. Record editing time, render cost, permissions and the files you can keep. This gives you a comparison for your own footage."
+            "Compare the same ten-second shot across your shortlist. Change the last label, replace one sentence and export again. Record editing time, render cost, permissions and the files you can keep. This gives you a comparison for your own footage.",
+            "Consider a concrete edit test: take a 60-second engineering explainer showing how a ball check valve seats under reverse pressure, and ask to shift the valve closing moment 0.6 seconds later so it lands on the spoken word 'seals', while changing the pressure gauge label from `4 bar` to `6 bar`. In a black-box AI video generator, that request forces regenerating the clip from noise—risking warped brass threads, misspelled units, and altered camera angles. In Codex Film Studio, the agent edits two numbers in the scene module, re-renders a 2-second check clip in seconds, and guarantees every surrounding frame stays bit-for-bit identical.",
+            "Use black-box generative AI where unpredictability is harmless (a 4-second establishing shot of rain on glass or a stylized landscape transition), and use deterministic code rendering everywhere accuracy, text legibility, brand consistency, and iterative client feedback matter."
           ],
           "links": [
             {
               "label": "How to edit a video with Codex, subtitles and music",
               "href": "{home}guides/how-to-edit-a-video-with-codex/"
+            },
+            {
+              "label": "Make animated videos with Claude Code",
+              "href": "{home}guides/make-animated-videos-with-claude-code/"
+            },
+            {
+              "label": "Read the Programmatic Video Architecture guide",
+              "href": "{home}guides/programmatic-video-guide/"
+            },
+            {
+              "label": "Explore Open-Source Whiteboard Animation",
+              "href": "{home}guides/open-source-whiteboard-animation/"
             }
           ]
         }
-      ]
+      ],
+      "tldr": "Choose Codex Film Studio (100% MIT) when you want AI coding agents (OpenAI Codex, Claude Code, Cursor) to direct and render deterministic 1080p narrated films across 76 illustrated visual styles without React boilerplate or commercial rendering fees. Choose Remotion for recurring React data templates, Revideo or HyperFrames for open-source backend/HTML video-as-code pipelines, Manim for mathematical proofs, and generative AI video models (Sora/Veo) only for short photorealistic live-action shots."
     },
     "zh": {
       "heading": "Codex Film Studio、Remotion、Manim 和 AI 视频工具怎么选",
@@ -808,7 +1066,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "需要让 AI 编程助手（Codex、Claude Code、Cursor）零商业渲染授权费、跨 76 种艺术画风直接交付 1080p 可编辑叙事短片时，选 100% MIT 开源的 Codex Film Studio；做高频复用 React 数据模板选 Remotion；需要开源 HTML/TS 管道选 HyperFrames / Revideo；做数学公式推导选 Manim；仅在需要实拍质感单镜头时再用 Sora/Veo。"
     },
     "ja": {
       "heading": "Codex Film Studio・Remotion・Manim・AI 動画ツールの選び方",
@@ -896,7 +1155,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "OpenAI Codex・Claude Code・Cursor を使い、商用ライセンス料なし（MIT）で 76 種のイラスト・解説スタイルから編集可能な 1080p 動画を直接制作するなら Codex Film Studio が最適です。React 製データテンプレートの量産には Remotion、HTML/TS ベースのオープンソース動画パイプラインには HyperFrames・Revideo、数式証明には Manim、実写風ショット単体には動画生成 AI を使い分けます。"
     },
     "hi": {
       "heading": "Codex Film Studio, Remotion, Manim और AI वीडियो टूल में से क्या चुनें",
@@ -984,7 +1244,8 @@
             }
           ]
         }
-      ]
+      ],
+      "tldr": "यदि आप OpenAI Codex, Claude Code या Cursor के साथ बिना कमर्शियल लाइसेंस शुल्क (100% MIT) के 76 शैलियों में संपादन-योग्य 1080p एनिमेटेड फ़िल्में बनाना चाहते हैं, तो Codex Film Studio चुनें। React डेटा टेम्पलेट्स के लिए Remotion, ओपन-सोर्स HTML/TS पाइपलाइन के लिए HyperFrames/Revideo, गणितीय प्रूफ़ के लिए Manim, और केवल छोटे रियलिस्टिक शॉट्स के लिए जनरेटिव AI वीडियो चुनें।"
     }
   }
 ]

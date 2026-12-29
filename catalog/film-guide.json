@@ -12,7 +12,9 @@
         "heading": "Open the film kit in Codex",
         "paragraphs": [
           "Open the full Codex Film Studio repository in a local Codex chat, or install the plugin and start a chat in your own workspace. With either route, skip to the prompt below and let Codex prepare the project.",
-          "For manual setup on macOS, Linux or WSL2, start in a directory with room for two folders. Whiteboard uses Python 3.11 or newer with venv and pip, Node.js 22 or newer, npm, FFmpeg and FFprobe. These commands create a working copy in first-explainer. Open that folder for production. The MP4 comes after you author and render the scenes."
+          "For manual setup on macOS, Linux or WSL2, start in a directory with room for two folders. Whiteboard uses Python 3.11 or newer with venv and pip, Node.js 22 or newer, npm, FFmpeg and FFprobe. These commands create a working copy in first-explainer. Open that folder for production. The MP4 comes after you author and render the scenes.",
+          "Why clone the complete repository rather than copying a single prompt or Skill folder? Because production relies on three shared layers working together: root orchestration scripts (`scripts/new_film.py`, `scripts/frame_review/`), cross-style direction and audio rules (`AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `methods/`), and each style's dedicated visual specification and starter renderer (`styles/<id>/STYLE.md` and `starter/`). Running `scripts/new_film.py` scaffolds an isolated project outside the library so your script, recordings, brand assets, and rendered MP4s never pollute the shared style repository.",
+          "The same repository works across multiple local AI coding agents without vendor lock-in. Any agent that can read repository files, write JavaScript or Python scene modules, and execute Node.js and FFmpeg commands locally can run the full pipeline from brief to verified 1080p MP4."
         ],
         "example": "git clone https://github.com/leoguolabs/codex-film-studio.git\ncd codex-film-studio\npython3 scripts/new_film.py first-explainer --style whiteboard --output ../first-explainer",
         "links": [
@@ -24,14 +26,51 @@
             "label": "Install the plugin or check system requirements",
             "href": "{repo}/blob/main/docs/plugin.md"
           }
-        ]
+        ],
+        "table": {
+          "caption": "Running Codex Film Studio across AI coding agents (local, MIT open source)",
+          "headers": [
+            "Coding Agent",
+            "Entry Method",
+            "Recommended First Command",
+            "Best Strength"
+          ],
+          "rows": [
+            [
+              "OpenAI Codex",
+              "Official Codex plugin or full repo checkout",
+              "Open repo and paste the 30-second whiteboard brief below",
+              "Long-horizon multi-scene production and automated visual QA loops"
+            ],
+            [
+              "Claude Code",
+              "Full repo checkout + repo-local SKILL.md",
+              "Clone repo, point Claude Code to AGENTS.md and STYLE.md",
+              "Tight creative direction, expressive SVG/Canvas drawing, fast still iteration"
+            ],
+            [
+              "Cursor AI",
+              "Open repo workspace in Cursor Agent mode",
+              "Run scripts/new_film.py, then iterate on src/film.mjs in Composer",
+              "Side-by-side code review while previewing rendered frames in the IDE"
+            ],
+            [
+              "Gemini CLI / Other",
+              "Full repo checkout with shell & file tools",
+              "Read AGENTS.md, DIRECTOR.md, TECHNIQUE.md, and chosen STYLE.md",
+              "Local deterministic 1080p MP4 rendering with zero paid video API fees"
+            ]
+          ]
+        }
       },
       {
         "id": "prompt",
         "heading": "A 30-second whiteboard animation prompt",
         "paragraphs": [
           "Replace the two bracketed phrases. For example, use “why a longer handle helps” and “first-time mechanics”. If you already created first-explainer, tell Codex to use that folder.",
-          "A whiteboard works well when the viewer needs to follow a diagram. If a character’s silhouette tells the story, preview Shadow Puppet before choosing. Check the renderer and source notes on the style card. Some styles supply materials for you to animate."
+          "A whiteboard works well when the viewer needs to follow a diagram. If a character’s silhouette tells the story, preview Shadow Puppet before choosing. Check the renderer and source notes on the style card. Some styles supply materials for you to animate.",
+          "A strong brief locks five concrete constraints upfront so the agent never guesses blindly: (1) exact runtime and aspect ratio (for example 30 seconds at 16:9 or 9:16), (2) one concrete visual transformation per scene instead of abstract bullet lists, (3) target viewer knowledge level so labels stay legible and jargon-free, (4) explicit voice source policy (either your recorded WAV/MP3 or a confirmed TTS tool and voice), and (5) required deliverables: the final MP4, the editable external project directory, and a factual report of which stills and audio passages were inspected.",
+          "Before committing to a script length, estimate your spoken runtime so the drawings have breathing room. At a natural teaching pace of 145–155 English words per minute, a 30-second explainer holds roughly 70–78 words across 4 to 6 visual beats. Overstuffing 130 words into 30 seconds forces rapid cuts that leave viewers no time to read diagrams or labels."
         ],
         "example": "Make a 30-second, 16:9 whiteboard animation about [one idea] for [audience] with Codex Film Studio. Work in a separate project. Draw the starting state, show one change, then ask viewers to predict the result before revealing it. Write original English narration and captions. Use my recording if supplied, or confirm a voice source before synthesis. Review the picture, motion and sound. Deliver the MP4, editable project and checks performed.",
         "links": [
@@ -46,6 +85,14 @@
           {
             "label": "Preview the shadow puppet film",
             "href": "{styles[shadow-puppet]}"
+          },
+          {
+            "label": "Estimate spoken script length with the Script Timer",
+            "href": "{home}tools/explainer-script-timer/"
+          },
+          {
+            "label": "Use Claude Code with Codex Film Studio",
+            "href": "{home}guides/make-animated-videos-with-claude-code/"
           }
         ]
       },
@@ -54,7 +101,9 @@
         "heading": "Time one drawing to the voice",
         "paragraphs": [
           "Record the line first. Listen for the word that changes what the audience should see. Put the end of the pen stroke on that word, then give the viewer time to read the result.",
-          "Open the English captions for the public whiteboard film. The first cue runs from 00:01.167 to 00:02.167, exactly one second. The fourth starts at 00:05.417 and ends at 00:07.000. A drawing that needs two seconds would run past either cue. Start it earlier or simplify it. If every caption is late by the same amount, shift the track once. If the delay grows, check timing at each cut."
+          "Open the English captions for the public whiteboard film. The first cue runs from 00:01.167 to 00:02.167, exactly one second. The fourth starts at 00:05.417 and ends at 00:07.000. A drawing that needs two seconds would run past either cue. Start it earlier or simplify it. If every caption is late by the same amount, shift the track once. If the delay grows, check timing at each cut.",
+          "In code-rendered filmmaking, audio comes first and picture follows the finished waveform—never the reverse. Generating rough text animations first and trying to squeeze narration into arbitrary 5-second blocks produces awkward rushes and clipped syllables. Instead, record or synthesize each sentence, measure exact cue start and end times with FFprobe or forced alignment, and bind every drawing stroke, camera move, and caption cue to the same master timeline.",
+          "Keep a 200 to 400 millisecond visual lead-in on key reveals when appropriate, and leave 0.5 to 1.0 seconds of silent visual hold after a complex diagram finishes drawing so the viewer's eye can verify the relationship between parts. If you later trim an intro pause or replace an opening line, use our browser-based subtitle time shifter or ask the agent to recalculate downstream cues in `content/narration.json`."
         ],
         "links": [
           {
@@ -72,6 +121,10 @@
           {
             "label": "Record and align narration",
             "href": "{repo}/blob/main/methods/narration.md"
+          },
+          {
+            "label": "Shift SRT and WebVTT timing in your browser",
+            "href": "{home}tools/srt-subtitle-retimer/"
           }
         ]
       },
@@ -80,7 +133,9 @@
         "heading": "Change a scene without losing the rest",
         "paragraphs": [
           "In the whiteboard working copy, match the narration entries in content/narration.json to the scenes in src/film.mjs. These are the template files. The public screening has its own audio and timing. To make a new film, replace the sample writing and drawings together.",
-          "Ask Codex to hold the result for one extra second and take that second out of the following pause. Check both sides of the cut. With no pause available, either shorten the line or move the later cues and check the final duration again."
+          "Ask Codex to hold the result for one extra second and take that second out of the following pause. Check both sides of the cut. With no pause available, either shorten the line or move the later cues and check the final duration again.",
+          "This deterministic editability is the biggest operational difference between code-rendered animation and generative black-box video models. In a diffusion video generator, fixing one misspelled number, nudging an arrow 40 pixels left, or extending a diagram hold by 1.2 seconds forces a full re-roll that changes faces, backgrounds, and lighting unpredictably. In Codex Film Studio, every frame is a pure function of timestamp `t` and structured scene data.",
+          "Because rendering is deterministic, you can render fast 2-second draft windows (`--draft --start 12 --end 14 --width 640`) while tuning layout, spacing, or stroke easing, verify the exact still frame, and only run the full 1080p encode once every beat passes inspection."
         ],
         "links": [
           {
@@ -95,14 +150,17 @@
             "label": "Review the original sample inputs and rebuild limits",
             "href": "{home}cases/whiteboard-rebuild/"
           }
-        ]
+        ],
+        "example": "# Render a fast 2-second draft window while iterating on one scene\nnode scripts/render.mjs --draft --start 5 --end 7 --width 640 --out media/check-cut.mp4\n\n# Extract key inspection stills to check label legibility and framing\nffmpeg -y -ss 5.8 -i media/check-cut.mp4 -frames:v 1 review/frame-058.png"
       },
       {
         "id": "review",
         "heading": "Check the exported MP4",
         "paragraphs": [
           "Play the beginning, each changed cut and the ending at normal speed with audio. Then mute it and check that the captions still explain the drawings. For a 9:16 edition, reframe the art and check the smallest labels on a phone.",
-          "Keep the editable project, recordings, captions and final MP4 together. Record which passages you watched and heard. If you already have footage, the editing guide covers trimming, subtitles and music."
+          "Keep the editable project, recordings, captions and final MP4 together. Record which passages you watched and heard. If you already have footage, the editing guide covers trimming, subtitles and music.",
+          "Never treat a zero exit code from FFmpeg or an automated transcript match as proof that a video is watchable. Visual bugs in programmatic animation almost always come from subtle layout collisions: overlapping labels at peak zoom, clipped captions near the bottom safe margin, strokes that finish too late for the spoken punchline, or background music masking consonants.",
+          "Follow the six-gate pre-delivery checklist below before publishing any MP4, and keep the review log inside your external project directory alongside the source code and master audio."
         ],
         "links": [
           {
@@ -113,9 +171,80 @@
             "label": "Edit existing footage with Codex",
             "href": "{home}guides/how-to-edit-a-video-with-codex/"
           }
+        ],
+        "table": {
+          "caption": "Six-gate audiovisual quality checklist before publishing your MP4",
+          "headers": [
+            "Gate",
+            "What to Check",
+            "Pass Standard",
+            "Fast Fix If Failed"
+          ],
+          "rows": [
+            [
+              "1. First & last frame",
+              "Inspect 0.0s, first title beat, and final hold frame",
+              "Clean canvas, zero cut-off text, intentional ending hold >= 0.8s",
+              "Adjust initial state or extend final scene duration in film.mjs"
+            ],
+            [
+              "2. Label & caption clearance",
+              "Check dense diagram moments with captions visible",
+              "Zero text overlap; captions stay inside bottom safe zone",
+              "Lift diagram Y-offset or shorten caption line length to <= 42 chars"
+            ],
+            [
+              "3. Audio-visual sync",
+              "Play at 1.0x speed across every scene transition",
+              "Each visual reveal lands on its anchor word within +/- 150ms",
+              "Shift cue start/end in narration.json or use SRT Retimer"
+            ],
+            [
+              "4. Loudness & music bed",
+              "Listen on both laptop speakers and headphones",
+              "Voice clearly intelligible (-16 LUFS target); music ducked 14–18 dB under speech",
+              "Lower BGM gain or apply FFmpeg sidechaincompress ducking"
+            ],
+            [
+              "5. Muted comprehension",
+              "Watch the entire cut with sound muted",
+              "Captions and drawings alone convey the core argument",
+              "Add concise on-board callouts or tighten caption phrasing"
+            ],
+            [
+              "6. Aspect ratio check",
+              "If exporting 9:16 vertical, preview on a phone width",
+              "Smallest labels readable without pinching; UI chrome stays out of top/bottom 15%",
+              "Reframe camera bounds per methods/aspect-ratio-editions.md"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "troubleshooting",
+        "heading": "Common questions and troubleshooting",
+        "paragraphs": [
+          "How much does it cost to render a 1080p film? Codex Film Studio itself is MIT-licensed and runs 100% locally using Node.js, Python, and FFmpeg, so rendering carries zero per-minute video generation charges or watermark tiers. Your only cost is your normal coding agent subscription or API usage while authoring the scenes, plus any optional voice service you choose.",
+          "What if a style has no pre-built demo project or says renderer-ready instead of demo-ready? Readiness badges in styles.json tell you what the reusable package ships: 68 styles ship verified scene renderers and starter templates that create runnable external projects immediately via scripts/new_film.py, while toolkit-ready and starter-ready styles provide visual rules and assets for the agent to author scenes directly.",
+          "Can I use this workflow for commercial client work or YouTube channels? Yes. The studio code and starter templates are licensed under MIT (see LICENSE), and you own the scripts, narration, and scenes you author in your external project directory. Always verify licenses for any external fonts, stock footage, or music you import."
+        ],
+        "links": [
+          {
+            "label": "Compare Codex Film Studio vs Remotion, Manim & AI Video",
+            "href": "{home}guides/codex-vs-remotion-manim-ai-video/"
+          },
+          {
+            "label": "Explore the Open-Source Whiteboard Animation guide",
+            "href": "{home}guides/open-source-whiteboard-animation/"
+          },
+          {
+            "label": "Read the Programmatic Video Architecture guide",
+            "href": "{home}guides/programmatic-video-guide/"
+          }
         ]
       }
-    ]
+    ],
+    "tldr": "Clone the MIT-licensed Codex Film Studio repository (or install the Codex plugin), pick one of 76 code-rendered animation styles, and give OpenAI Codex, Claude Code, or Cursor a brief with topic, audience, duration, and narration source. The agent creates an isolated local project, renders deterministic 1080p MP4 frames locked to your voice track and captions, and leaves editable source code for frame-accurate revisions."
   },
   "zh": {
     "heading": "如何用 Codex 制作动画视频",
@@ -231,7 +360,8 @@
           }
         ]
       }
-    ]
+    ],
+    "tldr": "克隆 MIT 开源的 Codex Film Studio 完整仓库（或安装 Codex 插件），从 76 种代码渲染画风中选定风格，向 OpenAI Codex、Claude Code 或 Cursor 给出主题、受众、时长与配音方式。Agent 会在独立外部目录建立工程，输出与旁白、字幕精准对齐的 1080p MP4，并保留全部可编辑代码以便随时微调单句或单帧。"
   },
   "ja": {
     "heading": "Codex でアニメーション動画を作る方法",
@@ -347,7 +477,8 @@
           }
         ]
       }
-    ]
+    ],
+    "tldr": "MIT ライセンスの Codex Film Studio リポジトリ全体（または Codex プラグイン）を用意し、76 種類のコード描画スタイルから選んで OpenAI Codex・Claude Code・Cursor にテーマ・視聴者・尺・ナレーション方針を渡します。Agent が独立プロジェクトを作成し、音声と字幕に同期した 1080p MP4 と再編集可能なソースコードを納品します。"
   },
   "hi": {
     "heading": "Codex से एनिमेटेड वीडियो कैसे बनाएँ",
@@ -463,6 +594,7 @@
           }
         ]
       }
-    ]
+    ],
+    "tldr": "MIT-लाइसेंस वाले Codex Film Studio रिपॉज़िटरी (या Codex प्लगइन) को सेट करें, 76 कोड-रेंडर्ड एनिमेशन शैलियों में से एक चुनें और OpenAI Codex, Claude Code या Cursor को विषय, दर्शक, अवधि और नैरेशन निर्देश दें। Agent अलग लोकल प्रोजेक्ट बनाकर वॉइस व कैप्शन से सिंक 1080p MP4 और संपादन-योग्य कोड तैयार करता है।"
   }
 }

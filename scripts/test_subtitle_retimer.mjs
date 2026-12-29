@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseTrack, readOffset, shiftTrack, TrackError } from '../catalog/subtitle-retimer.mjs';
+import { parseTrack, readOffset, scaleTrack, shiftTrack, TrackError } from '../catalog/subtitle-retimer.mjs';
 
 const sample = '1\n00:00:00,467 --> 00:00:03,533\nFirst\nline\n\n2\n00:00:03,733 --> 00:00:06,000\nNext\n';
 
@@ -48,4 +48,16 @@ test('never export a partly understood or corrupted track', () => {
   ]) {
     assert.throws(() => parseTrack(text), TrackError);
   }
+});
+
+test('scaleTrack handles FPS drift conversion cleanly alongside optional offset', () => {
+  const track = parseTrack('1\n00:01:00,000 --> 00:01:02,000\nMinute mark\n');
+  const pal = scaleTrack(track, 0, 25 / 23.976);
+  assert.equal(pal.first.start, Math.round(60000 * (25 / 23.976)));
+  assert.equal(pal.first.end, Math.round(62000 * (25 / 23.976)));
+  const combined = scaleTrack(track, -1000, 1.001);
+  assert.equal(combined.first.start, 59060);
+  assert.equal(combined.first.end, 61062);
+  assert.throws(() => scaleTrack(track, 0, 0), /offset/);
+  assert.throws(() => scaleTrack(track, 0, -1), /offset/);
 });

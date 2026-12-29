@@ -1,0 +1,188 @@
+{
+  "en": {
+    "heading": "Explainer Video Script Timer & Shot Pacing Calculator",
+    "title": "Explainer Video Script Timer & Voiceover Word Counter",
+    "description": "Convert your voiceover script word or character count into exact runtime, visual pause buffer, and estimated scene count for English, Chinese, Japanese, and Hindi videos.",
+    "intro": "Paste a narration draft to calculate spoken duration, 10% visual diagram breathing room, and estimated scene beats before animating in Codex, Claude Code, or Cursor.",
+    "privacy": "Your script stays in this browser. Nothing is uploaded.",
+    "label": "Voiceover script",
+    "lang_label": "Script language",
+    "example": "Load 30s sample",
+    "clear": "Clear",
+    "pace_legend": "Speaking pace",
+    "calm": "Calm (teaching)",
+    "standard": "Standard",
+    "crisp": "Crisp (launch)",
+    "spoken_label": "Spoken audio",
+    "total_label": "With 10% visual holds",
+    "units_label": "Count & rate",
+    "shots_label": "Estimated visual beats",
+    "targets_label": "Target format budgets",
+    "cta": "Pick a matching animation style & build your prompt →",
+    "noscript": "Enable JavaScript for the live timer, or use the WPM/CPM reference table below.",
+    "sample": "Why does a longer wrench turn a stuck bolt with less effort? When you push twice as far from the bolt, your hand travels twice the distance while turning the bolt the same angle. That extra travel trades distance for force. Hold the diagram for a beat so viewers see the lever arm double—then reveal the torque equation on the board.",
+    "link": "Calculate explainer script runtime & scene beats",
+    "labels": {
+      "words": "words",
+      "chars": "chars",
+      "words_per_min": "WPM",
+      "chars_per_min": "CPM",
+      "shots": "scenes (~6s avg)"
+    },
+    "table": {
+      "caption": "Explainer script word & character budgets by duration (standard pace + 10% visual hold)",
+      "headers": ["Video Length", "English (150 WPM)", "Chinese (250 CPM)", "Japanese (320 CPM)", "Estimated Scenes"],
+      "rows": [
+        ["30 seconds (Short / Hook)", "65–72 words", "110–120 chars", "140–155 chars", "4–5 scenes"],
+        ["60 seconds (Launch / Explainer)", "130–145 words", "220–240 chars", "280–305 chars", "8–11 scenes"],
+        ["90 seconds (Product Walkthrough)", "195–215 words", "330–355 chars", "425–455 chars", "13–16 scenes"],
+        ["3 minutes (Deep Tutorial)", "390–430 words", "660–710 chars", "850–910 chars", "26–32 scenes"]
+      ]
+    },
+    "lessons": [
+      [
+        "How many words is a 60-second animated explainer script?",
+        "At a clear teaching pace of 150 English words per minute, 60 seconds of nonstop talking is 150 words. However, animated explainers need roughly 10% visual breathing room so viewers can read labels, watch a diagram finish drawing, and absorb transitions. Aim for 130–145 English words (220–240 Chinese characters or 280–305 Japanese characters) for a clean 60-second video."
+      ],
+      [
+        "Why add a 10% visual hold buffer on top of raw spoken time?",
+        "Viewers cannot simultaneously parse a dense technical diagram and decode fast narration without mental fatigue. In Codex Film Studio, leaving 0.4–0.8 seconds of visual hold after key reveals makes whiteboard drawings, engineering cutaways, and racing data charts dramatically easier to understand—and gives subtitles comfortable reading time."
+      ],
+      [
+        "How many scenes or visual beats should I plan?",
+        "A practical rule of thumb for educational and SaaS product animations is one purposeful visual change every 5 to 7 seconds. Fewer than one beat every 12 seconds feels like a static slide deck; changing layouts every 2 seconds feels frantic. For a 60-second film, plan 8 to 11 clear visual beats mapped to your narration cues."
+      ],
+      [
+        "What should I do after sizing my script?",
+        "Once your word count fits your target duration, record your voiceover or confirm a TTS voice first, then open the 76-Style Film Finder to pair your script with a matching visual style and copy a ready-to-run brief for OpenAI Codex, Claude Code, or Cursor. If you later trim a pause, use the browser SRT Subtitle Retimer to keep captions locked to the audio."
+      ]
+    ],
+    "guide_link": "Follow the complete 30-second Codex animation walkthrough"
+  },
+  "zh": {
+    "heading": "讲解视频脚本时长与分镜节奏计算器",
+    "title": "视频旁白字数时长与分镜计算器",
+    "description": "输入中文、英文、日文或印地文旁白草稿，本地即时估算播报时长、10% 画面留白缓冲和建议分镜数。",
+    "intro": "粘贴旁白文案即可估算朗读时长、视觉图解留白缓冲与建议镜头数，在交给 Codex、Claude Code 或 Cursor 制作动画前先定好节奏。",
+    "privacy": "脚本只在当前浏览器内计算，不上传服务器。",
+    "label": "旁白脚本",
+    "lang_label": "脚本语言",
+    "example": "加载 30 秒示例",
+    "clear": "清空",
+    "pace_legend": "语速档位",
+    "calm": "从容科普",
+    "standard": "标准语速",
+    "crisp": "紧凑发布",
+    "spoken_label": "纯朗读时长",
+    "total_label": "含 10% 视觉留白",
+    "units_label": "字数与语速",
+    "shots_label": "建议分镜数",
+    "targets_label": "常见时长字数对照",
+    "cta": "前往 76 风格选型器生成开拍提示词 →",
+    "noscript": "请启用 JavaScript 使用实时计算器，或直接查阅下方字数对照表。",
+    "sample": "为什么更长的扳手拧紧生锈螺母时更省力？当你把手移到两倍远的位置，手移动的距离增加了一倍，但螺母转过的角度相同。多出来的行程换取了更大的旋转力矩。停顿半拍让观众看清力臂拉长，再在白板上写出公式。",
+    "link": "计算讲解脚本旁白时长与分镜数",
+    "labels": {
+      "words": "词",
+      "chars": "字",
+      "words_per_min": "词/分",
+      "chars_per_min": "字/分",
+      "shots": "个镜头（约 6 秒/镜）"
+    },
+    "lessons": [
+      [
+        "1 分钟科普讲解视频应该写多少字？",
+        "中文标准科普语速约 250 字/分钟，扣除 10% 画面留白与换镜停顿，60 秒成片建议控制在 220–240 字（英文约 130–145 词），既清晰从容又能让观众看清图解和字幕。"
+      ],
+      [
+        "为什么要额外预留 10% 视觉留白？",
+        "动画里刚画完原理图或数据折线图时，观众需要 0.5 秒左右读懂画面关系。硬塞满台词会导致字幕飞快闪过、画面来不及交代。"
+      ],
+      [
+        "一条 60 秒动画建议拆成多少个分镜？",
+        "教学和产品演示动画通常每 5–7 秒安排一次明确的画面推进或镜头切换，60 秒视频规划 8–11 个视觉节拍最耐看。"
+      ]
+    ],
+    "guide_link": "阅读 30 秒 Codex 动画制作完整教程"
+  },
+  "ja": {
+    "heading": "解説動画スクリプト尺・シーン数計算ツール",
+    "title": "ナレーション文字数・動画尺計算ツール",
+    "description": "日本語・英語・中国語のナレーション原稿から読み上げ時間、図解用の 10% 余白を含めた動画尺、推奨シーン数をブラウザ内で計算します。",
+    "intro": "原稿を貼り付けるだけで想定の再生時間とシーン数の目安を算出。Codex や Claude Code でアニメーションを作る前にテンポを整えられます。",
+    "privacy": "入力内容はブラウザ内のみで計算され、送信されません。",
+    "label": "ナレーション原稿",
+    "lang_label": "原稿の言語",
+    "example": "30 秒サンプル",
+    "clear": "消去",
+    "pace_legend": "読み上げ速度",
+    "calm": "ゆっくり解説",
+    "standard": "標準",
+    "crisp": "テンポ重視",
+    "spoken_label": "音声のみ",
+    "total_label": "10% 視覚余白込み",
+    "units_label": "文字数・速度",
+    "shots_label": "推奨シーン数",
+    "targets_label": "尺ごとの目安文字数",
+    "cta": "76 スタイル診断で制作プロンプトを作る →",
+    "noscript": "JavaScript を有効にして計算ツールをお使いください。",
+    "sample": "長いレンチを使うと、なぜ固いボルトを少ない力で回せるのでしょうか。持つ位置を二倍遠くにすると、手が動く距離も二倍になり、その分だけ回転させる力が増えます。図解が一瞬止まってから式を見せると理解が深まります。",
+    "link": "原稿文字数から動画の尺とシーン数を計算",
+    "labels": {
+      "words": "語",
+      "chars": "文字",
+      "words_per_min": "WPM",
+      "chars_per_min": "文字/分",
+      "shots": "シーン（平均 6 秒）"
+    },
+    "lessons": [
+      [
+        "60 秒の解説動画に最適な日本語文字数は？",
+        "日本語の標準的な解説速度は毎分 320 文字前後です。図解を見るための 10% 余白を含めると、60 秒動画は 280〜305 文字が聞きやすく見やすいバランスになります。"
+      ],
+      [
+        "シーン数は何カットくらいが適切ですか？",
+        "5〜7 秒ごとに 1 つの視覚的な変化を入れると退屈しにくく、60 秒動画なら 8〜11 シーンが目安です。"
+      ]
+    ],
+    "guide_link": "30 秒アニメ制作チュートリアルを見る"
+  },
+  "hi": {
+    "heading": "एक्सप्लेनर वीडियो स्क्रिप्ट टाइमर और शॉट पेसिंग कैलकुलेटर",
+    "title": "वॉइसओवर स्क्रिप्ट शब्द और अवधि कैलकुलेटर",
+    "description": "अंग्रेज़ी, हिंदी, चीनी और जापानी स्क्रिप्ट के शब्दों से वीडियो की सटीक अवधि, 10% विज़ुअल पॉज़ बफ़र और अनुमानित सीन संख्या ब्राउज़र में निकालें।",
+    "intro": "Codex, Claude Code या Cursor से एनिमेशन बनाने से पहले अपनी स्क्रिप्ट की सही लंबाई और सीन गति जाँचें।",
+    "privacy": "आपकी स्क्रिप्ट इसी ब्राउज़र में रहती है, कहीं अपलोड नहीं होती।",
+    "label": "वॉइसओवर स्क्रिप्ट",
+    "lang_label": "स्क्रिप्ट की भाषा",
+    "example": "30 सेकंड उदाहरण",
+    "clear": "साफ़ करें",
+    "pace_legend": "बोलने की गति",
+    "calm": "धीमी (शिक्षण)",
+    "standard": "सामान्य",
+    "crisp": "तेज़ (लॉन्च)",
+    "spoken_label": "बोलने का समय",
+    "total_label": "10% विज़ुअल बफ़र सहित",
+    "units_label": "शब्द और गति",
+    "shots_label": "अनुमानित सीन",
+    "targets_label": "अवधि के अनुसार शब्द लक्ष्य",
+    "cta": "76-स्टाइल फ़ाइंडर से प्रॉम्प्ट बनाएँ →",
+    "noscript": "लाइव कैलकुलेटर के लिए JavaScript चालू करें।",
+    "sample": "लंबा रिंच जमे हुए बोल्ट को कम ताक़त में क्यों घुमा देता है? जब आप बोल्ट से दोगुनी दूरी पर ज़ोर लगाते हैं, तो आपका हाथ दोगुनी दूरी तय करता है और वही दूरी ज़्यादा टॉर्क में बदल जाती है।",
+    "link": "स्क्रिप्ट की अवधि और सीन संख्या की गणना करें",
+    "labels": {
+      "words": "शब्द",
+      "chars": "अक्षर",
+      "words_per_min": "WPM",
+      "chars_per_min": "CPM",
+      "shots": "सीन (~6s औसत)"
+    },
+    "lessons": [
+      [
+        "60 सेकंड के वीडियो में कितने शब्द होने चाहिए?",
+        "सामान्य गति और 10% विज़ुअल होल्ड के साथ 60 सेकंड के हिंदी या अंग्रेज़ी एक्सप्लेनर में लगभग 130–145 शब्द सबसे स्पष्ट रहते हैं।"
+      ]
+    ],
+    "guide_link": "30 सेकंड Codex एनिमेशन गाइड पढ़ें"
+  }
+}

@@ -571,5 +571,78 @@ class SearchTests(unittest.TestCase):
         for origin in ['example.com','https://films.example/other','https://films.example?x=y','ftp://films.example']:
             with self.subTest(origin=origin),self.assertRaises(ValueError): site_base(origin,'/')
 
+    def test_blue_ocean_hubs_script_timer_tech_article_llms_full_and_r2_rewrite(self):
+        from build_search import rewrite_media_url, SCRIPT_TIMER_PATH
+        from showcase_languages import localized_document
+
+        # Verify R2 media origin rewrite leaves non-release URLs intact
+        gh = 'https://github.com/leoguolabs/codex-film-studio/releases/download/style-sound-20261226/02a.mp4'
+        self.assertEqual(
+            rewrite_media_url(gh, 'https://media.codexfilmstudio.top'),
+            'https://media.codexfilmstudio.top/style-sound-20261226/02a.mp4',
+        )
+        self.assertEqual(rewrite_media_url(gh, ''), gh)
+        self.assertEqual(
+            rewrite_media_url('https://codexfilmstudio.top/styles/whiteboard/studio/sound/a.mp4', 'https://media.codexfilmstudio.top'),
+            'https://codexfilmstudio.top/styles/whiteboard/studio/sound/a.mp4',
+        )
+
+        # Verify index.zh-hant.html showcase copies receive noindex, follow
+        sample_showcase = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                           '<meta name="robots" content="index, follow"><link rel="canonical" href="https://codexfilmstudio.top/styles/pixel-rpg/showcase/">'
+                           '<title>Test</title></head><body><button data-lang="zh">中文</button></body></html>')
+        zh_copy = localized_document(sample_showcase, 'styles/pixel-rpg/showcase/index.html', '/', edition=True)
+        self.assertIn('content="noindex, follow"', zh_copy)
+        self.assertNotIn('content="index, follow"', zh_copy)
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            base = 'https://films.example/'
+            catalog = self.make_site(out, 'https://films.example', '/')
+            sitemap = set((out / 'sitemap.txt').read_text().splitlines())
+
+            # Every style in styles.json has an explicit search_label
+            self.assertEqual(sum(1 for s in catalog['styles'] if s.get('search_label')), len(catalog['styles']))
+
+            # Core + 4 blue-ocean guides emit TechArticle schema, TL;DR, tables, and live in all 5 locales
+            hubs = [
+                'guides/make-a-film-with-codex/',
+                'guides/codex-vs-remotion-manim-ai-video/',
+                'guides/how-to-edit-a-video-with-codex/',
+                'guides/choose-video-editing-software/',
+                'guides/make-animated-videos-with-claude-code/',
+                'guides/open-source-whiteboard-animation/',
+                'guides/programmatic-video-guide/',
+                'guides/make-videos-with-cursor-ai/',
+            ]
+            home_links = {a['href'] for a in Document((out / 'index.html').read_text()).attrs('a')}
+            for rel in hubs:
+                self.assertIn(base + rel, sitemap)
+                self.assertIn(base + rel, home_links)
+                doc = Document((out / rel / 'index.html').read_text())
+                types = [n.get('@type') for n in doc.json[0]['@graph']]
+                self.assertIn('TechArticle', types, rel)
+                self.assertTrue(doc.attrs('aside', **{'class': 'guide-tldr'}), rel)
+                self.assertTrue(doc.attrs('table', **{'class': 'guide-table'}), rel)
+                for prefix in ('', 'zh/', 'zh-hant/', 'ja/', 'hi/'):
+                    self.assertIn(base + prefix + rel, sitemap)
+
+            # Script Timer tool in all 5 locales with WebApplication schema & homepage link
+            self.assertIn(base + SCRIPT_TIMER_PATH, sitemap & home_links)
+            timer_doc = Document((out / SCRIPT_TIMER_PATH / 'index.html').read_text())
+            self.assertIn('WebApplication', [n.get('@type') for n in timer_doc.json[0]['@graph']])
+            self.assertTrue(timer_doc.attrs('div', id='script-timer'))
+
+            # SRT retimer includes FPS drift select
+            retimer_doc = Document((out / 'tools/srt-subtitle-retimer/index.html').read_text())
+            self.assertTrue(retimer_doc.attrs('select', id='rt-rate'))
+            self.assertTrue(retimer_doc.attrs('table', **{'class': 'guide-table'}))
+
+            # llms-full.txt exists and includes comparison table + search_labels
+            llms_full = (out / 'llms-full.txt').read_text(encoding='utf-8')
+            self.assertIn('# Codex Film Studio — Complete Reference', llms_full)
+            self.assertIn('HyperFrames', llms_full)
+            self.assertIn('16-Bit Pixel Art RPG Cutscene Animation', llms_full)
+
 
 if __name__=='__main__': unittest.main()
